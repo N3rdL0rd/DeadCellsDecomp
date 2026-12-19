@@ -50,18 +50,18 @@ class DepthMap {
     }
 
     public function addLayerContent(layer: h2d.Layers, layerCount: Int): Void {
-        var objectInLayer: h2d.Object<Dynamic>;
-        var var21: Int;
-        var innerLayer: h2d.Layers;
         var layerIndex: Int = 0;
         var childrenLength: Int = layer.children.length;
         for (i in 0...childrenLength) {
+            var objectInLayer: h2d.Object<Dynamic>;
             objectInLayer = layer.children[i];
+            var var21: Int;
             var21 = layer.layersIndexes[layerIndex];
             if (var21 < i) {
                 layerIndex++;
             }
             if (Std.is(objectInLayer, h2d.Layers)) {
+                var innerLayer: h2d.Layers;
                 innerLayer = (cast objectInLayer : h2d.Layers);
                 this.addLayerContent(innerLayer, innerLayer.layerCount);
             } else {
@@ -71,10 +71,10 @@ class DepthMap {
     }
 
     public function addObjectHierarchy(root: h2d.Object<Dynamic>, layerIndex: Int): Void {
-        var object: h2d.Object<Dynamic>;
         this.objectHierarchyBuffer.resize(0);
         this.objectHierarchyBuffer.push(root);
         while (this.objectHierarchyBuffer.length > 0) {
+            var object: h2d.Object<Dynamic>;
             object = this.objectHierarchyBuffer.pop();
             if (object.visible) {
                 this.addObject(object, layerIndex);

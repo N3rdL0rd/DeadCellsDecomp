@@ -97,18 +97,6 @@ class PullBomb extends en.LevelTrap {
     }
 
     public function tryToApplyForce(e: Entity, pow_: Float): Bool {
-        var var25: LevelMap;
-        var var142: LevelMap;
-        var eCx: Int;
-        var var146: Int;
-        var eYr: Float;
-        var var28: LevelMap;
-        var groundYr: Float;
-        var var36: Bool;
-        var var171: LevelMap;
-        var var173: Int;
-        var var174: Int;
-        var var191: Float;
         if (!Std.is(e, en.Mob) && (!e._targetable || !super.isOpponent(e))) {
             return false;
         }
@@ -132,27 +120,38 @@ class PullBomb extends en.LevelTrap {
             e.bdy *= f;
         }
         var var138: Float = Math.cos(a) * pow_ * dr;
+        var var36: Bool;
         if (e._level != null) {
+            var var25: LevelMap;
             if (e._level == null) {
                 var25 = null;
             } else {
                 var25 = e._level.map;
             }
             if (var25 != null) {
+                var var142: LevelMap;
                 if (e._level == null) {
                     var142 = null;
                 } else {
                     var142 = e._level.map;
                 }
+                var eCx: Int;
                 eCx = e.cx;
+                var var146: Int;
                 var146 = e.cy + 1;
+                var var171: LevelMap;
+                var var173: Int;
+                var var174: Int;
                 if (eCx < 0 || eCx >= var142.wid || var146 < 0 || var146 >= var142.hei || var142.collisions[eCx + var146 * var142.wid] & 1 != 0) {
+                    var eYr: Float;
                     eYr = e.yr;
+                    var var28: LevelMap;
                     if (e._level == null) {
                         var28 = null;
                     } else {
                         var28 = e._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var28.getGroundYr(e.cx, e.cy, e.xr, e.yr);
                     if (eYr >= groundYr && e.dy == 0.0) {
                         var36 = true;
@@ -190,6 +189,7 @@ class PullBomb extends en.LevelTrap {
         } else {
             var36 = false;
         }
+        var var191: Float;
         if (var36) {
             var191 = ((py < 0.0 ? -py : py) <= 0.05 ? 0.0 : py);
         } else {
@@ -217,7 +217,6 @@ class PullBomb extends en.LevelTrap {
     }
 
     public override function postUpdate(): Void {
-        var var78: Bool;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -227,6 +226,7 @@ class PullBomb extends en.LevelTrap {
         }
         var cd3: tool.Cooldown = this.cd;
         var var74: Float = 0.03 * this.cd.baseFps;
+        var var78: Bool;
         if (cd3.fastCheck.exists(964689920)) {
             var78 = true;
         } else {
@@ -240,12 +240,12 @@ class PullBomb extends en.LevelTrap {
 
     public function getDistIntensity(e: Entity): Float {
         var r: Float;
-        var var14: Float;
         if (Std.is(e, en.Mob)) {
             r = this.radius + 72.0;
         } else {
             r = this.radius;
         }
+        var var14: Float;
         if (e == null) {
             var14 = 99999.0;
         } else {
@@ -263,258 +263,123 @@ class PullBomb extends en.LevelTrap {
     }
 
     public override function fixedUpdate(): Void {
-        var e: tool.Team.TeamIterator;
-        var var71: tool.Team;
-        var e1: Entity;
-        var var21: Bool;
-        var var19: LevelMap;
-        var e1Cx: Int;
-        var e1Cy: Int;
-        var wid2: Int;
-        var e1Cx2: Int;
-        var var100: Int;
-        var e1Cy2: Int;
-        var var110: Bool;
-        var cx2: Int;
-        var cx3: Float;
-        var xr2: Float;
-        var var118: Int;
-        var cy2: Int;
-        var cy3: Float;
-        var yr2: Float;
-        var var123: Float;
-        var hei3: Float;
-        var var129: Int;
-        var e1Cx3: Int;
-        var e1Cx4: Float;
-        var e1Xr: Float;
-        var var138: Int;
-        var e1Cy3: Int;
-        var e1Cy4: Float;
-        var e1Yr: Float;
-        var var143: Float;
-        var e1Hei2: Float;
-        var var149: Int;
-        var var150: Int;
-        var var36: Int;
-        var var37: Int;
-        var var38: Int;
-        var var152: LevelMap;
-        var wid3: Int;
-        var var171: Bool;
-        var wid5: Int;
-        var var24: LevelMap;
-        var var44: Bool;
-        var var238: LevelMap;
-        var var240: Int;
-        var wid6: Int;
-        var var243: Int;
-        var var46: Bool;
-        var var47: SpotFlags;
-        var var251: Int;
-        var var257: LevelMap;
-        var wid7: Int;
-        var var279: Bool;
-        var wid8: Int;
-        var var42: LevelMap;
-        var var48: Bool;
-        var var348: LevelMap;
-        var var350: Int;
-        var wid9: Int;
-        var var353: Int;
-        var var49: Bool;
-        var var358: SpotFlags;
-        var var362: Int;
-        var var367: Bool;
-        var var370: Int;
-        var var371: Int;
-        var var373: Int;
-        var var375: Int;
-        var var376: Bool;
-        var var377: Int;
-        var var378: Int;
-        var var379: Int;
-        var var380: Int;
-        var var382: Int;
-        var var386: Int;
-        var var53: Int;
-        var var54: Int;
-        var var387: Bool;
-        var var56: Int;
-        var var390: LevelMap;
-        var wid4: Int;
-        var var409: Bool;
-        var wid10: Int;
-        var var423: LevelMap;
-        var var62: Bool;
-        var var477: LevelMap;
-        var var479: Int;
-        var wid11: Int;
-        var var482: Int;
-        var var64: Bool;
-        var var487: SpotFlags;
-        var var491: Int;
-        var var497: Int;
-        var var503: Int;
-        var var506: LevelMap;
-        var wid12: Int;
-        var var528: Bool;
-        var wid13: Int;
-        var var542: LevelMap;
-        var var597: Bool;
-        var var599: LevelMap;
-        var var601: Int;
-        var wid14: Int;
-        var var604: Int;
-        var var607: Bool;
-        var var610: SpotFlags;
-        var var614: Int;
-        var var620: Int;
-        var var624: Int;
-        var var625: Int;
-        var var626: Int;
-        var var627: Int;
-        var var65: ((Int, Int) -> Bool);
-        var var631: Int;
-        var var632: Int;
-        var var634: Int;
-        var var636: Int;
-        var var637: Bool;
-        var var638: Int;
-        var var639: Int;
-        var var640: Int;
-        var var641: Int;
-        var var645: Int;
-        var var649: Int;
-        var var650: Int;
-        var var651: Int;
-        var var652: Bool;
-        var var655: Int;
-        var var659: Int;
-        var var665: Int;
-        var var669: Int;
-        var var674: Bool;
-        var skill2: OldSkill;
-        var var682: Float;
-        var cx4: Int;
-        var cx5: Float;
-        var xr3: Float;
-        var var688: Float;
-        var cy4: Int;
-        var cy5: Float;
-        var yr3: Float;
-        var var694: Float;
-        var hei4: Float;
-        var var698: Float;
-        var e1Cx5: Int;
-        var e1Cx6: Float;
-        var e1Xr2: Float;
-        var var704: Float;
-        var e1Cy5: Int;
-        var e1Cy6: Float;
-        var e1Yr2: Float;
-        var var710: Float;
-        var e1Hei3: Float;
-        var var713: Float;
-        var warnLevel2: Float;
-        var var729: Float;
-        var var731: Float;
-        var cx6: Int;
-        var cx7: Float;
-        var xr4: Float;
-        var var736: Float;
-        var e1Cx7: Int;
-        var e1Cx8: Float;
-        var e1Xr3: Float;
-        var var741: Float;
-        var cy6: Int;
-        var cy7: Float;
-        var yr4: Float;
-        var var745: Float;
-        var hei2: Float;
-        var var747: Float;
-        var e1Cy7: Int;
-        var e1Cy8: Float;
-        var e1Yr3: Float;
-        var var751: Float;
-        var e1Hei: Float;
-        var var754: Float;
-        var var769: Float;
-        var var770: Float;
         super.fixedUpdate();
         this.warnLevel = 0.0;
+        var e1: Entity;
         if (this.skill.isReady()) {
+            var e: tool.Team.TeamIterator;
             if (this._team == null) {
                 e = null;
             } else {
+                var var71: tool.Team;
                 var71 = this._team;
                 e = var71.opponentsIterator.reset(var71);
             }
             while (e.hasNext()) {
                 e1 = e.next();
+                var var674: Bool;
                 if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
                     if (e1.affects[48].length <= 0) {
+                        var var21: Bool;
                         if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
                             var21 = false;
                         } else {
+                            var var19: LevelMap;
                             if (this._level == null) {
                                 var19 = null;
                             } else {
                                 var19 = this._level.map;
                             }
+                            var e1Cx: Int;
                             e1Cx = e1.cx;
+                            var e1Cy: Int;
                             e1Cy = e1.cy;
                             if (e1Cx >= 0 && e1Cx < var19.wid && e1Cy >= 0 && e1Cy < var19.hei) {
+                                var wid2: Int;
                                 wid2 = var19.wid;
                                 var21 = var19.collisions[e1Cx + e1Cy * var19.wid] & 1 != 0;
                             } else {
                                 var21 = true;
                             }
                         }
+                        var var110: Bool;
                         if (var21) {
+                            var e1Cx2: Int;
                             e1Cx2 = e1.cx;
+                            var var100: Int;
                             var100 = e1.cx - 1;
+                            var e1Cy2: Int;
                             e1Cy2 = e1.cy;
                             var110 = super.sightCheckCase(var100, e1.cy, false, null) || super.sightCheckCase(e1.cx + 1, e1.cy, false, null);
                         } else {
+                            var cx2: Int;
                             cx2 = this.cx;
+                            var cx3: Float;
                             cx3 = this.cx;
+                            var xr2: Float;
                             xr2 = this.xr;
+                            var var118: Int;
                             var118 = Std.int((cx3 + this.xr) * 24.0 / 24.0);
+                            var cy2: Int;
                             cy2 = this.cy;
+                            var cy3: Float;
                             cy3 = this.cy;
+                            var yr2: Float;
                             yr2 = this.yr;
+                            var var123: Float;
                             var123 = (cy3 + this.yr) * 24.0;
+                            var hei3: Float;
                             hei3 = this.hei;
+                            var var129: Int;
                             var129 = Std.int((var123 - this.hei * 0.5) / 24.0);
+                            var e1Cx3: Int;
                             e1Cx3 = e1.cx;
+                            var e1Cx4: Float;
                             e1Cx4 = e1.cx;
+                            var e1Xr: Float;
                             e1Xr = e1.xr;
+                            var var138: Int;
                             var138 = Std.int((e1Cx4 + e1.xr) * 24.0 / 24.0);
+                            var e1Cy3: Int;
                             e1Cy3 = e1.cy;
+                            var e1Cy4: Float;
                             e1Cy4 = e1.cy;
+                            var e1Yr: Float;
                             e1Yr = e1.yr;
+                            var var143: Float;
                             var143 = (e1Cy4 + e1.yr) * 24.0;
+                            var e1Hei2: Float;
                             e1Hei2 = e1.hei;
+                            var var149: Int;
                             var149 = Std.int((var143 - e1.hei * 0.5) / 24.0);
                             if (null != null) {
+                                var var150: Int;
                                 var150 = var118;
+                                var var36: Int;
                                 var36 = var129;
+                                var var37: Int;
                                 var37 = var138;
+                                var var38: Int;
                                 var38 = var149;
+                                var var152: LevelMap;
                                 if (this._level == null) {
                                     var152 = null;
                                 } else {
                                     var152 = this._level.map;
                                 }
+                                var var24: LevelMap;
+                                var var44: Bool;
                                 if (var118 >= 0 && var118 < var152.wid && var129 >= 0 && var129 < var152.hei) {
+                                    var var171: Bool;
                                     if (var118 >= 0 && var118 < var152.wid && var129 >= 0 && var129 < var152.hei) {
+                                        var wid3: Int;
                                         wid3 = var152.wid;
                                         var171 = var152.collisions[var118 + var129 * var152.wid] & 1 != 0;
                                     } else {
                                         var171 = true;
                                     }
                                     if (var171) {
+                                        var wid5: Int;
                                         wid5 = var152.wid;
                                         if (var152.collisions[var118 + var129 * var152.wid] & 4 == 0) {
                                             if (false) {
@@ -569,20 +434,27 @@ class PullBomb extends en.LevelTrap {
                                         var44 = false;
                                     }
                                 }
+                                var var46: Bool;
                                 if (!var44) {
+                                    var var238: LevelMap;
                                     if (this._level == null) {
                                         var238 = null;
                                     } else {
                                         var238 = this._level.map;
                                     }
+                                    var var240: Int;
                                     var240 = cast(null, Int);
+                                    var wid6: Int;
                                     wid6 = var238.wid;
+                                    var var243: Int;
                                     var243 = var118 + var129 * var238.wid;
                                     if (var243 >= var238.fastSpots.length) {
                                         var46 = false;
                                     } else {
+                                        var var47: SpotFlags;
                                         var47 = var238.fastSpots[var243];
                                         if (var47 != null) {
+                                            var var251: Int;
                                             if (var240 > 31) {
                                                 var251 = var47.high;
                                             } else {
@@ -596,20 +468,27 @@ class PullBomb extends en.LevelTrap {
                                 } else {
                                     var46 = true;
                                 }
+                                var var367: Bool;
                                 if (var46) {
+                                    var var257: LevelMap;
                                     if (this._level == null) {
                                         var257 = null;
                                     } else {
                                         var257 = this._level.map;
                                     }
+                                    var var42: LevelMap;
+                                    var var48: Bool;
                                     if (var138 >= 0 && var138 < var257.wid && var149 >= 0 && var149 < var257.hei) {
+                                        var var279: Bool;
                                         if (var138 >= 0 && var138 < var257.wid && var149 >= 0 && var149 < var257.hei) {
+                                            var wid7: Int;
                                             wid7 = var257.wid;
                                             var279 = var257.collisions[var138 + var149 * var257.wid] & 1 != 0;
                                         } else {
                                             var279 = true;
                                         }
                                         if (var279) {
+                                            var wid8: Int;
                                             wid8 = var257.wid;
                                             if (var257.collisions[var138 + var149 * var257.wid] & 4 == 0) {
                                                 if (false) {
@@ -664,20 +543,27 @@ class PullBomb extends en.LevelTrap {
                                             var48 = false;
                                         }
                                     }
+                                    var var49: Bool;
                                     if (!var48) {
+                                        var var348: LevelMap;
                                         if (this._level == null) {
                                             var348 = null;
                                         } else {
                                             var348 = this._level.map;
                                         }
+                                        var var350: Int;
                                         var350 = cast(null, Int);
+                                        var wid9: Int;
                                         wid9 = var348.wid;
+                                        var var353: Int;
                                         var353 = var138 + var149 * var348.wid;
                                         if (var353 >= var348.fastSpots.length) {
                                             var49 = false;
                                         } else {
+                                            var var358: SpotFlags;
                                             var358 = var348.fastSpots[var353];
                                             if (var358 != null) {
+                                                var var362: Int;
                                                 if (var350 > 31) {
                                                     var362 = var358.high;
                                                 } else {
@@ -698,10 +584,15 @@ class PullBomb extends en.LevelTrap {
                                 if (var367) {
                                     var110 = false;
                                 } else {
+                                    var var370: Int;
                                     var370 = var149 - var129;
+                                    var var371: Int;
                                     var371 = var138 - var118;
+                                    var var373: Int;
                                     var373 = (var370 < 0 ? -var370 : var370);
+                                    var var375: Int;
                                     var375 = (var371 < 0 ? -var371 : var371);
+                                    var var376: Bool;
                                     var376 = var373 > var375;
                                     if (var373 > var375) {
                                         var150 = var129;
@@ -710,36 +601,52 @@ class PullBomb extends en.LevelTrap {
                                         var38 = var138;
                                     }
                                     if (var37 < var150) {
+                                        var var377: Int;
                                         var377 = var150;
                                         var150 = var37;
                                         var37 = var377;
+                                        var var378: Int;
                                         var378 = var36;
                                         var36 = var38;
                                         var38 = var378;
                                     }
+                                    var var379: Int;
                                     var379 = var37 - var150;
+                                    var var380: Int;
                                     var380 = var38 - var36;
+                                    var var382: Int;
                                     var382 = Math.floor((var38 - var36 < 0 ? -var380 : var380));
+                                    var var386: Int;
                                     var386 = Math.floor(var379 / 2.0);
+                                    var var53: Int;
                                     var53 = var36;
+                                    var var54: Int;
                                     var54 = (var36 < var38 ? 1 : -1);
+                                    var var387: Bool;
                                     var387 = true;
                                     if (var376) {
+                                        var var56: Int;
                                         var56 = var37 + 1;
                                         for (var388 in var150...var56) {
+                                            var var390: LevelMap;
                                             if (this._level == null) {
                                                 var390 = null;
                                             } else {
                                                 var390 = this._level.map;
                                             }
+                                            var var423: LevelMap;
+                                            var var62: Bool;
                                             if (var53 >= 0 && var53 < var390.wid && var388 >= 0 && var388 < var390.hei) {
+                                                var var409: Bool;
                                                 if (var53 >= 0 && var53 < var390.wid && var388 >= 0 && var388 < var390.hei) {
+                                                    var wid4: Int;
                                                     wid4 = var390.wid;
                                                     var409 = var390.collisions[var53 + var388 * var390.wid] & 1 != 0;
                                                 } else {
                                                     var409 = true;
                                                 }
                                                 if (var409) {
+                                                    var wid10: Int;
                                                     wid10 = var390.wid;
                                                     if (var390.collisions[var53 + var388 * var390.wid] & 4 == 0) {
                                                         if (false) {
@@ -794,20 +701,27 @@ class PullBomb extends en.LevelTrap {
                                                     var62 = false;
                                                 }
                                             }
+                                            var var64: Bool;
                                             if (!var62) {
+                                                var var477: LevelMap;
                                                 if (this._level == null) {
                                                     var477 = null;
                                                 } else {
                                                     var477 = this._level.map;
                                                 }
+                                                var var479: Int;
                                                 var479 = cast(null, Int);
+                                                var wid11: Int;
                                                 wid11 = var477.wid;
+                                                var var482: Int;
                                                 var482 = var53 + var388 * var477.wid;
                                                 if (var482 >= var477.fastSpots.length) {
                                                     var64 = false;
                                                 } else {
+                                                    var var487: SpotFlags;
                                                     var487 = var477.fastSpots[var482];
                                                     if (var487 != null) {
+                                                        var var491: Int;
                                                         if (var479 > 31) {
                                                             var491 = var487.high;
                                                         } else {
@@ -825,6 +739,7 @@ class PullBomb extends en.LevelTrap {
                                                 var387 = false;
                                                 break;
                                             }
+                                            var var497: Int;
                                             var497 = var386 - var382;
                                             var386 = var497;
                                             if (var497 < 0) {
@@ -833,21 +748,28 @@ class PullBomb extends en.LevelTrap {
                                             }
                                         }
                                     } else {
+                                        var var503: Int;
                                         var503 = var37 + 1;
                                         for (var504 in var150...var503) {
+                                            var var506: LevelMap;
                                             if (this._level == null) {
                                                 var506 = null;
                                             } else {
                                                 var506 = this._level.map;
                                             }
+                                            var var542: LevelMap;
+                                            var var597: Bool;
                                             if (var504 >= 0 && var504 < var506.wid && var53 >= 0 && var53 < var506.hei) {
+                                                var var528: Bool;
                                                 if (var504 >= 0 && var504 < var506.wid && var53 >= 0 && var53 < var506.hei) {
+                                                    var wid12: Int;
                                                     wid12 = var506.wid;
                                                     var528 = var506.collisions[var504 + var53 * var506.wid] & 1 != 0;
                                                 } else {
                                                     var528 = true;
                                                 }
                                                 if (var528) {
+                                                    var wid13: Int;
                                                     wid13 = var506.wid;
                                                     if (var506.collisions[var504 + var53 * var506.wid] & 4 == 0) {
                                                         if (false) {
@@ -902,20 +824,27 @@ class PullBomb extends en.LevelTrap {
                                                     var597 = false;
                                                 }
                                             }
+                                            var var607: Bool;
                                             if (!var597) {
+                                                var var599: LevelMap;
                                                 if (this._level == null) {
                                                     var599 = null;
                                                 } else {
                                                     var599 = this._level.map;
                                                 }
+                                                var var601: Int;
                                                 var601 = cast(null, Int);
+                                                var wid14: Int;
                                                 wid14 = var599.wid;
+                                                var var604: Int;
                                                 var604 = var504 + var53 * var599.wid;
                                                 if (var604 >= var599.fastSpots.length) {
                                                     var607 = false;
                                                 } else {
+                                                    var var610: SpotFlags;
                                                     var610 = var599.fastSpots[var604];
                                                     if (var610 != null) {
+                                                        var var614: Int;
                                                         if (var601 > 31) {
                                                             var614 = var610.high;
                                                         } else {
@@ -933,6 +862,7 @@ class PullBomb extends en.LevelTrap {
                                                 var387 = false;
                                                 break;
                                             }
+                                            var var620: Int;
                                             var620 = var386 - var382;
                                             var386 = var620;
                                             if (var620 < 0) {
@@ -944,20 +874,30 @@ class PullBomb extends en.LevelTrap {
                                     var110 = var387;
                                 }
                             } else {
+                                var var624: Int;
                                 var624 = var118;
+                                var var625: Int;
                                 var625 = var129;
+                                var var626: Int;
                                 var626 = var138;
+                                var var627: Int;
                                 var627 = var149;
+                                var var65: ((Int, Int) -> Bool);
                                 if (false) {
                                     var65 = this.isPositionEmptyWithoutOneWay;
                                 } else {
                                     var65 = this.isPositionEmpty;
                                 }
                                 if (var65(var118, var129) && var65(var138, var149)) {
+                                    var var631: Int;
                                     var631 = var149 - var129;
+                                    var var632: Int;
                                     var632 = var138 - var118;
+                                    var var634: Int;
                                     var634 = (var631 < 0 ? -var631 : var631);
+                                    var var636: Int;
                                     var636 = (var632 < 0 ? -var632 : var632);
+                                    var var637: Bool;
                                     var637 = var634 > var636;
                                     if (var634 > var636) {
                                         var624 = var129;
@@ -966,27 +906,38 @@ class PullBomb extends en.LevelTrap {
                                         var627 = var138;
                                     }
                                     if (var626 < var624) {
+                                        var var638: Int;
                                         var638 = var624;
                                         var624 = var626;
                                         var626 = var638;
+                                        var var639: Int;
                                         var639 = var625;
                                         var625 = var627;
                                         var627 = var639;
                                     }
+                                    var var640: Int;
                                     var640 = var626 - var624;
+                                    var var641: Int;
                                     var641 = var627 - var625;
+                                    var var645: Int;
                                     var645 = Math.floor((var627 - var625 < 0 ? -var641 : var641));
+                                    var var649: Int;
                                     var649 = Math.floor(var640 / 2.0);
+                                    var var650: Int;
                                     var650 = var625;
+                                    var var651: Int;
                                     var651 = (var625 < var627 ? 1 : -1);
+                                    var var652: Bool;
                                     var652 = true;
                                     if (var637) {
+                                        var var655: Int;
                                         var655 = var626 + 1;
                                         for (var656 in var624...var655) {
                                             if (!var65(var650, var656)) {
                                                 var652 = false;
                                                 break;
                                             }
+                                            var var659: Int;
                                             var659 = var649 - var645;
                                             var649 = var659;
                                             if (var659 < 0) {
@@ -995,12 +946,14 @@ class PullBomb extends en.LevelTrap {
                                             }
                                         }
                                     } else {
+                                        var var665: Int;
                                         var665 = var626 + 1;
                                         for (var666 in var624...var665) {
                                             if (!var65(var666, var650)) {
                                                 var652 = false;
                                                 break;
                                             }
+                                            var var669: Int;
                                             var669 = var649 - var645;
                                             var649 = var669;
                                             if (var669 < 0) {
@@ -1026,68 +979,115 @@ class PullBomb extends en.LevelTrap {
                     continue;
                 }
                 if (this.getDistIntensity(e1) > 0.0) {
+                    var skill2: OldSkill;
                     skill2 = this.skill;
                     this.skill.prepare(null);
                     break;
                 }
+                var var682: Float;
                 if (e1 == null) {
                     var682 = 99999.0;
                 } else {
+                    var cx4: Int;
                     cx4 = this.cx;
+                    var cx5: Float;
                     cx5 = this.cx;
+                    var xr3: Float;
                     xr3 = this.xr;
+                    var var688: Float;
                     var688 = (cx5 + this.xr) * 24.0;
+                    var cy4: Int;
                     cy4 = this.cy;
+                    var cy5: Float;
                     cy5 = this.cy;
+                    var yr3: Float;
                     yr3 = this.yr;
+                    var var694: Float;
                     var694 = (cy5 + this.yr) * 24.0;
+                    var hei4: Float;
                     hei4 = this.hei;
+                    var var698: Float;
                     var698 = var694 - this.hei * 0.5;
+                    var e1Cx5: Int;
                     e1Cx5 = e1.cx;
+                    var e1Cx6: Float;
                     e1Cx6 = e1.cx;
+                    var e1Xr2: Float;
                     e1Xr2 = e1.xr;
+                    var var704: Float;
                     var704 = (e1Cx6 + e1.xr) * 24.0;
+                    var e1Cy5: Int;
                     e1Cy5 = e1.cy;
+                    var e1Cy6: Float;
                     e1Cy6 = e1.cy;
+                    var e1Yr2: Float;
                     e1Yr2 = e1.yr;
+                    var var710: Float;
                     var710 = (e1Cy6 + e1.yr) * 24.0;
+                    var e1Hei3: Float;
                     e1Hei3 = e1.hei;
+                    var var713: Float;
                     var713 = var710 - e1.hei * 0.5;
                     var682 = Math.sqrt((var688 - var704) * (var688 - var704) + (var698 - var713) * (var698 - var713));
                 }
                 if (24.0 * (cast 10) + e1.radius >= var682) {
+                    var warnLevel2: Float;
                     warnLevel2 = this.warnLevel;
+                    var var729: Float;
                     if (e1 == null) {
                         var729 = 99999.0;
                     } else {
+                        var var731: Float;
                         if (e1 == null) {
                             var731 = 99999.0;
                         } else {
+                            var cx6: Int;
                             cx6 = this.cx;
+                            var cx7: Float;
                             cx7 = this.cx;
+                            var xr4: Float;
                             xr4 = this.xr;
+                            var var736: Float;
                             var736 = cx7 + this.xr;
+                            var e1Cx7: Int;
                             e1Cx7 = e1.cx;
+                            var e1Cx8: Float;
                             e1Cx8 = e1.cx;
+                            var e1Xr3: Float;
                             e1Xr3 = e1.xr;
+                            var var741: Float;
                             var741 = var736 - (e1Cx8 + e1.xr);
+                            var cy6: Int;
                             cy6 = this.cy;
+                            var cy7: Float;
                             cy7 = this.cy;
+                            var yr4: Float;
                             yr4 = this.yr;
+                            var var745: Float;
                             var745 = cy7 + this.yr;
+                            var hei2: Float;
                             hei2 = this.hei;
+                            var var747: Float;
                             var747 = var745 - 0.020833333333333332 * this.hei;
+                            var e1Cy7: Int;
                             e1Cy7 = e1.cy;
+                            var e1Cy8: Float;
                             e1Cy8 = e1.cy;
+                            var e1Yr3: Float;
                             e1Yr3 = e1.yr;
+                            var var751: Float;
                             var751 = e1Cy8 + e1.yr;
+                            var e1Hei: Float;
                             e1Hei = e1.hei;
+                            var var754: Float;
                             var754 = var747 - (var751 - 0.020833333333333332 * e1.hei);
                             var731 = var741 * var741 + var754 * var754;
                         }
                         var729 = Math.sqrt(var731);
                     }
+                    var var769: Float;
                     var769 = 1.0 - (var729 - (cast 4)) / ((cast 10) - (cast 4));
+                    var var770: Float;
                     if (var769 < warnLevel2) {
                         var770 = warnLevel2;
                     } else {

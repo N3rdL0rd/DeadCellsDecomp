@@ -72,9 +72,9 @@ class Cinematic {
     }
 
     public function update(dt: Float): Void {
-        var q: Array<{ var f: (Void -> Void); var s: String; var t: Float; }>;
         var i: Int = 0;
         while (i < this.queues.length) {
+            var q: Array<{ var f: (Void -> Void); var s: String; var t: Float; }>;
             q = cast this.queues[i];
             if (q.length > 0) {
                 var var10: { var f: (Void -> Void); var s: String; var t: Float; } = q[0];

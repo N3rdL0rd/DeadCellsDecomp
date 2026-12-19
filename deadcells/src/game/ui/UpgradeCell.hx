@@ -19,23 +19,6 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     public var radius: Int;
 
     public function new(p: Pkg_libs_Process, center: Null<Bool> = true, scale: Null<Float> = 1.0, colorOverride: Null<Int>) {
-        var var24: Null<Int>;
-        var var9: Null<Float>;
-        var var35: Null<Float>;
-        var e: HSprite;
-        var ePivot: SpritePivot;
-        var outColor2: Int;
-        var eColor: h3d.Vector;
-        var var76: Null<Float>;
-        var var82: Int;
-        var var115: Null<Int>;
-        var var117: Null<Float>;
-        var var119: Null<Float>;
-        var ePivot2: SpritePivot;
-        var coreColor2: Int;
-        var eColor2: h3d.Vector;
-        var var143: Null<Float>;
-        var var152: Int;
         super(null);
         this.cellScale = cast(scale, Float);
         this.center = cast(center, Bool);
@@ -55,9 +38,13 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         var26[4] = cast null;
         this.outers = var26;
         var outersLength: Int = this.outers.length;
+        var e: HSprite;
         for (i in 0...outersLength) {
+            var var24: Null<Int>;
             var24 = 0;
+            var var9: Null<Float>;
             var9 = 0.5;
+            var var35: Null<Float>;
             var35 = 0.5;
             if (var35 == null) {
                 var35 = 0.0;
@@ -73,6 +60,7 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             if (zzParent0 != null) {
                 zzParent0.addChild(e);
             }
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = cast(var9, Float);
             ePivot.centerFactorY = cast(var35, Float);
@@ -84,12 +72,16 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             }
             this.outers[i] = e;
             super.addChild(e);
+            var outColor2: Int;
             outColor2 = this.outColor;
+            var eColor: h3d.Vector;
             eColor = e.color;
+            var var76: Null<Float>;
             var76 = 1.0;
             if (var76 == null) {
                 var76 = 1.0;
             }
+            var var82: Int;
             var82 = Std.int(cast(var76, Float) * 255.0) << 24 | outColor2;
             eColor.x = (var82 >> 16 & 255) / 255.0;
             eColor.y = (var82 >> 8 & 255) / 255.0;
@@ -102,8 +94,11 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         this.cores = var109;
         var coresLength: Int = this.cores.length;
         for (i in 0...coresLength) {
+            var var115: Null<Int>;
             var115 = 0;
+            var var117: Null<Float>;
             var117 = 0.5;
+            var var119: Null<Float>;
             var119 = 0.5;
             if (var119 == null) {
                 var119 = 0.0;
@@ -119,6 +114,7 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             if (zzParent1 != null) {
                 zzParent1.addChild(e);
             }
+            var ePivot2: SpritePivot;
             ePivot2 = e.pivot;
             ePivot2.centerFactorX = cast(var117, Float);
             ePivot2.centerFactorY = cast(var119, Float);
@@ -130,12 +126,16 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             }
             this.cores[i] = e;
             super.addChild(e);
+            var coreColor2: Int;
             coreColor2 = this.coreColor;
+            var eColor2: h3d.Vector;
             eColor2 = e.color;
+            var var143: Null<Float>;
             var143 = 1.0;
             if (var143 == null) {
                 var143 = 1.0;
             }
+            var var152: Int;
             var152 = Std.int(cast(var143, Float) * 255.0) << 24 | coreColor2;
             eColor2.x = (var152 >> 16 & 255) / 255.0;
             eColor2.y = (var152 >> 8 & 255) / 255.0;
@@ -210,19 +210,12 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
 
     public function update(): Void {
         var x: Int;
-        var y: Int;
-        var e: HSprite;
-        var cellScale3: Float;
-        var var42: Float;
-        var var68: Float;
-        var var80: Float;
-        var cellScale4: Float;
-        var var93: Float;
         if (this.center) {
             x = 0;
         } else {
             x = this.radius >> 1;
         }
+        var y: Int;
         if (this.center) {
             y = 0;
         } else {
@@ -240,13 +233,16 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         coreLight3.posChanged = true;
         coreLight3.scaleY = cellScale2;
         var outersLength: Int = this.outers.length;
+        var e: HSprite;
         for (i in 0...outersLength) {
             e = this.outers[i];
             e.posChanged = true;
             e.x = x;
             e.posChanged = true;
             e.y = y;
+            var cellScale3: Float;
             cellScale3 = this.cellScale;
+            var var42: Float;
             var42 = Math.cos(this.id + i * 0.5 + this.proc.ftime * 0.1);
             e.posChanged = true;
             e.scaleX = cellScale3 + 0.1 * var42;
@@ -256,13 +252,17 @@ class UpgradeCell extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         var coresLength: Int = this.cores.length;
         for (i in 0...coresLength) {
             e = this.cores[i];
+            var var68: Float;
             var68 = Math.cos(i * 2 + this.proc.ftime * 0.03);
             e.posChanged = true;
             e.x = x + var68;
+            var var80: Float;
             var80 = Math.sin(i * 2 + this.proc.ftime * 0.03);
             e.posChanged = true;
             e.y = y + var80;
+            var cellScale4: Float;
             cellScale4 = this.cellScale;
+            var var93: Float;
             var93 = Math.cos(this.id + i + this.proc.ftime * 0.1);
             e.posChanged = true;
             e.scaleX = cellScale4 + 0.1 * var93;

@@ -1150,24 +1150,11 @@ class Samurai extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var chargingSkill: OldSkill;
-        var var81: Float;
-        var var18: Bool;
-        var var93: Float;
-        var var20: Bool;
-        var var101: Float;
-        var var103: Int;
-        var var117: Int;
-        var bulletProtec2: en.Bullet;
-        var var142: Int;
-        var var156: Int;
-        var var172: Bool;
-        var anim2: AnimManager;
-        var anim3: AnimManager;
         super.fixedUpdate();
         if (this.life > 0 && !this.destroyed && !super.aiLocked()) {
             if (this.affects[8].length <= 0) {
                 if (this.affects[23].length <= 0) {
+                    var chargingSkill: OldSkill;
                     chargingSkill = null;
                     for (s in this.oldSkills) {
                         if (s.chargeF > 0.0) {
@@ -1176,20 +1163,27 @@ class Samurai extends en.Mob {
                         }
                     }
                     for (b in (cast pr.Level.inlineL41(this._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+                        var var18: Bool;
                         if (b.dir == ((this.cx + this.xr) * 24.0 < (b.cx + b.xr) * 24.0 ? -1 : 1)) {
+                            var var81: Float;
                             var81 = b.cx + b.xr - (this.cx + this.xr);
                             var18 = (var81 < 0.0 ? -var81 : var81) <= this.stanceInf.radius;
                         } else {
                             var18 = false;
                         }
+                        var var20: Bool;
                         if (var18) {
+                            var var93: Float;
                             var93 = b.cy + b.yr - (this.cy + this.yr);
                             var20 = (var93 < 0.0 ? -var93 : var93) <= cast(this.stanceInf.props.height, Float);
                         } else {
                             var20 = false;
                         }
                         if (var20) {
+                            var var103: Int;
+                            var var117: Int;
                             if (chargingSkill != null) {
+                                var var101: Float;
                                 if (chargingSkill.chargeF > 0.0) {
                                     var101 = chargingSkill.framesToSec(chargingSkill.chargeF);
                                 } else {
@@ -1242,12 +1236,15 @@ class Samurai extends en.Mob {
         }
         if (this.affects[6].length > 0 && this.bulletProtec != null) {
             if (this.affects[8].length <= 0) {
+                var bulletProtec2: en.Bullet;
                 bulletProtec2 = this.bulletProtec;
+                var var142: Int;
                 if (bulletProtec2 == null) {
                     var142 = this.dir;
                 } else {
                     var142 = ((bulletProtec2.cx + bulletProtec2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }
+                var var156: Int;
                 var156 = (var142 >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var156) {
                     this.onDirChange(var156);
@@ -1255,6 +1252,7 @@ class Samurai extends en.Mob {
                 this.dir = var156;
             }
         }
+        var var172: Bool;
         if (!super.aiLocked()) {
             var anim: AnimManager = this.spr.get_anim();
             var172 = (anim.destroyed || anim.stack.length <= 0) && anim.spr.frame == anim.spr.totalFrames() - 1;
@@ -1263,12 +1261,14 @@ class Samurai extends en.Mob {
         }
         if (var172) {
             if (this.dx != 0.0) {
+                var anim2: AnimManager;
                 anim2 = this.spr.get_anim();
                 anim2.play("walk", null, null).loop(null);
                 if (!anim2.destroyed && anim2.stack.length > 0) {
                     anim2.stack[anim2.stack.length - 1].playDuration = 1.0;
                 }
             } else {
+                var anim3: AnimManager;
                 anim3 = this.spr.get_anim();
                 anim3.play("idle", null, null).loop(null);
                 if (!anim3.destroyed && anim3.stack.length > 0) {
@@ -1279,29 +1279,29 @@ class Samurai extends en.Mob {
     }
 
     public override function onTouch(e: Entity): Void {
-        var var30: Float;
-        var var34: Int;
-        var var42: Float;
-        var var44: Float;
-        var var48: Float;
-        var var50: Int;
-        var pf: Platform;
-        var var57: Float;
         super.onTouch(e);
         if (Std.is(e, en.Bullet)) {
             if (this.affects[6].length > 0) {
+                var var30: Float;
                 var30 = -this.dir * 0.1;
                 if (this.life > 0 && !this.destroyed) {
+                    var var34: Int;
                     var34 = (var30 > 0.0 ? 1 : -1);
+                    var var42: Float;
                     var42 = 0.5 + (this.dx + this.bdx + (var30 < 0.0 ? -var30 : var30)) * 5.0;
+                    var var44: Float;
                     if (!(super.get_pf() == null)) {
+                        var var48: Float;
                         var48 = this.cx + this.xr;
+                        var var50: Int;
                         if (var34 == -1) {
                             var50 = super.get_pf().left;
                         } else {
+                            var pf: Platform;
                             pf = super.get_pf();
                             var50 = pf.left + pf.wid - 1 + 1;
                         }
+                        var var57: Float;
                         var57 = var48 - var50;
                         var44 = (var57 < 0.0 ? -var57 : var57);
                     } else {
@@ -1324,12 +1324,11 @@ class Samurai extends en.Mob {
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
-        var var5: Int;
-        var var8: Bool;
-        var var13: Bool;
         super.onCooldownEnd(k, subIndex);
+        var var8: Bool;
         if (k == "turnAround" && this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
+            var var5: Int;
             if (aTarget2 == null) {
                 var5 = this.dir;
             } else {
@@ -1339,6 +1338,7 @@ class Samurai extends en.Mob {
         } else {
             var8 = false;
         }
+        var var13: Bool;
         if (var8) {
             var aTarget3: Entity = this.aTarget;
             var var36: Float = aTarget3.cx + aTarget3.xr - (this.cx + this.xr);

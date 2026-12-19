@@ -28,16 +28,14 @@ class DookuInteractionFlipScreen extends en.dookuInteractions.DookuInteraction {
     }
 
     public override function canTrigger(): Bool {
-        var var5: Room;
-        var var7: LevelMap;
         var var4: Bool;
-        var var20: Room;
-        var var22: LevelMap;
         if (super.canTrigger() && this.parent.hero != null) {
             var parentHero: en.Hero = this.parent.hero;
+            var var5: Room;
             if (parentHero._level == null) {
                 var5 = null;
             } else {
+                var var7: LevelMap;
                 if (parentHero._level == null) {
                     var7 = null;
                 } else {
@@ -49,11 +47,13 @@ class DookuInteractionFlipScreen extends en.dookuInteractions.DookuInteraction {
         } else {
             var4 = false;
         }
+        var var20: Room;
         if (var4) {
             var parentHero2: en.Hero = this.parent.hero;
             if (parentHero2._level == null) {
                 var20 = null;
             } else {
+                var var22: LevelMap;
                 if (parentHero2._level == null) {
                     var22 = null;
                 } else {

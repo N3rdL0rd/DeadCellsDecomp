@@ -34,9 +34,6 @@ class NewItemDesc extends h2d.Layers {
     public var hei: Int;
 
     public function new(process: Process, ii: tool.InventItem, askedWid: Float = -1.0, p: h2d.Object<Dynamic>, includeSynergy: Bool = false, _useNeutralName: Bool = false) {
-        var hero2: en.Hero;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iiKind: tool.InventItemKind;
         var var22: String = "";
         var var25: Bool;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -52,9 +49,12 @@ class NewItemDesc extends h2d.Layers {
         this.ii = ii;
         if (ii != null) {
             if (pr.Game.ME != null) {
+                var hero2: en.Hero;
                 hero2 = pr.Game.ME.hero;
                 if (ii._itemData == null) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
+                    var iiKind: tool.InventItemKind;
                     iiKind = ii.kind;
                     switch (iiKind) {
                         case Weapon(enumParam91):
@@ -299,7 +299,6 @@ class NewItemDesc extends h2d.Layers {
     }
 
     public function onResize(askedWid: Float = -1.0, askedHei: Float = -1.0): Void {
-        var var329: Float;
         var var23: String = "";
         var var337: Float;
         var ii10: tool.InventItem;
@@ -717,6 +716,7 @@ class NewItemDesc extends h2d.Layers {
         var var3545: Int;
         var var3547: Bool;
         super.removeChildren();
+        var var329: Float;
         if (askedWid == -1.0) {
             var329 = Std.int(this.get_pixelScale() * 214.0);
         } else {
@@ -4192,7 +4192,6 @@ class NewItemDesc extends h2d.Layers {
     }
 
     public function setWeaponMainInfo(mainInfo: Text): Void {
-        var tier: Int;
         var var19: String = "";
         var var18: String = "";
         var baseDps: Int;
@@ -4308,6 +4307,7 @@ class NewItemDesc extends h2d.Layers {
         }
         return Std.int((v > 0.0 ? v + 0.5 : (v < 0.0 ? v - 0.5 : 0.0)));
     };
+        var tier: Int;
         if (pr.Game.ME == null) {
             tier = tool.InventItem.DEFAULT_TIER_IF_NULL;
         } else {
@@ -4758,16 +4758,6 @@ class NewItemDesc extends h2d.Layers {
     }
 
     public function colorize(spr: HSprite, colLegend: Int, defCol: Int, colorless: Int): Void {
-        var sprColor2: h3d.Vector;
-        var var54: Null<Float>;
-        var var63: Int;
-        var tierColor: Int;
-        var sprColor3: h3d.Vector;
-        var var93: Null<Float>;
-        var var102: Int;
-        var sprColor4: h3d.Vector;
-        var var128: Null<Float>;
-        var var137: Int;
         if (this.ii.hasAffix("Legendary")) {
             var sprColor: h3d.Vector = spr.color;
             var var11: Null<Float> = 1.0;
@@ -4781,11 +4771,14 @@ class NewItemDesc extends h2d.Layers {
             sprColor.w = (var25 >>> 24) / 255.0;
         } else {
             if (this.ii.hasAffix("Colorless")) {
+                var sprColor2: h3d.Vector;
                 sprColor2 = spr.color;
+                var var54: Null<Float>;
                 var54 = 1.0;
                 if (var54 == null) {
                     var54 = 1.0;
                 }
+                var var63: Int;
                 var63 = Std.int(cast(var54, Float) * 255.0) << 24 | colorless;
                 sprColor2.x = (var63 >> 16 & 255) / 255.0;
                 sprColor2.y = (var63 >> 8 & 255) / 255.0;
@@ -4793,23 +4786,30 @@ class NewItemDesc extends h2d.Layers {
                 sprColor2.w = (var63 >>> 24) / 255.0;
             } else {
                 if (this.mainTier != null) {
+                    var tierColor: Int;
                     tierColor = Main.ME.options.getTierColor(this.mainTier);
+                    var sprColor3: h3d.Vector;
                     sprColor3 = spr.color;
+                    var var93: Null<Float>;
                     var93 = 1.0;
                     if (var93 == null) {
                         var93 = 1.0;
                     }
+                    var var102: Int;
                     var102 = Std.int(cast(var93, Float) * 255.0) << 24 | tierColor;
                     sprColor3.x = (var102 >> 16 & 255) / 255.0;
                     sprColor3.y = (var102 >> 8 & 255) / 255.0;
                     sprColor3.z = (var102 & 255) / 255.0;
                     sprColor3.w = (var102 >>> 24) / 255.0;
                 } else {
+                    var sprColor4: h3d.Vector;
                     sprColor4 = spr.color;
+                    var var128: Null<Float>;
                     var128 = 1.0;
                     if (var128 == null) {
                         var128 = 1.0;
                     }
+                    var var137: Int;
                     var137 = Std.int(cast(var128, Float) * 255.0) << 24 | defCol;
                     sprColor4.x = (var137 >> 16 & 255) / 255.0;
                     sprColor4.y = (var137 >> 8 & 255) / 255.0;
@@ -4822,12 +4822,12 @@ class NewItemDesc extends h2d.Layers {
 
     public static function __anon_6724(var0: ((String, String) -> Int), var1: Dynamic, var2: Dynamic): Int {
         var var3: String;
-        var var4: String;
         if (var1 == null) {
             var3 = null;
         } else {
             var3 = Std.string(var1);
         }
+        var var4: String;
         if (var2 == null) {
             var4 = null;
         } else {

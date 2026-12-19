@@ -109,8 +109,6 @@ class SharkAmmo extends en.loot.Ammo {
     }
 
     public function snapEntity(e: Entity, bDir: Int): Void {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var28: String = "";
         var var153: Null<Float>;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -142,7 +140,9 @@ class SharkAmmo extends en.loot.Ammo {
         if (this.victim != null) {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var kind2: tool.InventItemKind;
                 kind2 = item3.kind;
                 switch (kind2) {
                     case Weapon(enumParam279):
@@ -266,138 +266,53 @@ class SharkAmmo extends en.loot.Ammo {
     }
 
     public override function onTouch(e: Entity): Void {
-        var var14: Bool;
-        var var10: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var var92: Bool;
-        var var99: Int;
-        var var110: Int;
-        var var119: Int;
-        var var130: Int;
-        var var131: Int;
-        var var30: Int;
-        var var31: Int;
-        var var32: Int;
-        var var133: LevelMap;
-        var var17: LevelMap;
-        var var38: Bool;
-        var var219: LevelMap;
-        var var221: Int;
-        var var224: Int;
-        var var41: Bool;
-        var var42: SpotFlags;
-        var var229: Int;
-        var var235: LevelMap;
-        var var36: LevelMap;
-        var var45: Bool;
-        var var326: LevelMap;
-        var var328: Int;
-        var var331: Int;
-        var var46: Bool;
-        var var336: SpotFlags;
-        var var340: Int;
-        var var345: Bool;
-        var var348: Int;
-        var var349: Int;
-        var var351: Int;
-        var var353: Int;
-        var var354: Bool;
-        var var355: Int;
-        var var356: Int;
-        var var357: Int;
-        var var358: Int;
-        var var360: Int;
-        var var364: Int;
-        var var50: Int;
-        var var51: Int;
-        var var365: Bool;
-        var var53: Int;
-        var var368: LevelMap;
-        var wid2: Int;
-        var var387: Bool;
-        var wid3: Int;
-        var var401: LevelMap;
-        var var59: Bool;
-        var var455: LevelMap;
-        var var457: Int;
-        var wid4: Int;
-        var var460: Int;
-        var var61: Bool;
-        var var465: SpotFlags;
-        var var469: Int;
-        var var475: Int;
-        var var481: Int;
-        var var484: LevelMap;
-        var wid5: Int;
-        var var506: Bool;
-        var wid6: Int;
-        var var520: LevelMap;
-        var var575: Bool;
-        var var577: LevelMap;
-        var var579: Int;
-        var wid7: Int;
-        var var582: Int;
-        var var585: Bool;
-        var var588: SpotFlags;
-        var var592: Int;
-        var var598: Int;
-        var var602: Int;
-        var var603: Int;
-        var var604: Int;
-        var var605: Int;
-        var var62: ((Int, Int) -> Bool);
-        var var609: Int;
-        var var610: Int;
-        var var612: Int;
-        var var614: Int;
-        var var615: Bool;
-        var var616: Int;
-        var var617: Int;
-        var var618: Int;
-        var var619: Int;
-        var var623: Int;
-        var var627: Int;
-        var var628: Int;
-        var var629: Int;
-        var var630: Bool;
-        var var633: Int;
-        var var637: Int;
-        var var643: Int;
-        var var647: Int;
-        var var652: Int;
-        var var669: Float;
         super.onTouch(e);
+        var var92: Bool;
         if (this.snappedEnt == null && Std.is(e, en.Mob) && e.canBeHitBy(this)) {
+            var var14: Bool;
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var14 = false;
             } else {
+                var var10: LevelMap;
                 if (this._level == null) {
                     var10 = null;
                 } else {
                     var10 = this._level.map;
                 }
+                var eCx: Int;
                 eCx = e.cx;
+                var eCy: Int;
                 eCy = e.cy;
                 var14 = eCx < 0 || eCx >= var10.wid || eCy < 0 || eCy >= var10.hei || var10.collisions[eCx + eCy * var10.wid] & 1 != 0;
             }
             if (var14) {
                 var92 = super.sightCheckCase(e.cx - 1, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
             } else {
+                var var99: Int;
                 var99 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var var110: Int;
                 var110 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var var119: Int;
                 var119 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                var var130: Int;
                 var130 = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                 if (null != null) {
+                    var var131: Int;
                     var131 = var99;
+                    var var30: Int;
                     var30 = var110;
+                    var var31: Int;
                     var31 = var119;
+                    var var32: Int;
                     var32 = var130;
+                    var var133: LevelMap;
                     if (this._level == null) {
                         var133 = null;
                     } else {
                         var133 = this._level.map;
                     }
+                    var var17: LevelMap;
+                    var var38: Bool;
                     if (var99 >= 0 && var99 < var133.wid && var110 >= 0 && var110 < var133.hei) {
                         if (var99 < 0 || var99 >= var133.wid || var110 < 0 || var110 >= var133.hei || var133.collisions[var99 + var110 * var133.wid] & 1 != 0 && var133.collisions[var99 + var110 * var133.wid] & 4 == 0) {
                             if (false) {
@@ -449,19 +364,25 @@ class SharkAmmo extends en.loot.Ammo {
                             var38 = false;
                         }
                     }
+                    var var41: Bool;
                     if (!var38) {
+                        var var219: LevelMap;
                         if (this._level == null) {
                             var219 = null;
                         } else {
                             var219 = this._level.map;
                         }
+                        var var221: Int;
                         var221 = cast(null, Int);
+                        var var224: Int;
                         var224 = var99 + var110 * var219.wid;
                         if (var224 >= var219.fastSpots.length) {
                             var41 = false;
                         } else {
+                            var var42: SpotFlags;
                             var42 = var219.fastSpots[var224];
                             if (var42 != null) {
+                                var var229: Int;
                                 if (var221 > 31) {
                                     var229 = var42.high;
                                 } else {
@@ -475,12 +396,16 @@ class SharkAmmo extends en.loot.Ammo {
                     } else {
                         var41 = true;
                     }
+                    var var345: Bool;
                     if (var41) {
+                        var var235: LevelMap;
                         if (this._level == null) {
                             var235 = null;
                         } else {
                             var235 = this._level.map;
                         }
+                        var var36: LevelMap;
+                        var var45: Bool;
                         if (var119 >= 0 && var119 < var235.wid && var130 >= 0 && var130 < var235.hei) {
                             if (var119 < 0 || var119 >= var235.wid || var130 < 0 || var130 >= var235.hei || var235.collisions[var119 + var130 * var235.wid] & 1 != 0 && var235.collisions[var119 + var130 * var235.wid] & 4 == 0) {
                                 if (false) {
@@ -532,19 +457,25 @@ class SharkAmmo extends en.loot.Ammo {
                                 var45 = false;
                             }
                         }
+                        var var46: Bool;
                         if (!var45) {
+                            var var326: LevelMap;
                             if (this._level == null) {
                                 var326 = null;
                             } else {
                                 var326 = this._level.map;
                             }
+                            var var328: Int;
                             var328 = cast(null, Int);
+                            var var331: Int;
                             var331 = var119 + var130 * var326.wid;
                             if (var331 >= var326.fastSpots.length) {
                                 var46 = false;
                             } else {
+                                var var336: SpotFlags;
                                 var336 = var326.fastSpots[var331];
                                 if (var336 != null) {
+                                    var var340: Int;
                                     if (var328 > 31) {
                                         var340 = var336.high;
                                     } else {
@@ -565,10 +496,15 @@ class SharkAmmo extends en.loot.Ammo {
                     if (var345) {
                         var92 = false;
                     } else {
+                        var var348: Int;
                         var348 = var130 - var110;
+                        var var349: Int;
                         var349 = var119 - var99;
+                        var var351: Int;
                         var351 = (var348 < 0 ? -var348 : var348);
+                        var var353: Int;
                         var353 = (var349 < 0 ? -var349 : var349);
+                        var var354: Bool;
                         var354 = var351 > var353;
                         if (var351 > var353) {
                             var131 = var110;
@@ -577,36 +513,52 @@ class SharkAmmo extends en.loot.Ammo {
                             var32 = var119;
                         }
                         if (var31 < var131) {
+                            var var355: Int;
                             var355 = var131;
                             var131 = var31;
                             var31 = var355;
+                            var var356: Int;
                             var356 = var30;
                             var30 = var32;
                             var32 = var356;
                         }
+                        var var357: Int;
                         var357 = var31 - var131;
+                        var var358: Int;
                         var358 = var32 - var30;
+                        var var360: Int;
                         var360 = Math.floor((var32 - var30 < 0 ? -var358 : var358));
+                        var var364: Int;
                         var364 = Math.floor(var357 / 2.0);
+                        var var50: Int;
                         var50 = var30;
+                        var var51: Int;
                         var51 = (var30 < var32 ? 1 : -1);
+                        var var365: Bool;
                         var365 = true;
                         if (var354) {
+                            var var53: Int;
                             var53 = var31 + 1;
                             for (var366 in var131...var53) {
+                                var var368: LevelMap;
                                 if (this._level == null) {
                                     var368 = null;
                                 } else {
                                     var368 = this._level.map;
                                 }
+                                var var401: LevelMap;
+                                var var59: Bool;
                                 if (var50 >= 0 && var50 < var368.wid && var366 >= 0 && var366 < var368.hei) {
+                                    var var387: Bool;
                                     if (var50 >= 0 && var50 < var368.wid && var366 >= 0 && var366 < var368.hei) {
+                                        var wid2: Int;
                                         wid2 = var368.wid;
                                         var387 = var368.collisions[var50 + var366 * var368.wid] & 1 != 0;
                                     } else {
                                         var387 = true;
                                     }
                                     if (var387) {
+                                        var wid3: Int;
                                         wid3 = var368.wid;
                                         if (var368.collisions[var50 + var366 * var368.wid] & 4 == 0) {
                                             if (false) {
@@ -661,20 +613,27 @@ class SharkAmmo extends en.loot.Ammo {
                                         var59 = false;
                                     }
                                 }
+                                var var61: Bool;
                                 if (!var59) {
+                                    var var455: LevelMap;
                                     if (this._level == null) {
                                         var455 = null;
                                     } else {
                                         var455 = this._level.map;
                                     }
+                                    var var457: Int;
                                     var457 = cast(null, Int);
+                                    var wid4: Int;
                                     wid4 = var455.wid;
+                                    var var460: Int;
                                     var460 = var50 + var366 * var455.wid;
                                     if (var460 >= var455.fastSpots.length) {
                                         var61 = false;
                                     } else {
+                                        var var465: SpotFlags;
                                         var465 = var455.fastSpots[var460];
                                         if (var465 != null) {
+                                            var var469: Int;
                                             if (var457 > 31) {
                                                 var469 = var465.high;
                                             } else {
@@ -692,6 +651,7 @@ class SharkAmmo extends en.loot.Ammo {
                                     var365 = false;
                                     break;
                                 }
+                                var var475: Int;
                                 var475 = var364 - var360;
                                 var364 = var475;
                                 if (var475 < 0) {
@@ -700,21 +660,28 @@ class SharkAmmo extends en.loot.Ammo {
                                 }
                             }
                         } else {
+                            var var481: Int;
                             var481 = var31 + 1;
                             for (var482 in var131...var481) {
+                                var var484: LevelMap;
                                 if (this._level == null) {
                                     var484 = null;
                                 } else {
                                     var484 = this._level.map;
                                 }
+                                var var520: LevelMap;
+                                var var575: Bool;
                                 if (var482 >= 0 && var482 < var484.wid && var50 >= 0 && var50 < var484.hei) {
+                                    var var506: Bool;
                                     if (var482 >= 0 && var482 < var484.wid && var50 >= 0 && var50 < var484.hei) {
+                                        var wid5: Int;
                                         wid5 = var484.wid;
                                         var506 = var484.collisions[var482 + var50 * var484.wid] & 1 != 0;
                                     } else {
                                         var506 = true;
                                     }
                                     if (var506) {
+                                        var wid6: Int;
                                         wid6 = var484.wid;
                                         if (var484.collisions[var482 + var50 * var484.wid] & 4 == 0) {
                                             if (false) {
@@ -769,20 +736,27 @@ class SharkAmmo extends en.loot.Ammo {
                                         var575 = false;
                                     }
                                 }
+                                var var585: Bool;
                                 if (!var575) {
+                                    var var577: LevelMap;
                                     if (this._level == null) {
                                         var577 = null;
                                     } else {
                                         var577 = this._level.map;
                                     }
+                                    var var579: Int;
                                     var579 = cast(null, Int);
+                                    var wid7: Int;
                                     wid7 = var577.wid;
+                                    var var582: Int;
                                     var582 = var482 + var50 * var577.wid;
                                     if (var582 >= var577.fastSpots.length) {
                                         var585 = false;
                                     } else {
+                                        var var588: SpotFlags;
                                         var588 = var577.fastSpots[var582];
                                         if (var588 != null) {
+                                            var var592: Int;
                                             if (var579 > 31) {
                                                 var592 = var588.high;
                                             } else {
@@ -800,6 +774,7 @@ class SharkAmmo extends en.loot.Ammo {
                                     var365 = false;
                                     break;
                                 }
+                                var var598: Int;
                                 var598 = var364 - var360;
                                 var364 = var598;
                                 if (var598 < 0) {
@@ -811,20 +786,30 @@ class SharkAmmo extends en.loot.Ammo {
                         var92 = var365;
                     }
                 } else {
+                    var var602: Int;
                     var602 = var99;
+                    var var603: Int;
                     var603 = var110;
+                    var var604: Int;
                     var604 = var119;
+                    var var605: Int;
                     var605 = var130;
+                    var var62: ((Int, Int) -> Bool);
                     if (false) {
                         var62 = this.isPositionEmptyWithoutOneWay;
                     } else {
                         var62 = this.isPositionEmpty;
                     }
                     if (var62(var99, var110) && var62(var119, var130)) {
+                        var var609: Int;
                         var609 = var130 - var110;
+                        var var610: Int;
                         var610 = var119 - var99;
+                        var var612: Int;
                         var612 = (var609 < 0 ? -var609 : var609);
+                        var var614: Int;
                         var614 = (var610 < 0 ? -var610 : var610);
+                        var var615: Bool;
                         var615 = var612 > var614;
                         if (var612 > var614) {
                             var602 = var110;
@@ -833,27 +818,38 @@ class SharkAmmo extends en.loot.Ammo {
                             var605 = var119;
                         }
                         if (var604 < var602) {
+                            var var616: Int;
                             var616 = var602;
                             var602 = var604;
                             var604 = var616;
+                            var var617: Int;
                             var617 = var603;
                             var603 = var605;
                             var605 = var617;
                         }
+                        var var618: Int;
                         var618 = var604 - var602;
+                        var var619: Int;
                         var619 = var605 - var603;
+                        var var623: Int;
                         var623 = Math.floor((var605 - var603 < 0 ? -var619 : var619));
+                        var var627: Int;
                         var627 = Math.floor(var618 / 2.0);
+                        var var628: Int;
                         var628 = var603;
+                        var var629: Int;
                         var629 = (var603 < var605 ? 1 : -1);
+                        var var630: Bool;
                         var630 = true;
                         if (var615) {
+                            var var633: Int;
                             var633 = var604 + 1;
                             for (var634 in var602...var633) {
                                 if (!var62(var628, var634)) {
                                     var630 = false;
                                     break;
                                 }
+                                var var637: Int;
                                 var637 = var627 - var623;
                                 var627 = var637;
                                 if (var637 < 0) {
@@ -862,12 +858,14 @@ class SharkAmmo extends en.loot.Ammo {
                                 }
                             }
                         } else {
+                            var var643: Int;
                             var643 = var604 + 1;
                             for (var644 in var602...var643) {
                                 if (!var62(var644, var628)) {
                                     var630 = false;
                                     break;
                                 }
+                                var var647: Int;
                                 var647 = var627 - var623;
                                 var627 = var647;
                                 if (var647 < 0) {
@@ -886,6 +884,7 @@ class SharkAmmo extends en.loot.Ammo {
             var92 = false;
         }
         if (var92) {
+            var var652: Int;
             if (e == null) {
                 var652 = this.dir;
             } else {
@@ -896,6 +895,7 @@ class SharkAmmo extends en.loot.Ammo {
                 this.onDirChange(var666);
             }
             this.dir = var666;
+            var var669: Float;
             if (e == null) {
                 var669 = 0.0;
             } else {

@@ -25,8 +25,8 @@ class FireDeco extends en.LoreDeco {
     }
 
     public override function colorizeSprite(): Void {
-        var lightColor: String;
         var darkColor: String = this.m.color;
+        var lightColor: String;
         if (this.m.color2 == null) {
             lightColor = this.m.color;
         } else {
@@ -60,15 +60,12 @@ class FireDeco extends en.LoreDeco {
     }
 
     public function addLight(): Void {
-        var var17: h2d.col.IPoint;
-        var var128: h2d.col.IPoint;
-        var var218: h2d.col.IPoint;
-        var var308: h2d.col.IPoint;
         if (this.m.lightId == null) {
             return;
         }
         var spriteX: Float = this.sprite.x;
         var sprite4: HSprite = this.sprite;
+        var var17: h2d.col.IPoint;
         if (!sprite4.destroyed && sprite4.lib != null && sprite4.groupName != null && sprite4.frameData != null) {
             var frameData2: FrameData = sprite4.frameData;
             sprite4.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -105,6 +102,7 @@ class FireDeco extends en.LoreDeco {
         sprite4.rawTile.dy = var17.y;
         var var108: Float = spriteX + sprite4.rawTile.width / 2.0;
         var sprite2: HSprite = this.sprite;
+        var var128: h2d.col.IPoint;
         if (!sprite2.destroyed && sprite2.lib != null && sprite2.groupName != null && sprite2.frameData != null) {
             var frameData3: FrameData = sprite2.frameData;
             sprite2.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -142,6 +140,7 @@ class FireDeco extends en.LoreDeco {
         var lightX: Float = var108 + sprite2.rawTile.dx;
         var spriteY: Float = this.sprite.y;
         var sprite5: HSprite = this.sprite;
+        var var218: h2d.col.IPoint;
         if (!sprite5.destroyed && sprite5.lib != null && sprite5.groupName != null && sprite5.frameData != null) {
             var frameData4: FrameData = sprite5.frameData;
             sprite5.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -178,6 +177,7 @@ class FireDeco extends en.LoreDeco {
         sprite5.rawTile.dy = var218.y;
         var var288: Float = spriteY + sprite5.rawTile.height / 2.0;
         var sprite3: HSprite = this.sprite;
+        var var308: h2d.col.IPoint;
         if (!sprite3.destroyed && sprite3.lib != null && sprite3.groupName != null && sprite3.frameData != null) {
             var frameData5: FrameData = sprite3.frameData;
             sprite3.rawTile.setPosition(frameData5.x, frameData5.y);

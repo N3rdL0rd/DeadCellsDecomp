@@ -88,16 +88,16 @@ class ElevatorDoor extends en.inter.Door {
     }
 
     public override function onFocus(): Void {
-        var var6: Int;
-        var var10: Int;
         super.onFocus();
         var gameHero: en.Hero = this._level.game.hero;
         var elevator2: en.inter.Elevator = this.elevator;
+        var var6: Int;
         if (gameHero == null) {
             var6 = this.dir;
         } else {
             var6 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
         }
+        var var10: Int;
         if (elevator2 == null) {
             var10 = this.dir;
         } else {
@@ -110,14 +110,14 @@ class ElevatorDoor extends en.inter.Door {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var5: Int;
-        var var9: Int;
         var elevator2: en.inter.Elevator = this.elevator;
+        var var5: Int;
         if (by == null) {
             var5 = this.dir;
         } else {
             var5 = ((by.cx + by.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
         }
+        var var9: Int;
         if (elevator2 == null) {
             var9 = this.dir;
         } else {
@@ -138,18 +138,16 @@ class ElevatorDoor extends en.inter.Door {
     }
 
     public override function fixedUpdate(): Void {
-        var var6: Int;
-        var var10: Int;
-        var elevator4: en.inter.Elevator;
-        var var16: Bool;
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
         var elevator2: en.inter.Elevator = this.elevator;
+        var var6: Int;
         if (gameHero == null) {
             var6 = this.dir;
         } else {
             var6 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
         }
+        var var10: Int;
         if (elevator2 == null) {
             var10 = this.dir;
         } else {
@@ -159,7 +157,9 @@ class ElevatorDoor extends en.inter.Door {
             var elevator3: en.inter.Elevator = this.elevator;
             super.open(((this.cx + this.xr) * 24.0 < (elevator3.cx + elevator3.xr) * 24.0 ? -1 : 1), 400, 0.8);
         } else {
+            var var16: Bool;
             if (!this._closed) {
+                var elevator4: en.inter.Elevator;
                 elevator4 = this.elevator;
                 var16 = (elevator4.cy + elevator4.yr) * 24.0 != elevator4.ty || this.cy != this.elevator.cy;
             } else {

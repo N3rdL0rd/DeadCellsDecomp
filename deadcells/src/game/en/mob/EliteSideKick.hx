@@ -244,8 +244,8 @@ class EliteSideKick extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var10: Bool;
         super.fixedUpdate();
+        var var10: Bool;
         if (this.parent != null) {
             var parent2: Entity = this.parent;
             var10 = !(parent2.life > 0 && !parent2.destroyed);

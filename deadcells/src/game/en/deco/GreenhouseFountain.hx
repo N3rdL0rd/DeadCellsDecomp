@@ -33,8 +33,6 @@ class GreenhouseFountain extends en.Deco {
     }
 
     public override function initGfx(): Void {
-        var var30: LevelMap;
-        var var72: Float;
         super.initGfx();
         var slib2: SpriteLib = this._level.slib;
         var var4: Int = Const.DP_ROOM_WALLS;
@@ -45,6 +43,7 @@ class GreenhouseFountain extends en.Deco {
         var tileWater: h2d.Tile = (cast hxd.Res.get_loader().loadCache("pipeFrontWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
         var smallTileWater: h2d.Tile = (cast hxd.Res.get_loader().loadCache("pipeFrontWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
         this.widWater = tileWater.width;
+        var var30: LevelMap;
         if (this._level == null) {
             var30 = null;
         } else {
@@ -54,6 +53,7 @@ class GreenhouseFountain extends en.Deco {
         this.cont = new h2d.Object<Dynamic>(null);
         var cont2: h2d.Object<Dynamic> = this.cont;
         cont2.posChanged = true;
+        var var72: Float;
         if (this.spr != null) {
             var72 = this.spr.x;
         } else {

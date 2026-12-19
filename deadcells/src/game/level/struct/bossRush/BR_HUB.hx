@@ -11,13 +11,12 @@ class BR_HUB extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var node: RoomNode;
-        var var121: RoomNode;
         var start: RoomNode = super.createNode(null, "BasicEntrance_R", null, "start");
         var game: pr.Game = pr.Game.ME;
         if (game == null || !game.isBossRush()) {
             return start;
         }
+        var node: RoomNode;
         if (!(!game.bossRush.isOver())) {
             node = super.createNode("Blacksmith", null, null, null).addAfter(start, null);
             node = super.createNode("Collector", null, null, null).addAfter(node, null);
@@ -40,6 +39,7 @@ class BR_HUB extends level.LevelStruct {
                 var12 = super.createNode("Healing", null, null, null).addAfter(node, null);
                 node = var12;
             }
+            var var121: RoomNode;
             if (this.shouldHavePerkNpc()) {
                 node = super.createNode(null, "BossRushPerk", null, null).addAfter(node, null);
                 var121 = node;
@@ -53,16 +53,16 @@ class BR_HUB extends level.LevelStruct {
     }
 
     public override function applyDifficulty(): Void {
-        var var8: Null<Int>;
-        var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var var28: Bool;
-        var var74: Null<Int>;
-        var lInfosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var var87: Bool;
         super.applyDifficulty();
         if (this.nodes.exists("Healing")) {
             var n: RoomNode = super.getId("Healing");
             var br_healFountainLockLevel2: Int = this.user.br_healFountainLockLevel();
+            var var8: Null<Int>;
+            var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+            var var28: Bool;
+            var var74: Null<Int>;
+            var lInfosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+            var var87: Bool;
             switch (br_healFountainLockLevel2) {
                 case 0:
                 case 1:

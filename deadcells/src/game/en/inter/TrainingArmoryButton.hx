@@ -36,10 +36,10 @@ class TrainingArmoryButton extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var23: Float;
         super.postUpdate();
         if (!this.hasLinkedSpawners) {
             for (spawner in (cast pr.Level.inlineL41(this._level.entitiesByClass, 63211) : Array<en.inter.RandomWeaponSpawner>)) {
+                var var23: Float;
                 var23 = spawner.cx + spawner.xr - (this.cx + this.xr);
                 if (Math.abs(var23) < 2.0) {
                     this.linkedSpawners.push(spawner);
@@ -70,10 +70,6 @@ class TrainingArmoryButton extends en.Interactive {
     }
 
     public function disable(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var51: LibGroup;
-        var var21: FrameData;
         this.isActivated = true;
         var spr2: HSprite = this.spr;
         if (null != null) {
@@ -88,6 +84,7 @@ class TrainingArmoryButton extends en.Interactive {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -101,6 +98,7 @@ class TrainingArmoryButton extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var16: LibGroup;
             if (groupName2 == null) {
                 var16 = lib3.currentGroup;
             } else {
@@ -109,11 +107,13 @@ class TrainingArmoryButton extends en.Interactive {
             spr2.group = var16;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var51: LibGroup;
             if (groupName3 == null) {
                 var51 = lib2.currentGroup;
             } else {
                 var51 = lib2.groups.get(groupName3);
             }
+            var var21: FrameData;
             if (var51 == null) {
                 var21 = null;
             } else {
@@ -139,10 +139,6 @@ class TrainingArmoryButton extends en.Interactive {
     }
 
     public function enable(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var51: LibGroup;
-        var var21: FrameData;
         this.isActivated = false;
         var spr2: HSprite = this.spr;
         if (null != null) {
@@ -157,6 +153,7 @@ class TrainingArmoryButton extends en.Interactive {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -170,6 +167,7 @@ class TrainingArmoryButton extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var16: LibGroup;
             if (groupName2 == null) {
                 var16 = lib3.currentGroup;
             } else {
@@ -178,11 +176,13 @@ class TrainingArmoryButton extends en.Interactive {
             spr2.group = var16;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var51: LibGroup;
             if (groupName3 == null) {
                 var51 = lib2.currentGroup;
             } else {
                 var51 = lib2.groups.get(groupName3);
             }
+            var var21: FrameData;
             if (var51 == null) {
                 var21 = null;
             } else {
@@ -214,14 +214,6 @@ class TrainingArmoryButton extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var20: Room;
-        var var21: LevelMap;
-        var var64: Room;
-        var var66: LevelMap;
-        var var31: Room;
-        var var72: LevelMap;
-        var itemCd: tool.Cooldown;
-        var var105: Float;
         super.onActivate(by, lp);
         this.flush();
         var audioRecv = this._level.lAudio;
@@ -229,9 +221,11 @@ class TrainingArmoryButton extends en.Interactive {
         audioRecv.playEventAt((cast loader.loadCache("sfx/inter/temple_switch.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         this._level.fx.activateATSwitch(this, 10946356);
         this._level.fx.radiusATSwitch(super.get_headX(), super.get_headY(), 10946356);
+        var var20: Room;
         if (this._level == null) {
             var20 = null;
         } else {
+            var var21: LevelMap;
             if (this._level == null) {
                 var21 = null;
             } else {
@@ -244,9 +238,11 @@ class TrainingArmoryButton extends en.Interactive {
         }
         var droppedItems: Array<en.inter.ItemDrop> = new Array();
         for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 21201) : Array<en.inter.ItemDrop>)) {
+            var var64: Room;
             if (item._level == null) {
                 var64 = null;
             } else {
+                var var66: LevelMap;
                 if (item._level == null) {
                     var66 = null;
                 } else {
@@ -254,9 +250,11 @@ class TrainingArmoryButton extends en.Interactive {
                 }
                 var64 = var66.getRoomAt(item.cx, item.cy);
             }
+            var var31: Room;
             if (this._level == null) {
                 var31 = null;
             } else {
+                var var72: LevelMap;
                 if (this._level == null) {
                     var72 = null;
                 } else {
@@ -265,8 +263,10 @@ class TrainingArmoryButton extends en.Interactive {
                 var31 = var72.getRoomAt(this.cx, this.cy);
             }
             if (var64 == var31) {
+                var itemCd: tool.Cooldown;
                 itemCd = item.cd;
                 itemCd._setF(425721856, item.cd.baseFps, false);
+                var var105: Float;
                 var105 = item.cx + item.xr - (this.cx + this.xr);
                 if (Math.abs(var105) < 3.0) {
                     item.inArmory = false;

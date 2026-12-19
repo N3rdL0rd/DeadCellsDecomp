@@ -23,13 +23,6 @@ class QuadTree {
     }
 
     public function initBoundaries(boundary: tool.quadTree.QtRectangle, capacity: Int, minimumSquareSize: Int, _debugGraphic: h2d.Graphics): Void {
-        var var23: Int;
-        var var55: Int;
-        var var56: Int;
-        var var57: Int;
-        var var77: Float;
-        var var78: Float;
-        var var79: Float;
         this.boundary = boundary;
         var debug: Bool = false;
         var var39: Float = Math.random() * 100.0;
@@ -51,6 +44,10 @@ class QuadTree {
         }
         var var17: { var h: Float; var l: Float; var s: Float; } = cast { h: var39 / 100.0, s: var46, l: var13 };
         var var21: Float = var17.s;
+        var var23: Int;
+        var var55: Int;
+        var var56: Int;
+        var var57: Int;
         if (var21 == 0.0) {
             var23 = Math.round(var17.l * 255.0);
             var55 = var23;
@@ -62,6 +59,9 @@ class QuadTree {
             var var61: Float = var17.l * (1.0 - var17.s);
             var var66: Float = var17.l * (1.0 - var17.s * (var21 - var23));
             var var74: Float = var17.l * (1.0 - var17.s * (1.0 - (var21 - var23)));
+            var var77: Float;
+            var var78: Float;
+            var var79: Float;
             if (var23 != 0 && var23 != 6) {
                 switch (var23) {
                     case 1:

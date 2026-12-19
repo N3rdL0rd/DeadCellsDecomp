@@ -17,10 +17,6 @@ class DLCWindow extends h2d.Layers {
     public var hei: Int;
 
     public function new(screen: UIDlc, wid: Int, hei: Int, dlcId: tool.DLCId) {
-        var var88: CdInst;
-        var installedText: String;
-        var var17: Float;
-        var var64: h2d.col.IPoint;
         super(null);
         this.dlcId = dlcId;
         this.wid = wid;
@@ -57,6 +53,7 @@ class DLCWindow extends h2d.Layers {
                     inter.onMove = __anon_37691;
                     inter.onClick = __anon_37692;
                 } else {
+                    var var88: CdInst;
                     var88 = screenCd._getCdObject(var8);
                     if (var88 == null) {
                         throw 'cannot bind onComplete($var8): cooldown $var8 isn\'t running';
@@ -101,6 +98,7 @@ class DLCWindow extends h2d.Layers {
             case Purple:
                 var39 = tool.DLC.installMask & 16 != 0;
         }
+        var installedText: String;
         if (var39) {
             installedText = ((Lang.t.untranslated("{") : LocaleString).add(GetText.inlineL113(Lang.t, "Installé", null)) : LocaleString).add(Lang.t.untranslated("@AF}"));
         } else {
@@ -125,6 +123,8 @@ class DLCWindow extends h2d.Layers {
             line.smooth = zzSmooth0;
         }
         var var159: Int = wid - pixel(6.0);
+        var var17: Float;
+        var var64: h2d.col.IPoint;
         if (!line.destroyed && line.lib != null && line.groupName != null && line.frameData != null) {
             var lineFrameData: FrameData = line.frameData;
             line.rawTile.setPosition(lineFrameData.x, lineFrameData.y);

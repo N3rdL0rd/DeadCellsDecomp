@@ -23,7 +23,6 @@ class SlicePart extends Entity {
     public var isUnderSliceLine: ((Int, Int) -> Bool);
 
     public function new(lvl: pr.Level, x: Float, y: Float, e: Entity, inverted: Bool = false, depth: Null<Int>, sliceFunc: ((Int, Int) -> Bool)) {
-        var var48: Int;
         this.isUnderSliceLine = (y, x) -> true;
         this.inverted = false;
         this.baseSpr = e.spr;
@@ -44,6 +43,7 @@ class SlicePart extends Entity {
         this.radius = 3.5999999999999996;
         this.hei = this.radius * 2.0;
         this.inverted = inverted;
+        var var48: Int;
         if (depth != null) {
             var48 = cast(depth, Int);
         } else {
@@ -62,8 +62,8 @@ class SlicePart extends Entity {
     }
 
     public override function get_targetSprPosY(): Float {
-        var var8: Float;
         var var5: Float = this.cy + this.yr;
+        var var8: Float;
         if (this.inverted) {
             var8 = 0.0;
         } else {
@@ -73,19 +73,17 @@ class SlicePart extends Entity {
     }
 
     public override function initGfx(): Void {
-        var var14: LibGroup;
-        var sprFrameData: FrameData;
-        var s: hxsl.Shader;
-        var next2: hxsl.ShaderList;
         super.initGfx();
         super.initSprite(this.baseSpr.lib, this.baseSpr.groupName, this.baseSpr.pivot.centerFactorX, this.baseSpr.pivot.centerFactorY, this.baseDepth, null, null, null);
         var sprLib3: SpriteLib = this.spr.lib;
         var sprGroupName: String = this.spr.groupName;
+        var var14: LibGroup;
         if (sprGroupName == null) {
             var14 = sprLib3.currentGroup;
         } else {
             var14 = sprLib3.groups.get(sprGroupName);
         }
+        var sprFrameData: FrameData;
         if (var14 == null) {
             sprFrameData = null;
         } else {
@@ -120,7 +118,9 @@ class SlicePart extends Entity {
         if (this.baseSpr.shaders != null) {
             var var119: hxsl.ShaderList = this.baseSpr.shaders;
             while (var119 != null) {
+                var s: hxsl.Shader;
                 s = var119.s;
+                var next2: hxsl.ShaderList;
                 next2 = var119.next;
                 var119 = var119.next;
                 if (!Std.is(s, Outline)) {
@@ -165,39 +165,39 @@ class SlicePart extends Entity {
     }
 
     public override function postUpdate(): Void {
-        var var3: LevelMap;
-        var var30: LevelMap;
-        var cx2: Int;
-        var var32: Int;
-        var yr2: Float;
-        var var9: LevelMap;
-        var groundYr: Float;
-        var var19: Bool;
-        var var55: LevelMap;
-        var var57: Int;
-        var var58: Int;
         super.postUpdate();
+        var var19: Bool;
         if (this._level != null) {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {
                 var3 = this._level.map;
             }
             if (var3 != null) {
+                var var30: LevelMap;
                 if (this._level == null) {
                     var30 = null;
                 } else {
                     var30 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var32: Int;
                 var32 = this.cy + 1;
+                var var55: LevelMap;
+                var var57: Int;
+                var var58: Int;
                 if (cx2 < 0 || cx2 >= var30.wid || var32 < 0 || var32 >= var30.hei || var30.collisions[cx2 + var32 * var30.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var9: LevelMap;
                     if (this._level == null) {
                         var9 = null;
                     } else {
                         var9 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var19 = true;

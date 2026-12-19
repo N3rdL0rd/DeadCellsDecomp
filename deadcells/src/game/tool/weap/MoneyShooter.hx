@@ -56,15 +56,6 @@ class MoneyShooter extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var102: Float;
-        var var106: Float;
-        var var108: Int;
-        var pf: Platform;
-        var var115: Float;
-        var pivot2: SpritePivot;
-        var var50: LibGroup;
-        var var179: LibGroup;
-        var var55: FrameData;
         if (this.get_heroGold() < cast(this.get_minGold(), Int)) {
             return false;
         }
@@ -79,16 +70,21 @@ class MoneyShooter extends tool.Cooldown.Weapon {
         if (owner3.life > 0 && !owner3.destroyed) {
             var var92: Int = (var88 > 0.0 ? 1 : -1);
             var var100: Float = 0.5 + (owner3.dx + owner3.bdx + (var88 < 0.0 ? -var88 : var88)) * 5.0;
+            var var102: Float;
             if (owner3.get_pf() == null) {
                 var102 = 0.0;
             } else {
+                var var106: Float;
                 var106 = owner3.cx + owner3.xr;
+                var var108: Int;
                 if (var92 == -1) {
                     var108 = owner3.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = owner3.get_pf();
                     var108 = pf.left + pf.wid - 1 + 1;
                 }
+                var var115: Float;
                 var115 = var106 - var108;
                 var102 = (var115 < 0.0 ? -var115 : var115);
             }
@@ -125,6 +121,7 @@ class MoneyShooter extends tool.Cooldown.Weapon {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = bSpr.pivot;
                 pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                 pivot2.centerFactorY = bSpr.lib.defaultCenterY;
@@ -138,6 +135,7 @@ class MoneyShooter extends tool.Cooldown.Weapon {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
+            var var50: LibGroup;
             if (groupName2 == null) {
                 var50 = lib3.currentGroup;
             } else {
@@ -146,11 +144,13 @@ class MoneyShooter extends tool.Cooldown.Weapon {
             bSpr.group = var50;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
+            var var179: LibGroup;
             if (groupName3 == null) {
                 var179 = lib2.currentGroup;
             } else {
                 var179 = lib2.groups.get(groupName3);
             }
+            var var55: FrameData;
             if (var179 == null) {
                 var55 = null;
             } else {

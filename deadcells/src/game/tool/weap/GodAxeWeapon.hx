@@ -14,11 +14,6 @@ class GodAxeWeapon extends tool.Cooldown.Weapon {
     }
 
     public override function onOutOfAmmoTry(): Void {
-        var lAudio2: LevelAudio;
-        var loadCache2: hxd.res.Sound;
-        var owner4: en.Hero;
-        var owner3: en.Hero;
-        var propsDuration: Float;
         var owner2: en.Hero = this.owner;
         if (owner2.life <= 0 || owner2.destroyed) {
             return;
@@ -31,12 +26,17 @@ class GodAxeWeapon extends tool.Cooldown.Weapon {
                 e.cancelVelocities();
                 e.startMagnet(this.owner);
                 e.unlock();
+                var lAudio2: LevelAudio;
                 lAudio2 = this.owner._level.lAudio;
+                var loadCache2: hxd.res.Sound;
                 loadCache2 = (cast hxd.Res.get_loader().loadCache("sfx/inter/pick_spear.wav", hxd.res.Sound) : hxd.res.Sound);
+                var owner4: en.Hero;
                 owner4 = this.owner;
+                var owner3: en.Hero;
                 owner3 = this.owner;
                 lAudio2.playEventAt(loadCache2, (owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, null, null, null);
                 if (!recalled) {
+                    var propsDuration: Float;
                     propsDuration = cast(super.get_curSkillInf().props.duration, Float);
                     if (propsDuration > 0.0) {
                         this.owner.lookAt(e);
@@ -52,13 +52,13 @@ class GodAxeWeapon extends tool.Cooldown.Weapon {
     }
 
     public function recallDamage(snapped: Entity): Void {
-        var var20: Int;
         if (snapped.life <= 0 || snapped.destroyed) {
             return;
         }
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         a.overrideBaseDamage(this.itemInf.props.power);
         var owner2: en.Hero = this.owner;
+        var var20: Int;
         if (owner2 == null) {
             var20 = snapped.dir;
         } else {
@@ -72,7 +72,6 @@ class GodAxeWeapon extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var12: String;
         super.onExecute();
         super.consumeAmmo();
         var range: Float = (cast 11) * 0.66;
@@ -80,6 +79,7 @@ class GodAxeWeapon extends tool.Cooldown.Weapon {
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item3.kind;
+            var var12: String;
             switch (kind2) {
                 case Weapon(enumParam107):
                     var12 = enumParam107;

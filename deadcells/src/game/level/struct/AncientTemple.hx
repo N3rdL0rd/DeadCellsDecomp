@@ -16,8 +16,6 @@ class AncientTemple extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var var80: Null<Int>;
-        var r: RoomNode;
         var createNode2: RoomNode = super.createNode(null, "AncientEntrance", null, "start");
         var createNode3: RoomNode = super.createNode("AncientTempleSwitch", null, 49, "end");
         createNode3.set_parent(createNode2);
@@ -35,6 +33,7 @@ class AncientTemple extends level.LevelStruct {
         this.createExitBranch(cryptExit);
         this.createExitBranch(super.createExit("T_ClockTower", null, null, "eClock"));
         var userStory: tool.StoryManager = this.user.story;
+        var var80: Null<Int>;
         if (userStory.counters.exists("giantKilled")) {
             var80 = userStory.counters.get("giantKilled");
         } else {
@@ -44,6 +43,7 @@ class AncientTemple extends level.LevelStruct {
             var rng2: Rand = this.rng;
             var var86: Float = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var86;
+            var r: RoomNode;
             if (((Std.int(var86) & 1073741823) : Int) % 2 == 0) {
                 r = super.getId("eCrypt");
             } else {
@@ -96,7 +96,6 @@ class AncientTemple extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
-        var var18: ((Dynamic, Dynamic) -> Int);
         for (b in this.branches) {
             super.createTeleportAfter(super.getId(b), null);
         }
@@ -119,6 +118,7 @@ class AncientTemple extends level.LevelStruct {
             }
         }
         var targets: Array<RoomNode> = var43;
+        var var18: ((Dynamic, Dynamic) -> Int);
         if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
             var18 = null;
         } else {
@@ -133,12 +133,12 @@ class AncientTemple extends level.LevelStruct {
     }
 
     public override function buildEssentialLoreRooms(): Void {
-        var rng2: Rand;
-        var var24: Float;
-        var var18: Bool;
         for (r in (cast (cast (Data.loreRoom.all)) : Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }>)) {
+            var var18: Bool;
             if (r.room == "PortableDoorLore" && this.canGenerateThisLoreRoom(r)) {
+                var rng2: Rand;
                 rng2 = this.rng;
+                var var24: Float;
                 var24 = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var24;
                 var18 = ((Std.int(var24) & 1073741823) : Int) % 10007 / 10007.0 < 0.36;

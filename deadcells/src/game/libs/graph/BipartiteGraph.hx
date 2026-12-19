@@ -32,11 +32,6 @@ class BipartiteGraph {
     }
 
     public function maximumMatching(): Array<Dynamic> {
-        var adj2: Array<Array<Int>>;
-        var var17: Array<Int>;
-        var eU: Int;
-        var var139: Int;
-        var edge: Edge;
         var n2: Int = this.n;
         var var3: Array<Int> = ([] : Array<Int>);
         if (n2 > 0) {
@@ -63,7 +58,9 @@ class BipartiteGraph {
         this.pairV = var15;
         var n6: Int = this.n;
         for (u1 in 0...n6) {
+            var adj2: Array<Array<Int>>;
             adj2 = cast this.adj;
+            var var17: Array<Int>;
             var17 = ([] : Array<Int>);
             adj2[u1] = var17;
             this.pairU[u1] = libs.graph.BipartiteGraph.NIL;
@@ -74,6 +71,7 @@ class BipartiteGraph {
             this.pairV[v] = libs.graph.BipartiteGraph.NIL;
         }
         for (e in this.edges) {
+            var eU: Int;
             eU = e.u;
             this.adj[e.u].push(e.v);
         }
@@ -97,8 +95,10 @@ class BipartiteGraph {
             if (this.pairU[u] < 0) {
                 continue;
             }
+            var var139: Int;
             var139 = index;
             index++;
+            var edge: Edge;
             edge = new Edge(u, this.pairU[u]);
             result[var139] = edge;
         }
@@ -106,12 +106,6 @@ class BipartiteGraph {
     }
 
     public function minimumVertexCover(): Array<Array<Int>> {
-        var var25: Array<Int>;
-        var var34: Array<Int>;
-        var eU: Int;
-        var var181: Int;
-        var eU2: Int;
-        var eV: Int;
         var matches: Array<Edge> = cast this.maximumMatching();
         var n2: Int = this.n;
         var var4: Array<Array<Int>> = ([] : Array<Array<Int>>);
@@ -139,6 +133,7 @@ class BipartiteGraph {
         var coverU: Array<Dynamic> = var19;
         var n6: Int = this.n;
         for (u in 0...n6) {
+            var var25: Array<Int>;
             var25 = ([] : Array<Int>);
             adjU[u] = var25;
             matchU[u] = -1;
@@ -165,6 +160,7 @@ class BipartiteGraph {
         var coverV: Array<Dynamic> = var30;
         var m5: Int = this.m;
         for (v in 0...m5) {
+            var var34: Array<Int>;
             var34 = ([] : Array<Int>);
             adjV[v] = var34;
             matchV[v] = -1;
@@ -176,15 +172,19 @@ class BipartiteGraph {
         }
         for (e in this.edges) {
             if (matchU[e.u] == e.v) {
+                var eU: Int;
                 eU = e.u;
+                var var181: Int;
                 var181 = matchCount[eU];
                 matchCount[eU] = var181 + 1;
                 if (var181 == 0) {
                     continue;
                 }
             }
+            var eU2: Int;
             eU2 = e.u;
             adjU[e.u].push(e.v);
+            var eV: Int;
             eV = e.v;
             adjV[e.v].push(e.u);
         }
@@ -235,16 +235,6 @@ class BipartiteGraph {
     }
 
     public function bfs(): Bool {
-        var var37: Int;
-        var var6: Int;
-        var var65: Int;
-        var var81: Int;
-        var var86: Int;
-        var var96: Int;
-        var var100: Int;
-        var var18: Int;
-        var var107: Int;
-        var var121: Int;
         var queue: Array<Int> = new Array<Int>();
         var pairULength: Int = this.pairU.length;
         for (u in 0...pairULength) {
@@ -256,6 +246,7 @@ class BipartiteGraph {
                 }
                 queue.push(u);
             } else {
+                var var37: Int;
                 var37 = libs.graph.BipartiteGraph.INF;
                 if (u < 0) {
                     this._maxDist = var37;
@@ -275,11 +266,13 @@ class BipartiteGraph {
             var u1: Null<Int> = queue.shift();
             var var55: Int = cast(u1, Int);
             var var57: Int = libs.graph.BipartiteGraph.NIL;
+            var var6: Int;
             if (var55 < 0) {
                 var6 = this._maxDist;
             } else {
                 var6 = this._dist[var55];
             }
+            var var65: Int;
             if (var57 < 0) {
                 var65 = this._maxDist;
             } else {
@@ -289,20 +282,26 @@ class BipartiteGraph {
                 continue;
             }
             for (v in (cast this.adj[cast(u1, Int)] : Array<Int>)) {
+                var var81: Int;
                 var81 = this.pairV[v];
+                var var86: Int;
                 if (var81 < 0) {
                     var86 = this._maxDist;
                 } else {
                     var86 = this._dist[var81];
                 }
                 if (var86 == libs.graph.BipartiteGraph.INF) {
+                    var var96: Int;
                     var96 = this.pairV[v];
+                    var var100: Int;
                     var100 = cast(u1, Int);
+                    var var18: Int;
                     if (var100 < 0) {
                         var18 = this._maxDist;
                     } else {
                         var18 = this._dist[var100];
                     }
+                    var var107: Int;
                     var107 = var18 + 1;
                     if (var96 < 0) {
                         this._maxDist = var107;
@@ -314,6 +313,7 @@ class BipartiteGraph {
             }
         }
         var var119: Int = libs.graph.BipartiteGraph.NIL;
+        var var121: Int;
         if (var119 < 0) {
             var121 = this._maxDist;
         } else {
@@ -323,18 +323,18 @@ class BipartiteGraph {
     }
 
     public function dfs(u: Int): Bool {
-        var var21: Int;
-        var var25: Int;
-        var var31: Int;
         if (u < 0) {
             return true;
         }
         for (v in (cast this.adj[u] : Array<Int>)) {
+            var var21: Int;
             var21 = this.pairV[v];
+            var var25: Int;
             var25 = this._dist[var21];
             if (var25 < 0) {
                 var25 = this._maxDist;
             }
+            var var31: Int;
             var31 = this._dist[u];
             if (u < 0) {
                 var31 = this._maxDist;
@@ -358,17 +358,17 @@ class BipartiteGraph {
     }
 
     public function walk(list: Array<Int>, v: Int, adjL: Array<Array<Int>>, matchL: Array<Int>, coverL: Array<Dynamic>, matchR: Array<Int>, coverR: Array<Dynamic>): Void {
-        var adj: Array<Int>;
-        var next: Int;
-        var adjLength: Int;
-        var u: Int;
         if (!coverL[v] && matchL[v] < 0) {
             while (v >= 0) {
                 coverL[v] = true;
+                var adj: Array<Int>;
                 adj = adjL[v];
+                var next: Int;
                 next = -1;
+                var adjLength: Int;
                 adjLength = adj.length;
                 for (i in 0...adjLength) {
+                    var u: Int;
                     u = adj[i];
                     if (coverR[u]) {
                         continue;

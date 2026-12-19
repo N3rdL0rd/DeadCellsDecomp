@@ -28,9 +28,6 @@ class ZDoor extends en.Interactive {
     public var visited: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, destMap: LevelMap, linkId: Int, lockZDoor: Bool = false) {
-        var var13: LevelMap;
-        var var20: LevelMap;
-        var var24: Bool;
         this.backLayer = Const.DP_ROOM_WALLS;
         super(lvl, x, y);
         super.disableAllPhysics();
@@ -41,6 +38,7 @@ class ZDoor extends en.Interactive {
         this.activationPriority = 1.0;
         this.onScreenPadding = 200;
         super.setAffectS(31, 99999.0);
+        var var13: LevelMap;
         if (this._level == null) {
             var13 = null;
         } else {
@@ -48,7 +46,9 @@ class ZDoor extends en.Interactive {
         }
         var var34: Int = this.cx + 3;
         var cy2: Int = this.cy;
+        var var24: Bool;
         if (!(var34 < 0 || var34 >= var13.wid || cy2 < 0 || cy2 >= var13.hei || var13.collisions[var34 + cy2 * var13.wid] & 1 != 0)) {
+            var var20: LevelMap;
             if (this._level == null) {
                 var20 = null;
             } else {
@@ -118,11 +118,10 @@ class ZDoor extends en.Interactive {
 
     public function getClueIconId(forMap: Bool): String {
         var var4: Room;
-        var var6: LevelMap;
-        var var21: Int;
         if (this._level == null) {
             var4 = null;
         } else {
+            var var6: LevelMap;
             if (this._level == null) {
                 var6 = null;
             } else {
@@ -132,6 +131,7 @@ class ZDoor extends en.Interactive {
         }
         for (zl in var4.zLinks) {
             if (zl.id == this.linkId && zl.contentClue != null) {
+                var var21: Int;
                 var21 = Type.enumIndex(zl.contentClue);
                 switch (var21) {
                     case 0:
@@ -153,12 +153,6 @@ class ZDoor extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var id2: String;
-        var var66: Float;
-        var var70: Float;
-        var var76: Float;
-        var var81: Float;
-        var var90: tool.EntityLight;
         super.initGfx();
         if (Main.ME.options.backgroundDarkenerShow && Main.ME.options.backgroundDarkenerAlpha > 0.0) {
             this.backLayer = Const.DP_ROOM_BACK;
@@ -239,6 +233,7 @@ class ZDoor extends en.Interactive {
         }
         var glowColor: Null<Int> = this._level.lDisp.lmap.infos.props.zDoorColor;
         for (b in this._level.map.infos.specificSubBiome) {
+            var id2: String;
             id2 = (b : Data.Level_specificSubBiome).biome.id;
             if (id2 == this.destMap.forcedBiome) {
                 glowColor = b.zDoorColor;
@@ -254,6 +249,7 @@ class ZDoor extends en.Interactive {
             var var191: Float = var179 * 0.3;
             var var194: Float = var184 * 0.3;
             var var197: Float = var187 * 0.3;
+            var var66: Float;
             if (var190 < 0.0) {
                 var66 = 0.0;
             } else {
@@ -264,6 +260,7 @@ class ZDoor extends en.Interactive {
                 }
             }
             var var204: Int = Std.int(var66 * 255.0 + 0.499) << 24;
+            var var70: Float;
             if (var191 < 0.0) {
                 var70 = 0.0;
             } else {
@@ -274,6 +271,7 @@ class ZDoor extends en.Interactive {
                 }
             }
             var var209: Int = var204 | Std.int(var70 * 255.0 + 0.499) << 16;
+            var var76: Float;
             if (var194 < 0.0) {
                 var76 = 0.0;
             } else {
@@ -284,6 +282,7 @@ class ZDoor extends en.Interactive {
                 }
             }
             var var215: Int = var209 | Std.int(var76 * 255.0 + 0.499) << 8;
+            var var81: Float;
             if (var197 < 0.0) {
                 var81 = 0.0;
             } else {
@@ -303,6 +302,7 @@ class ZDoor extends en.Interactive {
             (cast this.spr.addShader(glow) : GlowKey);
         }
         var mapId: String = this._level.map.id;
+        var var90: tool.EntityLight;
         switch (mapId) {
             case "Castle":
                 var destMapForcedBiome3: String = this.destMap.forcedBiome;
@@ -379,155 +379,6 @@ class ZDoor extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var99: Float;
-        var var101: Float;
-        var cx2: Int;
-        var cx3: Float;
-        var xr2: Float;
-        var var106: Float;
-        var eCx: Int;
-        var eCx2: Float;
-        var eXr: Float;
-        var var110: Float;
-        var cy2: Int;
-        var cy3: Float;
-        var yr2: Float;
-        var var114: Float;
-        var hei2: Float;
-        var var116: Float;
-        var eCy: Int;
-        var eCy2: Float;
-        var eYr: Float;
-        var var120: Float;
-        var eHei: Float;
-        var var123: Float;
-        var var32: Bool;
-        var var31: LevelMap;
-        var eCx3: Int;
-        var eCy3: Int;
-        var wid2: Int;
-        var eCx4: Int;
-        var var147: Int;
-        var eCy4: Int;
-        var var157: Bool;
-        var cx4: Int;
-        var cx5: Float;
-        var xr3: Float;
-        var var166: Int;
-        var cy4: Int;
-        var cy5: Float;
-        var yr3: Float;
-        var var172: Float;
-        var hei3: Float;
-        var var179: Int;
-        var eCx5: Int;
-        var eCx6: Float;
-        var eXr2: Float;
-        var var188: Int;
-        var eCy5: Int;
-        var eCy6: Float;
-        var eYr2: Float;
-        var var194: Float;
-        var eHei2: Float;
-        var var201: Int;
-        var var202: Int;
-        var var42: Int;
-        var var43: Int;
-        var var44: Int;
-        var var204: LevelMap;
-        var wid3: Int;
-        var var223: Bool;
-        var wid5: Int;
-        var var35: LevelMap;
-        var var50: Bool;
-        var var290: LevelMap;
-        var var292: Int;
-        var wid6: Int;
-        var var295: Int;
-        var var52: Bool;
-        var var53: SpotFlags;
-        var var302: Int;
-        var var308: LevelMap;
-        var wid7: Int;
-        var var330: Bool;
-        var wid8: Int;
-        var var48: LevelMap;
-        var var54: Bool;
-        var var399: LevelMap;
-        var var401: Int;
-        var wid9: Int;
-        var var404: Int;
-        var var55: Bool;
-        var var409: SpotFlags;
-        var var413: Int;
-        var var418: Bool;
-        var var421: Int;
-        var var422: Int;
-        var var424: Int;
-        var var426: Int;
-        var var427: Bool;
-        var var428: Int;
-        var var429: Int;
-        var var430: Int;
-        var var431: Int;
-        var var433: Int;
-        var var437: Int;
-        var var59: Int;
-        var var60: Int;
-        var var438: Bool;
-        var var62: Int;
-        var var441: LevelMap;
-        var wid4: Int;
-        var var460: Bool;
-        var wid10: Int;
-        var var474: LevelMap;
-        var var68: Bool;
-        var var528: LevelMap;
-        var var530: Int;
-        var wid11: Int;
-        var var533: Int;
-        var var70: Bool;
-        var var538: SpotFlags;
-        var var542: Int;
-        var var548: Int;
-        var var554: Int;
-        var var557: LevelMap;
-        var wid12: Int;
-        var var579: Bool;
-        var wid13: Int;
-        var var593: LevelMap;
-        var var648: Bool;
-        var var650: LevelMap;
-        var var652: Int;
-        var wid14: Int;
-        var var655: Int;
-        var var658: Bool;
-        var var661: SpotFlags;
-        var var665: Int;
-        var var671: Int;
-        var var675: Int;
-        var var676: Int;
-        var var677: Int;
-        var var678: Int;
-        var var71: ((Int, Int) -> Bool);
-        var var682: Int;
-        var var683: Int;
-        var var685: Int;
-        var var687: Int;
-        var var688: Bool;
-        var var689: Int;
-        var var690: Int;
-        var var691: Int;
-        var var692: Int;
-        var var696: Int;
-        var var700: Int;
-        var var701: Int;
-        var var702: Int;
-        var var703: Bool;
-        var var706: Int;
-        var var710: Int;
-        var var716: Int;
-        var var720: Int;
         super.postUpdate();
         if (this.arrow != null) {
             var arrow2: HSprite = this.arrow;
@@ -543,48 +394,76 @@ class ZDoor extends en.Interactive {
             arrow4.rotation = 1.57;
             var close: Bool = false;
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+                var var99: Float;
                 if (e == null) {
                     var99 = 99999.0;
                 } else {
+                    var var101: Float;
                     if (e == null) {
                         var101 = 99999.0;
                     } else {
+                        var cx2: Int;
                         cx2 = this.cx;
+                        var cx3: Float;
                         cx3 = this.cx;
+                        var xr2: Float;
                         xr2 = this.xr;
+                        var var106: Float;
                         var106 = cx3 + this.xr;
+                        var eCx: Int;
                         eCx = e.cx;
+                        var eCx2: Float;
                         eCx2 = e.cx;
+                        var eXr: Float;
                         eXr = e.xr;
+                        var var110: Float;
                         var110 = var106 - (eCx2 + e.xr);
+                        var cy2: Int;
                         cy2 = this.cy;
+                        var cy3: Float;
                         cy3 = this.cy;
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var114: Float;
                         var114 = cy3 + this.yr;
+                        var hei2: Float;
                         hei2 = this.hei;
+                        var var116: Float;
                         var116 = var114 - 0.020833333333333332 * this.hei;
+                        var eCy: Int;
                         eCy = e.cy;
+                        var eCy2: Float;
                         eCy2 = e.cy;
+                        var eYr: Float;
                         eYr = e.yr;
+                        var var120: Float;
                         var120 = eCy2 + e.yr;
+                        var eHei: Float;
                         eHei = e.hei;
+                        var var123: Float;
                         var123 = var116 - (var120 - 0.020833333333333332 * e.hei);
                         var101 = var110 * var110 + var123 * var123;
                     }
                     var99 = Math.sqrt(var101);
                 }
+                var var157: Bool;
                 if (var99 <= 5.0) {
+                    var var32: Bool;
                     if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                         var32 = false;
                     } else {
+                        var var31: LevelMap;
                         if (this._level == null) {
                             var31 = null;
                         } else {
                             var31 = this._level.map;
                         }
+                        var eCx3: Int;
                         eCx3 = e.cx;
+                        var eCy3: Int;
                         eCy3 = e.cy;
                         if (eCx3 >= 0 && eCx3 < var31.wid && eCy3 >= 0 && eCy3 < var31.hei) {
+                            var wid2: Int;
                             wid2 = var31.wid;
                             var32 = var31.collisions[eCx3 + eCy3 * var31.wid] & 1 != 0;
                         } else {
@@ -592,49 +471,82 @@ class ZDoor extends en.Interactive {
                         }
                     }
                     if (var32) {
+                        var eCx4: Int;
                         eCx4 = e.cx;
+                        var var147: Int;
                         var147 = e.cx - 1;
+                        var eCy4: Int;
                         eCy4 = e.cy;
                         var157 = super.sightCheckCase(var147, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
                     } else {
+                        var cx4: Int;
                         cx4 = this.cx;
+                        var cx5: Float;
                         cx5 = this.cx;
+                        var xr3: Float;
                         xr3 = this.xr;
+                        var var166: Int;
                         var166 = Std.int((cx5 + this.xr) * 24.0 / 24.0);
+                        var cy4: Int;
                         cy4 = this.cy;
+                        var cy5: Float;
                         cy5 = this.cy;
+                        var yr3: Float;
                         yr3 = this.yr;
+                        var var172: Float;
                         var172 = (cy5 + this.yr) * 24.0;
+                        var hei3: Float;
                         hei3 = this.hei;
+                        var var179: Int;
                         var179 = Std.int((var172 - this.hei * 0.5) / 24.0);
+                        var eCx5: Int;
                         eCx5 = e.cx;
+                        var eCx6: Float;
                         eCx6 = e.cx;
+                        var eXr2: Float;
                         eXr2 = e.xr;
+                        var var188: Int;
                         var188 = Std.int((eCx6 + e.xr) * 24.0 / 24.0);
+                        var eCy5: Int;
                         eCy5 = e.cy;
+                        var eCy6: Float;
                         eCy6 = e.cy;
+                        var eYr2: Float;
                         eYr2 = e.yr;
+                        var var194: Float;
                         var194 = (eCy6 + e.yr) * 24.0;
+                        var eHei2: Float;
                         eHei2 = e.hei;
+                        var var201: Int;
                         var201 = Std.int((var194 - e.hei * 0.5) / 24.0);
                         if (null != null) {
+                            var var202: Int;
                             var202 = var166;
+                            var var42: Int;
                             var42 = var179;
+                            var var43: Int;
                             var43 = var188;
+                            var var44: Int;
                             var44 = var201;
+                            var var204: LevelMap;
                             if (this._level == null) {
                                 var204 = null;
                             } else {
                                 var204 = this._level.map;
                             }
+                            var var35: LevelMap;
+                            var var50: Bool;
                             if (var166 >= 0 && var166 < var204.wid && var179 >= 0 && var179 < var204.hei) {
+                                var var223: Bool;
                                 if (var166 >= 0 && var166 < var204.wid && var179 >= 0 && var179 < var204.hei) {
+                                    var wid3: Int;
                                     wid3 = var204.wid;
                                     var223 = var204.collisions[var166 + var179 * var204.wid] & 1 != 0;
                                 } else {
                                     var223 = true;
                                 }
                                 if (var223) {
+                                    var wid5: Int;
                                     wid5 = var204.wid;
                                     if (var204.collisions[var166 + var179 * var204.wid] & 4 == 0) {
                                         if (false) {
@@ -689,20 +601,27 @@ class ZDoor extends en.Interactive {
                                     var50 = false;
                                 }
                             }
+                            var var52: Bool;
                             if (!var50) {
+                                var var290: LevelMap;
                                 if (this._level == null) {
                                     var290 = null;
                                 } else {
                                     var290 = this._level.map;
                                 }
+                                var var292: Int;
                                 var292 = cast(null, Int);
+                                var wid6: Int;
                                 wid6 = var290.wid;
+                                var var295: Int;
                                 var295 = var166 + var179 * var290.wid;
                                 if (var295 >= var290.fastSpots.length) {
                                     var52 = false;
                                 } else {
+                                    var var53: SpotFlags;
                                     var53 = var290.fastSpots[var295];
                                     if (var53 != null) {
+                                        var var302: Int;
                                         if (var292 > 31) {
                                             var302 = var53.high;
                                         } else {
@@ -716,20 +635,27 @@ class ZDoor extends en.Interactive {
                             } else {
                                 var52 = true;
                             }
+                            var var418: Bool;
                             if (var52) {
+                                var var308: LevelMap;
                                 if (this._level == null) {
                                     var308 = null;
                                 } else {
                                     var308 = this._level.map;
                                 }
+                                var var48: LevelMap;
+                                var var54: Bool;
                                 if (var188 >= 0 && var188 < var308.wid && var201 >= 0 && var201 < var308.hei) {
+                                    var var330: Bool;
                                     if (var188 >= 0 && var188 < var308.wid && var201 >= 0 && var201 < var308.hei) {
+                                        var wid7: Int;
                                         wid7 = var308.wid;
                                         var330 = var308.collisions[var188 + var201 * var308.wid] & 1 != 0;
                                     } else {
                                         var330 = true;
                                     }
                                     if (var330) {
+                                        var wid8: Int;
                                         wid8 = var308.wid;
                                         if (var308.collisions[var188 + var201 * var308.wid] & 4 == 0) {
                                             if (false) {
@@ -784,20 +710,27 @@ class ZDoor extends en.Interactive {
                                         var54 = false;
                                     }
                                 }
+                                var var55: Bool;
                                 if (!var54) {
+                                    var var399: LevelMap;
                                     if (this._level == null) {
                                         var399 = null;
                                     } else {
                                         var399 = this._level.map;
                                     }
+                                    var var401: Int;
                                     var401 = cast(null, Int);
+                                    var wid9: Int;
                                     wid9 = var399.wid;
+                                    var var404: Int;
                                     var404 = var188 + var201 * var399.wid;
                                     if (var404 >= var399.fastSpots.length) {
                                         var55 = false;
                                     } else {
+                                        var var409: SpotFlags;
                                         var409 = var399.fastSpots[var404];
                                         if (var409 != null) {
+                                            var var413: Int;
                                             if (var401 > 31) {
                                                 var413 = var409.high;
                                             } else {
@@ -818,10 +751,15 @@ class ZDoor extends en.Interactive {
                             if (var418) {
                                 var157 = false;
                             } else {
+                                var var421: Int;
                                 var421 = var201 - var179;
+                                var var422: Int;
                                 var422 = var188 - var166;
+                                var var424: Int;
                                 var424 = (var421 < 0 ? -var421 : var421);
+                                var var426: Int;
                                 var426 = (var422 < 0 ? -var422 : var422);
+                                var var427: Bool;
                                 var427 = var424 > var426;
                                 if (var424 > var426) {
                                     var202 = var179;
@@ -830,36 +768,52 @@ class ZDoor extends en.Interactive {
                                     var44 = var188;
                                 }
                                 if (var43 < var202) {
+                                    var var428: Int;
                                     var428 = var202;
                                     var202 = var43;
                                     var43 = var428;
+                                    var var429: Int;
                                     var429 = var42;
                                     var42 = var44;
                                     var44 = var429;
                                 }
+                                var var430: Int;
                                 var430 = var43 - var202;
+                                var var431: Int;
                                 var431 = var44 - var42;
+                                var var433: Int;
                                 var433 = Math.floor((var44 - var42 < 0 ? -var431 : var431));
+                                var var437: Int;
                                 var437 = Math.floor(var430 / 2.0);
+                                var var59: Int;
                                 var59 = var42;
+                                var var60: Int;
                                 var60 = (var42 < var44 ? 1 : -1);
+                                var var438: Bool;
                                 var438 = true;
                                 if (var427) {
+                                    var var62: Int;
                                     var62 = var43 + 1;
                                     for (var439 in var202...var62) {
+                                        var var441: LevelMap;
                                         if (this._level == null) {
                                             var441 = null;
                                         } else {
                                             var441 = this._level.map;
                                         }
+                                        var var474: LevelMap;
+                                        var var68: Bool;
                                         if (var59 >= 0 && var59 < var441.wid && var439 >= 0 && var439 < var441.hei) {
+                                            var var460: Bool;
                                             if (var59 >= 0 && var59 < var441.wid && var439 >= 0 && var439 < var441.hei) {
+                                                var wid4: Int;
                                                 wid4 = var441.wid;
                                                 var460 = var441.collisions[var59 + var439 * var441.wid] & 1 != 0;
                                             } else {
                                                 var460 = true;
                                             }
                                             if (var460) {
+                                                var wid10: Int;
                                                 wid10 = var441.wid;
                                                 if (var441.collisions[var59 + var439 * var441.wid] & 4 == 0) {
                                                     if (false) {
@@ -914,20 +868,27 @@ class ZDoor extends en.Interactive {
                                                 var68 = false;
                                             }
                                         }
+                                        var var70: Bool;
                                         if (!var68) {
+                                            var var528: LevelMap;
                                             if (this._level == null) {
                                                 var528 = null;
                                             } else {
                                                 var528 = this._level.map;
                                             }
+                                            var var530: Int;
                                             var530 = cast(null, Int);
+                                            var wid11: Int;
                                             wid11 = var528.wid;
+                                            var var533: Int;
                                             var533 = var59 + var439 * var528.wid;
                                             if (var533 >= var528.fastSpots.length) {
                                                 var70 = false;
                                             } else {
+                                                var var538: SpotFlags;
                                                 var538 = var528.fastSpots[var533];
                                                 if (var538 != null) {
+                                                    var var542: Int;
                                                     if (var530 > 31) {
                                                         var542 = var538.high;
                                                     } else {
@@ -945,6 +906,7 @@ class ZDoor extends en.Interactive {
                                             var438 = false;
                                             break;
                                         }
+                                        var var548: Int;
                                         var548 = var437 - var433;
                                         var437 = var548;
                                         if (var548 < 0) {
@@ -953,21 +915,28 @@ class ZDoor extends en.Interactive {
                                         }
                                     }
                                 } else {
+                                    var var554: Int;
                                     var554 = var43 + 1;
                                     for (var555 in var202...var554) {
+                                        var var557: LevelMap;
                                         if (this._level == null) {
                                             var557 = null;
                                         } else {
                                             var557 = this._level.map;
                                         }
+                                        var var593: LevelMap;
+                                        var var648: Bool;
                                         if (var555 >= 0 && var555 < var557.wid && var59 >= 0 && var59 < var557.hei) {
+                                            var var579: Bool;
                                             if (var555 >= 0 && var555 < var557.wid && var59 >= 0 && var59 < var557.hei) {
+                                                var wid12: Int;
                                                 wid12 = var557.wid;
                                                 var579 = var557.collisions[var555 + var59 * var557.wid] & 1 != 0;
                                             } else {
                                                 var579 = true;
                                             }
                                             if (var579) {
+                                                var wid13: Int;
                                                 wid13 = var557.wid;
                                                 if (var557.collisions[var555 + var59 * var557.wid] & 4 == 0) {
                                                     if (false) {
@@ -1022,20 +991,27 @@ class ZDoor extends en.Interactive {
                                                 var648 = false;
                                             }
                                         }
+                                        var var658: Bool;
                                         if (!var648) {
+                                            var var650: LevelMap;
                                             if (this._level == null) {
                                                 var650 = null;
                                             } else {
                                                 var650 = this._level.map;
                                             }
+                                            var var652: Int;
                                             var652 = cast(null, Int);
+                                            var wid14: Int;
                                             wid14 = var650.wid;
+                                            var var655: Int;
                                             var655 = var555 + var59 * var650.wid;
                                             if (var655 >= var650.fastSpots.length) {
                                                 var658 = false;
                                             } else {
+                                                var var661: SpotFlags;
                                                 var661 = var650.fastSpots[var655];
                                                 if (var661 != null) {
+                                                    var var665: Int;
                                                     if (var652 > 31) {
                                                         var665 = var661.high;
                                                     } else {
@@ -1053,6 +1029,7 @@ class ZDoor extends en.Interactive {
                                             var438 = false;
                                             break;
                                         }
+                                        var var671: Int;
                                         var671 = var437 - var433;
                                         var437 = var671;
                                         if (var671 < 0) {
@@ -1064,20 +1041,30 @@ class ZDoor extends en.Interactive {
                                 var157 = var438;
                             }
                         } else {
+                            var var675: Int;
                             var675 = var166;
+                            var var676: Int;
                             var676 = var179;
+                            var var677: Int;
                             var677 = var188;
+                            var var678: Int;
                             var678 = var201;
+                            var var71: ((Int, Int) -> Bool);
                             if (false) {
                                 var71 = this.isPositionEmptyWithoutOneWay;
                             } else {
                                 var71 = this.isPositionEmpty;
                             }
                             if (var71(var166, var179) && var71(var188, var201)) {
+                                var var682: Int;
                                 var682 = var201 - var179;
+                                var var683: Int;
                                 var683 = var188 - var166;
+                                var var685: Int;
                                 var685 = (var682 < 0 ? -var682 : var682);
+                                var var687: Int;
                                 var687 = (var683 < 0 ? -var683 : var683);
+                                var var688: Bool;
                                 var688 = var685 > var687;
                                 if (var685 > var687) {
                                     var675 = var179;
@@ -1086,27 +1073,38 @@ class ZDoor extends en.Interactive {
                                     var678 = var188;
                                 }
                                 if (var677 < var675) {
+                                    var var689: Int;
                                     var689 = var675;
                                     var675 = var677;
                                     var677 = var689;
+                                    var var690: Int;
                                     var690 = var676;
                                     var676 = var678;
                                     var678 = var690;
                                 }
+                                var var691: Int;
                                 var691 = var677 - var675;
+                                var var692: Int;
                                 var692 = var678 - var676;
+                                var var696: Int;
                                 var696 = Math.floor((var678 - var676 < 0 ? -var692 : var692));
+                                var var700: Int;
                                 var700 = Math.floor(var691 / 2.0);
+                                var var701: Int;
                                 var701 = var676;
+                                var var702: Int;
                                 var702 = (var676 < var678 ? 1 : -1);
+                                var var703: Bool;
                                 var703 = true;
                                 if (var688) {
+                                    var var706: Int;
                                     var706 = var677 + 1;
                                     for (var707 in var675...var706) {
                                         if (!var71(var701, var707)) {
                                             var703 = false;
                                             break;
                                         }
+                                        var var710: Int;
                                         var710 = var700 - var696;
                                         var700 = var710;
                                         if (var710 < 0) {
@@ -1115,12 +1113,14 @@ class ZDoor extends en.Interactive {
                                         }
                                     }
                                 } else {
+                                    var var716: Int;
                                     var716 = var677 + 1;
                                     for (var717 in var675...var716) {
                                         if (!var71(var717, var701)) {
                                             var703 = false;
                                             break;
                                         }
+                                        var var720: Int;
                                         var720 = var700 - var696;
                                         var700 = var720;
                                         if (var720 < 0) {
@@ -1166,39 +1166,39 @@ class ZDoor extends en.Interactive {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var var37: LevelMap;
-        var var40: LevelMap;
-        var byCx: Int;
-        var var42: Int;
-        var byYr: Float;
-        var var14: LevelMap;
-        var groundYr: Float;
         var var24: Bool;
-        var var66: LevelMap;
-        var var68: Int;
-        var var69: Int;
         if (!this.lockZDoor && (!this._level.game.isBossRush() || this._level.map.id == "BossRushHUB" || !this._level.game.bossRush.hasBossRemaining(null)) && super.canBeActivated(by)) {
             if (by._level != null) {
+                var var37: LevelMap;
                 if (by._level == null) {
                     var37 = null;
                 } else {
                     var37 = by._level.map;
                 }
                 if (var37 != null) {
+                    var var40: LevelMap;
                     if (by._level == null) {
                         var40 = null;
                     } else {
                         var40 = by._level.map;
                     }
+                    var byCx: Int;
                     byCx = by.cx;
+                    var var42: Int;
                     var42 = by.cy + 1;
+                    var var66: LevelMap;
+                    var var68: Int;
+                    var var69: Int;
                     if (byCx < 0 || byCx >= var40.wid || var42 < 0 || var42 >= var40.hei || var40.collisions[byCx + var42 * var40.wid] & 1 != 0) {
+                        var byYr: Float;
                         byYr = by.yr;
+                        var var14: LevelMap;
                         if (by._level == null) {
                             var14 = null;
                         } else {
                             var14 = by._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var14.getGroundYr(by.cx, by.cy, by.xr, by.yr);
                         if (byYr >= groundYr && by.dy == 0.0) {
                             var24 = true;

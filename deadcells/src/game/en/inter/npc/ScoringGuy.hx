@@ -39,10 +39,6 @@ class ScoringGuy extends en.inter.Npc {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var20: Float;
         super.onActivate(by, lp);
         var random2: Int = Std.random(2);
         var var28: String = switch (random2) {
@@ -53,9 +49,13 @@ class ScoringGuy extends en.inter.Npc {
         if (this.life > 0 && !this.destroyed) {
             super.say(var28, null, null, null);
             if (this.lastSay != null) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
+                var var20: Float;
                 if (get2 == null) {
                     var20 = 0.0;
                 } else {

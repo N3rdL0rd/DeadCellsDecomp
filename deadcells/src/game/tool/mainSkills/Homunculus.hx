@@ -29,10 +29,6 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
 
     public override function prepare(): Bool {
         var var35: Bool;
-        var var15: Null<Int>;
-        var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var var20: Bool;
-        var var90: Bool;
         if (this.hero._level != null) {
             var hero2: en.Hero = this.hero;
             var35 = hero2.life > 0 && !hero2.destroyed;
@@ -45,9 +41,13 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
             if (this.hero.controlsLocked() && !this.hero.weaponsManager.tryToCancelCharge(false)) {
                 return false;
             }
+            var var90: Bool;
             if (this.hero.curseCounter > 0) {
+                var var15: Null<Int>;
                 var15 = 0;
+                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                 infosFlagsProps = this.hero._level.map.infos.flagsProps;
+                var var20: Bool;
                 if (null != null) {
                     var20 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
                 } else {
@@ -95,9 +95,8 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function onEnd(): Void {
-        var e: en.Homunculus;
-        var var16: User;
         super.onEnd();
+        var e: en.Homunculus;
         var e: en.Homunculus = null;
         for (e_it in (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>)) {
             e = e_it;
@@ -107,6 +106,7 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
         this.hero.clearFocus();
         this.hero.onInvisibilityBreakingAction();
         var hero2: en.Hero = this.hero;
+        var var16: User;
         if (hero2._level == null) {
             var16 = null;
         } else {
@@ -126,8 +126,8 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function onReady(): Void {
-        var var22: Bool;
         super.onReady();
+        var var22: Bool;
         if (this.hero._level != null) {
             var hero2: en.Hero = this.hero;
             var22 = hero2.life > 0 && !hero2.destroyed;
@@ -146,23 +146,10 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function isUsingInputs(): Bool {
-        var var28: Bool;
-        var parent2: tool.Controller;
-        var var51: Int;
-        var var74: Int;
-        var var82: Bool;
-        var var86: Int;
-        var var24: Bool;
-        var var98: Int;
-        var parent3: tool.Controller;
-        var var131: Int;
-        var var165: Bool;
-        var var169: Int;
-        var var179: Bool;
-        var var183: Int;
         if (!super.isEnabled()) {
             return false;
         }
+        var var28: Bool;
         if (this.hero._level != null) {
             var hero2: en.Hero = this.hero;
             var28 = hero2.life > 0 && !hero2.destroyed;
@@ -172,6 +159,8 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
         if (var28 && (this.hero._level.entitiesByClass.get(17969) : Array<Dynamic>).length > 0) {
             var homunc: en.Homunculus = (this.hero._level.entitiesByClass.get(17969) : Array<Dynamic>)[0];
             var homuncController: tool.Controller.ControllerAccess = homunc.controller;
+            var parent2: tool.Controller;
+            var var51: Int;
             if (!homuncController.manualLock && !homuncController.parent.isLocked && (homuncController.parent.exclusiveId == null || homuncController.parent.exclusiveId == homuncController.id) && !(Sys.time() < homuncController.parent.suspendTimer)) {
                 parent2 = homuncController.parent;
                 var51 = parent2.get_bindings().padA[28];
@@ -180,13 +169,17 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
             }
             var padIsPressed2: Bool = parent2.padIsPressed(var51);
             if (!padIsPressed2 && !parent2.padIsPressed(parent2.get_bindings().padB[28]) && !parent2.padIsPressed(parent2.get_bindings().padC[28])) {
+                var var74: Int;
                 var74 = parent2.get_bindings().primary[28];
+                var var82: Bool;
                 if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var74 >= 0) {
                     var82 = hxd.Key.isPressed(var74);
                 } else {
                     var82 = false;
                 }
+                var var24: Bool;
                 if (!var82) {
+                    var var86: Int;
                     var86 = parent2.get_bindings().secondary[28];
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var86 >= 0) {
                         var24 = hxd.Key.isPressed(var86);
@@ -196,6 +189,7 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
                 } else {
                     var24 = true;
                 }
+                var var98: Int;
                 if (!var24) {
                     var98 = parent2.get_bindings().third[28];
                 } else {
@@ -209,6 +203,8 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
             return true;
         }
         var heroController: tool.Controller.ControllerAccess = this.hero.controller;
+        var parent3: tool.Controller;
+        var var131: Int;
         if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
             parent3 = heroController.parent;
             var131 = parent3.get_bindings().padA[28];
@@ -218,12 +214,15 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
         var padIsPressed3: Bool = parent3.padIsPressed(var131);
         if (!padIsPressed3 && !parent3.padIsPressed(parent3.get_bindings().padB[28]) && !parent3.padIsPressed(parent3.get_bindings().padC[28])) {
             var var155: Int = parent3.get_bindings().primary[28];
+            var var165: Bool;
             if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var155 >= 0) {
                 var165 = hxd.Key.isPressed(var155);
             } else {
                 var165 = false;
             }
+            var var179: Bool;
             if (!var165) {
+                var var169: Int;
                 var169 = parent3.get_bindings().secondary[28];
                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var169 >= 0) {
                     var179 = hxd.Key.isPressed(var169);
@@ -233,6 +232,7 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
             } else {
                 var179 = true;
             }
+            var var183: Int;
             if (!var179) {
                 var183 = parent3.get_bindings().third[28];
             } else {

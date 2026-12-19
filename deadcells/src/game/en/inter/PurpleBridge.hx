@@ -24,26 +24,20 @@ class PurpleBridge extends en.Interactive {
     public var chainEndPoint: tool.CPoint;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        var var16: User;
-        var var18: Null<Int>;
-        var var24: Room;
-        var var25: LevelMap;
-        var var44: Room;
-        var var46: LevelMap;
-        var var54: Room;
-        var var56: LevelMap;
         super(lvl, x, y);
         super.setPosCase(x, y, cast 0, null);
         this.collisionMode = CollisionMode.None;
         this.hasGravity = false;
         this.onScreenPadding = 480;
         this.triggerability = Triggerability.Always;
+        var var16: User;
         if (this._level == null) {
             var16 = null;
         } else {
             var16 = this._level.game.user;
         }
         var story2: tool.StoryManager = var16.story;
+        var var18: Null<Int>;
         if (story2.counters.exists("activatedGardenBridge")) {
             var18 = story2.counters.get("activatedGardenBridge");
         } else {
@@ -52,9 +46,11 @@ class PurpleBridge extends en.Interactive {
         this.isBridgeUp = var18 != 1;
         this.detectGap();
         this.setBridgeCollisions();
+        var var24: Room;
         if (this._level == null) {
             var24 = null;
         } else {
+            var var25: LevelMap;
             if (this._level == null) {
                 var25 = null;
             } else {
@@ -64,9 +60,11 @@ class PurpleBridge extends en.Interactive {
         }
         var leverMarker: Marker = var24.getMarker("CustomSpot", "bridgeLever", false);
         var var43: pr.Level = this._level;
+        var var44: Room;
         if (this._level == null) {
             var44 = null;
         } else {
+            var var46: LevelMap;
             if (this._level == null) {
                 var46 = null;
             } else {
@@ -75,9 +73,11 @@ class PurpleBridge extends en.Interactive {
             var44 = var46.getRoomAt(this.cx, this.cy);
         }
         var var52: Int = var44.x + leverMarker.cx;
+        var var54: Room;
         if (this._level == null) {
             var54 = null;
         } else {
+            var var56: LevelMap;
             if (this._level == null) {
                 var56 = null;
             } else {
@@ -89,16 +89,12 @@ class PurpleBridge extends en.Interactive {
     }
 
     public override function init(): Void {
-        var var3: Room;
-        var var5: LevelMap;
-        var var28: Room;
-        var var30: LevelMap;
-        var var35: Room;
-        var var37: LevelMap;
         super.init();
+        var var3: Room;
         if (this._level == null) {
             var3 = null;
         } else {
+            var var5: LevelMap;
             if (this._level == null) {
                 var5 = null;
             } else {
@@ -107,9 +103,11 @@ class PurpleBridge extends en.Interactive {
             var3 = var5.getRoomAt(this.cx, this.cy);
         }
         var chainEndPointMarker: Marker = var3.getMarker("CustomSpot", "chainEndPoint", false);
+        var var28: Room;
         if (this._level == null) {
             var28 = null;
         } else {
+            var var30: LevelMap;
             if (this._level == null) {
                 var30 = null;
             } else {
@@ -118,9 +116,11 @@ class PurpleBridge extends en.Interactive {
             var28 = var30.getRoomAt(this.cx, this.cy);
         }
         var var6: Int = var28.x + chainEndPointMarker.cx;
+        var var35: Room;
         if (this._level == null) {
             var35 = null;
         } else {
+            var var37: LevelMap;
             if (this._level == null) {
                 var37 = null;
             } else {
@@ -141,12 +141,6 @@ class PurpleBridge extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var22: h2d.col.IPoint;
-        var var155: h2d.col.IPoint;
-        var var256: h2d.col.IPoint;
-        var var362: h2d.col.IPoint;
-        var var445: Float;
-        var sprPivot: SpritePivot;
         super.initGfx();
         this.bridgeSpr = new HSprite(this._level.slib, "pontLevisTile", 0, null);
         var bridgeSprPivot: SpritePivot = this.bridgeSpr.pivot;
@@ -156,6 +150,7 @@ class PurpleBridge extends en.Interactive {
         bridgeSprPivot.isUndefined = false;
         this._level.scroller.addChildAt(this.bridgeSpr, Const.DP_FOREGROUND_BG);
         var bridgeSpr2: HSprite = this.bridgeSpr;
+        var var22: h2d.col.IPoint;
         if (!bridgeSpr2.destroyed && bridgeSpr2.lib != null && bridgeSpr2.groupName != null && bridgeSpr2.frameData != null) {
             var frameData2: FrameData = bridgeSpr2.frameData;
             bridgeSpr2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -198,6 +193,7 @@ class PurpleBridge extends en.Interactive {
         endBridgePivot.usingFactor = true;
         endBridgePivot.isUndefined = false;
         var var136: Float = (this.gapLength + 0.5) * 24.0;
+        var var155: h2d.col.IPoint;
         if (!endBridge.destroyed && endBridge.lib != null && endBridge.groupName != null && endBridge.frameData != null) {
             var endBridgeFrameData: FrameData = endBridge.frameData;
             endBridge.rawTile.setPosition(endBridgeFrameData.x, endBridgeFrameData.y);
@@ -246,6 +242,7 @@ class PurpleBridge extends en.Interactive {
             middleBridgePivot.isUndefined = false;
             middleBridge.posChanged = true;
             middleBridge.x = -offsetX;
+            var var256: h2d.col.IPoint;
             if (!middleBridge.destroyed && middleBridge.lib != null && middleBridge.groupName != null && middleBridge.frameData != null) {
                 var middleBridgeFrameData: FrameData = middleBridge.frameData;
                 middleBridge.rawTile.setPosition(middleBridgeFrameData.x, middleBridgeFrameData.y);
@@ -288,6 +285,7 @@ class PurpleBridge extends en.Interactive {
         var var331: Float = this.cx + this.xr;
         var var339: Float = this.cy + this.yr;
         var bridgeSpr4: HSprite = this.bridgeSpr;
+        var var362: h2d.col.IPoint;
         if (!bridgeSpr4.destroyed && bridgeSpr4.lib != null && bridgeSpr4.groupName != null && bridgeSpr4.frameData != null) {
             var frameData3: FrameData = bridgeSpr4.frameData;
             bridgeSpr4.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -331,6 +329,7 @@ class PurpleBridge extends en.Interactive {
         bridgeSpr5.scaleX = -this.dir;
         var bridgeSpr6: HSprite = this.bridgeSpr;
         bridgeSpr6.posChanged = true;
+        var var445: Float;
         if (this.isBridgeUp) {
             var445 = Math.PI / 2.0;
         } else {
@@ -345,6 +344,7 @@ class PurpleBridge extends en.Interactive {
         this.mechaSpr.push(new HSprite(this._level.slib, "pontLevisMechanismeZ_E_front", 0, null));
         for (spr in this.mechaSpr) {
             this._level.scroller.addChildAt(spr, Const.DP_FOREGROUND);
+            var sprPivot: SpritePivot;
             sprPivot = spr.pivot;
             sprPivot.centerFactorX = 0.5;
             sprPivot.centerFactorY = 0.5;
@@ -375,14 +375,14 @@ class PurpleBridge extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var cd2: tool.Cooldown;
-        var var7: Bool;
-        var var39: Bool;
         super.postUpdate();
         if (this.chain != null) {
             this.chain.tense();
+            var var39: Bool;
             if (this.cd.fastCheck.exists(1140850688)) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var var7: Bool;
                 if (cd2.fastCheck.exists(1142947840)) {
                     var7 = true;
                 } else {
@@ -467,36 +467,36 @@ class PurpleBridge extends en.Interactive {
     }
 
     public function setBridgeCollisions(): Void {
-        var var6: LevelMap;
-        var cx2: Int;
-        var var14: Int;
-        var var10: ColType;
-        var var16: LevelMap;
-        var var22: Int;
-        var var25: Int;
-        var var27: ColType;
         var gapLength2: Int = this.gapLength;
         for (i in 0...gapLength2) {
+            var var6: LevelMap;
             if (this._level == null) {
                 var6 = null;
             } else {
                 var6 = this._level.map;
             }
+            var cx2: Int;
             cx2 = this.cx;
+            var var14: Int;
             var14 = this.cy - i;
+            var var10: ColType;
             if (this.isBridgeUp) {
                 var10 = ColType.Invisible;
             } else {
                 var10 = ColType.Empty;
             }
             var6.setCell(cx2, var14, var10);
+            var var16: LevelMap;
             if (this._level == null) {
                 var16 = null;
             } else {
                 var16 = this._level.map;
             }
+            var var22: Int;
             var22 = this.cx + (i + 1) * this.dir;
+            var var25: Int;
             var25 = this.cy + 1;
+            var var27: ColType;
             if (this.isBridgeUp) {
                 var27 = ColType.Empty;
             } else {
@@ -509,39 +509,39 @@ class PurpleBridge extends en.Interactive {
     }
 
     public override function onDistantTrigger(trigger: en.Interactive, by: Entity): Void {
-        var var13: Float;
-        var var39: Float;
-        var rotFactor: Float;
-        var tw2: Tweenie;
-        var var19: (Void -> Dynamic);
-        var var20: (Void -> Float);
-        var var21: ((Dynamic) -> Void);
-        var var22: ((Float) -> Void);
-        var _tween: Tween;
         var isBridgeUp2: Bool = this.isBridgeUp;
         this.isBridgeUp = !isBridgeUp2;
         this.setBridgeCollisions();
         var i: Int = 1;
         for (spr in this.mechaSpr) {
+            var var13: Float;
             var13 = 5 + i;
+            var var39: Float;
             if (i % 2 == 0) {
                 var39 = -Math.PI / 2.0;
             } else {
                 var39 = Math.PI / 2.0;
             }
+            var rotFactor: Float;
             rotFactor = var13 * var39 * (this.isBridgeUp ? -1.0 : 1.0);
+            var tw2: Tweenie;
             tw2 = this.tw;
+            var var19: (Void -> Dynamic);
             var19 = () -> spr.rotation;
+            var var20: (Void -> Float);
             if (var19 == null) {
                 var20 = null;
             } else {
                 var20 = () -> cast(var19(), Float);
             }
+            var var21: ((Dynamic) -> Void);
             var21 = function(_setV: Dynamic) {
         spr.posChanged = true;
         spr.rotation = cast(_setV, Float);
     };
+            var var22: ((Float) -> Void);
             var22 = var21;
+            var _tween: Tween;
             _tween = tw2.create_(var20, var22, null, spr.rotation + rotFactor, TType.TBurnOut, 3000.0);
             i++;
         }

@@ -484,10 +484,6 @@ class ReplaceItemWithDual extends Process {
     }
 
     public function onValidate(): Void {
-        var offDesc: NewItemDesc;
-        var var38: Bool;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var ioffKind: tool.InventItemKind;
         var var19: String = "";
         var var143: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         var var154: Bool;
@@ -509,11 +505,13 @@ class ReplaceItemWithDual extends Process {
             var i: tool.InventItem = pr.Game.ME.hero.dropAndUpdateItem(this.curDesc.ii);
             (new en.inter.ItemDrop(this.source._level, pr.Game.ME.hero.cx, pr.Game.ME.hero.cy, i, false, false)).init();
         }
+        var offDesc: NewItemDesc;
         if (this.curDesc == this.riDesc) {
             offDesc = this.liDesc;
         } else {
             offDesc = this.riDesc;
         }
+        var var38: Bool;
         if (offDesc.ii != null) {
             var offDescIi: tool.InventItem = offDesc.ii;
             var var119: Int = -1;
@@ -533,7 +531,9 @@ class ReplaceItemWithDual extends Process {
             var ioff: tool.InventItem = pr.Game.ME.hero.dropAndUpdateItem(offDesc.ii);
             if (ioff != null) {
                 if (ioff._itemData == null) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
+                    var ioffKind: tool.InventItemKind;
                     ioffKind = ioff.kind;
                     switch (ioffKind) {
                         case Weapon(enumParam244):
@@ -663,10 +663,6 @@ class ReplaceItemWithDual extends Process {
     }
 
     public function onSwap(): Void {
-        var var25: (Void -> Float);
-        var var27: ((Float) -> Void);
-        var var102: (Void -> Float);
-        var var104: ((Float) -> Void);
         var var19: String = "";
         var itemLeft: tool.InventItem;
         var itemRight: tool.InventItem;
@@ -685,6 +681,7 @@ class ReplaceItemWithDual extends Process {
         this.riDesc = t;
         var tw2: Tweenie = this.tw;
         var var24: (Void -> Dynamic) = () -> this.liDesc.x;
+        var var25: (Void -> Float);
         if (var24 == null) {
             var25 = null;
         } else {
@@ -695,10 +692,12 @@ class ReplaceItemWithDual extends Process {
         arg0LiDesc.posChanged = true;
         arg0LiDesc.x = cast(_setV, Float);
     };
+        var var27: ((Float) -> Void);
         var27 = var26;
         var _tween: Tween = Tweenie.inlineL357(tw2, var25, var27, null, xLeft, 200.0);
         var tw3: Tweenie = this.tw;
         var var101: (Void -> Dynamic) = () -> this.riDesc.x;
+        var var102: (Void -> Float);
         if (var101 == null) {
             var102 = null;
         } else {
@@ -709,6 +708,7 @@ class ReplaceItemWithDual extends Process {
         arg0RiDesc.posChanged = true;
         arg0RiDesc.x = cast(_setV, Float);
     };
+        var var104: ((Float) -> Void);
         var104 = var103;
         _tween = Tweenie.inlineL357(tw3, var102, var104, null, xRight, 200.0);
         var item3: tool.InventItem = this.item;
@@ -840,23 +840,14 @@ class ReplaceItemWithDual extends Process {
     }
 
     public function select(newDesc: NewItemDesc, instant: Bool): Void {
-        var nextSelX: Float;
-        var nextSelY: Float;
-        var offDesc: NewItemDesc;
-        var var220: (Void -> Float);
-        var var49: ((Float) -> Void);
-        var var234: (Void -> Float);
-        var var236: ((Float) -> Void);
-        var var258: (Void -> Float);
-        var var260: ((Float) -> Void);
-        var var282: (Void -> Float);
-        var var284: ((Float) -> Void);
         var prevDesc: NewItemDesc = this.curDesc;
         this.curDesc = newDesc;
         if (this.curDesc != null && prevDesc != this.curDesc) {
             Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
         }
         this.tw.completeAll();
+        var nextSelX: Float;
+        var nextSelY: Float;
         if (this.curDesc == null) {
             nextSelX = this.selection.parent.globalToLocal(this.niDesc.localToGlobal(null)).x;
             nextSelY = this.selection.parent.globalToLocal(this.niDesc.localToGlobal(null)).y;
@@ -911,6 +902,7 @@ class ReplaceItemWithDual extends Process {
         var var188: Int = Std.int(this.get_pixelScale() * 7.0);
         var pixelScale4: Float = this.get_pixelScale();
         selection7.set_height(Std.int((curDescHei + var188) / pixelScale4));
+        var offDesc: NewItemDesc;
         if (this.curDesc == this.liDesc) {
             offDesc = this.riDesc;
         } else {
@@ -938,6 +930,7 @@ class ReplaceItemWithDual extends Process {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var47: (Void -> Dynamic) = () -> this.niDesc.x;
+            var var220: (Void -> Float);
             if (var47 == null) {
                 var220 = null;
             } else {
@@ -948,6 +941,7 @@ class ReplaceItemWithDual extends Process {
         arg0NiDesc.posChanged = true;
         arg0NiDesc.x = cast(_setV, Float);
     };
+            var var49: ((Float) -> Void);
             var49 = var48;
             var _tween: Tween = Tweenie.inlineL357(tw2, var220, var49, null, curDescX, cast(v02, Float) * 1000.0);
             var tw3: Tweenie = this.tw;
@@ -957,6 +951,7 @@ class ReplaceItemWithDual extends Process {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var233: (Void -> Dynamic) = () -> this.niBisDesc.x;
+            var var234: (Void -> Float);
             if (var233 == null) {
                 var234 = null;
             } else {
@@ -967,6 +962,7 @@ class ReplaceItemWithDual extends Process {
         arg0NiBisDesc.posChanged = true;
         arg0NiBisDesc.x = cast(_setV, Float);
     };
+            var var236: ((Float) -> Void);
             var236 = var235;
             _tween = Tweenie.inlineL357(tw3, var234, var236, null, offDescX, cast(v03, Float) * 1000.0);
             var tw4: Tweenie = this.tw;
@@ -976,12 +972,14 @@ class ReplaceItemWithDual extends Process {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var257: (Void -> Dynamic) = () -> this.liDesc.alpha;
+            var var258: (Void -> Float);
             if (var257 == null) {
                 var258 = null;
             } else {
                 var258 = () -> cast(var257(), Float);
             }
             var var259: ((Dynamic) -> Void) = (_setV) -> this.liDesc.alpha = cast(_setV, Float);
+            var var260: ((Float) -> Void);
             var260 = var259;
             _tween = Tweenie.inlineL357(tw4, var258, var260, null, var247, cast(v04, Float) * 1000.0);
             var tw5: Tweenie = this.tw;
@@ -991,12 +989,14 @@ class ReplaceItemWithDual extends Process {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var281: (Void -> Dynamic) = () -> this.riDesc.alpha;
+            var var282: (Void -> Float);
             if (var281 == null) {
                 var282 = null;
             } else {
                 var282 = () -> cast(var281(), Float);
             }
             var var283: ((Dynamic) -> Void) = (_setV) -> this.riDesc.alpha = cast(_setV, Float);
+            var var284: ((Float) -> Void);
             var284 = var283;
             _tween = Tweenie.inlineL357(tw5, var282, var284, null, var271, cast(v05, Float) * 1000.0);
         }
@@ -1014,15 +1014,6 @@ class ReplaceItemWithDual extends Process {
     }
 
     public function showArrow(): Void {
-        var var96: (Void -> Float);
-        var var33: ((Float) -> Void);
-        var var104: (Void -> Float);
-        var var106: ((Float) -> Void);
-        var offDesc: NewItemDesc;
-        var var147: (Void -> Float);
-        var var149: ((Float) -> Void);
-        var var164: (Void -> Float);
-        var var166: ((Float) -> Void);
         if (this.curDesc == null) {
             return;
         }
@@ -1037,6 +1028,7 @@ class ReplaceItemWithDual extends Process {
         var var91: Int = this.fb.get_innerHeight() >> 1;
         var var95: Float = this.get_pixelScale() * m;
         var var31: (Void -> Dynamic) = () -> this.arrowDown.y;
+        var var96: (Void -> Float);
         if (var31 == null) {
             var96 = null;
         } else {
@@ -1047,6 +1039,7 @@ class ReplaceItemWithDual extends Process {
         arg0ArrowDown.posChanged = true;
         arg0ArrowDown.y = cast(_setV, Float);
     };
+        var var33: ((Float) -> Void);
         var33 = var32;
         var var34: Null<Float> = (var88 : Float);
         var var35: Int = Std.int(var95);
@@ -1054,14 +1047,17 @@ class ReplaceItemWithDual extends Process {
         var _tween: Tween = tw2.create_(var96, var33, var34, var91 + var35, var36, ReplaceItemWithDual.tArrow * 1000.0);
         var tw3: Tweenie = this.tw;
         var var103: (Void -> Dynamic) = () -> this.arrowDown.alpha;
+        var var104: (Void -> Float);
         if (var103 == null) {
             var104 = null;
         } else {
             var104 = () -> cast(var103(), Float);
         }
         var var105: ((Dynamic) -> Void) = (_setV) -> this.arrowDown.alpha = cast(_setV, Float);
+        var var106: ((Float) -> Void);
         var106 = var105;
         _tween = tw3.create_(var104, var106, cast 0, 1.0, TType.TLinear, ReplaceItemWithDual.tArrow * 1000.0);
+        var offDesc: NewItemDesc;
         if (this.curDesc == this.liDesc) {
             offDesc = this.riDesc;
         } else {
@@ -1075,6 +1071,7 @@ class ReplaceItemWithDual extends Process {
         var var141: Int = this.fb.get_innerHeight() >> 1;
         var var145: Float = this.get_pixelScale() * m;
         var var146: (Void -> Dynamic) = () -> this.arrowDownBis.y;
+        var var147: (Void -> Float);
         if (var146 == null) {
             var147 = null;
         } else {
@@ -1085,6 +1082,7 @@ class ReplaceItemWithDual extends Process {
         arg0ArrowDownBis.posChanged = true;
         arg0ArrowDownBis.y = cast(_setV, Float);
     };
+        var var149: ((Float) -> Void);
         var149 = var148;
         var var151: Null<Float> = (var137 : Float);
         var var152: Int = Std.int(var145);
@@ -1092,20 +1090,22 @@ class ReplaceItemWithDual extends Process {
         _tween = tw4.create_(var147, var149, var151, var141 + var152, var155, ReplaceItemWithDual.tArrow * 1000.0);
         var tw5: Tweenie = this.tw;
         var var163: (Void -> Dynamic) = () -> this.arrowDownBis.alpha;
+        var var164: (Void -> Float);
         if (var163 == null) {
             var164 = null;
         } else {
             var164 = () -> cast(var163(), Float);
         }
         var var165: ((Dynamic) -> Void) = (_setV) -> this.arrowDownBis.alpha = cast(_setV, Float);
+        var var166: ((Float) -> Void);
         var166 = var165;
         _tween = tw5.create_(var164, var166, cast 0, 1.0, TType.TLinear, ReplaceItemWithDual.tArrow * 1000.0);
     }
 
     public function noValidationFeedback(): Void {
-        var var10: Bool;
         var cd2: Cooldown = this.cd;
         var var26: Float = 0.5 * this.cd.baseFps;
+        var var10: Bool;
         if (cd2.fastCheck.exists(201326592)) {
             var10 = true;
         } else {
@@ -1204,8 +1204,6 @@ class ReplaceItemWithDual extends Process {
     }
 
     public override function onResize(): Void {
-        var var29: h2d.col.IPoint;
-        var var379: Int;
         super.onResize();
         this.fControlLabel.reflow();
         this.niDesc.onResize();
@@ -1223,6 +1221,7 @@ class ReplaceItemWithDual extends Process {
         line4.scaleY = pixelScale;
         var line5: HSprite = this.line;
         var line3: HSprite = this.line;
+        var var29: h2d.col.IPoint;
         if (!line3.destroyed && line3.lib != null && line3.groupName != null && line3.frameData != null) {
             var frameData2: FrameData = line3.frameData;
             line3.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -1366,6 +1365,7 @@ class ReplaceItemWithDual extends Process {
         this.select(this.curDesc, true);
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
+        var var379: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var379 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -1380,238 +1380,6 @@ class ReplaceItemWithDual extends Process {
     }
 
     public override function update(): Void {
-        var var114: tool.Controller;
-        var var137: Int;
-        var var145: Bool;
-        var var149: Int;
-        var var22: Bool;
-        var var161: Int;
-        var var24: Bool;
-        var var171: Bool;
-        var controller2: tool.Controller.ControllerAccess;
-        var var186: tool.Controller;
-        var var214: Int;
-        var var224: Bool;
-        var var228: Int;
-        var var237: Bool;
-        var var241: Int;
-        var var27: Bool;
-        var var251: Bool;
-        var controller8: tool.Controller.ControllerAccess;
-        var var258: Int;
-        var cameraSticks: Array<Int>;
-        var rightDeadZone2: Null<Float>;
-        var var274: Float;
-        var var275: tool.Controller;
-        var var278: Int;
-        var var287: Bool;
-        var var291: Int;
-        var var300: Bool;
-        var var304: Int;
-        var var36: Bool;
-        var var13: tool.Controller;
-        var var343: Int;
-        var var353: Bool;
-        var var357: Int;
-        var var38: Bool;
-        var var369: Int;
-        var var40: Bool;
-        var var407: Float;
-        var var415: tool.Controller;
-        var var416: GamePad;
-        var var417: Float;
-        var var418: Float;
-        var var420: Array<Int>;
-        var var421: Int;
-        var var430: Float;
-        var var435: Float;
-        var var436: Float;
-        var device2: hxd.Pad;
-        var var442: Bool;
-        var niDesc2: NewItemDesc;
-        var var443: Bool;
-        var scrollableContent2: h2d.Layers;
-        var var454: Float;
-        var scrollableContentY: Float;
-        var scrollableContent3: h2d.Layers;
-        var var465: Float;
-        var scrollableContent4: h2d.Layers;
-        var niBisDesc2: NewItemDesc;
-        var var478: Bool;
-        var scrollableContent5: h2d.Layers;
-        var var490: Float;
-        var scrollableContentY2: Float;
-        var scrollableContent6: h2d.Layers;
-        var var501: Float;
-        var scrollableContent7: h2d.Layers;
-        var liDesc2: NewItemDesc;
-        var var514: Bool;
-        var scrollableContent8: h2d.Layers;
-        var var526: Float;
-        var scrollableContentY3: Float;
-        var scrollableContent9: h2d.Layers;
-        var var537: Float;
-        var scrollableContent10: h2d.Layers;
-        var riDesc2: NewItemDesc;
-        var var550: Bool;
-        var scrollableContent11: h2d.Layers;
-        var var562: Float;
-        var scrollableContentY4: Float;
-        var scrollableContent12: h2d.Layers;
-        var var573: Float;
-        var scrollableContent13: h2d.Layers;
-        var var596: tool.Controller;
-        var var624: Int;
-        var var634: Bool;
-        var var638: Int;
-        var var648: Bool;
-        var var652: Int;
-        var var662: Bool;
-        var var663: Bool;
-        var controller3: tool.Controller.ControllerAccess;
-        var var678: tool.Controller;
-        var var706: Int;
-        var var716: Bool;
-        var var720: Int;
-        var var730: Bool;
-        var var734: Int;
-        var var744: Bool;
-        var var745: Bool;
-        var controller10: tool.Controller.ControllerAccess;
-        var var755: Int;
-        var cameraSticks2: Array<Int>;
-        var rightDeadZone3: Null<Float>;
-        var var773: Float;
-        var var774: tool.Controller;
-        var var778: Int;
-        var var788: Bool;
-        var var792: Int;
-        var var802: Bool;
-        var var806: Int;
-        var var58: Bool;
-        var var843: tool.Controller;
-        var var847: Int;
-        var var857: Bool;
-        var var861: Int;
-        var var59: Bool;
-        var var874: Int;
-        var var60: Bool;
-        var var914: Float;
-        var var922: tool.Controller;
-        var var923: GamePad;
-        var var925: Float;
-        var var926: Float;
-        var var932: Array<Int>;
-        var var934: Int;
-        var var944: Float;
-        var var949: Float;
-        var var952: Float;
-        var device3: hxd.Pad;
-        var var958: Bool;
-        var niDesc3: NewItemDesc;
-        var var961: Bool;
-        var scrollableContent14: h2d.Layers;
-        var var973: Float;
-        var scrollableContentY5: Float;
-        var scrollableContent15: h2d.Layers;
-        var var984: Float;
-        var scrollableContent16: h2d.Layers;
-        var niBisDesc3: NewItemDesc;
-        var var997: Bool;
-        var scrollableContent17: h2d.Layers;
-        var var1009: Float;
-        var scrollableContentY6: Float;
-        var scrollableContent18: h2d.Layers;
-        var var1020: Float;
-        var scrollableContent19: h2d.Layers;
-        var liDesc3: NewItemDesc;
-        var var1033: Bool;
-        var scrollableContent20: h2d.Layers;
-        var var1045: Float;
-        var scrollableContentY7: Float;
-        var scrollableContent21: h2d.Layers;
-        var var1056: Float;
-        var scrollableContent22: h2d.Layers;
-        var riDesc3: NewItemDesc;
-        var var1069: Bool;
-        var scrollableContent23: h2d.Layers;
-        var var1081: Float;
-        var scrollableContentY8: Float;
-        var scrollableContent24: h2d.Layers;
-        var var1092: Float;
-        var scrollableContent25: h2d.Layers;
-        var var1115: tool.Controller;
-        var var1143: Int;
-        var var1153: Bool;
-        var var1157: Int;
-        var var1167: Bool;
-        var var1171: Int;
-        var var1181: Bool;
-        var var1182: Bool;
-        var var1202: Bool;
-        var controller4: tool.Controller.ControllerAccess;
-        var var1215: tool.Controller;
-        var var1243: Int;
-        var var1253: Bool;
-        var var1257: Int;
-        var var1267: Bool;
-        var var1271: Int;
-        var var1281: Bool;
-        var var1282: Bool;
-        var var1302: Bool;
-        var controller12: tool.Controller.ControllerAccess;
-        var parent2: tool.Controller;
-        var var1350: Int;
-        var var1360: Bool;
-        var var1364: Int;
-        var var1374: Bool;
-        var var1378: Int;
-        var var70: Bool;
-        var var1388: Bool;
-        var var1404: Bool;
-        var var1406: NewItemDesc;
-        var controller13: tool.Controller.ControllerAccess;
-        var parent3: tool.Controller;
-        var var1450: Int;
-        var var1460: Bool;
-        var var1464: Int;
-        var var1474: Bool;
-        var var1478: Int;
-        var var1488: Bool;
-        var var1504: Bool;
-        var controller14: tool.Controller.ControllerAccess;
-        var parent4: tool.Controller;
-        var var1552: Int;
-        var var1562: Bool;
-        var var1566: Int;
-        var var1579: Int;
-        var var71: Bool;
-        var var1608: Bool;
-        var tw2: Tweenie;
-        var var79: (Void -> Dynamic);
-        var var80: (Void -> Float);
-        var var81: ((Dynamic) -> Void);
-        var var82: ((Float) -> Void);
-        var tw3: Tweenie;
-        var var1614: (Void -> Dynamic);
-        var var1615: (Void -> Float);
-        var var1616: ((Dynamic) -> Void);
-        var var1617: ((Float) -> Void);
-        var fbY: Float;
-        var var1623: Int;
-        var controller15: tool.Controller.ControllerAccess;
-        var var1681: tool.Controller;
-        var var1709: Int;
-        var var1719: Bool;
-        var var1723: Int;
-        var var1733: Bool;
-        var var1737: Int;
-        var var1747: Bool;
-        var var1748: Bool;
-        var controller5: tool.Controller.ControllerAccess;
-        var item3: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var10: String = "";
         var var1769: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         var var1776: Int;
@@ -1647,7 +1415,15 @@ class ReplaceItemWithDual extends Process {
         super.update();
         if (!this.cd.fastCheck.exists(33554432) && this.controller != null) {
             var controller7: tool.Controller.ControllerAccess = this.controller;
+            var var171: Bool;
             if (!controller7.manualLock && !controller7.parent.isLocked) {
+                var var114: tool.Controller;
+                var var137: Int;
+                var var145: Bool;
+                var var149: Int;
+                var var22: Bool;
+                var var161: Int;
+                var var24: Bool;
                 if (controller7.parent.exclusiveId != null) {
                     if (controller7.parent.exclusiveId == controller7.id && !(Sys.time() < controller7.parent.suspendTimer)) {
                         var114 = controller7.parent;
@@ -1726,9 +1502,18 @@ class ReplaceItemWithDual extends Process {
             } else {
                 var171 = false;
             }
+            var var251: Bool;
             if (!var171) {
+                var controller2: tool.Controller.ControllerAccess;
                 controller2 = this.controller;
                 if (!controller2.manualLock && !controller2.parent.isLocked) {
+                    var var186: tool.Controller;
+                    var var214: Int;
+                    var var224: Bool;
+                    var var228: Int;
+                    var var237: Bool;
+                    var var241: Int;
+                    var var27: Bool;
                     if (controller2.parent.exclusiveId != null) {
                         if (controller2.parent.exclusiveId == controller2.id && !(Sys.time() < controller2.parent.suspendTimer)) {
                             var186 = controller2.parent;
@@ -1810,12 +1595,42 @@ class ReplaceItemWithDual extends Process {
             } else {
                 var251 = true;
             }
+            var var442: Bool;
             if (!var251) {
+                var controller8: tool.Controller.ControllerAccess;
                 controller8 = this.controller;
+                var var258: Int;
                 var258 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks: Array<Int>;
                 cameraSticks = controller8.getCameraSticks(true);
+                var rightDeadZone2: Null<Float>;
                 rightDeadZone2 = controller8.rightDeadZone;
+                var var274: Float;
                 if (!controller8.manualLock && !controller8.parent.isLocked) {
+                    var var275: tool.Controller;
+                    var var278: Int;
+                    var var287: Bool;
+                    var var291: Int;
+                    var var300: Bool;
+                    var var304: Int;
+                    var var36: Bool;
+                    var var13: tool.Controller;
+                    var var343: Int;
+                    var var353: Bool;
+                    var var357: Int;
+                    var var38: Bool;
+                    var var369: Int;
+                    var var40: Bool;
+                    var var407: Float;
+                    var var415: tool.Controller;
+                    var var416: GamePad;
+                    var var417: Float;
+                    var var418: Float;
+                    var var420: Array<Int>;
+                    var var421: Int;
+                    var var430: Float;
+                    var var435: Float;
+                    var var436: Float;
                     if (controller8.parent.exclusiveId != null) {
                         if (controller8.parent.exclusiveId != controller8.id || Sys.time() < controller8.parent.suspendTimer) {
                             var274 = 0.0;
@@ -1998,6 +1813,7 @@ class ReplaceItemWithDual extends Process {
                                                 var420 = GamePad.MAPPING;
                                                 var421 = var420[var411];
                                                 if (var421 > -1 && var421 < var416.device.values.length) {
+                                                    var device2: hxd.Pad;
                                                     device2 = var416.device;
                                                     var430 = var416.device.values[var421];
                                                 } else {
@@ -2028,97 +1844,129 @@ class ReplaceItemWithDual extends Process {
                 var442 = true;
             }
             if (var442) {
+                var niDesc2: NewItemDesc;
                 niDesc2 = this.niDesc;
+                var var443: Bool;
                 if (niDesc2.scrollableMask == null) {
                     var443 = false;
                 } else {
                     var443 = niDesc2.scrollableContentHeight > niDesc2.scrollableMask.height;
                 }
                 if (var443) {
+                    var scrollableContent2: h2d.Layers;
                     scrollableContent2 = niDesc2.scrollableContent;
+                    var var454: Float;
                     var454 = scrollableContent2.y - Std.int(niDesc2.get_pixelScale() * 5.0);
                     scrollableContent2.posChanged = true;
                     scrollableContent2.y = var454;
+                    var scrollableContentY: Float;
                     scrollableContentY = niDesc2.scrollableContent.y;
                     if (scrollableContentY > 0.0) {
+                        var scrollableContent3: h2d.Layers;
                         scrollableContent3 = niDesc2.scrollableContent;
                         scrollableContent3.posChanged = true;
                         scrollableContent3.y = 0.0;
                     }
+                    var var465: Float;
                     var465 = niDesc2.scrollableContent.y + niDesc2.scrollableContentHeight;
                     if (var465 < niDesc2.scrollableMask.height) {
+                        var scrollableContent4: h2d.Layers;
                         scrollableContent4 = niDesc2.scrollableContent;
                         scrollableContent4.posChanged = true;
                         scrollableContent4.y = niDesc2.scrollableMask.height - niDesc2.scrollableContentHeight;
                     }
                 }
+                var niBisDesc2: NewItemDesc;
                 niBisDesc2 = this.niBisDesc;
+                var var478: Bool;
                 if (niBisDesc2.scrollableMask == null) {
                     var478 = false;
                 } else {
                     var478 = niBisDesc2.scrollableContentHeight > niBisDesc2.scrollableMask.height;
                 }
                 if (var478) {
+                    var scrollableContent5: h2d.Layers;
                     scrollableContent5 = niBisDesc2.scrollableContent;
+                    var var490: Float;
                     var490 = scrollableContent5.y - Std.int(niBisDesc2.get_pixelScale() * 5.0);
                     scrollableContent5.posChanged = true;
                     scrollableContent5.y = var490;
+                    var scrollableContentY2: Float;
                     scrollableContentY2 = niBisDesc2.scrollableContent.y;
                     if (scrollableContentY2 > 0.0) {
+                        var scrollableContent6: h2d.Layers;
                         scrollableContent6 = niBisDesc2.scrollableContent;
                         scrollableContent6.posChanged = true;
                         scrollableContent6.y = 0.0;
                     }
+                    var var501: Float;
                     var501 = niBisDesc2.scrollableContent.y + niBisDesc2.scrollableContentHeight;
                     if (var501 < niBisDesc2.scrollableMask.height) {
+                        var scrollableContent7: h2d.Layers;
                         scrollableContent7 = niBisDesc2.scrollableContent;
                         scrollableContent7.posChanged = true;
                         scrollableContent7.y = niBisDesc2.scrollableMask.height - niBisDesc2.scrollableContentHeight;
                     }
                 }
+                var liDesc2: NewItemDesc;
                 liDesc2 = this.liDesc;
+                var var514: Bool;
                 if (liDesc2.scrollableMask == null) {
                     var514 = false;
                 } else {
                     var514 = liDesc2.scrollableContentHeight > liDesc2.scrollableMask.height;
                 }
                 if (var514) {
+                    var scrollableContent8: h2d.Layers;
                     scrollableContent8 = liDesc2.scrollableContent;
+                    var var526: Float;
                     var526 = scrollableContent8.y - Std.int(liDesc2.get_pixelScale() * 5.0);
                     scrollableContent8.posChanged = true;
                     scrollableContent8.y = var526;
+                    var scrollableContentY3: Float;
                     scrollableContentY3 = liDesc2.scrollableContent.y;
                     if (scrollableContentY3 > 0.0) {
+                        var scrollableContent9: h2d.Layers;
                         scrollableContent9 = liDesc2.scrollableContent;
                         scrollableContent9.posChanged = true;
                         scrollableContent9.y = 0.0;
                     }
+                    var var537: Float;
                     var537 = liDesc2.scrollableContent.y + liDesc2.scrollableContentHeight;
                     if (var537 < liDesc2.scrollableMask.height) {
+                        var scrollableContent10: h2d.Layers;
                         scrollableContent10 = liDesc2.scrollableContent;
                         scrollableContent10.posChanged = true;
                         scrollableContent10.y = liDesc2.scrollableMask.height - liDesc2.scrollableContentHeight;
                     }
                 }
+                var riDesc2: NewItemDesc;
                 riDesc2 = this.riDesc;
+                var var550: Bool;
                 if (riDesc2.scrollableMask == null) {
                     var550 = false;
                 } else {
                     var550 = riDesc2.scrollableContentHeight > riDesc2.scrollableMask.height;
                 }
                 if (var550) {
+                    var scrollableContent11: h2d.Layers;
                     scrollableContent11 = riDesc2.scrollableContent;
+                    var var562: Float;
                     var562 = scrollableContent11.y - Std.int(riDesc2.get_pixelScale() * 5.0);
                     scrollableContent11.posChanged = true;
                     scrollableContent11.y = var562;
+                    var scrollableContentY4: Float;
                     scrollableContentY4 = riDesc2.scrollableContent.y;
                     if (scrollableContentY4 > 0.0) {
+                        var scrollableContent12: h2d.Layers;
                         scrollableContent12 = riDesc2.scrollableContent;
                         scrollableContent12.posChanged = true;
                         scrollableContent12.y = 0.0;
                     }
+                    var var573: Float;
                     var573 = riDesc2.scrollableContent.y + riDesc2.scrollableContentHeight;
                     if (var573 < riDesc2.scrollableMask.height) {
+                        var scrollableContent13: h2d.Layers;
                         scrollableContent13 = riDesc2.scrollableContent;
                         scrollableContent13.posChanged = true;
                         scrollableContent13.y = riDesc2.scrollableMask.height - riDesc2.scrollableContentHeight;
@@ -2126,7 +1974,15 @@ class ReplaceItemWithDual extends Process {
                 }
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
+            var var663: Bool;
             if (!controller9.manualLock && !controller9.parent.isLocked) {
+                var var596: tool.Controller;
+                var var624: Int;
+                var var634: Bool;
+                var var638: Int;
+                var var648: Bool;
+                var var652: Int;
+                var var662: Bool;
                 if (controller9.parent.exclusiveId != null) {
                     if (controller9.parent.exclusiveId == controller9.id && !(Sys.time() < controller9.parent.suspendTimer)) {
                         var596 = controller9.parent;
@@ -2205,9 +2061,18 @@ class ReplaceItemWithDual extends Process {
             } else {
                 var663 = false;
             }
+            var var745: Bool;
             if (!var663) {
+                var controller3: tool.Controller.ControllerAccess;
                 controller3 = this.controller;
                 if (!controller3.manualLock && !controller3.parent.isLocked) {
+                    var var678: tool.Controller;
+                    var var706: Int;
+                    var var716: Bool;
+                    var var720: Int;
+                    var var730: Bool;
+                    var var734: Int;
+                    var var744: Bool;
                     if (controller3.parent.exclusiveId != null) {
                         if (controller3.parent.exclusiveId == controller3.id && !(Sys.time() < controller3.parent.suspendTimer)) {
                             var678 = controller3.parent;
@@ -2289,12 +2154,42 @@ class ReplaceItemWithDual extends Process {
             } else {
                 var745 = true;
             }
+            var var958: Bool;
             if (!var745) {
+                var controller10: tool.Controller.ControllerAccess;
                 controller10 = this.controller;
+                var var755: Int;
                 var755 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks2: Array<Int>;
                 cameraSticks2 = controller10.getCameraSticks(true);
+                var rightDeadZone3: Null<Float>;
                 rightDeadZone3 = controller10.rightDeadZone;
+                var var773: Float;
                 if (!controller10.manualLock && !controller10.parent.isLocked) {
+                    var var774: tool.Controller;
+                    var var778: Int;
+                    var var788: Bool;
+                    var var792: Int;
+                    var var802: Bool;
+                    var var806: Int;
+                    var var58: Bool;
+                    var var843: tool.Controller;
+                    var var847: Int;
+                    var var857: Bool;
+                    var var861: Int;
+                    var var59: Bool;
+                    var var874: Int;
+                    var var60: Bool;
+                    var var914: Float;
+                    var var922: tool.Controller;
+                    var var923: GamePad;
+                    var var925: Float;
+                    var var926: Float;
+                    var var932: Array<Int>;
+                    var var934: Int;
+                    var var944: Float;
+                    var var949: Float;
+                    var var952: Float;
                     if (controller10.parent.exclusiveId != null) {
                         if (controller10.parent.exclusiveId != controller10.id || Sys.time() < controller10.parent.suspendTimer) {
                             var773 = 0.0;
@@ -2477,6 +2372,7 @@ class ReplaceItemWithDual extends Process {
                                                 var932 = GamePad.MAPPING;
                                                 var934 = var932[var918];
                                                 if (var934 > -1 && var934 < var923.device.values.length) {
+                                                    var device3: hxd.Pad;
                                                     device3 = var923.device;
                                                     var944 = var923.device.values[var934];
                                                 } else {
@@ -2507,97 +2403,129 @@ class ReplaceItemWithDual extends Process {
                 var958 = true;
             }
             if (var958) {
+                var niDesc3: NewItemDesc;
                 niDesc3 = this.niDesc;
+                var var961: Bool;
                 if (niDesc3.scrollableMask == null) {
                     var961 = false;
                 } else {
                     var961 = niDesc3.scrollableContentHeight > niDesc3.scrollableMask.height;
                 }
                 if (var961) {
+                    var scrollableContent14: h2d.Layers;
                     scrollableContent14 = niDesc3.scrollableContent;
+                    var var973: Float;
                     var973 = scrollableContent14.y + Std.int(niDesc3.get_pixelScale() * 5.0);
                     scrollableContent14.posChanged = true;
                     scrollableContent14.y = var973;
+                    var scrollableContentY5: Float;
                     scrollableContentY5 = niDesc3.scrollableContent.y;
                     if (scrollableContentY5 > 0.0) {
+                        var scrollableContent15: h2d.Layers;
                         scrollableContent15 = niDesc3.scrollableContent;
                         scrollableContent15.posChanged = true;
                         scrollableContent15.y = 0.0;
                     }
+                    var var984: Float;
                     var984 = niDesc3.scrollableContent.y + niDesc3.scrollableContentHeight;
                     if (var984 < niDesc3.scrollableMask.height) {
+                        var scrollableContent16: h2d.Layers;
                         scrollableContent16 = niDesc3.scrollableContent;
                         scrollableContent16.posChanged = true;
                         scrollableContent16.y = niDesc3.scrollableMask.height - niDesc3.scrollableContentHeight;
                     }
                 }
+                var niBisDesc3: NewItemDesc;
                 niBisDesc3 = this.niBisDesc;
+                var var997: Bool;
                 if (niBisDesc3.scrollableMask == null) {
                     var997 = false;
                 } else {
                     var997 = niBisDesc3.scrollableContentHeight > niBisDesc3.scrollableMask.height;
                 }
                 if (var997) {
+                    var scrollableContent17: h2d.Layers;
                     scrollableContent17 = niBisDesc3.scrollableContent;
+                    var var1009: Float;
                     var1009 = scrollableContent17.y + Std.int(niBisDesc3.get_pixelScale() * 5.0);
                     scrollableContent17.posChanged = true;
                     scrollableContent17.y = var1009;
+                    var scrollableContentY6: Float;
                     scrollableContentY6 = niBisDesc3.scrollableContent.y;
                     if (scrollableContentY6 > 0.0) {
+                        var scrollableContent18: h2d.Layers;
                         scrollableContent18 = niBisDesc3.scrollableContent;
                         scrollableContent18.posChanged = true;
                         scrollableContent18.y = 0.0;
                     }
+                    var var1020: Float;
                     var1020 = niBisDesc3.scrollableContent.y + niBisDesc3.scrollableContentHeight;
                     if (var1020 < niBisDesc3.scrollableMask.height) {
+                        var scrollableContent19: h2d.Layers;
                         scrollableContent19 = niBisDesc3.scrollableContent;
                         scrollableContent19.posChanged = true;
                         scrollableContent19.y = niBisDesc3.scrollableMask.height - niBisDesc3.scrollableContentHeight;
                     }
                 }
+                var liDesc3: NewItemDesc;
                 liDesc3 = this.liDesc;
+                var var1033: Bool;
                 if (liDesc3.scrollableMask == null) {
                     var1033 = false;
                 } else {
                     var1033 = liDesc3.scrollableContentHeight > liDesc3.scrollableMask.height;
                 }
                 if (var1033) {
+                    var scrollableContent20: h2d.Layers;
                     scrollableContent20 = liDesc3.scrollableContent;
+                    var var1045: Float;
                     var1045 = scrollableContent20.y + Std.int(liDesc3.get_pixelScale() * 5.0);
                     scrollableContent20.posChanged = true;
                     scrollableContent20.y = var1045;
+                    var scrollableContentY7: Float;
                     scrollableContentY7 = liDesc3.scrollableContent.y;
                     if (scrollableContentY7 > 0.0) {
+                        var scrollableContent21: h2d.Layers;
                         scrollableContent21 = liDesc3.scrollableContent;
                         scrollableContent21.posChanged = true;
                         scrollableContent21.y = 0.0;
                     }
+                    var var1056: Float;
                     var1056 = liDesc3.scrollableContent.y + liDesc3.scrollableContentHeight;
                     if (var1056 < liDesc3.scrollableMask.height) {
+                        var scrollableContent22: h2d.Layers;
                         scrollableContent22 = liDesc3.scrollableContent;
                         scrollableContent22.posChanged = true;
                         scrollableContent22.y = liDesc3.scrollableMask.height - liDesc3.scrollableContentHeight;
                     }
                 }
+                var riDesc3: NewItemDesc;
                 riDesc3 = this.riDesc;
+                var var1069: Bool;
                 if (riDesc3.scrollableMask == null) {
                     var1069 = false;
                 } else {
                     var1069 = riDesc3.scrollableContentHeight > riDesc3.scrollableMask.height;
                 }
                 if (var1069) {
+                    var scrollableContent23: h2d.Layers;
                     scrollableContent23 = riDesc3.scrollableContent;
+                    var var1081: Float;
                     var1081 = scrollableContent23.y + Std.int(riDesc3.get_pixelScale() * 5.0);
                     scrollableContent23.posChanged = true;
                     scrollableContent23.y = var1081;
+                    var scrollableContentY8: Float;
                     scrollableContentY8 = riDesc3.scrollableContent.y;
                     if (scrollableContentY8 > 0.0) {
+                        var scrollableContent24: h2d.Layers;
                         scrollableContent24 = riDesc3.scrollableContent;
                         scrollableContent24.posChanged = true;
                         scrollableContent24.y = 0.0;
                     }
+                    var var1092: Float;
                     var1092 = riDesc3.scrollableContent.y + riDesc3.scrollableContentHeight;
                     if (var1092 < riDesc3.scrollableMask.height) {
+                        var scrollableContent25: h2d.Layers;
                         scrollableContent25 = riDesc3.scrollableContent;
                         scrollableContent25.posChanged = true;
                         scrollableContent25.y = riDesc3.scrollableMask.height - riDesc3.scrollableContentHeight;
@@ -2605,7 +2533,16 @@ class ReplaceItemWithDual extends Process {
                 }
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
+            var var1202: Bool;
             if (!controller11.manualLock && !controller11.parent.isLocked) {
+                var var1115: tool.Controller;
+                var var1143: Int;
+                var var1153: Bool;
+                var var1157: Int;
+                var var1167: Bool;
+                var var1171: Int;
+                var var1181: Bool;
+                var var1182: Bool;
                 if (controller11.parent.exclusiveId != null) {
                     if (controller11.parent.exclusiveId == controller11.id && !(Sys.time() < controller11.parent.suspendTimer)) {
                         var1115 = controller11.parent;
@@ -2686,9 +2623,19 @@ class ReplaceItemWithDual extends Process {
             } else {
                 var1202 = false;
             }
+            var var1302: Bool;
             if (!var1202) {
+                var controller4: tool.Controller.ControllerAccess;
                 controller4 = this.controller;
                 if (!controller4.manualLock && !controller4.parent.isLocked) {
+                    var var1215: tool.Controller;
+                    var var1243: Int;
+                    var var1253: Bool;
+                    var var1257: Int;
+                    var var1267: Bool;
+                    var var1271: Int;
+                    var var1281: Bool;
+                    var var1282: Bool;
                     if (controller4.parent.exclusiveId != null) {
                         if (controller4.parent.exclusiveId == controller4.id && !(Sys.time() < controller4.parent.suspendTimer)) {
                             var1215 = controller4.parent;
@@ -2774,18 +2721,27 @@ class ReplaceItemWithDual extends Process {
             }
             if (var1302) {
                 Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                var var70: Bool;
                 if (this.curDesc == null) {
+                    var controller12: tool.Controller.ControllerAccess;
                     controller12 = this.controller;
+                    var var1404: Bool;
                     if (!controller12.manualLock && !controller12.parent.isLocked && (controller12.parent.exclusiveId == null || controller12.parent.exclusiveId == controller12.id) && !(Sys.time() < controller12.parent.suspendTimer)) {
+                        var parent2: tool.Controller;
                         parent2 = controller12.parent;
+                        var var1388: Bool;
                         if (!parent2.padIsPressed(parent2.get_bindings().padA[11]) && !parent2.padIsPressed(parent2.get_bindings().padB[11]) && !parent2.padIsPressed(parent2.get_bindings().padC[11])) {
+                            var var1350: Int;
                             var1350 = parent2.get_bindings().primary[11];
+                            var var1360: Bool;
                             if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1350 >= 0) {
                                 var1360 = hxd.Key.isPressed(var1350);
                             } else {
                                 var1360 = false;
                             }
+                            var var1374: Bool;
                             if (!var1360) {
+                                var var1364: Int;
                                 var1364 = parent2.get_bindings().secondary[11];
                                 if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1364 >= 0) {
                                     var1374 = hxd.Key.isPressed(var1364);
@@ -2796,6 +2752,7 @@ class ReplaceItemWithDual extends Process {
                                 var1374 = true;
                             }
                             if (!var1374) {
+                                var var1378: Int;
                                 var1378 = parent2.get_bindings().third[11];
                                 if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1378 >= 0) {
                                     var70 = hxd.Key.isPressed(var1378);
@@ -2823,6 +2780,7 @@ class ReplaceItemWithDual extends Process {
                     } else {
                         var1404 = false;
                     }
+                    var var1406: NewItemDesc;
                     if (var1404) {
                         var1406 = this.liDesc;
                     } else {
@@ -2830,18 +2788,26 @@ class ReplaceItemWithDual extends Process {
                     }
                     this.select(var1406, false);
                 } else {
+                    var var1504: Bool;
                     if (this.curDesc == this.liDesc) {
+                        var controller13: tool.Controller.ControllerAccess;
                         controller13 = this.controller;
                         if (!controller13.manualLock && !controller13.parent.isLocked && (controller13.parent.exclusiveId == null || controller13.parent.exclusiveId == controller13.id) && !(Sys.time() < controller13.parent.suspendTimer)) {
+                            var parent3: tool.Controller;
                             parent3 = controller13.parent;
+                            var var1488: Bool;
                             if (!parent3.padIsPressed(parent3.get_bindings().padA[13]) && !parent3.padIsPressed(parent3.get_bindings().padB[13]) && !parent3.padIsPressed(parent3.get_bindings().padC[13])) {
+                                var var1450: Int;
                                 var1450 = parent3.get_bindings().primary[13];
+                                var var1460: Bool;
                                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var1450 >= 0) {
                                     var1460 = hxd.Key.isPressed(var1450);
                                 } else {
                                     var1460 = false;
                                 }
+                                var var1474: Bool;
                                 if (!var1460) {
+                                    var var1464: Int;
                                     var1464 = parent3.get_bindings().secondary[13];
                                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var1464 >= 0) {
                                         var1474 = hxd.Key.isPressed(var1464);
@@ -2852,6 +2818,7 @@ class ReplaceItemWithDual extends Process {
                                     var1474 = true;
                                 }
                                 if (!var1474) {
+                                    var var1478: Int;
                                     var1478 = parent3.get_bindings().third[13];
                                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var1478 >= 0) {
                                         var70 = hxd.Key.isPressed(var1478);
@@ -2885,18 +2852,24 @@ class ReplaceItemWithDual extends Process {
                     if (var1504) {
                         this.select(this.riDesc, false);
                     } else {
+                        var var1608: Bool;
                         if (this.curDesc == this.riDesc) {
+                            var controller14: tool.Controller.ControllerAccess;
                             controller14 = this.controller;
                             if (!controller14.manualLock && !controller14.parent.isLocked && (controller14.parent.exclusiveId == null || controller14.parent.exclusiveId == controller14.id) && !(Sys.time() < controller14.parent.suspendTimer)) {
+                                var parent4: tool.Controller;
                                 parent4 = controller14.parent;
                                 if (!parent4.padIsPressed(parent4.get_bindings().padA[11]) && !parent4.padIsPressed(parent4.get_bindings().padB[11]) && !parent4.padIsPressed(parent4.get_bindings().padC[11])) {
+                                    var var1552: Int;
                                     var1552 = parent4.get_bindings().primary[11];
+                                    var var1562: Bool;
                                     if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var1552 >= 0) {
                                         var1562 = hxd.Key.isPressed(var1552);
                                     } else {
                                         var1562 = false;
                                     }
                                     if (!var1562) {
+                                        var var1566: Int;
                                         var1566 = parent4.get_bindings().secondary[11];
                                         if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var1566 >= 0) {
                                             var70 = hxd.Key.isPressed(var1566);
@@ -2907,7 +2880,9 @@ class ReplaceItemWithDual extends Process {
                                         var70 = true;
                                     }
                                     if (!var70) {
+                                        var var1579: Int;
                                         var1579 = parent4.get_bindings().third[11];
+                                        var var71: Bool;
                                         if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var1579 >= 0) {
                                             var71 = hxd.Key.isPressed(var1579);
                                         } else {
@@ -2934,30 +2909,42 @@ class ReplaceItemWithDual extends Process {
                                 this.showUIonDispose = false;
                                 SynergyUIHandler.resetIncludedAndExcluded();
                                 this.closing = true;
+                                var tw2: Tweenie;
                                 tw2 = this.tw;
+                                var var79: (Void -> Dynamic);
                                 var79 = () -> this.fControlLabel.alpha;
+                                var var80: (Void -> Float);
                                 if (var79 == null) {
                                     var80 = null;
                                 } else {
                                     var80 = () -> cast(var79(), Float);
                                 }
+                                var var81: ((Dynamic) -> Void);
                                 var81 = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
+                                var var82: ((Float) -> Void);
                                 var82 = var81;
                                 tw2.create_(var80, var82, null, 0.0, null, 100.0);
+                                var tw3: Tweenie;
                                 tw3 = this.tw;
+                                var var1614: (Void -> Dynamic);
                                 var1614 = () -> this.fb.y;
+                                var var1615: (Void -> Float);
                                 if (var1614 == null) {
                                     var1615 = null;
                                 } else {
                                     var1615 = () -> cast(var1614(), Float);
                                 }
+                                var var1616: ((Dynamic) -> Void);
                                 var1616 = function(var1: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(var1, Float);
     };
+                                var var1617: ((Float) -> Void);
                                 var1617 = var1616;
+                                var fbY: Float;
                                 fbY = this.fb.y;
+                                var var1623: Int;
                                 if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
                                     var1623 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
                                 } else {
@@ -2980,8 +2967,17 @@ class ReplaceItemWithDual extends Process {
                     }
                 }
             } else {
+                var controller15: tool.Controller.ControllerAccess;
                 controller15 = this.controller;
+                var var1748: Bool;
                 if (!controller15.manualLock && !controller15.parent.isLocked) {
+                    var var1681: tool.Controller;
+                    var var1709: Int;
+                    var var1719: Bool;
+                    var var1723: Int;
+                    var var1733: Bool;
+                    var var1737: Int;
+                    var var1747: Bool;
                     if (controller15.parent.exclusiveId != null) {
                         if (controller15.parent.exclusiveId == controller15.id && !(Sys.time() < controller15.parent.suspendTimer)) {
                             var1681 = controller15.parent;
@@ -3067,10 +3063,14 @@ class ReplaceItemWithDual extends Process {
                         this.noValidationFeedback();
                     }
                 } else {
+                    var controller5: tool.Controller.ControllerAccess;
                     controller5 = this.controller;
+                    var item3: tool.InventItem;
                     item3 = this.item;
                     if (item3._itemData == null) {
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                         dataItem = Data.item;
+                        var kind2: tool.InventItemKind;
                         kind2 = item3.kind;
                         switch (kind2) {
                             case Weapon(enumParam1998):

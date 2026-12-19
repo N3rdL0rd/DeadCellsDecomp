@@ -27,17 +27,10 @@ class RichterCastle extends DookuCastle {
     }
 
     public function addVaniaTorch(px: Float, py: Float, customId: String): Void {
-        var var52: Int;
-        var var73: Int;
-        var var88: Int;
-        var decoGrid2: Array<Int>;
-        var var92: Int;
-        var var121: Int;
-        var decoGrid3: Array<Int>;
-        var var125: Int;
         var lmap2: LevelMap = this.lmap;
         var var6: Int = Std.int(px / 24.0);
         var var45: Int = Std.int(py / 24.0) - 1;
+        var var52: Int;
         if (var6 >= 0 && var6 < lmap2.wid && var45 >= 0 && var45 < lmap2.hei) {
             var52 = lmap2.decoGrid[var6 + var45 * lmap2.wid];
         } else {
@@ -49,6 +42,7 @@ class RichterCastle extends DookuCastle {
         var lmap3: LevelMap = this.lmap;
         var var60: Int = Std.int(px / 24.0);
         var var65: Int = Std.int(py / 24.0) - 1;
+        var var73: Int;
         if (var60 >= 0 && var60 < lmap3.wid && var65 >= 0 && var65 < lmap3.hei) {
             var73 = lmap3.decoGrid[var60 + var65 * lmap3.wid];
         } else {
@@ -66,8 +60,11 @@ class RichterCastle extends DookuCastle {
         var var85: Int = Std.int(py1 / 24) - 3;
         for (var26 in 0...5) {
             for (var29 in 0...3) {
+                var var88: Int;
                 var88 = var82 + var29 + (var85 + var26) * lmap4.wid;
+                var decoGrid2: Array<Int>;
                 decoGrid2 = lmap4.decoGrid;
+                var var92: Int;
                 var92 = 1 << Type.enumIndex(var23);
                 decoGrid2[var88] = decoGrid2[var88] | var92;
             }
@@ -78,8 +75,11 @@ class RichterCastle extends DookuCastle {
         var var110: Int = Std.int(py1 / 24) - 3;
         for (var113 in 0...5) {
             for (var116 in 0...3) {
+                var var121: Int;
                 var121 = var106 + var116 + (var110 + var113) * lmap5.wid;
+                var decoGrid3: Array<Int>;
                 decoGrid3 = lmap5.decoGrid;
+                var var125: Int;
                 var125 = 1 << Type.enumIndex(var102);
                 decoGrid3[var121] = decoGrid3[var121] | var125;
             }
@@ -88,22 +88,10 @@ class RichterCastle extends DookuCastle {
     }
 
     public override function renderCustomDeco(r: Room): Void {
-        var mcx: Int;
-        var mcy: Int;
-        var z: DecoZone;
-        var lmap2: LevelMap;
-        var var25: DecoFlag;
-        var zXmin: Int;
-        var zYmin: Int;
-        var var83: Int;
-        var var85: Int;
-        var var88: Int;
-        var decoGrid2: Array<Int>;
-        var var91: Int;
-        var lmap3: LevelMap;
-        var var109: Int;
         super.renderCustomDeco(r);
         var m: Marker = null;
+        var mcx: Int;
+        var mcy: Int;
         for (m_it in r.getMarkersOfType("CustomDeco")) {
             m = m_it;
             mcx = r.x + m.cx;
@@ -116,6 +104,7 @@ class RichterCastle extends DookuCastle {
             mcx = r.x + m.cx;
             mcy = r.y + m.cy;
             if (m.mobId == "HauntedArmor") {
+                var z: DecoZone;
                 z = new DecoZone(null, null, null, null);
                 z.xmin = mcx - 3;
                 z.xmax = mcx + 4;
@@ -124,21 +113,32 @@ class RichterCastle extends DookuCastle {
                 z.hasGround = true;
                 z.fullRect = true;
                 z.init(this.lmap);
+                var lmap2: LevelMap;
                 lmap2 = this.lmap;
+                var var25: DecoFlag;
                 var25 = DecoFlag.Decorated;
+                var zXmin: Int;
                 zXmin = z.xmin;
+                var zYmin: Int;
                 zYmin = z.ymin;
+                var var83: Int;
                 var83 = z.xmax - z.xmin;
+                var var85: Int;
                 var85 = z.ymax - z.ymin;
                 for (var86 in 0...var85) {
                     for (var32 in 0...var83) {
+                        var var88: Int;
                         var88 = zXmin + var32 + (zYmin + var86) * lmap2.wid;
+                        var decoGrid2: Array<Int>;
                         decoGrid2 = lmap2.decoGrid;
+                        var var91: Int;
                         var91 = 1 << Type.enumIndex(var25);
                         decoGrid2[var88] = decoGrid2[var88] | var91;
                     }
                 }
+                var lmap3: LevelMap;
                 lmap3 = this.lmap;
+                var var109: Int;
                 if (mcx >= 0 && mcx < lmap3.wid && mcy >= 0 && mcy < lmap3.hei) {
                     var109 = lmap3.decoGrid[mcx + mcy * lmap3.wid];
                 } else {
@@ -153,19 +153,16 @@ class RichterCastle extends DookuCastle {
     }
 
     public override function placeWindow(cx: Int, cy: Int, hei: Int, wid: Int, nameBot: String, botHei: Int, nameMid: String, midHei: Int, nameTop: String, topHei: Int, abortFlags: Null<Int>): Void {
-        var var29: Int;
-        var decoGrid2: Array<Int>;
-        var var32: Int;
-        var var52: Int;
-        var decoGrid3: Array<Int>;
-        var var56: Int;
         super.placeWindow(cx, cy, hei, wid, nameBot, botHei, nameMid, midHei, nameTop, topHei, abortFlags);
         var lmap2: LevelMap = this.lmap;
         var var21: DecoFlag = DecoFlag.WallUsed;
         for (var15 in 0...hei) {
             for (var18 in 0...wid) {
+                var var29: Int;
                 var29 = cx + var18 + (cy + var15) * lmap2.wid;
+                var decoGrid2: Array<Int>;
                 decoGrid2 = lmap2.decoGrid;
+                var var32: Int;
                 var32 = 1 << Type.enumIndex(var21);
                 decoGrid2[var29] = decoGrid2[var29] | var32;
             }
@@ -174,8 +171,11 @@ class RichterCastle extends DookuCastle {
         var var41: DecoFlag = DecoFlag.NoDeco;
         for (var44 in 0...hei) {
             for (var47 in 0...wid) {
+                var var52: Int;
                 var52 = cx + var47 + (cy + var44) * lmap3.wid;
+                var decoGrid3: Array<Int>;
                 decoGrid3 = lmap3.decoGrid;
+                var var56: Int;
                 var56 = 1 << Type.enumIndex(var41);
                 decoGrid3[var52] = decoGrid3[var52] | var56;
             }

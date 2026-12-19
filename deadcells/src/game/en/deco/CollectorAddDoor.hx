@@ -109,17 +109,17 @@ class CollectorAddDoor extends en.Deco {
     }
 
     public function open(cb: (Void -> Void)): Void {
-        var var7: (Void -> Float);
-        var var9: ((Float) -> Void);
         this.isOpen = true;
         var tw2: Tweenie = this.tw;
         var var6: (Void -> Dynamic) = () -> this.offY;
+        var var7: (Void -> Float);
         if (var6 == null) {
             var7 = null;
         } else {
             var7 = () -> cast(var6(), Float);
         }
         var var8: ((Dynamic) -> Void) = (_setV) -> this.offY = cast(_setV, Float);
+        var var9: ((Float) -> Void);
         var9 = var8;
         var _tween: Tween = Tweenie.inlineL357(tw2, var7, var9, null, 75.0, 500.0);
         _tween.onEnd = () -> {
@@ -134,16 +134,16 @@ class CollectorAddDoor extends en.Deco {
     }
 
     public function close(): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.offY;
+        var var5: (Void -> Float);
         if (var4 == null) {
             var5 = null;
         } else {
             var5 = () -> cast(var4(), Float);
         }
         var var6: ((Dynamic) -> Void) = (_setV) -> this.offY = cast(_setV, Float);
+        var var7: ((Float) -> Void);
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 500.0);
         var audioRecv = this._level.lAudio;
@@ -155,13 +155,10 @@ class CollectorAddDoor extends en.Deco {
     }
 
     public override function postUpdate(): Void {
-        var var4: Float;
-        var var15: Float;
-        var var29: Float;
-        var var38: Float;
         super.postUpdate();
         var hsFront2: HSprite = this.hsFront;
         hsFront2.posChanged = true;
+        var var4: Float;
         if (this.spr != null) {
             var4 = this.spr.x;
         } else {
@@ -169,6 +166,7 @@ class CollectorAddDoor extends en.Deco {
         }
         hsFront2.x = var4;
         hsFront2.posChanged = true;
+        var var15: Float;
         if (this.spr != null) {
             var15 = this.spr.y;
         } else {
@@ -180,6 +178,7 @@ class CollectorAddDoor extends en.Deco {
         hsFront3.scaleX = this.dir;
         var hsDarkDoor2: HSprite = this.hsDarkDoor;
         hsDarkDoor2.posChanged = true;
+        var var29: Float;
         if (this.spr != null) {
             var29 = this.spr.x;
         } else {
@@ -187,6 +186,7 @@ class CollectorAddDoor extends en.Deco {
         }
         hsDarkDoor2.x = var29;
         hsDarkDoor2.posChanged = true;
+        var var38: Float;
         if (this.spr != null) {
             var38 = this.spr.y;
         } else {

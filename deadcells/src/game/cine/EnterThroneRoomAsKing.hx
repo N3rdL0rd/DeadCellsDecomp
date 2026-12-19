@@ -18,7 +18,6 @@ class EnterThroneRoomAsKing extends GameCinematic {
     public var impactY: Float;
 
     public function new(_hero: en.Hero) {
-        var var67: Int;
         this.forceFieldsClosed = false;
         super();
         this.hero = _hero;
@@ -30,6 +29,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
             e.destroy();
         }
         this.forceFields = pr.Level.inlineL41(this.hero._level.entitiesByClass, 47407);
+        var var67: Int;
         if (this.forceFields[0].cx < this.forceFields[1].cx) {
             var67 = this.forceFields[0].cx;
         } else {
@@ -637,8 +637,8 @@ class EnterThroneRoomAsKing extends GameCinematic {
     }
 
     public override function update(): Void {
-        var animFrame: Int;
         super.update();
+        var animFrame: Int;
         if (this.cd.fastCheck.exists(536870912)) {
             this.boss.dx = 0.1 * this.boss.dir;
             var anim: AnimManager = this.boss.spr.get_anim();

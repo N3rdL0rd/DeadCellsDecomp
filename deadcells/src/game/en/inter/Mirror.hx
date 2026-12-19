@@ -74,13 +74,6 @@ class Mirror extends en.Interactive {
     }
 
     public function showMob(instant: Bool = false): Void {
-        var var24: FrameData;
-        var tw2: Tweenie;
-        var var39: (Void -> Dynamic);
-        var var40: (Void -> Float);
-        var var41: ((Dynamic) -> Void);
-        var var42: ((Float) -> Void);
-        var _tween: Tween;
         this.root.removeChildren();
         try {
             var var7: Null<Float> = 0.5;
@@ -108,6 +101,7 @@ class Mirror extends en.Interactive {
         }
         if (this.mobSprite != null) {
             var get4: LibGroup = Assets.gameElements.groups.get("miroir_a");
+            var var24: FrameData;
             if (get4 == null) {
                 var24 = null;
             } else {
@@ -134,15 +128,21 @@ class Mirror extends en.Interactive {
             if (instant) {
                 this.mobSprite.alpha = 1.0;
             } else {
+                var tw2: Tweenie;
                 tw2 = this.tw;
+                var var39: (Void -> Dynamic);
                 var39 = () -> this.mobSprite.alpha;
+                var var40: (Void -> Float);
                 if (var39 == null) {
                     var40 = null;
                 } else {
                     var40 = () -> cast(var39(), Float);
                 }
+                var var41: ((Dynamic) -> Void);
                 var41 = (_setV) -> this.mobSprite.alpha = cast(_setV, Float);
+                var var42: ((Float) -> Void);
                 var42 = var41;
+                var _tween: Tween;
                 _tween = Tweenie.inlineL357(tw2, var40, var42, cast 0, 1.0, cast 1000);
                 _tween.onEnd = function() {
         var cd2: tool.Cooldown;
@@ -291,11 +291,10 @@ class Mirror extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var4: Float;
-        var var33: Float;
         super.postUpdate();
         var mirrorOff2: HSprite = this.mirrorOff;
         mirrorOff2.posChanged = true;
+        var var4: Float;
         if (this.spr != null) {
             var4 = this.spr.x;
         } else {
@@ -303,6 +302,7 @@ class Mirror extends en.Interactive {
         }
         mirrorOff2.x = var4;
         mirrorOff2.posChanged = true;
+        var var33: Float;
         if (this.spr != null) {
             var33 = this.spr.y;
         } else {
@@ -356,13 +356,6 @@ class Mirror extends en.Interactive {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var mobId2: String = this.mobId;
         if (mobId2 == null) {
@@ -378,23 +371,30 @@ class Mirror extends en.Interactive {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(mobId2, null);
             var var18: Int = ofString2.length + 1;
             if (var18 >= 0 && var18 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var18;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -415,13 +415,13 @@ class Mirror extends en.Interactive {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var v0: String;
         super.unserialize(__ctx);
         var var11: Int = __ctx.input.get(__ctx.inPos++);
         if (var11 == 128) {
             var11 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var v0: String;
         if (var11 == 0) {
             v0 = null;
         } else {

@@ -30,9 +30,9 @@ class Delayer {
     }
 
     public function cancelById(id: String): Void {
-        var var7: Task;
         var i: Int = 0;
         while (i < this.delays.length) {
+            var var7: Task;
             var7 = this.delays[i];
             if (var7.id == id) {
                 this.delays.splice(i, 1);
@@ -50,28 +50,28 @@ class Delayer {
     }
 
     public function addMs(id: String, cb: (Void -> Void), ms: Float): Void {
-        var var13: ((Dynamic, Dynamic) -> Int);
         this.delays.push(new Task(id, this.now + ms / 1000.0 * this.fps, cb));
         var delays2: Array<Task> = this.delays;
         var cmp2: ((Task, Task) -> Int) = this.cmp;
+        var var13: ((Dynamic, Dynamic) -> Int);
         var13 = cmp2;
         haxe.ds.ArraySort.sort(delays2, var13);
     }
 
     public function addS(id: String, cb: (Void -> Void), sec: Float): Void {
-        var var13: ((Dynamic, Dynamic) -> Int);
         this.delays.push(new Task(id, this.now + sec * this.fps, cb));
         var delays2: Array<Task> = this.delays;
         var cmp2: ((Task, Task) -> Int) = this.cmp;
+        var var13: ((Dynamic, Dynamic) -> Int);
         var13 = cmp2;
         haxe.ds.ArraySort.sort(delays2, var13);
     }
 
     public function addF(id: String, cb: (Void -> Void), frames: Float): Void {
-        var var11: ((Dynamic, Dynamic) -> Int);
         this.delays.push(new Task(id, this.now + frames, cb));
         var delays2: Array<Task> = this.delays;
         var cmp2: ((Task, Task) -> Int) = this.cmp;
+        var var11: ((Dynamic, Dynamic) -> Int);
         var11 = cmp2;
         haxe.ds.ArraySort.sort(delays2, var11);
     }
@@ -97,12 +97,12 @@ class Delayer {
     }
 
     public function modifyDelayF(id: String, addF: Float): Void {
-        var var13: ((Dynamic, Dynamic) -> Int);
         for (delay in this.delays) {
             delay.t += addF;
         }
         var delays2: Array<Task> = this.delays;
         var cmp2: ((Task, Task) -> Int) = this.cmp;
+        var var13: ((Dynamic, Dynamic) -> Int);
         var13 = cmp2;
         haxe.ds.ArraySort.sort(delays2, var13);
     }

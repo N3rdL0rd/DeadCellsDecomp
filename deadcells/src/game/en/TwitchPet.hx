@@ -42,9 +42,8 @@ class TwitchPet extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var var22: Bool;
-        var var28: Bool;
         super.fixedUpdate();
+        var var22: Bool;
         if (this.parent != null) {
             var parent2: Entity = this.parent;
             var22 = !(parent2.life > 0 && !parent2.destroyed);
@@ -55,6 +54,7 @@ class TwitchPet extends Entity {
             this.depop();
             return;
         }
+        var var28: Bool;
         if (this.target != null) {
             var target2: Entity = this.target;
             var28 = !(target2.life > 0 && !target2.destroyed);

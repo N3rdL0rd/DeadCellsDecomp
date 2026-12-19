@@ -25,23 +25,6 @@ class RedTeleporter extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var35: LevelMap;
-        var var43: Bool;
-        var var49: Room;
-        var var42: LevelMap;
-        var var122: Room;
-        var var124: LevelMap;
-        var var131: Room;
-        var var133: LevelMap;
-        var var139: pr.Level;
-        var var140: Int;
-        var var141: Float;
-        var var144: Float;
-        var var145: Platform;
-        var var153: Float;
-        var var157: Float;
-        var var165: Float;
-        var var169: Null<Bool>;
         super.initGfx();
         super.initSprite(Assets.gameElements, "redTeleporter", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, Assets.gameElements.getNormalMapFromGroup("redTeleporter"));
         this.spr.blendMode = h2d.BlendMode.None;
@@ -54,6 +37,7 @@ class RedTeleporter extends en.Interactive {
         (cast this.spr.addShader(glowShader) : GlowKey);
         var l: tool.EntityLight = super.createConfLight("RedTeleporter");
         l.offY = -5.0;
+        var var35: LevelMap;
         if (this._level == null) {
             var35 = null;
         } else {
@@ -61,6 +45,7 @@ class RedTeleporter extends en.Interactive {
         }
         var var37: Null<Int> = 3;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var35.infos.flagsProps;
+        var var43: Bool;
         if (null != null) {
             var43 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {
@@ -79,9 +64,11 @@ class RedTeleporter extends en.Interactive {
             }
         }
         if (var43 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && var35.infos.group != 3 && var35.infos.group != 1) {
+            var var49: Room;
             if (this._level == null) {
                 var49 = null;
             } else {
+                var var42: LevelMap;
                 if (this._level == null) {
                     var42 = null;
                 } else {
@@ -90,9 +77,11 @@ class RedTeleporter extends en.Interactive {
                 var49 = var42.getRoomAt(this.cx, this.cy);
             }
             if (var49 != null) {
+                var var122: Room;
                 if (this._level == null) {
                     var122 = null;
                 } else {
+                    var var124: LevelMap;
                     if (this._level == null) {
                         var124 = null;
                     } else {
@@ -100,10 +89,21 @@ class RedTeleporter extends en.Interactive {
                     }
                     var122 = var124.getRoomAt(this.cx, this.cy);
                 }
+                var var139: pr.Level;
+                var var140: Int;
+                var var141: Float;
+                var var144: Float;
+                var var145: Platform;
+                var var153: Float;
+                var var157: Float;
+                var var165: Float;
+                var var169: Null<Bool>;
                 if (var122.rType != "TeleportGate") {
+                    var var131: Room;
                     if (this._level == null) {
                         var131 = null;
                     } else {
+                        var var133: LevelMap;
                         if (this._level == null) {
                             var133 = null;
                         } else {
@@ -162,19 +162,8 @@ class RedTeleporter extends en.Interactive {
     }
 
     public override function minimapTracking(): Void {
-        var var3: LevelMap;
-        var var9: User;
-        var var21: Room;
-        var var40: LevelMap;
-        var var47: Room;
-        var var49: LevelMap;
-        var var55: Int;
-        var var57: Room;
-        var var59: LevelMap;
-        var cPoint: tool.CPoint;
-        var minimap2: MiniMap;
-        var cy2: Int;
         super.minimapTracking();
+        var var3: LevelMap;
         if (this._level == null) {
             var3 = null;
         } else {
@@ -182,6 +171,7 @@ class RedTeleporter extends en.Interactive {
         }
         var hasMarker2: Bool = var3.hasMarker("NoMinimap", this.cx, this.cy);
         if (!hasMarker2) {
+            var var9: User;
             if (this._level == null) {
                 var9 = null;
             } else {
@@ -191,9 +181,11 @@ class RedTeleporter extends en.Interactive {
                 HUD.ME.minimap.track(this, 15540223, "minimapRune", null, null, null, null, null);
             }
             if (this.hasBeenUsed) {
+                var var21: Room;
                 if (this._level == null) {
                     var21 = null;
                 } else {
+                    var var40: LevelMap;
                     if (this._level == null) {
                         var40 = null;
                     } else {
@@ -202,9 +194,11 @@ class RedTeleporter extends en.Interactive {
                     var21 = var40.getRoomAt(this.cx, this.cy);
                 }
                 for (m in var21.getMarkersOfType("RedTeleporter")) {
+                    var var47: Room;
                     if (this._level == null) {
                         var47 = null;
                     } else {
+                        var var49: LevelMap;
                         if (this._level == null) {
                             var49 = null;
                         } else {
@@ -212,10 +206,13 @@ class RedTeleporter extends en.Interactive {
                         }
                         var47 = var49.getRoomAt(this.cx, this.cy);
                     }
+                    var var55: Int;
                     var55 = var47.x + m.cx;
+                    var var57: Room;
                     if (this._level == null) {
                         var57 = null;
                     } else {
+                        var var59: LevelMap;
                         if (this._level == null) {
                             var59 = null;
                         } else {
@@ -223,12 +220,15 @@ class RedTeleporter extends en.Interactive {
                         }
                         var57 = var59.getRoomAt(this.cx, this.cy);
                     }
+                    var cPoint: tool.CPoint;
                     cPoint = new tool.CPoint(var55, var57.y + m.cy);
                     if (cPoint != null && cPoint.cx == this.cx && cPoint.cy == this.cy) {
                         continue;
                     }
                     this.hasBeenUsed = true;
+                    var minimap2: MiniMap;
                     minimap2 = HUD.ME.minimap;
+                    var cy2: Int;
                     cy2 = cPoint.cy;
                     minimap2.linkBetween(this.cx, this.cy, cPoint.cx, cPoint.cy);
                     break;
@@ -238,8 +238,8 @@ class RedTeleporter extends en.Interactive {
     }
 
     public override function onFocus(): Void {
-        var e: LightTip;
         super.onFocus();
+        var e: LightTip;
         if (!this._level.game.hero.inventory.hasItem("TeleportKey")) {
             e = super.createLightTip(null);
             e.setDelayS(1.0);
@@ -255,65 +255,6 @@ class RedTeleporter extends en.Interactive {
         var var3: Null<Int>;
         var var4: Entity;
         var var12: Bool;
-        var var8: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var127: LevelMap;
-        var var15: LevelMap;
-        var var36: Bool;
-        var var213: LevelMap;
-        var var215: Int;
-        var var218: Int;
-        var var39: Bool;
-        var var40: SpotFlags;
-        var var223: Int;
-        var var229: LevelMap;
-        var var34: LevelMap;
-        var var42: Bool;
-        var var320: LevelMap;
-        var var322: Int;
-        var var325: Int;
-        var var43: Bool;
-        var var330: SpotFlags;
-        var var334: Int;
-        var var339: Bool;
-        var var349: Int;
-        var var350: Int;
-        var var50: Int;
-        var var362: LevelMap;
-        var wid2: Int;
-        var var381: Bool;
-        var wid3: Int;
-        var var395: LevelMap;
-        var var56: Bool;
-        var var449: LevelMap;
-        var var451: Int;
-        var wid4: Int;
-        var var454: Int;
-        var var58: Bool;
-        var var459: SpotFlags;
-        var var463: Int;
-        var var469: Int;
-        var var475: Int;
-        var var478: LevelMap;
-        var wid5: Int;
-        var var500: Bool;
-        var wid6: Int;
-        var var514: LevelMap;
-        var var569: Bool;
-        var var571: LevelMap;
-        var var573: Int;
-        var wid7: Int;
-        var var576: Int;
-        var var579: Bool;
-        var var582: SpotFlags;
-        var var586: Int;
-        var var592: Int;
-        var var59: ((Int, Int) -> Bool);
-        var var604: Int;
-        var var606: Int;
-        var var631: Int;
-        var var641: Int;
         if (super.canBeActivated(by)) {
             var60 = false;
             var3 = null;
@@ -321,12 +262,15 @@ class RedTeleporter extends en.Interactive {
             if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
                 var12 = false;
             } else {
+                var var8: LevelMap;
                 if (by._level == null) {
                     var8 = null;
                 } else {
                     var8 = by._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var cy2: Int;
                 cy2 = this.cy;
                 var12 = cx2 < 0 || cx2 >= var8.wid || cy2 < 0 || cy2 >= var8.hei || var8.collisions[cx2 + cy2 * var8.wid] & 1 != 0;
             }
@@ -348,11 +292,14 @@ class RedTeleporter extends en.Interactive {
             var var28: Int = var104;
             var var29: Int = var113;
             var var30: Int = var124;
+            var var127: LevelMap;
             if (by._level == null) {
                 var127 = null;
             } else {
                 var127 = by._level.map;
             }
+            var var15: LevelMap;
+            var var36: Bool;
             if (var93 >= 0 && var93 < var127.wid && var104 >= 0 && var104 < var127.hei) {
                 if (var93 < 0 || var93 >= var127.wid || var104 < 0 || var104 >= var127.hei || var127.collisions[var93 + var104 * var127.wid] & 1 != 0 && var127.collisions[var93 + var104 * var127.wid] & 4 == 0) {
                     if (var60) {
@@ -404,19 +351,25 @@ class RedTeleporter extends en.Interactive {
                     var36 = false;
                 }
             }
+            var var39: Bool;
             if (!var36) {
+                var var213: LevelMap;
                 if (by._level == null) {
                     var213 = null;
                 } else {
                     var213 = by._level.map;
                 }
+                var var215: Int;
                 var215 = cast(var3, Int);
+                var var218: Int;
                 var218 = var93 + var104 * var213.wid;
                 if (var218 >= var213.fastSpots.length) {
                     var39 = false;
                 } else {
+                    var var40: SpotFlags;
                     var40 = var213.fastSpots[var218];
                     if (var40 != null) {
+                        var var223: Int;
                         if (var215 > 31) {
                             var223 = var40.high;
                         } else {
@@ -430,12 +383,16 @@ class RedTeleporter extends en.Interactive {
             } else {
                 var39 = true;
             }
+            var var339: Bool;
             if (var39) {
+                var var229: LevelMap;
                 if (by._level == null) {
                     var229 = null;
                 } else {
                     var229 = by._level.map;
                 }
+                var var34: LevelMap;
+                var var42: Bool;
                 if (var113 >= 0 && var113 < var229.wid && var124 >= 0 && var124 < var229.hei) {
                     if (var113 < 0 || var113 >= var229.wid || var124 < 0 || var124 >= var229.hei || var229.collisions[var113 + var124 * var229.wid] & 1 != 0 && var229.collisions[var113 + var124 * var229.wid] & 4 == 0) {
                         if (var60) {
@@ -487,19 +444,25 @@ class RedTeleporter extends en.Interactive {
                         var42 = false;
                     }
                 }
+                var var43: Bool;
                 if (!var42) {
+                    var var320: LevelMap;
                     if (by._level == null) {
                         var320 = null;
                     } else {
                         var320 = by._level.map;
                     }
+                    var var322: Int;
                     var322 = cast(var3, Int);
+                    var var325: Int;
                     var325 = var113 + var124 * var320.wid;
                     if (var325 >= var320.fastSpots.length) {
                         var43 = false;
                     } else {
+                        var var330: SpotFlags;
                         var330 = var320.fastSpots[var325];
                         if (var330 != null) {
+                            var var334: Int;
                             if (var322 > 31) {
                                 var334 = var330.high;
                             } else {
@@ -532,9 +495,11 @@ class RedTeleporter extends en.Interactive {
                 var30 = var113;
             }
             if (var29 < var125) {
+                var var349: Int;
                 var349 = var125;
                 var125 = var29;
                 var29 = var349;
+                var var350: Int;
                 var350 = var28;
                 var28 = var30;
                 var30 = var350;
@@ -547,21 +512,28 @@ class RedTeleporter extends en.Interactive {
             var var48: Int = (var28 < var30 ? 1 : -1);
             var var359: Bool = true;
             if (var348) {
+                var var50: Int;
                 var50 = var29 + 1;
                 for (var360 in var125...var50) {
+                    var var362: LevelMap;
                     if (var4._level == null) {
                         var362 = null;
                     } else {
                         var362 = var4._level.map;
                     }
+                    var var395: LevelMap;
+                    var var56: Bool;
                     if (var47 >= 0 && var47 < var362.wid && var360 >= 0 && var360 < var362.hei) {
+                        var var381: Bool;
                         if (var47 >= 0 && var47 < var362.wid && var360 >= 0 && var360 < var362.hei) {
+                            var wid2: Int;
                             wid2 = var362.wid;
                             var381 = var362.collisions[var47 + var360 * var362.wid] & 1 != 0;
                         } else {
                             var381 = true;
                         }
                         if (var381) {
+                            var wid3: Int;
                             wid3 = var362.wid;
                             if (var362.collisions[var47 + var360 * var362.wid] & 4 == 0) {
                                 if (var60) {
@@ -616,20 +588,27 @@ class RedTeleporter extends en.Interactive {
                             var56 = false;
                         }
                     }
+                    var var58: Bool;
                     if (!var56) {
+                        var var449: LevelMap;
                         if (var4._level == null) {
                             var449 = null;
                         } else {
                             var449 = var4._level.map;
                         }
+                        var var451: Int;
                         var451 = cast(var3, Int);
+                        var wid4: Int;
                         wid4 = var449.wid;
+                        var var454: Int;
                         var454 = var47 + var360 * var449.wid;
                         if (var454 >= var449.fastSpots.length) {
                             var58 = false;
                         } else {
+                            var var459: SpotFlags;
                             var459 = var449.fastSpots[var454];
                             if (var459 != null) {
+                                var var463: Int;
                                 if (var451 > 31) {
                                     var463 = var459.high;
                                 } else {
@@ -647,6 +626,7 @@ class RedTeleporter extends en.Interactive {
                         var359 = false;
                         break;
                     }
+                    var var469: Int;
                     var469 = var358 - var354;
                     var358 = var469;
                     if (var469 < 0) {
@@ -655,21 +635,28 @@ class RedTeleporter extends en.Interactive {
                     }
                 }
             } else {
+                var var475: Int;
                 var475 = var29 + 1;
                 for (var476 in var125...var475) {
+                    var var478: LevelMap;
                     if (var4._level == null) {
                         var478 = null;
                     } else {
                         var478 = var4._level.map;
                     }
+                    var var514: LevelMap;
+                    var var569: Bool;
                     if (var476 >= 0 && var476 < var478.wid && var47 >= 0 && var47 < var478.hei) {
+                        var var500: Bool;
                         if (var476 >= 0 && var476 < var478.wid && var47 >= 0 && var47 < var478.hei) {
+                            var wid5: Int;
                             wid5 = var478.wid;
                             var500 = var478.collisions[var476 + var47 * var478.wid] & 1 != 0;
                         } else {
                             var500 = true;
                         }
                         if (var500) {
+                            var wid6: Int;
                             wid6 = var478.wid;
                             if (var478.collisions[var476 + var47 * var478.wid] & 4 == 0) {
                                 if (var60) {
@@ -724,20 +711,27 @@ class RedTeleporter extends en.Interactive {
                             var569 = false;
                         }
                     }
+                    var var579: Bool;
                     if (!var569) {
+                        var var571: LevelMap;
                         if (var4._level == null) {
                             var571 = null;
                         } else {
                             var571 = var4._level.map;
                         }
+                        var var573: Int;
                         var573 = cast(var3, Int);
+                        var wid7: Int;
                         wid7 = var571.wid;
+                        var var576: Int;
                         var576 = var476 + var47 * var571.wid;
                         if (var576 >= var571.fastSpots.length) {
                             var579 = false;
                         } else {
+                            var var582: SpotFlags;
                             var582 = var571.fastSpots[var576];
                             if (var582 != null) {
+                                var var586: Int;
                                 if (var573 > 31) {
                                     var586 = var582.high;
                                 } else {
@@ -755,6 +749,7 @@ class RedTeleporter extends en.Interactive {
                         var359 = false;
                         break;
                     }
+                    var var592: Int;
                     var592 = var358 - var354;
                     var358 = var592;
                     if (var592 < 0) {
@@ -769,11 +764,14 @@ class RedTeleporter extends en.Interactive {
         var var597: Int = var104;
         var var598: Int = var113;
         var var599: Int = var124;
+        var var59: ((Int, Int) -> Bool);
         if (var60) {
             var59 = by.isPositionEmptyWithoutOneWay;
         } else {
             var59 = by.isPositionEmpty;
         }
+        var var604: Int;
+        var var606: Int;
         if (var59(var93, var104) && var59(var113, var124)) {
             var var603: Int = var124 - var104;
             var604 = var113 - var93;
@@ -811,6 +809,7 @@ class RedTeleporter extends en.Interactive {
                     var624 = false;
                     break;
                 }
+                var var631: Int;
                 var631 = var621 - var617;
                 var621 = var631;
                 if (var631 < 0) {
@@ -825,6 +824,7 @@ class RedTeleporter extends en.Interactive {
                     var624 = false;
                     break;
                 }
+                var var641: Int;
                 var641 = var621 - var617;
                 var621 = var641;
                 if (var641 < 0) {
@@ -837,14 +837,6 @@ class RedTeleporter extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var29: Room;
-        var var30: LevelMap;
-        var var99: Room;
-        var var101: LevelMap;
-        var var107: Int;
-        var var109: Room;
-        var var111: LevelMap;
-        var cPoint: tool.CPoint;
         super.onActivate(by, lp);
         if (!by.inventory.hasItem("TeleportKey")) {
             var cd2: tool.Cooldown = this.cd;
@@ -855,9 +847,11 @@ class RedTeleporter extends en.Interactive {
             audioRecv.playEventAt((cast loader.loadCache("sfx/inter/rune_tp_rub.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
             return;
         }
+        var var29: Room;
         if (this._level == null) {
             var29 = null;
         } else {
+            var var30: LevelMap;
             if (this._level == null) {
                 var30 = null;
             } else {
@@ -866,9 +860,11 @@ class RedTeleporter extends en.Interactive {
             var29 = var30.getRoomAt(this.cx, this.cy);
         }
         for (m in var29.getMarkersOfType("RedTeleporter")) {
+            var var99: Room;
             if (this._level == null) {
                 var99 = null;
             } else {
+                var var101: LevelMap;
                 if (this._level == null) {
                     var101 = null;
                 } else {
@@ -876,10 +872,13 @@ class RedTeleporter extends en.Interactive {
                 }
                 var99 = var101.getRoomAt(this.cx, this.cy);
             }
+            var var107: Int;
             var107 = var99.x + m.cx;
+            var var109: Room;
             if (this._level == null) {
                 var109 = null;
             } else {
+                var var111: LevelMap;
                 if (this._level == null) {
                     var111 = null;
                 } else {
@@ -887,6 +886,7 @@ class RedTeleporter extends en.Interactive {
                 }
                 var109 = var111.getRoomAt(this.cx, this.cy);
             }
+            var cPoint: tool.CPoint;
             cPoint = new tool.CPoint(var107, var109.y + m.cy);
             if (cPoint != null && cPoint.cx == this.cx && cPoint.cy == this.cy) {
                 continue;

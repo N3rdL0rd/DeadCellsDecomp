@@ -15,10 +15,6 @@ class TriggeredSpikes extends en.ltrap.Spikes {
     }
 
     public override function goIn(instant: Bool): Void {
-        var var16: Bool;
-        var var18: LevelMap;
-        var var66: LevelMap;
-        var var73: LevelMap;
         super.goIn(instant);
         var var5: Float = this.ang;
         while (var5 < -3.141592653589793) {
@@ -41,6 +37,7 @@ class TriggeredSpikes extends en.ltrap.Spikes {
         while (var35 > 3.141592653589793) {
             var35 -= 6.283185307179586;
         }
+        var var16: Bool;
         if (!(0.2 >= (var35 < 0.0 ? -var35 : var35))) {
             var var11: Float = this.ang;
             while (var11 < -3.141592653589793) {
@@ -68,18 +65,21 @@ class TriggeredSpikes extends en.ltrap.Spikes {
             var16 = true;
         }
         if (var16) {
+            var var18: LevelMap;
             if (this._level == null) {
                 var18 = null;
             } else {
                 var18 = this._level.map;
             }
             var18.removeSpot(21, this.cx, this.cy);
+            var var66: LevelMap;
             if (this._level == null) {
                 var66 = null;
             } else {
                 var66 = this._level.map;
             }
             var66.removeSpot(21, this.cx, this.cy + 1);
+            var var73: LevelMap;
             if (this._level == null) {
                 var73 = null;
             } else {
@@ -90,10 +90,6 @@ class TriggeredSpikes extends en.ltrap.Spikes {
     }
 
     public override function goOut(instant: Bool, ignoreOnOut: Bool = false): Void {
-        var var19: Bool;
-        var var21: LevelMap;
-        var var71: LevelMap;
-        var var80: LevelMap;
         super.goOut(instant, ignoreOnOut);
         var var8: Float = this.ang;
         while (var8 < -3.141592653589793) {
@@ -116,6 +112,7 @@ class TriggeredSpikes extends en.ltrap.Spikes {
         while (var37 > 3.141592653589793) {
             var37 -= 6.283185307179586;
         }
+        var var19: Bool;
         if (!(0.2 >= (var37 < 0.0 ? -var37 : var37))) {
             var var14: Float = this.ang;
             while (var14 < -3.141592653589793) {
@@ -143,18 +140,21 @@ class TriggeredSpikes extends en.ltrap.Spikes {
             var19 = true;
         }
         if (var19) {
+            var var21: LevelMap;
             if (this._level == null) {
                 var21 = null;
             } else {
                 var21 = this._level.map;
             }
             var21.addSpot(21, this.cx, this.cy);
+            var var71: LevelMap;
             if (this._level == null) {
                 var71 = null;
             } else {
                 var71 = this._level.map;
             }
             var71.addSpot(21, this.cx, this.cy + 1);
+            var var80: LevelMap;
             if (this._level == null) {
                 var80 = null;
             } else {
@@ -179,13 +179,6 @@ class TriggeredSpikes extends en.ltrap.Spikes {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var triggerId2: String = this.triggerId;
         if (triggerId2 == null) {
@@ -201,23 +194,30 @@ class TriggeredSpikes extends en.ltrap.Spikes {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(triggerId2, null);
             var var18: Int = ofString2.length + 1;
             if (var18 >= 0 && var18 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var18;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -238,13 +238,13 @@ class TriggeredSpikes extends en.ltrap.Spikes {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: String;
         super.unserialize(__ctx);
         var var11: Int = __ctx.input.get(__ctx.inPos++);
         if (var11 == 128) {
             var11 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var8: String;
         if (var11 == 0) {
             var8 = null;
         } else {

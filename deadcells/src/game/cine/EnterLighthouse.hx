@@ -25,8 +25,6 @@ class EnterLighthouse extends GameCinematic {
     public var entranceRoom: Room;
 
     public function new(hero: en.Hero) {
-        var var130: Int;
-        var var144: Int;
         this.nbWidthCase = 2;
         super();
         this.manager = (pr.Level.inlineL41(hero._level.entitiesByClass, 26020) : Array<en.AmazonManager>)[0];
@@ -55,6 +53,7 @@ class EnterLighthouse extends GameCinematic {
         var name: String = Lang.t.get(pr.Game.ME.curLevel.map.infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
+        var var130: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var130 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -63,6 +62,7 @@ class EnterLighthouse extends GameCinematic {
         var var138: Int = Std.int(var130 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
         nameBossTxt.posChanged = true;
         nameBossTxt.x = var138;
+        var var144: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var144 = Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -411,33 +411,17 @@ class EnterLighthouse extends GameCinematic {
     }
 
     public override function postUpdate(): Void {
-        var var11: Bool;
-        var var43: Float;
-        var var15: CdInst;
-        var var62: CdInst;
-        var nbWidthCase2: Int;
-        var var29: pr.Game;
-        var curLevel2: pr.Level;
-        var curLevelFx: Fx;
-        var servanteSurvival2: en.mob.AmazonSurvival;
-        var var81: Float;
-        var cx2: Int;
-        var cx3: Float;
-        var xr2: Float;
-        var var91: Float;
-        var var94: Float;
-        var servanteSurvival3: en.mob.AmazonSurvival;
-        var cy3: Int;
-        var cy2: Float;
-        var yr2: Float;
         this.tw.update();
         if (this.cd.fastCheck.exists(528482304)) {
             var cd2: Cooldown = this.cd;
             var var37: Float = 0.06 * this.cd.baseFps;
+            var var11: Bool;
             if (cd2.fastCheck.exists(570425344)) {
                 var11 = true;
             } else {
+                var var43: Float;
                 var43 = Math.ffloor(var37 * 1000.0) / 1000.0;
+                var var15: CdInst;
                 var15 = cd2._getCdObject(570425344);
                 if (var15 != null && var43 < var15.frames && false) {
                 } else {
@@ -460,6 +444,7 @@ class EnterLighthouse extends GameCinematic {
                         if (var43 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
+                            var var62: CdInst;
                             var62 = cd2._getCdObject(570425344);
                             if (var62 == null) {
                                 throw 'cannot bind onComplete(${570425344}): cooldown ${570425344} isn\'t running';
@@ -474,21 +459,36 @@ class EnterLighthouse extends GameCinematic {
                 if (this.nbWidthCase < 20) {
                     this.nbWidthCase++;
                 }
+                var nbWidthCase2: Int;
                 nbWidthCase2 = this.nbWidthCase;
                 for (i in 0...nbWidthCase2) {
+                    var var29: pr.Game;
                     var29 = pr.Game.ME;
+                    var curLevel2: pr.Level;
                     curLevel2 = var29.curLevel;
+                    var curLevelFx: Fx;
                     curLevelFx = var29.curLevel.fx;
+                    var servanteSurvival2: en.mob.AmazonSurvival;
                     servanteSurvival2 = this.servanteSurvival;
+                    var var81: Float;
                     var81 = this.nbWidthCase / 2.0;
+                    var cx2: Int;
                     cx2 = servanteSurvival2.cx;
+                    var cx3: Float;
                     cx3 = servanteSurvival2.cx;
+                    var xr2: Float;
                     xr2 = servanteSurvival2.xr;
+                    var var91: Float;
                     var91 = (cx3 + servanteSurvival2.xr) * 24.0 - Std.int(var81) * 24;
+                    var var94: Float;
                     var94 = i * 24;
+                    var servanteSurvival3: en.mob.AmazonSurvival;
                     servanteSurvival3 = this.servanteSurvival;
+                    var cy3: Int;
                     cy3 = servanteSurvival3.cy;
+                    var cy2: Float;
                     cy2 = servanteSurvival3.cy;
+                    var yr2: Float;
                     yr2 = servanteSurvival3.yr;
                     curLevelFx.fireBlue(var91 + var94, (cy2 + servanteSurvival3.yr) * 24.0 + 5.0);
                 }

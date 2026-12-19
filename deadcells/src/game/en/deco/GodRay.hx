@@ -28,7 +28,6 @@ class GodRay extends en.Deco {
     }
 
     public override function initGfx(): Void {
-        var var28: LevelMap;
         super.initGfx();
         var assetsFx: SpriteLib = Assets.fx;
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
@@ -56,6 +55,7 @@ class GodRay extends en.Deco {
         hSpriteBE.updateTile();
         this.godRays = hSpriteBE;
         this.godRays.x = (this.cx + this.xr) * 24.0;
+        var var28: LevelMap;
         if (this._level == null) {
             var28 = null;
         } else {

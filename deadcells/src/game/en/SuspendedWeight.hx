@@ -89,46 +89,15 @@ class SuspendedWeight extends Entity {
     }
 
     public override function onTouch(e: Entity): Void {
-        var var6: Int;
-        var var7: Int;
-        var var8: Int;
-        var var13: Bool;
-        var var19: Array<Float>;
-        var var60: Float;
-        var var63: Float;
-        var var24: Float;
-        var var73: Float;
-        var var85: Float;
-        var var98: Float;
-        var var101: Float;
-        var var117: Float;
-        var var125: Float;
-        var a: tool.atk.AttackData;
-        var var160: Array<Float>;
-        var var172: Float;
-        var var175: Float;
-        var var184: Float;
-        var var189: Float;
-        var var202: Float;
-        var var218: Float;
-        var var221: Float;
-        var var237: Float;
-        var var245: Float;
-        var var274: Array<Float>;
-        var var286: Float;
-        var var289: Float;
-        var var298: Float;
-        var var303: Float;
-        var var316: Float;
-        var var332: Float;
-        var var335: Float;
-        var var351: Float;
-        var var359: Float;
         super.onTouch(e);
         if (this.canHit) {
+            var var13: Bool;
             if (this.alreadyHitEntities != null) {
+                var var6: Int;
                 var6 = e.__uid;
+                var var7: Int;
                 var7 = -1;
+                var var8: Int;
                 var8 = -1;
                 for (var10 in this.alreadyHitEntities) {
                     var8++;
@@ -144,21 +113,29 @@ class SuspendedWeight extends Entity {
             if (var13) {
                 return;
             }
+            var a: tool.atk.AttackData;
             if (e._team == this._level.teamMob && Std.is(e, en.Mob)) {
+                var var19: Array<Float>;
                 var19 = [30.0];
+                var var60: Float;
                 if (var19.length == 1) {
                     if (Cdb.NO_RANDOM) {
                         var60 = var19[0];
                     } else {
+                        var var63: Float;
                         var63 = var19[0];
+                        var var24: Float;
                         if (null == null) {
                             var24 = 0.9 + Math.random() * 0.20000000000000007;
                         } else {
+                            var var73: Float;
                             var73 = (null.seed * 16807.0) % 2147483647.0;
                             null.seed = var73;
                             var24 = 0.9 + ((Std.int(var73) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                         }
+                        var var85: Float;
                         var85 = var63 * var24;
+                        var var98: Float;
                         if (Type.typeof(var19[0]) == Type.ValueType.TInt) {
                             var98 = Std.int((var85 > 0.0 ? var85 + 0.5 : (var85 < 0.0 ? var85 - 0.5 : 0.0)));
                         } else {
@@ -168,10 +145,13 @@ class SuspendedWeight extends Entity {
                     }
                 } else {
                     if (null == null) {
+                        var var101: Float;
                         var101 = var19[0];
                         var60 = var101 + Math.random() * (var19[1] - var101);
                     } else {
+                        var var117: Float;
                         var117 = var19[0];
+                        var var125: Float;
                         var125 = (null.seed * 16807.0) % 2147483647.0;
                         null.seed = var125;
                         var60 = var117 + ((Std.int(var125) & 1073741823) : Int) % 10007 / 10007.0 * (var19[1] - var117);
@@ -183,20 +163,27 @@ class SuspendedWeight extends Entity {
                 }
             } else {
                 if (this.source != null && Std.is(this.source, en.Mob) && Std.is(e, en.Hero)) {
+                    var var160: Array<Float>;
                     var160 = [10.0];
+                    var var172: Float;
                     if (var160.length == 1) {
                         if (Cdb.NO_RANDOM) {
                             var172 = var160[0];
                         } else {
+                            var var175: Float;
                             var175 = var160[0];
+                            var var184: Float;
                             if (null == null) {
                                 var184 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
+                                var var189: Float;
                                 var189 = (null.seed * 16807.0) % 2147483647.0;
                                 null.seed = var189;
                                 var184 = 0.9 + ((Std.int(var189) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
+                            var var202: Float;
                             var202 = var175 * var184;
+                            var var218: Float;
                             if (Type.typeof(var160[0]) == Type.ValueType.TInt) {
                                 var218 = Std.int((var202 > 0.0 ? var202 + 0.5 : (var202 < 0.0 ? var202 - 0.5 : 0.0)));
                             } else {
@@ -206,10 +193,13 @@ class SuspendedWeight extends Entity {
                         }
                     } else {
                         if (null == null) {
+                            var var221: Float;
                             var221 = var160[0];
                             var172 = var221 + Math.random() * (var160[1] - var221);
                         } else {
+                            var var237: Float;
                             var237 = var160[0];
+                            var var245: Float;
                             var245 = (null.seed * 16807.0) % 2147483647.0;
                             null.seed = var245;
                             var172 = var237 + ((Std.int(var245) & 1073741823) : Int) % 10007 / 10007.0 * (var160[1] - var237);
@@ -219,20 +209,27 @@ class SuspendedWeight extends Entity {
                 }
             }
             if (Std.is(e, en.inter.BreakableTile)) {
+                var var274: Array<Float>;
                 var274 = [30.0];
+                var var286: Float;
                 if (var274.length == 1) {
                     if (Cdb.NO_RANDOM) {
                         var286 = var274[0];
                     } else {
+                        var var289: Float;
                         var289 = var274[0];
+                        var var298: Float;
                         if (null == null) {
                             var298 = 0.9 + Math.random() * 0.20000000000000007;
                         } else {
+                            var var303: Float;
                             var303 = (null.seed * 16807.0) % 2147483647.0;
                             null.seed = var303;
                             var298 = 0.9 + ((Std.int(var303) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                         }
+                        var var316: Float;
                         var316 = var289 * var298;
+                        var var332: Float;
                         if (Type.typeof(var274[0]) == Type.ValueType.TInt) {
                             var332 = Std.int((var316 > 0.0 ? var316 + 0.5 : (var316 < 0.0 ? var316 - 0.5 : 0.0)));
                         } else {
@@ -242,10 +239,13 @@ class SuspendedWeight extends Entity {
                     }
                 } else {
                     if (null == null) {
+                        var var335: Float;
                         var335 = var274[0];
                         var286 = var335 + Math.random() * (var274[1] - var335);
                     } else {
+                        var var351: Float;
                         var351 = var274[0];
+                        var var359: Float;
                         var359 = (null.seed * 16807.0) % 2147483647.0;
                         null.seed = var359;
                         var286 = var351 + ((Std.int(var359) & 1073741823) : Int) % 10007 / 10007.0 * (var274[1] - var351);
@@ -326,27 +326,6 @@ class SuspendedWeight extends Entity {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out8: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var out9: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out10: haxe.io.BytesBuffer;
-        var out15: haxe.io.BytesBuffer;
-        var b11: hl.Bytes;
-        var pos11: Int;
-        var out16: haxe.io.BytesBuffer;
-        var b12: hl.Bytes;
-        var pos12: Int;
-        var out17: haxe.io.BytesBuffer;
-        var out18: haxe.io.BytesBuffer;
-        var b13: hl.Bytes;
-        var pos13: Int;
-        var out19: haxe.io.BytesBuffer;
-        var b14: hl.Bytes;
-        var pos14: Int;
-        var out20: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var bounces2: Int = this.bounces;
         if (bounces2 >= 0 && bounces2 < 128) {
@@ -415,23 +394,30 @@ class SuspendedWeight extends Entity {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(weightName2, null);
             var var107: Int = ofString2.length + 1;
             if (var107 >= 0 && var107 < 128) {
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                     (@:privateAccess out8.__expand(0));
                 }
+                var b5: hl.Bytes;
                 b5 = (@:privateAccess out8.b);
+                var pos5: Int;
                 pos5 = (@:privateAccess out8.pos);
                 @:privateAccess out8.pos = pos5 + 1;
                 b5[pos5] = var107;
             } else {
+                var out9: haxe.io.BytesBuffer;
                 out9 = __ctx.out;
                 if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
                     (@:privateAccess out9.__expand(0));
                 }
+                var b6: hl.Bytes;
                 b6 = (@:privateAccess out9.b);
+                var pos6: Int;
                 pos6 = (@:privateAccess out9.pos);
                 @:privateAccess out9.pos = pos6 + 1;
                 b6[pos6] = 128;
+                var out10: haxe.io.BytesBuffer;
                 out10 = __ctx.out;
                 if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
                     (@:privateAccess out10.__expand(0));
@@ -481,23 +467,30 @@ class SuspendedWeight extends Entity {
         } else {
             var var182: Int = alreadyHitEntities2.length + 1;
             if (var182 >= 0 && var182 < 128) {
+                var out15: haxe.io.BytesBuffer;
                 out15 = __ctx.out;
                 if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
                     (@:privateAccess out15.__expand(0));
                 }
+                var b11: hl.Bytes;
                 b11 = (@:privateAccess out15.b);
+                var pos11: Int;
                 pos11 = (@:privateAccess out15.pos);
                 @:privateAccess out15.pos = pos11 + 1;
                 b11[pos11] = var182;
             } else {
+                var out16: haxe.io.BytesBuffer;
                 out16 = __ctx.out;
                 if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
                     (@:privateAccess out16.__expand(0));
                 }
+                var b12: hl.Bytes;
                 b12 = (@:privateAccess out16.b);
+                var pos12: Int;
                 pos12 = (@:privateAccess out16.pos);
                 @:privateAccess out16.pos = pos12 + 1;
                 b12[pos12] = 128;
+                var out17: haxe.io.BytesBuffer;
                 out17 = __ctx.out;
                 if ((@:privateAccess out17.size) < (@:privateAccess out17.pos) + 4) {
                     (@:privateAccess out17.__expand(0));
@@ -507,23 +500,30 @@ class SuspendedWeight extends Entity {
             }
             for (var216 in alreadyHitEntities2) {
                 if (var216 >= 0 && var216 < 128) {
+                    var out18: haxe.io.BytesBuffer;
                     out18 = __ctx.out;
                     if ((@:privateAccess out18.pos) == (@:privateAccess out18.size)) {
                         (@:privateAccess out18.__expand(0));
                     }
+                    var b13: hl.Bytes;
                     b13 = (@:privateAccess out18.b);
+                    var pos13: Int;
                     pos13 = (@:privateAccess out18.pos);
                     @:privateAccess out18.pos = pos13 + 1;
                     b13[pos13] = var216;
                 } else {
+                    var out19: haxe.io.BytesBuffer;
                     out19 = __ctx.out;
                     if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
                         (@:privateAccess out19.__expand(0));
                     }
+                    var b14: hl.Bytes;
                     b14 = (@:privateAccess out19.b);
+                    var pos14: Int;
                     pos14 = (@:privateAccess out19.pos);
                     @:privateAccess out19.pos = pos14 + 1;
                     b14[pos14] = 128;
+                    var out20: haxe.io.BytesBuffer;
                     out20 = __ctx.out;
                     if ((@:privateAccess out20.size) < (@:privateAccess out20.pos) + 4) {
                         (@:privateAccess out20.__expand(0));
@@ -567,9 +567,6 @@ class SuspendedWeight extends Entity {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var15: String;
-        var var20: Array<Int>;
-        var e0: Int;
         super.unserialize(__ctx);
         var var28: Int = __ctx.input.get(__ctx.inPos++);
         if (var28 == 128) {
@@ -589,6 +586,7 @@ class SuspendedWeight extends Entity {
             var50 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var15: String;
         if (var50 == 0) {
             var15 = null;
         } else {
@@ -604,12 +602,14 @@ class SuspendedWeight extends Entity {
             var87 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var20: Array<Int>;
         if (var87 == 0) {
             var20 = null;
         } else {
             var20 = ([] : Array<Int>);
             var var100: Int = var87 - 1;
             for (var22 in 0...var100) {
+                var e0: Int;
                 e0 = __ctx.input.get(__ctx.inPos++);
                 if (e0 == 128) {
                     e0 = __ctx.input.getInt32(__ctx.inPos);

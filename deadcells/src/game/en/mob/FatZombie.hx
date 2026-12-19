@@ -227,8 +227,6 @@ class FatZombie extends en.Mob {
     }
 
     public override function initSkills(): Void {
-        var var13: (Void -> Void);
-        var var69: (Void -> Void);
         super.initSkills();
         this.tweens = new Array();
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("rollUp");
@@ -246,6 +244,7 @@ class FatZombie extends en.Mob {
         var38.atkFrames = var24;
         return var24;
     };
+        var var13: (Void -> Void);
         var13 = var11;
         roll2.dynOnChargeStart = var13;
         this.roll.dynOnAttackAnim = () -> {
@@ -392,14 +391,12 @@ class FatZombie extends en.Mob {
         return;
     };
         var var30: (Void -> (Void -> Void)) = () -> __anon_27915(__ClosureCtx_12972.Ctx(this, destX, destY, peakY, inf1, atk));
+        var var69: (Void -> Void);
         var69 = var30;
         atk.dynOnChargeComplete = var69;
     }
 
     public override function fixedUpdate(): Void {
-        var e: tool.Team.TeamIterator;
-        var var64: tool.Team;
-        var e1: Entity;
         if (this.spr.groupName == "walk" && this.spr.frame == 0 || this.spr.frame >= 18 && this.spr.frame <= 22 || this.spr.frame >= 37 && this.spr.frame <= 40) {
             this.dx = 0.0;
         }
@@ -411,13 +408,16 @@ class FatZombie extends en.Mob {
             this.yr = (this.jumpY - this.cy * 24) / 24.0;
         }
         if (this.spr.groupName == "atkB" && this.atkFrames != null && this.atkFrames.remove(this.spr.frame)) {
+            var e: tool.Team.TeamIterator;
             if (this._team == null) {
                 e = null;
             } else {
+                var var64: tool.Team;
                 var64 = this._team;
                 e = var64.opponentsIterator.reset(var64);
             }
             while (e.hasNext()) {
+                var e1: Entity;
                 e1 = e.next();
                 if (this.roll.getTouchingAreaFor(e1) != null) {
                     this.roll.dynOnTouchEntity(e1);
@@ -427,12 +427,12 @@ class FatZombie extends en.Mob {
     }
 
     public override function onReload(): Void {
-        var var11: LevelMap;
         super.onReload();
         if (this.jumping) {
             var cd2: tool.Cooldown = this.cd;
             cd2._unsetK(1226833920);
             var cx2: Int = this.cx;
+            var var11: LevelMap;
             if (this._level == null) {
                 var11 = null;
             } else {
@@ -482,20 +482,6 @@ class FatZombie extends en.Mob {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out6: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var atkFrames2: Array<Int> = this.atkFrames;
         if (atkFrames2 == null) {
@@ -510,23 +496,30 @@ class FatZombie extends en.Mob {
         } else {
             var var18: Int = atkFrames2.length + 1;
             if (var18 >= 0 && var18 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var18;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -536,23 +529,30 @@ class FatZombie extends en.Mob {
             }
             for (var51 in atkFrames2) {
                 if (var51 >= 0 && var51 < 128) {
+                    var out6: haxe.io.BytesBuffer;
                     out6 = __ctx.out;
                     if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                         (@:privateAccess out6.__expand(0));
                     }
+                    var b5: hl.Bytes;
                     b5 = (@:privateAccess out6.b);
+                    var pos5: Int;
                     pos5 = (@:privateAccess out6.pos);
                     @:privateAccess out6.pos = pos5 + 1;
                     b5[pos5] = var51;
                 } else {
+                    var out7: haxe.io.BytesBuffer;
                     out7 = __ctx.out;
                     if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                         (@:privateAccess out7.__expand(0));
                     }
+                    var b6: hl.Bytes;
                     b6 = (@:privateAccess out7.b);
+                    var pos6: Int;
                     pos6 = (@:privateAccess out7.pos);
                     @:privateAccess out7.pos = pos6 + 1;
                     b6[pos6] = 128;
+                    var out8: haxe.io.BytesBuffer;
                     out8 = __ctx.out;
                     if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
                         (@:privateAccess out8.__expand(0));
@@ -584,20 +584,20 @@ class FatZombie extends en.Mob {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: Array<Int>;
-        var e0: Int;
         super.unserialize(__ctx);
         var var17: Int = __ctx.input.get(__ctx.inPos++);
         if (var17 == 128) {
             var17 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var8: Array<Int>;
         if (var17 == 0) {
             var8 = null;
         } else {
             var8 = ([] : Array<Int>);
             var var30: Int = var17 - 1;
             for (var10 in 0...var30) {
+                var e0: Int;
                 e0 = __ctx.input.get(__ctx.inPos++);
                 if (e0 == 128) {
                     e0 = __ctx.input.getInt32(__ctx.inPos);
@@ -619,11 +619,6 @@ class FatZombie extends en.Mob {
     }
 
     public static function __anon_27915(arg0: __ClosureCtx_12972): (Void -> Void) {
-        var var35: (Void -> Float);
-        var var37: ((Float) -> Void);
-        var var114: (Void -> Float);
-        var var116: ((Float) -> Void);
-        var var46: (Void -> Void);
         var play2: AnimManager = (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).spr.get_anim().play((switch (arg0) { case __ClosureCtx_12972.Ctx(_, _, _, _, __param, _): __param; }).chargeAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast((switch (arg0) { case __ClosureCtx_12972.Ctx(_, _, _, _, __param, _): __param; }).chargeAnimSpd, Float);
@@ -641,45 +636,46 @@ class FatZombie extends en.Mob {
         var tweens2: Array<Dynamic> = (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).tweens;
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).tw;
         var var34: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).jumpX;
+        var var35: (Void -> Float);
         if (var34 == null) {
             var35 = null;
         } else {
             var35 = () -> cast(var34(), Float);
         }
         var var36: ((Dynamic) -> Void) = (destX) -> (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).jumpX = cast(destX, Float);
+        var var37: ((Float) -> Void);
         var37 = var36;
         var _tween: Tween = tw2.create_(var35, var37, null, (switch (arg0) { case __ClosureCtx_12972.Ctx(_, __param, _, _, _, _): __param; })[0], TType.TLinear, cast(duration, Float) * 1000.0);
         tweens2.push(_tween);
         var tw3: Tweenie = (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).tw;
         var var113: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).jumpY;
+        var var114: (Void -> Float);
         if (var113 == null) {
             var114 = null;
         } else {
             var114 = () -> cast(var113(), Float);
         }
         var var115: ((Dynamic) -> Void) = (destX) -> (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).jumpY = cast(destX, Float);
+        var var116: ((Float) -> Void);
         var116 = var115;
         _tween = tw3.create_(var114, var116, null, (switch (arg0) { case __ClosureCtx_12972.Ctx(_, _, _, __param, _, _): __param; })[0], TType.TBurnIn, cast(duration, Float) / 2.0 * 1000.0);
         var jumpYtw: Tween = _tween;
         (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).tweens.push(_tween);
         var var43: (Void -> (Void -> Void)) = () -> __anon_27920(__ClosureCtx_12976.Ctx((switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }), (switch (arg0) { case __ClosureCtx_12972.Ctx(_, __param, _, _, _, _): __param; }), (switch (arg0) { case __ClosureCtx_12972.Ctx(_, _, __param, _, _, _): __param; }), (switch (arg0) { case __ClosureCtx_12972.Ctx(_, _, _, _, __param, _): __param; }), (switch (arg0) { case __ClosureCtx_12972.Ctx(_, _, _, _, _, __param): __param; }), duration));
+        var var46: (Void -> Void);
         var46 = var43;
         _tween.onEnd = var46;
         return var46;
     }
 
     public static function __anon_27920(arg0: __ClosureCtx_12976): (Void -> Void) {
-        var landCX: Int;
-        var var75: Int;
-        var var28: LevelMap;
-        var var42: (Void -> Float);
-        var var44: ((Float) -> Void);
         var play2: AnimManager = (switch (arg0) { case __ClosureCtx_12976.Ctx(__param, _, _, _, _, _): __param; }).spr.get_anim().play("flip", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 1.5;
         }
         play2.stopOnLastFrame();
         var var61: Float = (switch (arg0) { case __ClosureCtx_12976.Ctx(_, __param, _, _, _, _): __param; })[0] / 24.0;
+        var landCX: Int;
         if (var61 >= 0.0) {
             landCX = Std.int(var61);
         } else {
@@ -687,6 +683,7 @@ class FatZombie extends en.Mob {
             landCX = (var61 == var63 ? var63 : var63 - 1);
         }
         var var73: Float = (switch (arg0) { case __ClosureCtx_12976.Ctx(_, _, __param, _, _, _): __param; })[0] / 24.0;
+        var var75: Int;
         if (var73 >= 0.0) {
             var75 = Std.int(var73);
         } else {
@@ -694,6 +691,7 @@ class FatZombie extends en.Mob {
             var75 = (var73 == var76 ? var76 : var76 - 1);
         }
         var landCY: Array<Int> = [var75];
+        var var28: LevelMap;
         if ((switch (arg0) { case __ClosureCtx_12976.Ctx(__param, _, _, _, _, _): __param; })._level == null) {
             var28 = null;
         } else {
@@ -708,12 +706,14 @@ class FatZombie extends en.Mob {
         (switch (arg0) { case __ClosureCtx_12976.Ctx(_, _, _, _, __param, _): __param; }).playReleaseSfx(null, null, false, 0.0, null);
         var tw2: Tweenie = (switch (arg0) { case __ClosureCtx_12976.Ctx(__param, _, _, _, _, _): __param; }).tw;
         var var41: (Void -> Dynamic) = () -> (switch (arg0) { case __ClosureCtx_12976.Ctx(__param, _, _, _, _, _): __param; }).jumpY;
+        var var42: (Void -> Float);
         if (var41 == null) {
             var42 = null;
         } else {
             var42 = () -> cast(var41(), Float);
         }
         var var43: ((Dynamic) -> Void) = (destX) -> (switch (arg0) { case __ClosureCtx_12976.Ctx(__param, _, _, _, _, _): __param; }).jumpY = cast(destX, Float);
+        var var44: ((Float) -> Void);
         var44 = var43;
         var var131: Int = landCY[0];
         var var45: TType = TType.TBurnOut;
@@ -728,173 +728,6 @@ class FatZombie extends en.Mob {
 
     public static function __anon_27923(arg0: __ClosureCtx_12979): Void {
         var var1: LevelMap;
-        var var7: LevelMap;
-        var var120: Int;
-        var var17: Bool;
-        var var155: Int;
-        var var18: LevelMap;
-        var cx3: Int;
-        var wid2: Int;
-        var var177: Array<Int>;
-        var e: tool.Team.TeamIterator;
-        var var279: Float;
-        var var320: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var var59: Bool;
-        var var329: LevelMap;
-        var e1Cx3: Int;
-        var e1Cy3: Int;
-        var wid5: Int;
-        var var350: en.mob.FatZombie;
-        var e1Cx4: Int;
-        var var353: Int;
-        var e1Cy4: Int;
-        var sightCheckCase2: Bool;
-        var var356: en.mob.FatZombie;
-        var e1Cx5: Int;
-        var var359: Int;
-        var e1Cy5: Int;
-        var var364: Bool;
-        var var365: Bool;
-        var var366: en.mob.FatZombie;
-        var cx9: Int;
-        var cx10: Float;
-        var var369: en.mob.FatZombie;
-        var xr4: Float;
-        var var376: Int;
-        var var377: en.mob.FatZombie;
-        var cy6: Int;
-        var cy7: Float;
-        var var380: en.mob.FatZombie;
-        var yr4: Float;
-        var var384: Float;
-        var var385: en.mob.FatZombie;
-        var hei3: Float;
-        var var392: Int;
-        var e1Cx6: Int;
-        var e1Cx7: Float;
-        var e1Xr2: Float;
-        var var401: Int;
-        var e1Cy6: Int;
-        var e1Cy7: Float;
-        var e1Yr2: Float;
-        var var407: Float;
-        var e1Hei2: Float;
-        var var414: Int;
-        var var415: Int;
-        var var416: Int;
-        var var417: Int;
-        var var62: Int;
-        var var419: LevelMap;
-        var wid3: Int;
-        var var438: Bool;
-        var wid6: Int;
-        var var452: LevelMap;
-        var var67: Bool;
-        var var506: LevelMap;
-        var var508: Int;
-        var wid7: Int;
-        var var511: Int;
-        var var69: Bool;
-        var fastSpots2: Array<Dynamic>;
-        var var70: SpotFlags;
-        var var519: Int;
-        var var525: LevelMap;
-        var wid8: Int;
-        var var547: Bool;
-        var wid9: Int;
-        var var24: LevelMap;
-        var var71: Bool;
-        var var616: LevelMap;
-        var var618: Int;
-        var wid10: Int;
-        var var621: Int;
-        var var72: Bool;
-        var fastSpots3: Array<Dynamic>;
-        var var626: SpotFlags;
-        var var630: Int;
-        var var635: Bool;
-        var var638: Int;
-        var var639: Int;
-        var var641: Int;
-        var var643: Int;
-        var var644: Bool;
-        var var645: Int;
-        var var646: Int;
-        var var647: Int;
-        var var648: Int;
-        var var650: Int;
-        var var654: Int;
-        var var76: Int;
-        var var77: Int;
-        var var655: Bool;
-        var var79: Int;
-        var var658: LevelMap;
-        var wid4: Int;
-        var var677: Bool;
-        var wid11: Int;
-        var var691: LevelMap;
-        var var85: Bool;
-        var var745: LevelMap;
-        var var747: Int;
-        var wid12: Int;
-        var var750: Int;
-        var var87: Bool;
-        var fastSpots4: Array<Dynamic>;
-        var var755: SpotFlags;
-        var var759: Int;
-        var var765: Int;
-        var var771: Int;
-        var var774: LevelMap;
-        var wid13: Int;
-        var var796: Bool;
-        var wid14: Int;
-        var var810: LevelMap;
-        var var865: Bool;
-        var var867: LevelMap;
-        var var869: Int;
-        var wid15: Int;
-        var var872: Int;
-        var var875: Bool;
-        var fastSpots5: Array<Dynamic>;
-        var var878: SpotFlags;
-        var var882: Int;
-        var var888: Int;
-        var var892: Int;
-        var var893: Int;
-        var var894: Int;
-        var var895: Int;
-        var var88: ((Int, Int) -> Bool);
-        var var901: Int;
-        var var902: Int;
-        var var904: Int;
-        var var906: Int;
-        var var907: Bool;
-        var var908: Int;
-        var var909: Int;
-        var var910: Int;
-        var var911: Int;
-        var var915: Int;
-        var var919: Int;
-        var var920: Int;
-        var var921: Int;
-        var var922: Bool;
-        var var925: Int;
-        var var929: Int;
-        var var935: Int;
-        var var939: Int;
-        var var950: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
-        var propsBump: Float;
-        var var954: Int;
-        var var955: en.mob.FatZombie;
-        var cx11: Int;
-        var cx12: Float;
-        var var958: en.mob.FatZombie;
-        var xr5: Float;
-        var var960: Float;
-        var e1Cx8: Int;
-        var e1Cx9: Float;
-        var e1Xr3: Float;
         if ((switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; })._level == null) {
             var1 = null;
         } else {
@@ -907,13 +740,16 @@ class FatZombie extends en.Mob {
             var var15: Array<Int> = (switch (arg0) { case __ClosureCtx_12979.Ctx(_, _, _, __param): __param; });
             var15[0] = pfBeneath.walkY;
         } else {
+            var var7: LevelMap;
             if ((switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; })._level == null) {
                 var7 = null;
             } else {
                 var7 = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; })._level.map;
             }
             var cx4: Int = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; }).cx;
+            var var17: Bool;
             if (cx4 >= 0 && cx4 < var7.wid) {
+                var var120: Int;
                 var120 = (switch (arg0) { case __ClosureCtx_12979.Ctx(_, _, _, __param): __param; })[0];
                 if (var120 >= 0) {
                     var17 = (switch (arg0) { case __ClosureCtx_12979.Ctx(_, _, _, __param): __param; })[0] >= var7.hei || var7.collisions[cx4 + (switch (arg0) { case __ClosureCtx_12979.Ctx(_, _, _, __param): __param; })[0] * var7.wid] & 1 != 0;
@@ -924,21 +760,26 @@ class FatZombie extends en.Mob {
                 var17 = true;
             }
             if (var17) {
+                var var155: Int;
                 var155 = (switch (arg0) { case __ClosureCtx_12979.Ctx(_, _, _, __param): __param; })[0];
                 for (ty in (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; }).cy...var155) {
+                    var var18: LevelMap;
                     if ((switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; })._level == null) {
                         var18 = null;
                     } else {
                         var18 = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; })._level.map;
                     }
+                    var cx3: Int;
                     cx3 = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; }).cx;
                     if (cx3 >= 0 && cx3 < var18.wid && ty >= 0 && ty < var18.hei) {
+                        var wid2: Int;
                         wid2 = var18.wid;
                         var17 = var18.collisions[cx3 + ty * var18.wid] & 1 != 0;
                     } else {
                         var17 = true;
                     }
                     if (!var17) {
+                        var var177: Array<Int>;
                         var177 = (switch (arg0) { case __ClosureCtx_12979.Ctx(_, _, _, __param): __param; });
                         var177[0] = ty;
                     }
@@ -977,6 +818,7 @@ class FatZombie extends en.Mob {
         }
         (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; })._level.viewport.shakeS(0.0, 2.5, 0.8);
         (switch (arg0) { case __ClosureCtx_12979.Ctx(_, _, __param, _): __param; }).playHitSfx(null, null, false, 0.0, null);
+        var e: tool.Team.TeamIterator;
         if ((switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; })._team == null) {
             e = null;
         } else {
@@ -985,6 +827,7 @@ class FatZombie extends en.Mob {
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
+            var var279: Float;
             if (e1 == null) {
                 var279 = 99999.0;
             } else {
@@ -1015,21 +858,28 @@ class FatZombie extends en.Mob {
                 var var311: Float = e1.hei * 0.5;
                 var279 = Math.sqrt((var287 - var304) * (var287 - var304) + (var298 - (var309 - var311)) * (var298 - (var309 - var311)));
             }
+            var var320: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
             var320 = (switch (arg0) { case __ClosureCtx_12979.Ctx(_, __param, _, _): __param; });
             var radius2: Float = var320.radius;
+            var var365: Bool;
             if (var320.radius * 24.0 >= var279) {
                 var var49: Entity = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; });
+                var var59: Bool;
                 if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var59 = false;
                 } else {
+                    var var329: LevelMap;
                     if ((switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; })._level == null) {
                         var329 = null;
                     } else {
                         var329 = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; })._level.map;
                     }
+                    var e1Cx3: Int;
                     e1Cx3 = e1.cx;
+                    var e1Cy3: Int;
                     e1Cy3 = e1.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < var329.wid && e1Cy3 >= 0 && e1Cy3 < var329.hei) {
+                        var wid5: Int;
                         wid5 = var329.wid;
                         var59 = var329.collisions[e1Cx3 + e1Cy3 * var329.wid] & 1 != 0;
                     } else {
@@ -1037,15 +887,25 @@ class FatZombie extends en.Mob {
                     }
                 }
                 if (var59) {
+                    var var350: en.mob.FatZombie;
                     var350 = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; });
+                    var e1Cx4: Int;
                     e1Cx4 = e1.cx;
+                    var var353: Int;
                     var353 = e1.cx - 1;
+                    var e1Cy4: Int;
                     e1Cy4 = e1.cy;
+                    var sightCheckCase2: Bool;
                     sightCheckCase2 = var350.sightCheckCase(var353, e1.cy, false, null);
+                    var var364: Bool;
                     if (!sightCheckCase2) {
+                        var var356: en.mob.FatZombie;
                         var356 = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; });
+                        var e1Cx5: Int;
                         e1Cx5 = e1.cx;
+                        var var359: Int;
                         var359 = e1.cx + 1;
+                        var e1Cy5: Int;
                         e1Cy5 = e1.cy;
                         var364 = var356.sightCheckCase(var359, e1.cy, false, null);
                     } else {
@@ -1053,49 +913,84 @@ class FatZombie extends en.Mob {
                     }
                     var365 = var364;
                 } else {
+                    var var366: en.mob.FatZombie;
                     var366 = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; });
+                    var cx9: Int;
                     cx9 = var366.cx;
+                    var cx10: Float;
                     cx10 = var366.cx;
+                    var var369: en.mob.FatZombie;
                     var369 = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; });
+                    var xr4: Float;
                     xr4 = var369.xr;
+                    var var376: Int;
                     var376 = Std.int((cx10 + var369.xr) * 24.0 / 24.0);
+                    var var377: en.mob.FatZombie;
                     var377 = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; });
+                    var cy6: Int;
                     cy6 = var377.cy;
+                    var cy7: Float;
                     cy7 = var377.cy;
+                    var var380: en.mob.FatZombie;
                     var380 = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; });
+                    var yr4: Float;
                     yr4 = var380.yr;
+                    var var384: Float;
                     var384 = (cy7 + var380.yr) * 24.0;
+                    var var385: en.mob.FatZombie;
                     var385 = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; });
+                    var hei3: Float;
                     hei3 = var385.hei;
+                    var var392: Int;
                     var392 = Std.int((var384 - var385.hei * 0.5) / 24.0);
+                    var e1Cx6: Int;
                     e1Cx6 = e1.cx;
+                    var e1Cx7: Float;
                     e1Cx7 = e1.cx;
+                    var e1Xr2: Float;
                     e1Xr2 = e1.xr;
+                    var var401: Int;
                     var401 = Std.int((e1Cx7 + e1.xr) * 24.0 / 24.0);
+                    var e1Cy6: Int;
                     e1Cy6 = e1.cy;
+                    var e1Cy7: Float;
                     e1Cy7 = e1.cy;
+                    var e1Yr2: Float;
                     e1Yr2 = e1.yr;
+                    var var407: Float;
                     var407 = (e1Cy7 + e1.yr) * 24.0;
+                    var e1Hei2: Float;
                     e1Hei2 = e1.hei;
+                    var var414: Int;
                     var414 = Std.int((var407 - e1.hei * 0.5) / 24.0);
                     if (null != null) {
+                        var var415: Int;
                         var415 = var376;
+                        var var416: Int;
                         var416 = var392;
+                        var var417: Int;
                         var417 = var401;
+                        var var62: Int;
                         var62 = var414;
+                        var var419: LevelMap;
                         if (var49._level == null) {
                             var419 = null;
                         } else {
                             var419 = var49._level.map;
                         }
+                        var var452: LevelMap;
+                        var var67: Bool;
                         if (var376 >= 0 && var376 < var419.wid && var392 >= 0 && var392 < var419.hei) {
+                            var var438: Bool;
                             if (var376 >= 0 && var376 < var419.wid && var392 >= 0 && var392 < var419.hei) {
+                                var wid3: Int;
                                 wid3 = var419.wid;
                                 var438 = var419.collisions[var376 + var392 * var419.wid] & 1 != 0;
                             } else {
                                 var438 = true;
                             }
                             if (var438) {
+                                var wid6: Int;
                                 wid6 = var419.wid;
                                 if (var419.collisions[var376 + var392 * var419.wid] & 4 == 0) {
                                     if (false) {
@@ -1150,21 +1045,29 @@ class FatZombie extends en.Mob {
                                 var67 = false;
                             }
                         }
+                        var var69: Bool;
                         if (!var67) {
+                            var var506: LevelMap;
                             if (var49._level == null) {
                                 var506 = null;
                             } else {
                                 var506 = var49._level.map;
                             }
+                            var var508: Int;
                             var508 = cast(null, Int);
+                            var wid7: Int;
                             wid7 = var506.wid;
+                            var var511: Int;
                             var511 = var376 + var392 * var506.wid;
                             if (var511 >= var506.fastSpots.length) {
                                 var69 = false;
                             } else {
+                                var fastSpots2: Array<Dynamic>;
                                 fastSpots2 = var506.fastSpots;
+                                var var70: SpotFlags;
                                 var70 = var506.fastSpots[var511];
                                 if (var70 != null) {
+                                    var var519: Int;
                                     if (var508 > 31) {
                                         var519 = var70.high;
                                     } else {
@@ -1178,20 +1081,27 @@ class FatZombie extends en.Mob {
                         } else {
                             var69 = true;
                         }
+                        var var635: Bool;
                         if (var69) {
+                            var var525: LevelMap;
                             if (var49._level == null) {
                                 var525 = null;
                             } else {
                                 var525 = var49._level.map;
                             }
+                            var var24: LevelMap;
+                            var var71: Bool;
                             if (var401 >= 0 && var401 < var525.wid && var414 >= 0 && var414 < var525.hei) {
+                                var var547: Bool;
                                 if (var401 >= 0 && var401 < var525.wid && var414 >= 0 && var414 < var525.hei) {
+                                    var wid8: Int;
                                     wid8 = var525.wid;
                                     var547 = var525.collisions[var401 + var414 * var525.wid] & 1 != 0;
                                 } else {
                                     var547 = true;
                                 }
                                 if (var547) {
+                                    var wid9: Int;
                                     wid9 = var525.wid;
                                     if (var525.collisions[var401 + var414 * var525.wid] & 4 == 0) {
                                         if (false) {
@@ -1246,21 +1156,29 @@ class FatZombie extends en.Mob {
                                     var71 = false;
                                 }
                             }
+                            var var72: Bool;
                             if (!var71) {
+                                var var616: LevelMap;
                                 if (var49._level == null) {
                                     var616 = null;
                                 } else {
                                     var616 = var49._level.map;
                                 }
+                                var var618: Int;
                                 var618 = cast(null, Int);
+                                var wid10: Int;
                                 wid10 = var616.wid;
+                                var var621: Int;
                                 var621 = var401 + var414 * var616.wid;
                                 if (var621 >= var616.fastSpots.length) {
                                     var72 = false;
                                 } else {
+                                    var fastSpots3: Array<Dynamic>;
                                     fastSpots3 = var616.fastSpots;
+                                    var var626: SpotFlags;
                                     var626 = var616.fastSpots[var621];
                                     if (var626 != null) {
+                                        var var630: Int;
                                         if (var618 > 31) {
                                             var630 = var626.high;
                                         } else {
@@ -1281,10 +1199,15 @@ class FatZombie extends en.Mob {
                         if (var635) {
                             var365 = false;
                         } else {
+                            var var638: Int;
                             var638 = var414 - var392;
+                            var var639: Int;
                             var639 = var401 - var376;
+                            var var641: Int;
                             var641 = (var638 < 0 ? -var638 : var638);
+                            var var643: Int;
                             var643 = (var639 < 0 ? -var639 : var639);
+                            var var644: Bool;
                             var644 = var641 > var643;
                             if (var641 > var643) {
                                 var415 = var392;
@@ -1293,36 +1216,52 @@ class FatZombie extends en.Mob {
                                 var62 = var401;
                             }
                             if (var417 < var415) {
+                                var var645: Int;
                                 var645 = var415;
                                 var415 = var417;
                                 var417 = var645;
+                                var var646: Int;
                                 var646 = var416;
                                 var416 = var62;
                                 var62 = var646;
                             }
+                            var var647: Int;
                             var647 = var417 - var415;
+                            var var648: Int;
                             var648 = var62 - var416;
+                            var var650: Int;
                             var650 = Math.floor((var62 - var416 < 0 ? -var648 : var648));
+                            var var654: Int;
                             var654 = Math.floor(var647 / 2.0);
+                            var var76: Int;
                             var76 = var416;
+                            var var77: Int;
                             var77 = (var416 < var62 ? 1 : -1);
+                            var var655: Bool;
                             var655 = true;
                             if (var644) {
+                                var var79: Int;
                                 var79 = var417 + 1;
                                 for (var656 in var415...var79) {
+                                    var var658: LevelMap;
                                     if (var49._level == null) {
                                         var658 = null;
                                     } else {
                                         var658 = var49._level.map;
                                     }
+                                    var var691: LevelMap;
+                                    var var85: Bool;
                                     if (var76 >= 0 && var76 < var658.wid && var656 >= 0 && var656 < var658.hei) {
+                                        var var677: Bool;
                                         if (var76 >= 0 && var76 < var658.wid && var656 >= 0 && var656 < var658.hei) {
+                                            var wid4: Int;
                                             wid4 = var658.wid;
                                             var677 = var658.collisions[var76 + var656 * var658.wid] & 1 != 0;
                                         } else {
                                             var677 = true;
                                         }
                                         if (var677) {
+                                            var wid11: Int;
                                             wid11 = var658.wid;
                                             if (var658.collisions[var76 + var656 * var658.wid] & 4 == 0) {
                                                 if (false) {
@@ -1377,21 +1316,29 @@ class FatZombie extends en.Mob {
                                             var85 = false;
                                         }
                                     }
+                                    var var87: Bool;
                                     if (!var85) {
+                                        var var745: LevelMap;
                                         if (var49._level == null) {
                                             var745 = null;
                                         } else {
                                             var745 = var49._level.map;
                                         }
+                                        var var747: Int;
                                         var747 = cast(null, Int);
+                                        var wid12: Int;
                                         wid12 = var745.wid;
+                                        var var750: Int;
                                         var750 = var76 + var656 * var745.wid;
                                         if (var750 >= var745.fastSpots.length) {
                                             var87 = false;
                                         } else {
+                                            var fastSpots4: Array<Dynamic>;
                                             fastSpots4 = var745.fastSpots;
+                                            var var755: SpotFlags;
                                             var755 = var745.fastSpots[var750];
                                             if (var755 != null) {
+                                                var var759: Int;
                                                 if (var747 > 31) {
                                                     var759 = var755.high;
                                                 } else {
@@ -1409,6 +1356,7 @@ class FatZombie extends en.Mob {
                                         var655 = false;
                                         break;
                                     }
+                                    var var765: Int;
                                     var765 = var654 - var650;
                                     var654 = var765;
                                     if (var765 < 0) {
@@ -1417,21 +1365,28 @@ class FatZombie extends en.Mob {
                                     }
                                 }
                             } else {
+                                var var771: Int;
                                 var771 = var417 + 1;
                                 for (var772 in var415...var771) {
+                                    var var774: LevelMap;
                                     if (var49._level == null) {
                                         var774 = null;
                                     } else {
                                         var774 = var49._level.map;
                                     }
+                                    var var810: LevelMap;
+                                    var var865: Bool;
                                     if (var772 >= 0 && var772 < var774.wid && var76 >= 0 && var76 < var774.hei) {
+                                        var var796: Bool;
                                         if (var772 >= 0 && var772 < var774.wid && var76 >= 0 && var76 < var774.hei) {
+                                            var wid13: Int;
                                             wid13 = var774.wid;
                                             var796 = var774.collisions[var772 + var76 * var774.wid] & 1 != 0;
                                         } else {
                                             var796 = true;
                                         }
                                         if (var796) {
+                                            var wid14: Int;
                                             wid14 = var774.wid;
                                             if (var774.collisions[var772 + var76 * var774.wid] & 4 == 0) {
                                                 if (false) {
@@ -1486,21 +1441,29 @@ class FatZombie extends en.Mob {
                                             var865 = false;
                                         }
                                     }
+                                    var var875: Bool;
                                     if (!var865) {
+                                        var var867: LevelMap;
                                         if (var49._level == null) {
                                             var867 = null;
                                         } else {
                                             var867 = var49._level.map;
                                         }
+                                        var var869: Int;
                                         var869 = cast(null, Int);
+                                        var wid15: Int;
                                         wid15 = var867.wid;
+                                        var var872: Int;
                                         var872 = var772 + var76 * var867.wid;
                                         if (var872 >= var867.fastSpots.length) {
                                             var875 = false;
                                         } else {
+                                            var fastSpots5: Array<Dynamic>;
                                             fastSpots5 = var867.fastSpots;
+                                            var var878: SpotFlags;
                                             var878 = var867.fastSpots[var872];
                                             if (var878 != null) {
+                                                var var882: Int;
                                                 if (var869 > 31) {
                                                     var882 = var878.high;
                                                 } else {
@@ -1518,6 +1481,7 @@ class FatZombie extends en.Mob {
                                         var655 = false;
                                         break;
                                     }
+                                    var var888: Int;
                                     var888 = var654 - var650;
                                     var654 = var888;
                                     if (var888 < 0) {
@@ -1529,20 +1493,30 @@ class FatZombie extends en.Mob {
                             var365 = var655;
                         }
                     } else {
+                        var var892: Int;
                         var892 = var376;
+                        var var893: Int;
                         var893 = var392;
+                        var var894: Int;
                         var894 = var401;
+                        var var895: Int;
                         var895 = var414;
+                        var var88: ((Int, Int) -> Bool);
                         if (false) {
                             var88 = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; }).isPositionEmptyWithoutOneWay;
                         } else {
                             var88 = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; }).isPositionEmpty;
                         }
                         if (var88(var376, var392) && var88(var401, var414)) {
+                            var var901: Int;
                             var901 = var414 - var392;
+                            var var902: Int;
                             var902 = var401 - var376;
+                            var var904: Int;
                             var904 = (var901 < 0 ? -var901 : var901);
+                            var var906: Int;
                             var906 = (var902 < 0 ? -var902 : var902);
+                            var var907: Bool;
                             var907 = var904 > var906;
                             if (var904 > var906) {
                                 var892 = var392;
@@ -1551,27 +1525,38 @@ class FatZombie extends en.Mob {
                                 var895 = var401;
                             }
                             if (var894 < var892) {
+                                var var908: Int;
                                 var908 = var892;
                                 var892 = var894;
                                 var894 = var908;
+                                var var909: Int;
                                 var909 = var893;
                                 var893 = var895;
                                 var895 = var909;
                             }
+                            var var910: Int;
                             var910 = var894 - var892;
+                            var var911: Int;
                             var911 = var895 - var893;
+                            var var915: Int;
                             var915 = Math.floor((var895 - var893 < 0 ? -var911 : var911));
+                            var var919: Int;
                             var919 = Math.floor(var910 / 2.0);
+                            var var920: Int;
                             var920 = var893;
+                            var var921: Int;
                             var921 = (var893 < var895 ? 1 : -1);
+                            var var922: Bool;
                             var922 = true;
                             if (var907) {
+                                var var925: Int;
                                 var925 = var894 + 1;
                                 for (var926 in var892...var925) {
                                     if (!var88(var920, var926)) {
                                         var922 = false;
                                         break;
                                     }
+                                    var var929: Int;
                                     var929 = var919 - var915;
                                     var919 = var929;
                                     if (var929 < 0) {
@@ -1580,12 +1565,14 @@ class FatZombie extends en.Mob {
                                     }
                                 }
                             } else {
+                                var var935: Int;
                                 var935 = var894 + 1;
                                 for (var936 in var892...var935) {
                                     if (!var88(var936, var920)) {
                                         var922 = false;
                                         break;
                                     }
+                                    var var939: Int;
                                     var939 = var919 - var915;
                                     var919 = var939;
                                     if (var939 < 0) {
@@ -1611,20 +1598,33 @@ class FatZombie extends en.Mob {
                 a.addTag(7);
                 tool.atk.AttackUtils.hit(a, e1);
                 if (a.isSuccess()) {
+                    var var950: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                     var950 = (switch (arg0) { case __ClosureCtx_12979.Ctx(_, __param, _, _): __param; });
+                    var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
                     props2 = var950.props;
+                    var propsBump: Float;
                     propsBump = cast(var950.props.bump, Float);
+                    var var954: Int;
                     if (e1 == null) {
                         var954 = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; }).dir;
                     } else {
+                        var var955: en.mob.FatZombie;
                         var955 = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; });
+                        var cx11: Int;
                         cx11 = var955.cx;
+                        var cx12: Float;
                         cx12 = var955.cx;
+                        var var958: en.mob.FatZombie;
                         var958 = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; });
+                        var xr5: Float;
                         xr5 = var958.xr;
+                        var var960: Float;
                         var960 = cx12 + var958.xr;
+                        var e1Cx8: Int;
                         e1Cx8 = e1.cx;
+                        var e1Cx9: Float;
                         e1Cx9 = e1.cx;
+                        var e1Xr3: Float;
                         e1Xr3 = e1.xr;
                         var954 = ((e1Cx9 + e1.xr) * 24.0 < var960 * 24.0 ? -1 : 1);
                     }

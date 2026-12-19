@@ -84,7 +84,6 @@ class PrisonRoof extends level.LevelStruct {
     }
 
     public override function buildSecondaryRooms(): Void {
-        var exit: RoomNode;
         var var1: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var10 in this.all) {
             if (!var10.isInZBranch() && var10.flags & 8 == 0 && var10.children.length == 0) {
@@ -131,6 +130,7 @@ class PrisonRoof extends level.LevelStruct {
         if (this.exitInBranch) {
             super.createNode("Combat", null, null, null).addBefore(null, "innerExit");
         }
+        var exit: RoomNode;
         if (this.exitInBranch) {
             exit = super.getId("innerExit");
         } else {
@@ -152,7 +152,6 @@ class PrisonRoof extends level.LevelStruct {
     }
 
     public override function buildTriggeredDoors(cRooms: Array<RoomNode>): Void {
-        var var15: Bool;
         super.buildTriggeredDoors(cRooms);
         var cRooms1: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var10 in cRooms) {
@@ -160,6 +159,7 @@ class PrisonRoof extends level.LevelStruct {
                 cRooms1.push(var10);
             }
         }
+        var var15: Bool;
         if (cRooms1.length > 0) {
             var rng2: Rand = this.rng;
             var var32: Float = (rng2.seed * 16807.0) % 2147483647.0;
@@ -205,9 +205,6 @@ class PrisonRoof extends level.LevelStruct {
     }
 
     public override function finalize(): Void {
-        var rng2: Rand;
-        var seed2: Float;
-        var var110: Float;
         var end: RoomNode = super.getId("end");
         var r: RoomNode = null;
         for (r_it in this.all) {
@@ -242,8 +239,11 @@ class PrisonRoof extends level.LevelStruct {
         var r: RoomNode = null;
         for (r_it in targets) {
             r = r_it;
+            var rng2: Rand;
             rng2 = this.rng;
+            var seed2: Float;
             seed2 = rng2.seed;
+            var var110: Float;
             var110 = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var110;
             if (((Std.int(var110) & 1073741823) : Int) % 10007 / 10007.0 < 0.75) {

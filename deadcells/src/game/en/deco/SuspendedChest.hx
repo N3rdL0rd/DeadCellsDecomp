@@ -25,7 +25,6 @@ class SuspendedChest extends en.deco.Pendulum {
     }
 
     public override function initGfx(): Void {
-        var var39: LibGroup;
         this.sbChain = this._level.sbPendulum_ChainBack;
         super.initGfx();
         var slib2: SpriteLib = this._level.slib;
@@ -33,6 +32,7 @@ class SuspendedChest extends en.deco.Pendulum {
         if (bottomName2 == null || 0 < 0 || !slib2.groups.exists(bottomName2) || (slib2.groups.get(bottomName2) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + bottomName2;
         }
+        var var39: LibGroup;
         if (bottomName2 == null) {
             var39 = slib2.currentGroup;
         } else {
@@ -80,8 +80,6 @@ class SuspendedChest extends en.deco.Pendulum {
     }
 
     public override function initTingle(dir: Int, fromHero: Bool): Void {
-        var var29: Float;
-        var var68: Float;
         super.initTingle(dir, fromHero);
         if (en.deco.SuspendedChest.tingleSounds == null) {
             en.deco.SuspendedChest.tingleSounds = [(cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage2.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage3.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage4.wav", hxd.res.Sound) : hxd.res.Sound)];
@@ -89,11 +87,13 @@ class SuspendedChest extends en.deco.Pendulum {
         if (fromHero && !this.cd.fastCheck.exists(832569344)) {
             var lAudio2: LevelAudio = this._level.lAudio;
             var var59: hxd.res.Sound = en.deco.SuspendedChest.tingleSounds[Std.random(en.deco.SuspendedChest.tingleSounds.length)];
+            var var29: Float;
             if (this.spr != null) {
                 var29 = this.spr.x;
             } else {
                 var29 = (this.cx + this.xr) * 24.0;
             }
+            var var68: Float;
             if (this.spr != null) {
                 var68 = this.spr.y;
             } else {

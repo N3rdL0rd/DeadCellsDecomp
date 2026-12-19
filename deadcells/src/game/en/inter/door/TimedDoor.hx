@@ -25,10 +25,6 @@ class TimedDoor extends en.inter.Door {
     public var dGlow: HSprite;
 
     public function new(lvl: pr.Level, x: Int, y: Int, absoluteTimeS: Float) {
-        var var11: LevelMap;
-        var var42: Bool;
-        var var78: Float;
-        var var85: Float;
         super(lvl, x, y);
         this.limitS = absoluteTimeS;
         this.hei = 96.0;
@@ -37,6 +33,7 @@ class TimedDoor extends en.inter.Door {
         super.set_breakable(false);
         this.autoClose = false;
         super.set_closed(true);
+        var var11: LevelMap;
         if (this._level == null) {
             var11 = null;
         } else {
@@ -44,6 +41,7 @@ class TimedDoor extends en.inter.Door {
         }
         var var14: Null<Int> = 3;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var11.infos.flagsProps;
+        var var42: Bool;
         if (null != null) {
             var42 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {
@@ -64,9 +62,11 @@ class TimedDoor extends en.inter.Door {
         if (var42 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && var11.infos.group != 3 && var11.infos.group != 1) {
             var var76: pr.Level = this._level;
             var cx2: Int = this.cx;
+            var var78: Float;
             if (super.get_pf() == null) {
                 var78 = 0.0;
             } else {
+                var var85: Float;
                 var85 = this.cx + this.xr - super.get_pf().left;
                 var78 = (var85 < 0.0 ? -var85 : var85);
             }
@@ -160,10 +160,6 @@ class TimedDoor extends en.inter.Door {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var byCd: tool.Cooldown;
-        var byCd2: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
-        var var84: Float;
         super.onActivate(by, lp);
         var var38: Float = this.limitS - this._level.game.data.gameTimeS;
         if ((var38 < 0.0 ? 0.0 : var38) <= 0.0 && !this.cd._hasSetS(1115684864, 0.4, false) && !this.cd.fastCheck.exists(1117782016)) {
@@ -171,9 +167,13 @@ class TimedDoor extends en.inter.Door {
             if (by.life > 0 && !by.destroyed) {
                 by.say(var75, null, null, null);
                 if (by.lastSay != null) {
+                    var byCd: tool.Cooldown;
                     byCd = by.cd;
+                    var byCd2: tool.Cooldown;
                     byCd2 = by.cd;
+                    var get3: tool.Cooldown.CdInst;
                     get3 = by.cd.fastCheck.get(226492416);
+                    var var84: Float;
                     if (get3 == null) {
                         var84 = 0.0;
                     } else {
@@ -196,10 +196,10 @@ class TimedDoor extends en.inter.Door {
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
-        var var5: Int;
         super.onCooldownEnd(k, idx);
         if (k == "autoOpen") {
             var gameHero: en.Hero = this._level.game.hero;
+            var var5: Int;
             if (gameHero == null) {
                 var5 = this.dir;
             } else {
@@ -250,38 +250,6 @@ class TimedDoor extends en.inter.Door {
     }
 
     public function updateDoorLights(): Void {
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var21: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var59: LibGroup;
-        var var26: FrameData;
-        var pivot3: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName4: String;
-        var var128: LibGroup;
-        var lib5: SpriteLib;
-        var groupName5: String;
-        var var133: LibGroup;
-        var var136: FrameData;
-        var pivot4: SpritePivot;
-        var lib6: SpriteLib;
-        var groupName6: String;
-        var var213: LibGroup;
-        var lib7: SpriteLib;
-        var groupName7: String;
-        var var218: LibGroup;
-        var var221: FrameData;
-        var pivot5: SpritePivot;
-        var lib8: SpriteLib;
-        var groupName8: String;
-        var var298: LibGroup;
-        var lib9: SpriteLib;
-        var groupName9: String;
-        var var303: LibGroup;
-        var var306: FrameData;
         var var35: Float = this.limitS - this._level.game.data.gameTimeS;
         if ((var35 < 0.0 ? 0.0 : var35) > 0.0) {
             var dLight2: HSprite = this.dLight;
@@ -297,6 +265,7 @@ class TimedDoor extends en.inter.Door {
                     dLight2.lib.addChild(dLight2);
                 }
                 if (dLight2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = dLight2.pivot;
                     pivot2.centerFactorX = dLight2.lib.defaultCenterX;
                     pivot2.centerFactorY = dLight2.lib.defaultCenterY;
@@ -308,21 +277,28 @@ class TimedDoor extends en.inter.Door {
                 dLight2.groupName = "timeDoorLightOn";
             }
             if (!dLight2.destroyed && dLight2.lib != null && dLight2.groupName != null) {
+                var lib3: SpriteLib;
                 lib3 = dLight2.lib;
+                var groupName2: String;
                 groupName2 = dLight2.groupName;
+                var var21: LibGroup;
                 if (groupName2 == null) {
                     var21 = lib3.currentGroup;
                 } else {
                     var21 = lib3.groups.get(groupName2);
                 }
                 dLight2.group = var21;
+                var lib2: SpriteLib;
                 lib2 = dLight2.lib;
+                var groupName3: String;
                 groupName3 = dLight2.groupName;
+                var var59: LibGroup;
                 if (groupName3 == null) {
                     var59 = lib2.currentGroup;
                 } else {
                     var59 = lib2.groups.get(groupName3);
                 }
+                var var26: FrameData;
                 if (var59 == null) {
                     var26 = null;
                 } else {
@@ -358,6 +334,7 @@ class TimedDoor extends en.inter.Door {
                     dGlow2.lib.addChild(dGlow2);
                 }
                 if (dGlow2.pivot.isUndefined) {
+                    var pivot3: SpritePivot;
                     pivot3 = dGlow2.pivot;
                     pivot3.centerFactorX = dGlow2.lib.defaultCenterX;
                     pivot3.centerFactorY = dGlow2.lib.defaultCenterY;
@@ -369,21 +346,28 @@ class TimedDoor extends en.inter.Door {
                 dGlow2.groupName = "timeDoorLightOnGlow";
             }
             if (!dGlow2.destroyed && dGlow2.lib != null && dGlow2.groupName != null) {
+                var lib4: SpriteLib;
                 lib4 = dGlow2.lib;
+                var groupName4: String;
                 groupName4 = dGlow2.groupName;
+                var var128: LibGroup;
                 if (groupName4 == null) {
                     var128 = lib4.currentGroup;
                 } else {
                     var128 = lib4.groups.get(groupName4);
                 }
                 dGlow2.group = var128;
+                var lib5: SpriteLib;
                 lib5 = dGlow2.lib;
+                var groupName5: String;
                 groupName5 = dGlow2.groupName;
+                var var133: LibGroup;
                 if (groupName5 == null) {
                     var133 = lib5.currentGroup;
                 } else {
                     var133 = lib5.groups.get(groupName5);
                 }
+                var var136: FrameData;
                 if (var133 == null) {
                     var136 = null;
                 } else {
@@ -420,6 +404,7 @@ class TimedDoor extends en.inter.Door {
                     dLight3.lib.addChild(dLight3);
                 }
                 if (dLight3.pivot.isUndefined) {
+                    var pivot4: SpritePivot;
                     pivot4 = dLight3.pivot;
                     pivot4.centerFactorX = dLight3.lib.defaultCenterX;
                     pivot4.centerFactorY = dLight3.lib.defaultCenterY;
@@ -431,21 +416,28 @@ class TimedDoor extends en.inter.Door {
                 dLight3.groupName = "timeDoorLightOff";
             }
             if (!dLight3.destroyed && dLight3.lib != null && dLight3.groupName != null) {
+                var lib6: SpriteLib;
                 lib6 = dLight3.lib;
+                var groupName6: String;
                 groupName6 = dLight3.groupName;
+                var var213: LibGroup;
                 if (groupName6 == null) {
                     var213 = lib6.currentGroup;
                 } else {
                     var213 = lib6.groups.get(groupName6);
                 }
                 dLight3.group = var213;
+                var lib7: SpriteLib;
                 lib7 = dLight3.lib;
+                var groupName7: String;
                 groupName7 = dLight3.groupName;
+                var var218: LibGroup;
                 if (groupName7 == null) {
                     var218 = lib7.currentGroup;
                 } else {
                     var218 = lib7.groups.get(groupName7);
                 }
+                var var221: FrameData;
                 if (var218 == null) {
                     var221 = null;
                 } else {
@@ -481,6 +473,7 @@ class TimedDoor extends en.inter.Door {
                     dGlow3.lib.addChild(dGlow3);
                 }
                 if (dGlow3.pivot.isUndefined) {
+                    var pivot5: SpritePivot;
                     pivot5 = dGlow3.pivot;
                     pivot5.centerFactorX = dGlow3.lib.defaultCenterX;
                     pivot5.centerFactorY = dGlow3.lib.defaultCenterY;
@@ -492,21 +485,28 @@ class TimedDoor extends en.inter.Door {
                 dGlow3.groupName = "timeDoorLightOffGlow";
             }
             if (!dGlow3.destroyed && dGlow3.lib != null && dGlow3.groupName != null) {
+                var lib8: SpriteLib;
                 lib8 = dGlow3.lib;
+                var groupName8: String;
                 groupName8 = dGlow3.groupName;
+                var var298: LibGroup;
                 if (groupName8 == null) {
                     var298 = lib8.currentGroup;
                 } else {
                     var298 = lib8.groups.get(groupName8);
                 }
                 dGlow3.group = var298;
+                var lib9: SpriteLib;
                 lib9 = dGlow3.lib;
+                var groupName9: String;
                 groupName9 = dGlow3.groupName;
+                var var303: LibGroup;
                 if (groupName9 == null) {
                     var303 = lib9.currentGroup;
                 } else {
                     var303 = lib9.groups.get(groupName9);
                 }
+                var var306: FrameData;
                 if (var303 == null) {
                     var306 = null;
                 } else {
@@ -533,20 +533,6 @@ class TimedDoor extends en.inter.Door {
     }
 
     public override function fixedUpdate(): Void {
-        var tw2: Tweenie;
-        var var30: (Void -> Dynamic);
-        var var31: (Void -> Float);
-        var var32: ((Dynamic) -> Void);
-        var var33: ((Float) -> Void);
-        var _tween: Tween;
-        var var164: Bool;
-        var var173: Float;
-        var var175: Float;
-        var var184: Float;
-        var var197: Float;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var cd6: tool.Cooldown;
         super.fixedUpdate();
         this.permanentLT.offY = -40.0 * this._level.scroller.scaleY;
         var var66: Float = this.limitS - this._level.game.data.gameTimeS;
@@ -557,15 +543,21 @@ class TimedDoor extends en.inter.Door {
         } else {
             if (this._level.game.data.gameTimeS >= this.limitS) {
                 if (!this.cd._hasSetF(796917760, 99999.0 * this.cd.baseFps, false)) {
+                    var tw2: Tweenie;
                     tw2 = this.tw;
+                    var var30: (Void -> Dynamic);
                     var30 = () -> this.fxOpenFactor;
+                    var var31: (Void -> Float);
                     if (var30 == null) {
                         var31 = null;
                     } else {
                         var31 = () -> cast(var30(), Float);
                     }
+                    var var32: ((Dynamic) -> Void);
                     var32 = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
+                    var var33: ((Float) -> Void);
                     var33 = var32;
+                    var _tween: Tween;
                     _tween = tw2.create_(var31, var33, 0.1, 0.0, TType.TLinear, cast 200);
                     this._level.fx.timedDoorCondemned(this);
                     this.updateDoorLights();
@@ -579,6 +571,7 @@ class TimedDoor extends en.inter.Door {
                 this.pText.set_textColor((remain > 10.0 ? 16777215 : 16711680));
             }
         }
+        var var164: Bool;
         if (!this.cd.fastCheck.exists(1117782016)) {
             var var160: Float = this.limitS - this._level.game.data.gameTimeS;
             var164 = (var160 < 0.0 ? 0.0 : var160) > 0.0;
@@ -587,13 +580,17 @@ class TimedDoor extends en.inter.Door {
         }
         if (var164) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+                var var173: Float;
                 if (e == null) {
                     var173 = 99999.0;
                 } else {
+                    var var175: Float;
                     if (e == null) {
                         var175 = 99999.0;
                     } else {
+                        var var184: Float;
                         var184 = this.cx + this.xr - (e.cx + e.xr);
+                        var var197: Float;
                         var197 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                         var175 = var184 * var184 + var197 * var197;
                     }
@@ -605,10 +602,13 @@ class TimedDoor extends en.inter.Door {
                     var loader: hxd.res.Loader = hxd.Res.get_loader();
                     audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_speed.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                     this.frozenTime = this.limitS - this._level.game.data.gameTimeS + 1.0;
+                    var cd4: tool.Cooldown;
                     cd4 = this.cd;
                     cd4._setF(1121976320, 0.8 * this.cd.baseFps, false);
+                    var cd5: tool.Cooldown;
                     cd5 = this.cd;
                     cd5._setF(914358272, 1.2 * this.cd.baseFps, false);
+                    var cd6: tool.Cooldown;
                     cd6 = this.cd;
                     cd6._setF(1117782016, 99999.0 * this.cd.baseFps, false);
                     if (this._level.game.data._twitchMode && Main.ME.options.twitchCommentary) {
@@ -624,7 +624,6 @@ class TimedDoor extends en.inter.Door {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var bytesAlignBuffer2: hl.Bytes;
         super.serialize(__ctx);
         var limitS2: Float = this.limitS;
         var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -665,6 +664,7 @@ class TimedDoor extends en.inter.Door {
             if ((@:privateAccess out5.pos) & 3 == 0) {
                 (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), frozenTime2);
             } else {
+                var bytesAlignBuffer2: hl.Bytes;
                 bytesAlignBuffer2 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer2.setF32(0, frozenTime2);
                 ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);

@@ -25,50 +25,50 @@ class CaltropBase extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var var37: Float;
-        var var14: Float;
-        var var40: Float;
-        var var16: Bool;
-        var var17: LevelMap;
-        var var47: LevelMap;
-        var eCx: Int;
-        var var51: Int;
-        var eYr: Float;
-        var var20: LevelMap;
-        var var27: Bool;
-        var var77: LevelMap;
-        var var79: Int;
-        var var80: Int;
         super.fixedUpdate();
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+            var var14: Float;
+            var var16: Bool;
             if (e._targetable && e.isOpponent(this.hero) && e.cy == this.cy) {
+                var var37: Float;
                 var37 = (e.cx + e.xr) * 24.0;
                 var14 = this.cx;
                 var14 += this.xr;
                 var14 *= 24.0;
+                var var40: Float;
                 var40 = var37 - var14;
                 var14 = (var40 < 0.0 ? -var40 : var40);
                 var16 = var14 < 24.0;
             } else {
                 var16 = false;
             }
+            var var27: Bool;
             if (var16) {
                 if (e._level != null) {
+                    var var17: LevelMap;
                     if (e._level == null) {
                         var17 = null;
                     } else {
                         var17 = e._level.map;
                     }
                     if (var17 != null) {
+                        var var47: LevelMap;
                         if (e._level == null) {
                             var47 = null;
                         } else {
                             var47 = e._level.map;
                         }
+                        var eCx: Int;
                         eCx = e.cx;
+                        var var51: Int;
                         var51 = e.cy + 1;
+                        var var77: LevelMap;
+                        var var79: Int;
+                        var var80: Int;
                         if (eCx < 0 || eCx >= var47.wid || var51 < 0 || var51 >= var47.hei || var47.collisions[eCx + var51 * var47.wid] & 1 != 0) {
+                            var eYr: Float;
                             eYr = e.yr;
+                            var var20: LevelMap;
                             if (e._level == null) {
                                 var20 = null;
                             } else {

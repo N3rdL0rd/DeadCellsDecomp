@@ -258,14 +258,14 @@ class Portal extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var7: Room;
-        var var8: LevelMap;
         super.onActivate(by, lp);
         if (this.visible) {
             if (this._level.isSecret) {
+                var var7: Room;
                 if (this._level == null) {
                     var7 = null;
                 } else {
+                    var var8: LevelMap;
                     if (this._level == null) {
                         var8 = null;
                     } else {

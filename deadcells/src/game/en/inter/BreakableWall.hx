@@ -27,13 +27,6 @@ class BreakableWall extends en.Interactive {
     public var glowRatio: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, width: Int, height: Int) {
-        var cwid2: Int;
-        var lvlMap2: LevelMap;
-        var wid2: Int;
-        var cdat: Int;
-        var lvlMap: LevelMap;
-        var collisions2: Array<Int>;
-        var wid3: Int;
         this.glowRatio = 0.0;
         this.broken = false;
         super(lvl, x, y);
@@ -53,17 +46,24 @@ class BreakableWall extends en.Interactive {
         for (dy in 0...chei2) {
             lvl.map.addSpot(20, this.cx - halfWid - 1, this.cy - this.chei + dy);
             lvl.map.addSpot(19, this.cx + halfWid, this.cy - this.chei + dy);
+            var cwid2: Int;
             cwid2 = this.cwid;
             for (dx in 0...cwid2) {
                 x = Std.int(this.cx + dx - this.cwid / 2.0);
                 y = this.cy - this.chei + dy;
+                var lvlMap2: LevelMap;
                 lvlMap2 = lvl.map;
+                var wid2: Int;
                 wid2 = lvlMap2.wid;
+                var cdat: Int;
                 cdat = lvlMap2.collisions[x + y * lvlMap2.wid];
                 cdat = cdat | 1;
                 cdat = cdat | 128;
+                var lvlMap: LevelMap;
                 lvlMap = lvl.map;
+                var collisions2: Array<Int>;
                 collisions2 = lvlMap.collisions;
+                var wid3: Int;
                 wid3 = lvlMap.wid;
                 collisions2[x + y * lvlMap.wid] = cdat;
             }
@@ -79,22 +79,6 @@ class BreakableWall extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var cwid2: Int;
-        var isSide: Bool;
-        var slib2: SpriteLib;
-        var root3: h2d.Object<Dynamic>;
-        var var58: ((Int) -> Int);
-        var var52: Int;
-        var var148: Null<Int>;
-        var tile: HSprite;
-        var tilePivot: SpritePivot;
-        var root4: h2d.Object<Dynamic>;
-        var tilePivot2: SpritePivot;
-        var tilePivot3: SpritePivot;
-        var px: Float;
-        var py: Float;
-        var blocks2: Array<HSprite>;
-        var var196: Int;
         super.initGfx();
         this.root = new h2d.Object<Dynamic>(null);
         var var65: Int = this.cwid * this.chei;
@@ -148,18 +132,26 @@ class BreakableWall extends en.Interactive {
         this.lightSegment.setValues(this.cx * 24 + 0.1, midY, (this.cx + this.cwid) * 24 - 0.1, midY);
         var chei2: Int = this.chei;
         for (y in 0...chei2) {
+            var cwid2: Int;
             cwid2 = this.cwid;
             for (x in 0...cwid2) {
+                var isSide: Bool;
                 isSide = x == 0 || x == this.cwid - 1;
+                var tile: HSprite;
                 if (isSide) {
+                    var slib2: SpriteLib;
                     slib2 = this._level.slib;
+                    var root3: h2d.Object<Dynamic>;
                     root3 = this.root;
                     if (0 < 0 || !slib2.groups.exists("stoneWall") || (slib2.groups.get("stoneWall") : LibGroup).frames.length <= 0) {
                         throw "Unknown group " + "stoneWall";
                     }
+                    var var58: ((Int) -> Int);
                     var58 = (null == null ? Std.random : null);
+                    var var52: Int;
                     var52 = (slib2.groups.get("stoneWall") : LibGroup).frames.length;
                     var52 = var58(var52);
+                    var var148: Null<Int>;
                     var148 = var52;
                     if (var148 == null) {
                         var148 = 0;
@@ -168,6 +160,7 @@ class BreakableWall extends en.Interactive {
                     if (root3 != null) {
                         root3.addChild(tile);
                     }
+                    var tilePivot: SpritePivot;
                     tilePivot = tile.pivot;
                     tilePivot.centerFactorX = 0.0;
                     tilePivot.centerFactorY = 0.0;
@@ -177,11 +170,13 @@ class BreakableWall extends en.Interactive {
                         tile.smooth = null;
                     }
                 } else {
+                    var root4: h2d.Object<Dynamic>;
                     root4 = this.root;
                     tile = new HSprite(this._level.slib, "dirt", 0, null);
                     if (root4 != null) {
                         root4.addChild(tile);
                     }
+                    var tilePivot2: SpritePivot;
                     tilePivot2 = tile.pivot;
                     tilePivot2.centerFactorX = 0.0;
                     tilePivot2.centerFactorY = 0.0;
@@ -191,12 +186,15 @@ class BreakableWall extends en.Interactive {
                         tile.smooth = null;
                     }
                 }
+                var tilePivot3: SpritePivot;
                 tilePivot3 = tile.pivot;
                 tilePivot3.centerFactorX = 0.5;
                 tilePivot3.centerFactorY = 0.5;
                 tilePivot3.usingFactor = true;
                 tilePivot3.isUndefined = false;
+                var px: Float;
                 px = (-this.cwid * 0.5 + x + 0.5) * 24.0;
+                var py: Float;
                 py = (-this.chei + y + 0.5) * 24.0;
                 tile.posChanged = true;
                 tile.x = px;
@@ -204,7 +202,9 @@ class BreakableWall extends en.Interactive {
                 tile.y = py;
                 tile.blendMode = h2d.BlendMode.None;
                 this._level.lDisp.applyLayerConf(tile, "MainFrontWalls");
+                var blocks2: Array<HSprite>;
                 blocks2 = cast this.blocks;
+                var var196: Int;
                 var196 = y * this.cwid + x;
                 blocks2[var196] = tile;
             }
@@ -227,10 +227,10 @@ class BreakableWall extends en.Interactive {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var var6: Entity;
-        var var3: Int;
         super.onDamage(a);
+        var var3: Int;
         if (a.carrier != null) {
+            var var6: Entity;
             if (a.carrier != null) {
                 var6 = a.carrier;
             } else {
@@ -244,18 +244,6 @@ class BreakableWall extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        var cwid2: Int;
-        var x: Int;
-        var y: Int;
-        var map3: LevelMap;
-        var wid2: Int;
-        var cdat: Int;
-        var map2: LevelMap;
-        var collisions2: Array<Int>;
-        var wid3: Int;
-        var var75: Int;
-        var e: en.GroundPart;
-        var e1: en.GroundPart;
         super.onDie();
         this.visible = false;
         var halfWid: Int = Std.int(this.cwid / 2.0);
@@ -263,26 +251,38 @@ class BreakableWall extends en.Interactive {
         for (dy in 0...chei2) {
             this._level.map.removeSpot(20, this.cx - halfWid - 1, this.cy - this.chei + dy);
             this._level.map.removeSpot(19, this.cx + halfWid, this.cy - this.chei + dy);
+            var cwid2: Int;
             cwid2 = this.cwid;
             for (dx in 0...cwid2) {
+                var x: Int;
                 x = Std.int(this.cx + dx - this.cwid / 2.0);
+                var y: Int;
                 y = this.cy - this.chei + dy;
+                var map3: LevelMap;
                 map3 = this._level.map;
+                var wid2: Int;
                 wid2 = map3.wid;
+                var cdat: Int;
                 cdat = map3.collisions[x + y * map3.wid];
                 cdat = cdat & -2;
                 cdat = cdat & -129;
                 cdat = cdat & -3;
+                var map2: LevelMap;
                 map2 = this._level.map;
+                var collisions2: Array<Int>;
                 collisions2 = map2.collisions;
+                var wid3: Int;
                 wid3 = map2.wid;
+                var var75: Int;
                 var75 = x + y * map2.wid;
                 collisions2[var75] = cdat;
+                var e: en.GroundPart;
                 e = new en.GroundPart(this._level, x, y, null, false, false);
                 e.init();
                 e.xr = 0.25;
                 e.yr = 0.5;
                 e.bump(this.lastHitDir, 0.0, null);
+                var e1: en.GroundPart;
                 e1 = new en.GroundPart(this._level, x, y, null, false, false);
                 e1.init();
                 e1.xr = 0.25;
@@ -298,15 +298,15 @@ class BreakableWall extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var x: Float;
-        var var12: HSprite;
-        var random2: Float;
         super.postUpdate();
+        var x: Float;
         if (this.shake > 0.0) {
             var blocksLength: Int = this.blocks.length;
             for (i in 0...blocksLength) {
                 x = (this.cx + this.xr) * 24.0 - this.cwid * 24 * 0.5 + (i % (this.cwid : Int) + 0.5) * 24.0 - this.root.x;
+                var var12: HSprite;
                 var12 = this.blocks[i];
+                var random2: Float;
                 random2 = Math.random();
                 var12.posChanged = true;
                 var12.x = x + random2 * this.shake;

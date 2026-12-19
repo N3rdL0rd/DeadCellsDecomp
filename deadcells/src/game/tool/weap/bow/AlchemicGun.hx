@@ -713,10 +713,6 @@ class AlchemicGun extends tool.weap.BaseBow {
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
-        var pivot2: SpritePivot;
-        var var32: LibGroup;
-        var var95: LibGroup;
-        var var37: FrameData;
         super.shoot(bulletsOut);
         var ang: Float = super.getBowTargetAng(cast 11, null, false);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -744,6 +740,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = bSpr.pivot;
                 pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                 pivot2.centerFactorY = bSpr.lib.defaultCenterY;
@@ -757,6 +754,7 @@ class AlchemicGun extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
+            var var32: LibGroup;
             if (groupName2 == null) {
                 var32 = lib3.currentGroup;
             } else {
@@ -765,11 +763,13 @@ class AlchemicGun extends tool.weap.BaseBow {
             bSpr.group = var32;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
+            var var95: LibGroup;
             if (groupName3 == null) {
                 var95 = lib2.currentGroup;
             } else {
                 var95 = lib2.groups.get(groupName3);
             }
+            var var37: FrameData;
             if (var95 == null) {
                 var37 = null;
             } else {

@@ -45,8 +45,6 @@ class DookuCastleExit extends en.inter.Exit {
     }
 
     public override function initGfx(): Void {
-        var var71: Null<Float>;
-        var px: Int;
         super.initGfx();
         var layer: Int = Const.DP_ROOM_WALLS;
         if (Main.ME.options.backgroundDarkenerShow && Main.ME.options.backgroundDarkenerAlpha > 0.0) {
@@ -62,6 +60,7 @@ class DookuCastleExit extends en.inter.Exit {
             var assetsFx: SpriteLib = Assets.fx;
             var lDispSbAddProps: HSpriteBatch = this._level.lDisp.sbAddProps;
             var var67: Null<Int> = 0;
+            var var71: Null<Float>;
             if (this.dir > 0) {
                 var71 = cast 1;
             } else {
@@ -88,6 +87,7 @@ class DookuCastleExit extends en.inter.Exit {
             gaddPivot.isUndefined = false;
             gadd.updateTile();
             gadd.scaleX = this.dir;
+            var px: Int;
             if (this.dir > 0) {
                 px = this._level.map.viewportRect.xMax * 24;
             } else {
@@ -116,38 +116,38 @@ class DookuCastleExit extends en.inter.Exit {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var var3: LevelMap;
-        var var25: LevelMap;
-        var byCx: Int;
-        var var27: Int;
-        var byYr: Float;
-        var var9: LevelMap;
-        var groundYr: Float;
         var var19: Bool;
-        var var50: LevelMap;
-        var var52: Int;
-        var var53: Int;
         if (by._level != null) {
+            var var3: LevelMap;
             if (by._level == null) {
                 var3 = null;
             } else {
                 var3 = by._level.map;
             }
             if (var3 != null) {
+                var var25: LevelMap;
                 if (by._level == null) {
                     var25 = null;
                 } else {
                     var25 = by._level.map;
                 }
+                var byCx: Int;
                 byCx = by.cx;
+                var var27: Int;
                 var27 = by.cy + 1;
+                var var50: LevelMap;
+                var var52: Int;
+                var var53: Int;
                 if (byCx < 0 || byCx >= var25.wid || var27 < 0 || var27 >= var25.hei || var25.collisions[byCx + var27 * var25.wid] & 1 != 0) {
+                    var byYr: Float;
                     byYr = by.yr;
+                    var var9: LevelMap;
                     if (by._level == null) {
                         var9 = null;
                     } else {
                         var9 = by._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var9.getGroundYr(by.cx, by.cy, by.xr, by.yr);
                     if (byYr >= groundYr && by.dy == 0.0) {
                         var19 = true;

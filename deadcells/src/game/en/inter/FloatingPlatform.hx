@@ -88,66 +88,24 @@ class FloatingPlatform extends en.Interactive {
     }
 
     public function initCol(): Void {
-        var var6: LevelMap;
-        var var47: Int;
-        var var13: Bool;
-        var var14: SpotFlags;
-        var var52: Int;
-        var var11: LevelMap;
-        var var65: LevelMap;
-        var var72: Int;
-        var var22: Bool;
-        var var77: SpotFlags;
-        var var81: Int;
-        var var21: LevelMap;
-        var var95: LevelMap;
-        var var103: Int;
-        var var26: Bool;
-        var var108: SpotFlags;
-        var var112: Int;
-        var var25: LevelMap;
-        var var127: LevelMap;
-        var var134: Int;
-        var var30: Bool;
-        var var139: SpotFlags;
-        var var143: Int;
-        var var29: LevelMap;
-        var cwid2: Int;
-        var cdat: Int;
-        var var159: LevelMap;
-        var var161: Int;
-        var var162: Int;
-        var var168: LevelMap;
-        var var37: LevelMap;
-        var var186: LevelMap;
-        var var199: Bool;
-        var var206: Int;
-        var var212: LevelMap;
-        var var224: LevelMap;
-        var var236: Bool;
-        var var243: Int;
-        var var249: LevelMap;
-        var var259: LevelMap;
-        var var273: Bool;
-        var var280: Int;
-        var var286: LevelMap;
-        var var298: LevelMap;
-        var var310: Bool;
-        var var317: Int;
-        var var323: LevelMap;
         var chei2: Int = this.chei;
         for (dy in 0...chei2) {
+            var var6: LevelMap;
             if (this._level == null) {
                 var6 = null;
             } else {
                 var6 = this._level.map;
             }
+            var var47: Int;
             var47 = this.get_leftX() - 1 + (this.get_floorY() + dy) * var6.wid;
+            var var13: Bool;
             if (var47 >= var6.fastSpots.length) {
                 var13 = false;
             } else {
+                var var14: SpotFlags;
                 var14 = var6.fastSpots[var47];
                 if (var14 != null) {
+                    var var52: Int;
                     if (31 < 15) {
                         var52 = var14.high;
                     } else {
@@ -159,6 +117,7 @@ class FloatingPlatform extends en.Interactive {
                 }
             }
             if (!var13) {
+                var var11: LevelMap;
                 if (this._level == null) {
                     var11 = null;
                 } else {
@@ -166,17 +125,22 @@ class FloatingPlatform extends en.Interactive {
                 }
                 var11.addSpot(15, this.get_leftX() - 1, this.get_floorY() + dy);
             }
+            var var65: LevelMap;
             if (this._level == null) {
                 var65 = null;
             } else {
                 var65 = this._level.map;
             }
+            var var72: Int;
             var72 = this.get_rightX() + (this.get_floorY() + dy) * var65.wid;
+            var var22: Bool;
             if (var72 >= var65.fastSpots.length) {
                 var22 = false;
             } else {
+                var var77: SpotFlags;
                 var77 = var65.fastSpots[var72];
                 if (var77 != null) {
+                    var var81: Int;
                     if (31 < 14) {
                         var81 = var77.high;
                     } else {
@@ -188,6 +152,7 @@ class FloatingPlatform extends en.Interactive {
                 }
             }
             if (!var22) {
+                var var21: LevelMap;
                 if (this._level == null) {
                     var21 = null;
                 } else {
@@ -195,17 +160,22 @@ class FloatingPlatform extends en.Interactive {
                 }
                 var21.addSpot(14, this.get_rightX(), this.get_floorY() + dy);
             }
+            var var95: LevelMap;
             if (this._level == null) {
                 var95 = null;
             } else {
                 var95 = this._level.map;
             }
+            var var103: Int;
             var103 = this.get_leftX() - 1 + (this.get_floorY() + dy) * var95.wid;
+            var var26: Bool;
             if (var103 >= var95.fastSpots.length) {
                 var26 = false;
             } else {
+                var var108: SpotFlags;
                 var108 = var95.fastSpots[var103];
                 if (var108 != null) {
+                    var var112: Int;
                     if (31 < 20) {
                         var112 = var108.high;
                     } else {
@@ -217,6 +187,7 @@ class FloatingPlatform extends en.Interactive {
                 }
             }
             if (!var26) {
+                var var25: LevelMap;
                 if (this._level == null) {
                     var25 = null;
                 } else {
@@ -224,17 +195,22 @@ class FloatingPlatform extends en.Interactive {
                 }
                 var25.addSpot(20, this.get_leftX() - 1, this.get_floorY() + dy);
             }
+            var var127: LevelMap;
             if (this._level == null) {
                 var127 = null;
             } else {
                 var127 = this._level.map;
             }
+            var var134: Int;
             var134 = this.get_rightX() + (this.get_floorY() + dy) * var127.wid;
+            var var30: Bool;
             if (var134 >= var127.fastSpots.length) {
                 var30 = false;
             } else {
+                var var139: SpotFlags;
                 var139 = var127.fastSpots[var134];
                 if (var139 != null) {
+                    var var143: Int;
                     if (31 < 19) {
                         var143 = var139.high;
                     } else {
@@ -246,6 +222,7 @@ class FloatingPlatform extends en.Interactive {
                 }
             }
             if (!var30) {
+                var var29: LevelMap;
                 if (this._level == null) {
                     var29 = null;
                 } else {
@@ -253,23 +230,30 @@ class FloatingPlatform extends en.Interactive {
                 }
                 var29.addSpot(19, this.get_rightX(), this.get_floorY() + dy);
             }
+            var cwid2: Int;
             cwid2 = this.cwid;
             for (dx in 0...cwid2) {
+                var cdat: Int;
                 cdat = this.targetCol;
+                var var159: LevelMap;
                 if (this._level == null) {
                     var159 = null;
                 } else {
                     var159 = this._level.map;
                 }
+                var var161: Int;
                 var161 = this.get_leftX() + dx;
+                var var162: Int;
                 var162 = this.get_floorY() + dy;
                 var159.collisions[var161 + var162 * var159.wid] = cdat;
                 if (dy == 0) {
+                    var var168: LevelMap;
                     if (this._level == null) {
                         var168 = null;
                     } else {
                         var168 = this._level.map;
                     }
+                    var var37: LevelMap;
                     if (this._level == null) {
                         var37 = null;
                     } else {
@@ -279,17 +263,20 @@ class FloatingPlatform extends en.Interactive {
                 }
             }
         }
+        var var186: LevelMap;
         if (this._level == null) {
             var186 = null;
         } else {
             var186 = this._level.map;
         }
         var var196: Int = this.get_leftX() - 1 + (this.get_floorY() + this.chei) * var186.wid;
+        var var199: Bool;
         if (var196 >= var186.fastSpots.length) {
             var199 = false;
         } else {
             var var202: SpotFlags = var186.fastSpots[var196];
             if (var202 != null) {
+                var var206: Int;
                 if (31 < 15) {
                     var206 = var202.high;
                 } else {
@@ -301,6 +288,7 @@ class FloatingPlatform extends en.Interactive {
             }
         }
         if (!var199) {
+            var var212: LevelMap;
             if (this._level == null) {
                 var212 = null;
             } else {
@@ -308,17 +296,20 @@ class FloatingPlatform extends en.Interactive {
             }
             var212.addSpot(15, this.get_leftX() - 1, this.get_floorY() + this.chei);
         }
+        var var224: LevelMap;
         if (this._level == null) {
             var224 = null;
         } else {
             var224 = this._level.map;
         }
         var var233: Int = this.get_rightX() + (this.get_floorY() + this.chei) * var224.wid;
+        var var236: Bool;
         if (var233 >= var224.fastSpots.length) {
             var236 = false;
         } else {
             var var239: SpotFlags = var224.fastSpots[var233];
             if (var239 != null) {
+                var var243: Int;
                 if (31 < 14) {
                     var243 = var239.high;
                 } else {
@@ -330,6 +321,7 @@ class FloatingPlatform extends en.Interactive {
             }
         }
         if (!var236) {
+            var var249: LevelMap;
             if (this._level == null) {
                 var249 = null;
             } else {
@@ -337,17 +329,20 @@ class FloatingPlatform extends en.Interactive {
             }
             var249.addSpot(14, this.get_rightX(), this.get_floorY() + this.chei);
         }
+        var var259: LevelMap;
         if (this._level == null) {
             var259 = null;
         } else {
             var259 = this._level.map;
         }
         var var270: Int = this.get_leftX() - 1 + (this.get_floorY() + this.chei) * var259.wid;
+        var var273: Bool;
         if (var270 >= var259.fastSpots.length) {
             var273 = false;
         } else {
             var var276: SpotFlags = var259.fastSpots[var270];
             if (var276 != null) {
+                var var280: Int;
                 if (31 < 20) {
                     var280 = var276.high;
                 } else {
@@ -359,6 +354,7 @@ class FloatingPlatform extends en.Interactive {
             }
         }
         if (!var273) {
+            var var286: LevelMap;
             if (this._level == null) {
                 var286 = null;
             } else {
@@ -366,17 +362,20 @@ class FloatingPlatform extends en.Interactive {
             }
             var286.addSpot(20, this.get_leftX() - 1, this.get_floorY() + this.chei);
         }
+        var var298: LevelMap;
         if (this._level == null) {
             var298 = null;
         } else {
             var298 = this._level.map;
         }
         var var307: Int = this.get_rightX() + (this.get_floorY() + this.chei) * var298.wid;
+        var var310: Bool;
         if (var307 >= var298.fastSpots.length) {
             var310 = false;
         } else {
             var var313: SpotFlags = var298.fastSpots[var307];
             if (var313 != null) {
+                var var317: Int;
                 if (31 < 19) {
                     var317 = var313.high;
                 } else {
@@ -388,6 +387,7 @@ class FloatingPlatform extends en.Interactive {
             }
         }
         if (!var310) {
+            var var323: LevelMap;
             if (this._level == null) {
                 var323 = null;
             } else {
@@ -457,58 +457,48 @@ class FloatingPlatform extends en.Interactive {
     }
 
     public function clearCol(): Void {
-        var var6: LevelMap;
-        var var27: LevelMap;
-        var var34: LevelMap;
-        var var43: LevelMap;
-        var cwid2: Int;
-        var cxCol: Int;
-        var var52: LevelMap;
-        var c: Int;
-        var var13: LevelMap;
-        var var84: LevelMap;
-        var groundYr2: Array<Float>;
-        var var88: Int;
-        var var90: LevelMap;
-        var var94: Int;
-        var var100: LevelMap;
-        var var110: LevelMap;
-        var var118: LevelMap;
-        var var128: LevelMap;
         var var21: Int = this.chei + 2;
         for (dy in 0...var21) {
+            var var6: LevelMap;
             if (this._level == null) {
                 var6 = null;
             } else {
                 var6 = this._level.map;
             }
             var6.removeSpot(15, this.get_leftX() - 1, this.lastCy + dy);
+            var var27: LevelMap;
             if (this._level == null) {
                 var27 = null;
             } else {
                 var27 = this._level.map;
             }
             var27.removeSpot(14, this.get_rightX(), this.lastCy + dy);
+            var var34: LevelMap;
             if (this._level == null) {
                 var34 = null;
             } else {
                 var34 = this._level.map;
             }
             var34.removeSpot(20, this.get_leftX() - 1, this.lastCy + dy);
+            var var43: LevelMap;
             if (this._level == null) {
                 var43 = null;
             } else {
                 var43 = this._level.map;
             }
             var43.removeSpot(19, this.get_rightX(), this.lastCy + dy);
+            var cwid2: Int;
             cwid2 = this.cwid;
             for (dx in 0...cwid2) {
+                var cxCol: Int;
                 cxCol = this.get_leftX() + dx;
+                var var52: LevelMap;
                 if (this._level == null) {
                     var52 = null;
                 } else {
                     var52 = this._level.map;
                 }
+                var c: Int;
                 c = var52.collisions[cxCol + (this.lastCy + dy + 1) * var52.wid];
                 if (c & 1 != 0) {
                     c = c & -3;
@@ -516,6 +506,7 @@ class FloatingPlatform extends en.Interactive {
                     c = (false ? c | 256 : c & -257);
                     c = (false ? c | 32 : c & -33);
                 }
+                var var13: LevelMap;
                 if (this._level == null) {
                     var13 = null;
                 } else {
@@ -523,41 +514,50 @@ class FloatingPlatform extends en.Interactive {
                 }
                 var13.collisions[cxCol + (this.lastCy + dy) * var13.wid] = c;
                 if (dy == 0) {
+                    var var84: LevelMap;
                     if (this._level == null) {
                         var84 = null;
                     } else {
                         var84 = this._level.map;
                     }
+                    var groundYr2: Array<Float>;
                     groundYr2 = var84.groundYr;
+                    var var88: Int;
                     var88 = this.lastCy - 1;
+                    var var90: LevelMap;
                     if (this._level == null) {
                         var90 = null;
                     } else {
                         var90 = this._level.map;
                     }
+                    var var94: Int;
                     var94 = cxCol + var88 * var90.wid;
                     groundYr2[var94] = 1.0;
                 }
             }
         }
+        var var100: LevelMap;
         if (this._level == null) {
             var100 = null;
         } else {
             var100 = this._level.map;
         }
         var100.removeSpot(15, this.get_leftX() - 1, this.lastCy - 1);
+        var var110: LevelMap;
         if (this._level == null) {
             var110 = null;
         } else {
             var110 = this._level.map;
         }
         var110.removeSpot(14, this.get_rightX(), this.lastCy - 1);
+        var var118: LevelMap;
         if (this._level == null) {
             var118 = null;
         } else {
             var118 = this._level.map;
         }
         var118.removeSpot(20, this.get_leftX() - 1, this.lastCy - 1);
+        var var128: LevelMap;
         if (this._level == null) {
             var128 = null;
         } else {
@@ -601,17 +601,6 @@ class FloatingPlatform extends en.Interactive {
     }
 
     public function recreatePlatform(): Void {
-        var map3: LevelMap;
-        var var62: Int;
-        var mapPlatformGrid: Array<Platform>;
-        var map4: LevelMap;
-        var wid2: Int;
-        var var68: Int;
-        var mapPlatformGrid2: Array<Platform>;
-        var var76: Int;
-        var map5: LevelMap;
-        var wid3: Int;
-        var var81: Int;
         if (this.floatingPf == null) {
             var map2: LevelMap = this._level.map;
             var leftX: Int = this.get_leftX();
@@ -623,21 +612,32 @@ class FloatingPlatform extends en.Interactive {
         this._level.map.platforms.push(this.floatingPf);
         var platformGridLength: Int = this._level.map.platformGrid.length;
         for (i in 0...platformGridLength) {
+            var map3: LevelMap;
             map3 = this._level.map;
             map3.platformGrid[i] = null;
         }
         for (pf in this._level.map.platforms) {
+            var var62: Int;
             var62 = pf.left + pf.wid - 1 + 1;
             for (cx in pf.left...var62) {
+                var mapPlatformGrid: Array<Platform>;
                 mapPlatformGrid = cast this._level.map.platformGrid;
+                var map4: LevelMap;
                 map4 = this._level.map;
+                var wid2: Int;
                 wid2 = map4.wid;
+                var var68: Int;
                 var68 = cx + (pf.walkY : Int) * map4.wid;
                 mapPlatformGrid[var68] = pf;
+                var mapPlatformGrid2: Array<Platform>;
                 mapPlatformGrid2 = cast this._level.map.platformGrid;
+                var var76: Int;
                 var76 = pf.walkY + 1;
+                var map5: LevelMap;
                 map5 = this._level.map;
+                var wid3: Int;
                 wid3 = map5.wid;
+                var var81: Int;
                 var81 = cx + var76 * map5.wid;
                 mapPlatformGrid2[var81] = pf;
             }
@@ -645,10 +645,6 @@ class FloatingPlatform extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var49: Float;
-        var var20: Bool;
-        var var135: Float;
-        var var143: Float;
         if (!this.enabled) {
             super.fixedUpdate();
             return;
@@ -660,7 +656,9 @@ class FloatingPlatform extends en.Interactive {
             if (e.canUpdate() && (!Std.is(e, en.Hero) && !Std.is(e, en.Active) && !Std.is(e, en.Mob) && !Std.is(e, en.Interactive) || Std.is(e, en.inter.FloatingPlatform))) {
                 continue;
             }
+            var var20: Bool;
             if (e.cx >= this.get_leftX() && e.cx < this.get_rightX()) {
+                var var49: Float;
                 var49 = (e.cy + e.yr) * 24.0 - this.get_rFootY();
                 var20 = (var49 < 0.0 ? -var49 : var49) <= 2.0;
             } else {
@@ -702,10 +700,12 @@ class FloatingPlatform extends en.Interactive {
             var var124: Float = this.attractPoint.cy + 0.5;
             var realAccelStep: Float = this.accelStep * Math.sqrt((var108 - var120) * (var108 - var120) + (var115 - var124) * (var115 - var124));
             if (this.cy < this.attractPoint.cy) {
+                var var135: Float;
                 var135 = this.dy + realAccelStep;
                 this.dy = (var135 < -3.0 ? -3.0 : (var135 > 3.0 ? 3.0 : var135));
             } else {
                 if (this.attractPoint.cy < this.cy) {
+                    var var143: Float;
                     var143 = this.dy - realAccelStep;
                     this.dy = (var143 < -3.0 ? -3.0 : (var143 > 3.0 ? 3.0 : var143));
                 }
@@ -714,9 +714,9 @@ class FloatingPlatform extends en.Interactive {
     }
 
     public function addForce(pushDy: Float): Void {
-        var var7: Float;
         if (this.maxForce > -1.0) {
             var maxForce2: Float = this.maxForce;
+            var var7: Float;
             if (pushDy < 0.0) {
                 var7 = 0.0;
             } else {
@@ -754,20 +754,6 @@ class FloatingPlatform extends en.Interactive {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out5: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var out6: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out7: haxe.io.BytesBuffer;
-        var out24: haxe.io.BytesBuffer;
-        var b18: hl.Bytes;
-        var pos18: Int;
-        var out25: haxe.io.BytesBuffer;
-        var b19: hl.Bytes;
-        var pos19: Int;
-        var out26: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var var3: Int = (this.enabled ? 1 : 0);
         var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -801,23 +787,30 @@ class FloatingPlatform extends en.Interactive {
         } else {
             var var44: Int = snappeds2.length + 1;
             if (var44 >= 0 && var44 < 128) {
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
                     (@:privateAccess out5.__expand(0));
                 }
+                var b5: hl.Bytes;
                 b5 = (@:privateAccess out5.b);
+                var pos5: Int;
                 pos5 = (@:privateAccess out5.pos);
                 @:privateAccess out5.pos = pos5 + 1;
                 b5[pos5] = var44;
             } else {
+                var out6: haxe.io.BytesBuffer;
                 out6 = __ctx.out;
                 if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                     (@:privateAccess out6.__expand(0));
                 }
+                var b6: hl.Bytes;
                 b6 = (@:privateAccess out6.b);
+                var pos6: Int;
                 pos6 = (@:privateAccess out6.pos);
                 @:privateAccess out6.pos = pos6 + 1;
                 b6[pos6] = 128;
+                var out7: haxe.io.BytesBuffer;
                 out7 = __ctx.out;
                 if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
                     (@:privateAccess out7.__expand(0));
@@ -973,23 +966,30 @@ class FloatingPlatform extends en.Interactive {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(customId2, null);
             var var244: Int = ofString2.length + 1;
             if (var244 >= 0 && var244 < 128) {
+                var out24: haxe.io.BytesBuffer;
                 out24 = __ctx.out;
                 if ((@:privateAccess out24.pos) == (@:privateAccess out24.size)) {
                     (@:privateAccess out24.__expand(0));
                 }
+                var b18: hl.Bytes;
                 b18 = (@:privateAccess out24.b);
+                var pos18: Int;
                 pos18 = (@:privateAccess out24.pos);
                 @:privateAccess out24.pos = pos18 + 1;
                 b18[pos18] = var244;
             } else {
+                var out25: haxe.io.BytesBuffer;
                 out25 = __ctx.out;
                 if ((@:privateAccess out25.pos) == (@:privateAccess out25.size)) {
                     (@:privateAccess out25.__expand(0));
                 }
+                var b19: hl.Bytes;
                 b19 = (@:privateAccess out25.b);
+                var pos19: Int;
                 pos19 = (@:privateAccess out25.pos);
                 @:privateAccess out25.pos = pos19 + 1;
                 b19[pos19] = 128;
+                var out26: haxe.io.BytesBuffer;
                 out26 = __ctx.out;
                 if ((@:privateAccess out26.size) < (@:privateAccess out26.pos) + 4) {
                     (@:privateAccess out26.__expand(0));

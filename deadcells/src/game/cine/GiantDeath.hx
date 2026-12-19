@@ -1264,41 +1264,41 @@ class GiantDeath extends GameCinematic {
     }
 
     public override function update(): Void {
-        var var5: LevelMap;
-        var var28: LevelMap;
-        var cx2: Int;
-        var var30: Int;
-        var yr2: Float;
-        var var10: LevelMap;
-        var groundYr: Float;
-        var var20: Bool;
-        var var54: LevelMap;
-        var var56: Int;
-        var var57: Int;
         super.update();
+        var var20: Bool;
         if (!this.heroLanded) {
             var hero2: en.Hero = this.hero;
             if (hero2._level != null) {
+                var var5: LevelMap;
                 if (hero2._level == null) {
                     var5 = null;
                 } else {
                     var5 = hero2._level.map;
                 }
                 if (var5 != null) {
+                    var var28: LevelMap;
                     if (hero2._level == null) {
                         var28 = null;
                     } else {
                         var28 = hero2._level.map;
                     }
+                    var cx2: Int;
                     cx2 = hero2.cx;
+                    var var30: Int;
                     var30 = hero2.cy + 1;
+                    var var54: LevelMap;
+                    var var56: Int;
+                    var var57: Int;
                     if (cx2 < 0 || cx2 >= var28.wid || var30 < 0 || var30 >= var28.hei || var28.collisions[cx2 + var30 * var28.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = hero2.yr;
+                        var var10: LevelMap;
                         if (hero2._level == null) {
                             var10 = null;
                         } else {
                             var10 = hero2._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var10.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                         if (yr2 >= groundYr && hero2.dy == 0.0) {
                             var20 = true;

@@ -35,17 +35,16 @@ class Ray {
     }
 
     public function intersects(s: Segment, inter: RayIntersection): RayIntersection {
-        var var18: Vertex;
-        var d: Int;
-        var var62: Vertex;
         if (inter == null) {
             inter = new RayIntersection();
         }
+        var d: Int;
         if (this.dx != 0) {
             if (s.a.y == s.b.y) {
                 if (this.y != s.a.y) {
                     return null;
                 }
+                var var18: Vertex;
                 if (this.dx > 0) {
                     var18 = s.a;
                 } else {
@@ -77,6 +76,7 @@ class Ray {
                 if (this.x != s.a.x) {
                     return null;
                 }
+                var var62: Vertex;
                 if (this.dy > 0) {
                     var62 = s.a;
                 } else {
@@ -108,11 +108,11 @@ class Ray {
     }
 
     public function rayCast(segments: Array<Segment>): RayIntersection {
-        var inter: RayIntersection;
         var bestInter: RayIntersection = new RayIntersection();
         var tempInter: RayIntersection = new RayIntersection();
         var found: Bool = false;
         for (s in segments) {
+            var inter: RayIntersection;
             inter = this.intersects(s, tempInter);
             if (inter == null || inter.dist >= bestInter.dist && found) {
                 continue;

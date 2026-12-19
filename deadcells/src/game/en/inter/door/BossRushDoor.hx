@@ -44,8 +44,6 @@ class BossRushDoor extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var15: String;
-        var spriteName: String;
         super.initGfx();
         var layer: Int = Const.DP_ROOM_WALLS;
         if (Main.ME.options.backgroundDarkenerShow && Main.ME.options.backgroundDarkenerAlpha > 0.0) {
@@ -53,6 +51,8 @@ class BossRushDoor extends en.Interactive {
         }
         this.fxLockFactor = this.lockFactor;
         var bossRushType2: String = this.bossRushType;
+        var var15: String;
+        var spriteName: String;
         switch (bossRushType2) {
             case "custom":
                 var15 = "bossRushDoorCustom";
@@ -249,7 +249,6 @@ class BossRushDoor extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var f: Int;
         super.postUpdate();
         if (this.grid != null) {
             var grid2: HSprite = this.grid;
@@ -260,6 +259,7 @@ class BossRushDoor extends en.Interactive {
             var l: Int = this.grid.group.anim.length;
             var var9: Int = Math.round(l * (1.0 - this.fxLockFactor));
             var var12: Int = l - 1;
+            var f: Int;
             if (var9 < 0) {
                 f = 0;
             } else {
@@ -291,14 +291,6 @@ class BossRushDoor extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, longPress: Bool): Void {
-        var viewport2: Viewport;
-        var tw2: Tweenie;
-        var var13: (Void -> Float);
-        var var15: ((Float) -> Void);
-        var var83: (Void -> Float);
-        var var85: ((Float) -> Void);
-        var var94: (Void -> Float);
-        var var96: ((Float) -> Void);
         super.onActivate(by, longPress);
         if (this.locked) {
             this.launchClosedDoorCine(by);
@@ -307,6 +299,9 @@ class BossRushDoor extends en.Interactive {
         if (this.isCustomBossRushUIOpen) {
             return;
         }
+        var viewport2: Viewport;
+        var tw2: Tweenie;
+        var var13: (Void -> Float);
         if (this.bossRushType == "custom") {
             viewport2 = this._level.viewport;
             tw2 = viewport2.tw;
@@ -338,6 +333,7 @@ class BossRushDoor extends en.Interactive {
             return;
         }
         var var14: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
+        var var15: ((Float) -> Void);
         var15 = var14;
         tw2.create_(var13, var15, null, 1.25, null, 250.0).update(viewport2.updateSizes);
         this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0);
@@ -346,22 +342,26 @@ class BossRushDoor extends en.Interactive {
         var var80: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
         var tw3: Tweenie = viewport3.tw;
         var var82: (Void -> Dynamic) = () -> viewport3.realX;
+        var var83: (Void -> Float);
         if (var82 == null) {
             var83 = null;
         } else {
             var83 = () -> cast(var82(), Float);
         }
         var var84: ((Dynamic) -> Void) = (var1) -> viewport3.realX = cast(var1, Float);
+        var var85: ((Float) -> Void);
         var85 = var84;
         tw3.create_(var83, var85, null, var68, null, 500.0);
         var tw4: Tweenie = viewport3.tw;
         var var93: (Void -> Dynamic) = () -> viewport3.realY;
+        var var94: (Void -> Float);
         if (var93 == null) {
             var94 = null;
         } else {
             var94 = () -> cast(var93(), Float);
         }
         var var95: ((Dynamic) -> Void) = (var1) -> viewport3.realY = cast(var1, Float);
+        var var96: ((Float) -> Void);
         var96 = var95;
         tw4.create_(var94, var96, null, var80, null, 500.0);
         var cd2: Cooldown = viewport3.cd;
@@ -469,13 +469,6 @@ class BossRushDoor extends en.Interactive {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var bossRushType2: String = this.bossRushType;
         if (bossRushType2 == null) {
@@ -491,23 +484,30 @@ class BossRushDoor extends en.Interactive {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(bossRushType2, null);
             var var23: Int = ofString2.length + 1;
             if (var23 >= 0 && var23 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var23;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -582,13 +582,13 @@ class BossRushDoor extends en.Interactive {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: String;
         super.unserialize(__ctx);
         var var14: Int = __ctx.input.get(__ctx.inPos++);
         if (var14 == 128) {
             var14 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var8: String;
         if (var14 == 0) {
             var8 = null;
         } else {

@@ -98,39 +98,34 @@ class FlyingCrow extends en.Mob {
     }
 
     public override function onTouch(e: Entity): Void {
-        var var27: Array<Float>;
-        var dmg: Float;
-        var var99: Float;
-        var var106: Float;
-        var var111: Float;
-        var var123: Float;
-        var var137: Float;
-        var var140: Float;
-        var var156: Float;
-        var var164: Float;
-        var cd: Float;
-        var a: tool.atk.AttackData;
-        var eCd: tool.Cooldown;
         super.onTouch(e);
         if (!Std.is(e, en.Hero)) {
             return;
         }
+        var cd: Float;
         if (!e.cd.fastCheck.exists(1155530752)) {
             if (e.affects[11].length <= 0) {
+                var var27: Array<Float>;
                 var27 = [5.0];
+                var dmg: Float;
                 if (var27.length == 1) {
                     if (Cdb.NO_RANDOM) {
                         dmg = var27[0];
                     } else {
+                        var var99: Float;
                         var99 = var27[0];
+                        var var106: Float;
                         if (null == null) {
                             var106 = 0.9 + Math.random() * 0.20000000000000007;
                         } else {
+                            var var111: Float;
                             var111 = (null.seed * 16807.0) % 2147483647.0;
                             null.seed = var111;
                             var106 = 0.9 + ((Std.int(var111) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                         }
+                        var var123: Float;
                         var123 = var99 * var106;
+                        var var137: Float;
                         if (Type.typeof(var27[0]) == Type.ValueType.TInt) {
                             var137 = Std.int((var123 > 0.0 ? var123 + 0.5 : (var123 < 0.0 ? var123 - 0.5 : 0.0)));
                         } else {
@@ -140,20 +135,25 @@ class FlyingCrow extends en.Mob {
                     }
                 } else {
                     if (null == null) {
+                        var var140: Float;
                         var140 = var27[0];
                         dmg = var140 + Math.random() * (var27[1] - var140);
                     } else {
+                        var var156: Float;
                         var156 = var27[0];
+                        var var164: Float;
                         var164 = (null.seed * 16807.0) % 2147483647.0;
                         null.seed = var164;
                         dmg = var156 + ((Std.int(var164) & 1073741823) : Int) % 10007 / 10007.0 * (var27[1] - var156);
                     }
                 }
                 cd = cast 1;
+                var a: tool.atk.AttackData;
                 a = tool.atk.AttackUtils.createFromMob(this, dmg, null);
                 a.addTag(19);
                 tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
+                    var eCd: tool.Cooldown;
                     eCd = e.cd;
                     eCd._setF(1155530752, cd * e.cd.baseFps, false);
                     e.setAffectS(8, 0.3);
@@ -175,19 +175,19 @@ class FlyingCrow extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var3: Float;
-        var var25: Float;
-        var var31: Float;
-        var var44: Float;
         super.fixedUpdate();
         var hero2: en.Hero = this.hero;
+        var var3: Float;
         if (hero2 == null) {
             var3 = 99999.0;
         } else {
+            var var25: Float;
             if (hero2 == null) {
                 var25 = 99999.0;
             } else {
+                var var31: Float;
                 var31 = this.cx + this.xr - (hero2.cx + hero2.xr);
+                var var44: Float;
                 var44 = this.cy + this.yr - 0.020833333333333332 * this.hei - (hero2.cy + hero2.yr - 0.020833333333333332 * hero2.hei);
                 var25 = var31 * var31 + var44 * var44;
             }

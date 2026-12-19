@@ -42,10 +42,10 @@ class ItemPool {
     }
 
     public function drawCond(cond: ((tool.InventItem) -> Bool)): tool.InventItem {
-        var var7: Bool;
         var tries: Int = this.all.length * 2;
         while (tries > 0) {
             var i: tool.InventItem = this.next();
+            var var7: Bool;
             var7 = cond(i);
             if (var7) {
                 return i.clone(false, null);
@@ -66,11 +66,11 @@ class ItemPool {
     }
 
     public function shuffle(): Void {
-        var var18: Int;
         var last: tool.InventItem = this.all[this.all.length - 1];
         var tries: Int = 10;
         while (true) {
             Lib.shuffleVector((cast this.all : Array<Dynamic>), this.rseed.random);
+            var var18: Int;
             var18 = tries;
             tries--;
             if (var18 <= 0) {

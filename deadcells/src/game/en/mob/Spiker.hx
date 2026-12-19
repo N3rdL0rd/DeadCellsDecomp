@@ -64,9 +64,9 @@ class Spiker extends en.Mob {
     }
 
     public override function dispose(): Void {
-        var eE: HSprite;
         super.dispose();
         for (e in this.spikes) {
+            var eE: HSprite;
             eE = e.e;
             if (eE != null && eE.parent != null) {
                 eE.parent.removeChild(eE);
@@ -1082,27 +1082,6 @@ class Spiker extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var eE: HSprite;
-        var scaleX2: Float;
-        var var38: Float;
-        var eE2: HSprite;
-        var scaleY2: Float;
-        var var48: Float;
-        var eE3: HSprite;
-        var scaleX3: Float;
-        var var62: Float;
-        var eE4: HSprite;
-        var scaleY3: Float;
-        var var74: Float;
-        var eE5: HSprite;
-        var scaleX4: Float;
-        var var86: Float;
-        var eE6: HSprite;
-        var scaleY4: Float;
-        var var96: Float;
-        var eE7: HSprite;
-        var r: Float;
-        var var112: Float;
         super.postUpdate();
         if (this.onDirChange != null && this.dir != 1) {
             this.onDirChange(1);
@@ -1112,40 +1091,59 @@ class Spiker extends en.Mob {
             e.e.set_visible(e.t >= 0.0);
             e.t += 0.01 * super.get_tmod();
             if (e.t < 0.4) {
+                var eE: HSprite;
                 eE = e.e;
                 eE.posChanged = true;
+                var scaleX2: Float;
                 scaleX2 = eE.scaleX;
+                var var38: Float;
                 var38 = (e.s - e.e.scaleX) * 0.15;
                 eE.scaleX = scaleX2 + var38;
+                var eE2: HSprite;
                 eE2 = e.e;
                 eE2.posChanged = true;
+                var scaleY2: Float;
                 scaleY2 = eE2.scaleY;
+                var var48: Float;
                 var48 = (e.s - e.e.scaleY) * 0.15;
                 eE2.scaleY = scaleY2 + var48;
             } else {
                 if (e.t >= 0.7 && e.t < 1.0) {
+                    var eE3: HSprite;
                     eE3 = e.e;
                     eE3.posChanged = true;
+                    var scaleX3: Float;
                     scaleX3 = eE3.scaleX;
+                    var var62: Float;
                     var62 = e.s * 1.5 - e.e.scaleX;
                     eE3.scaleX = scaleX3 + var62 * 0.1;
+                    var eE4: HSprite;
                     eE4 = e.e;
                     eE4.posChanged = true;
+                    var scaleY3: Float;
                     scaleY3 = eE4.scaleY;
+                    var var74: Float;
                     var74 = e.s * 1.5 - e.e.scaleY;
                     eE4.scaleY = scaleY3 + var74 * 0.1;
                 } else {
+                    var eE5: HSprite;
                     eE5 = e.e;
                     eE5.posChanged = true;
+                    var scaleX4: Float;
                     scaleX4 = eE5.scaleX;
+                    var var86: Float;
                     var86 = (0.0 - e.e.scaleX) * 0.25;
                     eE5.scaleX = scaleX4 + var86;
+                    var eE6: HSprite;
                     eE6 = e.e;
                     eE6.posChanged = true;
+                    var scaleY4: Float;
                     scaleY4 = eE6.scaleY;
+                    var var96: Float;
                     var96 = (0.0 - e.e.scaleY) * 0.25;
                     eE6.scaleY = scaleY4 + var96;
                     if (e.e.scaleY <= 0.05) {
+                        var eE7: HSprite;
                         eE7 = e.e;
                         if (eE7 != null && eE7.parent != null) {
                             eE7.parent.removeChild(eE7);
@@ -1157,9 +1155,11 @@ class Spiker extends en.Mob {
         }
         if (super.hasSkillCharging()) {
             var chargingOldSkill: OldSkill = super.getChargingOldSkill();
+            var r: Float;
             if (chargingOldSkill.chargeF <= 0.01) {
                 r = 1.0;
             } else {
+                var var112: Float;
                 var112 = 1.0 - chargingOldSkill.chargeF / (chargingOldSkill.chargeMaxF * chargingOldSkill.chargeMul);
                 r = (var112 < 0.0 ? 0.0 : (var112 > 1.0 ? 1.0 : var112));
             }

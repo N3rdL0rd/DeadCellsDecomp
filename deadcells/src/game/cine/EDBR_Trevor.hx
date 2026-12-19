@@ -265,8 +265,8 @@ class EDBR_Trevor extends EnterDookuBRCineBase {
     }
 
     public override function canSkip(): Bool {
-        var var6: Null<Int>;
         var userStory: tool.StoryManager = pr.Game.ME.user.story;
+        var var6: Null<Int>;
         if (userStory.counters.exists("hasSeenDookuTrevorCine")) {
             var6 = userStory.counters.get("hasSeenDookuTrevorCine");
         } else {

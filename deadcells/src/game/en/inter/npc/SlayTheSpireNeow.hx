@@ -52,8 +52,6 @@ class SlayTheSpireNeow extends en.inter.Npc {
     }
 
     public override function initGfx(): Void {
-        var nPivot: SpritePivot;
-        var ePivot: SpritePivot;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "whaleBody", 0.0, 1.0, Const.DP_ROOM_MAIN, null, null, null);
         this.mouth = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "whaleMouth", 0, null);
@@ -102,6 +100,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         holeC.y = (this.cy + this.yr) * 24.0 + -204.0;
         this.noses.push(holeC);
         for (n in this.noses) {
+            var nPivot: SpritePivot;
             nPivot = n.pivot;
             nPivot.centerFactorX = 0.0;
             nPivot.centerFactorY = 1.0;
@@ -130,6 +129,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         eyeC.y = (this.cy + this.yr) * 24.0 + (cast -48) - 1.0;
         this.eyes.push(eyeC);
         for (e in this.eyes) {
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = 0.0;
             ePivot.centerFactorY = 1.0;
@@ -158,10 +158,10 @@ class SlayTheSpireNeow extends en.inter.Npc {
     }
 
     public function breath(): Void {
-        var play2: AnimManager;
-        var var26: Float;
         for (n in this.noses) {
+            var play2: AnimManager;
             play2 = n.get_anim().play(n.groupName, null, null);
+            var var26: Float;
             var26 = 0.04 + Math.random() * 0.010000000000000002;
             if (!play2.destroyed && play2.stack.length > 0) {
                 play2.stack[play2.stack.length - 1].speed = var26;

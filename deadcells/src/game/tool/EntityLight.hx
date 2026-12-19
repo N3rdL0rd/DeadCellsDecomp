@@ -25,8 +25,6 @@ class EntityLight {
     public var invalidateDebug: Bool;
 
     public function new(lvl: pr.Level, e: Entity, conf: String, col: Null<Int>) {
-        var var127: Float;
-        var var136: Float;
         this.invalidateDebug = false;
         this.level = lvl;
         this.e = e;
@@ -72,6 +70,7 @@ class EntityLight {
         }
         var l2: PointLight = this.l;
         l2.posChanged = true;
+        var var127: Float;
         if (e.spr != null) {
             var127 = e.spr.x;
         } else {
@@ -79,6 +78,7 @@ class EntityLight {
         }
         l2.x = var127;
         l2.posChanged = true;
+        var var136: Float;
         if (e.spr != null) {
             var136 = e.spr.y;
         } else {

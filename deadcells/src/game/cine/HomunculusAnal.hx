@@ -25,7 +25,6 @@ class HomunculusAnal extends GameCinematic {
     public var pipePos: tool.FPoint;
 
     public function new(hom: en.Homunculus, b: en.UsableBody, fromExistingBody: Bool, skin: String) {
-        var var39: Bool;
         this.pipePos = null;
         this.furyColor = 16744448;
         this.baseColor = 2001377;
@@ -721,6 +720,7 @@ class HomunculusAnal extends GameCinematic {
 
     
         }, 400, null);
+        var var39: Bool;
         if (deathItemKind != null) {
             var get4: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; } = Data.item.byId.get(deathItemKind);
             var39 = get4.group == 9 && (get4.id == "BossRune1" || get4.id == "BossRune2" || get4.id == "BossRune3" || get4.id == "BossRune4" || get4.id == "BossRune5");
@@ -851,10 +851,6 @@ class HomunculusAnal extends GameCinematic {
     }
 
     public function spawnHero(): Void {
-        var var35: Float;
-        var var39: Float;
-        var var45: Float;
-        var var50: Float;
         this.hasSpawn = true;
         var user2: User = pr.Game.ME.user;
         var var6: String = this.skin;
@@ -881,6 +877,7 @@ class HomunculusAnal extends GameCinematic {
         var hero2: Entity = this.hero;
         var lColor: h3d.Vector = this.hero.cachedLights[0].l.color;
         var w2: Float = lColor.w;
+        var var35: Float;
         if (w2 < 0.0) {
             var35 = 0.0;
         } else {
@@ -892,6 +889,7 @@ class HomunculusAnal extends GameCinematic {
         }
         var var93: Int = Std.int(var35 * 255.0 + 0.499) << 24;
         var x2: Float = lColor.x;
+        var var39: Float;
         if (x2 < 0.0) {
             var39 = 0.0;
         } else {
@@ -903,6 +901,7 @@ class HomunculusAnal extends GameCinematic {
         }
         var var99: Int = var93 | Std.int(var39 * 255.0 + 0.499) << 16;
         var y2: Float = lColor.y;
+        var var45: Float;
         if (y2 < 0.0) {
             var45 = 0.0;
         } else {
@@ -914,6 +913,7 @@ class HomunculusAnal extends GameCinematic {
         }
         var var106: Int = var99 | Std.int(var45 * 255.0 + 0.499) << 8;
         var z2: Float = lColor.z;
+        var var50: Float;
         if (z2 < 0.0) {
             var50 = 0.0;
         } else {
@@ -965,20 +965,18 @@ class HomunculusAnal extends GameCinematic {
     }
 
     public override function onDispose(): Void {
-        var var7: Null<Int>;
-        var var42: Null<Int>;
-        var var46: Bool;
-        var var56: Null<Int>;
-        var var60: Bool;
         super.onDispose();
         var userStory: tool.StoryManager = pr.Game.ME.curLevel.game.user.story;
+        var var7: Null<Int>;
         if (userStory.counters.exists("kingKilled")) {
             var7 = userStory.counters.get("kingKilled");
         } else {
             var7 = 0;
         }
+        var var46: Bool;
         if (var7 == 1) {
             var userStory2: tool.StoryManager = pr.Game.ME.user.story;
+            var var42: Null<Int>;
             if (userStory2.counters.exists("sawGiantDisapeared")) {
                 var42 = userStory2.counters.get("sawGiantDisapeared");
             } else {
@@ -988,8 +986,10 @@ class HomunculusAnal extends GameCinematic {
         } else {
             var46 = false;
         }
+        var var60: Bool;
         if (var46) {
             var userStory3: tool.StoryManager = pr.Game.ME.user.story;
+            var var56: Null<Int>;
             if (userStory3.counters.exists("cavernDoorOpened")) {
                 var56 = userStory3.counters.get("cavernDoorOpened");
             } else {

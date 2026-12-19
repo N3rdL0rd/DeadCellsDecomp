@@ -47,28 +47,28 @@ class ThrowingAxeWeapon extends tool.Cooldown.Weapon {
     }
 
     public static function __anon_36282(chainInf: __ClosureCtx_23193, hitDone: Float): Void {
-        var owner2: en.Hero;
-        var e: tool.Team.TeamIterator;
-        var var21: tool.Team;
-        var e1: Entity;
-        var var28: Array<Dynamic>;
         var var6: Bool = (switch (chainInf) { case __ClosureCtx_23193.Ctx(_, __param, _): __param; })[0];
         if (!var6) {
             var propsThreshold: Float = cast((switch (chainInf) { case __ClosureCtx_23193.Ctx(__param, _, _): __param; }).props.threshold, Float);
             if (propsThreshold < hitDone) {
+                var owner2: en.Hero;
                 owner2 = (switch (chainInf) { case __ClosureCtx_23193.Ctx(_, _, __param): __param; }).owner;
+                var e: tool.Team.TeamIterator;
                 if (owner2._team == null) {
                     e = null;
                 } else {
+                    var var21: tool.Team;
                     var21 = owner2._team;
                     e = var21.opponentsIterator.reset(var21);
                 }
                 while (e.hasNext()) {
+                    var e1: Entity;
                     e1 = e.next();
                     if ((switch (chainInf) { case __ClosureCtx_23193.Ctx(_, _, __param): __param; }).canHit(e1, null)) {
                         (switch (chainInf) { case __ClosureCtx_23193.Ctx(_, _, __param): __param; }).hitFromWeapon(e1);
                     }
                 }
+                var var28: Array<Dynamic>;
                 var28 = (switch (chainInf) { case __ClosureCtx_23193.Ctx(_, __param, _): __param; });
                 var28[0] = true;
             }

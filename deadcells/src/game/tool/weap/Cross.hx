@@ -6,12 +6,12 @@ class Cross extends tool.Cooldown.Weapon {
     public var putain: Array<hxd.res.Sound>;
 
     public function new(owner: en.Hero, i: tool.InventItem) {
-        var var11: String;
         super(owner, i);
         var item2: tool.InventItem = this.item;
         if (item2._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item2.kind;
+            var var11: String;
             switch (kind2) {
                 case Weapon(enumParam58):
                     var11 = enumParam58;

@@ -24,23 +24,6 @@ class BossCell extends Pkg_libs_Process {
     public var isVisible: Bool;
 
     public function new(p: Pkg_libs_Process) {
-        var var29: Null<Int>;
-        var var31: Null<Float>;
-        var var32: Null<Float>;
-        var root2: h2d.Layers;
-        var e: HSprite;
-        var ePivot: SpritePivot;
-        var eColor: h3d.Vector;
-        var var86: Null<Float>;
-        var var39: Int;
-        var var121: Null<Int>;
-        var var123: Null<Float>;
-        var var125: Null<Float>;
-        var root3: h2d.Layers;
-        var ePivot2: SpritePivot;
-        var eColor2: h3d.Vector;
-        var var148: Null<Float>;
-        var var157: Int;
         this.inTube = false;
         this.hasShineFx = true;
         super(p);
@@ -60,10 +43,15 @@ class BossCell extends Pkg_libs_Process {
         var67[4] = cast null;
         this.backSmoke = var67;
         var var17: Int = this.backSmoke.length;
+        var e: HSprite;
         for (i in 0...var17) {
+            var var29: Null<Int>;
             var29 = 0;
+            var var31: Null<Float>;
             var31 = 0.5;
+            var var32: Null<Float>;
             var32 = 0.5;
+            var root2: h2d.Layers;
             root2 = this.root;
             if (var32 == null) {
                 var32 = 0.0;
@@ -78,6 +66,7 @@ class BossCell extends Pkg_libs_Process {
             if (root2 != null) {
                 root2.addChild(e);
             }
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = cast(var31, Float);
             ePivot.centerFactorY = cast(var32, Float);
@@ -88,11 +77,14 @@ class BossCell extends Pkg_libs_Process {
                 e.smooth = zzSmooth0;
             }
             this.backSmoke[i] = e;
+            var eColor: h3d.Vector;
             eColor = e.color;
+            var var86: Null<Float>;
             var86 = 1.0;
             if (var86 == null) {
                 var86 = 1.0;
             }
+            var var39: Int;
             var39 = Std.int(cast(var86, Float) * 255.0);
             var39 = var39 << 24;
             var39 = var39 | 7929859;
@@ -106,9 +98,13 @@ class BossCell extends Pkg_libs_Process {
         this.cores = var117;
         var17 = this.cores.length;
         for (i in 0...var17) {
+            var var121: Null<Int>;
             var121 = 0;
+            var var123: Null<Float>;
             var123 = 0.5;
+            var var125: Null<Float>;
             var125 = 0.5;
+            var root3: h2d.Layers;
             root3 = this.root;
             if (var125 == null) {
                 var125 = 0.0;
@@ -123,6 +119,7 @@ class BossCell extends Pkg_libs_Process {
             if (root3 != null) {
                 root3.addChild(e);
             }
+            var ePivot2: SpritePivot;
             ePivot2 = e.pivot;
             ePivot2.centerFactorX = cast(var123, Float);
             ePivot2.centerFactorY = cast(var125, Float);
@@ -133,11 +130,14 @@ class BossCell extends Pkg_libs_Process {
                 e.smooth = zzSmooth1;
             }
             this.cores[i] = e;
+            var eColor2: h3d.Vector;
             eColor2 = e.color;
+            var var148: Null<Float>;
             var148 = 1.0;
             if (var148 == null) {
                 var148 = 1.0;
             }
+            var var157: Int;
             var157 = Std.int(cast(var148, Float) * 255.0) << 24 | coreColor;
             eColor2.x = (var157 >> 16 & 255) / 255.0;
             eColor2.y = (var157 >> 8 & 255) / 255.0;
@@ -227,7 +227,6 @@ class BossCell extends Pkg_libs_Process {
     }
 
     public function fxNucleus(): Void {
-        var s: Float;
         var n: Int = 0;
         var assetsFxTile: tool.FxTileCache;
         var var12: Array<tool.FxTileCache.FxTile>;
@@ -263,6 +262,7 @@ class BossCell extends Pkg_libs_Process {
         var var343: Float;
         var var349: Float;
         var var350: Float;
+        var s: Float;
         if (this.hasShineFx) {
             s = 0.4;
             for (i in 0...n) {
@@ -378,12 +378,6 @@ class BossCell extends Pkg_libs_Process {
     }
 
     public override function postUpdate(): Void {
-        var e: HSprite;
-        var var99: Float;
-        var var127: Float;
-        var var138: Float;
-        var var150: Float;
-        var var26: Bool;
         super.postUpdate();
         if (!this.isVisible) {
             return;
@@ -420,12 +414,14 @@ class BossCell extends Pkg_libs_Process {
         coreLight4.posChanged = true;
         coreLight4.scaleY = var84;
         var backSmokeLength: Int = this.backSmoke.length;
+        var e: HSprite;
         for (i in 0...backSmokeLength) {
             e = this.backSmoke[i];
             e.posChanged = true;
             e.x = x;
             e.posChanged = true;
             e.y = y;
+            var var99: Float;
             var99 = (this.inTube ? 0.7 : 0.85) + 0.1 * Math.cos(this.id + this.ftime * 0.02);
             e.posChanged = true;
             e.scaleX = var99;
@@ -438,12 +434,15 @@ class BossCell extends Pkg_libs_Process {
         var coresLength: Int = this.cores.length;
         for (i in 0...coresLength) {
             e = this.cores[i];
+            var var127: Float;
             var127 = Math.cos(i * 2 + this.ftime * 0.03);
             e.posChanged = true;
             e.x = x + var127;
+            var var138: Float;
             var138 = Math.sin(i * 2 + this.ftime * 0.03);
             e.posChanged = true;
             e.y = y + var138;
+            var var150: Float;
             var150 = Math.cos(this.id + i + this.ftime * 0.1);
             e.posChanged = true;
             e.scaleX = 1.0 + 0.1 * var150;
@@ -452,6 +451,7 @@ class BossCell extends Pkg_libs_Process {
         }
         var cd2: Cooldown = this.cd;
         var var160: Float = 0.03 * this.cd.baseFps;
+        var var26: Bool;
         if (cd2.fastCheck.exists(209715200)) {
             var26 = true;
         } else {

@@ -11,7 +11,6 @@ enum __ClosureCtx_6601 {
 
 class SliceSprite {
     public static function slice(e: Entity, sliceCount: Int = 1, depth: Null<Int>): Array<en.SlicePart> {
-        var var33: h2d.col.IPoint;
         if (e.spr == null) {
             return ([] : Array<en.SlicePart>);
         }
@@ -28,6 +27,7 @@ class SliceSprite {
             var sprX: Float = e.spr.x;
             var sprY: Float = e.spr.y;
             var eSpr: HSprite = e.spr;
+            var var33: h2d.col.IPoint;
             if (!eSpr.destroyed && eSpr.lib != null && eSpr.groupName != null && eSpr.frameData != null) {
                 var frameData2: FrameData = eSpr.frameData;
                 eSpr.rawTile.setPosition(frameData2.x, frameData2.y);

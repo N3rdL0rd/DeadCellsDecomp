@@ -51,14 +51,14 @@ class LogoSplashscreen extends Process {
     }
 
     public override function onResize(): Void {
-        var processHeight: Int;
-        var processWidth: Int;
         super.onResize();
+        var processHeight: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             processHeight = Process.CUSTOM_STAGE_HEIGHT;
         } else {
             processHeight = hxd.Window.getInstance().get_height();
         }
+        var processWidth: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             processWidth = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -176,25 +176,23 @@ class LogoSplashscreen extends Process {
     }
 
     public override function update(): Void {
-        var var49: Int;
-        var var57: Bool;
-        var var61: Int;
-        var var17: Bool;
-        var var73: Int;
-        var var19: Bool;
-        var var83: Bool;
         super.update();
         var controller2: tool.Controller.ControllerAccess = this.controller;
+        var var83: Bool;
         if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
             var parent2: tool.Controller = controller2.parent;
             if (!parent2.padIsPressed(parent2.get_bindings().padA[14]) && !parent2.padIsPressed(parent2.get_bindings().padB[14]) && !parent2.padIsPressed(parent2.get_bindings().padC[14])) {
+                var var49: Int;
                 var49 = parent2.get_bindings().primary[14];
+                var var57: Bool;
                 if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var49 >= 0) {
                     var57 = hxd.Key.isPressed(var49);
                 } else {
                     var57 = false;
                 }
+                var var17: Bool;
                 if (!var57) {
+                    var var61: Int;
                     var61 = parent2.get_bindings().secondary[14];
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var61 >= 0) {
                         var17 = hxd.Key.isPressed(var61);
@@ -205,7 +203,9 @@ class LogoSplashscreen extends Process {
                     var17 = true;
                 }
                 if (!var17) {
+                    var var73: Int;
                     var73 = parent2.get_bindings().third[14];
+                    var var19: Bool;
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var73 >= 0) {
                         var19 = hxd.Key.isPressed(var73);
                     } else {

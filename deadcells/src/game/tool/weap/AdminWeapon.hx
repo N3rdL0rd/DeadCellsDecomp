@@ -7,11 +7,10 @@ class AdminWeapon extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         var anyHit: Bool = false;
         var owner2: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner2._team == null) {
             e = null;
         } else {
@@ -19,6 +18,7 @@ class AdminWeapon extends tool.Cooldown.Weapon {
             e = var11.opponentsIterator.reset(var11);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);

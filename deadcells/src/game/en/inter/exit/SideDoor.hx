@@ -38,10 +38,6 @@ class SideDoor extends en.inter.Exit {
     }
 
     public override function initGfx(): Void {
-        var var52: Float;
-        var var56: Float;
-        var var62: Float;
-        var var67: Float;
         super.initGfx();
         this.fxLockFactor = this.lockFactor;
         super.initSprite(this._level.slib, "enterDoorBack", 0.5, cast 1, Const.DP_ROOM_WALLS, true, 0.85, this._level.norm);
@@ -123,6 +119,7 @@ class SideDoor extends en.inter.Exit {
             var var204: Float = var192 * 0.3;
             var var207: Float = var197 * 0.3;
             var var210: Float = var200 * 0.3;
+            var var52: Float;
             if (var203 < 0.0) {
                 var52 = 0.0;
             } else {
@@ -133,6 +130,7 @@ class SideDoor extends en.inter.Exit {
                 }
             }
             var var217: Int = Std.int(var52 * 255.0 + 0.499) << 24;
+            var var56: Float;
             if (var204 < 0.0) {
                 var56 = 0.0;
             } else {
@@ -143,6 +141,7 @@ class SideDoor extends en.inter.Exit {
                 }
             }
             var var222: Int = var217 | Std.int(var56 * 255.0 + 0.499) << 16;
+            var var62: Float;
             if (var207 < 0.0) {
                 var62 = 0.0;
             } else {
@@ -153,6 +152,7 @@ class SideDoor extends en.inter.Exit {
                 }
             }
             var var226: Int = var222 | Std.int(var62 * 255.0 + 0.499) << 8;
+            var var67: Float;
             if (var210 < 0.0) {
                 var67 = 0.0;
             } else {
@@ -231,7 +231,6 @@ class SideDoor extends en.inter.Exit {
     }
 
     public override function postUpdate(): Void {
-        var f: Int;
         super.postUpdate();
         var front2: HSprite = this.front;
         front2.posChanged = true;
@@ -247,6 +246,7 @@ class SideDoor extends en.inter.Exit {
             this.grid.set_visible(this.fxLockFactor > 0.0);
             var l: Int = this.grid.group.anim.length - 1;
             var var33: Int = Math.round(l * this.fxLockFactor);
+            var f: Int;
             if (var33 < 0) {
                 f = 0;
             } else {

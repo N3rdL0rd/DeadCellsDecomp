@@ -49,10 +49,10 @@ class Homing extends en.Bullet {
     }
 
     public override function fixedUpdate(): Void {
-        var var4: Float;
         super.fixedUpdate();
         if (this.canHome()) {
             var target2: Entity = this.target;
+            var var4: Float;
             if (target2 == null) {
                 var4 = 0.0;
             } else {

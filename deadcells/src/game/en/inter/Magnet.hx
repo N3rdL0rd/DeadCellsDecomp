@@ -40,22 +40,11 @@ class Magnet extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var var10: Float;
-        var cdInst: tool.Cooldown.CdInst;
-        var var20: LevelMap;
-        var var67: LevelMap;
-        var cx2: Int;
-        var var71: Int;
-        var yr2: Float;
-        var var23: LevelMap;
-        var var29: Bool;
-        var var98: LevelMap;
-        var var100: Int;
-        var var101: Int;
         super.postUpdate();
         var cd2: tool.Cooldown = this.cd;
         var var36: Float = 0.06 * this.cd.baseFps;
+        var var9: Bool;
+        var var10: Float;
         if (cd2.fastCheck.exists(-1866465280)) {
             var9 = true;
         } else {
@@ -73,6 +62,7 @@ class Magnet extends en.Interactive {
                     if (get2 != null) {
                         get2.frames = var10;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(-1866465280, var10);
                         cd2.fastCheck.set(-1866465280, cdInst);
                         cd2.cdList.push(cdInst);
@@ -83,22 +73,32 @@ class Magnet extends en.Interactive {
         }
         if (!var9) {
             this._level.fx.electricBall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10.8, 5429502, 5329407);
+            var var29: Bool;
             if (this._level != null) {
+                var var20: LevelMap;
                 if (this._level == null) {
                     var20 = null;
                 } else {
                     var20 = this._level.map;
                 }
                 if (var20 != null) {
+                    var var67: LevelMap;
                     if (this._level == null) {
                         var67 = null;
                     } else {
                         var67 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var71: Int;
                     var71 = this.cy + 1;
+                    var var98: LevelMap;
+                    var var100: Int;
+                    var var101: Int;
                     if (cx2 < 0 || cx2 >= var67.wid || var71 < 0 || var71 >= var67.hei || var67.collisions[cx2 + var71 * var67.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var23: LevelMap;
                         if (this._level == null) {
                             var23 = null;
                         } else {
@@ -151,51 +151,28 @@ class Magnet extends en.Interactive {
     }
 
     public function magnetAll(all: Array<Entity>, pow_: Float): Void {
-        var var17: Float;
-        var var49: Float;
-        var var53: Float;
-        var var20: Float;
-        var var54: Float;
-        var var65: Float;
-        var var25: Bool;
-        var p: Float;
-        var var85: Float;
-        var var88: Float;
-        var var92: Float;
-        var var95: Float;
-        var a: Float;
-        var var26: LevelMap;
-        var var105: LevelMap;
-        var eCx: Int;
-        var var109: Int;
-        var eYr: Float;
-        var var29: LevelMap;
-        var var35: Bool;
-        var var136: LevelMap;
-        var var138: Int;
-        var var139: Int;
-        var var155: Float;
-        var var158: Float;
-        var var160: Float;
-        var var173: Float;
-        var var41: en.Grenade;
-        var item2: tool.InventItem;
-        var var174: Int;
         for (e in all) {
             if (Std.is(e, en.Mob) && e._team != this._level.teamMob) {
                 continue;
             }
+            var var20: Float;
+            var var25: Bool;
             if (e.canBeHitBy(this)) {
+                var var17: Float;
                 if (e == null) {
                     var17 = 99999.0;
                 } else {
+                    var var49: Float;
                     var49 = (this.cx + this.xr) * 24.0;
+                    var var53: Float;
                     var53 = (this.cy + this.yr) * 24.0;
                     var20 = this.hei;
+                    var var54: Float;
                     var54 = var53 - this.hei * 0.5;
                     var20 = e.cx;
                     var20 += e.xr;
                     var20 *= 24.0;
+                    var var65: Float;
                     var65 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     var17 = Math.sqrt((var49 - var20) * (var49 - var20) + (var54 - var65) * (var54 - var65));
                 }
@@ -204,32 +181,48 @@ class Magnet extends en.Interactive {
                 var25 = false;
             }
             if (var25) {
+                var p: Float;
                 p = pow_ * (0.7 / e.frict);
+                var var85: Float;
                 var85 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var var88: Float;
                 var88 = e.cy + e.yr;
                 var20 = e.hei;
+                var var92: Float;
                 var92 = var85 - (var88 * 24.0 - e.hei * 0.5);
+                var var95: Float;
                 var95 = this.cx + this.xr;
                 var20 = e.cx;
                 var20 += e.xr;
                 var20 *= 24.0;
+                var a: Float;
                 a = Math.atan2(var92, var95 * 24.0 - var20);
+                var var35: Bool;
                 if (e._level != null) {
+                    var var26: LevelMap;
                     if (e._level == null) {
                         var26 = null;
                     } else {
                         var26 = e._level.map;
                     }
                     if (var26 != null) {
+                        var var105: LevelMap;
                         if (e._level == null) {
                             var105 = null;
                         } else {
                             var105 = e._level.map;
                         }
+                        var eCx: Int;
                         eCx = e.cx;
+                        var var109: Int;
                         var109 = e.cy + 1;
+                        var var136: LevelMap;
+                        var var138: Int;
+                        var var139: Int;
                         if (eCx < 0 || eCx >= var105.wid || var109 < 0 || var109 >= var105.hei || var105.collisions[eCx + var109 * var105.wid] & 1 != 0) {
+                            var eYr: Float;
                             eYr = e.yr;
+                            var var29: LevelMap;
                             if (e._level == null) {
                                 var29 = null;
                             } else {
@@ -274,18 +267,25 @@ class Magnet extends en.Interactive {
                     var35 = false;
                 }
                 if (var35) {
+                    var var155: Float;
                     var155 = Math.cos(a) * p;
                     e.bump(var155, 0.0, null);
                 } else {
+                    var var158: Float;
                     var158 = Math.cos(a) * p;
+                    var var160: Float;
                     var160 = Math.sin(a) * p;
                     e.bump(var158, var160, null);
                 }
                 var35 = Std.is(e, en.Grenade);
                 if (var35 && !Std.is(e, en.gr.RepeledGrenade) && e._team == this._level.teamMob) {
+                    var var173: Float;
                     var173 = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
+                    var var41: en.Grenade;
                     var41 = (cast e : en.Grenade);
+                    var item2: tool.InventItem;
                     item2 = this.item;
+                    var var174: Int;
                     var174 = Std.int(var173);
                     var35 = false;
                     for (g in var41.counter(item2, var174, false)) {
@@ -309,10 +309,6 @@ class Magnet extends en.Interactive {
     }
 
     public function explode(): Void {
-        var infosProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
-        var power22: Dynamic;
-        var a: tool.atk.AttackData;
-        var dotDmg: Float;
         var range: Null<Float> = this.infos.props.range;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
@@ -326,13 +322,17 @@ class Magnet extends en.Interactive {
         }
         var targets: Array<Entity> = var12;
         for (e in targets) {
+            var infosProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
             infosProps = this.infos.props;
+            var power22: Dynamic;
             power22 = infosProps.power2;
+            var a: tool.atk.AttackData;
             a = tool.atk.AttackUtils.createFromHeroItem(this, this.item, infosProps.power2);
             a.setTag(14, this.item.hasTag("Ranged"));
             a.setTag(24, true);
             tool.atk.AttackUtils.hit(a, e);
             if (a.isSuccess() && this._level.game.hero != null) {
+                var dotDmg: Float;
                 dotDmg = this._level.game.hero.getDoTValue(this.item, this.infos.props.dps, e, null);
                 e.setAffectS(91, cast(this.infos.props.duration2, Float), dotDmg, null);
             }

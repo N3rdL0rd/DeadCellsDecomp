@@ -47,54 +47,6 @@ class ATDoor extends en.inter.Door {
     }
 
     public override function updateDoorSkin(): Void {
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var16: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var51: LibGroup;
-        var var21: FrameData;
-        var pivot3: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName4: String;
-        var var120: LibGroup;
-        var lib5: SpriteLib;
-        var groupName5: String;
-        var var125: LibGroup;
-        var var128: FrameData;
-        var pivot4: SpritePivot;
-        var lib6: SpriteLib;
-        var groupName6: String;
-        var var205: LibGroup;
-        var lib7: SpriteLib;
-        var groupName7: String;
-        var var210: LibGroup;
-        var var213: FrameData;
-        var pivot5: SpritePivot;
-        var lib8: SpriteLib;
-        var groupName8: String;
-        var var290: LibGroup;
-        var lib9: SpriteLib;
-        var groupName9: String;
-        var var295: LibGroup;
-        var var298: FrameData;
-        var pivot6: SpritePivot;
-        var lib10: SpriteLib;
-        var groupName10: String;
-        var var375: LibGroup;
-        var lib11: SpriteLib;
-        var groupName11: String;
-        var var380: LibGroup;
-        var var383: FrameData;
-        var pivot7: SpritePivot;
-        var lib12: SpriteLib;
-        var groupName12: String;
-        var var460: LibGroup;
-        var lib13: SpriteLib;
-        var groupName13: String;
-        var var465: LibGroup;
-        var var468: FrameData;
         if (this.isBlue) {
             var face2: HSprite = this.face;
             if (null != null) {
@@ -109,6 +61,7 @@ class ATDoor extends en.inter.Door {
                     face2.lib.addChild(face2);
                 }
                 if (face2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = face2.pivot;
                     pivot2.centerFactorX = face2.lib.defaultCenterX;
                     pivot2.centerFactorY = face2.lib.defaultCenterY;
@@ -120,21 +73,28 @@ class ATDoor extends en.inter.Door {
                 face2.groupName = "orangeDoor";
             }
             if (!face2.destroyed && face2.lib != null && face2.groupName != null) {
+                var lib3: SpriteLib;
                 lib3 = face2.lib;
+                var groupName2: String;
                 groupName2 = face2.groupName;
+                var var16: LibGroup;
                 if (groupName2 == null) {
                     var16 = lib3.currentGroup;
                 } else {
                     var16 = lib3.groups.get(groupName2);
                 }
                 face2.group = var16;
+                var lib2: SpriteLib;
                 lib2 = face2.lib;
+                var groupName3: String;
                 groupName3 = face2.groupName;
+                var var51: LibGroup;
                 if (groupName3 == null) {
                     var51 = lib2.currentGroup;
                 } else {
                     var51 = lib2.groups.get(groupName3);
                 }
+                var var21: FrameData;
                 if (var51 == null) {
                     var21 = null;
                 } else {
@@ -170,6 +130,7 @@ class ATDoor extends en.inter.Door {
                     side2.lib.addChild(side2);
                 }
                 if (side2.pivot.isUndefined) {
+                    var pivot3: SpritePivot;
                     pivot3 = side2.pivot;
                     pivot3.centerFactorX = side2.lib.defaultCenterX;
                     pivot3.centerFactorY = side2.lib.defaultCenterY;
@@ -181,21 +142,28 @@ class ATDoor extends en.inter.Door {
                 side2.groupName = "orangeDoorSide";
             }
             if (!side2.destroyed && side2.lib != null && side2.groupName != null) {
+                var lib4: SpriteLib;
                 lib4 = side2.lib;
+                var groupName4: String;
                 groupName4 = side2.groupName;
+                var var120: LibGroup;
                 if (groupName4 == null) {
                     var120 = lib4.currentGroup;
                 } else {
                     var120 = lib4.groups.get(groupName4);
                 }
                 side2.group = var120;
+                var lib5: SpriteLib;
                 lib5 = side2.lib;
+                var groupName5: String;
                 groupName5 = side2.groupName;
+                var var125: LibGroup;
                 if (groupName5 == null) {
                     var125 = lib5.currentGroup;
                 } else {
                     var125 = lib5.groups.get(groupName5);
                 }
+                var var128: FrameData;
                 if (var125 == null) {
                     var128 = null;
                 } else {
@@ -231,6 +199,7 @@ class ATDoor extends en.inter.Door {
                     hinge2.lib.addChild(hinge2);
                 }
                 if (hinge2.pivot.isUndefined) {
+                    var pivot4: SpritePivot;
                     pivot4 = hinge2.pivot;
                     pivot4.centerFactorX = hinge2.lib.defaultCenterX;
                     pivot4.centerFactorY = hinge2.lib.defaultCenterY;
@@ -242,21 +211,28 @@ class ATDoor extends en.inter.Door {
                 hinge2.groupName = "hingeBigDoors";
             }
             if (!hinge2.destroyed && hinge2.lib != null && hinge2.groupName != null) {
+                var lib6: SpriteLib;
                 lib6 = hinge2.lib;
+                var groupName6: String;
                 groupName6 = hinge2.groupName;
+                var var205: LibGroup;
                 if (groupName6 == null) {
                     var205 = lib6.currentGroup;
                 } else {
                     var205 = lib6.groups.get(groupName6);
                 }
                 hinge2.group = var205;
+                var lib7: SpriteLib;
                 lib7 = hinge2.lib;
+                var groupName7: String;
                 groupName7 = hinge2.groupName;
+                var var210: LibGroup;
                 if (groupName7 == null) {
                     var210 = lib7.currentGroup;
                 } else {
                     var210 = lib7.groups.get(groupName7);
                 }
+                var var213: FrameData;
                 if (var210 == null) {
                     var213 = null;
                 } else {
@@ -293,6 +269,7 @@ class ATDoor extends en.inter.Door {
                     face3.lib.addChild(face3);
                 }
                 if (face3.pivot.isUndefined) {
+                    var pivot5: SpritePivot;
                     pivot5 = face3.pivot;
                     pivot5.centerFactorX = face3.lib.defaultCenterX;
                     pivot5.centerFactorY = face3.lib.defaultCenterY;
@@ -304,21 +281,28 @@ class ATDoor extends en.inter.Door {
                 face3.groupName = "blueDoor";
             }
             if (!face3.destroyed && face3.lib != null && face3.groupName != null) {
+                var lib8: SpriteLib;
                 lib8 = face3.lib;
+                var groupName8: String;
                 groupName8 = face3.groupName;
+                var var290: LibGroup;
                 if (groupName8 == null) {
                     var290 = lib8.currentGroup;
                 } else {
                     var290 = lib8.groups.get(groupName8);
                 }
                 face3.group = var290;
+                var lib9: SpriteLib;
                 lib9 = face3.lib;
+                var groupName9: String;
                 groupName9 = face3.groupName;
+                var var295: LibGroup;
                 if (groupName9 == null) {
                     var295 = lib9.currentGroup;
                 } else {
                     var295 = lib9.groups.get(groupName9);
                 }
+                var var298: FrameData;
                 if (var295 == null) {
                     var298 = null;
                 } else {
@@ -354,6 +338,7 @@ class ATDoor extends en.inter.Door {
                     side3.lib.addChild(side3);
                 }
                 if (side3.pivot.isUndefined) {
+                    var pivot6: SpritePivot;
                     pivot6 = side3.pivot;
                     pivot6.centerFactorX = side3.lib.defaultCenterX;
                     pivot6.centerFactorY = side3.lib.defaultCenterY;
@@ -365,21 +350,28 @@ class ATDoor extends en.inter.Door {
                 side3.groupName = "blueDoorSide";
             }
             if (!side3.destroyed && side3.lib != null && side3.groupName != null) {
+                var lib10: SpriteLib;
                 lib10 = side3.lib;
+                var groupName10: String;
                 groupName10 = side3.groupName;
+                var var375: LibGroup;
                 if (groupName10 == null) {
                     var375 = lib10.currentGroup;
                 } else {
                     var375 = lib10.groups.get(groupName10);
                 }
                 side3.group = var375;
+                var lib11: SpriteLib;
                 lib11 = side3.lib;
+                var groupName11: String;
                 groupName11 = side3.groupName;
+                var var380: LibGroup;
                 if (groupName11 == null) {
                     var380 = lib11.currentGroup;
                 } else {
                     var380 = lib11.groups.get(groupName11);
                 }
+                var var383: FrameData;
                 if (var380 == null) {
                     var383 = null;
                 } else {
@@ -415,6 +407,7 @@ class ATDoor extends en.inter.Door {
                     hinge3.lib.addChild(hinge3);
                 }
                 if (hinge3.pivot.isUndefined) {
+                    var pivot7: SpritePivot;
                     pivot7 = hinge3.pivot;
                     pivot7.centerFactorX = hinge3.lib.defaultCenterX;
                     pivot7.centerFactorY = hinge3.lib.defaultCenterY;
@@ -426,21 +419,28 @@ class ATDoor extends en.inter.Door {
                 hinge3.groupName = "hingeBigDoors";
             }
             if (!hinge3.destroyed && hinge3.lib != null && hinge3.groupName != null) {
+                var lib12: SpriteLib;
                 lib12 = hinge3.lib;
+                var groupName12: String;
                 groupName12 = hinge3.groupName;
+                var var460: LibGroup;
                 if (groupName12 == null) {
                     var460 = lib12.currentGroup;
                 } else {
                     var460 = lib12.groups.get(groupName12);
                 }
                 hinge3.group = var460;
+                var lib13: SpriteLib;
                 lib13 = hinge3.lib;
+                var groupName13: String;
                 groupName13 = hinge3.groupName;
+                var var465: LibGroup;
                 if (groupName13 == null) {
                     var465 = lib13.currentGroup;
                 } else {
                     var465 = lib13.groups.get(groupName13);
                 }
+                var var468: FrameData;
                 if (var465 == null) {
                     var468 = null;
                 } else {

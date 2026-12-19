@@ -338,21 +338,11 @@ class Necromant extends en.Mob {
     }
 
     public function getTargetBarrierCx(): Int {
-        var var26: Int;
-        var var32: Int;
-        var var45: Int;
-        var dist: Int;
-        var var52: Float;
-        var var54: Float;
-        var var60: Float;
-        var var73: Float;
-        var var79: Int;
-        var var82: Int;
-        var var84: Int;
         if (this.aTarget == null || super.get_pf() == null) {
             return -1;
         }
         var propsX: Float = cast(super.getOldSkillInfos("placeBarrier").props.x, Float);
+        var var26: Int;
         if (propsX >= 0.0) {
             var26 = Std.int(propsX);
         } else {
@@ -362,40 +352,49 @@ class Necromant extends en.Mob {
         var pf: Platform = super.get_pf();
         var cx2: Int = this.cx;
         var aTarget4: Entity = this.aTarget;
+        var var32: Int;
         if (aTarget4 == null) {
             var32 = this.dir;
         } else {
             var32 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
         }
+        var var45: Int;
         if (var32 == -1) {
             var45 = cx2 - pf.left;
         } else {
             var45 = pf.left + pf.wid - 1 - cx2;
         }
+        var dist: Int;
         if (var26 < var45) {
             dist = var26;
         } else {
             dist = var45;
         }
         var aTarget2: Entity = this.aTarget;
+        var var52: Float;
         if (aTarget2 == null) {
             var52 = 99999.0;
         } else {
+            var var54: Float;
             if (aTarget2 == null) {
                 var54 = 99999.0;
             } else {
+                var var60: Float;
                 var60 = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
+                var var73: Float;
                 var73 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei);
                 var54 = var60 * var60 + var73 * var73;
             }
             var52 = Math.sqrt(var54);
         }
+        var var79: Int;
         if (var52 >= 0.0) {
             var79 = Std.int(var52);
         } else {
             var var80: Int = Std.int(var52);
             var79 = (var52 == var80 ? var80 : var80 - 1);
         }
+        var var82: Int;
         if (dist < var79) {
             var82 = dist;
         } else {
@@ -404,6 +403,7 @@ class Necromant extends en.Mob {
         dist = var82;
         var aTarget3: Entity = this.aTarget;
         var cx3: Int = this.cx;
+        var var84: Int;
         if (aTarget3 == null) {
             var84 = this.dir;
         } else {
@@ -413,28 +413,6 @@ class Necromant extends en.Mob {
     }
 
     public function getReviveTarget(): Entity {
-        var item2: Entity;
-        var var29: Float;
-        var var110: Float;
-        var var116: Float;
-        var var129: Float;
-        var var37: Bool;
-        var var153: tool.DecisionHelper.DecisionElement;
-        var score2: Float;
-        var item3: Entity;
-        var aTarget2: Entity;
-        var var164: Float;
-        var var166: Float;
-        var var176: Float;
-        var var190: Float;
-        var var208: tool.DecisionHelper.DecisionElement;
-        var score3: Float;
-        var item4: Entity;
-        var var220: Float;
-        var var222: Float;
-        var var232: Float;
-        var var247: Float;
-        var var272: tool.DecisionHelper.DecisionElement;
         var all: Array<Entity> = ([] : Array<Entity>);
         var var7: Array<en.NecromancySpot> = ([] : Array<en.NecromancySpot>);
         for (var15 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 11059) : Array<en.NecromancySpot>)) {
@@ -466,15 +444,21 @@ class Necromant extends en.Mob {
         all = cast all.concat(cast var85);
         var chooser: tool.DecisionHelper = new tool.DecisionHelper((cast all : Array<Dynamic>));
         for (var99 in 0...(chooser.elementsCount)) {
+            var var37: Bool;
             if (!chooser.all[var99].out) {
+                var item2: Entity;
                 item2 = chooser.all[var99].item;
+                var var29: Float;
                 if (item2 == null) {
                     var29 = 99999.0;
                 } else {
+                    var var110: Float;
                     if (item2 == null) {
                         var110 = 99999.0;
                     } else {
+                        var var116: Float;
                         var116 = this.cx + this.xr - (item2.cx + item2.xr);
+                        var var129: Float;
                         var129 = this.cy + this.yr - 0.020833333333333332 * this.hei - (item2.cy + item2.yr - 0.020833333333333332 * item2.hei);
                         var110 = var116 * var116 + var129 * var129;
                     }
@@ -491,17 +475,25 @@ class Necromant extends en.Mob {
         if (this.aTarget != null) {
             for (var144 in 0...(chooser.elementsCount)) {
                 if (!chooser.all[var144].out) {
+                    var var153: tool.DecisionHelper.DecisionElement;
                     var153 = chooser.all[var144];
+                    var score2: Float;
                     score2 = var153.score;
+                    var item3: Entity;
                     item3 = chooser.all[var144].item;
+                    var aTarget2: Entity;
                     aTarget2 = this.aTarget;
+                    var var164: Float;
                     if (aTarget2 == null) {
                         var164 = 99999.0;
                     } else {
+                        var var166: Float;
                         if (aTarget2 == null) {
                             var166 = 99999.0;
                         } else {
+                            var var176: Float;
                             var176 = item3.cx + item3.xr - (aTarget2.cx + aTarget2.xr);
+                            var var190: Float;
                             var190 = item3.cy + item3.yr - 0.020833333333333332 * item3.hei - (aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei);
                             var166 = var176 * var176 + var190 * var190;
                         }
@@ -513,16 +505,23 @@ class Necromant extends en.Mob {
         }
         for (var199 in 0...(chooser.elementsCount)) {
             if (!chooser.all[var199].out) {
+                var var208: tool.DecisionHelper.DecisionElement;
                 var208 = chooser.all[var199];
+                var score3: Float;
                 score3 = var208.score;
+                var item4: Entity;
                 item4 = chooser.all[var199].item;
+                var var220: Float;
                 if (item4 == null) {
                     var220 = 99999.0;
                 } else {
+                    var var222: Float;
                     if (item4 == null) {
                         var222 = 99999.0;
                     } else {
+                        var var232: Float;
                         var232 = this.cx + this.xr - (item4.cx + item4.xr);
+                        var var247: Float;
                         var247 = this.cy + this.yr - 0.020833333333333332 * this.hei - (item4.cy + item4.yr - 0.020833333333333332 * item4.hei);
                         var222 = var232 * var232 + var247 * var247;
                     }
@@ -534,6 +533,7 @@ class Necromant extends en.Mob {
         for (var256 in 0...(chooser.elementsCount)) {
             if (!chooser.all[var256].out) {
                 chooser.all[var256].item;
+                var var272: tool.DecisionHelper.DecisionElement;
                 var272 = chooser.all[var256];
                 var272.score += Math.random() * 3.0;
             }
@@ -572,54 +572,43 @@ class Necromant extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var5: LevelMap;
-        var var34: LevelMap;
-        var cx2: Int;
-        var var36: Int;
-        var yr2: Float;
-        var var10: LevelMap;
-        var groundYr: Float;
-        var var20: Bool;
-        var var60: LevelMap;
-        var var62: Int;
-        var var63: Int;
-        var cx3: Int;
-        var pf: Platform;
-        var aTarget2: Entity;
-        var var83: Int;
-        var var97: Int;
-        var var24: Bool;
-        var move2: tool.AutoMove;
-        var pf2: Platform;
-        var aTarget3: Entity;
-        var var104: Int;
-        var var119: Int;
         if (this.nemesisTarget != null) {
             super.setAttackTarget(this.nemesisTarget);
         }
         this.isFleeing = false;
         if (this.aTarget != null && this.aTarget.canBeDetected()) {
+            var var20: Bool;
             if (this._level != null) {
+                var var5: LevelMap;
                 if (this._level == null) {
                     var5 = null;
                 } else {
                     var5 = this._level.map;
                 }
                 if (var5 != null) {
+                    var var34: LevelMap;
                     if (this._level == null) {
                         var34 = null;
                     } else {
                         var34 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var36: Int;
                     var36 = this.cy + 1;
+                    var var60: LevelMap;
+                    var var62: Int;
+                    var var63: Int;
                     if (cx2 < 0 || cx2 >= var34.wid || var36 < 0 || var36 >= var34.hei || var34.collisions[cx2 + var36 * var34.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var10: LevelMap;
                         if (this._level == null) {
                             var10 = null;
                         } else {
                             var10 = this._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var10.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
                             var20 = true;
@@ -657,15 +646,21 @@ class Necromant extends en.Mob {
             } else {
                 var20 = false;
             }
+            var var24: Bool;
             if (var20 && this.isInDangerFrom(this.aTarget) && super.get_pf() != null) {
+                var cx3: Int;
                 cx3 = this.cx;
+                var pf: Platform;
                 pf = super.get_pf();
+                var aTarget2: Entity;
                 aTarget2 = this.aTarget;
+                var var83: Int;
                 if (aTarget2 == null) {
                     var83 = this.dir;
                 } else {
                     var83 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }
+                var var97: Int;
                 if (-var83 == -1) {
                     var97 = pf.left;
                 } else {
@@ -676,14 +671,19 @@ class Necromant extends en.Mob {
                 var24 = false;
             }
             if (var24) {
+                var move2: tool.AutoMove;
                 move2 = this.move;
+                var pf2: Platform;
                 pf2 = super.get_pf();
+                var aTarget3: Entity;
                 aTarget3 = this.aTarget;
+                var var104: Int;
                 if (aTarget3 == null) {
                     var104 = this.dir;
                 } else {
                     var104 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }
+                var var119: Int;
                 if (-var104 == -1) {
                     var119 = pf2.left;
                 } else {
@@ -746,13 +746,6 @@ class Necromant extends en.Mob {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var revivedEntities2: Array<Entity> = cast this.revivedEntities;
         if (revivedEntities2 == null) {
@@ -767,23 +760,30 @@ class Necromant extends en.Mob {
         } else {
             var var20: Int = revivedEntities2.length + 1;
             if (var20 >= 0 && var20 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var20;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -812,20 +812,20 @@ class Necromant extends en.Mob {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: Array<Entity>;
-        var e0: Entity;
         super.unserialize(__ctx);
         var var19: Int = __ctx.input.get(__ctx.inPos++);
         if (var19 == 128) {
             var19 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var8: Array<Entity>;
         if (var19 == 0) {
             var8 = null;
         } else {
             var8 = ([] : Array<Entity>);
             var var30: Int = var19 - 1;
             for (var11 in 0...var30) {
+                var e0: Entity;
                 e0 = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
                 var8[var11] = e0;
             }

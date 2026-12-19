@@ -43,16 +43,6 @@ class PointLight extends Light {
     }
 
     public override function sync(ctx: h2d.RenderContext): Void {
-        var lastPos3: h2d.col.Point;
-        var var49: Float;
-        var var51: Float;
-        var var54: Float;
-        var var58: Float;
-        var var63: Float;
-        var var67: Float;
-        var var72: Float;
-        var var78: Float;
-        var var83: Float;
         super.sync(ctx);
         if (this.culled || this.lightedLayers == null) {
             return;
@@ -72,20 +62,30 @@ class PointLight extends Light {
         if (!needUpdate2) {
             for (w in visibility.dynamicWalls) {
                 if (w.changed && this.visibilityGroup & w.mask != 0) {
+                    var lastPos3: h2d.col.Point;
                     lastPos3 = this.lastPos;
+                    var var49: Float;
                     var49 = lastPos3.x - w.x;
+                    var var51: Float;
                     var51 = lastPos3.y - w.y;
+                    var var54: Float;
                     var54 = var49 * w.dx + var51 * w.dy;
+                    var var58: Float;
                     if (var54 < 0.0) {
                         var58 = var49 * var49 + var51 * var51;
                     } else {
                         if (w.lenSq < var54) {
+                            var var63: Float;
                             var63 = lastPos3.x - (w.x + w.dx);
+                            var var67: Float;
                             var67 = lastPos3.y - (w.y + w.dy);
                             var58 = var63 * var63 + var67 * var67;
                         } else {
+                            var var72: Float;
                             var72 = var54 * w.invLenSq;
+                            var var78: Float;
                             var78 = w.x + var72 * w.dx - lastPos3.x;
+                            var var83: Float;
                             var83 = w.y + var72 * w.dy - lastPos3.y;
                             var58 = var78 * var78 + var83 * var83;
                         }

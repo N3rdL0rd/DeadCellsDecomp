@@ -86,11 +86,10 @@ class PreciousItem extends en.Loot {
     }
 
     public override function postUpdate(): Void {
-        var var4: Float;
-        var var26: Float;
         super.postUpdate();
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
+        var var4: Float;
         if (this.spr != null) {
             var4 = this.spr.x;
         } else {
@@ -98,6 +97,7 @@ class PreciousItem extends en.Loot {
         }
         icon2.x = var4;
         icon2.posChanged = true;
+        var var26: Float;
         if (this.spr != null) {
             var26 = this.spr.y;
         } else {

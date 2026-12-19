@@ -63,8 +63,6 @@ class LaserGlaiveBullet extends en.Bullet {
     }
 
     public function bounce(): Void {
-        var ang: Float;
-        var atk2: tool.atk.AttackData;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.removeIf(function(e: Entity): Bool {
         var var8: Entity;
@@ -90,6 +88,7 @@ class LaserGlaiveBullet extends en.Bullet {
             super.destroy();
             return;
         }
+        var ang: Float;
         if (t == null) {
             ang = 0.0;
         } else {
@@ -103,6 +102,7 @@ class LaserGlaiveBullet extends en.Bullet {
             this.atk.addTag(2);
         } else {
             if (this.bounceCount >= this.critBounce + 1) {
+                var atk2: tool.atk.AttackData;
                 atk2 = this.atk;
                 atk2.critMul *= this.bounceDmgMul;
             }
@@ -121,13 +121,6 @@ class LaserGlaiveBullet extends en.Bullet {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var hitEntities2: Array<Entity> = cast this.hitEntities;
         if (hitEntities2 == null) {
@@ -142,23 +135,30 @@ class LaserGlaiveBullet extends en.Bullet {
         } else {
             var var24: Int = hitEntities2.length + 1;
             if (var24 >= 0 && var24 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var24;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -272,20 +272,20 @@ class LaserGlaiveBullet extends en.Bullet {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: Array<Entity>;
-        var e0: Entity;
         super.unserialize(__ctx);
         var var21: Int = __ctx.input.get(__ctx.inPos++);
         if (var21 == 128) {
             var21 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var8: Array<Entity>;
         if (var21 == 0) {
             var8 = null;
         } else {
             var8 = ([] : Array<Entity>);
             var var32: Int = var21 - 1;
             for (var11 in 0...var32) {
+                var e0: Entity;
                 e0 = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
                 var8[var11] = e0;
             }

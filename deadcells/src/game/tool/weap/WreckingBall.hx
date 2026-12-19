@@ -15,8 +15,6 @@ class WreckingBall extends tool.Cooldown.Weapon {
     public var onWorldAmmo: en.bu.WreckingBallHeroAmmo;
 
     public function new(o: en.Hero, i: tool.InventItem) {
-        var var26: (Void -> Float);
-        var var38: (Void -> Float);
         this.onWorldAmmo = null;
         this.chainedEntity = null;
         super(o, i);
@@ -28,6 +26,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
         this.chain.setMode(tool.ChainMode.InverseKinematic);
         var chain2: tool.Chain = this.chain;
         var chainEndX: (Void -> Null<Float>) = this.getChainEndX;
+        var var26: (Void -> Float);
         if (chainEndX == null) {
             var26 = null;
         } else {
@@ -36,6 +35,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
         chain2.getEndX = var26;
         var chain3: tool.Chain = this.chain;
         var chainEndY: (Void -> Null<Float>) = this.getChainEndY;
+        var var38: (Void -> Float);
         if (chainEndY == null) {
             var38 = null;
         } else {
@@ -262,22 +262,6 @@ class WreckingBall extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var ratio: Float;
-        var play2: AnimManager;
-        var animSpd2: Float;
-        var atk: tool.atk.AttackData;
-        var bu: en.bu.WreckingBallHero;
-        var var96: Float;
-        var var101: Float;
-        var angle: Float;
-        var owner4: en.Hero;
-        var var106: Float;
-        var propsOffsetX2: Float;
-        var x: Float;
-        var owner5: en.Hero;
-        var y: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         var var3: Int = super.get_cycle();
         if (var3 == 0) {
@@ -289,29 +273,43 @@ class WreckingBall extends tool.Cooldown.Weapon {
         } else {
             var3 = super.get_cycle();
             if (var3 == 2) {
+                var ratio: Float;
                 ratio = this.owner.spr.get_anim().getPlayRatio();
+                var play2: AnimManager;
                 play2 = this.owner.spr.get_anim().play(super.get_curSkillInf().props.altAnim, null, null);
+                var animSpd2: Float;
                 animSpd2 = cast(super.get_curSkillInf().animSpd, Float);
                 if (!play2.destroyed && play2.stack.length > 0) {
                     play2.stack[play2.stack.length - 1].speed = animSpd2;
                 }
                 play2.stopOnLastFrame();
                 this.owner.spr.get_anim().setPlayRatio(ratio);
+                var atk: tool.atk.AttackData;
                 atk = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 atk.addTag(7);
+                var bu: en.bu.WreckingBallHero;
                 bu = new en.bu.WreckingBallHero(this.owner, atk, this, cast(super.get_curSkillInf().props.scale, Float), false, cast(this.itemInf.props.color, Int), cast(this.itemInf.props.color2, Int));
                 bu.init();
                 bu.onBulletHit = this.countSwingKills;
+                var var96: Float;
                 var96 = (this.owner.dir == 1 ? 0.0 : 3.14);
                 var3 = this.owner.dir;
+                var var101: Float;
+                var angle: Float;
                 var101 = cast(super.get_curSkillInf().props.angle, Float) * 0.017453292519943295;
                 angle = var96 - var3 * var101;
+                var owner4: en.Hero;
                 owner4 = this.owner;
+                var var106: Float;
                 var106 = owner4.cx + owner4.xr;
                 var3 = this.owner.dir;
+                var propsOffsetX2: Float;
                 propsOffsetX2 = cast(super.get_curSkillInf().props.offsetX, Float);
+                var x: Float;
                 x = var106 * 24.0 + var3 * propsOffsetX2 * 24.0;
+                var owner5: en.Hero;
                 owner5 = this.owner;
+                var y: Float;
                 y = (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5 + cast(super.get_curSkillInf().props.offsetY, Float) * 24.0;
                 bu.tail = en.BulletTail.Line(16755200, 1.0, 2.0);
                 bu.shootFromWeapon(this, true);
@@ -340,6 +338,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner6: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner6._team == null) {
             e = null;
         } else {
@@ -347,6 +346,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
             e = var177.opponentsIterator.reset(var177);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
@@ -375,12 +375,6 @@ class WreckingBall extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var eCd: tool.Cooldown;
-        var props3: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
-        var propsBump: Null<Float>;
-        var owner2: en.Hero;
-        var var77: Float;
-        var var78: Int;
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.addTag(22);
@@ -389,6 +383,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess()) {
             if (super.get_cycle() == 2 && e.life > 0 && !e.destroyed) {
+                var eCd: tool.Cooldown;
                 eCd = e.cd;
                 eCd._setF(1392508928, 0.5 * e.cd.baseFps, false);
             }
@@ -399,11 +394,16 @@ class WreckingBall extends tool.Cooldown.Weapon {
         } else {
             if (atk.hitResult == HitResult.Block) {
                 if (e.affects[28].length <= 0) {
+                    var props3: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
                     props3 = super.get_curSkillInf().props;
                     if (props3.bump != null) {
+                        var propsBump: Null<Float>;
                         propsBump = super.get_curSkillInf().props.bump;
+                        var owner2: en.Hero;
                         owner2 = this.owner;
+                        var var77: Float;
                         var77 = cast(propsBump, Float);
+                        var var78: Int;
                         if (e == null) {
                             var78 = owner2.dir;
                         } else {
@@ -437,18 +437,6 @@ class WreckingBall extends tool.Cooldown.Weapon {
     }
 
     public function doGroundShake(cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
-        var var17: LevelMap;
-        var var86: LevelMap;
-        var cx2: Int;
-        var var89: Int;
-        var yr2: Float;
-        var var22: LevelMap;
-        var groundYr: Float;
-        var var30: Bool;
-        var var113: LevelMap;
-        var var115: Int;
-        var var116: Int;
-        var owner4: en.Hero;
         this.owner._level.viewport.bumpAng(-Math.PI * 0.5, cinf.props.offsetY);
         this.owner._level.viewport.shakeS(0.3, cast(cinf.props.offsetY, Float) * 0.7, 0.3);
         var var63: Float = this.owner.cx + this.owner.dir * cast(cinf.props.offsetX, Float);
@@ -456,27 +444,38 @@ class WreckingBall extends tool.Cooldown.Weapon {
         var owner2: en.Hero = this.owner;
         var targetPX: Float = (owner2.cx + owner2.xr) * 24.0 + this.owner.dir * cast(cinf.props.offsetX, Float) * 24.0;
         var owner3: en.Hero = this.owner;
+        var var30: Bool;
         if (owner3._level != null) {
+            var var17: LevelMap;
             if (owner3._level == null) {
                 var17 = null;
             } else {
                 var17 = owner3._level.map;
             }
             if (var17 != null) {
+                var var86: LevelMap;
                 if (owner3._level == null) {
                     var86 = null;
                 } else {
                     var86 = owner3._level.map;
                 }
+                var cx2: Int;
                 cx2 = owner3.cx;
+                var var89: Int;
                 var89 = owner3.cy + 1;
+                var var113: LevelMap;
+                var var115: Int;
+                var var116: Int;
                 if (cx2 < 0 || cx2 >= var86.wid || var89 < 0 || var89 >= var86.hei || var86.collisions[cx2 + var89 * var86.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = owner3.yr;
+                    var var22: LevelMap;
                     if (owner3._level == null) {
                         var22 = null;
                     } else {
                         var22 = owner3._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var22.getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr);
                     if (yr2 >= groundYr && owner3.dy == 0.0) {
                         var30 = true;
@@ -517,6 +516,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
         if (var30) {
             this.owner._level.lAudio.playEventOn(this.touchGroundSfx, this.owner, 1.0, 1.0, null);
             if (this.owner.sightCheckCase(targetCX, this.owner.cy, false, null)) {
+                var owner4: en.Hero;
                 owner4 = this.owner;
                 this.owner._level.fx.groundStones(targetPX, (owner4.cy + owner4.yr) * 24.0, null, 0.9);
             }
@@ -632,15 +632,12 @@ class WreckingBall extends tool.Cooldown.Weapon {
     }
 
     public static function __anon_36301(chainInf: __ClosureCtx_23283, s: Float): Void {
-        var var13: Float;
-        var var12: Bool;
-        var e: tool.Team.TeamIterator;
-        var var33: tool.Team;
-        var e1: Entity;
         var var6: Bool = (switch (chainInf) { case __ClosureCtx_23283.Ctx(_, _, _, __param, _): __param; })[0];
+        var var12: Bool;
         if (!var6) {
             var var28: Float = (switch (chainInf) { case __ClosureCtx_23283.Ctx(_, __param, _, _, _): __param; }).chargeMaxF - (switch (chainInf) { case __ClosureCtx_23283.Ctx(_, __param, _, _, _): __param; }).chargeF;
             var chargeMaxF2: Float = (switch (chainInf) { case __ClosureCtx_23283.Ctx(_, __param, _, _, _): __param; }).chargeMaxF;
+            var var13: Float;
             if (var28 < 0.0) {
                 var13 = 0.0;
             } else {
@@ -656,13 +653,16 @@ class WreckingBall extends tool.Cooldown.Weapon {
         }
         if (var12) {
             var owner2: en.Hero = (switch (chainInf) { case __ClosureCtx_23283.Ctx(_, _, _, _, __param): __param; }).owner;
+            var e: tool.Team.TeamIterator;
             if (owner2._team == null) {
                 e = null;
             } else {
+                var var33: tool.Team;
                 var33 = owner2._team;
                 e = var33.opponentsIterator.reset(var33);
             }
             while (e.hasNext()) {
+                var e1: Entity;
                 e1 = e.next();
                 if ((switch (chainInf) { case __ClosureCtx_23283.Ctx(_, _, _, _, __param): __param; }).canHit(e1, (switch (chainInf) { case __ClosureCtx_23283.Ctx(_, _, __param, _, _): __param; }))) {
                     (switch (chainInf) { case __ClosureCtx_23283.Ctx(_, _, _, _, __param): __param; }).hitFromWeapon(e1);
@@ -674,10 +674,10 @@ class WreckingBall extends tool.Cooldown.Weapon {
     }
 
     public static function __anon_36303(arg0: __ClosureCtx_23287, startCoords: Float): Void {
-        var var23: Int;
         var owner2: en.Hero = (switch (arg0) { case __ClosureCtx_23287.Ctx(__param, _, _, _): __param; }).owner;
         var owner3: en.Hero = (switch (arg0) { case __ClosureCtx_23287.Ctx(__param, _, _, _): __param; }).owner;
         var var9: en.bu.WreckingBallHero = (switch (arg0) { case __ClosureCtx_23287.Ctx(_, _, _, __param): __param; })[0];
+        var var23: Int;
         if (var9 == null) {
             var23 = owner3.dir;
         } else {

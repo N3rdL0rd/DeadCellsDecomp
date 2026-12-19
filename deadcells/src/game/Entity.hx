@@ -185,7 +185,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public var __uid: Int;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        var i: Int;
         var var115: Int = hxbit.Serializer.SEQ << 24;
         var var118: Int = hxbit.Serializer.UID + 1;
         hxbit.Serializer.UID = var118;
@@ -230,6 +229,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         this.affects = var99;
         var var168: Int = 0;
+        var i: Int;
         while (var168 < Entity.maxAffects) {
             i = var168;
             var168++;
@@ -598,12 +598,12 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function getRelevantPerkTier(k: String): Int {
-        var var11: Int;
         var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; } = Data.item.byId.get(k);
         if (inf.tier1 == null && inf.tier2 == null) {
             var brutalityTier2: Int = this.brutalityTier;
             var survivalTier2: Int = this.survivalTier;
             var tacticTier2: Int = this.tacticTier;
+            var var11: Int;
             if (tacticTier2 < survivalTier2) {
                 var11 = survivalTier2;
             } else {
@@ -858,18 +858,14 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function inSanctuaryRoom(observer: en.Mob): Bool {
-        var var4: Room;
-        var var6: LevelMap;
-        var var15: Room;
-        var var17: LevelMap;
-        var var22: Room;
-        var var24: LevelMap;
         if (observer != null && (observer.elite || Std.is(observer, en.mob.EliteSideKick))) {
             return false;
         }
+        var var4: Room;
         if (this._level == null) {
             var4 = null;
         } else {
+            var var6: LevelMap;
             if (this._level == null) {
                 var6 = null;
             } else {
@@ -878,9 +874,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var4 = var6.getRoomAt(this.cx, this.cy);
         }
         if (var4 != null) {
+            var var15: Room;
             if (this._level == null) {
                 var15 = null;
             } else {
+                var var17: LevelMap;
                 if (this._level == null) {
                     var17 = null;
                 } else {
@@ -889,9 +887,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var15 = var17.getRoomAt(this.cx, this.cy);
             }
             if (var15.rType != null) {
+                var var22: Room;
                 if (this._level == null) {
                     var22 = null;
                 } else {
+                    var var24: LevelMap;
                     if (this._level == null) {
                         var24 = null;
                     } else {
@@ -972,16 +972,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function setGlitch(enable: Bool): Void {
-        var noiseTex: h3d.mat.Texture;
-        var spr2: HSprite;
-        var frameData2: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var27: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
         if (this.spr == null) {
             return;
         }
@@ -992,17 +982,25 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
         } else {
             if (this.glitchShader == null) {
+                var noiseTex: h3d.mat.Texture;
                 noiseTex = (cast hxd.Res.get_loader().loadCache("rgbNoise.png", hxd.res.Image) : hxd.res.Image).toTexture();
                 noiseTex.set_wrap(h3d.mat.Wrap.Repeat);
                 noiseTex.set_filter(h3d.mat.Filter.Nearest);
+                var spr2: HSprite;
                 spr2 = this.spr;
+                var var27: h2d.col.IPoint;
                 if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
+                    var frameData2: FrameData;
                     frameData2 = spr2.frameData;
                     spr2.rawTile.setPosition(frameData2.x, frameData2.y);
                     spr2.rawTile.setSize(frameData2.wid, frameData2.hei);
+                    var realX2: Float;
                     realX2 = frameData2.realX;
+                    var realY2: Float;
                     realY2 = frameData2.realY;
+                    var realWid2: Float;
                     realWid2 = frameData2.realWid;
+                    var realHei2: Float;
                     realHei2 = frameData2.realHei;
                     var27 = new h2d.col.IPoint();
                     if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
@@ -1015,7 +1013,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         }
                     }
                 } else {
+                    var rawTileWidth: Float;
                     rawTileWidth = spr2.rawTile.width;
+                    var rawTileHeight: Float;
                     rawTileHeight = spr2.rawTile.height;
                     var27 = new h2d.col.IPoint();
                     if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
@@ -1037,11 +1037,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function setIntengible(enable: Bool, forS: Null<Float>): Void {
-        var noiseTex: h3d.mat.Texture;
-        var cd2: tool.Cooldown;
-        var var37: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.spr == null) {
             return;
         }
@@ -1053,12 +1048,16 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.intengibleShader = null;
         } else {
             if (this.intengibleShader == null) {
+                var noiseTex: h3d.mat.Texture;
                 noiseTex = (cast hxd.Res.get_loader().loadCache("shaderBlackWhitex1000.png", hxd.res.Image) : hxd.res.Image).toTexture();
                 noiseTex.set_wrap(h3d.mat.Wrap.Repeat);
                 noiseTex.set_filter(h3d.mat.Filter.Nearest);
                 if (forS != null) {
+                    var cd2: tool.Cooldown;
                     cd2 = this.cd;
+                    var var37: Float;
                     var37 = Math.ffloor(cast(forS, Float) * this.cd.baseFps * 1000.0) / 1000.0;
+                    var get2: tool.Cooldown.CdInst;
                     get2 = cd2.fastCheck.get(41943040);
                     if (get2 != null && var37 < get2.frames && false) {
                     } else {
@@ -1072,6 +1071,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             if (get2 != null) {
                                 get2.frames = var37;
                             } else {
+                                var cdInst: tool.Cooldown.CdInst;
                                 cdInst = new tool.Cooldown.CdInst(41943040, var37);
                                 cd2.fastCheck.set(41943040, cdInst);
                                 cd2.cdList.push(cdInst);
@@ -1135,8 +1135,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function enableOutline(): Void {
-        var curPage: Int;
         this.disableOutline();
+        var curPage: Int;
         if (this.spr.frameData != null) {
             curPage = this.spr.frameData.page;
         } else {
@@ -1148,9 +1148,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function disableOutline(): Void {
-        var outlineDummy2: HSprite;
         if (this.outlineShader != null) {
             if (this.outlineDummy != null) {
+                var outlineDummy2: HSprite;
                 outlineDummy2 = this.outlineDummy;
                 if (outlineDummy2 != null && outlineDummy2.parent != null) {
                     outlineDummy2.parent.removeChild(outlineDummy2);
@@ -1183,14 +1183,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function onSprFrameChange(): Void {
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var53: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var55: LibGroup;
-        var var58: FrameData;
         if (this.spr != null && this.outlineDummy != null) {
             var outlineDummy2: HSprite = this.outlineDummy;
             var sprGroupName: String = this.spr.groupName;
@@ -1212,6 +1204,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     outlineDummy2.lib.addChild(outlineDummy2);
                 }
                 if (outlineDummy2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = outlineDummy2.pivot;
                     pivot2.centerFactorX = outlineDummy2.lib.defaultCenterX;
                     pivot2.centerFactorY = outlineDummy2.lib.defaultCenterY;
@@ -1223,21 +1216,28 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 outlineDummy2.groupName = sprGroupName;
             }
             if (!outlineDummy2.destroyed && outlineDummy2.lib != null && outlineDummy2.groupName != null) {
+                var lib3: SpriteLib;
                 lib3 = outlineDummy2.lib;
+                var groupName2: String;
                 groupName2 = outlineDummy2.groupName;
+                var var53: LibGroup;
                 if (groupName2 == null) {
                     var53 = lib3.currentGroup;
                 } else {
                     var53 = lib3.groups.get(groupName2);
                 }
                 outlineDummy2.group = var53;
+                var lib2: SpriteLib;
                 lib2 = outlineDummy2.lib;
+                var groupName3: String;
                 groupName3 = outlineDummy2.groupName;
+                var var55: LibGroup;
                 if (groupName3 == null) {
                     var55 = lib2.currentGroup;
                 } else {
                     var55 = lib2.groups.get(groupName3);
                 }
+                var var58: FrameData;
                 if (var55 == null) {
                     var58 = null;
                 } else {
@@ -1292,66 +1292,48 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function get_pf(): Platform {
-        var var5: LevelMap;
-        var var42: LevelMap;
-        var var45: LevelMap;
-        var cx2: Int;
-        var var48: Int;
-        var yr2: Float;
-        var var13: LevelMap;
-        var groundYr: Float;
-        var var23: Bool;
-        var var71: LevelMap;
-        var var73: Int;
-        var var74: Int;
-        var var90: Bool;
-        var var95: LevelMap;
-        var var98: LevelMap;
-        var cx3: Int;
-        var var103: Int;
-        var yr3: Float;
-        var var123: LevelMap;
-        var groundYr2: Float;
-        var var155: Bool;
-        var var135: LevelMap;
-        var var137: Int;
-        var var138: Int;
-        var cd2: tool.Cooldown;
-        var var165: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var182: LevelMap;
-        var cx4: Int;
-        var groundY: Int;
         if (this.initDone && !this.destroyed && this.cd != null && this._level != null) {
+            var var5: LevelMap;
             if (this._level == null) {
                 var5 = null;
             } else {
                 var5 = this._level.map;
             }
             if (var5 != null) {
+                var var90: Bool;
                 if (this.cd.fastCheck.exists(37748736)) {
+                    var var23: Bool;
                     if (this._level != null) {
+                        var var42: LevelMap;
                         if (this._level == null) {
                             var42 = null;
                         } else {
                             var42 = this._level.map;
                         }
                         if (var42 != null) {
+                            var var45: LevelMap;
                             if (this._level == null) {
                                 var45 = null;
                             } else {
                                 var45 = this._level.map;
                             }
+                            var cx2: Int;
                             cx2 = this.cx;
+                            var var48: Int;
                             var48 = this.cy + 1;
+                            var var71: LevelMap;
+                            var var73: Int;
+                            var var74: Int;
                             if (cx2 < 0 || cx2 >= var45.wid || var48 < 0 || var48 >= var45.hei || var45.collisions[cx2 + var48 * var45.wid] & 1 != 0) {
+                                var yr2: Float;
                                 yr2 = this.yr;
+                                var var13: LevelMap;
                                 if (this._level == null) {
                                     var13 = null;
                                 } else {
                                     var13 = this._level.map;
                                 }
+                                var groundYr: Float;
                                 groundYr = var13.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                                 if (yr2 >= groundYr && this.dy == 0.0) {
                                     var23 = true;
@@ -1396,27 +1378,38 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 if (var90) {
                     return this._pfCache;
                 }
+                var var155: Bool;
                 if (this._level != null) {
+                    var var95: LevelMap;
                     if (this._level == null) {
                         var95 = null;
                     } else {
                         var95 = this._level.map;
                     }
                     if (var95 != null) {
+                        var var98: LevelMap;
                         if (this._level == null) {
                             var98 = null;
                         } else {
                             var98 = this._level.map;
                         }
+                        var cx3: Int;
                         cx3 = this.cx;
+                        var var103: Int;
                         var103 = this.cy + 1;
+                        var var135: LevelMap;
+                        var var137: Int;
+                        var var138: Int;
                         if (cx3 < 0 || cx3 >= var98.wid || var103 < 0 || var103 >= var98.hei || var98.collisions[cx3 + var103 * var98.wid] & 1 != 0) {
+                            var yr3: Float;
                             yr3 = this.yr;
+                            var var123: LevelMap;
                             if (this._level == null) {
                                 var123 = null;
                             } else {
                                 var123 = this._level.map;
                             }
+                            var groundYr2: Float;
                             groundYr2 = var123.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                             if (yr3 >= groundYr2 && this.dy == 0.0) {
                                 var155 = true;
@@ -1457,8 +1450,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 if (!var155 && !(2.0 >= this.distToGroundCase())) {
                     return null;
                 }
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var var165: Float;
                 var165 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
+                var get2: tool.Cooldown.CdInst;
                 get2 = cd2.fastCheck.get(37748736);
                 if (get2 != null && var165 < get2.frames && false) {
                 } else {
@@ -1472,18 +1468,22 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         if (get2 != null) {
                             get2.frames = var165;
                         } else {
+                            var cdInst: tool.Cooldown.CdInst;
                             cdInst = new tool.Cooldown.CdInst(37748736, var165);
                             cd2.fastCheck.set(37748736, cdInst);
                             cd2.cdList.push(cdInst);
                         }
                     }
                 }
+                var var182: LevelMap;
                 if (this._level == null) {
                     var182 = null;
                 } else {
                     var182 = this._level.map;
                 }
+                var cx4: Int;
                 cx4 = this.cx;
+                var groundY: Int;
                 groundY = var182.getGroundY(cx4, this.cy);
                 this._pfCache = var182.platformGrid[cx4 + groundY * var182.wid];
                 return this._pfCache;
@@ -1493,13 +1493,13 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function updateDiminishingReturns(tmod: Float): Void {
-        var val: Float;
         var var2: Int = 0;
         var diminishingReturnsTimersLength: Int = this.diminishingReturnsTimers.length;
         while (var2 < diminishingReturnsTimersLength) {
             var ikey: Int = var2;
             var key: Int = ikey;
             var2++;
+            var val: Float;
             val = this.diminishingReturnsTimers[ikey];
             if (val > 0.0) {
                 var newVal: Float = val - tmod;
@@ -1513,7 +1513,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function getDiminishingFactor(key: Int, fullPowerUses: Int, absoluteMaxUses: Int, overrideResetTime: Null<Float>): Float {
-        var resetTime: Null<Float>;
         if (this.life <= 0 || this.destroyed) {
             return 0.0;
         }
@@ -1523,6 +1522,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         this.diminishingReturns[key] = v;
         if (overrideResetTime == null || 0.0 < cast(overrideResetTime, Float)) {
+            var resetTime: Null<Float>;
             if (overrideResetTime != null && cast(overrideResetTime, Float) > 0.0) {
                 resetTime = overrideResetTime;
             } else {
@@ -1552,70 +1552,28 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function sightCheckCase(tx: Int, ty: Int, ignoreOneWay: Bool = false, ignoreSpotType: Null<Int>): Bool {
-        var var11: LevelMap;
-        var var13: Bool;
-        var var48: LevelMap;
-        var var17: LevelMap;
-        var var22: Bool;
-        var var132: LevelMap;
-        var var134: Int;
-        var var137: Int;
-        var var25: SpotFlags;
-        var var143: Int;
-        var var148: Bool;
-        var var152: LevelMap;
-        var var155: Bool;
-        var var157: LevelMap;
-        var var193: LevelMap;
-        var var28: Bool;
-        var var249: LevelMap;
-        var var251: Int;
-        var var254: Int;
-        var var260: SpotFlags;
-        var var264: Int;
-        var var269: Bool;
-        var var273: Bool;
-        var var295: LevelMap;
-        var var36: Bool;
-        var var298: LevelMap;
-        var var331: LevelMap;
-        var var44: Bool;
-        var var385: LevelMap;
-        var var387: Int;
-        var var390: Int;
-        var var396: SpotFlags;
-        var var400: Int;
-        var var405: Bool;
-        var var409: Int;
-        var var418: LevelMap;
-        var var421: Bool;
-        var var423: LevelMap;
-        var var459: LevelMap;
-        var var514: Bool;
-        var var516: LevelMap;
-        var var518: Int;
-        var var521: Int;
-        var var527: SpotFlags;
-        var var531: Int;
-        var var536: Bool;
-        var var540: Int;
         var var7: Int = this.cx;
         var var8: Int = this.cy;
         var var9: Int = tx;
         var var10: Int = ty;
+        var var11: LevelMap;
         if (this._level == null) {
             var11 = null;
         } else {
             var11 = this._level.map;
         }
+        var var13: Bool;
         if (var11 == null) {
             var13 = true;
         } else {
+            var var48: LevelMap;
             if (this._level == null) {
                 var48 = null;
             } else {
                 var48 = this._level.map;
             }
+            var var17: LevelMap;
+            var var22: Bool;
             if (var7 >= 0 && var7 < var48.wid && var8 >= 0 && var8 < var48.hei) {
                 if (var7 < 0 || var7 >= var48.wid || var8 < 0 || var8 >= var48.hei || var48.collisions[var7 + var8 * var48.wid] & 1 != 0 && var48.collisions[var7 + var8 * var48.wid] & 4 == 0) {
                     if (ignoreOneWay) {
@@ -1669,18 +1627,24 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
             if (!var22) {
                 if (ignoreSpotType != null) {
+                    var var132: LevelMap;
                     if (this._level == null) {
                         var132 = null;
                     } else {
                         var132 = this._level.map;
                     }
+                    var var134: Int;
                     var134 = cast(ignoreSpotType, Int);
+                    var var137: Int;
                     var137 = var7 + var8 * var132.wid;
                     if (var137 >= var132.fastSpots.length) {
                         var13 = false;
                     } else {
+                        var var25: SpotFlags;
                         var25 = var132.fastSpots[var137];
+                        var var148: Bool;
                         if (var25 != null) {
+                            var var143: Int;
                             if (var134 > 31) {
                                 var143 = var25.high;
                             } else {
@@ -1699,20 +1663,26 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var13 = true;
             }
         }
+        var var273: Bool;
         if (var13) {
+            var var152: LevelMap;
             if (this._level == null) {
                 var152 = null;
             } else {
                 var152 = this._level.map;
             }
+            var var155: Bool;
             if (var152 == null) {
                 var155 = true;
             } else {
+                var var157: LevelMap;
                 if (this._level == null) {
                     var157 = null;
                 } else {
                     var157 = this._level.map;
                 }
+                var var193: LevelMap;
+                var var28: Bool;
                 if (tx >= 0 && tx < var157.wid && ty >= 0 && ty < var157.hei) {
                     if (tx < 0 || tx >= var157.wid || ty < 0 || ty >= var157.hei || var157.collisions[tx + ty * var157.wid] & 1 != 0 && var157.collisions[tx + ty * var157.wid] & 4 == 0) {
                         if (ignoreOneWay) {
@@ -1766,18 +1736,24 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
                 if (!var28) {
                     if (ignoreSpotType != null) {
+                        var var249: LevelMap;
                         if (this._level == null) {
                             var249 = null;
                         } else {
                             var249 = this._level.map;
                         }
+                        var var251: Int;
                         var251 = cast(ignoreSpotType, Int);
+                        var var254: Int;
                         var254 = tx + ty * var249.wid;
                         if (var254 >= var249.fastSpots.length) {
                             var155 = false;
                         } else {
+                            var var260: SpotFlags;
                             var260 = var249.fastSpots[var254];
+                            var var269: Bool;
                             if (var260 != null) {
+                                var var264: Int;
                                 if (var251 > 31) {
                                     var264 = var260.high;
                                 } else {
@@ -1833,19 +1809,24 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (var282) {
             var var37: Int = var9 + 1;
             for (var293 in var7...var37) {
+                var var295: LevelMap;
                 if (this._level == null) {
                     var295 = null;
                 } else {
                     var295 = this._level.map;
                 }
+                var var36: Bool;
                 if (var295 == null) {
                     var36 = true;
                 } else {
+                    var var298: LevelMap;
                     if (this._level == null) {
                         var298 = null;
                     } else {
                         var298 = this._level.map;
                     }
+                    var var331: LevelMap;
+                    var var44: Bool;
                     if (var33 >= 0 && var33 < var298.wid && var293 >= 0 && var293 < var298.hei) {
                         if (var33 < 0 || var33 >= var298.wid || var293 < 0 || var293 >= var298.hei || var298.collisions[var33 + var293 * var298.wid] & 1 != 0 && var298.collisions[var33 + var293 * var298.wid] & 4 == 0) {
                             if (ignoreOneWay) {
@@ -1899,18 +1880,24 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     }
                     if (!var44) {
                         if (ignoreSpotType != null) {
+                            var var385: LevelMap;
                             if (this._level == null) {
                                 var385 = null;
                             } else {
                                 var385 = this._level.map;
                             }
+                            var var387: Int;
                             var387 = cast(ignoreSpotType, Int);
+                            var var390: Int;
                             var390 = var33 + var293 * var385.wid;
                             if (var390 >= var385.fastSpots.length) {
                                 var36 = false;
                             } else {
+                                var var396: SpotFlags;
                                 var396 = var385.fastSpots[var390];
+                                var var405: Bool;
                                 if (var396 != null) {
+                                    var var400: Int;
                                     if (var387 > 31) {
                                         var400 = var396.high;
                                     } else {
@@ -1933,6 +1920,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     var292 = false;
                     break;
                 }
+                var var409: Int;
                 var409 = var291 - var288;
                 var291 = var409;
                 if (var409 < 0) {
@@ -1943,19 +1931,24 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var var415: Int = var9 + 1;
             for (var416 in var7...var415) {
+                var var418: LevelMap;
                 if (this._level == null) {
                     var418 = null;
                 } else {
                     var418 = this._level.map;
                 }
+                var var421: Bool;
                 if (var418 == null) {
                     var421 = true;
                 } else {
+                    var var423: LevelMap;
                     if (this._level == null) {
                         var423 = null;
                     } else {
                         var423 = this._level.map;
                     }
+                    var var459: LevelMap;
+                    var var514: Bool;
                     if (var416 >= 0 && var416 < var423.wid && var33 >= 0 && var33 < var423.hei) {
                         if (var416 < 0 || var416 >= var423.wid || var33 < 0 || var33 >= var423.hei || var423.collisions[var416 + var33 * var423.wid] & 1 != 0 && var423.collisions[var416 + var33 * var423.wid] & 4 == 0) {
                             if (ignoreOneWay) {
@@ -2009,18 +2002,24 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     }
                     if (!var514) {
                         if (ignoreSpotType != null) {
+                            var var516: LevelMap;
                             if (this._level == null) {
                                 var516 = null;
                             } else {
                                 var516 = this._level.map;
                             }
+                            var var518: Int;
                             var518 = cast(ignoreSpotType, Int);
+                            var var521: Int;
                             var521 = var416 + var33 * var516.wid;
                             if (var521 >= var516.fastSpots.length) {
                                 var421 = false;
                             } else {
+                                var var527: SpotFlags;
                                 var527 = var516.fastSpots[var521];
+                                var var536: Bool;
                                 if (var527 != null) {
+                                    var var531: Int;
                                     if (var518 > 31) {
                                         var531 = var527.high;
                                     } else {
@@ -2043,6 +2042,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     var292 = false;
                     break;
                 }
+                var var540: Int;
                 var540 = var291 - var288;
                 var291 = var540;
                 if (var540 < 0) {
@@ -2056,18 +2056,18 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function isPositionEmpty(x: Int, y: Int): Bool {
         var var3: LevelMap;
-        var var7: Bool;
-        var var32: Int;
         if (this._level == null) {
             var3 = null;
         } else {
             var3 = this._level.map;
         }
+        var var7: Bool;
         if (x >= 0 && x < var3.wid && y >= 0 && y < var3.hei) {
             var7 = x < 0 || x >= var3.wid || y < 0 || y >= var3.hei || var3.collisions[x + y * var3.wid] & 1 != 0;
         } else {
             return false;
         }
+        var var32: Int;
         if (var7) {
             var32 = var3.collisions[x + y * var3.wid];
         } else {
@@ -2078,9 +2078,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function isPositionEmptyWithoutOneWay(x: Int, y: Int): Bool {
         var var6: LevelMap;
-        var var19: Int;
-        var var42: Bool;
-        var var53: Int;
         if (!this.isPositionEmpty(x, y)) {
             if (this._level == null) {
                 var6 = null;
@@ -2090,17 +2087,20 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             return true;
         }
+        var var19: Int;
         if (x >= 0 && x < var6.wid && y >= 0 && y < var6.hei) {
             var19 = var6.collisions[x + y * var6.wid];
         } else {
             return false;
         }
+        var var42: Bool;
         if (var19 & 8 != 0) {
             var42 = x < 0 || x >= var6.wid || y + 1 < 0 || y + 1 >= var6.hei || var6.collisions[x + (y + 1) * var6.wid] & 1 != 0;
         } else {
             return false;
         }
         if (var42) {
+            var var53: Int;
             if (x >= 0 && x < var6.wid && y - 1 >= 0 && y - 1 < var6.hei) {
                 var53 = var6.collisions[x + (y - 1) * var6.wid];
             } else {
@@ -2126,7 +2126,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function popDamage(a: tool.atk.AttackData): Void {
-        var var20: tool.InventItemKind;
         var var14: String = "";
         var var22: String;
         var var21: tool.InventItemKind;
@@ -2142,6 +2141,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (ui.Console.ME.flags.exists(ui.Console.HIDE_UI) && !ui.Console.ME.flags.exists("forcePopDmg")) {
             return;
         }
+        var var20: tool.InventItemKind;
         if (a.sourceWeapon != null && Std.is(a.sourceWeapon, tool.weap.BaseballBat)) {
             if (a.hasTag(2)) {
                 PopDamageHotline.create(this, a, this.dmgIdx, { chars: "numbers", font: "hotline" });
@@ -2933,7 +2933,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function popText(str: String, col: Int): PopText {
-        var cdInst: tool.Cooldown.CdInst;
         var pop: PopText = new PopText(this, str, col, this.textIdx, false);
         var cd2: tool.Cooldown = this.cd;
         var var22: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
@@ -2950,6 +2949,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 if (get2 != null) {
                     get2.frames = var22;
                 } else {
+                    var cdInst: tool.Cooldown.CdInst;
                     cdInst = new tool.Cooldown.CdInst(8388608, var22);
                     cd2.fastCheck.set(8388608, cdInst);
                     cd2.cdList.push(cdInst);
@@ -3001,8 +3001,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function say(str: String, bgCol: Null<Int>, offsetX: Null<Int>, offsetY: Null<Int>): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (this.lastSay != null && this.lastSay.text == str && this.cd.fastCheck.exists(224395264)) {
             return;
         }
@@ -3029,6 +3027,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 if (get2 != null) {
                     get2.frames = var38;
                 } else {
+                    var cdInst: tool.Cooldown.CdInst;
                     cdInst = new tool.Cooldown.CdInst(226492416, var38);
                     cd2.fastCheck.set(226492416, cdInst);
                     cd2.cdList.push(cdInst);
@@ -3050,6 +3049,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 if (get3 != null) {
                     get3.frames = var61;
                 } else {
+                    var cdInst2: tool.Cooldown.CdInst;
                     cdInst2 = new tool.Cooldown.CdInst(224395264, var61);
                     cd3.fastCheck.set(224395264, cdInst2);
                     cd3.cdList.push(cdInst2);
@@ -3059,13 +3059,12 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function popError(str: String, col: Null<Int> = 16711680): Bool {
-        var var13: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.life <= 0 || this.destroyed) {
             return false;
         }
         var cd2: tool.Cooldown = this.cd;
         var var22: Float = 3.0 * this.cd.baseFps;
+        var var13: Bool;
         if (cd2.fastCheck.exists(48234496)) {
             var13 = true;
         } else {
@@ -3083,6 +3082,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     if (get2 != null) {
                         get2.frames = var27;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(48234496, var27);
                         cd2.fastCheck.set(48234496, cdInst);
                         cd2.cdList.push(cdInst);
@@ -3099,13 +3099,13 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function toString(): String {
-        var var8: Room;
-        var var10: LevelMap;
         var className: String = Type.getClassName(Type.getClass(this));
         var var63: String = '#${this.__uid} (B:${this.brutalityTier},F:${this.tacticTier},S:${this.survivalTier},Life=${this.life}/${this.maxLife})@${this.cx},${this.cy}, r=';
+        var var8: Room;
         if (this._level == null) {
             var8 = null;
         } else {
+            var var10: LevelMap;
             if (this._level == null) {
                 var10 = null;
             } else {
@@ -3144,10 +3144,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function initLife(v: Float, max: Null<Int>): Void {
-        var var16: Int;
         var v1: Int = Std.int((v > 0.0 ? v + 0.5 : (v < 0.0 ? v - 0.5 : 0.0)));
         this.life = Const.getIdealMobTier(v1);
         this.oldLife = this.life;
+        var var16: Int;
         if (max == null) {
             var16 = v1;
         } else {
@@ -3321,24 +3321,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function applyAttackResult(a: tool.atk.AttackData): Void {
-        var inflictedDmg: Int;
-        var dmgToInflict: Int;
-        var shortestAffect: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
-        var shortestAffectVal: Float;
-        var var56: Float;
-        var var20: Float;
-        var var19: Float;
-        var var59: Int;
-        var tankedDmg: Int;
-        var var64: Int;
-        var dmgToCap: Int;
-        var addedVolley: Bool;
-        var cappedFinalDamage: Int;
-        var var106: Int;
-        var life2: Int;
-        var var109: Int;
-        var life3: Int;
-        var var112: Int;
         if (this.life <= 0) {
             return;
         }
@@ -3351,30 +3333,40 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         var prevLife: Int = this.life;
         if (this.affects[27].length <= 0) {
+            var inflictedDmg: Int;
             if (this.affects[26].length > 0) {
                 this.life--;
                 a.inflictedDmg = 1;
             } else {
                 inflictedDmg = 0;
+                var dmgToInflict: Int;
                 dmgToInflict = a.finalDmg;
                 while (true) {
                     if (this.affects[125].length > 0 || dmgToInflict > 0) {
                         break;
                     }
+                    var shortestAffect: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
                     shortestAffect = this.getShortestAffect(125, null);
+                    var shortestAffectVal: Float;
                     shortestAffectVal = shortestAffect.val;
+                    var var56: Float;
                     var56 = (shortestAffectVal < 0.0 ? 0.0 : shortestAffectVal);
+                    var var20: Float;
                     var20 = dmgToInflict;
+                    var var19: Float;
                     if (var56 < var20) {
                         var19 = var56;
                     } else {
                         var19 = dmgToInflict;
                     }
+                    var tankedDmg: Int;
                     if (var19 > 0.0) {
+                        var var59: Int;
                         var59 = Std.int(var19 + 0.5);
                         tankedDmg = (var59 < var19 ? var59 + 1 : var59);
                     } else {
                         if (var19 < 0.0) {
+                            var var64: Int;
                             var64 = Std.int(var19 - 0.5);
                             tankedDmg = (var64 < var19 ? var64 + 1 : var64);
                         } else {
@@ -3390,21 +3382,27 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
                 this.updateBonusLife();
                 if (dmgToInflict > 0) {
+                    var dmgToCap: Int;
                     dmgToCap = dmgToInflict;
+                    var addedVolley: Bool;
                     addedVolley = false;
                     if (!Math.isNaN(this.dmgSoftCapMax) && this.dmgSoftCapMax >= 0.0 && this.dmgSoftCapMax * this.maxLife < dmgToInflict + a.volleyDmg) {
                         dmgToCap = dmgToInflict + a.volleyDmg;
                         addedVolley = true;
                     }
                     if (!this.cd.fastCheck.exists(419430400) && this.dmgSoftCapMin >= 0.0 && this.dmgSoftCapMax >= 0.0 && !Math.isNaN(this.dmgSoftCapMin) && !Math.isNaN(this.dmgSoftCapMax) && this.dmgSoftCapMin * this.maxLife < dmgToCap) {
+                        var cappedFinalDamage: Int;
                         cappedFinalDamage = this.getCappedFinalDamage(dmgToCap);
+                        var var106: Int;
                         if (addedVolley) {
                             var106 = a.volleyDmg;
                         } else {
                             var106 = 0;
                         }
                         dmgToInflict = cappedFinalDamage - var106;
+                        var life2: Int;
                         life2 = this.life;
+                        var var109: Int;
                         if (dmgToInflict < 0) {
                             var109 = 0;
                         } else {
@@ -3416,7 +3414,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         }
                         inflictedDmg += var109;
                     } else {
+                        var life3: Int;
                         life3 = this.life;
+                        var var112: Int;
                         if (life3 < dmgToInflict) {
                             var112 = life3;
                         } else {
@@ -3440,11 +3440,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function updateBonusLife(): Void {
-        var var20: Int;
         var sum: Float = 0.0;
         for (e in (cast this.affects[125] : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>)) {
             sum += e.val;
         }
+        var var20: Int;
         if (sum >= 0.0) {
             var20 = Std.int(sum);
         } else {
@@ -3470,16 +3470,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function onDamage(a: tool.atk.AttackData): Void {
-        var var7: en.Mob;
         var var54: Bool;
-        var var30: Bool;
-        var var71: Float;
-        var var34: CdInst;
-        var var91: CdInst;
-        var var41: Null<Float>;
-        var var42: Null<Float>;
         if (this.lifeBar == null && !Std.is(this, en.Hero)) {
             if (Std.is(this, en.Mob)) {
+                var var7: en.Mob;
                 var7 = (cast this : en.Mob);
                 if (var7._infos == null) {
                     var7._infos = Data.mob.byId.get(var7.type);
@@ -3498,10 +3492,13 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this._level.game.decreasingSlowMo((a.hasTag(15) ? 0.03 : (a.carrier == null && !a.hasTag(14) ? 0.12 : 0.06)), 0.2);
             var gameCd: Cooldown = this._level.game.cd;
             var var66: Float = 0.2 * this._level.game.cd.baseFps;
+            var var30: Bool;
             if (gameCd.fastCheck.exists(92274688)) {
                 var30 = true;
             } else {
+                var var71: Float;
                 var71 = Math.ffloor(var66 * 1000.0) / 1000.0;
+                var var34: CdInst;
                 var34 = gameCd._getCdObject(92274688);
                 if (var34 != null && var71 < var34.frames && false) {
                 } else {
@@ -3524,6 +3521,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         if (var71 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
+                            var var91: CdInst;
                             var91 = gameCd._getCdObject(92274688);
                             if (var91 == null) {
                                 throw 'cannot bind onComplete(${92274688}): cooldown ${92274688} isn\'t running';
@@ -3535,7 +3533,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var30 = false;
             }
             if (!var30 && !a.hasTag(28)) {
+                var var41: Null<Float>;
                 var41 = 0.08;
+                var var42: Null<Float>;
                 var42 = 0.12;
                 if (var42 == null) {
                     var42 = 0.1;
@@ -3554,8 +3554,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function pickColorBlink(a: tool.atk.AttackData): Void {
-        var var27: Int;
-        var var14: Int;
         if (a.isSuccess()) {
             if (a.dmgType == DamageType.Physical) {
                 this.colorBlink((Main.ME != null && Main.ME.options.noBlood == false ? 16711680 : 16221445), 0.9, 0.15);
@@ -3563,7 +3561,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 if (a.dmgType == DamageType.BleedExplosion) {
                     this.colorBlink(11813835, 0.9, 0.15);
                 } else {
+                    var var27: Int;
                     var27 = Type.enumIndex(a.dmgType);
+                    var var14: Int;
                     var14 = switch (var27) {
                         case 2: 11813835;
                         case 3: 4116585;
@@ -3584,16 +3584,16 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function setPosCase(x: Int, y: Int, xr: Null<Float>, yr: Null<Float>): Void {
-        var var12: Float;
-        var var13: Float;
         this.cx = x;
         this.cy = y;
+        var var12: Float;
         if (xr == null) {
             var12 = 0.3 + Math.random() * 0.39999999999999997;
         } else {
             var12 = cast(xr, Float);
         }
         this.xr = var12;
+        var var13: Float;
         if (yr == null) {
             var13 = 1.0;
         } else {
@@ -3661,7 +3661,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function distToGroundCase(): Float {
         var var2: LevelMap;
-        var var14: LevelMap;
         if (this._level == null) {
             var2 = null;
         } else {
@@ -3669,6 +3668,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         var gy: Int = var2.getGroundY(this.cx, this.cy);
         var var5: Float = gy;
+        var var14: LevelMap;
         if (this._level == null) {
             var14 = null;
         } else {
@@ -3702,7 +3702,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function disposeGfx(): Void {
-        var eE: HSprite;
         if (this.largeTip != null) {
             this.largeTip.destroyed = true;
             this.largeTip = null;
@@ -3735,6 +3734,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         this.removeAllLights(true);
         if (this.spriteClones != null) {
             for (e in this.spriteClones) {
+                var eE: HSprite;
                 eE = e.e;
                 if (eE != null && eE.parent != null) {
                     eE.parent.removeChild(eE);
@@ -4012,32 +4012,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function setAffectS(x: Int, sec: Float, val: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
-        var var14: Float;
-        var var97: Bool;
-        var cd2: tool.Cooldown;
-        var var73: Float;
-        var var27: Bool;
-        var var79: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var102: Float;
-        var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; };
-        var cd3: tool.Cooldown;
-        var var118: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var cd4: tool.Cooldown;
-        var stackingType: AffectStacking;
-        var var149: Null<Float>;
-        var old: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
-        var var174: Int;
-        var oldT: Float;
-        var var153: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>;
-        var var44: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
-        var count: Int;
-        var var162: Int;
-        var var164: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>;
-        var var167: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
         if (this.life > 0 && !this.destroyed) {
             if (x == 137) {
                 return;
@@ -4048,6 +4022,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
             }
             var var56: Float = 60.0 * sec;
+            var var14: Float;
             if (cast(ignoreResist, Bool)) {
                 var14 = 1.0;
             } else {
@@ -4059,6 +4034,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     this._level.fx.fireWatered(this);
                     return;
                 }
+                var var97: Bool;
+                var cd2: tool.Cooldown;
+                var var73: Float;
+                var var27: Bool;
                 switch (x) {
                     case 119:
                         this.setAffectS(89, sec, val, ignoreResist);
@@ -4070,7 +4049,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         if (cd2.fastCheck.exists(12582912)) {
                             var27 = true;
                         } else {
+                            var var79: Float;
                             var79 = Math.ffloor(var73 * 1000.0) / 1000.0;
+                            var get2: tool.Cooldown.CdInst;
                             get2 = cd2.fastCheck.get(12582912);
                             if (get2 != null && var79 < get2.frames && false) {
                             } else {
@@ -4084,6 +4065,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                     if (get2 != null) {
                                         get2.frames = var79;
                                     } else {
+                                        var cdInst: tool.Cooldown.CdInst;
                                         cdInst = new tool.Cooldown.CdInst(12582912, var79);
                                         cd2.fastCheck.set(12582912, cdInst);
                                         cd2.cdList.push(cdInst);
@@ -4097,17 +4079,22 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         var97 = false;
                 }
                 if (var97) {
+                    var var102: Float;
                     var102 = 2.0 + Math.random() * 2.0;
                     this.setAffectS(8, var102);
                 }
                 if (x == 89 && this.hasReceivedAffix("BleedPoison")) {
+                    var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; };
                     inf = Data.affix.byId.get("BleedPoison");
                     this.setAffectS(90, sec, cast(inf.props.prct, Float) * val, ignoreResist);
                 }
                 if (x == 28) {
                     if (sec > 1.5) {
+                        var cd3: tool.Cooldown;
                         cd3 = this.cd;
+                        var var118: Float;
                         var118 = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
+                        var get3: tool.Cooldown.CdInst;
                         get3 = cd3.fastCheck.get(14680064);
                         if (get3 != null && var118 < get3.frames && false) {
                         } else {
@@ -4121,6 +4108,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                 if (get3 != null) {
                                     get3.frames = var118;
                                 } else {
+                                    var cdInst2: tool.Cooldown.CdInst;
                                     cdInst2 = new tool.Cooldown.CdInst(14680064, var118);
                                     cd3.fastCheck.set(14680064, cdInst2);
                                     cd3.cdList.push(cdInst2);
@@ -4128,22 +4116,28 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             }
                         }
                     } else {
+                        var cd4: tool.Cooldown;
                         cd4 = this.cd;
                         cd4._unsetK(14680064);
                     }
                 }
+                var stackingType: AffectStacking;
                 stackingType = switch (x) {
                     case 88, 89, 90, 93, 103, 115, 118, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135: AffectStacking.Always;
                     case 91: AffectStacking.None(AffectKeepChoice.KeepHighestProduct);
                     default: AffectStacking.DifferentValue;
                 }
+                var var149: Null<Float>;
                 if (stackingType == AffectStacking.DifferentValue) {
                     var149 = val;
                 } else {
                     var149 = null;
                 }
+                var old: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
                 old = this.getAffect(x, var149);
                 if (stackingType != AffectStacking.Always && old != null) {
+                    var var174: Int;
+                    var oldT: Float;
                     switch (stackingType) {
                         case None(enumParam186):
                             var174 = Type.enumIndex(enumParam186);
@@ -4170,7 +4164,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         default:
                     }
                 } else {
+                    var var153: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>;
                     var153 = cast this.affects[x];
+                    var var44: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
                     var44 = cast {};
                     var44.a = x;
                     var44.t = t;
@@ -4178,11 +4174,15 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     var44.uniqId = this.lastUniqId++;
                     var153.push(var44);
                     if (x == 133) {
+                        var count: Int;
                         count = 0;
+                        var var162: Int;
                         var162 = Std.int(val) - 1;
                         while (count < var162) {
                             count++;
+                            var var164: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>;
                             var164 = cast this.affects[x];
+                            var var167: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
                             var167 = cast {};
                             var167.a = x;
                             var167.t = t;
@@ -4216,21 +4216,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function refreshIcons(): Void {
-        var count: Int;
-        var iconName: String;
-        var lifeRatio: Float;
-        var propsPrct: Float;
-        var assetsGameElements: SpriteLib;
-        var sbUi2: HSpriteBatch;
-        var hSpriteBE: HSpriteBE;
-        var pivot2: SpritePivot;
-        var s: StatusIcon;
-        var assetsGameElements3: SpriteLib;
-        var sbUi4: HSpriteBatch;
-        var tile2: h2d.Tile;
-        var hSpriteBE2: HSpriteBE;
-        var pivot3: SpritePivot;
-        var s1: StatusIcon;
         if (this.icons == null) {
             return;
         }
@@ -4244,9 +4229,13 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var i: Int = var6;
             var6++;
             var aff: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }> = cast this.affects[i];
+            var count: Int;
             count = aff.length;
             if (count > 0) {
                 var a2: Int = aff[0].a;
+                var iconName: String;
+                var lifeRatio: Float;
+                var propsPrct: Float;
                 switch (a2) {
                     case 8:
                         iconName = "affectStun";
@@ -4323,12 +4312,16 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
                 for (affInf in aff) {
                     if (iconName != null) {
+                        var assetsGameElements: SpriteLib;
                         assetsGameElements = Assets.gameElements;
+                        var sbUi2: HSpriteBatch;
                         sbUi2 = this._level.sbUi;
                         if (sbUi2.tile.isDisposed() && assetsGameElements.pages.length == 1) {
                             sbUi2.tile.setTexture(assetsGameElements.pages[0].innerTex);
                         }
+                        var hSpriteBE: HSpriteBE;
                         hSpriteBE = new HSpriteBE(sbUi2, assetsGameElements, iconName, 0);
+                        var pivot2: SpritePivot;
                         pivot2 = hSpriteBE.pivot;
                         pivot2.centerFactorX = 0.0;
                         pivot2.centerFactorY = 0.0;
@@ -4345,6 +4338,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             }
                         }
                         hSpriteBE._animManager.play(iconName, 99999, null);
+                        var s: StatusIcon;
                         s = new StatusIcon(hSpriteBE);
                         s.needToBlink = () -> this.statusNeedsToBlink(affInf, null);
                         this.icons.push(s);
@@ -4376,19 +4370,25 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
         }
         for (k in this.customStatuses) {
+            var assetsGameElements3: SpriteLib;
             assetsGameElements3 = Assets.gameElements;
+            var sbUi4: HSpriteBatch;
             sbUi4 = this._level.sbUi;
+            var tile2: h2d.Tile;
             tile2 = sbUi4.tile;
             if (sbUi4.tile.isDisposed() && assetsGameElements3.pages.length == 1) {
                 sbUi4.tile.setTexture(assetsGameElements3.pages[0].innerTex);
             }
+            var hSpriteBE2: HSpriteBE;
             hSpriteBE2 = new HSpriteBE(sbUi4, assetsGameElements3, k, 0);
+            var pivot3: SpritePivot;
             pivot3 = hSpriteBE2.pivot;
             pivot3.centerFactorX = 0.0;
             pivot3.centerFactorY = 0.0;
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
             hSpriteBE2.updateTile();
+            var s1: StatusIcon;
             s1 = new StatusIcon(hSpriteBE2);
             s1.needToBlink = () -> this.statusNeedsToBlink(null, k);
             this.icons.push(s1);
@@ -4430,10 +4430,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function updateSpriteClonesVector(): Void {
-        var var27: Int;
         var allClones: Array<Array<Dynamic>> = [this.iceClones, this.necromancyClones, this.rockClones];
         var length: Int = 0;
         for (cloneVector in allClones) {
+            var var27: Int;
             if (cloneVector != null) {
                 var27 = cloneVector.length;
             } else {
@@ -4462,42 +4462,16 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function initIceClones(): Void {
-        var var13: Null<Int>;
-        var e: HSprite;
-        var ePivot: SpritePivot;
-        var ePivot2: SpritePivot;
-        var var30: Null<Float>;
-        var var31: Null<Float>;
-        var var68: Float;
-        var var72: Float;
-        var var76: Float;
-        var var40: hl.Bytes;
-        var var81: Int;
-        var var84: Int;
-        var var87: Int;
-        var var91: Int;
-        var var94: Int;
-        var var99: Int;
-        var var102: Int;
-        var var106: Int;
-        var var109: Int;
-        var var112: Int;
-        var var117: Int;
-        var var121: Int;
-        var var125: Int;
-        var var129: Int;
-        var var142: Float;
-        var var149: Float;
-        var iceClones2: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
-        var var163: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; };
         if (this.iceClones != null || this.spr == null) {
             return;
         }
+        var e: HSprite;
         var var47: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }> = ([] : Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>);
         var47[3] = null;
         this.iceClones = var47;
         var iceClonesLength: Int = this.iceClones.length;
         for (i in 0...iceClonesLength) {
+            var var13: Null<Int>;
             var13 = this.spr.frame;
             if (var13 == null) {
                 var13 = 0;
@@ -4506,6 +4480,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (null != null) {
                 null.addChild(e);
             }
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = 0.0;
             ePivot.centerFactorY = 0.0;
@@ -4515,9 +4490,12 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 e.smooth = null;
             }
             this._level.scroller.addChildAt(e, this.curLayer);
+            var ePivot2: SpritePivot;
             ePivot2 = e.pivot;
             e.pivot.copyFrom(this.spr.pivot);
+            var var30: Null<Float>;
             var30 = cast 1;
+            var var31: Null<Float>;
             var31 = null;
             if (var30 == null) {
                 var30 = 1.0;
@@ -4525,49 +4503,71 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (null == null) {
                 var31 = 1.0 - cast(var30, Float);
             }
+            var var68: Float;
             var68 = cast(var30, Float) * (cast 133) / 255.0;
+            var var72: Float;
             var72 = cast(var30, Float) * (cast 122) / 255.0;
+            var var76: Float;
             var76 = cast(var30, Float) * (cast 197) / 255.0;
+            var var40: hl.Bytes;
             var40 = new hl.Bytes(128);
             var40.setF64(0 << 3, cast(var31, Float) + var68);
+            var var81: Int;
             var81 = 0 + 1;
             var40.setF64(var81 << 3, var72);
+            var var84: Int;
             var84 = var81 + 1;
             var40.setF64(var84 << 3, var76);
+            var var87: Int;
             var87 = var84 + 1;
             var40.setF64(var87 << 3, 0.0);
+            var var91: Int;
             var91 = var87 + 1;
             var40.setF64(var91 << 3, var68);
+            var var94: Int;
             var94 = var91 + 1;
             var40.setF64(var94 << 3, cast(var31, Float) + var72);
+            var var99: Int;
             var99 = var94 + 1;
             var40.setF64(var99 << 3, var76);
+            var var102: Int;
             var102 = var99 + 1;
             var40.setF64(var102 << 3, 0.0);
+            var var106: Int;
             var106 = var102 + 1;
             var40.setF64(var106 << 3, var68);
+            var var109: Int;
             var109 = var106 + 1;
             var40.setF64(var109 << 3, var72);
+            var var112: Int;
             var112 = var109 + 1;
             var40.setF64(var112 << 3, cast(var31, Float) + var76);
+            var var117: Int;
             var117 = var112 + 1;
             var40.setF64(var117 << 3, 0.0);
+            var var121: Int;
             var121 = var117 + 1;
             var40.setF64(var121 << 3, 0.0);
+            var var125: Int;
             var125 = var121 + 1;
             var40.setF64(var125 << 3, 0.0);
+            var var129: Int;
             var129 = var125 + 1;
             var40.setF64(var129 << 3, 0.0);
             var40.setF64(var129 + 1 << 3, 1.0);
             e.set_colorMatrix(h3d.Matrix.L(cast hl.types.ArrayBase.allocF64(var40, 16)));
             e.blendMode = h2d.BlendMode.Add;
             e.alpha = 0.3;
+            var var142: Float;
             var142 = Math.random() * 0.04;
+            var var149: Float;
             var149 = Std.random(2) * 2 - 1;
             e.posChanged = true;
             e.rotation = var142 * var149;
             e.set_visible(this.affects[23].length > 0);
+            var iceClones2: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
             iceClones2 = cast this.iceClones;
+            var var163: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; };
             var163 = cast {};
             var163.e = e;
             var163.offX = (i % 2 == 0 ? -2.0 : 1.0);
@@ -4584,49 +4584,20 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function initNecromancyClones(): Void {
-        var var17: Null<Int>;
-        var e: HSprite;
-        var ePivot: SpritePivot;
-        var ePivot2: SpritePivot;
-        var var33: Null<Float>;
-        var var34: Null<Float>;
-        var var92: Float;
-        var var96: Float;
-        var var100: Float;
-        var var43: hl.Bytes;
-        var var106: Int;
-        var var109: Int;
-        var var112: Int;
-        var var116: Int;
-        var var119: Int;
-        var var124: Int;
-        var var127: Int;
-        var var131: Int;
-        var var134: Int;
-        var var137: Int;
-        var var142: Int;
-        var var146: Int;
-        var var150: Int;
-        var var154: Int;
-        var var176: Float;
-        var distPixel: Int;
-        var var178: Int;
-        var necromancyClones2: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
-        var var182: Int;
-        var var188: Int;
-        var var190: Int;
         if (this.necromancyClones != null || this.spr == null) {
             return;
         }
         var color: Int = -13238180;
         var nbClones: Int = Std.int(cast 3) * 4;
         var var61: Int = nbClones + 2;
+        var e: HSprite;
         var var63: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }> = ([] : Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>);
         if (var61 > 0) {
             var63[var61 - 1] = null;
         }
         this.necromancyClones = var63;
         for (i in 0...nbClones) {
+            var var17: Null<Int>;
             var17 = this.spr.frame;
             if (var17 == null) {
                 var17 = 0;
@@ -4635,6 +4606,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (null != null) {
                 null.addChild(e);
             }
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = 0.0;
             ePivot.centerFactorY = 0.0;
@@ -4645,9 +4617,12 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
             this._level.scroller.addChildAt(e, this.curLayer);
             this._level.scroller.under(e);
+            var ePivot2: SpritePivot;
             ePivot2 = e.pivot;
             e.pivot.copyFrom(this.spr.pivot);
+            var var33: Null<Float>;
             var33 = cast 1;
+            var var34: Null<Float>;
             var34 = null;
             if (var33 == null) {
                 var33 = 1.0;
@@ -4655,37 +4630,55 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (null == null) {
                 var34 = 1.0 - cast(var33, Float);
             }
+            var var92: Float;
             var92 = cast(var33, Float) * (color >> 16 & 255) / 255.0;
+            var var96: Float;
             var96 = cast(var33, Float) * (color >> 8 & 255) / 255.0;
+            var var100: Float;
             var100 = cast(var33, Float) * (color & 255) / 255.0;
+            var var43: hl.Bytes;
             var43 = new hl.Bytes(128);
             var43.setF64(0 << 3, cast(var34, Float) + var92);
+            var var106: Int;
             var106 = 0 + 1;
             var43.setF64(var106 << 3, var96);
+            var var109: Int;
             var109 = var106 + 1;
             var43.setF64(var109 << 3, var100);
+            var var112: Int;
             var112 = var109 + 1;
             var43.setF64(var112 << 3, 0.0);
+            var var116: Int;
             var116 = var112 + 1;
             var43.setF64(var116 << 3, var92);
+            var var119: Int;
             var119 = var116 + 1;
             var43.setF64(var119 << 3, cast(var34, Float) + var96);
+            var var124: Int;
             var124 = var119 + 1;
             var43.setF64(var124 << 3, var100);
+            var var127: Int;
             var127 = var124 + 1;
             var43.setF64(var127 << 3, 0.0);
+            var var131: Int;
             var131 = var127 + 1;
             var43.setF64(var131 << 3, var92);
+            var var134: Int;
             var134 = var131 + 1;
             var43.setF64(var134 << 3, var96);
+            var var137: Int;
             var137 = var134 + 1;
             var43.setF64(var137 << 3, cast(var34, Float) + var100);
+            var var142: Int;
             var142 = var137 + 1;
             var43.setF64(var142 << 3, 0.0);
+            var var146: Int;
             var146 = var142 + 1;
             var43.setF64(var146 << 3, 0.0);
+            var var150: Int;
             var150 = var146 + 1;
             var43.setF64(var150 << 3, 0.0);
+            var var154: Int;
             var154 = var150 + 1;
             var43.setF64(var154 << 3, 0.0);
             var43.setF64(var154 + 1 << 3, 1.0);
@@ -4693,15 +4686,22 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             e.blendMode = h2d.BlendMode.Add;
             e.alpha = 0.1;
             e.set_visible(this.affects[79].length > 0);
+            var var176: Float;
             var176 = i / 4.0;
+            var distPixel: Int;
             if (var176 >= 0.0) {
                 distPixel = Std.int(var176);
             } else {
+                var var178: Int;
                 var178 = Std.int(var176);
                 distPixel = (var176 == var178 ? var178 : var178 - 1);
             }
+            var necromancyClones2: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
             necromancyClones2 = cast this.necromancyClones;
+            var var182: Int;
             var182 = i % 4;
+            var var188: Int;
+            var var190: Int;
             switch (var182) {
                 case 0, 1:
                 case 2, 3:
@@ -4803,26 +4803,18 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function initRockClones(): Void {
-        var var13: Null<Int>;
-        var e: HSprite;
-        var ePivot: SpritePivot;
-        var ePivot2: SpritePivot;
-        var offX: Int;
-        var offY: Int;
-        var colorMapShader: ColorMap;
-        var var86: Null<Float>;
-        var var44: Null<Float>;
-        var var97: Float;
-        var var101: Float;
-        var var105: Float;
         if (this.rockClones != null || this.spr == null) {
             return;
         }
+        var e: HSprite;
+        var offX: Int;
+        var offY: Int;
         var var55: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }> = ([] : Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>);
         var55[5] = null;
         this.rockClones = var55;
         var rockClonesLength: Int = this.rockClones.length;
         for (i in 0...rockClonesLength) {
+            var var13: Null<Int>;
             var13 = this.spr.frame;
             if (var13 == null) {
                 var13 = 0;
@@ -4831,6 +4823,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (null != null) {
                 null.addChild(e);
             }
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = 0.0;
             ePivot.centerFactorY = 0.0;
@@ -4839,6 +4832,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (null != null) {
                 e.smooth = null;
             }
+            var ePivot2: SpritePivot;
             ePivot2 = e.pivot;
             e.pivot.copyFrom(this.spr.pivot);
             offX = 0;
@@ -4846,6 +4840,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (i == 0) {
                 this._level.scroller.addChildAt(e, this.curLayer);
                 this._level.scroller.over(e);
+                var colorMapShader: ColorMap;
                 colorMapShader = (cast this.spr.getShader(ColorMap) : ColorMap);
                 if (colorMapShader != null) {
                     (cast e.addShader(colorMapShader) : ColorMap);
@@ -4860,7 +4855,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             } else {
                 this._level.scroller.addChildAt(e, this.curLayer);
                 this._level.scroller.under(e);
+                var var86: Null<Float>;
                 var86 = cast 1;
+                var var44: Null<Float>;
                 var44 = null;
                 if (var86 == null) {
                     var86 = 1.0;
@@ -4868,8 +4865,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 if (null == null) {
                     var44 = 1.0 - cast(var86, Float);
                 }
+                var var97: Float;
                 var97 = cast(var86, Float) * (cast 132) / 255.0;
+                var var101: Float;
                 var101 = cast(var86, Float) * (cast 133) / 255.0;
+                var var105: Float;
                 var105 = cast(var86, Float) * (cast 168) / 255.0;
                 e.set_colorMatrix(h3d.Matrix.L([cast(var44, Float) + var97, var101, var105, 0.0, var97, cast(var44, Float) + var101, var105, 0.0, var97, var101, cast(var44, Float) + var105, 0.0, 0.0, 0.0, 0.0, 1.0]));
                 e.alpha = 0.15;
@@ -4893,10 +4893,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function oilExplosion(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         var var23: Float = 0.6 * this.cd.baseFps;
+        var var9: Bool;
         if (cd2.fastCheck.exists(6291456)) {
             var9 = true;
         } else {
@@ -4914,6 +4913,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     if (get2 != null) {
                         get2.frames = var26;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(6291456, var26);
                         cd2.fastCheck.set(6291456, cdInst);
                         cd2.cdList.push(cdInst);
@@ -4988,8 +4988,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function colorBlink(c: Int, pow_: Null<Float> = 1.0, t: Null<Float> = 0.1): Void {
         var spr: HSprite;
-        var var18: (Void -> Float);
-        var var20: ((Float) -> Void);
         if (this.damageSprOverride != null) {
             spr = this.damageSprOverride;
         } else {
@@ -5004,12 +5002,14 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var blinkPow: Array<Null<Float>> = [pow_];
         var tw2: Tweenie = this.tw;
         var var17: (Void -> Dynamic) = () -> blinkPow[0];
+        var var18: (Void -> Float);
         if (var17 == null) {
             var18 = null;
         } else {
             var18 = () -> cast(var17(), Float);
         }
         var var19: ((Dynamic) -> Void) = (_setV) -> blinkPow[0] = _setV;
+        var var20: ((Float) -> Void);
         var20 = var19;
         var _tween: Tween = Tweenie.inlineL357(tw2, var18, var20, null, 0.0, cast(t, Float) * 1000.0);
         var tween: Tween = _tween;
@@ -5022,26 +5022,26 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function postUpdateIcons(): Void {
-        var var34: Float;
-        var var16: pr.Game;
-        var ftime2: Float;
-        var var38: Float;
-        var var45: Float;
-        var var47: pr.Game;
-        var ftime3: Float;
-        var var51: Float;
         var i: Int = 0;
         var var22: Int = 12 - (this.icons.length - 1) * 2;
         var w: Int = (var22 < 2 ? 2 : var22);
         for (e in this.icons) {
+            var var34: Float;
             var34 = this.get_headX() - (this.icons.length - 1) * w * 0.5 + i * w;
+            var var16: pr.Game;
             var16 = pr.Game.ME;
+            var ftime2: Float;
             ftime2 = var16.ftime;
+            var var38: Float;
             var38 = Math.cos(var16.ftime * 0.03);
             e.set_x(var34 + var38 * 2.0);
+            var var45: Float;
             var45 = this.get_headY() - 25.0;
+            var var47: pr.Game;
             var47 = pr.Game.ME;
+            var ftime3: Float;
             ftime3 = var47.ftime;
+            var var51: Float;
             var51 = Math.sin(var47.ftime * 0.1);
             e.set_y(var45 + var51 * 2.0);
             e.alpha = this.sprAlpha * this.invisibilityAlpha;
@@ -5051,43 +5051,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function postUpdate(): Void {
-        var lastMaxScaleX: Float;
-        var barScaleX: Float;
-        var lastMax2: HSpriteBE;
-        var var23: Float;
-        var lifeBar5: LifeBar;
-        var var163: Int;
-        var outline3: HSpriteBE;
-        var bg3: HSpriteBE;
-        var bar3: HSpriteBE;
-        var lastMax4: HSpriteBE;
-        var var202: Float;
-        var var203: Int;
-        var lifeBar6: LifeBar;
-        var var224: Int;
-        var outline4: HSpriteBE;
-        var bg4: HSpriteBE;
-        var bar4: HSpriteBE;
-        var lastMax5: HSpriteBE;
-        var var263: Float;
-        var var264: Int;
-        var var305: HSprite;
-        var var317: Float;
-        var var31: Bool;
-        var var336: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var354: Bool;
-        var var372: Bool;
-        var var377: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var397: Bool;
-        var var419: Bool;
-        var var424: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var444: Bool;
         if (this.spr != null) {
             this.spriteUpdate();
         }
@@ -5105,9 +5068,13 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var life2: Float = this.life;
             if (lifeBar3.lastV != life2) {
                 lifeBar3.lastPause = 12.0;
+                var lastMaxScaleX: Float;
                 lastMaxScaleX = lifeBar3.lastMax.scaleX;
+                var barScaleX: Float;
                 barScaleX = lifeBar3.bar.scaleX;
+                var lastMax2: HSpriteBE;
                 lastMax2 = lifeBar3.lastMax;
+                var var23: Float;
                 if (barScaleX < lastMaxScaleX) {
                     var23 = lastMaxScaleX;
                 } else {
@@ -5143,22 +5110,30 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var141++;
             }
             if (this.lifeBarAbove) {
+                var lifeBar5: LifeBar;
                 lifeBar5 = this.lifeBar;
+                var var163: Int;
                 var163 = Std.int(this.spr.y - this.hei - 10.0);
                 lifeBar5.y = var163;
+                var outline3: HSpriteBE;
                 outline3 = lifeBar5.outline;
                 outline3.x = lifeBar5.x;
                 outline3.y = lifeBar5.y;
+                var bg3: HSpriteBE;
                 bg3 = lifeBar5.bg;
                 bg3.x = lifeBar5.x + lifeBar5.padding;
                 bg3.y = lifeBar5.y + lifeBar5.padding;
+                var bar3: HSpriteBE;
                 bar3 = lifeBar5.bar;
                 bar3.x = lifeBar5.x + lifeBar5.padding;
                 bar3.y = lifeBar5.y + lifeBar5.padding;
+                var lastMax4: HSpriteBE;
                 lastMax4 = lifeBar5.lastMax;
                 lastMax4.x = lifeBar5.bar.x;
                 lastMax4.y = lifeBar5.bar.y;
+                var var202: Float;
                 var202 = (lifeBar5.wid - lifeBar5.padding * 2) / (lifeBar5.lines.length + 1);
+                var var203: Int;
                 var203 = 1;
                 for (var208 in lifeBar5.lines) {
                     var208.x = lifeBar5.x + lifeBar5.padding + var202 * var203;
@@ -5166,22 +5141,30 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     var203++;
                 }
             } else {
+                var lifeBar6: LifeBar;
                 lifeBar6 = this.lifeBar;
+                var var224: Int;
                 var224 = Std.int(this.spr.y + 2.0);
                 lifeBar6.y = var224;
+                var outline4: HSpriteBE;
                 outline4 = lifeBar6.outline;
                 outline4.x = lifeBar6.x;
                 outline4.y = lifeBar6.y;
+                var bg4: HSpriteBE;
                 bg4 = lifeBar6.bg;
                 bg4.x = lifeBar6.x + lifeBar6.padding;
                 bg4.y = lifeBar6.y + lifeBar6.padding;
+                var bar4: HSpriteBE;
                 bar4 = lifeBar6.bar;
                 bar4.x = lifeBar6.x + lifeBar6.padding;
                 bar4.y = lifeBar6.y + lifeBar6.padding;
+                var lastMax5: HSpriteBE;
                 lastMax5 = lifeBar6.lastMax;
                 lastMax5.x = lifeBar6.bar.x;
                 lastMax5.y = lifeBar6.bar.y;
+                var var263: Float;
                 var263 = (lifeBar6.wid - lifeBar6.padding * 2) / (lifeBar6.lines.length + 1);
+                var var264: Int;
                 var264 = 1;
                 for (var269 in lifeBar6.lines) {
                     var269.x = lifeBar6.x + lifeBar6.padding + var263 * var264;
@@ -5192,6 +5175,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.lifeBar.update(this.get_tmod());
         }
         if (this.spr != null) {
+            var var305: HSprite;
+            var var317: Float;
             if (this.affects[23].length > 0 && this.getHighestAffectDurationS(23) <= 0.5) {
                 var305 = this.spr;
                 var317 = var305.x + Std.random(2) * (Std.random(2) * 2 - 1);
@@ -5206,13 +5191,17 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
             }
         }
+        var var354: Bool;
         if (this.affects[48].length > 0) {
             var cd2: tool.Cooldown = this.cd;
             var var329: Float = 0.1 * this.cd.baseFps;
+            var var31: Bool;
             if (cd2.fastCheck.exists(211812352)) {
                 var31 = true;
             } else {
+                var var336: Float;
                 var336 = Math.ffloor(var329 * 1000.0) / 1000.0;
+                var get2: tool.Cooldown.CdInst;
                 get2 = cd2.fastCheck.get(211812352);
                 if (get2 != null && var336 < get2.frames && false) {
                 } else {
@@ -5226,6 +5215,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         if (get2 != null) {
                             get2.frames = var336;
                         } else {
+                            var cdInst: tool.Cooldown.CdInst;
                             cdInst = new tool.Cooldown.CdInst(211812352, var336);
                             cd2.fastCheck.set(211812352, cdInst);
                             cd2.cdList.push(cdInst);
@@ -5241,13 +5231,17 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (var354) {
             this._level.fx.invisibility(this);
         }
+        var var397: Bool;
         if (this.affects[28].length > 0) {
             var cd3: tool.Cooldown = this.cd;
             var var368: Float = 0.06 * this.cd.baseFps;
+            var var372: Bool;
             if (cd3.fastCheck.exists(213909504)) {
                 var372 = true;
             } else {
+                var var377: Float;
                 var377 = Math.ffloor(var368 * 1000.0) / 1000.0;
+                var get3: tool.Cooldown.CdInst;
                 get3 = cd3.fastCheck.get(213909504);
                 if (get3 != null && var377 < get3.frames && false) {
                 } else {
@@ -5261,6 +5255,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         if (get3 != null) {
                             get3.frames = var377;
                         } else {
+                            var cdInst2: tool.Cooldown.CdInst;
                             cdInst2 = new tool.Cooldown.CdInst(213909504, var377);
                             cd3.fastCheck.set(213909504, cdInst2);
                             cd3.cdList.push(cdInst2);
@@ -5276,13 +5271,17 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (var397) {
             this.globalShieldFx();
         }
+        var var444: Bool;
         if (this.affects[79].length > 0) {
             var cd4: tool.Cooldown = this.cd;
             var var415: Float = (0.3 + Math.random() * 0.3) * this.cd.baseFps;
+            var var419: Bool;
             if (cd4.fastCheck.exists(216006656)) {
                 var419 = true;
             } else {
+                var var424: Float;
                 var424 = Math.ffloor(var415 * 1000.0) / 1000.0;
+                var get4: tool.Cooldown.CdInst;
                 get4 = cd4.fastCheck.get(216006656);
                 if (get4 != null && var424 < get4.frames && false) {
                 } else {
@@ -5296,6 +5295,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         if (get4 != null) {
                             get4.frames = var424;
                         } else {
+                            var cdInst3: tool.Cooldown.CdInst;
                             cdInst3 = new tool.Cooldown.CdInst(216006656, var424);
                             cd4.fastCheck.set(216006656, cdInst3);
                             cd4.cdList.push(cdInst3);
@@ -5654,50 +5654,22 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function beforeRender(): Void {
-        var length2: Int;
-        var c: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; };
-        var cE: HSprite;
-        var sprGroupName: String;
-        var sprFrame: Int;
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var72: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var75: LibGroup;
-        var var78: FrameData;
-        var cE2: HSprite;
-        var sprScaleX2: Float;
-        var sprScaleX: Float;
-        var cE3: HSprite;
-        var sprScaleY: Float;
-        var sprScaleY2: Float;
-        var cE4: HSprite;
-        var cE5: HSprite;
-        var sprY: Float;
-        var spr2: HSprite;
-        var frameData2: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var41: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var cE6: HSprite;
-        var cE7: HSprite;
         if (this.spr != null && this.spriteClones != null) {
             var var4: Int = 0;
             var spriteClones2: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }> = cast this.spriteClones;
             while (var4 < spriteClones2.length) {
+                var length2: Int;
                 length2 = spriteClones2.length;
+                var c: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; };
                 c = spriteClones2[var4];
                 var4++;
                 if (!c.notActualClone) {
                     c.e.pivot.copyFrom(this.spr.pivot);
+                    var cE: HSprite;
                     cE = c.e;
+                    var sprGroupName: String;
                     sprGroupName = this.spr.groupName;
+                    var sprFrame: Int;
                     sprFrame = this.spr.frame;
                     if (null != null) {
                         if (null.pages == null || null.pages.length == 0) {
@@ -5716,6 +5688,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             cE.lib.addChild(cE);
                         }
                         if (cE.pivot.isUndefined) {
+                            var pivot2: SpritePivot;
                             pivot2 = cE.pivot;
                             pivot2.centerFactorX = cE.lib.defaultCenterX;
                             pivot2.centerFactorY = cE.lib.defaultCenterY;
@@ -5727,21 +5700,28 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         cE.groupName = sprGroupName;
                     }
                     if (!cE.destroyed && cE.lib != null && cE.groupName != null) {
+                        var lib3: SpriteLib;
                         lib3 = cE.lib;
+                        var groupName2: String;
                         groupName2 = cE.groupName;
+                        var var72: LibGroup;
                         if (groupName2 == null) {
                             var72 = lib3.currentGroup;
                         } else {
                             var72 = lib3.groups.get(groupName2);
                         }
                         cE.group = var72;
+                        var lib2: SpriteLib;
                         lib2 = cE.lib;
+                        var groupName3: String;
                         groupName3 = cE.groupName;
+                        var var75: LibGroup;
                         if (groupName3 == null) {
                             var75 = lib2.currentGroup;
                         } else {
                             var75 = lib2.groups.get(groupName3);
                         }
+                        var var78: FrameData;
                         if (var75 == null) {
                             var78 = null;
                         } else {
@@ -5765,30 +5745,46 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         cE.setEmptyTexture();
                     }
                 }
+                var cE2: HSprite;
                 cE2 = c.e;
+                var sprScaleX2: Float;
                 sprScaleX2 = this.spr.scaleX;
+                var sprScaleX: Float;
                 sprScaleX = this.spr.scaleX;
                 cE2.posChanged = true;
                 cE2.scaleX = (sprScaleX2 > 0.0 ? 1 : (sprScaleX2 < 0.0 ? -1 : 0)) * ((sprScaleX < 0.0 ? -sprScaleX : sprScaleX) + c.scaleBonus);
+                var cE3: HSprite;
                 cE3 = c.e;
+                var sprScaleY: Float;
                 sprScaleY = this.spr.scaleY;
+                var sprScaleY2: Float;
                 sprScaleY2 = this.spr.scaleY;
                 cE3.posChanged = true;
                 cE3.scaleY = (sprScaleY > 0.0 ? 1 : (sprScaleY < 0.0 ? -1 : 0)) * ((sprScaleY2 < 0.0 ? -sprScaleY2 : sprScaleY2) + c.scaleBonus);
                 if (c.followHead) {
+                    var cE4: HSprite;
                     cE4 = c.e;
                     cE4.posChanged = true;
                     cE4.x = this.spr.x + c.offX;
+                    var cE5: HSprite;
                     cE5 = c.e;
+                    var sprY: Float;
                     sprY = this.spr.y;
+                    var spr2: HSprite;
                     spr2 = this.spr;
+                    var var41: h2d.col.IPoint;
                     if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
+                        var frameData2: FrameData;
                         frameData2 = spr2.frameData;
                         spr2.rawTile.setPosition(frameData2.x, frameData2.y);
                         spr2.rawTile.setSize(frameData2.wid, frameData2.hei);
+                        var realX2: Float;
                         realX2 = frameData2.realX;
+                        var realY2: Float;
                         realY2 = frameData2.realY;
+                        var realWid2: Float;
                         realWid2 = frameData2.realWid;
+                        var realHei2: Float;
                         realHei2 = frameData2.realHei;
                         var41 = new h2d.col.IPoint();
                         if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
@@ -5801,7 +5797,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             }
                         }
                     } else {
+                        var rawTileWidth: Float;
                         rawTileWidth = spr2.rawTile.width;
+                        var rawTileHeight: Float;
                         rawTileHeight = spr2.rawTile.height;
                         var41 = new h2d.col.IPoint();
                         if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
@@ -5819,9 +5817,11 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     cE5.posChanged = true;
                     cE5.y = sprY - spr2.rawTile.height + c.offY;
                 } else {
+                    var cE6: HSprite;
                     cE6 = c.e;
                     cE6.posChanged = true;
                     cE6.x = this.spr.x + c.offX;
+                    var cE7: HSprite;
                     cE7 = c.e;
                     cE7.posChanged = true;
                     cE7.y = this.spr.y + c.offY;
@@ -5831,10 +5831,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function preUpdate(): Void {
-        var i: Int;
-        var x: Int;
-        var var20: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
-        var t2: Float;
         var currentTmod: Float = this.get_tmod();
         this.cd.update(currentTmod);
         this.delayer.update(currentTmod);
@@ -5843,12 +5839,16 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (!this.permanentAffects) {
             var var10: Int = 0;
             while (var10 < Entity.maxAffects) {
+                var i: Int;
                 i = var10;
                 var10++;
+                var x: Int;
                 x = 0;
                 while (x < this.affects[i].length) {
+                    var var20: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
                     var20 = this.affects[i][x];
                     var20.t -= currentTmod;
+                    var t2: Float;
                     t2 = this.affects[i][x].t;
                     if (t2 <= 0.0) {
                         this.removeAffects(this.affects[i][x]);
@@ -5894,8 +5894,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function onFatalFallStart(delay: Float = 1.0): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         var var20: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(264241152);
@@ -5911,6 +5909,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 if (get2 != null) {
                     get2.frames = var20;
                 } else {
+                    var cdInst: tool.Cooldown.CdInst;
                     cdInst = new tool.Cooldown.CdInst(264241152, var20);
                     cd2.fastCheck.set(264241152, cdInst);
                     cd2.cdList.push(cdInst);
@@ -5932,6 +5931,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 if (get3 != null) {
                     get3.frames = var41;
                 } else {
+                    var cdInst2: tool.Cooldown.CdInst;
                     cdInst2 = new tool.Cooldown.CdInst(266338304, var41);
                     cd3.fastCheck.set(266338304, cdInst2);
                     cd3.cdList.push(cdInst2);
@@ -5944,19 +5944,19 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function safeTpTo(targetCX: Int, targetCY: Int, targetXR: Float, targetYR: Float, ignoreColl: Bool): Bool {
-        var var19: LevelMap;
-        var caseCoordX: Int;
-        var caseCoordY: Int;
         var line: Array<{ var x: Int; var y: Int; }> = Bresenham.getFatLine(this.cx, this.cy, targetCX, targetCY, true);
         var lastCoordOk: { var x: Int; var y: Int; } = { x: this.cx, y: this.cy };
         var success: Bool = true;
         for (caseCoord in line) {
+            var var19: LevelMap;
             if (this._level == null) {
                 var19 = null;
             } else {
                 var19 = this._level.map;
             }
+            var caseCoordX: Int;
             caseCoordX = caseCoord.x;
+            var caseCoordY: Int;
             caseCoordY = caseCoord.y;
             if (caseCoordX < 0 || caseCoordX >= var19.wid || caseCoordY < 0 || caseCoordY >= var19.hei || var19.collisions[caseCoordX + caseCoordY * var19.wid] & 1 != 0) {
                 if (!ignoreColl) {
@@ -6139,22 +6139,22 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function _isOnScreen(): Bool {
-        var viewport2: Viewport;
-        var onScreenPadding2: Int;
-        var var21: Float;
-        var var22: Float;
-        var var37: Float;
-        var var39: Float;
         if (pr.Game.ME.curLevel == this._level) {
+            var viewport2: Viewport;
+            var onScreenPadding2: Int;
+            var var22: Float;
             if (this._level.viewport != null) {
                 viewport2 = this._level.viewport;
                 onScreenPadding2 = this.onScreenPadding;
+                var var21: Float;
                 var21 = (this.cx + this.xr) * 24.0 - viewport2.x;
                 var22 = (var21 < 0.0 ? -var21 : var21);
             } else {
                 return false;
             }
+            var var39: Float;
             if ((viewport2.wid >> 1) + onScreenPadding2 >= var22) {
+                var var37: Float;
                 var37 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport2.y;
                 var39 = (var37 < 0.0 ? -var37 : var37);
             } else {
@@ -6205,34 +6205,18 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function getAdjustedWeightFactor(against: Entity): Float {
         var var2: Int;
-        var var24: Float;
-        var var32: Float;
-        var var9: Bool;
-        var var36: Int;
-        var var52: Float;
-        var var56: Float;
-        var pf: Platform;
-        var var66: Float;
-        var var11: Bool;
-        var var70: Int;
-        var var86: Float;
-        var var90: Float;
-        var pf2: Platform;
-        var var100: Float;
-        var var12: Bool;
-        var var105: Int;
-        var var121: Float;
-        var var129: Float;
-        var var13: Bool;
         if (against == null) {
             var2 = this.dir;
         } else {
             var2 = ((against.cx + against.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
         }
+        var var9: Bool;
         if (var2 == -1) {
+            var var24: Float;
             if (against.get_pf() == null) {
                 var24 = 0.0;
             } else {
+                var var32: Float;
                 var32 = against.cx + against.xr - against.get_pf().left;
                 var24 = (var32 < 0.0 ? -var32 : var32);
             }
@@ -6243,17 +6227,23 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (var9) {
             return 0.2;
         }
+        var var36: Int;
         if (against == null) {
             var36 = this.dir;
         } else {
             var36 = ((against.cx + against.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
         }
+        var var11: Bool;
         if (var36 == -1) {
+            var var52: Float;
             if (against.get_pf() == null) {
                 var52 = 0.0;
             } else {
+                var var56: Float;
                 var56 = against.cx + against.xr;
+                var pf: Platform;
                 pf = against.get_pf();
+                var var66: Float;
                 var66 = var56 - (pf.left + pf.wid - 1 + 1);
                 var52 = (var66 < 0.0 ? -var66 : var66);
             }
@@ -6264,17 +6254,23 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (var11) {
             return 50.0;
         }
+        var var70: Int;
         if (against == null) {
             var70 = this.dir;
         } else {
             var70 = ((against.cx + against.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
         }
+        var var12: Bool;
         if (var70 == 1) {
+            var var86: Float;
             if (against.get_pf() == null) {
                 var86 = 0.0;
             } else {
+                var var90: Float;
                 var90 = against.cx + against.xr;
+                var pf2: Platform;
                 pf2 = against.get_pf();
+                var var100: Float;
                 var100 = var90 - (pf2.left + pf2.wid - 1 + 1);
                 var86 = (var100 < 0.0 ? -var100 : var100);
             }
@@ -6285,15 +6281,19 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (var12) {
             return 0.2;
         }
+        var var105: Int;
         if (against == null) {
             var105 = this.dir;
         } else {
             var105 = ((against.cx + against.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
         }
+        var var13: Bool;
         if (var105 == 1) {
+            var var121: Float;
             if (against.get_pf() == null) {
                 var121 = 0.0;
             } else {
+                var var129: Float;
                 var129 = against.cx + against.xr - against.get_pf().left;
                 var121 = (var129 < 0.0 ? -var129 : var129);
             }
@@ -6306,127 +6306,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function updateDeployedBuffs(): Void {
         var var80: Bool;
-        var var108: en.Hero;
-        var var14: Float;
-        var var109: Float;
-        var var116: Float;
-        var var129: Float;
-        var var22: Bool;
-        var var137: en.Hero;
-        var var28: Bool;
-        var var27: LevelMap;
-        var var142: Int;
-        var var143: Int;
-        var var167: Bool;
-        var var176: Int;
-        var var189: Int;
-        var var198: Int;
-        var var211: Int;
-        var var212: Int;
-        var var38: Int;
-        var var39: Int;
-        var var40: Int;
-        var var214: LevelMap;
-        var var31: LevelMap;
-        var var46: Bool;
-        var var300: LevelMap;
-        var var302: Int;
-        var var305: Int;
-        var var48: Bool;
-        var var49: SpotFlags;
-        var var313: Int;
-        var var319: LevelMap;
-        var var44: LevelMap;
-        var var50: Bool;
-        var var410: LevelMap;
-        var var412: Int;
-        var var415: Int;
-        var var51: Bool;
-        var var420: SpotFlags;
-        var var424: Int;
-        var var429: Bool;
-        var var432: Int;
-        var var433: Int;
-        var var435: Int;
-        var var437: Int;
-        var var438: Bool;
-        var var439: Int;
-        var var440: Int;
-        var var441: Int;
-        var var442: Int;
-        var var444: Int;
-        var var448: Int;
-        var var55: Int;
-        var var56: Int;
-        var var449: Bool;
-        var var58: Int;
-        var var452: LevelMap;
-        var var472: Array<Int>;
-        var var473: Int;
-        var var475: Int;
-        var var477: Int;
-        var var485: LevelMap;
-        var var491: Array<Int>;
-        var var492: Int;
-        var var494: Int;
-        var var496: Int;
-        var var64: Bool;
-        var var539: LevelMap;
-        var var541: Int;
-        var var542: Int;
-        var var544: Int;
-        var var66: Bool;
-        var var547: Array<SpotFlags>;
-        var var549: SpotFlags;
-        var var553: Int;
-        var var559: Int;
-        var var565: Int;
-        var var568: LevelMap;
-        var var591: Array<Int>;
-        var var592: Int;
-        var var594: Int;
-        var var596: Int;
-        var var604: LevelMap;
-        var var610: Array<Int>;
-        var var611: Int;
-        var var613: Int;
-        var var615: Int;
-        var var659: Bool;
-        var var661: LevelMap;
-        var var663: Int;
-        var var664: Int;
-        var var666: Int;
-        var var669: Bool;
-        var var670: Array<SpotFlags>;
-        var var672: SpotFlags;
-        var var676: Int;
-        var var682: Int;
-        var var686: Int;
-        var var687: Int;
-        var var688: Int;
-        var var689: Int;
-        var var67: ((Int, Int) -> Bool);
-        var var693: Int;
-        var var694: Int;
-        var var696: Int;
-        var var698: Int;
-        var var699: Bool;
-        var var700: Int;
-        var var701: Int;
-        var var702: Int;
-        var var703: Int;
-        var var707: Int;
-        var var711: Int;
-        var var712: Int;
-        var var713: Int;
-        var var714: Bool;
-        var var717: Int;
-        var var719: Bool;
-        var var721: Int;
-        var var727: Int;
-        var var729: Bool;
-        var var731: Int;
-        var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         if (this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
             var80 = !(gameHero.life > 0 && !gameHero.destroyed);
@@ -6437,6 +6316,126 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             return;
         }
         if (this._level.game.hero.inventory.hasItem("P_DeployedDmg")) {
+            var var108: en.Hero;
+            var var14: Float;
+            var var109: Float;
+            var var116: Float;
+            var var129: Float;
+            var var22: Bool;
+            var var137: en.Hero;
+            var var28: Bool;
+            var var27: LevelMap;
+            var var142: Int;
+            var var143: Int;
+            var var167: Bool;
+            var var176: Int;
+            var var189: Int;
+            var var198: Int;
+            var var211: Int;
+            var var212: Int;
+            var var38: Int;
+            var var39: Int;
+            var var40: Int;
+            var var214: LevelMap;
+            var var31: LevelMap;
+            var var46: Bool;
+            var var300: LevelMap;
+            var var302: Int;
+            var var305: Int;
+            var var48: Bool;
+            var var49: SpotFlags;
+            var var313: Int;
+            var var319: LevelMap;
+            var var44: LevelMap;
+            var var50: Bool;
+            var var410: LevelMap;
+            var var412: Int;
+            var var415: Int;
+            var var51: Bool;
+            var var420: SpotFlags;
+            var var424: Int;
+            var var429: Bool;
+            var var432: Int;
+            var var433: Int;
+            var var435: Int;
+            var var437: Int;
+            var var438: Bool;
+            var var439: Int;
+            var var440: Int;
+            var var441: Int;
+            var var442: Int;
+            var var444: Int;
+            var var448: Int;
+            var var55: Int;
+            var var56: Int;
+            var var449: Bool;
+            var var58: Int;
+            var var452: LevelMap;
+            var var472: Array<Int>;
+            var var473: Int;
+            var var475: Int;
+            var var477: Int;
+            var var485: LevelMap;
+            var var491: Array<Int>;
+            var var492: Int;
+            var var494: Int;
+            var var496: Int;
+            var var64: Bool;
+            var var539: LevelMap;
+            var var541: Int;
+            var var542: Int;
+            var var544: Int;
+            var var66: Bool;
+            var var547: Array<SpotFlags>;
+            var var549: SpotFlags;
+            var var553: Int;
+            var var559: Int;
+            var var565: Int;
+            var var568: LevelMap;
+            var var591: Array<Int>;
+            var var592: Int;
+            var var594: Int;
+            var var596: Int;
+            var var604: LevelMap;
+            var var610: Array<Int>;
+            var var611: Int;
+            var var613: Int;
+            var var615: Int;
+            var var659: Bool;
+            var var661: LevelMap;
+            var var663: Int;
+            var var664: Int;
+            var var666: Int;
+            var var669: Bool;
+            var var670: Array<SpotFlags>;
+            var var672: SpotFlags;
+            var var676: Int;
+            var var682: Int;
+            var var686: Int;
+            var var687: Int;
+            var var688: Int;
+            var var689: Int;
+            var var67: ((Int, Int) -> Bool);
+            var var693: Int;
+            var var694: Int;
+            var var696: Int;
+            var var698: Int;
+            var var699: Bool;
+            var var700: Int;
+            var var701: Int;
+            var var702: Int;
+            var var703: Int;
+            var var707: Int;
+            var var711: Int;
+            var var712: Int;
+            var var713: Int;
+            var var714: Bool;
+            var var717: Int;
+            var var719: Bool;
+            var var721: Int;
+            var var727: Int;
+            var var729: Bool;
+            var var731: Int;
             if (this.affects[36].length > 0) {
                 if (this.affects[37].length > 0) {
                     if (this.affects[36].length <= 0) {
@@ -7545,6 +7544,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
             }
             if (var167) {
+                var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
                 inf = Data.item.byId.get("P_DeployedDmg");
                 this._level.game.hero.setAffectS(58, cast(inf.props.duration, Float));
             }
@@ -7562,17 +7562,15 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
     public function slopeCollisionHandling(dir: Int, mval: Float): Void {
         var var3: LevelMap;
-        var var9: LevelMap;
-        var var55: Bool;
-        var var80: LevelMap;
-        var var84: LevelMap;
         if (this._level == null) {
             var3 = null;
         } else {
             var3 = this._level.map;
         }
         var vDir: Int = dir * (var3.collisions[this.cx + this.cy * var3.wid] & 1024 != 0 ? 1 : -1);
+        var var55: Bool;
         if (vDir == 1 && (this.xr < 0.0 || this.xr > 1.0)) {
+            var var9: LevelMap;
             if (this._level == null) {
                 var9 = null;
             } else {
@@ -7608,12 +7606,14 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             newCx += dir;
             newXr -= dir;
         }
+        var var80: LevelMap;
         if (this._level == null) {
             var80 = null;
         } else {
             var80 = this._level.map;
         }
         this.yr = var80.getGroundYr(newCx, this.cy, newXr);
+        var var84: LevelMap;
         if (this._level == null) {
             var84 = null;
         } else {
@@ -7633,318 +7633,27 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function updatePositionXY(): Void {
-        var var8: LevelMap;
-        var var61: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var11: Bool;
-        var var77: LevelMap;
-        var var81: Int;
-        var cy3: Int;
-        var var19: Bool;
-        var var155: Bool;
-        var var160: LevelMap;
-        var var164: Int;
-        var cy4: Int;
-        var var182: Bool;
-        var var184: LevelMap;
-        var var202: Bool;
-        var var206: Bool;
-        var mval: Float;
-        var var794: LevelMap;
-        var var798: LevelMap;
-        var var800: Int;
-        var var801: Int;
-        var var818: Bool;
-        var var822: LevelMap;
-        var var824: Int;
-        var var825: Int;
-        var var826: Int;
-        var var827: Int;
-        var var853: Array<Int>;
-        var var854: Int;
-        var var856: Int;
-        var var858: Int;
-        var var902: Bool;
-        var var904: Bool;
-        var var909: LevelMap;
-        var var911: Int;
-        var var912: Int;
-        var var913: Int;
-        var var914: Int;
-        var var931: Bool;
-        var var933: LevelMap;
-        var var935: Array<Int>;
-        var var936: Int;
-        var var937: Int;
-        var var952: Bool;
-        var var955: CollisionMode;
-        var var957: Bool;
-        var var962: Int;
-        var var963: Int;
-        var var968: Int;
-        var var969: Int;
-        var var221: LevelMap;
-        var wid2: Int;
-        var var244: Int;
-        var wid3: Int;
-        var var261: Bool;
-        var wid4: Int;
-        var var280: Bool;
-        var var281: Bool;
-        var var284: LevelMap;
-        var wid5: Int;
-        var var306: Bool;
-        var var312: Bool;
-        var var315: LevelMap;
-        var var319: LevelMap;
-        var cx5: Int;
-        var cy7: Int;
-        var wid6: Int;
-        var var28: Bool;
-        var var342: LevelMap;
-        var dir2: Int;
-        var var346: Int;
-        var cy8: Int;
-        var wid7: Int;
-        var var368: Bool;
-        var wid8: Int;
-        var var386: Int;
-        var wid9: Int;
-        var var403: Bool;
-        var wid10: Int;
-        var var29: Bool;
-        var var422: Bool;
-        var var427: LevelMap;
-        var dir3: Int;
-        var var431: Int;
-        var cy9: Int;
-        var wid11: Int;
-        var var449: Bool;
-        var var451: LevelMap;
-        var cy10: Int;
-        var var457: Int;
-        var wid12: Int;
-        var var469: Bool;
-        var var473: LevelMap;
-        var cx6: Int;
-        var var477: Int;
-        var cy11: Int;
-        var var480: Int;
-        var wid13: Int;
-        var var497: Bool;
-        var var498: Bool;
-        var var507: LevelMap;
-        var wid14: Int;
-        var var530: Int;
-        var wid15: Int;
-        var var547: Bool;
-        var wid16: Int;
-        var var566: Bool;
-        var var568: Bool;
-        var var571: LevelMap;
-        var wid17: Int;
-        var var593: Bool;
-        var var599: Bool;
-        var var602: LevelMap;
-        var var606: LevelMap;
-        var cx9: Int;
-        var cy14: Int;
-        var wid18: Int;
-        var var626: Bool;
-        var var630: LevelMap;
-        var dir4: Int;
-        var var634: Int;
-        var cy15: Int;
-        var wid19: Int;
-        var var656: Bool;
-        var wid20: Int;
-        var var674: Int;
-        var wid21: Int;
-        var var691: Bool;
-        var wid22: Int;
-        var var32: Bool;
-        var var710: Bool;
-        var var715: LevelMap;
-        var dir5: Int;
-        var var719: Int;
-        var cy16: Int;
-        var wid23: Int;
-        var var737: Bool;
-        var var739: LevelMap;
-        var cy17: Int;
-        var var745: Int;
-        var wid24: Int;
-        var var757: Bool;
-        var var761: LevelMap;
-        var cx10: Int;
-        var var765: Int;
-        var cy18: Int;
-        var var768: Int;
-        var wid25: Int;
-        var var785: Bool;
-        var var786: Bool;
-        var var975: Float;
-        var var983: Float;
-        var var988: LevelMap;
-        var var26: Float;
-        var var1009: Float;
-        var var1011: Bool;
-        var var1014: LevelMap;
-        var var14: LevelMap;
-        var cx12: Int;
-        var cy19: Int;
-        var var1057: Bool;
-        var var1082: LevelMap;
-        var cx13: Int;
-        var var1087: Int;
-        var var1106: LevelMap;
-        var cx14: Int;
-        var cy20: Int;
-        var var1127: Bool;
-        var var1131: Bool;
-        var var1155: LevelMap;
-        var var1158: LevelMap;
-        var cx15: Int;
-        var var1163: Int;
-        var yr2: Float;
-        var var1183: LevelMap;
-        var var1215: Bool;
-        var var1195: LevelMap;
-        var var1197: Int;
-        var var1198: Int;
-        var var43: Float;
-        var var1232: LevelMap;
-        var var1254: Bool;
-        var var1256: LevelMap;
-        var var1315: Bool;
-        var var1317: Bool;
-        var var1322: LevelMap;
-        var grYr1: Float;
-        var var45: Float;
-        var var1808: LevelMap;
-        var var1810: Int;
-        var var1811: Int;
-        var var1813: Int;
-        var var1830: Bool;
-        var var1832: LevelMap;
-        var var1834: Int;
-        var var1835: Int;
-        var var1840: Float;
-        var var52: Float;
-        var var1845: Int;
-        var var1846: Int;
-        var var1852: Int;
-        var var1853: Int;
-        var var1756: LevelMap;
-        var cx30: Int;
-        var cy34: Int;
-        var var1761: Int;
-        var wid44: Int;
-        var var1778: Bool;
-        var var1780: LevelMap;
-        var cy35: Int;
-        var var1786: Int;
-        var wid45: Int;
-        var var1789: Int;
-        var var1792: Bool;
-        var fastSpots2: Array<SpotFlags>;
-        var var50: SpotFlags;
-        var var1798: Int;
-        var var1804: Bool;
-        var var1332: LevelMap;
-        var wid26: Int;
-        var var1354: Bool;
-        var var1356: LevelMap;
-        var wid27: Int;
-        var var1379: Int;
-        var wid28: Int;
-        var var1396: Bool;
-        var wid29: Int;
-        var var1415: Bool;
-        var var1419: Bool;
-        var var1426: LevelMap;
-        var wid30: Int;
-        var var1448: Bool;
-        var var1450: LevelMap;
-        var wid31: Int;
-        var var1473: Int;
-        var wid32: Int;
-        var var1490: Bool;
-        var wid33: Int;
-        var var1509: Bool;
-        var var1513: Bool;
-        var var1519: LevelMap;
-        var wid34: Int;
-        var var1541: Bool;
-        var var1543: LevelMap;
-        var cx23: Int;
-        var cy26: Int;
-        var wid35: Int;
-        var var1563: Bool;
-        var var1565: LevelMap;
-        var wid36: Int;
-        var var1585: Bool;
-        var var1587: LevelMap;
-        var cx25: Int;
-        var cy28: Int;
-        var wid37: Int;
-        var var1607: Bool;
-        var var1609: LevelMap;
-        var cx26: Int;
-        var cy29: Int;
-        var var1614: Int;
-        var wid38: Int;
-        var var47: Bool;
-        var var1631: Bool;
-        var var1635: LevelMap;
-        var wid39: Int;
-        var var1657: Bool;
-        var var1661: LevelMap;
-        var cx28: Int;
-        var cy31: Int;
-        var var1666: Int;
-        var wid40: Int;
-        var var1684: Int;
-        var wid41: Int;
-        var var1701: Bool;
-        var wid42: Int;
-        var var48: Bool;
-        var var1720: Bool;
-        var var1724: LevelMap;
-        var wid43: Int;
-        var var1746: Bool;
-        var var1858: LevelMap;
-        var var1874: LevelMap;
-        var cx31: Int;
-        var var1879: Int;
-        var var1933: Bool;
-        var var1935: Bool;
-        var var1940: LevelMap;
-        var var1962: Bool;
-        var var1964: LevelMap;
-        var var1986: Bool;
-        var var1988: LevelMap;
-        var var2009: Bool;
-        var var2011: LevelMap;
-        var var2032: Bool;
-        var var2047: Float;
         var accu: Float = this.dx + this.bdx;
         var mdir: Int = (accu > 0.0 ? 1 : -1);
         accu *= mdir;
+        var var11: Bool;
         if (this._level != null) {
+            var var8: LevelMap;
             if (this._level == null) {
                 var8 = null;
             } else {
                 var8 = this._level.map;
             }
             if (var8 != null && !this.ignoreSlopes) {
+                var var61: LevelMap;
                 if (this._level == null) {
                     var61 = null;
                 } else {
                     var61 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var cy2: Int;
                 cy2 = this.cy;
                 var11 = cx2 >= 0 && cx2 < var61.wid && cy2 >= 0 && cy2 < var61.hei && var61.collisions[cx2 + cy2 * var61.wid] & 512 != 0;
             } else {
@@ -7953,17 +7662,23 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var11 = false;
         }
+        var var202: Bool;
         if (var11) {
+            var var155: Bool;
             if (this.yr == 1.0) {
+                var var77: LevelMap;
                 if (this._level == null) {
                     var77 = null;
                 } else {
                     var77 = this._level.map;
                 }
+                var var81: Int;
                 var81 = this.cx + this.dir;
+                var cy3: Int;
                 cy3 = this.cy;
                 if (var81 >= 0 && var81 < var77.wid && cy3 >= 0 && cy3 < var77.hei) {
                     if (var81 < 0 || var81 >= var77.wid || cy3 < 0 || cy3 >= var77.hei || var77.collisions[var81 + cy3 * var77.wid] & 225 == 1) {
+                        var var19: Bool;
                         if (var81 >= 0 && var81 < var77.wid && cy3 >= 0 && cy3 < var77.hei) {
                             if (var77.collisions[var81 + cy3 * var77.wid] & 8 != 0) {
                                 if (var81 < 0 || var81 >= var77.wid || cy3 + 1 < 0 || cy3 + 1 >= var77.hei || var77.collisions[var81 + (cy3 + 1) * var77.wid] & 1 != 0) {
@@ -7987,19 +7702,24 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             } else {
                 var155 = true;
             }
+            var var182: Bool;
             if (!var155) {
+                var var160: LevelMap;
                 if (this._level == null) {
                     var160 = null;
                 } else {
                     var160 = this._level.map;
                 }
+                var var164: Int;
                 var164 = this.cx + this.dir;
+                var cy4: Int;
                 cy4 = this.cy;
                 var182 = var164 >= 0 && var164 < var160.wid && cy4 >= 0 && cy4 < var160.hei && var160.collisions[var164 + cy4 * var160.wid] & 32 != 0;
             } else {
                 var182 = true;
             }
             if (!var182) {
+                var var184: LevelMap;
                 if (this._level == null) {
                     var184 = null;
                 } else {
@@ -8012,6 +7732,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var202 = false;
         }
+        var var206: Bool;
         if (var202) {
             var var205: Int = Type.enumIndex(this.collisionMode);
             var206 = switch (var205) {
@@ -8024,6 +7745,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (var206 && !this.ignoreSlopes && this.ignoreGround == null) {
             accu *= 0.8;
         }
+        var mval: Float;
         while (accu > 0.0) {
             if (accu >= this.maxStep) {
                 mval = this.maxStep;
@@ -8034,6 +7756,39 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             accu -= mval;
             var collisionMode2: CollisionMode = this.collisionMode;
             var var217: Int = Type.enumIndex(this.collisionMode);
+            var var794: LevelMap;
+            var var798: LevelMap;
+            var var800: Int;
+            var var801: Int;
+            var var818: Bool;
+            var var822: LevelMap;
+            var var824: Int;
+            var var825: Int;
+            var var826: Int;
+            var var827: Int;
+            var var853: Array<Int>;
+            var var854: Int;
+            var var856: Int;
+            var var858: Int;
+            var var902: Bool;
+            var var904: Bool;
+            var var909: LevelMap;
+            var var911: Int;
+            var var912: Int;
+            var var913: Int;
+            var var914: Int;
+            var var931: Bool;
+            var var933: LevelMap;
+            var var935: Array<Int>;
+            var var936: Int;
+            var var937: Int;
+            var var952: Bool;
+            var var955: CollisionMode;
+            var var957: Bool;
+            var var962: Int;
+            var var963: Int;
+            var var968: Int;
+            var var969: Int;
             switch (var217) {
                 case 0, 1, 3, 4, 5, 6:
                 case 2, 7:
@@ -8291,7 +8046,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     this.onStep();
                     continue;
             }
+            var var281: Bool;
             if (this.xr < 0.45) {
+                var var221: LevelMap;
                 if (this._level == null) {
                     var221 = null;
                 } else {
@@ -8300,11 +8057,16 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var cx3: Int = this.cx;
                 var var225: Int = this.cx - 1;
                 var cy5: Int = this.cy;
+                var var280: Bool;
                 if (var225 >= 0 && var225 < var221.wid && cy5 >= 0 && cy5 < var221.hei) {
+                    var wid2: Int;
                     wid2 = var221.wid;
                     if (var221.collisions[var225 + cy5 * var221.wid] & 8 != 0) {
+                        var var244: Int;
                         var244 = cy5 + 1;
+                        var var261: Bool;
                         if (var225 >= 0 && var225 < var221.wid && cy5 + 1 >= 0 && cy5 + 1 < var221.hei) {
+                            var wid3: Int;
                             wid3 = var221.wid;
                             var261 = var221.collisions[var225 + var244 * var221.wid] & 1 != 0;
                         } else {
@@ -8312,6 +8074,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         }
                         if (var261) {
                             if (var225 >= 0 && var225 < var221.wid && cy5 - 1 >= 0 && cy5 - 1 < var221.hei) {
+                                var wid4: Int;
                                 wid4 = var221.wid;
                                 var280 = var221.collisions[var225 + (cy5 - 1) * var221.wid] & 512 != 0;
                             } else {
@@ -8330,7 +8093,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             } else {
                 var281 = false;
             }
+            var var312: Bool;
             if (var281) {
+                var var284: LevelMap;
                 if (this._level == null) {
                     var284 = null;
                 } else {
@@ -8339,7 +8104,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var cx4: Int = this.cx;
                 var var288: Int = this.cx - 1;
                 var cy6: Int = this.cy;
+                var var306: Bool;
                 if (var288 >= 0 && var288 < var284.wid && cy6 >= 0 && cy6 < var284.hei) {
+                    var wid5: Int;
                     wid5 = var284.wid;
                     var306 = var284.collisions[var288 + cy6 * var284.wid] & 1 != 0;
                 } else {
@@ -8349,22 +8116,29 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             } else {
                 var312 = false;
             }
+            var var498: Bool;
             if (var312) {
+                var var28: Bool;
                 if (this._level != null) {
+                    var var315: LevelMap;
                     if (this._level == null) {
                         var315 = null;
                     } else {
                         var315 = this._level.map;
                     }
                     if (var315 != null && !this.ignoreSlopes) {
+                        var var319: LevelMap;
                         if (this._level == null) {
                             var319 = null;
                         } else {
                             var319 = this._level.map;
                         }
+                        var cx5: Int;
                         cx5 = this.cx;
+                        var cy7: Int;
                         cy7 = this.cy;
                         if (cx5 >= 0 && cx5 < var319.wid && cy7 >= 0 && cy7 < var319.hei) {
+                            var wid6: Int;
                             wid6 = var319.wid;
                             var28 = var319.collisions[cx5 + cy7 * var319.wid] & 512 != 0;
                         } else {
@@ -8376,29 +8150,42 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 } else {
                     var28 = false;
                 }
+                var var469: Bool;
                 if (var28) {
+                    var var422: Bool;
                     if (this.yr == 1.0) {
+                        var var342: LevelMap;
                         if (this._level == null) {
                             var342 = null;
                         } else {
                             var342 = this._level.map;
                         }
+                        var dir2: Int;
                         dir2 = this.dir;
+                        var var346: Int;
                         var346 = this.cx + this.dir;
+                        var cy8: Int;
                         cy8 = this.cy;
                         if (var346 >= 0 && var346 < var342.wid && cy8 >= 0 && cy8 < var342.hei) {
+                            var var368: Bool;
                             if (var346 >= 0 && var346 < var342.wid && cy8 >= 0 && cy8 < var342.hei) {
+                                var wid7: Int;
                                 wid7 = var342.wid;
                                 var368 = var342.collisions[var346 + cy8 * var342.wid] & 225 == 1;
                             } else {
                                 var368 = true;
                             }
                             if (var368) {
+                                var var29: Bool;
                                 if (var346 >= 0 && var346 < var342.wid && cy8 >= 0 && cy8 < var342.hei) {
+                                    var wid8: Int;
                                     wid8 = var342.wid;
                                     if (var342.collisions[var346 + cy8 * var342.wid] & 8 != 0) {
+                                        var var386: Int;
                                         var386 = cy8 + 1;
+                                        var var403: Bool;
                                         if (var346 >= 0 && var346 < var342.wid && cy8 + 1 >= 0 && cy8 + 1 < var342.hei) {
+                                            var wid9: Int;
                                             wid9 = var342.wid;
                                             var403 = var342.collisions[var346 + var386 * var342.wid] & 1 != 0;
                                         } else {
@@ -8406,6 +8193,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                         }
                                         if (var403) {
                                             if (var346 >= 0 && var346 < var342.wid && cy8 - 1 >= 0 && cy8 - 1 < var342.hei) {
+                                                var wid10: Int;
                                                 wid10 = var342.wid;
                                                 var29 = var342.collisions[var346 + (cy8 - 1) * var342.wid] & 512 != 0;
                                             } else {
@@ -8430,16 +8218,22 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     } else {
                         var422 = true;
                     }
+                    var var449: Bool;
                     if (!var422) {
+                        var var427: LevelMap;
                         if (this._level == null) {
                             var427 = null;
                         } else {
                             var427 = this._level.map;
                         }
+                        var dir3: Int;
                         dir3 = this.dir;
+                        var var431: Int;
                         var431 = this.cx + this.dir;
+                        var cy9: Int;
                         cy9 = this.cy;
                         if (var431 >= 0 && var431 < var427.wid && cy9 >= 0 && cy9 < var427.hei) {
+                            var wid11: Int;
                             wid11 = var427.wid;
                             var449 = var427.collisions[var431 + cy9 * var427.wid] & 32 != 0;
                         } else {
@@ -8449,13 +8243,17 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         var449 = true;
                     }
                     if (!var449) {
+                        var var451: LevelMap;
                         if (this._level == null) {
                             var451 = null;
                         } else {
                             var451 = this._level.map;
                         }
+                        var cy10: Int;
                         cy10 = this.cy;
+                        var var457: Int;
                         var457 = this.cy + 1;
+                        var wid12: Int;
                         wid12 = var451.wid;
                         var469 = var451.collisions[this.cx + var457 * var451.wid] & 128 != 0;
                     } else {
@@ -8465,16 +8263,23 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     var469 = false;
                 }
                 if (var469) {
+                    var var473: LevelMap;
                     if (this._level == null) {
                         var473 = null;
                     } else {
                         var473 = this._level.map;
                     }
+                    var cx6: Int;
                     cx6 = this.cx;
+                    var var477: Int;
                     var477 = this.cx - 1;
+                    var cy11: Int;
                     cy11 = this.cy;
+                    var var480: Int;
                     var480 = this.cy - 1;
+                    var var497: Bool;
                     if (var477 >= 0 && var477 < var473.wid && var480 >= 0 && var480 < var473.hei) {
+                        var wid13: Int;
                         wid13 = var473.wid;
                         var497 = var473.collisions[var477 + var480 * var473.wid] & 1 != 0;
                     } else {
@@ -8492,7 +8297,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 this.xr = 0.45;
                 accu = 0.0;
             }
+            var var568: Bool;
             if (this.xr > 0.55) {
+                var var507: LevelMap;
                 if (this._level == null) {
                     var507 = null;
                 } else {
@@ -8501,11 +8308,16 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var cx7: Int = this.cx;
                 var var511: Int = this.cx + 1;
                 var cy12: Int = this.cy;
+                var var566: Bool;
                 if (var511 >= 0 && var511 < var507.wid && cy12 >= 0 && cy12 < var507.hei) {
+                    var wid14: Int;
                     wid14 = var507.wid;
                     if (var507.collisions[var511 + cy12 * var507.wid] & 8 != 0) {
+                        var var530: Int;
                         var530 = cy12 + 1;
+                        var var547: Bool;
                         if (var511 >= 0 && var511 < var507.wid && cy12 + 1 >= 0 && cy12 + 1 < var507.hei) {
+                            var wid15: Int;
                             wid15 = var507.wid;
                             var547 = var507.collisions[var511 + var530 * var507.wid] & 1 != 0;
                         } else {
@@ -8513,6 +8325,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         }
                         if (var547) {
                             if (var511 >= 0 && var511 < var507.wid && cy12 - 1 >= 0 && cy12 - 1 < var507.hei) {
+                                var wid16: Int;
                                 wid16 = var507.wid;
                                 var566 = var507.collisions[var511 + (cy12 - 1) * var507.wid] & 512 != 0;
                             } else {
@@ -8531,7 +8344,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             } else {
                 var568 = false;
             }
+            var var599: Bool;
             if (var568) {
+                var var571: LevelMap;
                 if (this._level == null) {
                     var571 = null;
                 } else {
@@ -8540,7 +8355,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var cx8: Int = this.cx;
                 var var575: Int = this.cx + 1;
                 var cy13: Int = this.cy;
+                var var593: Bool;
                 if (var575 >= 0 && var575 < var571.wid && cy13 >= 0 && cy13 < var571.hei) {
+                    var wid17: Int;
                     wid17 = var571.wid;
                     var593 = var571.collisions[var575 + cy13 * var571.wid] & 1 != 0;
                 } else {
@@ -8550,22 +8367,29 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             } else {
                 var599 = false;
             }
+            var var786: Bool;
             if (var599) {
+                var var626: Bool;
                 if (this._level != null) {
+                    var var602: LevelMap;
                     if (this._level == null) {
                         var602 = null;
                     } else {
                         var602 = this._level.map;
                     }
                     if (var602 != null && !this.ignoreSlopes) {
+                        var var606: LevelMap;
                         if (this._level == null) {
                             var606 = null;
                         } else {
                             var606 = this._level.map;
                         }
+                        var cx9: Int;
                         cx9 = this.cx;
+                        var cy14: Int;
                         cy14 = this.cy;
                         if (cx9 >= 0 && cx9 < var606.wid && cy14 >= 0 && cy14 < var606.hei) {
+                            var wid18: Int;
                             wid18 = var606.wid;
                             var626 = var606.collisions[cx9 + cy14 * var606.wid] & 512 != 0;
                         } else {
@@ -8577,29 +8401,42 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 } else {
                     var626 = false;
                 }
+                var var757: Bool;
                 if (var626) {
+                    var var710: Bool;
                     if (this.yr == 1.0) {
+                        var var630: LevelMap;
                         if (this._level == null) {
                             var630 = null;
                         } else {
                             var630 = this._level.map;
                         }
+                        var dir4: Int;
                         dir4 = this.dir;
+                        var var634: Int;
                         var634 = this.cx + this.dir;
+                        var cy15: Int;
                         cy15 = this.cy;
                         if (var634 >= 0 && var634 < var630.wid && cy15 >= 0 && cy15 < var630.hei) {
+                            var var656: Bool;
                             if (var634 >= 0 && var634 < var630.wid && cy15 >= 0 && cy15 < var630.hei) {
+                                var wid19: Int;
                                 wid19 = var630.wid;
                                 var656 = var630.collisions[var634 + cy15 * var630.wid] & 225 == 1;
                             } else {
                                 var656 = true;
                             }
                             if (var656) {
+                                var var32: Bool;
                                 if (var634 >= 0 && var634 < var630.wid && cy15 >= 0 && cy15 < var630.hei) {
+                                    var wid20: Int;
                                     wid20 = var630.wid;
                                     if (var630.collisions[var634 + cy15 * var630.wid] & 8 != 0) {
+                                        var var674: Int;
                                         var674 = cy15 + 1;
+                                        var var691: Bool;
                                         if (var634 >= 0 && var634 < var630.wid && cy15 + 1 >= 0 && cy15 + 1 < var630.hei) {
+                                            var wid21: Int;
                                             wid21 = var630.wid;
                                             var691 = var630.collisions[var634 + var674 * var630.wid] & 1 != 0;
                                         } else {
@@ -8607,6 +8444,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                                         }
                                         if (var691) {
                                             if (var634 >= 0 && var634 < var630.wid && cy15 - 1 >= 0 && cy15 - 1 < var630.hei) {
+                                                var wid22: Int;
                                                 wid22 = var630.wid;
                                                 var32 = var630.collisions[var634 + (cy15 - 1) * var630.wid] & 512 != 0;
                                             } else {
@@ -8631,16 +8469,22 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     } else {
                         var710 = true;
                     }
+                    var var737: Bool;
                     if (!var710) {
+                        var var715: LevelMap;
                         if (this._level == null) {
                             var715 = null;
                         } else {
                             var715 = this._level.map;
                         }
+                        var dir5: Int;
                         dir5 = this.dir;
+                        var var719: Int;
                         var719 = this.cx + this.dir;
+                        var cy16: Int;
                         cy16 = this.cy;
                         if (var719 >= 0 && var719 < var715.wid && cy16 >= 0 && cy16 < var715.hei) {
+                            var wid23: Int;
                             wid23 = var715.wid;
                             var737 = var715.collisions[var719 + cy16 * var715.wid] & 32 != 0;
                         } else {
@@ -8650,13 +8494,17 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         var737 = true;
                     }
                     if (!var737) {
+                        var var739: LevelMap;
                         if (this._level == null) {
                             var739 = null;
                         } else {
                             var739 = this._level.map;
                         }
+                        var cy17: Int;
                         cy17 = this.cy;
+                        var var745: Int;
                         var745 = this.cy + 1;
+                        var wid24: Int;
                         wid24 = var739.wid;
                         var757 = var739.collisions[this.cx + var745 * var739.wid] & 128 != 0;
                     } else {
@@ -8666,16 +8514,23 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     var757 = false;
                 }
                 if (var757) {
+                    var var761: LevelMap;
                     if (this._level == null) {
                         var761 = null;
                     } else {
                         var761 = this._level.map;
                     }
+                    var cx10: Int;
                     cx10 = this.cx;
+                    var var765: Int;
                     var765 = this.cx + 1;
+                    var cy18: Int;
                     cy18 = this.cy;
+                    var var768: Int;
                     var768 = this.cy - 1;
+                    var var785: Bool;
                     if (var765 >= 0 && var765 < var761.wid && var768 >= 0 && var768 < var761.hei) {
+                        var wid25: Int;
                         wid25 = var761.wid;
                         var785 = var761.collisions[var765 + var768 * var761.wid] & 1 != 0;
                     } else {
@@ -8820,6 +8675,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.onStep();
         }
         var dx2: Float = this.dx;
+        var var975: Float;
         if (this.tempFrict >= 0.0) {
             var975 = this.tempFrict;
         } else {
@@ -8831,6 +8687,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.dx = 0.0;
         }
         var bdx2: Float = this.bdx;
+        var var983: Float;
         if (this.tempBumpFrict >= 0.0) {
             var983 = this.tempBumpFrict;
         } else {
@@ -8841,16 +8698,20 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if ((var984 < 0.0 ? -var984 : var984) <= 0.01) {
             this.bdx = 0.0;
         }
+        var var988: LevelMap;
         if (this._level == null) {
             var988 = null;
         } else {
             var988 = this._level.map;
         }
         var grYr: Float = var988.getGroundYr(this.cx, this.cy, this.xr, this.yr);
+        var var26: Float;
+        var var1011: Bool;
         if (this.dy + this.bdy == 0.0) {
             if (this.affects[4].length <= 0) {
                 if (this.affects[61].length <= 0 && this.hasGravity && this.yr < grYr) {
                     var26 = this.yr;
+                    var var1009: Float;
                     var1009 = grYr - var26;
                     var26 = (grYr - var26 < 0.0 ? -var1009 : var1009);
                     var1011 = var26 <= 0.3;
@@ -8863,7 +8724,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var1011 = false;
         }
+        var var1057: Bool;
         if (var1011 && this.collisionMode != CollisionMode.None) {
+            var var1014: LevelMap;
             if (this._level == null) {
                 var1014 = null;
             } else {
@@ -8872,12 +8735,15 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var cx11: Int = this.cx;
             var var1019: Int = this.cy + 1;
             if (!(cx11 < 0 || cx11 >= var1014.wid || var1019 < 0 || var1019 >= var1014.hei || var1014.collisions[cx11 + var1019 * var1014.wid] & 1 != 0)) {
+                var var14: LevelMap;
                 if (this._level == null) {
                     var14 = null;
                 } else {
                     var14 = this._level.map;
                 }
+                var cx12: Int;
                 cx12 = this.cx;
+                var cy19: Int;
                 cy19 = this.cy;
                 var1057 = cx12 >= 0 && cx12 < var14.wid && cy19 >= 0 && cy19 < var14.hei && var14.collisions[cx12 + cy19 * var14.wid] & 512 != 0;
             } else {
@@ -8889,23 +8755,31 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (var1057 && (this.ignoreGround == null || this.cy >= this.ignoreGround.untilY)) {
             this.yr = grYr;
         }
+        var var1131: Bool;
         if (this.affects[4].length <= 0) {
             if (this.affects[61].length <= 0 && this.hasGravity) {
+                var var1127: Bool;
                 if (!(this.yr < grYr) && !(grYr < this.yr)) {
+                    var var1082: LevelMap;
                     if (this._level == null) {
                         var1082 = null;
                     } else {
                         var1082 = this._level.map;
                     }
+                    var cx13: Int;
                     cx13 = this.cx;
+                    var var1087: Int;
                     var1087 = this.cy + 1;
                     if (!(cx13 < 0 || cx13 >= var1082.wid || var1087 < 0 || var1087 >= var1082.hei || var1082.collisions[cx13 + var1087 * var1082.wid] & 1 != 0)) {
+                        var var1106: LevelMap;
                         if (this._level == null) {
                             var1106 = null;
                         } else {
                             var1106 = this._level.map;
                         }
+                        var cx14: Int;
                         cx14 = this.cx;
+                        var cy20: Int;
                         cy20 = this.cy;
                         var1127 = !(cx14 >= 0 && cx14 < var1106.wid && cy20 >= 0 && cy20 < var1106.hei && var1106.collisions[cx14 + cy20 * var1106.wid] & 512 != 0);
                     } else {
@@ -8924,22 +8798,32 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (var1131) {
             this.dy += this.gravity * (this.affects[11].length > 0 ? 1.5 : 1.0) * (this.affects[46].length > 0 ? 1.5 : 1.0);
         }
+        var var1215: Bool;
         if (this._level != null) {
+            var var1155: LevelMap;
             if (this._level == null) {
                 var1155 = null;
             } else {
                 var1155 = this._level.map;
             }
             if (var1155 != null) {
+                var var1158: LevelMap;
                 if (this._level == null) {
                     var1158 = null;
                 } else {
                     var1158 = this._level.map;
                 }
+                var cx15: Int;
                 cx15 = this.cx;
+                var var1163: Int;
                 var1163 = this.cy + 1;
+                var var1195: LevelMap;
+                var var1197: Int;
+                var var1198: Int;
                 if (cx15 < 0 || cx15 >= var1158.wid || var1163 < 0 || var1163 >= var1158.hei || var1158.collisions[cx15 + var1163 * var1158.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var1183: LevelMap;
                     if (this._level == null) {
                         var1183 = null;
                     } else {
@@ -8982,6 +8866,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var1215 = false;
         }
+        var var43: Float;
         if (!var1215 && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && !(0.0 >= this.dy)) {
             var var1228: Float = (this.cy + this.yr) * 24.0;
             var fallStartY2: Float = this.fallStartY;
@@ -8997,7 +8882,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         accu = this.dy + this.bdy;
         mdir = (accu > 0.0 ? 1 : -1);
         accu *= mdir;
+        var var1254: Bool;
         if (this.ignoreGround != null) {
+            var var1232: LevelMap;
             if (this._level == null) {
                 var1232 = null;
             } else {
@@ -9009,7 +8896,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var1254 = false;
         }
+        var var1317: Bool;
         if (var1254) {
+            var var1256: LevelMap;
             if (this._level == null) {
                 var1256 = null;
             } else {
@@ -9017,6 +8906,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
             var cx17: Int = this.cx;
             var var1261: Int = this.cy + 1;
+            var var1315: Bool;
             if (cx17 >= 0 && cx17 < var1256.wid && var1261 >= 0 && var1261 < var1256.hei) {
                 if (var1256.collisions[cx17 + var1261 * var1256.wid] & 8 != 0) {
                     if (cx17 < 0 || cx17 >= var1256.wid || var1261 + 1 < 0 || var1261 + 1 >= var1256.hei || var1256.collisions[cx17 + (var1261 + 1) * var1256.wid] & 1 != 0) {
@@ -9037,6 +8927,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (var1317) {
             this.ignoreGround = null;
         }
+        var grYr1: Float;
         while (accu > 0.0) {
             if (accu >= this.maxStep) {
                 mval = this.maxStep;
@@ -9047,6 +8938,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var43 = this.yr + mdir * mval;
             this.yr = var43;
             accu -= mval;
+            var var1322: LevelMap;
             if (this._level == null) {
                 var1322 = null;
             } else {
@@ -9057,6 +8949,23 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             grYr1 = var1322.getGroundYr(this.cx, this.cy, var43, this.yr);
             var collisionMode3: CollisionMode = this.collisionMode;
             var var1330: Int = Type.enumIndex(this.collisionMode);
+            var var45: Float;
+            var var1808: LevelMap;
+            var var1810: Int;
+            var var1811: Int;
+            var var1813: Int;
+            var var1830: Bool;
+            var var1832: LevelMap;
+            var var1834: Int;
+            var var1835: Int;
+            var var1840: Float;
+            var var52: Float;
+            var var1845: Int;
+            var var1846: Int;
+            var var1852: Int;
+            var var1853: Int;
+            var var1778: Bool;
+            var var1804: Bool;
             switch (var1330) {
                 case 0, 1, 6, 7:
                 case 2:
@@ -9111,15 +9020,20 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     continue;
                 case 3, 4, 5:
                     if (grYr1 < this.yr) {
+                        var var1756: LevelMap;
                         if (this._level == null) {
                             var1756 = null;
                         } else {
                             var1756 = this._level.map;
                         }
+                        var cx30: Int;
                         cx30 = this.cx;
+                        var cy34: Int;
                         cy34 = this.cy;
+                        var var1761: Int;
                         var1761 = this.cy + 1;
                         if (cx30 >= 0 && cx30 < var1756.wid && var1761 >= 0 && var1761 < var1756.hei) {
+                            var wid44: Int;
                             wid44 = var1756.wid;
                             var1778 = var1756.collisions[cx30 + var1761 * var1756.wid] & 1 != 0;
                         } else {
@@ -9129,21 +9043,30 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         var1778 = false;
                     }
                     if (var1778) {
+                        var var1780: LevelMap;
                         if (this._level == null) {
                             var1780 = null;
                         } else {
                             var1780 = this._level.map;
                         }
+                        var cy35: Int;
                         cy35 = this.cy;
+                        var var1786: Int;
                         var1786 = this.cy + 1;
+                        var wid45: Int;
                         wid45 = var1780.wid;
+                        var var1789: Int;
                         var1789 = this.cx + var1786 * var1780.wid;
+                        var var1792: Bool;
                         if (var1789 >= var1780.fastSpots.length) {
                             var1792 = false;
                         } else {
+                            var fastSpots2: Array<SpotFlags>;
                             fastSpots2 = cast var1780.fastSpots;
+                            var var50: SpotFlags;
                             var50 = var1780.fastSpots[var1789];
                             if (var50 != null) {
+                                var var1798: Int;
                                 if (31 < 0) {
                                     var1798 = var50.high;
                                 } else {
@@ -9262,7 +9185,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     this.onStep();
                     continue;
             }
+            var var1354: Bool;
             if (this.yr < grYr1) {
+                var var1332: LevelMap;
                 if (this._level == null) {
                     var1332 = null;
                 } else {
@@ -9272,6 +9197,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var cy21: Int = this.cy;
                 var var1337: Int = this.cy - 1;
                 if (cx18 >= 0 && cx18 < var1332.wid && var1337 >= 0 && var1337 < var1332.hei) {
+                    var wid26: Int;
                     wid26 = var1332.wid;
                     var1354 = var1332.collisions[cx18 + var1337 * var1332.wid] & 1 != 0;
                 } else {
@@ -9280,7 +9206,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             } else {
                 var1354 = false;
             }
+            var var1419: Bool;
             if (var1354) {
+                var var1356: LevelMap;
                 if (this._level == null) {
                     var1356 = null;
                 } else {
@@ -9289,11 +9217,16 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var cx19: Int = this.cx;
                 var cy22: Int = this.cy;
                 var var1361: Int = this.cy - 1;
+                var var1415: Bool;
                 if (cx19 >= 0 && cx19 < var1356.wid && var1361 >= 0 && var1361 < var1356.hei) {
+                    var wid27: Int;
                     wid27 = var1356.wid;
                     if (var1356.collisions[cx19 + var1361 * var1356.wid] & 8 != 0) {
+                        var var1379: Int;
                         var1379 = var1361 + 1;
+                        var var1396: Bool;
                         if (cx19 >= 0 && cx19 < var1356.wid && var1361 + 1 >= 0 && var1361 + 1 < var1356.hei) {
+                            var wid28: Int;
                             wid28 = var1356.wid;
                             var1396 = var1356.collisions[cx19 + var1379 * var1356.wid] & 1 != 0;
                         } else {
@@ -9301,6 +9234,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         }
                         if (var1396) {
                             if (cx19 >= 0 && cx19 < var1356.wid && var1361 - 1 >= 0 && var1361 - 1 < var1356.hei) {
+                                var wid29: Int;
                                 wid29 = var1356.wid;
                                 var1415 = var1356.collisions[cx19 + (var1361 - 1) * var1356.wid] & 512 != 0;
                             } else {
@@ -9325,7 +9259,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     this.yr = grYr1;
                 }
             }
+            var var1448: Bool;
             if (this.hei >= 38.400000000000006 && this.yr < 1.0) {
+                var var1426: LevelMap;
                 if (this._level == null) {
                     var1426 = null;
                 } else {
@@ -9335,6 +9271,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var cy23: Int = this.cy;
                 var var1431: Int = this.cy - 2;
                 if (cx20 >= 0 && cx20 < var1426.wid && var1431 >= 0 && var1431 < var1426.hei) {
+                    var wid30: Int;
                     wid30 = var1426.wid;
                     var1448 = var1426.collisions[cx20 + var1431 * var1426.wid] & 1 != 0;
                 } else {
@@ -9343,7 +9280,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             } else {
                 var1448 = false;
             }
+            var var1513: Bool;
             if (var1448) {
+                var var1450: LevelMap;
                 if (this._level == null) {
                     var1450 = null;
                 } else {
@@ -9352,11 +9291,16 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var cx21: Int = this.cx;
                 var cy24: Int = this.cy;
                 var var1455: Int = this.cy - 2;
+                var var1509: Bool;
                 if (cx21 >= 0 && cx21 < var1450.wid && var1455 >= 0 && var1455 < var1450.hei) {
+                    var wid31: Int;
                     wid31 = var1450.wid;
                     if (var1450.collisions[cx21 + var1455 * var1450.wid] & 8 != 0) {
+                        var var1473: Int;
                         var1473 = var1455 + 1;
+                        var var1490: Bool;
                         if (cx21 >= 0 && cx21 < var1450.wid && var1455 + 1 >= 0 && var1455 + 1 < var1450.hei) {
+                            var wid32: Int;
                             wid32 = var1450.wid;
                             var1490 = var1450.collisions[cx21 + var1473 * var1450.wid] & 1 != 0;
                         } else {
@@ -9364,6 +9308,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         }
                         if (var1490) {
                             if (cx21 >= 0 && cx21 < var1450.wid && var1455 - 1 >= 0 && var1455 - 1 < var1450.hei) {
+                                var wid33: Int;
                                 wid33 = var1450.wid;
                                 var1509 = var1450.collisions[cx21 + (var1455 - 1) * var1450.wid] & 512 != 0;
                             } else {
@@ -9389,7 +9334,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
             }
             var45 = this.yr;
+            var var1563: Bool;
             if (var45 >= grYr1) {
+                var var1519: LevelMap;
                 if (this._level == null) {
                     var1519 = null;
                 } else {
@@ -9398,21 +9345,27 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var cx22: Int = this.cx;
                 var cy25: Int = this.cy;
                 var var1524: Int = this.cy + 1;
+                var var1541: Bool;
                 if (cx22 >= 0 && cx22 < var1519.wid && var1524 >= 0 && var1524 < var1519.hei) {
+                    var wid34: Int;
                     wid34 = var1519.wid;
                     var1541 = var1519.collisions[cx22 + var1524 * var1519.wid] & 1 != 0;
                 } else {
                     var1541 = true;
                 }
                 if (!var1541) {
+                    var var1543: LevelMap;
                     if (this._level == null) {
                         var1543 = null;
                     } else {
                         var1543 = this._level.map;
                     }
+                    var cx23: Int;
                     cx23 = this.cx;
+                    var cy26: Int;
                     cy26 = this.cy;
                     if (cx23 >= 0 && cx23 < var1543.wid && cy26 >= 0 && cy26 < var1543.hei) {
+                        var wid35: Int;
                         wid35 = var1543.wid;
                         var1563 = var1543.collisions[cx23 + cy26 * var1543.wid] & 512 != 0;
                     } else {
@@ -9424,7 +9377,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             } else {
                 var1563 = false;
             }
+            var var1631: Bool;
             if (var1563) {
+                var var1565: LevelMap;
                 if (this._level == null) {
                     var1565 = null;
                 } else {
@@ -9432,21 +9387,28 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
                 var cx24: Int = this.cx;
                 var cy27: Int = this.cy;
+                var var1585: Bool;
                 if (cx24 >= 0 && cx24 < var1565.wid && cy27 >= 0 && cy27 < var1565.hei) {
+                    var wid36: Int;
                     wid36 = var1565.wid;
                     var1585 = var1565.collisions[cx24 + cy27 * var1565.wid] & 1 != 0;
                 } else {
                     var1585 = true;
                 }
+                var var1607: Bool;
                 if (var1585) {
+                    var var1587: LevelMap;
                     if (this._level == null) {
                         var1587 = null;
                     } else {
                         var1587 = this._level.map;
                     }
+                    var cx25: Int;
                     cx25 = this.cx;
+                    var cy28: Int;
                     cy28 = this.cy;
                     if (cx25 >= 0 && cx25 < var1587.wid && cy28 >= 0 && cy28 < var1587.hei) {
+                        var wid37: Int;
                         wid37 = var1587.wid;
                         var1607 = var1587.collisions[cx25 + cy28 * var1587.wid] & 64 != 0;
                     } else {
@@ -9456,15 +9418,21 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     var1607 = true;
                 }
                 if (!var1607) {
+                    var var1609: LevelMap;
                     if (this._level == null) {
                         var1609 = null;
                     } else {
                         var1609 = this._level.map;
                     }
+                    var cx26: Int;
                     cx26 = this.cx;
+                    var cy29: Int;
                     cy29 = this.cy;
+                    var var1614: Int;
                     var1614 = this.cy - 1;
+                    var var47: Bool;
                     if (cx26 >= 0 && cx26 < var1609.wid && var1614 >= 0 && var1614 < var1609.hei) {
+                        var wid38: Int;
                         wid38 = var1609.wid;
                         var47 = var1609.collisions[cx26 + var1614 * var1609.wid] & 512 != 0;
                     } else {
@@ -9477,7 +9445,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             } else {
                 var1631 = false;
             }
+            var var1657: Bool;
             if (var1631) {
+                var var1635: LevelMap;
                 if (this._level == null) {
                     var1635 = null;
                 } else {
@@ -9487,6 +9457,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var cy30: Int = this.cy;
                 var var1640: Int = this.cy + 1;
                 if (cx27 >= 0 && cx27 < var1635.wid && var1640 >= 0 && var1640 < var1635.hei) {
+                    var wid39: Int;
                     wid39 = var1635.wid;
                     var1657 = var1635.collisions[cx27 + var1640 * var1635.wid] & 2 != 0;
                 } else {
@@ -9495,21 +9466,31 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             } else {
                 var1657 = false;
             }
+            var var1720: Bool;
             if (var1657) {
                 if (this.collisionMode == CollisionMode.IgnoreOneWay) {
+                    var var1661: LevelMap;
                     if (this._level == null) {
                         var1661 = null;
                     } else {
                         var1661 = this._level.map;
                     }
+                    var cx28: Int;
                     cx28 = this.cx;
+                    var cy31: Int;
                     cy31 = this.cy;
+                    var var1666: Int;
                     var1666 = this.cy + 1;
+                    var var48: Bool;
                     if (cx28 >= 0 && cx28 < var1661.wid && var1666 >= 0 && var1666 < var1661.hei) {
+                        var wid40: Int;
                         wid40 = var1661.wid;
                         if (var1661.collisions[cx28 + var1666 * var1661.wid] & 8 != 0) {
+                            var var1684: Int;
                             var1684 = var1666 + 1;
+                            var var1701: Bool;
                             if (cx28 >= 0 && cx28 < var1661.wid && var1666 + 1 >= 0 && var1666 + 1 < var1661.hei) {
+                                var wid41: Int;
                                 wid41 = var1661.wid;
                                 var1701 = var1661.collisions[cx28 + var1684 * var1661.wid] & 1 != 0;
                             } else {
@@ -9517,6 +9498,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             }
                             if (var1701) {
                                 if (cx28 >= 0 && cx28 < var1661.wid && var1666 - 1 >= 0 && var1666 - 1 < var1661.hei) {
+                                    var wid42: Int;
                                     wid42 = var1661.wid;
                                     var48 = var1661.collisions[cx28 + (var1666 - 1) * var1661.wid] & 512 != 0;
                                 } else {
@@ -9538,7 +9520,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             } else {
                 var1720 = false;
             }
+            var var1746: Bool;
             if (var1720) {
+                var var1724: LevelMap;
                 if (this._level == null) {
                     var1724 = null;
                 } else {
@@ -9547,6 +9531,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var cx29: Int = this.cx;
                 var cy32: Int = this.cy;
                 if (cx29 >= 0 && cx29 < var1724.wid && cy32 >= 0 && cy32 < var1724.hei) {
+                    var wid43: Int;
                     wid43 = var1724.wid;
                     var1746 = var1724.collisions[cx29 + cy32 * var1724.wid] & 512 == 0 || this.dy + this.bdy >= 0.0;
                 } else {
@@ -9619,21 +9604,27 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
             this.onStep();
         }
+        var var1858: LevelMap;
         if (this._level == null) {
             var1858 = null;
         } else {
             var1858 = this._level.map;
         }
         grYr1 = var1858.getGroundYr(this.cx, this.cy, this.xr, this.yr);
+        var var1935: Bool;
         if (this.collisionMode != CollisionMode.Normal && this.collisionMode != CollisionMode.IgnoreWalls && this.collisionMode != CollisionMode.All) {
             if (this.collisionMode == CollisionMode.IgnoreOneWay) {
+                var var1874: LevelMap;
                 if (this._level == null) {
                     var1874 = null;
                 } else {
                     var1874 = this._level.map;
                 }
+                var cx31: Int;
                 cx31 = this.cx;
+                var var1879: Int;
                 var1879 = this.cy + 1;
+                var var1933: Bool;
                 if (cx31 >= 0 && cx31 < var1874.wid && var1879 >= 0 && var1879 < var1874.hei) {
                     if (var1874.collisions[cx31 + var1879 * var1874.wid] & 8 != 0) {
                         if (cx31 < 0 || cx31 >= var1874.wid || var1879 + 1 < 0 || var1879 + 1 >= var1874.hei || var1874.collisions[cx31 + (var1879 + 1) * var1874.wid] & 1 != 0) {
@@ -9654,7 +9645,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var1935 = true;
         }
+        var var1962: Bool;
         if (var1935 && grYr1 < this.yr) {
+            var var1940: LevelMap;
             if (this._level == null) {
                 var1940 = null;
             } else {
@@ -9666,7 +9659,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var1962 = false;
         }
+        var var1986: Bool;
         if (var1962) {
+            var var1964: LevelMap;
             if (this._level == null) {
                 var1964 = null;
             } else {
@@ -9678,7 +9673,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var1986 = false;
         }
+        var var2009: Bool;
         if (var1986) {
+            var var1988: LevelMap;
             if (this._level == null) {
                 var1988 = null;
             } else {
@@ -9690,7 +9687,9 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var2009 = false;
         }
+        var var2032: Bool;
         if (var2009) {
+            var var2011: LevelMap;
             if (this._level == null) {
                 var2011 = null;
             } else {
@@ -9711,6 +9710,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.fallStartY = (this.cy + this.yr) * 24.0;
         }
         var dy2: Float = this.dy;
+        var var2047: Float;
         if (this.hasGravity) {
             var2047 = this.gravityFrict;
         } else {
@@ -11664,8 +11664,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function disableRepellingForS(d: Float, includeContactAtk: Null<Bool> = false): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         var var19: Float = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(67108864);
@@ -11680,6 +11678,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 if (get2 != null) {
                     get2.frames = var19;
                 } else {
+                    var cdInst: tool.Cooldown.CdInst;
                     cdInst = new tool.Cooldown.CdInst(67108864, var19);
                     cd2.fastCheck.set(67108864, cdInst);
                     cd2.cdList.push(cdInst);
@@ -11702,6 +11701,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     if (get3 != null) {
                         get3.frames = var42;
                     } else {
+                        var cdInst2: tool.Cooldown.CdInst;
                         cdInst2 = new tool.Cooldown.CdInst(69206016, var42);
                         cd3.fastCheck.set(69206016, cdInst2);
                         cd3.cdList.push(cdInst2);
@@ -11739,220 +11739,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out71: haxe.io.BytesBuffer;
-        var b33: hl.Bytes;
-        var pos33: Int;
-        var out72: haxe.io.BytesBuffer;
-        var b34: hl.Bytes;
-        var pos34: Int;
-        var out73: haxe.io.BytesBuffer;
-        var out74: haxe.io.BytesBuffer;
-        var b35: hl.Bytes;
-        var pos35: Int;
-        var length2: Int;
-        var var1217: Int;
-        var out75: haxe.io.BytesBuffer;
-        var b36: hl.Bytes;
-        var pos36: Int;
-        var out76: haxe.io.BytesBuffer;
-        var b37: hl.Bytes;
-        var pos37: Int;
-        var out77: haxe.io.BytesBuffer;
-        var pos38: Int;
-        var b38: hl.Bytes;
-        var pos39: Int;
-        var pos40: Int;
-        var out78: haxe.io.BytesBuffer;
-        var b39: hl.Bytes;
-        var pos41: Int;
-        var var1263: Int;
-        var out79: haxe.io.BytesBuffer;
-        var b40: hl.Bytes;
-        var pos42: Int;
-        var out80: haxe.io.BytesBuffer;
-        var b41: hl.Bytes;
-        var pos43: Int;
-        var out81: haxe.io.BytesBuffer;
-        var pos44: Int;
-        var b42: hl.Bytes;
-        var pos45: Int;
-        var pos46: Int;
-        var a2: Int;
-        var out82: haxe.io.BytesBuffer;
-        var b43: hl.Bytes;
-        var pos47: Int;
-        var out83: haxe.io.BytesBuffer;
-        var b44: hl.Bytes;
-        var pos48: Int;
-        var out84: haxe.io.BytesBuffer;
-        var pos49: Int;
-        var b45: hl.Bytes;
-        var pos50: Int;
-        var pos51: Int;
-        var t2: Float;
-        var out85: haxe.io.BytesBuffer;
-        var pos52: Int;
-        var pos53: Int;
-        var bytesAlignBuffer27: hl.Bytes;
-        var var1340: Single;
-        var pos54: Int;
-        var var1349: Int;
-        var uniqId2: Int;
-        var out86: haxe.io.BytesBuffer;
-        var b46: hl.Bytes;
-        var pos55: Int;
-        var out87: haxe.io.BytesBuffer;
-        var b47: hl.Bytes;
-        var pos56: Int;
-        var out88: haxe.io.BytesBuffer;
-        var pos57: Int;
-        var b48: hl.Bytes;
-        var pos58: Int;
-        var pos59: Int;
-        var val2: Float;
-        var out89: haxe.io.BytesBuffer;
-        var pos60: Int;
-        var pos61: Int;
-        var bytesAlignBuffer28: hl.Bytes;
-        var var1398: Single;
-        var pos62: Int;
-        var out91: haxe.io.BytesBuffer;
-        var b50: hl.Bytes;
-        var pos64: Int;
-        var out92: haxe.io.BytesBuffer;
-        var b51: hl.Bytes;
-        var pos65: Int;
-        var out93: haxe.io.BytesBuffer;
-        var out94: haxe.io.BytesBuffer;
-        var b52: hl.Bytes;
-        var pos66: Int;
-        var ofString2: haxe.io.Bytes;
-        var length3: Int;
-        var var1467: Int;
-        var out95: haxe.io.BytesBuffer;
-        var b53: hl.Bytes;
-        var pos67: Int;
-        var out96: haxe.io.BytesBuffer;
-        var b54: hl.Bytes;
-        var pos68: Int;
-        var out97: haxe.io.BytesBuffer;
-        var pos69: Int;
-        var b55: hl.Bytes;
-        var pos70: Int;
-        var pos71: Int;
-        var out99: haxe.io.BytesBuffer;
-        var b57: hl.Bytes;
-        var pos73: Int;
-        var out100: haxe.io.BytesBuffer;
-        var b58: hl.Bytes;
-        var pos74: Int;
-        var out101: haxe.io.BytesBuffer;
-        var out102: haxe.io.BytesBuffer;
-        var pos75: Int;
-        var pos76: Int;
-        var bytesAlignBuffer29: hl.Bytes;
-        var var1567: Single;
-        var pos77: Int;
-        var out108: haxe.io.BytesBuffer;
-        var b63: hl.Bytes;
-        var pos82: Int;
-        var out109: haxe.io.BytesBuffer;
-        var b64: hl.Bytes;
-        var pos83: Int;
-        var out110: haxe.io.BytesBuffer;
-        var out111: haxe.io.BytesBuffer;
-        var b65: hl.Bytes;
-        var pos84: Int;
-        var out112: haxe.io.BytesBuffer;
-        var b66: hl.Bytes;
-        var pos85: Int;
-        var out113: haxe.io.BytesBuffer;
-        var out114: haxe.io.BytesBuffer;
-        var b67: hl.Bytes;
-        var pos86: Int;
-        var out115: haxe.io.BytesBuffer;
-        var b68: hl.Bytes;
-        var pos87: Int;
-        var out116: haxe.io.BytesBuffer;
-        var out129: haxe.io.BytesBuffer;
-        var b76: hl.Bytes;
-        var pos95: Int;
-        var out130: haxe.io.BytesBuffer;
-        var b77: hl.Bytes;
-        var pos96: Int;
-        var out131: haxe.io.BytesBuffer;
-        var out132: haxe.io.BytesBuffer;
-        var b78: hl.Bytes;
-        var pos97: Int;
-        var out133: haxe.io.BytesBuffer;
-        var b79: hl.Bytes;
-        var pos98: Int;
-        var out134: haxe.io.BytesBuffer;
-        var pos99: Int;
-        var b80: hl.Bytes;
-        var pos100: Int;
-        var pos101: Int;
-        var out136: haxe.io.BytesBuffer;
-        var b82: hl.Bytes;
-        var pos103: Int;
-        var out137: haxe.io.BytesBuffer;
-        var b83: hl.Bytes;
-        var pos104: Int;
-        var out138: haxe.io.BytesBuffer;
-        var out139: haxe.io.BytesBuffer;
-        var pos105: Int;
-        var pos106: Int;
-        var bytesAlignBuffer33: hl.Bytes;
-        var var2029: Single;
-        var pos107: Int;
-        var out142: haxe.io.BytesBuffer;
-        var b86: hl.Bytes;
-        var pos110: Int;
-        var out143: haxe.io.BytesBuffer;
-        var b87: hl.Bytes;
-        var pos111: Int;
-        var out144: haxe.io.BytesBuffer;
-        var out145: haxe.io.BytesBuffer;
-        var b88: hl.Bytes;
-        var pos112: Int;
-        var var2106: Int;
-        var var2111: Int;
-        var out146: haxe.io.BytesBuffer;
-        var b89: hl.Bytes;
-        var pos113: Int;
-        var out147: haxe.io.BytesBuffer;
-        var b90: hl.Bytes;
-        var pos114: Int;
-        var out148: haxe.io.BytesBuffer;
-        var pos115: Int;
-        var b91: hl.Bytes;
-        var pos116: Int;
-        var pos117: Int;
-        var k2: String;
-        var out149: haxe.io.BytesBuffer;
-        var b92: hl.Bytes;
-        var pos118: Int;
-        var ofString3: haxe.io.Bytes;
-        var length4: Int;
-        var var2159: Int;
-        var out150: haxe.io.BytesBuffer;
-        var b93: hl.Bytes;
-        var pos119: Int;
-        var out151: haxe.io.BytesBuffer;
-        var b94: hl.Bytes;
-        var pos120: Int;
-        var out152: haxe.io.BytesBuffer;
-        var pos121: Int;
-        var b95: hl.Bytes;
-        var pos122: Int;
-        var pos123: Int;
-        var t3: Float;
-        var out153: haxe.io.BytesBuffer;
-        var pos124: Int;
-        var pos125: Int;
-        var bytesAlignBuffer34: hl.Bytes;
-        var var2211: Single;
-        var pos126: Int;
         __ctx.addKnownRef(this.cd);
         var lastUniqId2: Int = this.lastUniqId;
         if (lastUniqId2 >= 0 && lastUniqId2 < 128) {
@@ -12673,23 +12459,30 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var var1172: Int = affects2.length + 1;
             if (var1172 >= 0 && var1172 < 128) {
+                var out71: haxe.io.BytesBuffer;
                 out71 = __ctx.out;
                 if ((@:privateAccess out71.pos) == (@:privateAccess out71.size)) {
                     (@:privateAccess out71.__expand(0));
                 }
+                var b33: hl.Bytes;
                 b33 = (@:privateAccess out71.b);
+                var pos33: Int;
                 pos33 = (@:privateAccess out71.pos);
                 @:privateAccess out71.pos = pos33 + 1;
                 b33[pos33] = var1172;
             } else {
+                var out72: haxe.io.BytesBuffer;
                 out72 = __ctx.out;
                 if ((@:privateAccess out72.pos) == (@:privateAccess out72.size)) {
                     (@:privateAccess out72.__expand(0));
                 }
+                var b34: hl.Bytes;
                 b34 = (@:privateAccess out72.b);
+                var pos34: Int;
                 pos34 = (@:privateAccess out72.pos);
                 @:privateAccess out72.pos = pos34 + 1;
                 b34[pos34] = 128;
+                var out73: haxe.io.BytesBuffer;
                 out73 = __ctx.out;
                 if ((@:privateAccess out73.size) < (@:privateAccess out73.pos) + 4) {
                     (@:privateAccess out73.__expand(0));
@@ -12699,180 +12492,250 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
             for (var19 in affects2) {
                 if (var19 == null) {
+                    var out74: haxe.io.BytesBuffer;
                     out74 = __ctx.out;
                     if ((@:privateAccess out74.pos) == (@:privateAccess out74.size)) {
                         (@:privateAccess out74.__expand(0));
                     }
+                    var b35: hl.Bytes;
                     b35 = (@:privateAccess out74.b);
+                    var pos35: Int;
                     pos35 = (@:privateAccess out74.pos);
                     @:privateAccess out74.pos = pos35 + 1;
                     b35[pos35] = 0;
                 } else {
+                    var length2: Int;
                     length2 = var19.length;
+                    var var1217: Int;
                     var1217 = var19.length + 1;
                     if (var1217 >= 0 && var1217 < 128) {
+                        var out75: haxe.io.BytesBuffer;
                         out75 = __ctx.out;
                         if ((@:privateAccess out75.pos) == (@:privateAccess out75.size)) {
                             (@:privateAccess out75.__expand(0));
                         }
+                        var b36: hl.Bytes;
                         b36 = (@:privateAccess out75.b);
+                        var pos36: Int;
                         pos36 = (@:privateAccess out75.pos);
                         @:privateAccess out75.pos = pos36 + 1;
                         b36[pos36] = var1217;
                     } else {
+                        var out76: haxe.io.BytesBuffer;
                         out76 = __ctx.out;
                         if ((@:privateAccess out76.pos) == (@:privateAccess out76.size)) {
                             (@:privateAccess out76.__expand(0));
                         }
+                        var b37: hl.Bytes;
                         b37 = (@:privateAccess out76.b);
+                        var pos37: Int;
                         pos37 = (@:privateAccess out76.pos);
                         @:privateAccess out76.pos = pos37 + 1;
                         b37[pos37] = 128;
+                        var out77: haxe.io.BytesBuffer;
                         out77 = __ctx.out;
+                        var pos38: Int;
                         pos38 = (@:privateAccess out77.pos);
                         if ((@:privateAccess out77.size) < (@:privateAccess out77.pos) + 4) {
                             (@:privateAccess out77.__expand(0));
                         }
+                        var b38: hl.Bytes;
                         b38 = (@:privateAccess out77.b);
+                        var pos39: Int;
                         pos39 = (@:privateAccess out77.pos);
                         b38.setI32((@:privateAccess out77.pos), var1217);
+                        var pos40: Int;
                         pos40 = (@:privateAccess out77.pos);
                         @:privateAccess out77.pos += 4;
                     }
                     for (var23 in (cast var19 : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>)) {
                         if (var23 == null) {
+                            var out78: haxe.io.BytesBuffer;
                             out78 = __ctx.out;
                             if ((@:privateAccess out78.pos) == (@:privateAccess out78.size)) {
                                 (@:privateAccess out78.__expand(0));
                             }
+                            var b39: hl.Bytes;
                             b39 = (@:privateAccess out78.b);
+                            var pos41: Int;
                             pos41 = (@:privateAccess out78.pos);
                             @:privateAccess out78.pos = pos41 + 1;
                             b39[pos41] = 0;
                         } else {
+                            var var1263: Int;
                             var1263 = 0 + 1;
                             if (0 + 1 >= 0 && 0 + 1 < 128) {
+                                var out79: haxe.io.BytesBuffer;
                                 out79 = __ctx.out;
                                 if ((@:privateAccess out79.pos) == (@:privateAccess out79.size)) {
                                     (@:privateAccess out79.__expand(0));
                                 }
+                                var b40: hl.Bytes;
                                 b40 = (@:privateAccess out79.b);
+                                var pos42: Int;
                                 pos42 = (@:privateAccess out79.pos);
                                 @:privateAccess out79.pos = pos42 + 1;
                                 b40[pos42] = var1263;
                             } else {
+                                var out80: haxe.io.BytesBuffer;
                                 out80 = __ctx.out;
                                 if ((@:privateAccess out80.pos) == (@:privateAccess out80.size)) {
                                     (@:privateAccess out80.__expand(0));
                                 }
+                                var b41: hl.Bytes;
                                 b41 = (@:privateAccess out80.b);
+                                var pos43: Int;
                                 pos43 = (@:privateAccess out80.pos);
                                 @:privateAccess out80.pos = pos43 + 1;
                                 b41[pos43] = 128;
+                                var out81: haxe.io.BytesBuffer;
                                 out81 = __ctx.out;
+                                var pos44: Int;
                                 pos44 = (@:privateAccess out81.pos);
                                 if ((@:privateAccess out81.size) < (@:privateAccess out81.pos) + 4) {
                                     (@:privateAccess out81.__expand(0));
                                 }
+                                var b42: hl.Bytes;
                                 b42 = (@:privateAccess out81.b);
+                                var pos45: Int;
                                 pos45 = (@:privateAccess out81.pos);
                                 b42.setI32((@:privateAccess out81.pos), var1263);
+                                var pos46: Int;
                                 pos46 = (@:privateAccess out81.pos);
                                 @:privateAccess out81.pos += 4;
                             }
+                            var a2: Int;
                             a2 = var23.a;
                             if (a2 >= 0 && a2 < 128) {
+                                var out82: haxe.io.BytesBuffer;
                                 out82 = __ctx.out;
                                 if ((@:privateAccess out82.pos) == (@:privateAccess out82.size)) {
                                     (@:privateAccess out82.__expand(0));
                                 }
+                                var b43: hl.Bytes;
                                 b43 = (@:privateAccess out82.b);
+                                var pos47: Int;
                                 pos47 = (@:privateAccess out82.pos);
                                 @:privateAccess out82.pos = pos47 + 1;
                                 b43[pos47] = a2;
                             } else {
+                                var out83: haxe.io.BytesBuffer;
                                 out83 = __ctx.out;
                                 if ((@:privateAccess out83.pos) == (@:privateAccess out83.size)) {
                                     (@:privateAccess out83.__expand(0));
                                 }
+                                var b44: hl.Bytes;
                                 b44 = (@:privateAccess out83.b);
+                                var pos48: Int;
                                 pos48 = (@:privateAccess out83.pos);
                                 @:privateAccess out83.pos = pos48 + 1;
                                 b44[pos48] = 128;
+                                var out84: haxe.io.BytesBuffer;
                                 out84 = __ctx.out;
+                                var pos49: Int;
                                 pos49 = (@:privateAccess out84.pos);
                                 if ((@:privateAccess out84.size) < (@:privateAccess out84.pos) + 4) {
                                     (@:privateAccess out84.__expand(0));
                                 }
+                                var b45: hl.Bytes;
                                 b45 = (@:privateAccess out84.b);
+                                var pos50: Int;
                                 pos50 = (@:privateAccess out84.pos);
                                 b45.setI32((@:privateAccess out84.pos), a2);
+                                var pos51: Int;
                                 pos51 = (@:privateAccess out84.pos);
                                 @:privateAccess out84.pos += 4;
                             }
+                            var t2: Float;
                             t2 = var23.t;
+                            var out85: haxe.io.BytesBuffer;
                             out85 = __ctx.out;
+                            var pos52: Int;
                             pos52 = (@:privateAccess out85.pos);
                             if ((@:privateAccess out85.size) < (@:privateAccess out85.pos) + 4) {
                                 (@:privateAccess out85.__expand(0));
                             }
+                            var pos53: Int;
                             pos53 = (@:privateAccess out85.pos);
                             if ((@:privateAccess out85.pos) & 3 == 0) {
                                 (@:privateAccess out85.b).setF32((@:privateAccess out85.pos), t2);
                             } else {
+                                var bytesAlignBuffer27: hl.Bytes;
                                 bytesAlignBuffer27 = (@:privateAccess haxe.io.Bytes.alignBuffer);
+                                var var1340: Single;
                                 var1340 = t2;
                                 bytesAlignBuffer27.setF32(0, var1340);
                                 ((@:privateAccess out85.b)).blit((@:privateAccess out85.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                             }
+                            var pos54: Int;
                             pos54 = (@:privateAccess out85.pos);
+                            var var1349: Int;
                             var1349 = (@:privateAccess out85.pos) + 4;
                             @:privateAccess out85.pos = var1349;
+                            var uniqId2: Int;
                             uniqId2 = var23.uniqId;
                             if (uniqId2 >= 0 && uniqId2 < 128) {
+                                var out86: haxe.io.BytesBuffer;
                                 out86 = __ctx.out;
                                 if ((@:privateAccess out86.pos) == (@:privateAccess out86.size)) {
                                     (@:privateAccess out86.__expand(0));
                                 }
+                                var b46: hl.Bytes;
                                 b46 = (@:privateAccess out86.b);
+                                var pos55: Int;
                                 pos55 = (@:privateAccess out86.pos);
                                 @:privateAccess out86.pos = pos55 + 1;
                                 b46[pos55] = uniqId2;
                             } else {
+                                var out87: haxe.io.BytesBuffer;
                                 out87 = __ctx.out;
                                 if ((@:privateAccess out87.pos) == (@:privateAccess out87.size)) {
                                     (@:privateAccess out87.__expand(0));
                                 }
+                                var b47: hl.Bytes;
                                 b47 = (@:privateAccess out87.b);
+                                var pos56: Int;
                                 pos56 = (@:privateAccess out87.pos);
                                 @:privateAccess out87.pos = pos56 + 1;
                                 b47[pos56] = 128;
+                                var out88: haxe.io.BytesBuffer;
                                 out88 = __ctx.out;
+                                var pos57: Int;
                                 pos57 = (@:privateAccess out88.pos);
                                 if ((@:privateAccess out88.size) < (@:privateAccess out88.pos) + 4) {
                                     (@:privateAccess out88.__expand(0));
                                 }
+                                var b48: hl.Bytes;
                                 b48 = (@:privateAccess out88.b);
+                                var pos58: Int;
                                 pos58 = (@:privateAccess out88.pos);
                                 b48.setI32((@:privateAccess out88.pos), uniqId2);
+                                var pos59: Int;
                                 pos59 = (@:privateAccess out88.pos);
                                 @:privateAccess out88.pos += 4;
                             }
+                            var val2: Float;
                             val2 = var23.val;
+                            var out89: haxe.io.BytesBuffer;
                             out89 = __ctx.out;
+                            var pos60: Int;
                             pos60 = (@:privateAccess out89.pos);
                             if ((@:privateAccess out89.size) < (@:privateAccess out89.pos) + 4) {
                                 (@:privateAccess out89.__expand(0));
                             }
+                            var pos61: Int;
                             pos61 = (@:privateAccess out89.pos);
                             if ((@:privateAccess out89.pos) & 3 == 0) {
                                 (@:privateAccess out89.b).setF32((@:privateAccess out89.pos), val2);
                             } else {
+                                var bytesAlignBuffer28: hl.Bytes;
                                 bytesAlignBuffer28 = (@:privateAccess haxe.io.Bytes.alignBuffer);
+                                var var1398: Single;
                                 var1398 = val2;
                                 bytesAlignBuffer28.setF32(0, var1398);
                                 ((@:privateAccess out89.b)).blit((@:privateAccess out89.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                             }
+                            var pos62: Int;
                             pos62 = (@:privateAccess out89.pos);
                             @:privateAccess out89.pos += 4;
                         }
@@ -12893,23 +12756,30 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var var1420: Int = customStatuses2.length + 1;
             if (var1420 >= 0 && var1420 < 128) {
+                var out91: haxe.io.BytesBuffer;
                 out91 = __ctx.out;
                 if ((@:privateAccess out91.pos) == (@:privateAccess out91.size)) {
                     (@:privateAccess out91.__expand(0));
                 }
+                var b50: hl.Bytes;
                 b50 = (@:privateAccess out91.b);
+                var pos64: Int;
                 pos64 = (@:privateAccess out91.pos);
                 @:privateAccess out91.pos = pos64 + 1;
                 b50[pos64] = var1420;
             } else {
+                var out92: haxe.io.BytesBuffer;
                 out92 = __ctx.out;
                 if ((@:privateAccess out92.pos) == (@:privateAccess out92.size)) {
                     (@:privateAccess out92.__expand(0));
                 }
+                var b51: hl.Bytes;
                 b51 = (@:privateAccess out92.b);
+                var pos65: Int;
                 pos65 = (@:privateAccess out92.pos);
                 @:privateAccess out92.pos = pos65 + 1;
                 b51[pos65] = 128;
+                var out93: haxe.io.BytesBuffer;
                 out93 = __ctx.out;
                 if ((@:privateAccess out93.size) < (@:privateAccess out93.pos) + 4) {
                     (@:privateAccess out93.__expand(0));
@@ -12919,44 +12789,61 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
             for (var26 in customStatuses2) {
                 if (var26 == null) {
+                    var out94: haxe.io.BytesBuffer;
                     out94 = __ctx.out;
                     if ((@:privateAccess out94.pos) == (@:privateAccess out94.size)) {
                         (@:privateAccess out94.__expand(0));
                     }
+                    var b52: hl.Bytes;
                     b52 = (@:privateAccess out94.b);
+                    var pos66: Int;
                     pos66 = (@:privateAccess out94.pos);
                     @:privateAccess out94.pos = pos66 + 1;
                     b52[pos66] = 0;
                 } else {
+                    var ofString2: haxe.io.Bytes;
                     ofString2 = haxe.io.Bytes.ofString(var26, null);
+                    var length3: Int;
                     length3 = ofString2.length;
+                    var var1467: Int;
                     var1467 = ofString2.length + 1;
                     if (var1467 >= 0 && var1467 < 128) {
+                        var out95: haxe.io.BytesBuffer;
                         out95 = __ctx.out;
                         if ((@:privateAccess out95.pos) == (@:privateAccess out95.size)) {
                             (@:privateAccess out95.__expand(0));
                         }
+                        var b53: hl.Bytes;
                         b53 = (@:privateAccess out95.b);
+                        var pos67: Int;
                         pos67 = (@:privateAccess out95.pos);
                         @:privateAccess out95.pos = pos67 + 1;
                         b53[pos67] = var1467;
                     } else {
+                        var out96: haxe.io.BytesBuffer;
                         out96 = __ctx.out;
                         if ((@:privateAccess out96.pos) == (@:privateAccess out96.size)) {
                             (@:privateAccess out96.__expand(0));
                         }
+                        var b54: hl.Bytes;
                         b54 = (@:privateAccess out96.b);
+                        var pos68: Int;
                         pos68 = (@:privateAccess out96.pos);
                         @:privateAccess out96.pos = pos68 + 1;
                         b54[pos68] = 128;
+                        var out97: haxe.io.BytesBuffer;
                         out97 = __ctx.out;
+                        var pos69: Int;
                         pos69 = (@:privateAccess out97.pos);
                         if ((@:privateAccess out97.size) < (@:privateAccess out97.pos) + 4) {
                             (@:privateAccess out97.__expand(0));
                         }
+                        var b55: hl.Bytes;
                         b55 = (@:privateAccess out97.b);
+                        var pos70: Int;
                         pos70 = (@:privateAccess out97.pos);
                         b55.setI32((@:privateAccess out97.pos), var1467);
+                        var pos71: Int;
                         pos71 = (@:privateAccess out97.pos);
                         @:privateAccess out97.pos += 4;
                     }
@@ -12977,23 +12864,30 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var var1513: Int = affectResists2.length + 1;
             if (var1513 >= 0 && var1513 < 128) {
+                var out99: haxe.io.BytesBuffer;
                 out99 = __ctx.out;
                 if ((@:privateAccess out99.pos) == (@:privateAccess out99.size)) {
                     (@:privateAccess out99.__expand(0));
                 }
+                var b57: hl.Bytes;
                 b57 = (@:privateAccess out99.b);
+                var pos73: Int;
                 pos73 = (@:privateAccess out99.pos);
                 @:privateAccess out99.pos = pos73 + 1;
                 b57[pos73] = var1513;
             } else {
+                var out100: haxe.io.BytesBuffer;
                 out100 = __ctx.out;
                 if ((@:privateAccess out100.pos) == (@:privateAccess out100.size)) {
                     (@:privateAccess out100.__expand(0));
                 }
+                var b58: hl.Bytes;
                 b58 = (@:privateAccess out100.b);
+                var pos74: Int;
                 pos74 = (@:privateAccess out100.pos);
                 @:privateAccess out100.pos = pos74 + 1;
                 b58[pos74] = 128;
+                var out101: haxe.io.BytesBuffer;
                 out101 = __ctx.out;
                 if ((@:privateAccess out101.size) < (@:privateAccess out101.pos) + 4) {
                     (@:privateAccess out101.__expand(0));
@@ -13002,20 +12896,26 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 @:privateAccess out101.pos += 4;
             }
             for (var1547 in affectResists2) {
+                var out102: haxe.io.BytesBuffer;
                 out102 = __ctx.out;
+                var pos75: Int;
                 pos75 = (@:privateAccess out102.pos);
                 if ((@:privateAccess out102.size) < (@:privateAccess out102.pos) + 4) {
                     (@:privateAccess out102.__expand(0));
                 }
+                var pos76: Int;
                 pos76 = (@:privateAccess out102.pos);
                 if ((@:privateAccess out102.pos) & 3 == 0) {
                     (@:privateAccess out102.b).setF32((@:privateAccess out102.pos), var1547);
                 } else {
+                    var bytesAlignBuffer29: hl.Bytes;
                     bytesAlignBuffer29 = (@:privateAccess haxe.io.Bytes.alignBuffer);
+                    var var1567: Single;
                     var1567 = var1547;
                     bytesAlignBuffer29.setF32(0, var1567);
                     ((@:privateAccess out102.b)).blit((@:privateAccess out102.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                 }
+                var pos77: Int;
                 pos77 = (@:privateAccess out102.pos);
                 @:privateAccess out102.pos += 4;
             }
@@ -13069,23 +12969,30 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var fbits: Int = 0;
             var var1628: Int = fbits + 1;
             if (fbits + 1 >= 0 && fbits + 1 < 128) {
+                var out108: haxe.io.BytesBuffer;
                 out108 = __ctx.out;
                 if ((@:privateAccess out108.pos) == (@:privateAccess out108.size)) {
                     (@:privateAccess out108.__expand(0));
                 }
+                var b63: hl.Bytes;
                 b63 = (@:privateAccess out108.b);
+                var pos82: Int;
                 pos82 = (@:privateAccess out108.pos);
                 @:privateAccess out108.pos = pos82 + 1;
                 b63[pos82] = var1628;
             } else {
+                var out109: haxe.io.BytesBuffer;
                 out109 = __ctx.out;
                 if ((@:privateAccess out109.pos) == (@:privateAccess out109.size)) {
                     (@:privateAccess out109.__expand(0));
                 }
+                var b64: hl.Bytes;
                 b64 = (@:privateAccess out109.b);
+                var pos83: Int;
                 pos83 = (@:privateAccess out109.pos);
                 @:privateAccess out109.pos = pos83 + 1;
                 b64[pos83] = 128;
+                var out110: haxe.io.BytesBuffer;
                 out110 = __ctx.out;
                 if ((@:privateAccess out110.size) < (@:privateAccess out110.pos) + 4) {
                     (@:privateAccess out110.__expand(0));
@@ -13095,23 +13002,30 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
             var vCx: Int = v.cx;
             if (vCx >= 0 && vCx < 128) {
+                var out111: haxe.io.BytesBuffer;
                 out111 = __ctx.out;
                 if ((@:privateAccess out111.pos) == (@:privateAccess out111.size)) {
                     (@:privateAccess out111.__expand(0));
                 }
+                var b65: hl.Bytes;
                 b65 = (@:privateAccess out111.b);
+                var pos84: Int;
                 pos84 = (@:privateAccess out111.pos);
                 @:privateAccess out111.pos = pos84 + 1;
                 b65[pos84] = vCx;
             } else {
+                var out112: haxe.io.BytesBuffer;
                 out112 = __ctx.out;
                 if ((@:privateAccess out112.pos) == (@:privateAccess out112.size)) {
                     (@:privateAccess out112.__expand(0));
                 }
+                var b66: hl.Bytes;
                 b66 = (@:privateAccess out112.b);
+                var pos85: Int;
                 pos85 = (@:privateAccess out112.pos);
                 @:privateAccess out112.pos = pos85 + 1;
                 b66[pos85] = 128;
+                var out113: haxe.io.BytesBuffer;
                 out113 = __ctx.out;
                 if ((@:privateAccess out113.size) < (@:privateAccess out113.pos) + 4) {
                     (@:privateAccess out113.__expand(0));
@@ -13121,23 +13035,30 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
             var vUntilY: Int = v.untilY;
             if (vUntilY >= 0 && vUntilY < 128) {
+                var out114: haxe.io.BytesBuffer;
                 out114 = __ctx.out;
                 if ((@:privateAccess out114.pos) == (@:privateAccess out114.size)) {
                     (@:privateAccess out114.__expand(0));
                 }
+                var b67: hl.Bytes;
                 b67 = (@:privateAccess out114.b);
+                var pos86: Int;
                 pos86 = (@:privateAccess out114.pos);
                 @:privateAccess out114.pos = pos86 + 1;
                 b67[pos86] = vUntilY;
             } else {
+                var out115: haxe.io.BytesBuffer;
                 out115 = __ctx.out;
                 if ((@:privateAccess out115.pos) == (@:privateAccess out115.size)) {
                     (@:privateAccess out115.__expand(0));
                 }
+                var b68: hl.Bytes;
                 b68 = (@:privateAccess out115.b);
+                var pos87: Int;
                 pos87 = (@:privateAccess out115.pos);
                 @:privateAccess out115.pos = pos87 + 1;
                 b68[pos87] = 128;
+                var out116: haxe.io.BytesBuffer;
                 out116 = __ctx.out;
                 if ((@:privateAccess out116.size) < (@:privateAccess out116.pos) + 4) {
                     (@:privateAccess out116.__expand(0));
@@ -13268,23 +13189,30 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var var1895: Int = diminishingReturns2.length + 1;
             if (var1895 >= 0 && var1895 < 128) {
+                var out129: haxe.io.BytesBuffer;
                 out129 = __ctx.out;
                 if ((@:privateAccess out129.pos) == (@:privateAccess out129.size)) {
                     (@:privateAccess out129.__expand(0));
                 }
+                var b76: hl.Bytes;
                 b76 = (@:privateAccess out129.b);
+                var pos95: Int;
                 pos95 = (@:privateAccess out129.pos);
                 @:privateAccess out129.pos = pos95 + 1;
                 b76[pos95] = var1895;
             } else {
+                var out130: haxe.io.BytesBuffer;
                 out130 = __ctx.out;
                 if ((@:privateAccess out130.pos) == (@:privateAccess out130.size)) {
                     (@:privateAccess out130.__expand(0));
                 }
+                var b77: hl.Bytes;
                 b77 = (@:privateAccess out130.b);
+                var pos96: Int;
                 pos96 = (@:privateAccess out130.pos);
                 @:privateAccess out130.pos = pos96 + 1;
                 b77[pos96] = 128;
+                var out131: haxe.io.BytesBuffer;
                 out131 = __ctx.out;
                 if ((@:privateAccess out131.size) < (@:privateAccess out131.pos) + 4) {
                     (@:privateAccess out131.__expand(0));
@@ -13294,31 +13222,42 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
             for (var1929 in diminishingReturns2) {
                 if (var1929 >= 0 && var1929 < 128) {
+                    var out132: haxe.io.BytesBuffer;
                     out132 = __ctx.out;
                     if ((@:privateAccess out132.pos) == (@:privateAccess out132.size)) {
                         (@:privateAccess out132.__expand(0));
                     }
+                    var b78: hl.Bytes;
                     b78 = (@:privateAccess out132.b);
+                    var pos97: Int;
                     pos97 = (@:privateAccess out132.pos);
                     @:privateAccess out132.pos = pos97 + 1;
                     b78[pos97] = var1929;
                 } else {
+                    var out133: haxe.io.BytesBuffer;
                     out133 = __ctx.out;
                     if ((@:privateAccess out133.pos) == (@:privateAccess out133.size)) {
                         (@:privateAccess out133.__expand(0));
                     }
+                    var b79: hl.Bytes;
                     b79 = (@:privateAccess out133.b);
+                    var pos98: Int;
                     pos98 = (@:privateAccess out133.pos);
                     @:privateAccess out133.pos = pos98 + 1;
                     b79[pos98] = 128;
+                    var out134: haxe.io.BytesBuffer;
                     out134 = __ctx.out;
+                    var pos99: Int;
                     pos99 = (@:privateAccess out134.pos);
                     if ((@:privateAccess out134.size) < (@:privateAccess out134.pos) + 4) {
                         (@:privateAccess out134.__expand(0));
                     }
+                    var b80: hl.Bytes;
                     b80 = (@:privateAccess out134.b);
+                    var pos100: Int;
                     pos100 = (@:privateAccess out134.pos);
                     b80.setI32((@:privateAccess out134.pos), var1929);
+                    var pos101: Int;
                     pos101 = (@:privateAccess out134.pos);
                     @:privateAccess out134.pos += 4;
                 }
@@ -13337,23 +13276,30 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var var1975: Int = diminishingReturnsTimers2.length + 1;
             if (var1975 >= 0 && var1975 < 128) {
+                var out136: haxe.io.BytesBuffer;
                 out136 = __ctx.out;
                 if ((@:privateAccess out136.pos) == (@:privateAccess out136.size)) {
                     (@:privateAccess out136.__expand(0));
                 }
+                var b82: hl.Bytes;
                 b82 = (@:privateAccess out136.b);
+                var pos103: Int;
                 pos103 = (@:privateAccess out136.pos);
                 @:privateAccess out136.pos = pos103 + 1;
                 b82[pos103] = var1975;
             } else {
+                var out137: haxe.io.BytesBuffer;
                 out137 = __ctx.out;
                 if ((@:privateAccess out137.pos) == (@:privateAccess out137.size)) {
                     (@:privateAccess out137.__expand(0));
                 }
+                var b83: hl.Bytes;
                 b83 = (@:privateAccess out137.b);
+                var pos104: Int;
                 pos104 = (@:privateAccess out137.pos);
                 @:privateAccess out137.pos = pos104 + 1;
                 b83[pos104] = 128;
+                var out138: haxe.io.BytesBuffer;
                 out138 = __ctx.out;
                 if ((@:privateAccess out138.size) < (@:privateAccess out138.pos) + 4) {
                     (@:privateAccess out138.__expand(0));
@@ -13362,20 +13308,26 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 @:privateAccess out138.pos += 4;
             }
             for (var2009 in diminishingReturnsTimers2) {
+                var out139: haxe.io.BytesBuffer;
                 out139 = __ctx.out;
+                var pos105: Int;
                 pos105 = (@:privateAccess out139.pos);
                 if ((@:privateAccess out139.size) < (@:privateAccess out139.pos) + 4) {
                     (@:privateAccess out139.__expand(0));
                 }
+                var pos106: Int;
                 pos106 = (@:privateAccess out139.pos);
                 if ((@:privateAccess out139.pos) & 3 == 0) {
                     (@:privateAccess out139.b).setF32((@:privateAccess out139.pos), var2009);
                 } else {
+                    var bytesAlignBuffer33: hl.Bytes;
                     bytesAlignBuffer33 = (@:privateAccess haxe.io.Bytes.alignBuffer);
+                    var var2029: Single;
                     var2029 = var2009;
                     bytesAlignBuffer33.setF32(0, var2029);
                     ((@:privateAccess out139.b)).blit((@:privateAccess out139.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                 }
+                var pos107: Int;
                 pos107 = (@:privateAccess out139.pos);
                 @:privateAccess out139.pos += 4;
             }
@@ -13402,23 +13354,30 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         } else {
             var var2061: Int = receivedAffixes2.length + 1;
             if (var2061 >= 0 && var2061 < 128) {
+                var out142: haxe.io.BytesBuffer;
                 out142 = __ctx.out;
                 if ((@:privateAccess out142.pos) == (@:privateAccess out142.size)) {
                     (@:privateAccess out142.__expand(0));
                 }
+                var b86: hl.Bytes;
                 b86 = (@:privateAccess out142.b);
+                var pos110: Int;
                 pos110 = (@:privateAccess out142.pos);
                 @:privateAccess out142.pos = pos110 + 1;
                 b86[pos110] = var2061;
             } else {
+                var out143: haxe.io.BytesBuffer;
                 out143 = __ctx.out;
                 if ((@:privateAccess out143.pos) == (@:privateAccess out143.size)) {
                     (@:privateAccess out143.__expand(0));
                 }
+                var b87: hl.Bytes;
                 b87 = (@:privateAccess out143.b);
+                var pos111: Int;
                 pos111 = (@:privateAccess out143.pos);
                 @:privateAccess out143.pos = pos111 + 1;
                 b87[pos111] = 128;
+                var out144: haxe.io.BytesBuffer;
                 out144 = __ctx.out;
                 if ((@:privateAccess out144.size) < (@:privateAccess out144.pos) + 4) {
                     (@:privateAccess out144.__expand(0));
@@ -13428,111 +13387,152 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             }
             for (var32 in receivedAffixes2) {
                 if (var32 == null) {
+                    var out145: haxe.io.BytesBuffer;
                     out145 = __ctx.out;
                     if ((@:privateAccess out145.pos) == (@:privateAccess out145.size)) {
                         (@:privateAccess out145.__expand(0));
                     }
+                    var b88: hl.Bytes;
                     b88 = (@:privateAccess out145.b);
+                    var pos112: Int;
                     pos112 = (@:privateAccess out145.pos);
                     @:privateAccess out145.pos = pos112 + 1;
                     b88[pos112] = 0;
                 } else {
+                    var var2106: Int;
                     var2106 = 0;
                     if (var32.k != null) {
                         var2106 = var2106 | 1;
                     }
+                    var var2111: Int;
                     var2111 = var2106 + 1;
                     if (var2106 + 1 >= 0 && var2106 + 1 < 128) {
+                        var out146: haxe.io.BytesBuffer;
                         out146 = __ctx.out;
                         if ((@:privateAccess out146.pos) == (@:privateAccess out146.size)) {
                             (@:privateAccess out146.__expand(0));
                         }
+                        var b89: hl.Bytes;
                         b89 = (@:privateAccess out146.b);
+                        var pos113: Int;
                         pos113 = (@:privateAccess out146.pos);
                         @:privateAccess out146.pos = pos113 + 1;
                         b89[pos113] = var2111;
                     } else {
+                        var out147: haxe.io.BytesBuffer;
                         out147 = __ctx.out;
                         if ((@:privateAccess out147.pos) == (@:privateAccess out147.size)) {
                             (@:privateAccess out147.__expand(0));
                         }
+                        var b90: hl.Bytes;
                         b90 = (@:privateAccess out147.b);
+                        var pos114: Int;
                         pos114 = (@:privateAccess out147.pos);
                         @:privateAccess out147.pos = pos114 + 1;
                         b90[pos114] = 128;
+                        var out148: haxe.io.BytesBuffer;
                         out148 = __ctx.out;
+                        var pos115: Int;
                         pos115 = (@:privateAccess out148.pos);
                         if ((@:privateAccess out148.size) < (@:privateAccess out148.pos) + 4) {
                             (@:privateAccess out148.__expand(0));
                         }
+                        var b91: hl.Bytes;
                         b91 = (@:privateAccess out148.b);
+                        var pos116: Int;
                         pos116 = (@:privateAccess out148.pos);
                         b91.setI32((@:privateAccess out148.pos), var2111);
+                        var pos117: Int;
                         pos117 = (@:privateAccess out148.pos);
                         @:privateAccess out148.pos += 4;
                     }
                     if (var2106 & 1 != 0) {
+                        var k2: String;
                         k2 = var32.k;
                         if (k2 == null) {
+                            var out149: haxe.io.BytesBuffer;
                             out149 = __ctx.out;
                             if ((@:privateAccess out149.pos) == (@:privateAccess out149.size)) {
                                 (@:privateAccess out149.__expand(0));
                             }
+                            var b92: hl.Bytes;
                             b92 = (@:privateAccess out149.b);
+                            var pos118: Int;
                             pos118 = (@:privateAccess out149.pos);
                             @:privateAccess out149.pos = pos118 + 1;
                             b92[pos118] = 0;
                         } else {
+                            var ofString3: haxe.io.Bytes;
                             ofString3 = haxe.io.Bytes.ofString(k2, null);
+                            var length4: Int;
                             length4 = ofString3.length;
+                            var var2159: Int;
                             var2159 = ofString3.length + 1;
                             if (var2159 >= 0 && var2159 < 128) {
+                                var out150: haxe.io.BytesBuffer;
                                 out150 = __ctx.out;
                                 if ((@:privateAccess out150.pos) == (@:privateAccess out150.size)) {
                                     (@:privateAccess out150.__expand(0));
                                 }
+                                var b93: hl.Bytes;
                                 b93 = (@:privateAccess out150.b);
+                                var pos119: Int;
                                 pos119 = (@:privateAccess out150.pos);
                                 @:privateAccess out150.pos = pos119 + 1;
                                 b93[pos119] = var2159;
                             } else {
+                                var out151: haxe.io.BytesBuffer;
                                 out151 = __ctx.out;
                                 if ((@:privateAccess out151.pos) == (@:privateAccess out151.size)) {
                                     (@:privateAccess out151.__expand(0));
                                 }
+                                var b94: hl.Bytes;
                                 b94 = (@:privateAccess out151.b);
+                                var pos120: Int;
                                 pos120 = (@:privateAccess out151.pos);
                                 @:privateAccess out151.pos = pos120 + 1;
                                 b94[pos120] = 128;
+                                var out152: haxe.io.BytesBuffer;
                                 out152 = __ctx.out;
+                                var pos121: Int;
                                 pos121 = (@:privateAccess out152.pos);
                                 if ((@:privateAccess out152.size) < (@:privateAccess out152.pos) + 4) {
                                     (@:privateAccess out152.__expand(0));
                                 }
+                                var b95: hl.Bytes;
                                 b95 = (@:privateAccess out152.b);
+                                var pos122: Int;
                                 pos122 = (@:privateAccess out152.pos);
                                 b95.setI32((@:privateAccess out152.pos), var2159);
+                                var pos123: Int;
                                 pos123 = (@:privateAccess out152.pos);
                                 @:privateAccess out152.pos += 4;
                             }
                             (@:privateAccess __ctx.out.__add((@:privateAccess ofString3.b), 0, ofString3.length));
                         }
                     }
+                    var t3: Float;
                     t3 = var32.t;
+                    var out153: haxe.io.BytesBuffer;
                     out153 = __ctx.out;
+                    var pos124: Int;
                     pos124 = (@:privateAccess out153.pos);
                     if ((@:privateAccess out153.size) < (@:privateAccess out153.pos) + 4) {
                         (@:privateAccess out153.__expand(0));
                     }
+                    var pos125: Int;
                     pos125 = (@:privateAccess out153.pos);
                     if ((@:privateAccess out153.pos) & 3 == 0) {
                         (@:privateAccess out153.b).setF32((@:privateAccess out153.pos), t3);
                     } else {
+                        var bytesAlignBuffer34: hl.Bytes;
                         bytesAlignBuffer34 = (@:privateAccess haxe.io.Bytes.alignBuffer);
+                        var var2211: Single;
                         var2211 = t3;
                         bytesAlignBuffer34.setF32(0, var2211);
                         ((@:privateAccess out153.b)).blit((@:privateAccess out153.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                     }
+                    var pos126: Int;
                     pos126 = (@:privateAccess out153.pos);
                     @:privateAccess out153.pos += 4;
                 }
@@ -13822,56 +13822,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
-        var var53: Array<Array<Affect>>;
-        var input21: haxe.io.Bytes;
-        var inPos2: Int;
-        var var61: Int;
-        var var442: Int;
-        var e0: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>;
-        var var450: Int;
-        var input22: haxe.io.Bytes;
-        var inPos3: Int;
-        var var67: Int;
-        var var458: Int;
-        var var70: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
-        var input23: haxe.io.Bytes;
-        var inPos23: Int;
-        var var469: Int;
-        var var471: Int;
-        var var478: Int;
-        var float21: Float;
-        var input24: haxe.io.Bytes;
-        var inPos24: Int;
-        var var486: Int;
-        var var488: Int;
-        var float23: Float;
-        var var517: Array<String>;
-        var input26: haxe.io.Bytes;
-        var inPos26: Int;
-        var var527: Int;
-        var var529: Int;
-        var e01: String;
-        var var81: Array<Float>;
-        var e03: Float;
-        var var86: Array<Int>;
-        var input38: haxe.io.Bytes;
-        var inPos38: Int;
-        var var730: Int;
-        var e031: Int;
-        var var758: Array<Float>;
-        var var807: Array<{ var k: String; var t: Float; }>;
-        var input42: haxe.io.Bytes;
-        var inPos42: Int;
-        var var817: Int;
-        var var819: Int;
-        var e02: { var k: String; var t: Float; };
-        var var77: String;
-        var input43: haxe.io.Bytes;
-        var inPos43: Int;
-        var var835: Int;
-        var var837: Int;
-        var var80: String;
-        var float32: Float;
         this.cd = (cast __ctx.getRef(tool.Cooldown, tool.Cooldown.__clid) : tool.Cooldown);
         var input2: haxe.io.Bytes = __ctx.input;
         var inPos4: Int = __ctx.inPos;
@@ -14111,6 +14061,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var421 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var53: Array<Array<Affect>>;
         if (var421 == 0) {
             var53 = null;
         } else {
@@ -14120,54 +14071,76 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var431[var429 - 1] = cast null;
             }
             for (var59 in 0...var429) {
+                var input21: haxe.io.Bytes;
                 input21 = __ctx.input;
+                var inPos2: Int;
                 inPos2 = __ctx.inPos;
+                var var61: Int;
                 var61 = inPos2;
                 __ctx.inPos = inPos2 + 1;
+                var var442: Int;
                 var442 = input21.get(inPos2);
                 if (var442 == 128) {
                     var442 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var e0: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>;
                 if (var442 == 0) {
                     e0 = null;
                 } else {
+                    var var450: Int;
                     var450 = var442 - 1;
                     e0 = ([] : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>);
                     for (var65 in 0...var450) {
+                        var input22: haxe.io.Bytes;
                         input22 = __ctx.input;
+                        var inPos3: Int;
                         inPos3 = __ctx.inPos;
+                        var var67: Int;
                         var67 = inPos3;
                         __ctx.inPos = inPos3 + 1;
+                        var var458: Int;
                         var458 = input22.get(inPos3);
                         if (var458 == 128) {
                             var458 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
                         }
+                        var var70: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
                         if (var458 == 0) {
                             var70 = null;
                         } else {
+                            var input23: haxe.io.Bytes;
                             input23 = __ctx.input;
+                            var inPos23: Int;
                             inPos23 = __ctx.inPos;
+                            var var469: Int;
                             var469 = inPos23;
                             __ctx.inPos = inPos23 + 1;
+                            var var471: Int;
                             var471 = input23.get(inPos23);
                             if (var471 == 128) {
                                 var471 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
+                            var var478: Int;
                             var478 = var471;
+                            var float21: Float;
                             float21 = __ctx.input.getFloat(__ctx.inPos);
                             __ctx.inPos += 4;
+                            var input24: haxe.io.Bytes;
                             input24 = __ctx.input;
+                            var inPos24: Int;
                             inPos24 = __ctx.inPos;
+                            var var486: Int;
                             var486 = inPos24;
                             __ctx.inPos = inPos24 + 1;
+                            var var488: Int;
                             var488 = input24.get(inPos24);
                             if (var488 == 128) {
                                 var488 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
+                            var float23: Float;
                             float23 = __ctx.input.getFloat(__ctx.inPos);
                             __ctx.inPos += 4;
                             var70 = { a: var478, t: float21, uniqId: var488, val: float23 };
@@ -14189,21 +14162,27 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var507 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var517: Array<String>;
         if (var507 == 0) {
             var517 = null;
         } else {
             var517 = ([] : Array<String>);
             var var523: Int = var507 - 1;
             for (var524 in 0...var523) {
+                var input26: haxe.io.Bytes;
                 input26 = __ctx.input;
+                var inPos26: Int;
                 inPos26 = __ctx.inPos;
+                var var527: Int;
                 var527 = inPos26;
                 __ctx.inPos = inPos26 + 1;
+                var var529: Int;
                 var529 = input26.get(inPos26);
                 if (var529 == 128) {
                     var529 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var e01: String;
                 if (var529 == 0) {
                     e01 = null;
                 } else {
@@ -14223,6 +14202,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var550 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var81: Array<Float>;
+        var e03: Float;
         if (var550 == 0) {
             var81 = null;
         } else {
@@ -14333,6 +14314,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var700 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var86: Array<Int>;
         if (var700 == 0) {
             var86 = null;
         } else {
@@ -14342,10 +14324,14 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 var715[var710 - 1] = cast(null, Int);
             }
             for (var727 in 0...var710) {
+                var input38: haxe.io.Bytes;
                 input38 = __ctx.input;
+                var inPos38: Int;
                 inPos38 = __ctx.inPos;
+                var var730: Int;
                 var730 = inPos38;
                 __ctx.inPos = inPos38 + 1;
+                var e031: Int;
                 e031 = input38.get(inPos38);
                 if (e031 == 128) {
                     e031 = __ctx.input.getInt32(__ctx.inPos);
@@ -14365,6 +14351,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var747 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var758: Array<Float>;
         if (var747 == 0) {
             var758 = null;
         } else {
@@ -14394,35 +14381,47 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var797 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var807: Array<{ var k: String; var t: Float; }>;
         if (var797 == 0) {
             var807 = null;
         } else {
             var807 = ([] : Array<{ var k: String; var t: Float; }>);
             var var813: Int = var797 - 1;
             for (var814 in 0...var813) {
+                var input42: haxe.io.Bytes;
                 input42 = __ctx.input;
+                var inPos42: Int;
                 inPos42 = __ctx.inPos;
+                var var817: Int;
                 var817 = inPos42;
                 __ctx.inPos = inPos42 + 1;
+                var var819: Int;
                 var819 = input42.get(inPos42);
                 if (var819 == 128) {
                     var819 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var e02: { var k: String; var t: Float; };
                 if (var819 == 0) {
                     e02 = null;
                 } else {
+                    var var77: String;
                     var77 = null;
                     if (var819 - 1 & 1 != 0) {
+                        var input43: haxe.io.Bytes;
                         input43 = __ctx.input;
+                        var inPos43: Int;
                         inPos43 = __ctx.inPos;
+                        var var835: Int;
                         var835 = inPos43;
                         __ctx.inPos = inPos43 + 1;
+                        var var837: Int;
                         var837 = input43.get(inPos43);
                         if (var837 == 128) {
                             var837 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
                         }
+                        var var80: String;
                         if (var837 == 0) {
                             var80 = null;
                         } else {
@@ -14431,6 +14430,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         }
                         var77 = var80;
                     }
+                    var float32: Float;
                     float32 = __ctx.input.getFloat(__ctx.inPos);
                     __ctx.inPos += 4;
                     e02 = { k: var77, t: float32 };

@@ -32,24 +32,13 @@ class GlowKey extends hxsl.Shader {
     }
 
     public function getGlowData(index: Int): { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } {
-        var var21: Float;
-        var var25: Float;
-        var var31: Float;
-        var var36: Float;
-        var var43: Float;
-        var var47: Float;
-        var var52: Float;
-        var var57: Float;
-        var var63: Float;
-        var var67: Float;
-        var var73: Float;
-        var var78: Float;
         if (index >= this.colorsCount__) {
             tool.log.LogUtils.logError('Out of bounds index $index for glow shader with colors count ${this.colorsCount__}', cast { fileName: "src/shader/GlowKey.hx", lineNumber: 73, className: "shader.GlowKey", methodName: "getGlowData" });
             return cast { inner: 0 };
         }
         var var15: h3d.Vector = this.colorKeys__[index];
         var w2: Float = var15.w;
+        var var21: Float;
         if (w2 < 0.0) {
             var21 = 0.0;
         } else {
@@ -61,6 +50,7 @@ class GlowKey extends hxsl.Shader {
         }
         var var110: Int = Std.int(var21 * 255.0 + 0.499) << 24;
         var x2: Float = var15.x;
+        var var25: Float;
         if (x2 < 0.0) {
             var25 = 0.0;
         } else {
@@ -72,6 +62,7 @@ class GlowKey extends hxsl.Shader {
         }
         var var116: Int = var110 | Std.int(var25 * 255.0 + 0.499) << 16;
         var y2: Float = var15.y;
+        var var31: Float;
         if (y2 < 0.0) {
             var31 = 0.0;
         } else {
@@ -83,6 +74,7 @@ class GlowKey extends hxsl.Shader {
         }
         var var123: Int = var116 | Std.int(var31 * 255.0 + 0.499) << 8;
         var z2: Float = var15.z;
+        var var36: Float;
         if (z2 < 0.0) {
             var36 = 0.0;
         } else {
@@ -95,6 +87,7 @@ class GlowKey extends hxsl.Shader {
         var var39: Null<Int> = -16777216 ^ (var123 | Std.int(var36 * 255.0 + 0.499));
         var var18: h3d.Vector = this.innerColors__[index];
         var w3: Float = var18.w;
+        var var43: Float;
         if (w3 < 0.0) {
             var43 = 0.0;
         } else {
@@ -106,6 +99,7 @@ class GlowKey extends hxsl.Shader {
         }
         var var141: Int = Std.int(var43 * 255.0 + 0.499) << 24;
         var x3: Float = var18.x;
+        var var47: Float;
         if (x3 < 0.0) {
             var47 = 0.0;
         } else {
@@ -117,6 +111,7 @@ class GlowKey extends hxsl.Shader {
         }
         var var148: Int = var141 | Std.int(var47 * 255.0 + 0.499) << 16;
         var y3: Float = var18.y;
+        var var52: Float;
         if (y3 < 0.0) {
             var52 = 0.0;
         } else {
@@ -128,6 +123,7 @@ class GlowKey extends hxsl.Shader {
         }
         var var155: Int = var148 | Std.int(var52 * 255.0 + 0.499) << 8;
         var z3: Float = var18.z;
+        var var57: Float;
         if (z3 < 0.0) {
             var57 = 0.0;
         } else {
@@ -140,6 +136,7 @@ class GlowKey extends hxsl.Shader {
         var var162: Int = -16777216 ^ (var155 | Std.int(var57 * 255.0 + 0.499));
         var var40: h3d.Vector = this.outerColors__[index];
         var w4: Float = var40.w;
+        var var63: Float;
         if (w4 < 0.0) {
             var63 = 0.0;
         } else {
@@ -151,6 +148,7 @@ class GlowKey extends hxsl.Shader {
         }
         var var173: Int = Std.int(var63 * 255.0 + 0.499) << 24;
         var x4: Float = var40.x;
+        var var67: Float;
         if (x4 < 0.0) {
             var67 = 0.0;
         } else {
@@ -162,6 +160,7 @@ class GlowKey extends hxsl.Shader {
         }
         var var179: Int = var173 | Std.int(var67 * 255.0 + 0.499) << 16;
         var y4: Float = var40.y;
+        var var73: Float;
         if (y4 < 0.0) {
             var73 = 0.0;
         } else {
@@ -173,6 +172,7 @@ class GlowKey extends hxsl.Shader {
         }
         var var186: Int = var179 | Std.int(var73 * 255.0 + 0.499) << 8;
         var z4: Float = var40.z;
+        var var78: Float;
         if (z4 < 0.0) {
             var78 = 0.0;
         } else {
@@ -193,50 +193,14 @@ class GlowKey extends hxsl.Shader {
     }
 
     public function getGlowDatas(): Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> {
-        var var11: h3d.Vector;
-        var w2: Float;
-        var var17: Float;
-        var var8: Int;
-        var x2: Float;
-        var var21: Float;
-        var var100: Int;
-        var y2: Float;
-        var var27: Float;
-        var var105: Int;
-        var z2: Float;
-        var var32: Float;
-        var var35: Null<Int>;
-        var var14: h3d.Vector;
-        var w3: Float;
-        var var39: Float;
-        var var123: Int;
-        var x3: Float;
-        var var43: Float;
-        var var132: Int;
-        var y3: Float;
-        var var48: Float;
-        var var139: Int;
-        var z3: Float;
-        var var53: Float;
-        var var146: Int;
-        var var36: h3d.Vector;
-        var w4: Float;
-        var var59: Float;
-        var var155: Int;
-        var x4: Float;
-        var var63: Float;
-        var var163: Int;
-        var y4: Float;
-        var var69: Float;
-        var var168: Int;
-        var z4: Float;
-        var var74: Float;
-        var var80: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; };
         var glowDatas: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = ([] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         var colorsCount__2: Int = this.colorsCount__;
         for (i in 0...colorsCount__2) {
+            var var11: h3d.Vector;
             var11 = this.colorKeys__[i];
+            var w2: Float;
             w2 = var11.w;
+            var var17: Float;
             if (w2 < 0.0) {
                 var17 = 0.0;
             } else {
@@ -246,8 +210,11 @@ class GlowKey extends hxsl.Shader {
                     var17 = w2;
                 }
             }
+            var var8: Int;
             var8 = Std.int(var17 * 255.0 + 0.499);
+            var x2: Float;
             x2 = var11.x;
+            var var21: Float;
             if (x2 < 0.0) {
                 var21 = 0.0;
             } else {
@@ -257,8 +224,11 @@ class GlowKey extends hxsl.Shader {
                     var21 = x2;
                 }
             }
+            var var100: Int;
             var100 = var8 << 24 | Std.int(var21 * 255.0 + 0.499) << 16;
+            var y2: Float;
             y2 = var11.y;
+            var var27: Float;
             if (y2 < 0.0) {
                 var27 = 0.0;
             } else {
@@ -268,8 +238,11 @@ class GlowKey extends hxsl.Shader {
                     var27 = y2;
                 }
             }
+            var var105: Int;
             var105 = Std.int(var27 * 255.0 + 0.499);
+            var z2: Float;
             z2 = var11.z;
+            var var32: Float;
             if (z2 < 0.0) {
                 var32 = 0.0;
             } else {
@@ -279,9 +252,13 @@ class GlowKey extends hxsl.Shader {
                     var32 = z2;
                 }
             }
+            var var35: Null<Int>;
             var35 = -16777216 ^ (var100 | var105 << 8 | Std.int(var32 * 255.0 + 0.499));
+            var var14: h3d.Vector;
             var14 = this.innerColors__[i];
+            var w3: Float;
             w3 = var14.w;
+            var var39: Float;
             if (w3 < 0.0) {
                 var39 = 0.0;
             } else {
@@ -291,8 +268,11 @@ class GlowKey extends hxsl.Shader {
                     var39 = w3;
                 }
             }
+            var var123: Int;
             var123 = Std.int(var39 * 255.0 + 0.499);
+            var x3: Float;
             x3 = var14.x;
+            var var43: Float;
             if (x3 < 0.0) {
                 var43 = 0.0;
             } else {
@@ -302,8 +282,11 @@ class GlowKey extends hxsl.Shader {
                     var43 = x3;
                 }
             }
+            var var132: Int;
             var132 = var123 << 24 | Std.int(var43 * 255.0 + 0.499) << 16;
+            var y3: Float;
             y3 = var14.y;
+            var var48: Float;
             if (y3 < 0.0) {
                 var48 = 0.0;
             } else {
@@ -313,8 +296,11 @@ class GlowKey extends hxsl.Shader {
                     var48 = y3;
                 }
             }
+            var var139: Int;
             var139 = var132 | Std.int(var48 * 255.0 + 0.499) << 8;
+            var z3: Float;
             z3 = var14.z;
+            var var53: Float;
             if (z3 < 0.0) {
                 var53 = 0.0;
             } else {
@@ -324,9 +310,13 @@ class GlowKey extends hxsl.Shader {
                     var53 = z3;
                 }
             }
+            var var146: Int;
             var146 = -16777216 ^ (var139 | Std.int(var53 * 255.0 + 0.499));
+            var var36: h3d.Vector;
             var36 = this.outerColors__[i];
+            var w4: Float;
             w4 = var36.w;
+            var var59: Float;
             if (w4 < 0.0) {
                 var59 = 0.0;
             } else {
@@ -336,8 +326,11 @@ class GlowKey extends hxsl.Shader {
                     var59 = w4;
                 }
             }
+            var var155: Int;
             var155 = Std.int(var59 * 255.0 + 0.499);
+            var x4: Float;
             x4 = var36.x;
+            var var63: Float;
             if (x4 < 0.0) {
                 var63 = 0.0;
             } else {
@@ -347,8 +340,11 @@ class GlowKey extends hxsl.Shader {
                     var63 = x4;
                 }
             }
+            var var163: Int;
             var163 = var155 << 24 | Std.int(var63 * 255.0 + 0.499) << 16;
+            var y4: Float;
             y4 = var36.y;
+            var var69: Float;
             if (y4 < 0.0) {
                 var69 = 0.0;
             } else {
@@ -358,8 +354,11 @@ class GlowKey extends hxsl.Shader {
                     var69 = y4;
                 }
             }
+            var var168: Int;
             var168 = Std.int(var69 * 255.0 + 0.499);
+            var z4: Float;
             z4 = var36.z;
+            var var74: Float;
             if (z4 < 0.0) {
                 var74 = 0.0;
             } else {
@@ -369,6 +368,7 @@ class GlowKey extends hxsl.Shader {
                     var74 = z4;
                 }
             }
+            var var80: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; };
             var80 = cast { key: var35, inner: var146, outer: -16777216 ^ (var163 | var168 << 8 | Std.int(var74 * 255.0 + 0.499)), power: this.power__[i].x };
             if (this.animationParams__[i].w > 0.0) {
                 var80.animationTextureMask = this.animationMap__;
@@ -386,7 +386,6 @@ class GlowKey extends hxsl.Shader {
     }
 
     public function setGlowDatas(glowDatas: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>): Void {
-        var glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; };
         if (glowDatas == null) {
             this.colorsCount__ = 0;
             return;
@@ -400,6 +399,7 @@ class GlowKey extends hxsl.Shader {
         this.constModified = true;
         this.animated__ = false;
         for (i in 0...this.colorsCount__) {
+            var glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; };
             glowData = glowDatas[i];
             this.applyGlowData(i, glowData);
         }
@@ -465,45 +465,6 @@ class GlowKey extends hxsl.Shader {
     }
 
     public function hasColorData(glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }): Bool {
-        var var102: h3d.Vector;
-        var w2: Float;
-        var var29: Float;
-        var var21: Int;
-        var x2: Float;
-        var var33: Float;
-        var var35: Int;
-        var y2: Float;
-        var var39: Float;
-        var var119: Int;
-        var z2: Float;
-        var var44: Float;
-        var var130: Bool;
-        var var26: h3d.Vector;
-        var w3: Float;
-        var var48: Float;
-        var var141: Int;
-        var x3: Float;
-        var var52: Float;
-        var var147: Int;
-        var y3: Float;
-        var var58: Float;
-        var var154: Int;
-        var z3: Float;
-        var var63: Float;
-        var var65: Bool;
-        var var164: h3d.Vector;
-        var w4: Float;
-        var var170: Float;
-        var var177: Int;
-        var x4: Float;
-        var var181: Float;
-        var var189: Int;
-        var y4: Float;
-        var var193: Float;
-        var var201: Int;
-        var z4: Float;
-        var var205: Float;
-        var var66: Bool;
         var var3: Bool = glowData.key == null;
         if (var3) {
             glowData.key = GlowKey.DEFAULT_KEY;
@@ -535,8 +496,11 @@ class GlowKey extends hxsl.Shader {
         glowData.outer = -16777216 | glowDataOuter;
         var colorsCount__2: Int = this.colorsCount__;
         for (i in 0...colorsCount__2) {
+            var var102: h3d.Vector;
             var102 = this.colorKeys__[i];
+            var w2: Float;
             w2 = var102.w;
+            var var29: Float;
             if (w2 < 0.0) {
                 var29 = 0.0;
             } else {
@@ -546,8 +510,11 @@ class GlowKey extends hxsl.Shader {
                     var29 = w2;
                 }
             }
+            var var21: Int;
             var21 = Std.int(var29 * 255.0 + 0.499);
+            var x2: Float;
             x2 = var102.x;
+            var var33: Float;
             if (x2 < 0.0) {
                 var33 = 0.0;
             } else {
@@ -557,8 +524,11 @@ class GlowKey extends hxsl.Shader {
                     var33 = x2;
                 }
             }
+            var var35: Int;
             var35 = Std.int(var33 * 255.0 + 0.499);
+            var y2: Float;
             y2 = var102.y;
+            var var39: Float;
             if (y2 < 0.0) {
                 var39 = 0.0;
             } else {
@@ -568,8 +538,11 @@ class GlowKey extends hxsl.Shader {
                     var39 = y2;
                 }
             }
+            var var119: Int;
             var119 = Std.int(var39 * 255.0 + 0.499);
+            var z2: Float;
             z2 = var102.z;
+            var var44: Float;
             if (z2 < 0.0) {
                 var44 = 0.0;
             } else {
@@ -579,10 +552,15 @@ class GlowKey extends hxsl.Shader {
                     var44 = z2;
                 }
             }
+            var var130: Bool;
             var130 = var21 << 24 | var35 << 16 | var119 << 8 | Std.int(var44 * 255.0 + 0.499) == glowData.key;
+            var var65: Bool;
             if (var130) {
+                var var26: h3d.Vector;
                 var26 = this.innerColors__[i];
+                var w3: Float;
                 w3 = var26.w;
+                var var48: Float;
                 if (w3 < 0.0) {
                     var48 = 0.0;
                 } else {
@@ -592,8 +570,11 @@ class GlowKey extends hxsl.Shader {
                         var48 = w3;
                     }
                 }
+                var var141: Int;
                 var141 = Std.int(var48 * 255.0 + 0.499) << 24;
+                var x3: Float;
                 x3 = var26.x;
+                var var52: Float;
                 if (x3 < 0.0) {
                     var52 = 0.0;
                 } else {
@@ -603,8 +584,11 @@ class GlowKey extends hxsl.Shader {
                         var52 = x3;
                     }
                 }
+                var var147: Int;
                 var147 = var141 | Std.int(var52 * 255.0 + 0.499) << 16;
+                var y3: Float;
                 y3 = var26.y;
+                var var58: Float;
                 if (y3 < 0.0) {
                     var58 = 0.0;
                 } else {
@@ -614,8 +598,11 @@ class GlowKey extends hxsl.Shader {
                         var58 = y3;
                     }
                 }
+                var var154: Int;
                 var154 = var147 | Std.int(var58 * 255.0 + 0.499) << 8;
+                var z3: Float;
                 z3 = var26.z;
+                var var63: Float;
                 if (z3 < 0.0) {
                     var63 = 0.0;
                 } else {
@@ -629,9 +616,13 @@ class GlowKey extends hxsl.Shader {
             } else {
                 var65 = false;
             }
+            var var66: Bool;
             if (var65) {
+                var var164: h3d.Vector;
                 var164 = this.outerColors__[i];
+                var w4: Float;
                 w4 = var164.w;
+                var var170: Float;
                 if (w4 < 0.0) {
                     var170 = 0.0;
                 } else {
@@ -641,8 +632,11 @@ class GlowKey extends hxsl.Shader {
                         var170 = w4;
                     }
                 }
+                var var177: Int;
                 var177 = Std.int(var170 * 255.0 + 0.499) << 24;
+                var x4: Float;
                 x4 = var164.x;
+                var var181: Float;
                 if (x4 < 0.0) {
                     var181 = 0.0;
                 } else {
@@ -652,8 +646,11 @@ class GlowKey extends hxsl.Shader {
                         var181 = x4;
                     }
                 }
+                var var189: Int;
                 var189 = var177 | Std.int(var181 * 255.0 + 0.499) << 16;
+                var y4: Float;
                 y4 = var164.y;
+                var var193: Float;
                 if (y4 < 0.0) {
                     var193 = 0.0;
                 } else {
@@ -663,8 +660,11 @@ class GlowKey extends hxsl.Shader {
                         var193 = y4;
                     }
                 }
+                var var201: Int;
                 var201 = var189 | Std.int(var193 * 255.0 + 0.499) << 8;
+                var z4: Float;
                 z4 = var164.z;
+                var var205: Float;
                 if (z4 < 0.0) {
                     var205 = 0.0;
                 } else {

@@ -253,25 +253,23 @@ class AssistMode extends OptionsBase {
     }
 
     public override function update(): Void {
-        var var50: Int;
-        var var58: Bool;
-        var var62: Int;
-        var var17: Bool;
-        var var74: Int;
-        var var19: Bool;
-        var var84: Bool;
         super.update();
         var controller2: tool.Controller.ControllerAccess = this.controller;
+        var var84: Bool;
         if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
             var parent2: tool.Controller = controller2.parent;
             if (!parent2.padIsPressed(parent2.get_bindings().padA[14]) && !parent2.padIsPressed(parent2.get_bindings().padB[14]) && !parent2.padIsPressed(parent2.get_bindings().padC[14])) {
+                var var50: Int;
                 var50 = parent2.get_bindings().primary[14];
+                var var58: Bool;
                 if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var50 >= 0) {
                     var58 = hxd.Key.isPressed(var50);
                 } else {
                     var58 = false;
                 }
+                var var17: Bool;
                 if (!var58) {
+                    var var62: Int;
                     var62 = parent2.get_bindings().secondary[14];
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var62 >= 0) {
                         var17 = hxd.Key.isPressed(var62);
@@ -282,7 +280,9 @@ class AssistMode extends OptionsBase {
                     var17 = true;
                 }
                 if (!var17) {
+                    var var74: Int;
                     var74 = parent2.get_bindings().third[14];
+                    var var19: Bool;
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var74 >= 0) {
                         var19 = hxd.Key.isPressed(var74);
                     } else {

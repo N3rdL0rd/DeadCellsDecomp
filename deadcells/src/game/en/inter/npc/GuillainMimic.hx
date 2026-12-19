@@ -107,18 +107,18 @@ class GuillainMimic extends en.inter.Npc {
     }
 
     public override function onGreet(h: en.Hero): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var20: Float;
         super.onGreet(h);
         var var38: String = GetText.inlineL113(Lang.t, "U28_GUILLAIN_MIMIC_GREET_1", null);
         if (this.life > 0 && !this.destroyed) {
             super.say(var38, null, null, null);
             if (this.lastSay != null) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
+                var var20: Float;
                 if (get2 == null) {
                     var20 = 0.0;
                 } else {

@@ -47,22 +47,19 @@ class GiftSub extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var10: LevelMap;
-        var var43: LevelMap;
-        var var64: LevelMap;
-        var var68: LevelMap;
-        var var115: Null<Int>;
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(132120576)) {
             var var7: pr.Level = this._level;
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
+            var var10: LevelMap;
             if (this._level == null) {
                 var10 = null;
             } else {
                 var10 = this._level.map;
             }
             var mobDmgTier2: Int = var10.mobDmgTier;
+            var var43: LevelMap;
             if (this._level == null) {
                 var43 = null;
             } else {
@@ -82,12 +79,14 @@ class GiftSub extends en.Interactive {
             var var60: pr.Level = this._level;
             var cx3: Int = this.cx;
             var cy3: Int = this.cy;
+            var var64: LevelMap;
             if (this._level == null) {
                 var64 = null;
             } else {
                 var64 = this._level.map;
             }
             var mobDmgTier3: Int = var64.mobDmgTier;
+            var var68: LevelMap;
             if (this._level == null) {
                 var68 = null;
             } else {
@@ -107,6 +106,7 @@ class GiftSub extends en.Interactive {
             var fx2: Fx = this._level.fx;
             var var99: Float = this.cx + this.xr;
             var var110: Float = (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0);
+            var var115: Null<Int>;
             if (this.lastAtkData != null) {
                 var115 = this.lastAtkData.dirSourceToTarget();
             } else {

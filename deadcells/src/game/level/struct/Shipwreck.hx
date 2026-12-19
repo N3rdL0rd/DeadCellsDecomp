@@ -62,7 +62,6 @@ class Shipwreck extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
-        var rChildren: Array<RoomNode>;
         super.addTeleports();
         var var2: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var10 in this.all) {
@@ -72,6 +71,7 @@ class Shipwreck extends level.LevelStruct {
         }
         var targets: Array<RoomNode> = var2;
         for (r in targets) {
+            var rChildren: Array<RoomNode>;
             rChildren = cast r.children;
             if (r.children[0].rType == "Combat") {
                 super.createTeleportAfter(r, null);

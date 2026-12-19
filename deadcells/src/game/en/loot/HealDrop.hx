@@ -46,15 +46,6 @@ class HealDrop extends en.Loot {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.HealDrop);
 
     public override function initGfx(): Void {
-        var var55: LibGroup;
-        var pivot2: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName3: String;
-        var var84: LibGroup;
-        var lib3: SpriteLib;
-        var groupName4: String;
-        var var88: LibGroup;
-        var var91: FrameData;
         super.initGfx();
         super.initSprite(Assets.gameElements, "redPotionSmall", 0.5, 0.5, null, null, null, null);
         super.setDepth(Const.DP_FOREGROUND);
@@ -66,6 +57,7 @@ class HealDrop extends en.Loot {
             if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName2;
             }
+            var var55: LibGroup;
             if (groupName2 == null) {
                 var55 = lib2.currentGroup;
             } else {
@@ -89,6 +81,7 @@ class HealDrop extends en.Loot {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = spr2.pivot;
                     pivot2.centerFactorX = spr2.lib.defaultCenterX;
                     pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -100,21 +93,28 @@ class HealDrop extends en.Loot {
                 spr2.groupName = groupName2;
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                var lib4: SpriteLib;
                 lib4 = spr2.lib;
+                var groupName3: String;
                 groupName3 = spr2.groupName;
+                var var84: LibGroup;
                 if (groupName3 == null) {
                     var84 = lib4.currentGroup;
                 } else {
                     var84 = lib4.groups.get(groupName3);
                 }
                 spr2.group = var84;
+                var lib3: SpriteLib;
                 lib3 = spr2.lib;
+                var groupName4: String;
                 groupName4 = spr2.groupName;
+                var var88: LibGroup;
                 if (groupName4 == null) {
                     var88 = lib3.currentGroup;
                 } else {
                     var88 = lib3.groups.get(groupName4);
                 }
+                var var91: FrameData;
                 if (var88 == null) {
                     var91 = null;
                 } else {

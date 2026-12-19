@@ -22,9 +22,9 @@ class MultiCrossBow extends tool.weap.BaseBow {
     }
 
     public override function playShootAnim(): Void {
-        var var7: LibGroup;
         var sprLib: SpriteLib = this.owner.spr.lib;
         var shootAnimId: String = super.getShootAnimId();
+        var var7: LibGroup;
         if (shootAnimId == null) {
             var7 = sprLib.currentGroup;
         } else {
@@ -35,10 +35,6 @@ class MultiCrossBow extends tool.weap.BaseBow {
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
-        var pivot2: SpritePivot;
-        var var123: LibGroup;
-        var var127: LibGroup;
-        var var48: FrameData;
         if (!super.consumeAmmo()) {
             return;
         }
@@ -153,6 +149,7 @@ class MultiCrossBow extends tool.weap.BaseBow {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = bSpr.pivot;
                 pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                 pivot2.centerFactorY = bSpr.lib.defaultCenterY;
@@ -166,6 +163,7 @@ class MultiCrossBow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib4: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
+            var var123: LibGroup;
             if (groupName2 == null) {
                 var123 = lib4.currentGroup;
             } else {
@@ -174,11 +172,13 @@ class MultiCrossBow extends tool.weap.BaseBow {
             bSpr.group = var123;
             var lib3: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
+            var var127: LibGroup;
             if (groupName3 == null) {
                 var127 = lib3.currentGroup;
             } else {
                 var127 = lib3.groups.get(groupName3);
             }
+            var var48: FrameData;
             if (var127 == null) {
                 var48 = null;
             } else {

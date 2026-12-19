@@ -25,11 +25,11 @@ class Cliff extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var var12: RoomNode;
         this.branches = ([] : Array<{ var end: String; var start: String; }>);
         var current: RoomNode = super.createNode("Entrance", null, 96, "start");
         var i: Int = 0;
         while (i < 2) {
+            var var12: RoomNode;
             if (i == 0) {
                 var12 = super.createNode(null, "CL_TransitionOutHigh", null, "startBorder" + i);
             } else {
@@ -72,33 +72,33 @@ class Cliff extends level.LevelStruct {
     }
 
     public override function buildSecondaryRooms(): Void {
-        var var50: String;
-        var nameTurnRoom: String;
-        var createNode2: RoomNode;
-        var addToList2: RoomNode;
-        var addToList3: RoomNode;
-        var setChildPriority2: RoomNode;
-        var addToList4: RoomNode;
-        var setConstraint2: RoomNode;
-        var turnRoom: RoomNode;
-        var addGenData2: RoomNode;
-        var branchStart: String;
-        var var96: Array<String>;
         super.createNode("Combat", null, 1, null).addToList(cast this.mainPath, null).addToList(cast this.zDoorHost, null).setChildPriority(100).setConstraint(LinkConstraint.RightOnly).addBetween("start", (["startBorder0"] : Array<String>), null);
         var countBranch: Int = 0;
         for (branch in this.branches) {
             countBranch++;
+            var var50: String;
             var50 = Std.string(countBranch);
+            var nameTurnRoom: String;
             nameTurnRoom = "turn" + var50;
+            var createNode2: RoomNode;
             createNode2 = super.createNode("Corridor", null, 96, nameTurnRoom);
+            var addToList2: RoomNode;
             addToList2 = createNode2.addToList(cast this.mainPath, null);
+            var addToList3: RoomNode;
             addToList3 = addToList2.addToList(cast this.zDoorHost, null);
+            var setChildPriority2: RoomNode;
             setChildPriority2 = addToList3.setChildPriority(100);
+            var addToList4: RoomNode;
             addToList4 = setChildPriority2.addToList(cast this.verticalSpacers, null);
+            var setConstraint2: RoomNode;
             setConstraint2 = addToList4.setConstraint(LinkConstraint.LeftOnly);
+            var turnRoom: RoomNode;
             turnRoom = setConstraint2.addBetween(branch.start, ([branch.end] : Array<String>), null);
+            var addGenData2: RoomNode;
             addGenData2 = super.createNode("Combat", null, 1, null).addToList(cast this.mainPath, null).addToList(cast this.zDoorHost, null).setChildPriority(100).setConstraint(LinkConstraint.LeftOnly).addGenData({ isCliffPath: true });
+            var branchStart: String;
             branchStart = branch.start;
+            var var96: Array<String>;
             var96 = [nameTurnRoom];
             addGenData2.addBetween(branchStart, var96, null);
             super.createNode("Combat", null, 1, null).addToList(cast this.mainPath, null).addToList(cast this.zDoorHost, null).addToList(cast this.loreHost, null).setChildPriority(100).setConstraint(LinkConstraint.RightOnly).addGenData({ isCliffPath: true }).addBetween(nameTurnRoom, ([branch.end] : Array<String>), null);
@@ -116,15 +116,12 @@ class Cliff extends level.LevelStruct {
     }
 
     public function createCliffEnigma(): Void {
-        var item2: RoomNode;
-        var var16: Bool;
-        var var60: tool.DecisionHelper.DecisionElement;
-        var rng2: Rand;
-        var var71: Float;
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.zDoorHost : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var8 in 0...dhElementsCount) {
+            var var16: Bool;
             if (!dh.all[var8].out) {
+                var item2: RoomNode;
                 item2 = dh.all[var8].item;
                 var16 = item2.parent == null || item2.parent.rType == "GenericZDoor";
             } else {
@@ -137,9 +134,12 @@ class Cliff extends level.LevelStruct {
         var dhElementsCount2: Int = dh.elementsCount;
         for (var51 in 0...dhElementsCount2) {
             if (!dh.all[var51].out) {
+                var var60: tool.DecisionHelper.DecisionElement;
                 var60 = dh.all[var51];
                 dh.all[var51].item;
+                var rng2: Rand;
                 rng2 = this.rng;
+                var var71: Float;
                 var71 = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var71;
                 var60.score += ((Std.int(var71) & 1073741823) : Int) % 10007 / 10007.0;
@@ -153,10 +153,6 @@ class Cliff extends level.LevelStruct {
     }
 
     public function addInside(roomNode: RoomNode): Void {
-        var var52: tool.DecisionHelper.DecisionElement;
-        var var76: tool.DecisionHelper.DecisionElement;
-        var rng2: Rand;
-        var var90: Float;
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.verticalSpacers : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var9 in 0...dhElementsCount) {
@@ -169,6 +165,7 @@ class Cliff extends level.LevelStruct {
         var dhElementsCount2: Int = dh.elementsCount;
         for (var43 in 0...dhElementsCount2) {
             if (!dh.all[var43].out) {
+                var var52: tool.DecisionHelper.DecisionElement;
                 var52 = dh.all[var43];
                 var52.score += -(dh.all[var43].item : RoomNode).children.length;
             }
@@ -176,9 +173,12 @@ class Cliff extends level.LevelStruct {
         var dhElementsCount3: Int = dh.elementsCount;
         for (var67 in 0...dhElementsCount3) {
             if (!dh.all[var67].out) {
+                var var76: tool.DecisionHelper.DecisionElement;
                 var76 = dh.all[var67];
                 dh.all[var67].item;
+                var rng2: Rand;
                 rng2 = this.rng;
+                var var90: Float;
                 var90 = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var90;
                 var76.score += ((Std.int(var90) & 1073741823) : Int) % 10007 / 10007.0;
@@ -205,17 +205,13 @@ class Cliff extends level.LevelStruct {
 
     public override function addLoreRoom(lore: { @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }, overrideStructMode: Null<Int>): Void {
         var structMode: Null<Int>;
-        var target: RoomNode;
-        var lr: RoomNode;
-        var entrance: RoomNode;
-        var exit: RoomNode;
-        var group2: Int;
-        var lr1: RoomNode;
         if (overrideStructMode == null) {
             structMode = lore.structMode;
         } else {
             structMode = overrideStructMode;
         }
+        var target: RoomNode;
+        var lr: RoomNode;
         if (lore.room == "CliffGardenerBench") {
             target = this.rng.arrayPick((cast this.benchLoreHost : Array<Dynamic>));
             if (target == null) {
@@ -233,13 +229,17 @@ class Cliff extends level.LevelStruct {
                 if (lore.room == "CliffBoatext") {
                     lr.addFlag(RoomFlag.Outside);
                 }
+                var entrance: RoomNode;
                 entrance = super.createNode("GenericZDoor", null, null, null).addBefore(target, null);
+                var exit: RoomNode;
                 exit = super.createNode("GenericZDoor", null, null, null);
                 lr.set_parent(exit);
                 entrance.addZChild(exit, null);
             } else {
+                var group2: Int;
                 group2 = (lore : Data.LoreRoom).room.group;
                 if (group2 == 52 && structMode != 1) {
+                    var lr1: RoomNode;
                     lr1 = super.createNode(null, lore.room, null, null);
                     this.addInside(lr1);
                     if (lr1.parent == null) {

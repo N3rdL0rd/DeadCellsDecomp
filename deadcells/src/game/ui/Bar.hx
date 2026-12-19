@@ -223,10 +223,6 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     }
 
     public function showLock(): Void {
-        var pivot2: SpritePivot;
-        var var17: LibGroup;
-        var var56: LibGroup;
-        var var22: FrameData;
         this.wrapperBar.set_visible(false);
         this.icon.set_visible(true);
         var icon2: HSprite = this.icon;
@@ -243,6 +239,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                 icon2.lib.addChild(icon2);
             }
             if (icon2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = icon2.pivot;
                 pivot2.centerFactorX = icon2.lib.defaultCenterX;
                 pivot2.centerFactorY = icon2.lib.defaultCenterY;
@@ -256,6 +253,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         if (!icon2.destroyed && icon2.lib != null && icon2.groupName != null) {
             var lib3: SpriteLib = icon2.lib;
             var groupName2: String = icon2.groupName;
+            var var17: LibGroup;
             if (groupName2 == null) {
                 var17 = lib3.currentGroup;
             } else {
@@ -264,11 +262,13 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             icon2.group = var17;
             var lib2: SpriteLib = icon2.lib;
             var groupName3: String = icon2.groupName;
+            var var56: LibGroup;
             if (groupName3 == null) {
                 var56 = lib2.currentGroup;
             } else {
                 var56 = lib2.groups.get(groupName3);
             }
+            var var22: FrameData;
             if (var56 == null) {
                 var22 = null;
             } else {
@@ -300,10 +300,6 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     }
 
     public function showUnlock(): Void {
-        var pivot2: SpritePivot;
-        var var17: LibGroup;
-        var var56: LibGroup;
-        var var22: FrameData;
         this.wrapperBar.set_visible(false);
         this.icon.set_visible(true);
         var icon2: HSprite = this.icon;
@@ -320,6 +316,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                 icon2.lib.addChild(icon2);
             }
             if (icon2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = icon2.pivot;
                 pivot2.centerFactorX = icon2.lib.defaultCenterX;
                 pivot2.centerFactorY = icon2.lib.defaultCenterY;
@@ -333,6 +330,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         if (!icon2.destroyed && icon2.lib != null && icon2.groupName != null) {
             var lib3: SpriteLib = icon2.lib;
             var groupName2: String = icon2.groupName;
+            var var17: LibGroup;
             if (groupName2 == null) {
                 var17 = lib3.currentGroup;
             } else {
@@ -341,11 +339,13 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             icon2.group = var17;
             var lib2: SpriteLib = icon2.lib;
             var groupName3: String = icon2.groupName;
+            var var56: LibGroup;
             if (groupName3 == null) {
                 var56 = lib2.currentGroup;
             } else {
                 var56 = lib2.groups.get(groupName3);
             }
+            var var22: FrameData;
             if (var56 == null) {
                 var22 = null;
             } else {
@@ -377,12 +377,6 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     }
 
     public function setInnerSize(width: Int, height: Int): Void {
-        var var26: h2d.col.IPoint;
-        var var187: h2d.col.IPoint;
-        var var291: h2d.col.IPoint;
-        var var419: h2d.col.IPoint;
-        var var517: h2d.col.IPoint;
-        var var622: h2d.col.IPoint;
         this.padX = Std.int(this.get_pixelScale() * 3.0);
         this.padY = Std.int(this.get_pixelScale() * 3.0);
         this.innerWid = width;
@@ -408,6 +402,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         var primary5: HSprite = this.primary;
         var innerHei2: Int = this.innerHei;
         var primary3: HSprite = this.primary;
+        var var26: h2d.col.IPoint;
         if (!primary3.destroyed && primary3.lib != null && primary3.groupName != null && primary3.frameData != null) {
             var frameData2: FrameData = primary3.frameData;
             primary3.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -451,6 +446,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         var primaryLeft3: HSprite = this.primaryLeft;
         var innerHei3: Int = this.innerHei;
         var primaryLeft4: HSprite = this.primaryLeft;
+        var var187: h2d.col.IPoint;
         if (!primaryLeft4.destroyed && primaryLeft4.lib != null && primaryLeft4.groupName != null && primaryLeft4.frameData != null) {
             var frameData3: FrameData = primaryLeft4.frameData;
             primaryLeft4.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -499,6 +495,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         var primaryRight3: HSprite = this.primaryRight;
         var innerHei4: Int = this.innerHei;
         var primaryLeft6: HSprite = this.primaryLeft;
+        var var291: h2d.col.IPoint;
         if (!primaryLeft6.destroyed && primaryLeft6.lib != null && primaryLeft6.groupName != null && primaryLeft6.frameData != null) {
             var frameData4: FrameData = primaryLeft6.frameData;
             primaryLeft6.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -551,6 +548,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         var secondary4: HSprite = this.secondary;
         var innerHei5: Int = this.innerHei;
         var primary6: HSprite = this.primary;
+        var var419: h2d.col.IPoint;
         if (!primary6.destroyed && primary6.lib != null && primary6.groupName != null && primary6.frameData != null) {
             var frameData5: FrameData = primary6.frameData;
             primary6.rawTile.setPosition(frameData5.x, frameData5.y);
@@ -594,6 +592,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         var secondaryLeft3: HSprite = this.secondaryLeft;
         var innerHei6: Int = this.innerHei;
         var secondaryLeft4: HSprite = this.secondaryLeft;
+        var var517: h2d.col.IPoint;
         if (!secondaryLeft4.destroyed && secondaryLeft4.lib != null && secondaryLeft4.groupName != null && secondaryLeft4.frameData != null) {
             var frameData6: FrameData = secondaryLeft4.frameData;
             secondaryLeft4.rawTile.setPosition(frameData6.x, frameData6.y);
@@ -642,6 +641,7 @@ class Bar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         var secondaryRight3: HSprite = this.secondaryRight;
         var innerHei7: Int = this.innerHei;
         var secondaryRight4: HSprite = this.secondaryRight;
+        var var622: h2d.col.IPoint;
         if (!secondaryRight4.destroyed && secondaryRight4.lib != null && secondaryRight4.groupName != null && secondaryRight4.frameData != null) {
             var frameData7: FrameData = secondaryRight4.frameData;
             secondaryRight4.rawTile.setPosition(frameData7.x, frameData7.y);

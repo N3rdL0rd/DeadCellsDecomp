@@ -60,7 +60,6 @@ class AttackData {
     }
 
     public function init(s: Entity, baseDmg: Dynamic): tool.atk.AttackData {
-        var var34: Int;
         this.source = s;
         this.carrier = null;
         this.lastHitTarget = null;
@@ -76,6 +75,7 @@ class AttackData {
         this.hitResult = HitResult.Normal;
         this.dmgType = DamageType.Physical;
         this.affixes = null;
+        var var34: Int;
         if (s != null) {
             var34 = Std.int((s.brutalityTier + s.survivalTier + s.tacticTier) / 3.0);
         } else {
@@ -158,10 +158,8 @@ class AttackData {
     }
 
     public function hasNoBaseDamage(): Bool {
-        var var3: Float;
-        var var17: String;
-        var var11: Array<Float>;
         var baseDmg2: Dynamic = this.baseDmg;
+        var var3: Float;
         if (baseDmg2 == null) {
             var3 = 0.0;
         } else {
@@ -176,6 +174,7 @@ class AttackData {
                         if (var8 != String) {
                             var3 = 0.0;
                         } else {
+                            var var17: String;
                             if (baseDmg2 == null) {
                                 var17 = null;
                             } else {
@@ -184,6 +183,7 @@ class AttackData {
                             var3 = cast(Std.parseInt("0x" + var17.substr(1, 999)), Int);
                         }
                     } else {
+                        var var11: Array<Float>;
                         var11 = baseDmg2;
                         if (var11.length == 1) {
                             var3 = var11[0];
@@ -264,17 +264,17 @@ class AttackData {
     }
 
     public function dirSourceToTarget(): Int {
-        var var8: Entity;
-        var var10: Entity;
         if (this.lastHitTarget == null) {
             return 1;
         }
+        var var8: Entity;
         if (this.carrier != null) {
             var8 = this.carrier;
         } else {
             var8 = this.source;
         }
         if (var8 != null) {
+            var var10: Entity;
             if (this.carrier != null) {
                 var10 = this.carrier;
             } else {
@@ -299,13 +299,13 @@ class AttackData {
 
     public function getFromX(): Null<Float> {
         var var6: Entity;
-        var var8: Entity;
         if (this.carrier != null) {
             var6 = this.carrier;
         } else {
             var6 = this.source;
         }
         if (var6 != null) {
+            var var8: Entity;
             if (this.carrier != null) {
                 var8 = this.carrier;
             } else {
@@ -322,13 +322,13 @@ class AttackData {
 
     public function getFromY(): Null<Float> {
         var var7: Entity;
-        var var9: Entity;
         if (this.carrier != null) {
             var7 = this.carrier;
         } else {
             var7 = this.source;
         }
         if (var7 != null) {
+            var var9: Entity;
             if (this.carrier != null) {
                 var9 = this.carrier;
             } else {
@@ -401,20 +401,20 @@ class AttackData {
 
     public function toString(): String {
         var var2: String;
-        var var17: String;
-        var var22: String;
         if (this.source == null) {
             var2 = null;
         } else {
             var2 = Type.getClassName(Type.getClass(this.source));
         }
         var var15: String = "Atk " + var2 + "->";
+        var var17: String;
         if (this.lastHitTarget == null) {
             var17 = null;
         } else {
             var17 = Type.getClassName(Type.getClass(this.lastHitTarget));
         }
         var var20: String = var15 + var17;
+        var var22: String;
         if (this.carrier == null) {
             var22 = "";
         } else {

@@ -86,10 +86,10 @@ class HeroHead implements hxbit.Serializable {
     }
 
     public function get_headMode(): tool.HeadMode {
-        var var7: { var duration: Float; var id: Int; var mode: tool.HeadMode; };
         if (this.cineHeadMode != null) {
             return this.cineHeadMode;
         }
+        var var7: { var duration: Float; var id: Int; var mode: tool.HeadMode; };
         if (this.headModes.length > 0) {
             var7 = this.headModes[this.headModes.length - 1];
         } else {
@@ -99,19 +99,6 @@ class HeroHead implements hxbit.Serializable {
     }
 
     public function init(level_: pr.Level, parent: h2d.Object<Dynamic>, fromUI: Bool = false): Void {
-        var var22: Float;
-        var var27: Float;
-        var var33: Float;
-        var var38: Float;
-        var var121: Float;
-        var var46: Float;
-        var var160: Int;
-        var var161: Int;
-        var var162: Int;
-        var var177: Float;
-        var var178: Float;
-        var var179: Float;
-        var var73: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
         this.hero = pr.Game.ME.hero;
         this.level = level_;
         this.parent = parent;
@@ -124,6 +111,7 @@ class HeroHead implements hxbit.Serializable {
         this.cd.init(this.onCooldownEnd);
         var scrollerFogColor: h3d.Vector = level_.lDisp.level.scroller.fogColor;
         var w2: Float = scrollerFogColor.w;
+        var var22: Float;
         if (w2 < 0.0) {
             var22 = 0.0;
         } else {
@@ -135,6 +123,7 @@ class HeroHead implements hxbit.Serializable {
         }
         var var86: Int = Std.int(var22 * 255.0 + 0.499) << 24;
         var x2: Float = scrollerFogColor.x;
+        var var27: Float;
         if (x2 < 0.0) {
             var27 = 0.0;
         } else {
@@ -146,6 +135,7 @@ class HeroHead implements hxbit.Serializable {
         }
         var var92: Int = var86 | Std.int(var27 * 255.0 + 0.499) << 16;
         var y2: Float = scrollerFogColor.y;
+        var var33: Float;
         if (y2 < 0.0) {
             var33 = 0.0;
         } else {
@@ -157,6 +147,7 @@ class HeroHead implements hxbit.Serializable {
         }
         var var99: Int = var92 | Std.int(var33 * 255.0 + 0.499) << 8;
         var z2: Float = scrollerFogColor.z;
+        var var38: Float;
         if (z2 < 0.0) {
             var38 = 0.0;
         } else {
@@ -170,6 +161,7 @@ class HeroHead implements hxbit.Serializable {
         var var116: Float = (var107 >> 16 & 255) / 255.0;
         var var118: Float = (var107 >> 8 & 255) / 255.0;
         var var120: Float = (var107 & 255) / 255.0;
+        var var121: Float;
         if (var118 >= var116 && var120 >= var116) {
             var121 = var116;
         } else {
@@ -179,6 +171,7 @@ class HeroHead implements hxbit.Serializable {
                 var121 = var120;
             }
         }
+        var var46: Float;
         if (var116 >= var118 && var116 >= var120) {
             var46 = var116;
         } else {
@@ -214,6 +207,9 @@ class HeroHead implements hxbit.Serializable {
                 var48 -= 1.0;
             }
         }
+        var var160: Int;
+        var var161: Int;
+        var var162: Int;
         if (var49 == 0.0) {
             var var58: Int = Math.round(0.1 * 255.0);
             var160 = var58;
@@ -225,6 +221,9 @@ class HeroHead implements hxbit.Serializable {
             var var167: Float = 0.1 * (1.0 - var49);
             var var169: Float = 0.1 * (1.0 - var49 * (var164 - var165));
             var var175: Float = 0.1 * (1.0 - var49 * (1.0 - (var164 - var165)));
+            var var177: Float;
+            var var178: Float;
+            var var179: Float;
             if (var165 != 0 && var165 != 6) {
                 switch (var165) {
                     case 1:
@@ -258,6 +257,7 @@ class HeroHead implements hxbit.Serializable {
             var160 = Math.round(var179 * 255.0);
         }
         this.headBlack = var162 << 16 | var161 << 8 | var160;
+        var var73: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             var73 = null;
         } else {
@@ -291,11 +291,6 @@ class HeroHead implements hxbit.Serializable {
     }
 
     public function initHead(level_: pr.Level, layer: Int): Void {
-        var var28: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
-        var var29: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
-        var var30: Bool;
-        var customHeadSpr2: HSprite;
-        var customBackSpr2: HSprite;
         if (this.pool != null) {
             this.pool.dispose();
         }
@@ -341,6 +336,7 @@ class HeroHead implements hxbit.Serializable {
                 eye3.parent.removeChild(eye3);
             }
         }
+        var var28: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             var28 = null;
         } else {
@@ -353,7 +349,9 @@ class HeroHead implements hxbit.Serializable {
                 var28 = this.forcedCustomHead;
             }
         }
+        var var30: Bool;
         if (var28 != null) {
+            var var29: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
             if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
                 var29 = null;
             } else {
@@ -372,6 +370,7 @@ class HeroHead implements hxbit.Serializable {
         }
         if (var30) {
             if (this.customHeadSpr != null) {
+                var customHeadSpr2: HSprite;
                 customHeadSpr2 = this.customHeadSpr;
                 if (customHeadSpr2 != null && customHeadSpr2.parent != null) {
                     customHeadSpr2.parent.removeChild(customHeadSpr2);
@@ -379,6 +378,7 @@ class HeroHead implements hxbit.Serializable {
                 this.customHeadSpr = null;
             }
             if (this.customBackSpr != null) {
+                var customBackSpr2: HSprite;
                 customBackSpr2 = this.customBackSpr;
                 if (customBackSpr2 != null && customBackSpr2.parent != null) {
                     customBackSpr2.parent.removeChild(customBackSpr2);
@@ -855,7 +855,6 @@ class HeroHead implements hxbit.Serializable {
     }
 
     public function stopHeadMode(id: Int): Void {
-        var mode: { var duration: Float; var id: Int; var mode: tool.HeadMode; };
         if (this.headModes.length == 0) {
             return;
         }
@@ -869,6 +868,7 @@ class HeroHead implements hxbit.Serializable {
         while (i >= 0) {
             var var25: Int = i;
             i--;
+            var mode: { var duration: Float; var id: Int; var mode: tool.HeadMode; };
             mode = this.headModes[var25];
             if (mode.id == id) {
                 this.headModes.remove(mode);
@@ -877,15 +877,11 @@ class HeroHead implements hxbit.Serializable {
     }
 
     public function resetHeadMode(): Void {
-        var var24: Bool;
-        var var15: Float;
-        var hmDuration: Float;
-        var lastModeDuration2: Float;
-        var var62: Bool;
         var lastMode: { var duration: Float; var id: Int; var mode: tool.HeadMode; } = this.headModes.pop();
         if (lastMode == null) {
             return;
         }
+        var var24: Bool;
         if (this.hero != null) {
             var hero2: en.Hero = this.hero;
             var24 = hero2.life > 0 && !hero2.destroyed;
@@ -895,6 +891,7 @@ class HeroHead implements hxbit.Serializable {
         if (var24 && this.hero.cd.fastCheck.exists(360710144)) {
             var lastModeDuration: Float = lastMode.duration;
             var get2: tool.Cooldown.CdInst = this.hero.cd.fastCheck.get(360710144);
+            var var15: Float;
             if (get2 == null) {
                 var15 = 0.0;
             } else {
@@ -903,7 +900,9 @@ class HeroHead implements hxbit.Serializable {
             lastMode.duration = lastModeDuration - var15 / this.hero.cd.baseFps;
         }
         for (hm in this.headModes) {
+            var hmDuration: Float;
             hmDuration = hm.duration;
+            var lastModeDuration2: Float;
             lastModeDuration2 = lastMode.duration;
             hm.duration = hmDuration - lastModeDuration2;
         }
@@ -913,6 +912,7 @@ class HeroHead implements hxbit.Serializable {
             }
             this.headModes.pop();
         }
+        var var62: Bool;
         if (this.hero != null) {
             var hero3: en.Hero = this.hero;
             var62 = hero3.life > 0 && !hero3.destroyed;
@@ -935,55 +935,8 @@ class HeroHead implements hxbit.Serializable {
     }
 
     public function updateHeadFx(ftime: Float): Void {
-        var var4: Float;
-        var var52: Float;
-        var var13: Bool;
-        var var15: Int;
-        var customEyeInfOffsetX: Int;
-        var var19: Int;
-        var var108: Int;
-        var var133: Int;
-        var var142: h2d.BlendMode;
-        var var157: Int;
-        var var181: Int;
-        var customHeadSpr6: HSprite;
-        var var214: h2d.BlendMode;
-        var eye5: HSprite;
-        var var224: Int;
-        var hero4: en.Hero;
-        var var235: Float;
-        var var242: Float;
-        var var261: Int;
-        var var272: Float;
-        var var278: Float;
-        var anim: AnimManager;
-        var eye8: HSprite;
-        var var295: Float;
-        var anim2: AnimManager;
-        var var36: AnimManager;
-        var var324: Bool;
-        var eye9: HSprite;
-        var rotation2: Float;
-        var var328: Int;
-        var var341: Float;
-        var var344: Float;
-        var eye10: HSprite;
-        var var353: Float;
-        var anim3: AnimManager;
-        var eye11: HSprite;
-        var rotation3: Float;
-        var var373: Int;
-        var eye12: HSprite;
-        var customBackSpr2: HSprite;
-        var customBackSpr3: HSprite;
-        var customBackSpr4: HSprite;
-        var var410: Int;
-        var customBackSpr5: HSprite;
-        var c1: Int;
-        var c0: Int;
-        var headMode2: tool.HeadMode;
-        var heroLastHeadPos2: tool.FPoint;
         var headNormalSb2: HSpriteBatch = this.headNormalSb;
+        var var4: Float;
         if (this.forcedPos != null) {
             var4 = this.forcedPos.x;
         } else {
@@ -992,6 +945,7 @@ class HeroHead implements hxbit.Serializable {
         headNormalSb2.posChanged = true;
         headNormalSb2.x = var4;
         var headNormalSb3: HSpriteBatch = this.headNormalSb;
+        var var52: Float;
         if (this.forcedPos != null) {
             var52 = this.forcedPos.y;
         } else {
@@ -1006,6 +960,7 @@ class HeroHead implements hxbit.Serializable {
         headAddSb2.y = this.headNormalSb.y;
         var hero3: en.Hero = this.hero;
         var var65: Float = hero3.dx + hero3.bdx;
+        var var13: Bool;
         if (!((var65 < 0.0 ? -var65 : var65) >= 0.05)) {
             var hero2: en.Hero = this.hero;
             var var70: Float = hero2.dy + hero2.bdy;
@@ -1015,6 +970,7 @@ class HeroHead implements hxbit.Serializable {
         }
         this.isMoving = var13;
         var eyeDir2: Float = this.eyeDir;
+        var var15: Int;
         if (this.forcedPos != null) {
             var15 = 1;
         } else {
@@ -1025,8 +981,11 @@ class HeroHead implements hxbit.Serializable {
         if (this.eye != null) {
             var eye2: HSprite = this.eye;
             var var99: Int = Std.int(this.headNormalSb.x + 1.0 + this.eyeDir * 5.0);
+            var var108: Int;
             if (this.customHead) {
+                var customEyeInfOffsetX: Int;
                 customEyeInfOffsetX = this.customEyeInf.offsetX;
+                var var19: Int;
                 if (this.forcedPos != null) {
                     var19 = 1;
                 } else {
@@ -1044,6 +1003,7 @@ class HeroHead implements hxbit.Serializable {
             var var127: Float = var118;
             var var129: Int = Std.int(var126 + var127);
             eye3.posChanged = true;
+            var var133: Int;
             if (this.customHead) {
                 var133 = this.customEyeInf.offsetY;
             } else {
@@ -1052,6 +1012,7 @@ class HeroHead implements hxbit.Serializable {
             eye3.y = var129 + var133;
             this.eye.alpha = this.hero.sprAlpha;
             var eye4: HSprite = this.eye;
+            var var142: h2d.BlendMode;
             if (this.hero.spr.blendMode == h2d.BlendMode.Add) {
                 var142 = h2d.BlendMode.Add;
             } else {
@@ -1063,6 +1024,7 @@ class HeroHead implements hxbit.Serializable {
             var customHeadSpr2: HSprite = this.customHeadSpr;
             var var153: Int = Std.int(this.headNormalSb.x + 1.0 + this.eyeDir * 5.0);
             var customHeadInfOffsetX: Int = this.customHeadInf.offsetX;
+            var var157: Int;
             if (this.forcedPos != null) {
                 var157 = 1;
             } else {
@@ -1076,6 +1038,7 @@ class HeroHead implements hxbit.Serializable {
             customHeadSpr3.posChanged = true;
             customHeadSpr3.y = var173 + customHeadInfOffsetY;
             var customHeadSpr4: HSprite = this.customHeadSpr;
+            var var181: Int;
             if (this.forcedPos != null) {
                 var181 = 1;
             } else {
@@ -1089,7 +1052,9 @@ class HeroHead implements hxbit.Serializable {
             this.customHeadSpr.set_visible(this.hero.visible && this.heroHasHead && (this.get_headMode() != tool.HeadMode.None || this.alwaysShowHead));
             this.customHeadSpr.alpha = this.hero.sprAlpha;
             if (this.forcedPos == null) {
+                var customHeadSpr6: HSprite;
                 customHeadSpr6 = this.customHeadSpr;
+                var var214: h2d.BlendMode;
                 if (this.hero.spr.blendMode == h2d.BlendMode.Add) {
                     var214 = h2d.BlendMode.Add;
                 } else {
@@ -1100,14 +1065,19 @@ class HeroHead implements hxbit.Serializable {
         }
         if (this.eye != null) {
             if (!this.customHead) {
+                var eye5: HSprite;
                 eye5 = this.eye;
+                var var242: Float;
                 if (this.hero.dy + this.hero.bdy != 0.0) {
+                    var var224: Int;
                     if (this.forcedPos != null) {
                         var224 = 1;
                     } else {
                         var224 = this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1);
                     }
+                    var hero4: en.Hero;
                     hero4 = this.hero;
+                    var var235: Float;
                     var235 = hero4.dy + hero4.bdy;
                     var242 = var224 * (var235 > 0.0 ? 1 : (var235 < 0.0 ? -1 : 0)) * 0.2;
                 } else {
@@ -1118,7 +1088,9 @@ class HeroHead implements hxbit.Serializable {
             }
             this.eye.set_visible(this.hero.visible && this.heroHasHead && (this.get_headMode() != tool.HeadMode.None && this.get_headMode() != tool.HeadMode.NormalNoEye || this.alwaysShowEye));
             var eye6: HSprite = this.eye;
+            var var272: Float;
             if (this.customHead) {
+                var var261: Int;
                 if (this.forcedPos != null) {
                     var261 = 1;
                 } else {
@@ -1132,6 +1104,7 @@ class HeroHead implements hxbit.Serializable {
             eye6.scaleX = var272;
             var eye7: HSprite = this.eye;
             eye7.posChanged = true;
+            var var278: Float;
             if (this.customHead) {
                 var278 = this.customEyeInf.scale;
             } else {
@@ -1139,16 +1112,22 @@ class HeroHead implements hxbit.Serializable {
             }
             eye7.scaleY = var278;
             if (!this.customHead) {
+                var anim: AnimManager;
                 anim = this.hero.spr.get_anim();
                 if (!anim.destroyed && anim.stack.length > 0) {
                     if (anim.stack[0].group == "no") {
+                        var eye8: HSprite;
                         eye8 = this.eye;
+                        var var295: Float;
                         var295 = eye8.x + Math.sin(ftime * 0.35) * 2.0;
                         eye8.posChanged = true;
                         eye8.x = var295;
                     }
                 }
+                var anim2: AnimManager;
                 anim2 = this.hero.spr.get_anim();
+                var var36: AnimManager;
+                var var324: Bool;
                 if (!anim2.destroyed && anim2.stack.length > 0) {
                     if (anim2.stack[0].group != "yes") {
                         var36 = this.hero.spr.get_anim();
@@ -1161,27 +1140,38 @@ class HeroHead implements hxbit.Serializable {
                     var324 = !var36.destroyed && var36.stack.length > 0 && var36.stack[0].group == "ohYes";
                 }
                 if (var324) {
+                    var eye9: HSprite;
                     eye9 = this.eye;
+                    var rotation2: Float;
                     rotation2 = eye9.rotation;
+                    var var328: Int;
                     if (this.forcedPos != null) {
                         var328 = 1;
                     } else {
                         var328 = this.hero.dir * (Assets.checkBackFrames(this.hero.spr, 1) ? -1 : 1);
                     }
+                    var var341: Float;
                     var341 = Math.sin(ftime * 0.35) * 0.4;
+                    var var344: Float;
                     var344 = rotation2 + var328 * (-0.2 + var341);
                     eye9.posChanged = true;
                     eye9.rotation = var344;
+                    var eye10: HSprite;
                     eye10 = this.eye;
+                    var var353: Float;
                     var353 = eye10.y + Math.sin(ftime * 0.35) * 2.0;
                     eye10.posChanged = true;
                     eye10.y = var353;
                 }
+                var anim3: AnimManager;
                 anim3 = this.hero.spr.get_anim();
                 if (!anim3.destroyed && anim3.stack.length > 0) {
                     if (anim3.stack[0].group == "carryItem") {
+                        var eye11: HSprite;
                         eye11 = this.eye;
+                        var rotation3: Float;
                         rotation3 = eye11.rotation;
+                        var var373: Int;
                         if (this.forcedPos != null) {
                             var373 = 1;
                         } else {
@@ -1189,6 +1179,7 @@ class HeroHead implements hxbit.Serializable {
                         }
                         eye11.posChanged = true;
                         eye11.rotation = rotation3 + -0.2 * var373;
+                        var eye12: HSprite;
                         eye12 = this.eye;
                         eye12.posChanged = true;
                         eye12.y -= 3.0;
@@ -1207,13 +1198,17 @@ class HeroHead implements hxbit.Serializable {
         }
         if (this.customBackSpr != null) {
             if (this.lastLookingBackward) {
+                var customBackSpr2: HSprite;
                 customBackSpr2 = this.customBackSpr;
                 customBackSpr2.posChanged = true;
                 customBackSpr2.x = this.customHeadSpr.x;
+                var customBackSpr3: HSprite;
                 customBackSpr3 = this.customBackSpr;
                 customBackSpr3.posChanged = true;
                 customBackSpr3.y = this.customHeadSpr.y;
+                var customBackSpr4: HSprite;
                 customBackSpr4 = this.customBackSpr;
+                var var410: Int;
                 if (this.forcedPos != null) {
                     var410 = 1;
                 } else {
@@ -1221,6 +1216,7 @@ class HeroHead implements hxbit.Serializable {
                 }
                 customBackSpr4.posChanged = true;
                 customBackSpr4.scaleX = var410 * this.customBackInf.scale;
+                var customBackSpr5: HSprite;
                 customBackSpr5 = this.customBackSpr;
                 customBackSpr5.posChanged = true;
                 customBackSpr5.scaleY = this.customBackInf.scale;
@@ -1249,6 +1245,8 @@ class HeroHead implements hxbit.Serializable {
         if (this.get_headMode() == tool.HeadMode.None || !this.heroHasHead) {
             return;
         }
+        var c1: Int;
+        var c0: Int;
         if (!this.cd._hasSetF(1023410176, 0.04 * this.cd.baseFps, false)) {
             var headMode: tool.HeadMode = this.get_headMode();
             switch (headMode) {
@@ -1268,6 +1266,7 @@ class HeroHead implements hxbit.Serializable {
         if (!this.cd._hasSetF(1029701632, 0.02 * this.cd.baseFps, false)) {
             var heroLastHeadPos: tool.FPoint = this.hero.lastHeadPos;
             if (heroLastHeadPos.x != 0.0 || heroLastHeadPos.y != 0.0) {
+                var headMode2: tool.HeadMode;
                 headMode2 = this.get_headMode();
                 switch (headMode2) {
                     case None:
@@ -1286,6 +1285,7 @@ class HeroHead implements hxbit.Serializable {
                 }
             }
             if (this.forcedPos == null) {
+                var heroLastHeadPos2: tool.FPoint;
                 heroLastHeadPos2 = this.hero.lastHeadPos;
                 heroLastHeadPos2.x = this.headNormalSb.x;
                 heroLastHeadPos2.y = this.headNormalSb.y;
@@ -1333,16 +1333,6 @@ class HeroHead implements hxbit.Serializable {
     }
 
     public function postUpdate(): Void {
-        var var21: LevelMap;
-        var var63: LevelMap;
-        var cx2: Int;
-        var var67: Int;
-        var yr2: Float;
-        var var24: LevelMap;
-        var var31: Bool;
-        var var93: LevelMap;
-        var var95: Int;
-        var var96: Int;
         this.cd.update(pr.Game.ME.tmod);
         this.pool.update(pr.Game.ME.tmod * 0.5, null);
         if (this.hero != null) {
@@ -1365,22 +1355,32 @@ class HeroHead implements hxbit.Serializable {
             var7 *= 0.35;
             headNormalSb2.alpha = alpha3 + var7;
             var hero2: en.Hero = this.hero;
+            var var31: Bool;
             if (hero2._level != null) {
+                var var21: LevelMap;
                 if (hero2._level == null) {
                     var21 = null;
                 } else {
                     var21 = hero2._level.map;
                 }
                 if (var21 != null) {
+                    var var63: LevelMap;
                     if (hero2._level == null) {
                         var63 = null;
                     } else {
                         var63 = hero2._level.map;
                     }
+                    var cx2: Int;
                     cx2 = hero2.cx;
+                    var var67: Int;
                     var67 = hero2.cy + 1;
+                    var var93: LevelMap;
+                    var var95: Int;
+                    var var96: Int;
                     if (cx2 < 0 || cx2 >= var63.wid || var67 < 0 || var67 >= var63.hei || var63.collisions[cx2 + var67 * var63.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = hero2.yr;
+                        var var24: LevelMap;
                         if (hero2._level == null) {
                             var24 = null;
                         } else {
@@ -1545,31 +1545,6 @@ class HeroHead implements hxbit.Serializable {
 
     public function customHeadFx(): Void {
         var var7: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
-        var var10: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
-        var homuncSkill: tool.mainSkills.Homunculus;
-        var cd2: tool.Cooldown;
-        var var100: Int;
-        var var101: Float;
-        var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-        var exists2: Bool;
-        var var31: Bool;
-        var sb: HSpriteBatch;
-        var j: Int;
-        var var116: Int;
-        var dirMul: Int;
-        var levelFx: Fx;
-        var particleConf2: { var alphaProps: { var alphaMax: Float; var alphaMin: Float; var fadeInDuration: Float; var fadeOutDuration: Float; }; var animProps: { @:optional var animSpeedMax: Null<Float>; @:optional var animSpeedMin: Null<Float>; var animated: Bool; @:optional var loop: Null<Bool>; }; var colorProps: { @:optional var colorAnimDurationMax: Null<Float>; @:optional var colorAnimDurationMin: Null<Float>; @:optional var colorEnd: Null<Int>; @:optional var colorStart: Null<Int>; }; var id: String; var lifeProps: { var lifeDurationMax: Float; var lifeDurationMin: Float; }; var physicsProps: { @:optional var awayFromMax: { var x: Float; var y: Float; }; @:optional var awayFromMin: { var x: Float; var y: Float; }; @:optional var awayFromXMirror: Null<Bool>; @:optional var awayFromYMirror: Null<Bool>; @:optional var destMax: { var x: Float; var y: Float; }; @:optional var destMin: { var x: Float; var y: Float; }; @:optional var destXMirror: Null<Bool>; @:optional var destYMirror: Null<Bool>; var frictMax: Float; var frictMin: Float; @:optional var frictMirror: Null<Bool>; @:optional var gravityMax: { var x: Float; var y: Float; }; @:optional var gravityMin: { var x: Float; var y: Float; }; @:optional var gravityXMirror: Null<Bool>; @:optional var gravityYMirror: Null<Bool>; @:optional var speedMax: { var x: Float; var y: Float; }; @:optional var speedMin: { var x: Float; var y: Float; }; @:optional var speedXMirror: Null<Bool>; @:optional var speedYMirror: Null<Bool>; }; var posProps: { @:optional var posMax: { var x: Float; var y: Float; }; @:optional var posMin: { var x: Float; var y: Float; }; @:optional var xMirror: Null<Bool>; @:optional var yMirror: Null<Bool>; }; var rotProps: { var rotMax: Float; var rotMin: Float; var rotSpeedMax: Float; var rotSpeedMin: Float; @:optional var rotSpeedMirror: Null<Bool>; }; var scaleProps: { @:optional var scaleAddSpeedMax: Null<Float>; @:optional var scaleAddSpeedMin: Null<Float>; @:optional var scaleMax: { var x: Float; var y: Float; }; @:optional var scaleMin: { var x: Float; var y: Float; }; @:optional var scaleMulSpeedMax: Null<Float>; @:optional var scaleMulSpeedMin: Null<Float>; @:optional var scaleXMirror: Null<Bool>; @:optional var scaleYMirror: Null<Bool>; var uniformScale: Bool; }; var sprName: String; };
-        var heroSpr: HSprite;
-        var alpha2: Float;
-        var p: HParticle;
-        var headBlack2: Int;
-        var var53: Float;
-        var var54: Float;
-        var var155: Float;
-        var var162: Float;
-        var var174: Float;
-        var var179: Float;
-        var var209: Float;
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             var7 = null;
         } else {
@@ -1586,6 +1561,7 @@ class HeroHead implements hxbit.Serializable {
             return;
         }
         var i: Int = 0;
+        var var10: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             var10 = null;
         } else {
@@ -1602,15 +1578,22 @@ class HeroHead implements hxbit.Serializable {
             if (particleEffect.fxFlags & 1 << 3 != 0 && (this.eye == null || !this.eye.visible)) {
                 continue;
             }
+            var homuncSkill: tool.mainSkills.Homunculus;
             homuncSkill = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.Homunculus) : tool.mainSkills.Homunculus);
             if (particleEffect.fxFlags & 1 << 4 != 0 && homuncSkill != null && homuncSkill.isEnabled() && !homuncSkill.canUse()) {
                 continue;
             }
+            var cd2: tool.Cooldown;
             cd2 = this.cd;
+            var var100: Int;
             var100 = 1025507328 | (i & 2097151);
+            var var101: Float;
             var101 = particleEffect.tickRate * this.cd.baseFps;
+            var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
             fastCheck2 = cd2.fastCheck;
+            var exists2: Bool;
             exists2 = cd2.fastCheck.exists(var100);
+            var var31: Bool;
             if (exists2) {
                 var31 = true;
             } else {
@@ -1618,12 +1601,15 @@ class HeroHead implements hxbit.Serializable {
                 var31 = false;
             }
             if (!var31) {
+                var sb: HSpriteBatch;
                 if (particleEffect.blendMode == 1) {
                     sb = this.headAddSb;
                 } else {
                     sb = this.headNormalSb;
                 }
+                var j: Int;
                 j = 0;
+                var var116: Int;
                 if (this.isMoving) {
                     var116 = particleEffect.movingCount;
                 } else {
@@ -1631,6 +1617,7 @@ class HeroHead implements hxbit.Serializable {
                 }
                 while (j < var116) {
                     j++;
+                    var dirMul: Int;
                     if (particleEffect.fxFlags & 1 << 0 != 0) {
                         if (this.forcedPos != null) {
                             dirMul = 1;
@@ -1640,20 +1627,32 @@ class HeroHead implements hxbit.Serializable {
                     } else {
                         dirMul = 1;
                     }
+                    var levelFx: Fx;
                     levelFx = this.level.fx;
+                    var particleConf2: { var alphaProps: { var alphaMax: Float; var alphaMin: Float; var fadeInDuration: Float; var fadeOutDuration: Float; }; var animProps: { @:optional var animSpeedMax: Null<Float>; @:optional var animSpeedMin: Null<Float>; var animated: Bool; @:optional var loop: Null<Bool>; }; var colorProps: { @:optional var colorAnimDurationMax: Null<Float>; @:optional var colorAnimDurationMin: Null<Float>; @:optional var colorEnd: Null<Int>; @:optional var colorStart: Null<Int>; }; var id: String; var lifeProps: { var lifeDurationMax: Float; var lifeDurationMin: Float; }; var physicsProps: { @:optional var awayFromMax: { var x: Float; var y: Float; }; @:optional var awayFromMin: { var x: Float; var y: Float; }; @:optional var awayFromXMirror: Null<Bool>; @:optional var awayFromYMirror: Null<Bool>; @:optional var destMax: { var x: Float; var y: Float; }; @:optional var destMin: { var x: Float; var y: Float; }; @:optional var destXMirror: Null<Bool>; @:optional var destYMirror: Null<Bool>; var frictMax: Float; var frictMin: Float; @:optional var frictMirror: Null<Bool>; @:optional var gravityMax: { var x: Float; var y: Float; }; @:optional var gravityMin: { var x: Float; var y: Float; }; @:optional var gravityXMirror: Null<Bool>; @:optional var gravityYMirror: Null<Bool>; @:optional var speedMax: { var x: Float; var y: Float; }; @:optional var speedMin: { var x: Float; var y: Float; }; @:optional var speedXMirror: Null<Bool>; @:optional var speedYMirror: Null<Bool>; }; var posProps: { @:optional var posMax: { var x: Float; var y: Float; }; @:optional var posMin: { var x: Float; var y: Float; }; @:optional var xMirror: Null<Bool>; @:optional var yMirror: Null<Bool>; }; var rotProps: { var rotMax: Float; var rotMin: Float; var rotSpeedMax: Float; var rotSpeedMin: Float; @:optional var rotSpeedMirror: Null<Bool>; }; var scaleProps: { @:optional var scaleAddSpeedMax: Null<Float>; @:optional var scaleAddSpeedMin: Null<Float>; @:optional var scaleMax: { var x: Float; var y: Float; }; @:optional var scaleMin: { var x: Float; var y: Float; }; @:optional var scaleMulSpeedMax: Null<Float>; @:optional var scaleMulSpeedMin: Null<Float>; @:optional var scaleXMirror: Null<Bool>; @:optional var scaleYMirror: Null<Bool>; var uniformScale: Bool; }; var sprName: String; };
                     particleConf2 = (particleEffect : Data.CustomHead_particleEffects).particleConf;
+                    var heroSpr: HSprite;
                     heroSpr = this.hero.spr;
+                    var alpha2: Float;
                     alpha2 = heroSpr.alpha;
+                    var p: HParticle;
                     p = levelFx.generateParticleFromConf(particleConf2, this.pool, sb, 0.0, 0.0, dirMul, heroSpr.alpha);
                     if (particleEffect.fxFlags & 1 << 2 != 0) {
+                        var headBlack2: Int;
                         headBlack2 = this.headBlack;
+                        var var53: Float;
                         var53 = 16777215 >>> 16;
+                        var var54: Float;
                         var54 = var53 + ((headBlack2 >>> 16) - var53) * 1.0;
                         p.r = Std.int((var54 > 0.0 ? var54 + 0.5 : (var54 < 0.0 ? var54 - 0.5 : 0.0))) / 255.0;
+                        var var155: Float;
                         var155 = 16777215 >>> 8 & 255;
+                        var var162: Float;
                         var162 = var155 + ((headBlack2 >>> 8 & 255) - var155) * 1.0;
                         p.g = Std.int((var162 > 0.0 ? var162 + 0.5 : (var162 < 0.0 ? var162 - 0.5 : 0.0))) / 255.0;
+                        var var174: Float;
                         var174 = 16777215 & 255;
+                        var var179: Float;
                         var179 = var174 + ((headBlack2 & 255) - var174) * 1.0;
                         p.b = Std.int((var179 > 0.0 ? var179 + 0.5 : (var179 < 0.0 ? var179 - 0.5 : 0.0))) / 255.0;
                     }
@@ -1664,6 +1663,7 @@ class HeroHead implements hxbit.Serializable {
                         if (particleEffect.particleConf == "BaseHeadEyeCore") {
                             p.x += this.eyeDir * 4.0;
                             if (this.isMoving) {
+                                var var209: Float;
                                 var209 = p.maxAlpha * 0.75;
                                 if (var209 < p.a) {
                                     p.a = var209;
@@ -1688,11 +1688,6 @@ class HeroHead implements hxbit.Serializable {
 
     public function mainFireFx(color1: Int, color0: Int): Void {
         var var9: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
-        var var10: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
-        var var11: Bool;
-        var var79: Int;
-        var var257: Int;
-        var var373: Int;
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             var9 = null;
         } else {
@@ -1705,7 +1700,9 @@ class HeroHead implements hxbit.Serializable {
                 var9 = this.forcedCustomHead;
             }
         }
+        var var11: Bool;
         if (var9 != null) {
+            var var10: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
             if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
                 var10 = null;
             } else {
@@ -1770,6 +1767,7 @@ class HeroHead implements hxbit.Serializable {
         var GRID: Int = 24;
         var pool2: ParticlePool = this.pool;
         var headAddSb2: HSpriteBatch = this.headAddSb;
+        var var79: Int;
         if (this.forcedPos != null) {
             var79 = 1;
         } else {
@@ -1798,6 +1796,7 @@ class HeroHead implements hxbit.Serializable {
         p.set_lifeS(rnd(0.5, 1.0));
         var pool3: ParticlePool = this.pool;
         var headAddSb3: HSpriteBatch = this.headAddSb;
+        var var257: Int;
         if (this.forcedPos != null) {
             var257 = 1;
         } else {
@@ -1826,6 +1825,7 @@ class HeroHead implements hxbit.Serializable {
         p.set_lifeS(rnd(0.5, 1.0));
         var pool4: ParticlePool = this.pool;
         var headAddSb4: HSpriteBatch = this.headAddSb;
+        var var373: Int;
         if (this.forcedPos != null) {
             var373 = 1;
         } else {
@@ -1906,9 +1906,6 @@ class HeroHead implements hxbit.Serializable {
 
     public function mainElectricFx(color1: Int, color0: Int): Void {
         var var9: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
-        var var10: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
-        var var11: Bool;
-        var var77: Int;
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             var9 = null;
         } else {
@@ -1921,7 +1918,9 @@ class HeroHead implements hxbit.Serializable {
                 var9 = this.forcedCustomHead;
             }
         }
+        var var11: Bool;
         if (var9 != null) {
+            var var10: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
             if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
                 var10 = null;
             } else {
@@ -1984,6 +1983,7 @@ class HeroHead implements hxbit.Serializable {
         var GRID: Int = 24;
         var pool2: ParticlePool = this.pool;
         var headAddSb2: HSpriteBatch = this.headAddSb;
+        var var77: Int;
         if (this.forcedPos != null) {
             var77 = 1;
         } else {
@@ -2364,22 +2364,6 @@ class HeroHead implements hxbit.Serializable {
 
     public function tailNoEyeFx(color: Int): Void {
         var var8: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
-        var var9: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
-        var var10: Bool;
-        var lhp: tool.FPoint;
-        var p: HParticle;
-        var var250: Float;
-        var var255: Float;
-        var var256: Float;
-        var var271: Float;
-        var var279: Float;
-        var var292: Float;
-        var var297: Float;
-        var var298: Float;
-        var var310: Float;
-        var var323: Float;
-        var heroSpr: HSprite;
-        var alpha2: Float;
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             var8 = null;
         } else {
@@ -2392,7 +2376,9 @@ class HeroHead implements hxbit.Serializable {
                 var8 = this.forcedCustomHead;
             }
         }
+        var var10: Bool;
         if (var8 != null) {
+            var var9: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
             if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
                 var9 = null;
             } else {
@@ -2412,6 +2398,7 @@ class HeroHead implements hxbit.Serializable {
         if (var10) {
             return;
         }
+        var lhp: tool.FPoint;
         if (this.forcedPos != null) {
             lhp = this.forcedPos;
         } else {
@@ -2469,6 +2456,7 @@ class HeroHead implements hxbit.Serializable {
         var fxClass: Fx = fx2;
         var d: Float = sqrt((fx - tx) * (fx - tx) + (fy - ty) * (fy - ty));
         var ang: Float = atan2(ty - fy, tx - fx);
+        var p: HParticle;
         if (d >= 1.0) {
             p = fx2.allocBgNormal(fxLineWhite, lhpX, lhpY - 3.0, (null : { var __alloc: Int; }));
             var pT: h2d.Tile = p.t;
@@ -2496,22 +2484,34 @@ class HeroHead implements hxbit.Serializable {
         for (i in 0...n) {
             d = d * i / n;
             p = fxClass.allocBgNormal(fxDotWhite, fx + cos(ang) * d + rnd(0.0, 2.0, true), fy + sin(ang) * d - 3.0 + rnd(0.0, 2.0, true), (null : { var __alloc: Int; }));
+            var var250: Float;
             var250 = 16777215 >>> 16;
+            var var255: Float;
             var255 = ((c >>> 16) - var250) * 1.0;
+            var var256: Float;
             var256 = var250 + var255;
             p.r = Std.int((var250 + var255 > 0.0 ? var256 + 0.5 : (var256 < 0.0 ? var256 - 0.5 : 0.0))) / 255.0;
+            var var271: Float;
             var271 = 16777215 >>> 8 & 255;
+            var var279: Float;
             var279 = var271 + ((c >>> 8 & 255) - var271) * 1.0;
             p.g = Std.int((var279 > 0.0 ? var279 + 0.5 : (var279 < 0.0 ? var279 - 0.5 : 0.0))) / 255.0;
+            var var292: Float;
             var292 = 16777215 & 255;
+            var var297: Float;
             var297 = ((c & 255) - var292) * 1.0;
+            var var298: Float;
             var298 = var292 + var297;
             p.b = Std.int((var292 + var297 > 0.0 ? var298 + 0.5 : (var298 < 0.0 ? var298 - 0.5 : 0.0))) / 255.0;
+            var var310: Float;
             var310 = min(3.0, d * 0.7);
             p.moveAng(ang, var310);
             p.gy = -rnd(0.05, 0.08);
+            var var323: Float;
             var323 = rnd(0.3, 0.7);
+            var heroSpr: HSprite;
             heroSpr = heroHead.hero.spr;
+            var alpha2: Float;
             alpha2 = heroSpr.alpha;
             p.a = var323 * heroSpr.alpha;
             p.scaleX = p.scaleY = rnd(1.5, 2.5);
@@ -2528,36 +2528,6 @@ class HeroHead implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out4: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out5: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out6: haxe.io.BytesBuffer;
-        var out7: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var var93: Int;
-        var var97: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out9: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out10: haxe.io.BytesBuffer;
-        var duration2: Float;
-        var out11: haxe.io.BytesBuffer;
-        var bytesAlignBuffer2: hl.Bytes;
-        var id2: Int;
-        var out12: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var out13: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out14: haxe.io.BytesBuffer;
         var eyeDir2: Float = this.eyeDir;
         var out2: haxe.io.BytesBuffer = __ctx.out;
         if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
@@ -2585,23 +2555,30 @@ class HeroHead implements hxbit.Serializable {
         } else {
             var var51: Int = headModes2.length + 1;
             if (var51 >= 0 && var51 < 128) {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out4.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos3 + 1;
                 b3[pos3] = var51;
             } else {
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
                     (@:privateAccess out5.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out5.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out5.pos);
                 @:privateAccess out5.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out6: haxe.io.BytesBuffer;
                 out6 = __ctx.out;
                 if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
                     (@:privateAccess out6.__expand(0));
@@ -2611,38 +2588,50 @@ class HeroHead implements hxbit.Serializable {
             }
             for (var16 in headModes2) {
                 if (var16 == null) {
+                    var out7: haxe.io.BytesBuffer;
                     out7 = __ctx.out;
                     if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                         (@:privateAccess out7.__expand(0));
                     }
+                    var b5: hl.Bytes;
                     b5 = (@:privateAccess out7.b);
+                    var pos5: Int;
                     pos5 = (@:privateAccess out7.pos);
                     @:privateAccess out7.pos = pos5 + 1;
                     b5[pos5] = 0;
                 } else {
+                    var var93: Int;
                     var93 = 0;
                     if (var16.mode != null) {
                         var93 = var93 | 1;
                     }
+                    var var97: Int;
                     var97 = var93 + 1;
                     if (var93 + 1 >= 0 && var93 + 1 < 128) {
+                        var out8: haxe.io.BytesBuffer;
                         out8 = __ctx.out;
                         if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                             (@:privateAccess out8.__expand(0));
                         }
+                        var b6: hl.Bytes;
                         b6 = (@:privateAccess out8.b);
+                        var pos6: Int;
                         pos6 = (@:privateAccess out8.pos);
                         @:privateAccess out8.pos = pos6 + 1;
                         b6[pos6] = var97;
                     } else {
+                        var out9: haxe.io.BytesBuffer;
                         out9 = __ctx.out;
                         if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
                             (@:privateAccess out9.__expand(0));
                         }
+                        var b7: hl.Bytes;
                         b7 = (@:privateAccess out9.b);
+                        var pos7: Int;
                         pos7 = (@:privateAccess out9.pos);
                         @:privateAccess out9.pos = pos7 + 1;
                         b7[pos7] = 128;
+                        var out10: haxe.io.BytesBuffer;
                         out10 = __ctx.out;
                         if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
                             (@:privateAccess out10.__expand(0));
@@ -2650,7 +2639,9 @@ class HeroHead implements hxbit.Serializable {
                         (@:privateAccess out10.b).setI32((@:privateAccess out10.pos), var97);
                         @:privateAccess out10.pos += 4;
                     }
+                    var duration2: Float;
                     duration2 = var16.duration;
+                    var out11: haxe.io.BytesBuffer;
                     out11 = __ctx.out;
                     if ((@:privateAccess out11.size) < (@:privateAccess out11.pos) + 4) {
                         (@:privateAccess out11.__expand(0));
@@ -2658,30 +2649,39 @@ class HeroHead implements hxbit.Serializable {
                     if ((@:privateAccess out11.pos) & 3 == 0) {
                         (@:privateAccess out11.b).setF32((@:privateAccess out11.pos), duration2);
                     } else {
+                        var bytesAlignBuffer2: hl.Bytes;
                         bytesAlignBuffer2 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                         bytesAlignBuffer2.setF32(0, duration2);
                         ((@:privateAccess out11.b)).blit((@:privateAccess out11.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                     }
                     @:privateAccess out11.pos += 4;
+                    var id2: Int;
                     id2 = var16.id;
                     if (id2 >= 0 && id2 < 128) {
+                        var out12: haxe.io.BytesBuffer;
                         out12 = __ctx.out;
                         if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
                             (@:privateAccess out12.__expand(0));
                         }
+                        var b8: hl.Bytes;
                         b8 = (@:privateAccess out12.b);
+                        var pos8: Int;
                         pos8 = (@:privateAccess out12.pos);
                         @:privateAccess out12.pos = pos8 + 1;
                         b8[pos8] = id2;
                     } else {
+                        var out13: haxe.io.BytesBuffer;
                         out13 = __ctx.out;
                         if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
                             (@:privateAccess out13.__expand(0));
                         }
+                        var b9: hl.Bytes;
                         b9 = (@:privateAccess out13.b);
+                        var pos9: Int;
                         pos9 = (@:privateAccess out13.pos);
                         @:privateAccess out13.pos = pos9 + 1;
                         b9[pos9] = 128;
+                        var out14: haxe.io.BytesBuffer;
                         out14 = __ctx.out;
                         if ((@:privateAccess out14.size) < (@:privateAccess out14.pos) + 4) {
                             (@:privateAccess out14.__expand(0));
@@ -2739,11 +2739,7 @@ class HeroHead implements hxbit.Serializable {
     }
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
-        var var14: Array<{ var duration: Float; var id: Int; var mode: tool.HeadMode; }>;
-        var var48: Int;
         var e0: { var duration: Float; var id: Int; var mode: tool.HeadMode; };
-        var var23: tool.HeadMode;
-        var float2: Float;
         var var66: Int;
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
@@ -2755,12 +2751,14 @@ class HeroHead implements hxbit.Serializable {
             __ctx.inPos += 4;
         }
         var var45 = var34;
+        var var14: Array<{ var duration: Float; var id: Int; var mode: tool.HeadMode; }>;
         if (var34 == 0) {
             var14 = null;
         } else {
             var45--;
             var14 = ([] : Array<{ var duration: Float; var id: Int; var mode: tool.HeadMode; }>);
             for (var17 in 0...var45) {
+                                var var48: Int;
                                 var48 = __ctx.input.get(__ctx.inPos++);
                 if (var48 == 128) {
                     var48 = __ctx.input.getInt32(__ctx.inPos);
@@ -2771,7 +2769,9 @@ class HeroHead implements hxbit.Serializable {
                     e0 = null;
                 } else {
                     var48x--;
+                    var var23: tool.HeadMode;
                     var23 = null;
+                    var float2: Float;
                     float2 = __ctx.input.getFloat(__ctx.inPos);
                     __ctx.inPos += 4;
                                         var66 = __ctx.input.get(__ctx.inPos++);

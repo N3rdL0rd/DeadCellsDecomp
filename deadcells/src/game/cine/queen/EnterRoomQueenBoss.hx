@@ -19,17 +19,6 @@ class EnterRoomQueenBoss extends GameCinematic {
     public var queen: en.mob.boss.Queen;
 
     public function new() {
-        var var74: Int;
-        var var87: Int;
-        var var46: Room;
-        var var47: LevelMap;
-        var var53: Null<Int>;
-        var dialogIntro1: String;
-        var dialogIntro2: String;
-        var var156: Null<Int>;
-        var queen5: en.mob.boss.Queen;
-        var i: Int;
-        var queen7: en.mob.boss.Queen;
         super();
         this.hero = pr.Game.ME.hero;
         this.queen = (cast this.hero._level.boss : en.mob.boss.Queen);
@@ -44,6 +33,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         var name: String = langT.get(queen6._infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
         pr.Game.ME.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
+        var var74: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var74 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -52,6 +42,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         var var81: Int = Std.int(var74 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
         nameBossTxt.posChanged = true;
         nameBossTxt.x = var81;
+        var var87: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var87 = Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -62,6 +53,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         nameBossTxt.alpha = 0.0;
         nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
         var musicChanged: Array<Dynamic> = [false];
+        var var53: Null<Int>;
         this.onSkip = () -> {
         var var5: Bool = musicChanged[0];
         if (!var5) {
@@ -97,9 +89,11 @@ class EnterRoomQueenBoss extends GameCinematic {
     };
         var skipCine: Bool = false;
         var queen4: en.mob.boss.Queen = this.queen;
+        var var46: Room;
         if (queen4._level == null) {
             var46 = null;
         } else {
+            var var47: LevelMap;
             if (queen4._level == null) {
                 var47 = null;
             } else {
@@ -108,6 +102,8 @@ class EnterRoomQueenBoss extends GameCinematic {
             var46 = var47.getRoomAt(queen4.cx, queen4.cy);
         }
         var queenCineMarker: tool.CRect = var46.getMarkerRect("CustomEntity", "queenCine");
+        var dialogIntro1: String;
+        var dialogIntro2: String;
         if (this.hero.hasSkin("king", null)) {
             var userStory: tool.StoryManager = pr.Game.ME.user.story;
             if (userStory.counters.exists("queenMetKing")) {
@@ -125,6 +121,7 @@ class EnterRoomQueenBoss extends GameCinematic {
             pr.Game.ME.user.story.counters.set("queenMetKing", 1);
         } else {
             var userStory2: tool.StoryManager = pr.Game.ME.user.story;
+            var var156: Null<Int>;
             if (userStory2.counters.exists("queenMetNormal")) {
                 var156 = userStory2.counters.get("queenMetNormal");
             } else {
@@ -139,6 +136,7 @@ class EnterRoomQueenBoss extends GameCinematic {
             }
             pr.Game.ME.user.story.counters.set("queenMetNormal", 1);
         }
+        var i: Int;
         if (!pr.Game.ME.isTraining()) {
             this.cm.__beginNewQueue();
             this.cm.__add(function() {
@@ -235,6 +233,7 @@ class EnterRoomQueenBoss extends GameCinematic {
                 this.cm.__add(function(): Void {
         this.queen.closeSay();
     }, 0, null);
+                var queen5: en.mob.boss.Queen;
                 queen5 = this.queen;
                 if (queen5._infos == null) {
                     queen5._infos = Data.mob.byId.get(queen5.type);
@@ -338,6 +337,7 @@ class EnterRoomQueenBoss extends GameCinematic {
     }, 0, null);
                 }
             } else {
+                var queen7: en.mob.boss.Queen;
                 queen7 = this.queen;
                 if (queen7._infos == null) {
                     queen7._infos = Data.mob.byId.get(queen7.type);

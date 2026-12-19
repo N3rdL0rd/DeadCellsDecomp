@@ -78,28 +78,6 @@ class BeholderTtcl extends en.Mob {
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
-        var tw2: Tweenie;
-        var var17: (Void -> Dynamic);
-        var var18: (Void -> Float);
-        var var19: ((Dynamic) -> Void);
-        var var20: ((Float) -> Void);
-        var oldSkillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var var94: Int;
-        var get2: Array<en.mob.boss.BeholderTtcl>;
-        var var31: en.mob.boss.BeholderTtcl;
-        var var106: Int;
-        var iceClones2: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
-        var var35: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; };
-        var e2: HSprite;
-        var tw3: Tweenie;
-        var var168: (Void -> Dynamic);
-        var var169: (Void -> Float);
-        var var170: ((Dynamic) -> Void);
-        var var171: ((Float) -> Void);
-        var strokeAtk2: tool.skill.OldMobSkill;
-        var var186: Float;
-        var bLevel3: Int;
-        var var196: Float;
         super.onCooldownEnd(k, idx);
         switch (k) {
             case "endSweeping":
@@ -123,23 +101,32 @@ class BeholderTtcl extends en.Mob {
                     this.sweepAtk.startCooldown(null);
                     this.radius = 0.0;
                     this.hei = this.radius;
+                    var tw2: Tweenie;
                     tw2 = this.tw;
+                    var var17: (Void -> Dynamic);
                     var17 = () -> this.sprScaleY;
+                    var var18: (Void -> Float);
                     if (var17 == null) {
                         var18 = null;
                     } else {
                         var18 = () -> cast(var17(), Float);
                     }
+                    var var19: ((Dynamic) -> Void);
                     var19 = (var1) -> this.sprScaleY = cast(var1, Float);
+                    var var20: ((Float) -> Void);
                     var20 = var19;
                     tw2.create_(var18, var20, null, 0.0, null, 50.0);
+                    var oldSkillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                     oldSkillInfos = super.getOldSkillInfos("sweep");
+                    var var94: Int;
                     var94 = 0;
+                    var get2: Array<en.mob.boss.BeholderTtcl>;
                     get2 = cast this._level.entitiesByClass.get(31357);
                     while (true) {
                         if (var94 >= get2.length) {
                             break;
                         }
+                        var var31: en.mob.boss.BeholderTtcl;
                         var31 = get2[var94];
                         var94++;
                         var31.sweepAtk.startCooldown(oldSkillInfos.coolDown * (0.45 + Math.random() * 0.10000000000000003));
@@ -147,14 +134,18 @@ class BeholderTtcl extends en.Mob {
                 }
             case "levelUp":
                 if (this.iceClones != null) {
+                    var var106: Int;
                     var106 = 0;
+                    var iceClones2: Array<{ var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; }>;
                     iceClones2 = cast this.iceClones;
                     while (true) {
                         if (var106 >= iceClones2.length) {
                             break;
                         }
+                        var var35: { var e: HSprite; var followHead: Bool; var notActualClone: Bool; var offX: Float; var offY: Float; var scaleBonus: Float; };
                         var35 = iceClones2[var106];
                         var106++;
+                        var e2: HSprite;
                         e2 = var35.e;
                         if (e2 != null && e2.parent != null) {
                             e2.parent.removeChild(e2);
@@ -195,23 +186,32 @@ class BeholderTtcl extends en.Mob {
                         super.removeAllAffects(5);
                     }
                     this.isStrokeAttk = false;
+                    var tw3: Tweenie;
                     tw3 = this.tw;
+                    var var168: (Void -> Dynamic);
                     var168 = () -> this.sprScaleY;
+                    var var169: (Void -> Float);
                     if (var168 == null) {
                         var169 = null;
                     } else {
                         var169 = () -> cast(var168(), Float);
                     }
+                    var var170: ((Dynamic) -> Void);
                     var170 = (var1) -> this.sprScaleY = cast(var1, Float);
+                    var var171: ((Float) -> Void);
                     var171 = var170;
                     tw3.create_(var169, var171, null, 0.0, null, 50.0);
                     this.radius = 0.0;
                     this.hei = this.radius;
                     super.unlockAi();
                     this.strokeAtk.startCooldown(null);
+                    var strokeAtk2: tool.skill.OldMobSkill;
                     strokeAtk2 = this.strokeAtk;
+                    var var186: Float;
                     var186 = 1.0 + Math.random();
+                    var bLevel3: Int;
                     bLevel3 = this.bLevel;
+                    var var196: Float;
                     switch (bLevel3) {
                         case 1:
                             var196 = 1.0;
@@ -265,32 +265,6 @@ class BeholderTtcl extends en.Mob {
     }
 
     public function levelUp(): Int {
-        var var72: Float;
-        var var35: String;
-        var var24: Array<Float>;
-        var var87: Float;
-        var var28: Float;
-        var var97: Float;
-        var var109: Float;
-        var var122: Float;
-        var var140: Float;
-        var var156: Float;
-        var var164: Float;
-        var tw2: Tweenie;
-        var var50: (Void -> Dynamic);
-        var var51: (Void -> Float);
-        var var52: ((Dynamic) -> Void);
-        var var53: ((Float) -> Void);
-        var oldSkillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var tw3: Tweenie;
-        var var300: (Void -> Dynamic);
-        var var301: (Void -> Float);
-        var var302: ((Dynamic) -> Void);
-        var var303: ((Float) -> Void);
-        var strokeAtk2: tool.skill.OldMobSkill;
-        var var318: Float;
-        var bLevel3: Int;
-        var var328: Float;
         this.bLevel++;
         var bLevel2: Int = this.bLevel;
         this.bLevel = (bLevel2 < 3 ? bLevel2 : 3);
@@ -301,6 +275,7 @@ class BeholderTtcl extends en.Mob {
             this._infos = Data.mob.byId.get(this.type);
         }
         var life2: Dynamic = this._infos.life;
+        var var72: Float;
         if (life2 == null) {
             var72 = 0.0;
         } else {
@@ -315,6 +290,7 @@ class BeholderTtcl extends en.Mob {
                         if (var21 != String) {
                             var72 = 0.0;
                         } else {
+                            var var35: String;
                             if (life2 == null) {
                                 var35 = null;
                             } else {
@@ -323,18 +299,24 @@ class BeholderTtcl extends en.Mob {
                             var72 = cast(Std.parseInt("0x" + var35.substr(1, 999)), Int);
                         }
                     } else {
+                        var var24: Array<Float>;
                         var24 = life2;
                         if (var24.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var87: Float;
                                 var87 = var24[0];
+                                var var28: Float;
                                 if (null == null) {
                                     var28 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var97: Float;
                                     var97 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var97;
                                     var28 = 0.9 + ((Std.int(var97) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var109: Float;
                                 var109 = var87 * var28;
+                                var var122: Float;
                                 if (Type.typeof(var24[0]) == Type.ValueType.TInt) {
                                     var122 = Std.int((var109 > 0.0 ? var109 + 0.5 : (var109 < 0.0 ? var109 - 0.5 : 0.0)));
                                 } else {
@@ -349,10 +331,13 @@ class BeholderTtcl extends en.Mob {
                                 var72 = (var24[0] + var24[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var140: Float;
                                     var140 = var24[0];
                                     var72 = var140 + Math.random() * (var24[1] - var140);
                                 } else {
+                                    var var156: Float;
                                     var156 = var24[0];
+                                    var var164: Float;
                                     var164 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var164;
                                     var72 = var156 + ((Std.int(var164) & 1073741823) : Int) % 10007 / 10007.0 * (var24[1] - var156);
@@ -391,16 +376,22 @@ class BeholderTtcl extends en.Mob {
                 this.sweepAtk.startCooldown(null);
                 this.radius = 0.0;
                 this.hei = this.radius;
+                var tw2: Tweenie;
                 tw2 = this.tw;
+                var var50: (Void -> Dynamic);
                 var50 = () -> this.sprScaleY;
+                var var51: (Void -> Float);
                 if (var50 == null) {
                     var51 = null;
                 } else {
                     var51 = () -> cast(var50(), Float);
                 }
+                var var52: ((Dynamic) -> Void);
                 var52 = (var1) -> this.sprScaleY = cast(var1, Float);
+                var var53: ((Float) -> Void);
                 var53 = var52;
                 tw2.create_(var51, var53, null, 0.0, null, 50.0);
+                var oldSkillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                 oldSkillInfos = super.getOldSkillInfos("sweep");
                 for (var60 in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
                     var60.sweepAtk.startCooldown(oldSkillInfos.coolDown * (0.45 + Math.random() * 0.10000000000000003));
@@ -424,23 +415,32 @@ class BeholderTtcl extends en.Mob {
                     super.removeAllAffects(5);
                 }
                 this.isStrokeAttk = false;
+                var tw3: Tweenie;
                 tw3 = this.tw;
+                var var300: (Void -> Dynamic);
                 var300 = () -> this.sprScaleY;
+                var var301: (Void -> Float);
                 if (var300 == null) {
                     var301 = null;
                 } else {
                     var301 = () -> cast(var300(), Float);
                 }
+                var var302: ((Dynamic) -> Void);
                 var302 = (var1) -> this.sprScaleY = cast(var1, Float);
+                var var303: ((Float) -> Void);
                 var303 = var302;
                 tw3.create_(var301, var303, null, 0.0, null, 50.0);
                 this.radius = 0.0;
                 this.hei = this.radius;
                 super.unlockAi();
                 this.strokeAtk.startCooldown(null);
+                var strokeAtk2: tool.skill.OldMobSkill;
                 strokeAtk2 = this.strokeAtk;
+                var var318: Float;
                 var318 = 1.0 + Math.random();
+                var bLevel3: Int;
                 bLevel3 = this.bLevel;
+                var var328: Float;
                 switch (bLevel3) {
                     case 1:
                         var328 = 1.0;
@@ -469,10 +469,10 @@ class BeholderTtcl extends en.Mob {
     }
 
     public override function initGfx(): Void {
-        var e2: HSprite;
         super.initGfx();
         if (this.iceClones != null) {
             for (var6 in this.iceClones) {
+                var e2: HSprite;
                 e2 = var6.e;
                 if (e2 != null && e2.parent != null) {
                     e2.parent.removeChild(e2);
@@ -677,16 +677,15 @@ class BeholderTtcl extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var left2: Int;
-        var pf: Platform;
-        var var48: Bool;
         if (this.life <= 0 || this.destroyed || super.aiLocked() || this.isSweepingAttk || this.isStrokeAttk || this.cd.fastCheck.exists(-1673527296)) {
             return;
         }
         if (!super.hasSkillCharging() && !this.isSweepingAttk) {
             if (!this.strokeAtk.isReady()) {
                 if (super.get_pf() != null && (this.destX == null || this.cx == this.destX)) {
+                    var left2: Int;
                     left2 = super.get_pf().left;
+                    var pf: Platform;
                     pf = super.get_pf();
                     this.destX = left2 + Std.random(pf.left + pf.wid - 1 - left2 + 1);
                 } else {
@@ -696,6 +695,7 @@ class BeholderTtcl extends en.Mob {
                 super.behaviourAi();
             }
         }
+        var var48: Bool;
         if (this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
             var48 = aTarget2.life > 0 && !aTarget2.destroyed;
@@ -754,28 +754,6 @@ class BeholderTtcl extends en.Mob {
     }
 
     public function updateSweepingAttk(): Void {
-        var tw2: Tweenie;
-        var var15: (Void -> Dynamic);
-        var var16: (Void -> Float);
-        var var17: ((Dynamic) -> Void);
-        var var18: ((Float) -> Void);
-        var oldSkillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var pf: Platform;
-        var var95: Int;
-        var tw4: Tweenie;
-        var var183: (Void -> Dynamic);
-        var var184: (Void -> Float);
-        var var185: ((Dynamic) -> Void);
-        var var186: ((Float) -> Void);
-        var oldSkillInfos2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var var39: Bool;
-        var var41: tool.Team.TeamIterator;
-        var var233: tool.Team;
-        var next2: Entity;
-        var var238: Float;
-        var var247: Float;
-        var var260: Float;
-        var var265: Int;
         if (this.cx == this.sweepBeginX && this._isInGround) {
             this._level.fx.attackAnnounce(this);
             this.shouldCheckSweep = true;
@@ -800,16 +778,22 @@ class BeholderTtcl extends en.Mob {
                     this.sweepAtk.startCooldown(null);
                     this.radius = 0.0;
                     this.hei = this.radius;
+                    var tw2: Tweenie;
                     tw2 = this.tw;
+                    var var15: (Void -> Dynamic);
                     var15 = () -> this.sprScaleY;
+                    var var16: (Void -> Float);
                     if (var15 == null) {
                         var16 = null;
                     } else {
                         var16 = () -> cast(var15(), Float);
                     }
+                    var var17: ((Dynamic) -> Void);
                     var17 = (var1) -> this.sprScaleY = cast(var1, Float);
+                    var var18: ((Float) -> Void);
                     var18 = var17;
                     tw2.create_(var16, var18, null, 0.0, null, 50.0);
+                    var oldSkillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                     oldSkillInfos = super.getOldSkillInfos("sweep");
                     for (var29 in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
                         var29.sweepAtk.startCooldown(oldSkillInfos.coolDown * (0.45 + Math.random() * 0.10000000000000003));
@@ -817,7 +801,9 @@ class BeholderTtcl extends en.Mob {
                 }
                 return;
             }
+            var var95: Int;
             if (this.sweepBeginX == super.get_pf().left + 1) {
+                var pf: Platform;
                 pf = super.get_pf();
                 var95 = pf.left + pf.wid - 1 - 1;
             } else {
@@ -875,16 +861,22 @@ class BeholderTtcl extends en.Mob {
                     this.sweepAtk.startCooldown(null);
                     this.radius = 0.0;
                     this.hei = this.radius;
+                    var tw4: Tweenie;
                     tw4 = this.tw;
+                    var var183: (Void -> Dynamic);
                     var183 = () -> this.sprScaleY;
+                    var var184: (Void -> Float);
                     if (var183 == null) {
                         var184 = null;
                     } else {
                         var184 = () -> cast(var183(), Float);
                     }
+                    var var185: ((Dynamic) -> Void);
                     var185 = (var1) -> this.sprScaleY = cast(var1, Float);
+                    var var186: ((Float) -> Void);
                     var186 = var185;
                     tw4.create_(var184, var186, null, 0.0, null, 50.0);
+                    var oldSkillInfos2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                     oldSkillInfos2 = super.getOldSkillInfos("sweep");
                     for (var204 in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
                         var204.sweepAtk.startCooldown(oldSkillInfos2.coolDown * (0.45 + Math.random() * 0.10000000000000003));
@@ -901,6 +893,7 @@ class BeholderTtcl extends en.Mob {
                 }
             }
         }
+        var var39: Bool;
         if (this.shouldCheckSweep) {
             var dx2: Float = this.dx;
             var39 = (dx2 < 0.0 ? -dx2 : dx2) >= 0.05;
@@ -908,22 +901,29 @@ class BeholderTtcl extends en.Mob {
             var39 = false;
         }
         if (var39) {
+            var var41: tool.Team.TeamIterator;
             if (this._team == null) {
                 var41 = null;
             } else {
+                var var233: tool.Team;
                 var233 = this._team;
                 var41 = var233.opponentsIterator.reset(var233);
             }
             while (var41.hasNext()) {
+                var next2: Entity;
                 next2 = var41.next();
+                var var238: Float;
                 if (next2 == null) {
                     var238 = 99999.0;
                 } else {
+                    var var247: Float;
                     var247 = this.cx + this.xr - (next2.cx + next2.xr);
+                    var var260: Float;
                     var260 = this.cy + this.yr - 0.020833333333333332 * this.hei - (next2.cy + next2.yr - 0.020833333333333332 * next2.hei);
                     var238 = var247 * var247 + var260 * var260;
                 }
                 if (var238 <= 9.0) {
+                    var var265: Int;
                     if (next2 == null) {
                         var265 = this.dir;
                     } else {
@@ -943,51 +943,6 @@ class BeholderTtcl extends en.Mob {
 
     public function hitSweep(e: Entity): Void {
         var var3: Int;
-        var var52: Float;
-        var relativeTo2: Entity;
-        var var81: Float;
-        var relativeTo3: Entity;
-        var var16: Bool;
-        var var112: Float;
-        var relativeTo4: Entity;
-        var relativeTo5: Entity;
-        var var20: Bool;
-        var var169: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
-        var var49: Bool;
-        var var231: Float;
-        var relativeTo8: Entity;
-        var var257: Float;
-        var relativeTo9: Entity;
-        var var282: Bool;
-        var var284: Float;
-        var relativeTo10: Entity;
-        var relativeTo11: Entity;
-        var var337: Bool;
-        var var339: Float;
-        var relativeTo12: Entity;
-        var relativeTo13: Entity;
-        var var397: Float;
-        var relativeTo14: Entity;
-        var var413: Float;
-        var relativeTo15: Entity;
-        var relativeTo16: Entity;
-        var var455: Float;
-        var var465: Float;
-        var var493: Float;
-        var relativeTo17: Entity;
-        var var523: Float;
-        var relativeTo18: Entity;
-        var var551: Bool;
-        var var554: Float;
-        var relativeTo19: Entity;
-        var relativeTo20: Entity;
-        var var609: Bool;
-        var var612: Float;
-        var relativeTo21: Entity;
-        var relativeTo22: Entity;
-        var cd2: tool.Cooldown;
         if (e == null) {
             var3 = this.dir;
         } else {
@@ -1000,19 +955,25 @@ class BeholderTtcl extends en.Mob {
             return;
         }
         var sweepArea2: tool.Area = this.sweepArea;
+        var var49: Bool;
         if (e.life > 0 && !e.destroyed) {
             if (e.useRectHitbox) {
                 if (sweepArea2.isCircle) {
+                    var var52: Float;
                     if (sweepArea2.relativeTo == null) {
                         var52 = sweepArea2.x;
                     } else {
+                        var relativeTo2: Entity;
                         relativeTo2 = sweepArea2.relativeTo;
                         var52 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + sweepArea2.x * sweepArea2.relativeTo.dir;
                     }
+                    var var16: Bool;
                     if (var52 >= (e.cx + e.xr) * 24.0 - e.radius - sweepArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        var var81: Float;
                         if (sweepArea2.relativeTo == null) {
                             var81 = sweepArea2.x;
                         } else {
+                            var relativeTo3: Entity;
                             relativeTo3 = sweepArea2.relativeTo;
                             var81 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + sweepArea2.x * sweepArea2.relativeTo.dir;
                         }
@@ -1020,14 +981,18 @@ class BeholderTtcl extends en.Mob {
                     } else {
                         var16 = false;
                     }
+                    var var20: Bool;
                     if (var16) {
+                        var var112: Float;
                         if (sweepArea2.relativeTo == null) {
                             var112 = sweepArea2.y;
                         } else {
                             if (sweepArea2.relativeTo.affects[0].length > 0) {
+                                var relativeTo4: Entity;
                                 relativeTo4 = sweepArea2.relativeTo;
                                 var112 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - sweepArea2.relativeTo.hei * 0.5 + sweepArea2.y;
                             } else {
+                                var relativeTo5: Entity;
                                 relativeTo5 = sweepArea2.relativeTo;
                                 var112 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + sweepArea2.y;
                             }
@@ -1037,13 +1002,16 @@ class BeholderTtcl extends en.Mob {
                         var20 = false;
                     }
                     if (var20) {
+                        var var169: Float;
                         if (sweepArea2.relativeTo == null) {
                             var169 = sweepArea2.y;
                         } else {
                             if (sweepArea2.relativeTo.affects[0].length > 0) {
+                                var relativeTo6: Entity;
                                 relativeTo6 = sweepArea2.relativeTo;
                                 var169 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - sweepArea2.relativeTo.hei * 0.5 + sweepArea2.y;
                             } else {
+                                var relativeTo7: Entity;
                                 relativeTo7 = sweepArea2.relativeTo;
                                 var169 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + sweepArea2.y;
                             }
@@ -1053,16 +1021,21 @@ class BeholderTtcl extends en.Mob {
                         var49 = false;
                     }
                 } else {
+                    var var231: Float;
                     if (sweepArea2.relativeTo == null) {
                         var231 = sweepArea2.x;
                     } else {
+                        var relativeTo8: Entity;
                         relativeTo8 = sweepArea2.relativeTo;
                         var231 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + sweepArea2.x * sweepArea2.relativeTo.dir;
                     }
+                    var var282: Bool;
                     if (var231 >= (e.cx + e.xr) * 24.0 - e.radius - sweepArea2.widPx * 0.5) {
+                        var var257: Float;
                         if (sweepArea2.relativeTo == null) {
                             var257 = sweepArea2.x;
                         } else {
+                            var relativeTo9: Entity;
                             relativeTo9 = sweepArea2.relativeTo;
                             var257 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + sweepArea2.x * sweepArea2.relativeTo.dir;
                         }
@@ -1070,14 +1043,18 @@ class BeholderTtcl extends en.Mob {
                     } else {
                         var282 = false;
                     }
+                    var var337: Bool;
                     if (var282) {
+                        var var284: Float;
                         if (sweepArea2.relativeTo == null) {
                             var284 = sweepArea2.y;
                         } else {
                             if (sweepArea2.relativeTo.affects[0].length > 0) {
+                                var relativeTo10: Entity;
                                 relativeTo10 = sweepArea2.relativeTo;
                                 var284 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - sweepArea2.relativeTo.hei * 0.5 + sweepArea2.y;
                             } else {
+                                var relativeTo11: Entity;
                                 relativeTo11 = sweepArea2.relativeTo;
                                 var284 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + sweepArea2.y;
                             }
@@ -1087,13 +1064,16 @@ class BeholderTtcl extends en.Mob {
                         var337 = false;
                     }
                     if (var337) {
+                        var var339: Float;
                         if (sweepArea2.relativeTo == null) {
                             var339 = sweepArea2.y;
                         } else {
                             if (sweepArea2.relativeTo.affects[0].length > 0) {
+                                var relativeTo12: Entity;
                                 relativeTo12 = sweepArea2.relativeTo;
                                 var339 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - sweepArea2.relativeTo.hei * 0.5 + sweepArea2.y;
                             } else {
+                                var relativeTo13: Entity;
                                 relativeTo13 = sweepArea2.relativeTo;
                                 var339 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + sweepArea2.y;
                             }
@@ -1105,37 +1085,49 @@ class BeholderTtcl extends en.Mob {
                 }
             } else {
                 if (sweepArea2.isCircle) {
+                    var var397: Float;
                     if (sweepArea2.relativeTo == null) {
                         var397 = sweepArea2.x;
                     } else {
+                        var relativeTo14: Entity;
                         relativeTo14 = sweepArea2.relativeTo;
                         var397 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + sweepArea2.x * sweepArea2.relativeTo.dir;
                     }
+                    var var413: Float;
                     if (sweepArea2.relativeTo == null) {
                         var413 = sweepArea2.y;
                     } else {
                         if (sweepArea2.relativeTo.affects[0].length > 0) {
+                            var relativeTo15: Entity;
                             relativeTo15 = sweepArea2.relativeTo;
                             var413 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - sweepArea2.relativeTo.hei * 0.5 + sweepArea2.y;
                         } else {
+                            var relativeTo16: Entity;
                             relativeTo16 = sweepArea2.relativeTo;
                             var413 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + sweepArea2.y;
                         }
                     }
+                    var var455: Float;
                     var455 = (e.cx + e.xr) * 24.0;
+                    var var465: Float;
                     var465 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     var49 = (var397 - var455) * (var397 - var455) + (var413 - var465) * (var413 - var465) <= (sweepArea2.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (sweepArea2.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                 } else {
+                    var var493: Float;
                     if (sweepArea2.relativeTo == null) {
                         var493 = sweepArea2.x;
                     } else {
+                        var relativeTo17: Entity;
                         relativeTo17 = sweepArea2.relativeTo;
                         var493 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + sweepArea2.x * sweepArea2.relativeTo.dir;
                     }
+                    var var551: Bool;
                     if ((e.cx + e.xr) * 24.0 >= var493 - sweepArea2.widPx * 0.5 - e.radius * 0.75) {
+                        var var523: Float;
                         if (sweepArea2.relativeTo == null) {
                             var523 = sweepArea2.x;
                         } else {
+                            var relativeTo18: Entity;
                             relativeTo18 = sweepArea2.relativeTo;
                             var523 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + sweepArea2.x * sweepArea2.relativeTo.dir;
                         }
@@ -1143,14 +1135,18 @@ class BeholderTtcl extends en.Mob {
                     } else {
                         var551 = false;
                     }
+                    var var609: Bool;
                     if (var551) {
+                        var var554: Float;
                         if (sweepArea2.relativeTo == null) {
                             var554 = sweepArea2.y;
                         } else {
                             if (sweepArea2.relativeTo.affects[0].length > 0) {
+                                var relativeTo19: Entity;
                                 relativeTo19 = sweepArea2.relativeTo;
                                 var554 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - sweepArea2.relativeTo.hei * 0.5 + sweepArea2.y;
                             } else {
+                                var relativeTo20: Entity;
                                 relativeTo20 = sweepArea2.relativeTo;
                                 var554 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + sweepArea2.y;
                             }
@@ -1160,13 +1156,16 @@ class BeholderTtcl extends en.Mob {
                         var609 = false;
                     }
                     if (var609) {
+                        var var612: Float;
                         if (sweepArea2.relativeTo == null) {
                             var612 = sweepArea2.y;
                         } else {
                             if (sweepArea2.relativeTo.affects[0].length > 0) {
+                                var relativeTo21: Entity;
                                 relativeTo21 = sweepArea2.relativeTo;
                                 var612 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - sweepArea2.relativeTo.hei * 0.5 + sweepArea2.y;
                             } else {
+                                var relativeTo22: Entity;
                                 relativeTo22 = sweepArea2.relativeTo;
                                 var612 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + sweepArea2.y;
                             }
@@ -1191,6 +1190,7 @@ class BeholderTtcl extends en.Mob {
             e.bump(var720, 0.0, null);
             if (Std.is(e, en.Hero)) {
                 Boot.ME.slowMo(0.4, 0.3, true, null);
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._setF(2078277632, 0.2 * this.cd.baseFps, false);
             }
@@ -1198,16 +1198,6 @@ class BeholderTtcl extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var tw2: Tweenie;
-        var var38: (Void -> Dynamic);
-        var var39: (Void -> Float);
-        var var40: ((Dynamic) -> Void);
-        var var41: ((Float) -> Void);
-        var tw3: Tweenie;
-        var var188: (Void -> Dynamic);
-        var var189: (Void -> Float);
-        var var190: ((Dynamic) -> Void);
-        var var191: ((Float) -> Void);
         super.postUpdate();
         if (this.bldr != null && this.bldr.life > 0 && this.cd.fastCheck.exists(-1673527296) && !this.cd._hasSetF(1797259264, 0.2 * this.cd.baseFps, false)) {
             var bldr3: en.mob.boss.Beholder = this.bldr;
@@ -1236,28 +1226,38 @@ class BeholderTtcl extends en.Mob {
             fxSweep3.scaleX = this.dir;
             if (!this.fxSweepVisible) {
                 this.fxSweepVisible = true;
+                var tw2: Tweenie;
                 tw2 = this.tw;
+                var var38: (Void -> Dynamic);
                 var38 = () -> this.fxSweep.alpha;
+                var var39: (Void -> Float);
                 if (var38 == null) {
                     var39 = null;
                 } else {
                     var39 = () -> cast(var38(), Float);
                 }
+                var var40: ((Dynamic) -> Void);
                 var40 = (var1) -> this.fxSweep.alpha = cast(var1, Float);
+                var var41: ((Float) -> Void);
                 var41 = var40;
                 tw2.create_(var39, var41, null, 0.5, null, 200.0);
             }
         } else {
             if (this.fxSweepVisible) {
                 this.fxSweepVisible = false;
+                var tw3: Tweenie;
                 tw3 = this.tw;
+                var var188: (Void -> Dynamic);
                 var188 = () -> this.fxSweep.alpha;
+                var var189: (Void -> Float);
                 if (var188 == null) {
                     var189 = null;
                 } else {
                     var189 = () -> cast(var188(), Float);
                 }
+                var var190: ((Dynamic) -> Void);
                 var190 = (var1) -> this.fxSweep.alpha = cast(var1, Float);
+                var var191: ((Float) -> Void);
                 var191 = var190;
                 tw3.create_(var189, var191, null, 0.0, null, 200.0);
             }
@@ -1273,20 +1273,6 @@ class BeholderTtcl extends en.Mob {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out11: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out12: haxe.io.BytesBuffer;
-        var b10: hl.Bytes;
-        var pos10: Int;
-        var out13: haxe.io.BytesBuffer;
-        var out15: haxe.io.BytesBuffer;
-        var b12: hl.Bytes;
-        var pos12: Int;
-        var out16: haxe.io.BytesBuffer;
-        var b13: hl.Bytes;
-        var pos13: Int;
-        var out17: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         __ctx.addKnownRef(this.bldr);
         var var5: Int = (this._isInGround ? 1 : 0);
@@ -1370,23 +1356,30 @@ class BeholderTtcl extends en.Mob {
             b8[pos8] = 1;
             var destX2: Int = cast(this.destX, Int);
             if (destX2 >= 0 && destX2 < 128) {
+                var out11: haxe.io.BytesBuffer;
                 out11 = __ctx.out;
                 if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                     (@:privateAccess out11.__expand(0));
                 }
+                var b9: hl.Bytes;
                 b9 = (@:privateAccess out11.b);
+                var pos9: Int;
                 pos9 = (@:privateAccess out11.pos);
                 @:privateAccess out11.pos = pos9 + 1;
                 b9[pos9] = destX2;
             } else {
+                var out12: haxe.io.BytesBuffer;
                 out12 = __ctx.out;
                 if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
                     (@:privateAccess out12.__expand(0));
                 }
+                var b10: hl.Bytes;
                 b10 = (@:privateAccess out12.b);
+                var pos10: Int;
                 pos10 = (@:privateAccess out12.pos);
                 @:privateAccess out12.pos = pos10 + 1;
                 b10[pos10] = 128;
+                var out13: haxe.io.BytesBuffer;
                 out13 = __ctx.out;
                 if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
                     (@:privateAccess out13.__expand(0));
@@ -1409,23 +1402,30 @@ class BeholderTtcl extends en.Mob {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(idLevel2, null);
             var var146: Int = ofString2.length + 1;
             if (var146 >= 0 && var146 < 128) {
+                var out15: haxe.io.BytesBuffer;
                 out15 = __ctx.out;
                 if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
                     (@:privateAccess out15.__expand(0));
                 }
+                var b12: hl.Bytes;
                 b12 = (@:privateAccess out15.b);
+                var pos12: Int;
                 pos12 = (@:privateAccess out15.pos);
                 @:privateAccess out15.pos = pos12 + 1;
                 b12[pos12] = var146;
             } else {
+                var out16: haxe.io.BytesBuffer;
                 out16 = __ctx.out;
                 if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
                     (@:privateAccess out16.__expand(0));
                 }
+                var b13: hl.Bytes;
                 b13 = (@:privateAccess out16.b);
+                var pos13: Int;
                 pos13 = (@:privateAccess out16.pos);
                 @:privateAccess out16.pos = pos13 + 1;
                 b13[pos13] = 128;
+                var out17: haxe.io.BytesBuffer;
                 out17 = __ctx.out;
                 if ((@:privateAccess out17.size) < (@:privateAccess out17.pos) + 4) {
                     (@:privateAccess out17.__expand(0));
@@ -1533,7 +1533,6 @@ class BeholderTtcl extends en.Mob {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var19: String;
         super.unserialize(__ctx);
         this.bldr = (cast __ctx.getRef(en.mob.boss.Beholder, en.mob.boss.Beholder.__clid) : en.mob.boss.Beholder);
         this._isInGround = __ctx.input.get(__ctx.inPos++) != 0;
@@ -1578,6 +1577,7 @@ class BeholderTtcl extends en.Mob {
             var87 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var19: String;
         if (var87 == 0) {
             var19 = null;
         } else {
@@ -1601,10 +1601,6 @@ class BeholderTtcl extends en.Mob {
     }
 
     public static function __anon_29050(inf: __ClosureCtx_14508, this_: Float): Void {
-        var var13: (Void -> Float);
-        var var15: ((Float) -> Void);
-        var var92: Float;
-        var var158: Float;
         (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; })._isInGround = false;
         if ((switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; })._isInGround) {
             (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).removeAllAffects(23);
@@ -1622,16 +1618,19 @@ class BeholderTtcl extends en.Mob {
         (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).isStrokeAttk = true;
         var tw2: Tweenie = (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).tw;
         var var12: (Void -> Dynamic) = () -> (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).sprScaleY;
+        var var13: (Void -> Float);
         if (var12 == null) {
             var13 = null;
         } else {
             var13 = () -> cast(var12(), Float);
         }
         var var14: ((Dynamic) -> Void) = (this_) -> (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).sprScaleY = cast(this_, Float);
+        var var15: ((Float) -> Void);
         var15 = var14;
         var _tween: Tween = Tweenie.inlineL357(tw2, var13, var15, null, 1.0, 50.0);
         var lockAiAfter2: Float = (switch (inf) { case __ClosureCtx_14508.Ctx(__param, _): __param; }).lockAiAfter;
         var bLevel2: Int = (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).bLevel;
+        var var92: Float;
         switch (bLevel2) {
             case 1:
                 var92 = 1.0;
@@ -1655,6 +1654,7 @@ class BeholderTtcl extends en.Mob {
         var cd3: tool.Cooldown = (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).cd;
         var lockAiAfter3: Float = (switch (inf) { case __ClosureCtx_14508.Ctx(__param, _): __param; }).lockAiAfter;
         var bLevel3: Int = (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).bLevel;
+        var var158: Float;
         switch (bLevel3) {
             case 1:
                 var158 = 1.0;

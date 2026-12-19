@@ -19,16 +19,16 @@ class Transition extends level.LevelStruct {
     }
 
     public override function applyDifficulty(): Void {
-        var var8: Null<Int>;
-        var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var var28: Bool;
-        var var74: Null<Int>;
-        var lInfosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var var87: Bool;
         super.applyDifficulty();
         if (this.nodes.exists("Healing")) {
             var n: RoomNode = super.getId("Healing");
             var br_healFountainLockLevel2: Int = this.user.br_healFountainLockLevel();
+            var var8: Null<Int>;
+            var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+            var var28: Bool;
+            var var74: Null<Int>;
+            var lInfosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+            var var87: Bool;
             switch (br_healFountainLockLevel2) {
                 case 0:
                 case 1:
@@ -97,11 +97,10 @@ class Transition extends level.LevelStruct {
     }
 
     public override function buildSecondaryRooms(): Void {
-        var var10: Bool;
-        var var66: Null<Int>;
         super.buildSecondaryRooms();
         var var3: Null<Int> = 6;
         var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
+        var var10: Bool;
         if (var3 != null) {
             var10 = lInfosFlagsProps.genFlags & 1 << cast(var3, Int) != 0;
         } else {
@@ -123,6 +122,7 @@ class Transition extends level.LevelStruct {
             super.createNode("Blacksmith", null, null, null).addBefore(super.getId("Collector"), null);
         } else {
             var userStory: tool.StoryManager = this.user.story;
+            var var66: Null<Int>;
             if (userStory.counters.exists("sawForge")) {
                 var66 = userStory.counters.get("sawForge");
             } else {

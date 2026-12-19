@@ -91,12 +91,6 @@ class BeheadedHead extends tool.HeroHead {
     }
 
     public override function updateHeadFx(ftime: Float): Void {
-        var eye2: HSprite;
-        var var49: Bool;
-        var color2: h3d.Vector;
-        var var16: Null<Float>;
-        var var56: Int;
-        var cd2: tool.Cooldown;
         super.updateHeadFx(ftime);
         var homuncSkill: tool.mainSkills.Homunculus = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.Homunculus) : tool.mainSkills.Homunculus);
         if (this.customHeadSpr != null) {
@@ -112,13 +106,18 @@ class BeheadedHead extends tool.HeroHead {
         }
         if (this.eye != null) {
             if (!this.customHead && homuncSkill != null) {
+                var eye2: HSprite;
                 eye2 = this.eye;
+                var var49: Bool;
                 var49 = !homuncSkill.isEnabled() || homuncSkill.canUse();
+                var color2: h3d.Vector;
                 color2 = eye2.color;
+                var var16: Null<Float>;
                 var16 = 1.0;
                 if (var16 == null) {
                     var16 = 1.0;
                 }
+                var var56: Int;
                 var56 = Std.int(cast(var16, Float) * 255.0) << 24 | (var49 ? 16760576 : 16711680);
                 color2.x = (var56 >> 16 & 255) / 255.0;
                 color2.y = (var56 >> 8 & 255) / 255.0;
@@ -126,6 +125,7 @@ class BeheadedHead extends tool.HeroHead {
                 color2.w = (var56 >>> 24) / 255.0;
             }
             if (this.eye.visible && !this.cd.fastCheck.exists(1558183936) && homuncSkill != null && (!homuncSkill.isEnabled() || homuncSkill.canUse())) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._setF(1558183936, (3.0 + Math.random() * 12.0) * this.cd.baseFps, false);
                 super.eyeShine(16760576);
@@ -135,39 +135,6 @@ class BeheadedHead extends tool.HeroHead {
 
     public override function mainFireFx(color1: Int, color0: Int): Void {
         var var9: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
-        var var10: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
-        var var11: Bool;
-        var var25: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var var86: Int;
-        var var269: Int;
-        var var101: Bool;
-        var var385: Int;
-        var var102: Bool;
-        var heroHeadPool: ParticlePool;
-        var heroHeadHeadAddSb: HSpriteBatch;
-        var var108: Bool;
-        var var774: hl.Ref<Bool>;
-        var var775: Float;
-        var var779: Float;
-        var var109: Bool;
-        var var783: hl.Ref<Bool>;
-        var var784: Float;
-        var var794: Float;
-        var var799: Float;
-        var var800: Float;
-        var var815: Float;
-        var var823: Float;
-        var var836: Float;
-        var var841: Float;
-        var var842: Float;
-        var var855: Float;
-        var heroSpr: HSprite;
-        var alpha2: Float;
-        var var110: Bool;
-        var var873: hl.Ref<Bool>;
-        var var874: Float;
-        var var888: Float;
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             var9 = null;
         } else {
@@ -180,7 +147,9 @@ class BeheadedHead extends tool.HeroHead {
                 var9 = this.forcedCustomHead;
             }
         }
+        var var11: Bool;
         if (var9 != null) {
+            var var10: { var atlas: String; var glowData: Array<Dynamic>; var item: String; var particleEffects: Array<Dynamic>; var properties: Array<Dynamic>; };
             if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
                 var10 = null;
             } else {
@@ -204,6 +173,7 @@ class BeheadedHead extends tool.HeroHead {
         var homuncSkill: tool.mainSkills.Homunculus = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.Homunculus) : tool.mainSkills.Homunculus);
         var cd2: tool.Cooldown = this.cd;
         var var130: Float = 0.2 * this.cd.baseFps;
+        var var25: Bool;
         if (cd2.fastCheck.exists(1027604480)) {
             var25 = true;
         } else {
@@ -220,6 +190,7 @@ class BeheadedHead extends tool.HeroHead {
                     if (get2 != null) {
                         get2.frames = var134;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(1027604480, var134);
                         cd2.fastCheck.set(1027604480, cdInst);
                         cd2.cdList.push(cdInst);
@@ -272,6 +243,7 @@ class BeheadedHead extends tool.HeroHead {
         var GRID: Int = 24;
         var pool2: ParticlePool = this.pool;
         var headAddSb2: HSpriteBatch = this.headAddSb;
+        var var86: Int;
         if (this.forcedPos != null) {
             var86 = 1;
         } else {
@@ -306,6 +278,8 @@ class BeheadedHead extends tool.HeroHead {
         p.set_lifeS(rnd(0.5, 1.0));
         var pool3: ParticlePool = this.pool;
         var headAddSb3: HSpriteBatch = this.headAddSb;
+        var var269: Int;
+        var var101: Bool;
         if (this.forcedPos != null) {
             var269 = 1;
         } else {
@@ -340,6 +314,8 @@ class BeheadedHead extends tool.HeroHead {
         p.set_lifeS(rnd(0.5, 1.0));
         var pool4: ParticlePool = this.pool;
         var headAddSb4: HSpriteBatch = this.headAddSb;
+        var var385: Int;
+        var var102: Bool;
         if (this.forcedPos != null) {
             var385 = 1;
         } else {
@@ -478,35 +454,58 @@ class BeheadedHead extends tool.HeroHead {
             var i: Int = 0;
             while (i < 3) {
                 i++;
+                var heroHeadPool: ParticlePool;
                 heroHeadPool = heroHead.pool;
+                var heroHeadHeadAddSb: HSpriteBatch;
                 heroHeadHeadAddSb = heroHead.headAddSb;
+                var var108: Bool;
                 var108 = true;
+                var var774: hl.Ref<Bool>;
                 var774 = new hl.Ref(var108);
+                var var775: Float;
                 var775 = rnd(0.0, 1.7, var108);
+                var var779: Float;
                 var779 = var775 + heroHead.eyeDir * 4.0;
+                var var109: Bool;
                 var109 = true;
+                var var783: hl.Ref<Bool>;
                 var783 = new hl.Ref(var109);
+                var var784: Float;
                 var784 = rnd(0.0, 1.7, var109);
                 p = heroHeadPool.alloc(heroHeadHeadAddSb, fxDotWhite, var779, 1.0 + var784, false, null, null);
+                var var794: Float;
                 var794 = 16777215 >>> 16;
+                var var799: Float;
                 var799 = ((eyeColor >>> 16) - var794) * 1.0;
+                var var800: Float;
                 var800 = var794 + var799;
                 p.r = Std.int((var794 + var799 > 0.0 ? var800 + 0.5 : (var800 < 0.0 ? var800 - 0.5 : 0.0))) / 255.0;
+                var var815: Float;
                 var815 = 16777215 >>> 8 & 255;
+                var var823: Float;
                 var823 = var815 + ((eyeColor >>> 8 & 255) - var815) * 1.0;
                 p.g = Std.int((var823 > 0.0 ? var823 + 0.5 : (var823 < 0.0 ? var823 - 0.5 : 0.0))) / 255.0;
+                var var836: Float;
                 var836 = 16777215 & 255;
+                var var841: Float;
                 var841 = ((eyeColor & 255) - var836) * 1.0;
+                var var842: Float;
                 var842 = var836 + var841;
                 p.b = Std.int((var836 + var841 > 0.0 ? var842 + 0.5 : (var842 < 0.0 ? var842 - 0.5 : 0.0))) / 255.0;
+                var var855: Float;
                 var855 = rnd(0.3, 0.5);
+                var heroSpr: HSprite;
                 heroSpr = heroHead.hero.spr;
+                var alpha2: Float;
                 alpha2 = heroSpr.alpha;
                 p.setFadeS(var855 * heroSpr.alpha, 0.1, 0.5);
                 p.scaleX = p.scaleY = rnd(1.0, 2.0);
                 p.gy = -rnd(0.02, 0.08);
+                var var110: Bool;
                 var110 = true;
+                var var873: hl.Ref<Bool>;
                 var873 = new hl.Ref(var110);
+                var var874: Float;
                 var874 = rnd(0.0, 0.1, var110);
                 p.dr = var874;
                 p.frictX = p.frictY = 0.9;
@@ -514,6 +513,7 @@ class BeheadedHead extends tool.HeroHead {
                 p.scaleMul = 0.97;
                 p.set_lifeS(rnd(0.2, 0.5));
                 if (this.isMoving) {
+                    var var888: Float;
                     var888 = p.maxAlpha * 0.75;
                     if (var888 < p.a) {
                         p.a = var888;

@@ -159,41 +159,39 @@ class Buer extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var7: LevelMap;
-        var var43: LevelMap;
-        var cx2: Int;
-        var var46: Int;
-        var yr2: Float;
-        var var12: LevelMap;
-        var groundYr: Float;
-        var var22: Bool;
-        var var69: LevelMap;
-        var var71: Int;
-        var var72: Int;
-        var var102: Int;
-        var scaleMobValueToTier2: Float;
         this.touchedByFire = ([] : Array<Entity>);
+        var var22: Bool;
         if (this._level != null) {
+            var var7: LevelMap;
             if (this._level == null) {
                 var7 = null;
             } else {
                 var7 = this._level.map;
             }
             if (var7 != null) {
+                var var43: LevelMap;
                 if (this._level == null) {
                     var43 = null;
                 } else {
                     var43 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var46: Int;
                 var46 = this.cy + 1;
+                var var69: LevelMap;
+                var var71: Int;
+                var var72: Int;
                 if (cx2 < 0 || cx2 >= var43.wid || var46 < 0 || var46 >= var43.hei || var43.collisions[cx2 + var46 * var43.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var12: LevelMap;
                     if (this._level == null) {
                         var12 = null;
                     } else {
                         var12 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var12.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var22 = true;
@@ -247,6 +245,7 @@ class Buer extends en.Mob {
         var e: { function hasNext(): Bool; function next(): Entity; } = this.fireBuildUp.keys();
         while (e.hasNext()) {
             var e1: Entity = e.next();
+            var var102: Int;
             var102 = -1;
             var var103: Int = -1;
             for (var35 in this.touchedByFire) {
@@ -262,6 +261,7 @@ class Buer extends en.Mob {
                 var get2: Int = cast(this.fireBuildUp.get(e1), Int);
                 if (cast(sRushInf.props.count, Int) < get2) {
                     if (e1.affects[88].length <= 0) {
+                        var scaleMobValueToTier2: Float;
                         scaleMobValueToTier2 = Const.scaleMobValueToTier(sRushInf.props.dps, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
                         e1.setAffectS(88, 2.0, scaleMobValueToTier2, null);
                     }
@@ -273,43 +273,42 @@ class Buer extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var10: LevelMap;
-        var var36: LevelMap;
-        var cx2: Int;
-        var var39: Int;
-        var yr2: Float;
-        var var14: LevelMap;
-        var groundYr: Float;
-        var var23: Bool;
-        var var64: LevelMap;
-        var var66: Int;
-        var var67: Int;
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
         super.postUpdate();
         this.teleJump.updateJump();
         if (this.cd.fastCheck.exists(1702887424)) {
             this._level.fx.frontShield(this, this.radius, 10522555);
+            var var23: Bool;
             if (this._level != null) {
+                var var10: LevelMap;
                 if (this._level == null) {
                     var10 = null;
                 } else {
                     var10 = this._level.map;
                 }
                 if (var10 != null) {
+                    var var36: LevelMap;
                     if (this._level == null) {
                         var36 = null;
                     } else {
                         var36 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var39: Int;
                     var39 = this.cy + 1;
+                    var var64: LevelMap;
+                    var var66: Int;
+                    var var67: Int;
                     if (cx2 < 0 || cx2 >= var36.wid || var39 < 0 || var39 >= var36.hei || var36.collisions[cx2 + var39 * var36.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var14: LevelMap;
                         if (this._level == null) {
                             var14 = null;
                         } else {
                             var14 = this._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var14.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
                             var23 = true;
@@ -348,6 +347,7 @@ class Buer extends en.Mob {
                 var23 = false;
             }
             if (var23) {
+                var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                 inf = super.getOldSkillInfos("superRush");
                 this._level.fx.buerFireTrail((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast(inf.props.duration2, Float), true);
             }
@@ -386,62 +386,20 @@ class Buer extends en.Mob {
     }
 
     public function rushUpdate(sRush: Bool): Void {
-        var var6: Int;
-        var aTarget2: Entity;
-        var var70: Float;
         var var11: Bool;
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var var19: LevelMap;
-        var var86: LevelMap;
-        var cx2: Int;
-        var var90: Int;
-        var yr2: Float;
-        var var22: LevelMap;
-        var groundYr: Float;
-        var var29: Bool;
-        var var116: LevelMap;
-        var var118: Int;
-        var var119: Int;
-        var var150: Float;
-        var var154: Float;
-        var var157: Int;
-        var pf: Platform;
-        var var165: Float;
-        var var38: Bool;
-        var lMap2: LevelMap;
-        var var174: Int;
-        var walkY2: Int;
-        var lMap3: LevelMap;
-        var var196: Int;
-        var var199: Int;
-        var var216: Bool;
-        var lMap4: LevelMap;
-        var var224: Int;
-        var walkY3: Int;
-        var lMap5: LevelMap;
-        var var250: Int;
-        var var253: Int;
-        var e: tool.Team.TeamIterator;
-        var var309: tool.Team;
-        var e1: Entity;
-        var var315: Float;
-        var var321: Float;
-        var var331: Float;
-        var var337: Float;
-        var var345: Float;
-        var var356: Bool;
-        var a: tool.atk.AttackData;
-        var var377: Int;
         if (!super.moveBlocked() && !super.isUnconscious() && this.aTarget != null) {
             var aTarget3: Entity = this.aTarget;
             var dir2: Int = this.dir;
+            var var6: Int;
             if (aTarget3 == null) {
                 var6 = this.dir;
             } else {
                 var6 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
             }
             if (dir2 != var6) {
+                var aTarget2: Entity;
                 aTarget2 = this.aTarget;
+                var var70: Float;
                 var70 = aTarget2.cx + aTarget2.xr - (this.cx + this.xr);
                 var11 = (var70 < 0.0 ? -var70 : var70) > 20.0;
             } else {
@@ -460,32 +418,44 @@ class Buer extends en.Mob {
             }
             return;
         }
+        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
         if (sRush) {
             inf = super.getOldSkillInfos("superRush");
         } else {
             inf = super.getOldSkillInfos("rush");
         }
+        var var29: Bool;
         if (this._level != null) {
+            var var19: LevelMap;
             if (this._level == null) {
                 var19 = null;
             } else {
                 var19 = this._level.map;
             }
             if (var19 != null) {
+                var var86: LevelMap;
                 if (this._level == null) {
                     var86 = null;
                 } else {
                     var86 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var90: Int;
                 var90 = this.cy + 1;
+                var var116: LevelMap;
+                var var118: Int;
+                var var119: Int;
                 if (cx2 < 0 || cx2 >= var86.wid || var90 < 0 || var90 >= var86.hei || var86.collisions[cx2 + var90 * var86.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var22: LevelMap;
                     if (this._level == null) {
                         var22 = null;
                     } else {
                         var22 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var22.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var29 = true;
@@ -526,18 +496,24 @@ class Buer extends en.Mob {
         if ((var29 || this.cd.fastCheck.exists(39845888)) && !this.cd.fastCheck.exists(73400320)) {
             this.dx += this.dir * cast(inf.props.speed, Float);
         }
+        var var38: Bool;
         if (super.get_pf() != null) {
             var dir3: Int = this.dir;
+            var var150: Float;
             if (super.get_pf() == null) {
                 var150 = 0.0;
             } else {
+                var var154: Float;
                 var154 = this.cx + this.xr;
+                var var157: Int;
                 if (dir3 == -1) {
                     var157 = super.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = super.get_pf();
                     var157 = pf.left + pf.wid - 1 + 1;
                 }
+                var var165: Float;
                 var165 = var154 - var157;
                 var150 = (var165 < 0.0 ? -var165 : var165);
             }
@@ -545,27 +521,40 @@ class Buer extends en.Mob {
         } else {
             var38 = false;
         }
+        var var216: Bool;
         if (var38) {
             var pf2: Platform = super.get_pf();
             if (this.dir == -1) {
+                var lMap2: LevelMap;
                 lMap2 = pf2.lMap;
+                var var174: Int;
                 var174 = pf2.left - 1;
+                var walkY2: Int;
                 walkY2 = pf2.walkY;
                 if (!(var174 < 0 || var174 >= lMap2.wid || walkY2 < 0 || walkY2 >= lMap2.hei || lMap2.collisions[var174 + walkY2 * lMap2.wid] & 1 != 0)) {
+                    var lMap3: LevelMap;
                     lMap3 = pf2.lMap;
+                    var var196: Int;
                     var196 = pf2.left - 1;
+                    var var199: Int;
                     var199 = pf2.walkY + 1;
                     var216 = !(var196 < 0 || var196 >= lMap3.wid || var199 < 0 || var199 >= lMap3.hei || lMap3.collisions[var196 + var199 * lMap3.wid] & 1 != 0);
                 } else {
                     var216 = false;
                 }
             } else {
+                var lMap4: LevelMap;
                 lMap4 = pf2.lMap;
+                var var224: Int;
                 var224 = pf2.left + pf2.wid - 1 + 1;
+                var walkY3: Int;
                 walkY3 = pf2.walkY;
                 if (!(var224 < 0 || var224 >= lMap4.wid || walkY3 < 0 || walkY3 >= lMap4.hei || lMap4.collisions[var224 + walkY3 * lMap4.wid] & 1 != 0)) {
+                    var lMap5: LevelMap;
                     lMap5 = pf2.lMap;
+                    var var250: Int;
                     var250 = pf2.left + pf2.wid - 1 + 1;
+                    var var253: Int;
                     var253 = pf2.walkY + 1;
                     var216 = !(var250 < 0 || var250 >= lMap5.wid || var253 < 0 || var253 >= lMap5.hei || lMap5.collisions[var250 + var253 * lMap5.wid] & 1 != 0);
                 } else {
@@ -585,21 +574,30 @@ class Buer extends en.Mob {
             }
         }
         if (this.affects[23].length <= 0) {
+            var e: tool.Team.TeamIterator;
             if (this._team == null) {
                 e = null;
             } else {
+                var var309: tool.Team;
                 var309 = this._team;
                 e = var309.opponentsIterator.reset(var309);
             }
             while (e.hasNext()) {
+                var e1: Entity;
                 e1 = e.next();
+                var var356: Bool;
                 if (e1.canBeHitBy(this)) {
+                    var var315: Float;
                     if (e1 == null) {
                         var315 = 99999.0;
                     } else {
+                        var var321: Float;
                         var321 = (this.cx + this.xr) * 24.0;
+                        var var331: Float;
                         var331 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                        var var337: Float;
                         var337 = (e1.cx + e1.xr) * 24.0;
+                        var var345: Float;
                         var345 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
                         var315 = Math.sqrt((var321 - var337) * (var321 - var337) + (var331 - var345) * (var331 - var345));
                     }
@@ -608,9 +606,11 @@ class Buer extends en.Mob {
                     var356 = false;
                 }
                 if (var356 && !this.cd.fastCheck.exists(1707081728 | (e1.__uid & 2097151))) {
+                    var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMob(this, inf.power, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
                     tool.atk.AttackUtils.hit(a, e1);
                     if (a.isSuccess()) {
+                        var var377: Int;
                         if (e1 == null) {
                             var377 = this.dir;
                         } else {
@@ -704,7 +704,6 @@ class Buer extends en.Mob {
     }
 
     public function findJumpDestination(): { var x: Int; var y: Int; } {
-        var var20: LevelMap;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleportJump");
         var startCx: Int = Std.int(this.cx + this.dir * cast(inf.props.x, Float));
         var endCx: Int = Std.int(this.cx + this.dir * cast(inf.props.distance, Float));
@@ -718,6 +717,7 @@ class Buer extends en.Mob {
                 break;
             }
             while (curCy < endCy) {
+                var var20: LevelMap;
                 if (this._level == null) {
                     var20 = null;
                 } else {

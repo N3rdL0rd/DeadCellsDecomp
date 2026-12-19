@@ -104,40 +104,40 @@ class Gift extends en.Interactive {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var var9: LevelMap;
-        var var32: LevelMap;
-        var cx2: Int;
-        var var36: Int;
-        var yr2: Float;
-        var var13: LevelMap;
-        var groundYr: Float;
-        var var22: Bool;
-        var var60: LevelMap;
-        var var62: Int;
-        var var63: Int;
         super.onDamage(a);
         super.colorBlink(16708028, cast 1, 0.25);
+        var var22: Bool;
         if (this._level != null) {
+            var var9: LevelMap;
             if (this._level == null) {
                 var9 = null;
             } else {
                 var9 = this._level.map;
             }
             if (var9 != null) {
+                var var32: LevelMap;
                 if (this._level == null) {
                     var32 = null;
                 } else {
                     var32 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var36: Int;
                 var36 = this.cy + 1;
+                var var60: LevelMap;
+                var var62: Int;
+                var var63: Int;
                 if (cx2 < 0 || cx2 >= var32.wid || var36 < 0 || var36 >= var32.hei || var32.collisions[cx2 + var36 * var32.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var13: LevelMap;
                     if (this._level == null) {
                         var13 = null;
                     } else {
                         var13 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var13.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var22 = true;
@@ -197,14 +197,13 @@ class Gift extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        var var38: Int;
-        var var18: Null<Int>;
         this._level.game.hero.curse(Std.int(cast 5), null);
         var e: en.inter.GiftSub = new en.inter.GiftSub(this._level, this.cx, this.cy);
         e.init();
         e.xr = this.xr;
         e.yr = this.yr;
         e.dy = -0.3;
+        var var38: Int;
         if (this.lastAtkData != null) {
             var38 = this.lastAtkData.dirSourceToTarget();
         } else {
@@ -215,6 +214,7 @@ class Gift extends en.Interactive {
         var fx2: Fx = this._level.fx;
         var var52: Float = this.cx + this.xr;
         var var65: Float = (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0);
+        var var18: Null<Int>;
         if (this.lastAtkData != null) {
             var18 = this.lastAtkData.dirSourceToTarget();
         } else {

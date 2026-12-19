@@ -25,16 +25,6 @@ class Bible extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var51: Int;
-        var var59: Float;
-        var var61: Float;
-        var var65: Float;
-        var var67: Int;
-        var pf: Platform;
-        var var74: Float;
-        var a: AnimManager;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         super.playReleaseSfx(null, null, false, null, null);
         var bumpForce: Null<Float> = super.get_curSkillInf().props.bump;
@@ -42,18 +32,25 @@ class Bible extends tool.Cooldown.Weapon {
             var owner2: en.Hero = this.owner;
             var var48: Float = cast(bumpForce, Float) * this.owner.dir;
             if (owner2.life > 0 && !owner2.destroyed) {
+                var var51: Int;
                 var51 = (var48 > 0.0 ? 1 : -1);
+                var var59: Float;
                 var59 = 0.5 + (owner2.dx + owner2.bdx + (var48 < 0.0 ? -var48 : var48)) * 5.0;
+                var var61: Float;
                 if (owner2.get_pf() == null) {
                     var61 = 0.0;
                 } else {
+                    var var65: Float;
                     var65 = owner2.cx + owner2.xr;
+                    var var67: Int;
                     if (var51 == -1) {
                         var67 = owner2.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = owner2.get_pf();
                         var67 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var74: Float;
                     var74 = var65 - var67;
                     var61 = (var74 < 0.0 ? -var74 : var74);
                 }
@@ -82,6 +79,7 @@ class Bible extends tool.Cooldown.Weapon {
                     if (this.item.hasAffix("DoubleBullets")) {
                         this.throwBible(1.5 * Math.PI);
                     }
+                    var a: AnimManager;
                     a = this.owner.spr.get_anim().play(super.get_curSkillInf().props.altAnim, null, null);
                 }
             }
@@ -89,6 +87,7 @@ class Bible extends tool.Cooldown.Weapon {
         var anyHit: Bool = false;
         this.owner.tryToPlayAtkSound();
         var owner3: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner3._team == null) {
             e = null;
         } else {
@@ -96,6 +95,7 @@ class Bible extends tool.Cooldown.Weapon {
             e = var258.opponentsIterator.reset(var258);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1, super.get_cycle());

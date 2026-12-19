@@ -459,10 +459,6 @@ class Parser {
     }
 
     public function getPiercedPolygons(s: Selector): Array<PiercedPolygon> {
-        var bestShape: Int;
-        var bestScore: Float;
-        var shapesLength: Int;
-        var score: Int;
         var shapes: Array<Polygon> = new Array();
         var holes: Array<Polygon> = new Array();
         for (p in this.getCollisionPolygons(s)) {
@@ -482,10 +478,14 @@ class Parser {
         var shapeHoles: Array<Array<Polygon>> = var33;
         var holesLength: Int = holes.length;
         for (i in 0...holesLength) {
+            var bestShape: Int;
             bestShape = -1;
+            var bestScore: Float;
             bestScore = Math.POSITIVE_INFINITY;
+            var shapesLength: Int;
             shapesLength = shapes.length;
             for (j in 0...shapesLength) {
+                var score: Int;
                 score = holes[i].inclusionScore(shapes[j]);
                 if (score >= 0 && (bestShape < 0 || score < bestScore)) {
                     bestScore = score;
@@ -997,17 +997,6 @@ class Parser {
     }
 
     public function scanTransition(x: Int, y: Int, dir: Int, sA: Selector, sB: Selector): Int {
-        var var104: Int;
-        var var108: Int;
-        var var17: Bool;
-        var var141: Bool;
-        var var145: Int;
-        var var179: Bool;
-        var var10: Int;
-        var var12: Int;
-        var var64: Bool;
-        var var67: Int;
-        var var98: Bool;
         var dx: Int = 0;
         var dy: Int = 0;
         switch (dir) {
@@ -1027,12 +1016,15 @@ class Parser {
                 throw "invalid normal";
         }
         var size: Int = 0;
+        var var17: Bool;
         if (dir != 1 && dir != 3) {
             while (y >= 0) {
                 if (y >= this.hei) {
                     break;
                 }
+                var var104: Int;
                 var104 = x - 1;
+                var var108: Int;
                 var108 = (var104 >= 0 && var104 < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + var104] : sA.outsideVal;
                 if (sA.earlyFilter != null && !sA.earlyFilter(var108)) {
                     var17 = false;
@@ -1057,8 +1049,11 @@ class Parser {
                             var17 = var108 <= sA.ref;
                     }
                 }
+                var var141: Bool;
                 var141 = var17;
+                var var179: Bool;
                 if (var17) {
+                    var var145: Int;
                     var145 = (x >= 0 && x < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x] : sB.outsideVal;
                     if (sB.earlyFilter != null && !sB.earlyFilter(var145)) {
                         var141 = false;
@@ -1098,7 +1093,9 @@ class Parser {
                 if (x >= this.wid) {
                     break;
                 }
+                var var10: Int;
                 var10 = y - 1;
+                var var12: Int;
                 var12 = (x >= 0 && x < this.wid && var10 >= 0 && var10 < this.hei) ? this.grid[var10 * this.wid + x] : sA.outsideVal;
                 if (sA.earlyFilter != null && !sA.earlyFilter(var12)) {
                     var17 = false;
@@ -1123,8 +1120,11 @@ class Parser {
                             var17 = var12 <= sA.ref;
                     }
                 }
+                var var64: Bool;
                 var64 = var17;
+                var var98: Bool;
                 if (var17) {
+                    var var67: Int;
                     var67 = (x >= 0 && x < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x] : sB.outsideVal;
                     if (sB.earlyFilter != null && !sB.earlyFilter(var67)) {
                         var64 = false;
@@ -1167,27 +1167,6 @@ class Parser {
         var dx: Int;
         var var9: Int;
         var dy: Int;
-        var valid: Bool;
-        var y: Int;
-        var var42: Int;
-        var var13: Int;
-        var var14: Int;
-        var var19: Bool;
-        var var15: Int;
-        var var20: Bool;
-        var sideSelOutsideVal: Int;
-        var var24: Int;
-        var grid2: Array<Int>;
-        var var23: Int;
-        var var74: Bool;
-        var x: Int;
-        var var78: Int;
-        var hei: Int;
-        var var26: Int;
-        var var34: Int;
-        var var167: Bool;
-        var var173: Int;
-        var var1010: Int;
         switch (dir) {
             case 0:
                 dx = 0;
@@ -1208,17 +1187,30 @@ class Parser {
             default:
                 throw "invalid dir";
         }
+        var valid: Bool;
+        var y: Int;
+        var var19: Bool;
+        var var20: Bool;
+        var var24: Int;
+        var var23: Int;
+        var x: Int;
+        var hei: Int;
         if (var9 != 0) {
             valid = true;
             y = from.a.y;
             if (dir == 0) {
                 y--;
             }
+            var var13: Int;
+            var var14: Int;
             while (y >= 0) {
                 if (y >= this.hei) {
                     break;
                 }
+                var var15: Int;
+                var var74: Bool;
                 if (sideSel != null) {
+                    var var42: Int;
                     var42 = from.a.x - 1;
                     var13 = sideSel.outsideVal;
                     if (var42 >= 0 && var42 < this.wid) {
@@ -1257,11 +1249,13 @@ class Parser {
                     var20 = var19;
                     if (var19) {
                         var15 = from.b.x;
+                        var sideSelOutsideVal: Int;
                         sideSelOutsideVal = sideSel.outsideVal;
                         var24 = 0;
                         if (var15 >= 0 && var15 < this.wid) {
                             var24 = 0;
                             if (y >= 0 && y < this.hei) {
+                                var grid2: Array<Int>;
                                 grid2 = this.grid;
                                 var24 = this.wid;
                                 var23 = y * var24 + var15;
@@ -1318,6 +1312,7 @@ class Parser {
                 for (x in from.a.x...var13) {
                     var15 = innerSel.outsideVal;
                     var23 = 0;
+                    var var78: Int;
                     if (x >= 0 && x < this.wid) {
                         var23 = 0;
                         if (y >= 0 && y < this.hei) {
@@ -1391,6 +1386,7 @@ class Parser {
             if (x >= var23) {
                 break;
             }
+            var var167: Bool;
             if (sideSel != null) {
                 var var111: Int = from.a.y - 1;
                 var23 = sideSel.outsideVal;
@@ -1429,7 +1425,9 @@ class Parser {
                 }
                 var20 = var19;
                 if (var19) {
+                    var var26: Int;
                     var26 = from.b.y;
+                    var var34: Int;
                     var34 = (x >= 0 && x < this.wid && var26 >= 0 && var26 < this.hei) ? this.grid[var26 * this.wid + x] : sideSel.outsideVal;
                     if (sideSel.earlyFilter != null && !sideSel.earlyFilter(var34)) {
                         var20 = false;
@@ -1469,6 +1467,7 @@ class Parser {
             valid = true;
             var23 = from.b.y;
             for (y in from.a.y...var23) {
+                var var173: Int;
                 var173 = (x >= 0 && x < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x] : innerSel.outsideVal;
                 if (innerSel.earlyFilter != null && !innerSel.earlyFilter(var173)) {
                     var20 = false;
@@ -1505,6 +1504,7 @@ class Parser {
             }
             x += dx;
         }
+        var var1010: Int;
         if (dir == 3) {
             var var209: Int = from.a.x;
             var23 = x + 1;
@@ -1527,45 +1527,6 @@ class Parser {
     }
 
     public function scanRectangles(from: Segment, dir: Int, innerSel: Selector, sideSel: Selector): Array<Rectangle> {
-        var var23: Int;
-        var var24: Int;
-        var var25: Int;
-        var var30: Bool;
-        var var111: Int;
-        var var116: Segment;
-        var scanRectangle2: Rectangle;
-        var var32: Int;
-        var var35: Int;
-        var y2: Int;
-        var var48: Int;
-        var var49: Int;
-        var var50: Int;
-        var var175: Int;
-        var var180: Segment;
-        var scanRectangle3: Rectangle;
-        var rectangle: Rectangle;
-        var var52: Int;
-        var var53: Int;
-        var x2: Int;
-        var var60: Int;
-        var var61: Int;
-        var var62: Int;
-        var var247: Int;
-        var var252: Segment;
-        var scanRectangle4: Rectangle;
-        var var64: Int;
-        var var65: Int;
-        var y3: Int;
-        var var72: Int;
-        var var73: Int;
-        var var74: Int;
-        var var315: Int;
-        var var320: Segment;
-        var scanRectangle5: Rectangle;
-        var rectangle2: Rectangle;
-        var var76: Int;
-        var var77: Int;
-        var x3: Int;
         var r: Rectangle = this.scanRectangle(from, dir, innerSel, sideSel);
         if (r == null) {
             return null;
@@ -1574,6 +1535,25 @@ class Parser {
         var rects: Array<Rectangle> = [r];
         while (rects.length > 0) {
             r = rects.shift();
+            var var23: Int;
+            var var24: Int;
+            var var25: Int;
+            var var30: Bool;
+            var var32: Int;
+            var var35: Int;
+            var var48: Int;
+            var var49: Int;
+            var var50: Int;
+            var var52: Int;
+            var var60: Int;
+            var var61: Int;
+            var var62: Int;
+            var var64: Int;
+            var var65: Int;
+            var var72: Int;
+            var var73: Int;
+            var var74: Int;
+            var var76: Int;
             switch (dir) {
                 case 0:
                     var rY: Int = r.y;
@@ -1628,6 +1608,7 @@ class Parser {
                         }
                     }
                     if (var87 >= 0) {
+                        var var111: Int;
                         var111 = r.x + r.wid;
                         arrayObj.push(new Segment(new Vertex(var87, rY, 0), new Vertex(var111, rY, 0)));
                     }
@@ -1638,8 +1619,10 @@ class Parser {
                             break;
                         }
                         var24 = arrayObj.length;
+                        var var116: Segment;
                         var116 = arrayObj[var22];
                         var22++;
+                        var scanRectangle2: Rectangle;
                         scanRectangle2 = this.scanRectangle(var116, dir, innerSel, sideSel);
                         if (scanRectangle2 == null) {
                             var115 = var116.b.x;
@@ -1660,6 +1643,7 @@ class Parser {
                             }
                             var35 = r.y;
                             var35 = r.y + r.hei;
+                            var y2: Int;
                             y2 = scanRectangle2.y;
                             if (scanRectangle2.y + scanRectangle2.hei < var35) {
                                 var35 = r.y;
@@ -1734,6 +1718,7 @@ class Parser {
                         }
                     }
                     if (var141 >= 0) {
+                        var var175: Int;
                         var175 = r.y + r.hei;
                         arrayObj2.push(new Segment(new Vertex(var139, var141, 0), new Vertex(var139, var175, 0)));
                     }
@@ -1744,8 +1729,10 @@ class Parser {
                             break;
                         }
                         var49 = arrayObj2.length;
+                        var var180: Segment;
                         var180 = arrayObj2[var47];
                         var47++;
+                        var scanRectangle3: Rectangle;
                         scanRectangle3 = this.scanRectangle(var180, dir, innerSel, sideSel);
                         if (scanRectangle3 == null) {
                             var179 = var180.b.y;
@@ -1754,6 +1741,7 @@ class Parser {
                             if (r.y < var48) {
                                 var48 = r.x;
                                 var50 = r.wid;
+                                var rectangle: Rectangle;
                                 rectangle = new Rectangle(var48, var179, var50, var180.a.y - var179);
                                 var48 = result.push(rectangle);
                             }
@@ -1763,8 +1751,10 @@ class Parser {
                             } else {
                                 var52 = scanRectangle3.x;
                             }
+                            var var53: Int;
                             var53 = r.x;
                             var53 = r.x + r.wid;
+                            var x2: Int;
                             x2 = scanRectangle3.x;
                             if (scanRectangle3.x + scanRectangle3.wid < var53) {
                                 var53 = r.x;
@@ -1835,6 +1825,7 @@ class Parser {
                         }
                     }
                     if (var213 >= 0) {
+                        var var247: Int;
                         var247 = r.x + r.wid;
                         arrayObj3.push(new Segment(new Vertex(var213, var211, 0), new Vertex(var247, var211, 0)));
                     }
@@ -1845,8 +1836,10 @@ class Parser {
                             break;
                         }
                         var61 = arrayObj3.length;
+                        var var252: Segment;
                         var252 = arrayObj3[var59];
                         var59++;
+                        var scanRectangle4: Rectangle;
                         scanRectangle4 = this.scanRectangle(var252, dir, innerSel, sideSel);
                         if (scanRectangle4 == null) {
                             var251 = var252.b.x;
@@ -1867,6 +1860,7 @@ class Parser {
                             }
                             var65 = r.y;
                             var65 = r.y + r.hei;
+                            var y3: Int;
                             y3 = scanRectangle4.y;
                             if (scanRectangle4.y + scanRectangle4.hei < var65) {
                                 var65 = r.y;
@@ -1941,6 +1935,7 @@ class Parser {
                         }
                     }
                     if (var281 >= 0) {
+                        var var315: Int;
                         var315 = r.y + r.hei;
                         arrayObj4.push(new Segment(new Vertex(rX, var281, 0), new Vertex(rX, var315, 0)));
                     }
@@ -1951,8 +1946,10 @@ class Parser {
                             break;
                         }
                         var73 = arrayObj4.length;
+                        var var320: Segment;
                         var320 = arrayObj4[var71];
                         var71++;
+                        var scanRectangle5: Rectangle;
                         scanRectangle5 = this.scanRectangle(var320, dir, innerSel, sideSel);
                         if (scanRectangle5 == null) {
                             var319 = var320.b.y;
@@ -1961,6 +1958,7 @@ class Parser {
                             if (r.y < var72) {
                                 var72 = r.x;
                                 var74 = r.wid;
+                                var rectangle2: Rectangle;
                                 rectangle2 = new Rectangle(var72, var319, var74, var320.a.y - var319);
                                 var72 = result.push(rectangle2);
                             }
@@ -1970,8 +1968,10 @@ class Parser {
                             } else {
                                 var76 = scanRectangle5.x;
                             }
+                            var var77: Int;
                             var77 = r.x;
                             var77 = r.x + r.wid;
+                            var x3: Int;
                             x3 = scanRectangle5.x;
                             if (scanRectangle5.x + scanRectangle5.wid < var77) {
                                 var77 = r.x;

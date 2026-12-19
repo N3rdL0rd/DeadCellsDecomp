@@ -51,8 +51,6 @@ class CustomItemChooser extends Process {
     public var selectionSG: h2d.TileGroup.ScaleGrid;
 
     public function new(cg: CustomGame) {
-        var ii: tool.InventItem;
-        var i: Int;
         this.arItemGroups = [4, 5, 6, 0, 1, 3];
         super(Main.ME);
         this.cg = cg;
@@ -98,6 +96,7 @@ class CustomItemChooser extends Process {
         this.root.addChildAt(this.fbItems, 1);
         this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect", 0, (null : libs.heaps.slib.TileFlipMode)), 8, 8, null);
         this.root.addChildAt(this.selectionSG, 2);
+        var ii: tool.InventItem;
         this.items = ([] : Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var ii: tool.InventItem; }>);
         this.mask = new h2d.Mask(0, 0, null);
         this.root.addChildAt(this.mask, 3);
@@ -152,6 +151,7 @@ class CustomItemChooser extends Process {
         this.equipmentFlow = new h2d.Flow(null);
         this.root.addChildAt(this.equipmentFlow, 1);
         this.lWeapon = new Skill(2, this.equipmentFlow);
+        var i: Int;
         if (cg.cgData.forcedLeftWeapon != null) {
             ii = tool.InventItem.fromItem(cg.cgData.forcedLeftWeapon.id, null);
             i = 0;
@@ -3785,44 +3785,40 @@ class CustomItemChooser extends Process {
     }
 
     public function showGroup(): Void {
-        var var19: ((Dynamic, Dynamic) -> Int);
-        var cgUser: User;
-        var itemMeta2: tool.ItemMetaManager;
-        var hasUnlockedItem2: Bool;
-        var isLocked: Bool;
-        var f: h2d.Flow;
-        var hSprite: HSprite;
-        var pivot2: SpritePivot;
-        var bmp: h2d.Drawable;
-        var ii: tool.InventItem;
-        var i: Int;
-        var curForgeLevel2: Int;
-        var item: { var cx: Int; var cy: Int; var f: h2d.Flow; var ii: tool.InventItem; };
-        var inter: h2d.Interactive;
-        var var49: ((hxd.Event) -> Void);
         this.wrapperItem.removeChildren();
         this.title.set_text(Lang.getGroupName(this.curGroup, true));
         var cx: Int = 0;
         var cy: Int = 0;
         this.wid = 5;
+        var f: h2d.Flow;
+        var ii: tool.InventItem;
         this.items = ([] : Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var ii: tool.InventItem; }>);
+        var item: { var cx: Int; var cy: Int; var f: h2d.Flow; var ii: tool.InventItem; };
         var all: Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }> = cast (cast (Data.item.all)).copy();
         var var18: (({ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }, { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }) -> Int) = (a, b) -> (this.cg.user.itemMeta.hasUnlockedItem(a.id) && !this.cg.user.itemMeta.hasUnlockedItem(b.id) ? -1 : 1);
+        var var19: ((Dynamic, Dynamic) -> Int);
         var19 = var18;
         all.sort(var19);
         for (s in all) {
             if (s.group == this.curGroup && s.droppable && !tool.DLC.itemIsPressHidden(s.id)) {
                 this.hei = cy + 1;
+                var cgUser: User;
                 cgUser = this.cg.user;
+                var itemMeta2: tool.ItemMetaManager;
                 itemMeta2 = cgUser.itemMeta;
+                var hasUnlockedItem2: Bool;
                 hasUnlockedItem2 = cgUser.itemMeta.hasUnlockedItem(s.id);
+                var isLocked: Bool;
                 isLocked = !hasUnlockedItem2;
                 f = new h2d.Flow(this.wrapperItem);
+                var bmp: h2d.Drawable;
                 if (isLocked) {
+                    var hSprite: HSprite;
                     hSprite = new HSprite(Assets.ui, "locked", 0, null);
                     if (f != null) {
                         f.addChild(hSprite);
                     }
+                    var pivot2: SpritePivot;
                     pivot2 = hSprite.pivot;
                     pivot2.centerFactorX = 0.0;
                     pivot2.centerFactorY = 0.0;
@@ -3837,7 +3833,9 @@ class CustomItemChooser extends Process {
                     bmp = Icon.createItemIcon(s.id, f);
                 }
                 ii = tool.InventItem.fromItem(s.id, null);
+                var i: Int;
                 i = 0;
+                var curForgeLevel2: Int;
                 curForgeLevel2 = this.curForgeLevel;
                 while (i < curForgeLevel2) {
                     i++;
@@ -3846,7 +3844,9 @@ class CustomItemChooser extends Process {
                 item = { f: f, ii: ii, cx: cx, cy: cy };
                 this.items.push(item);
                 f.onBeforeReflow = () -> __anon_36763(__ClosureCtx_23891.Ctx(this, bmp));
+                var inter: h2d.Interactive;
                 inter = new h2d.Interactive(24.0, 24.0, bmp, null);
+                var var49: ((hxd.Event) -> Void);
                 var49 = (this_) -> {
         if (this.curSkillSelected == null) {
             this.curX = item.cx;
@@ -4752,7 +4752,6 @@ class CustomItemChooser extends Process {
     }
 
     public function updateScrollingBox(): Void {
-        var var104: Int;
         var ratio: Float = this.getItemAt(this.curX, this.curY).cy / (this.hei - 1);
         var sliderScroller2: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
@@ -4780,6 +4779,7 @@ class CustomItemChooser extends Process {
             var y: Int = -Std.int(this.getItemAt(this.curX, this.curY).f.y) + Std.int(this.get_pixelScale() * 125.0);
             var wrapperItem3: h2d.Object<Dynamic> = this.wrapperItem;
             wrapperItem3.posChanged = true;
+            var var104: Int;
             if (y < minY) {
                 var104 = minY;
             } else {
@@ -4889,8 +4889,6 @@ class CustomItemChooser extends Process {
     }
 
     public function onReset(): Void {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iiKind: tool.InventItemKind;
         var var15: String = "";
         var var71: Bool;
         var var72: Skill;
@@ -4910,7 +4908,9 @@ class CustomItemChooser extends Process {
         }
         if (ii != null) {
             if (ii._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var iiKind: tool.InventItemKind;
                 iiKind = ii.kind;
                 switch (iiKind) {
                     case Weapon(enumParam221):
@@ -4976,19 +4976,9 @@ class CustomItemChooser extends Process {
     }
 
     public override function onResize(): Void {
-        var var75: Int;
-        var var81: Int;
-        var iF: h2d.Flow;
-        var var259: Float;
-        var var266: Float;
-        var var293: Int;
-        var var322: Int;
-        var scrollerHeight: Float;
-        var var474: Int;
-        var var489: Int;
-        var var514: Int;
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
+        var var75: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var75 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -4997,6 +4987,7 @@ class CustomItemChooser extends Process {
         blackBG2.posChanged = true;
         blackBG2.scaleX = var75;
         var blackBG3: HSprite = this.blackBG;
+        var var81: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var81 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -5041,8 +5032,11 @@ class CustomItemChooser extends Process {
         selectionSG2.scaleY = pixelScale3;
         for (i in this.items) {
             i.f.reflow();
+            var iF: h2d.Flow;
             iF = i.f;
+            var var259: Float;
             var259 = (i.cx : Int) * (i.f.get_outerWidth() + Std.int(this.get_pixelScale() * 10.0));
+            var var266: Float;
             var266 = (i.cy : Int) * (i.f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0));
             iF.posChanged = true;
             iF.x = var259;
@@ -5057,6 +5051,7 @@ class CustomItemChooser extends Process {
         this.fbItems.set_minHeight(this.fbItems.set_maxHeight(Std.int(this.get_pixelScale() * 250.0)));
         this.fbItems.reflow();
         var fbItems2: FlowBox = this.fbItems;
+        var var293: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var293 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -5069,6 +5064,7 @@ class CustomItemChooser extends Process {
         fbItems2.posChanged = true;
         fbItems2.x = var314;
         var fbItems3: FlowBox = this.fbItems;
+        var var322: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var322 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -5110,6 +5106,7 @@ class CustomItemChooser extends Process {
         var var420: Float = this.mask.height - Std.int(this.get_pixelScale() * 20.0);
         var bounds: h2d.col.Bounds = this.wrapperItem.getBounds(null, null);
         var var425: Float = bounds.yMax - bounds.yMin;
+        var scrollerHeight: Float;
         if (var420 < var425) {
             scrollerHeight = var420;
         } else {
@@ -5141,6 +5138,7 @@ class CustomItemChooser extends Process {
         this.selectItem(0, 0);
         this.title.onResize();
         var title3: Text = this.title;
+        var var474: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var474 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -5148,6 +5146,7 @@ class CustomItemChooser extends Process {
         }
         var title2: Text = this.title;
         var var484: Float = var474 - Std.int(title2.get_textWidth() * title2.scaleX) >> 1;
+        var var489: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var489 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -5162,6 +5161,7 @@ class CustomItemChooser extends Process {
         this.flowHelp.reflow();
         var flowHelp2: h2d.Flow = this.flowHelp;
         var var509: Float = Std.int(this.fbItems.x - this.flowHelp.get_outerWidth()) >> 1;
+        var var514: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var514 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {

@@ -230,16 +230,6 @@ class WormZombie extends en.Mob {
 
     public override function inDetectArea(e: Entity): Bool {
         var oldSkill: OldSkill;
-        var var9: Room;
-        var var11: LevelMap;
-        var var23: Room;
-        var var25: LevelMap;
-        var var14: Room;
-        var var31: LevelMap;
-        var var36: Room;
-        var var38: LevelMap;
-        var var43: Room;
-        var var45: LevelMap;
         if (!super.inDetectArea(e)) {
             oldSkill = super.getOldSkill("hurl");
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -248,10 +238,12 @@ class WormZombie extends en.Mob {
         } else {
             return true;
         }
+        var var9: Room;
         if (Std.downcast(oldSkill, tool.skill.OldMobSkill).getTouchingAreaFor(e) != null) {
             if (e._level == null) {
                 var9 = null;
             } else {
+                var var11: LevelMap;
                 if (e._level == null) {
                     var11 = null;
                 } else {
@@ -262,10 +254,12 @@ class WormZombie extends en.Mob {
         } else {
             return false;
         }
+        var var23: Room;
         if (var9 != null) {
             if (e._level == null) {
                 var23 = null;
             } else {
+                var var25: LevelMap;
                 if (e._level == null) {
                     var25 = null;
                 } else {
@@ -276,9 +270,11 @@ class WormZombie extends en.Mob {
         } else {
             return false;
         }
+        var var14: Room;
         if (this._level == null) {
             var14 = null;
         } else {
+            var var31: LevelMap;
             if (this._level == null) {
                 var31 = null;
             } else {
@@ -286,10 +282,12 @@ class WormZombie extends en.Mob {
             }
             var14 = var31.getRoomAt(this.cx, this.cy);
         }
+        var var36: Room;
         if (var23 != var14) {
             if (e._level == null) {
                 var36 = null;
             } else {
+                var var38: LevelMap;
                 if (e._level == null) {
                     var38 = null;
                 } else {
@@ -300,9 +298,11 @@ class WormZombie extends en.Mob {
         } else {
             return true;
         }
+        var var43: Room;
         if (this._level == null) {
             var43 = null;
         } else {
+            var var45: LevelMap;
             if (this._level == null) {
                 var45 = null;
             } else {

@@ -18,14 +18,9 @@ class TwitchMessage {
     public var displayName: String;
 
     public function new(channel: String, user: String, msg: String, tags: haxe.ds.StringMap<String>, isWhisper: Bool) {
-        var var6: String;
-        var var32: Int;
-        var var13: Float;
-        var var44: Int;
-        var var51: String;
-        var c: String;
         this.channel = channel;
         this.user = user;
+        var var6: String;
         if (user == null) {
             var6 = null;
         } else {
@@ -35,24 +30,28 @@ class TwitchMessage {
         this.rawMsg = StringTools.trim(msg);
         this.tags = tags;
         this.isWhisper = isWhisper;
+        var var32: Int;
         if (tags.exists("color")) {
             var32 = cast(Std.parseInt("0x" + (tags.get("color") : String).substr(1, 999)), Int);
         } else {
             var32 = 16777215;
         }
         this.color = var32;
+        var var13: Float;
         if (tags.exists("tmi-sent-ts")) {
             var13 = Std.parseFloat(tags.get("tmi-sent-ts"));
         } else {
             var13 = Date.now().getTime();
         }
         this.timeStamp = var13;
+        var var44: Int;
         if (tags.exists("bits")) {
             var44 = cast(Std.parseInt(tags.get("bits")), Int);
         } else {
             var44 = 0;
         }
         this.bits = var44;
+        var var51: String;
         if (tags.exists("display-name")) {
             var51 = "@" + tags.get("display-name");
         } else {
@@ -65,6 +64,7 @@ class TwitchMessage {
             this.cmdId = parts[0].substr(1, null).toLowerCase();
             var partsLength: Int = parts.length;
             for (i in 1...partsLength) {
+                var c: String;
                 c = StringTools.trim(parts[i]);
                 if (c.length > 0) {
                     this.cmdParams.push(c);

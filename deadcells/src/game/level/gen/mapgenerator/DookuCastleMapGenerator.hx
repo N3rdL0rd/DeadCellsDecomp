@@ -13,11 +13,6 @@ class DookuCastleMapGenerator extends MapGenerator {
     }
 
     public override function tryPlaceChildren(context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }): Bool {
-        var startX: Int;
-        var startY: Int;
-        var width: Int;
-        var height: Int;
-        var rect: RoomRect;
         if (super.tryPlaceChildren(context)) {
             var curRoom: RoomNode = context.childRoom;
             if (curRoom.uid != "bigRoom1-TransEnd" && curRoom.uid != "bigRoom1-Extension") {
@@ -46,10 +41,15 @@ class DookuCastleMapGenerator extends MapGenerator {
                 }
             }
             if (startRoom != null && endRoom != null) {
+                var startX: Int;
                 startX = startRoom.x + startRoom.template.wid;
+                var startY: Int;
                 startY = startRoom.y;
+                var width: Int;
                 width = endRoom.x - startX;
+                var height: Int;
                 height = startRoom.template.hei;
+                var rect: RoomRect;
                 rect = new RoomRect(curRoom, startX, startY, width, height);
                 if (!rect.checkFit(this.rects, 0, 0)) {
                     return false;

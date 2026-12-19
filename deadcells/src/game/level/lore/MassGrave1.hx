@@ -11,48 +11,9 @@ class MassGrave1 extends LoreManager {
     public var _pile: tool.CPoint;
 
     public function new(l: pr.Level, r: Room) {
-        var var13: tool.CPoint;
-        var var23: tool.CPoint;
-        var var29: tool.CPoint;
-        var var43: tool.CPoint;
-        var var49: tool.CPoint;
-        var var63: tool.CPoint;
-        var var69: tool.CPoint;
-        var var83: tool.CPoint;
-        var var89: tool.CPoint;
-        var var103: tool.CPoint;
-        var var109: tool.CPoint;
-        var var123: tool.CPoint;
-        var var129: tool.CPoint;
-        var var143: tool.CPoint;
-        var var149: tool.CPoint;
-        var var163: tool.CPoint;
-        var var169: tool.CPoint;
-        var var183: tool.CPoint;
-        var var189: tool.CPoint;
-        var var203: tool.CPoint;
-        var var209: tool.CPoint;
-        var var223: tool.CPoint;
-        var var229: tool.CPoint;
-        var var243: tool.CPoint;
-        var var249: tool.CPoint;
-        var var263: tool.CPoint;
-        var var269: tool.CPoint;
-        var var283: tool.CPoint;
-        var var289: tool.CPoint;
-        var var303: tool.CPoint;
-        var var308: tool.CPoint;
-        var var322: tool.CPoint;
-        var var328: tool.CPoint;
-        var var342: tool.CPoint;
-        var var348: tool.CPoint;
-        var var362: tool.CPoint;
-        var var368: tool.CPoint;
-        var var382: tool.CPoint;
-        var var388: tool.CPoint;
-        var var402: tool.CPoint;
         super(l, r);
         var level2: pr.Level = this.level;
+        var var13: tool.CPoint;
         if (this._pile == null) {
             var13 = super.getMarkerPoint("pile");
             this._pile = var13;
@@ -60,6 +21,7 @@ class MassGrave1 extends LoreManager {
             var13 = this._pile;
         }
         var var20: Int = var13.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var23: tool.CPoint;
         if (this._pile == null) {
             var23 = super.getMarkerPoint("pile");
             this._pile = var23;
@@ -68,6 +30,7 @@ class MassGrave1 extends LoreManager {
         }
         new Crow(level2, var20, var23.cy);
         var level3: pr.Level = this.level;
+        var var29: tool.CPoint;
         if (this._pile == null) {
             var29 = super.getMarkerPoint("pile");
             this._pile = var29;
@@ -75,6 +38,7 @@ class MassGrave1 extends LoreManager {
             var29 = this._pile;
         }
         var var40: Int = var29.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var43: tool.CPoint;
         if (this._pile == null) {
             var43 = super.getMarkerPoint("pile");
             this._pile = var43;
@@ -83,6 +47,7 @@ class MassGrave1 extends LoreManager {
         }
         new Crow(level3, var40, var43.cy);
         var level4: pr.Level = this.level;
+        var var49: tool.CPoint;
         if (this._pile == null) {
             var49 = super.getMarkerPoint("pile");
             this._pile = var49;
@@ -90,6 +55,7 @@ class MassGrave1 extends LoreManager {
             var49 = this._pile;
         }
         var var60: Int = var49.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var63: tool.CPoint;
         if (this._pile == null) {
             var63 = super.getMarkerPoint("pile");
             this._pile = var63;
@@ -98,6 +64,7 @@ class MassGrave1 extends LoreManager {
         }
         new Crow(level4, var60, var63.cy);
         var level5: pr.Level = this.level;
+        var var69: tool.CPoint;
         if (this._pile == null) {
             var69 = super.getMarkerPoint("pile");
             this._pile = var69;
@@ -105,6 +72,7 @@ class MassGrave1 extends LoreManager {
             var69 = this._pile;
         }
         var var80: Int = var69.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var83: tool.CPoint;
         if (this._pile == null) {
             var83 = super.getMarkerPoint("pile");
             this._pile = var83;
@@ -113,6 +81,7 @@ class MassGrave1 extends LoreManager {
         }
         new Crow(level5, var80, var83.cy);
         var level6: pr.Level = this.level;
+        var var89: tool.CPoint;
         if (this._pile == null) {
             var89 = super.getMarkerPoint("pile");
             this._pile = var89;
@@ -120,6 +89,7 @@ class MassGrave1 extends LoreManager {
             var89 = this._pile;
         }
         var var100: Int = var89.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var103: tool.CPoint;
         if (this._pile == null) {
             var103 = super.getMarkerPoint("pile");
             this._pile = var103;
@@ -128,6 +98,7 @@ class MassGrave1 extends LoreManager {
         }
         new Crow(level6, var100, var103.cy);
         var level7: pr.Level = this.level;
+        var var109: tool.CPoint;
         if (this._pile == null) {
             var109 = super.getMarkerPoint("pile");
             this._pile = var109;
@@ -135,6 +106,7 @@ class MassGrave1 extends LoreManager {
             var109 = this._pile;
         }
         var var120: Int = var109.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var123: tool.CPoint;
         if (this._pile == null) {
             var123 = super.getMarkerPoint("pile");
             this._pile = var123;
@@ -143,6 +115,7 @@ class MassGrave1 extends LoreManager {
         }
         new Crow(level7, var120, var123.cy);
         var level8: pr.Level = this.level;
+        var var129: tool.CPoint;
         if (this._pile == null) {
             var129 = super.getMarkerPoint("pile");
             this._pile = var129;
@@ -150,6 +123,7 @@ class MassGrave1 extends LoreManager {
             var129 = this._pile;
         }
         var var140: Int = var129.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var143: tool.CPoint;
         if (this._pile == null) {
             var143 = super.getMarkerPoint("pile");
             this._pile = var143;
@@ -158,6 +132,7 @@ class MassGrave1 extends LoreManager {
         }
         new Crow(level8, var140, var143.cy);
         var level9: pr.Level = this.level;
+        var var149: tool.CPoint;
         if (this._pile == null) {
             var149 = super.getMarkerPoint("pile");
             this._pile = var149;
@@ -165,6 +140,7 @@ class MassGrave1 extends LoreManager {
             var149 = this._pile;
         }
         var var160: Int = var149.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var163: tool.CPoint;
         if (this._pile == null) {
             var163 = super.getMarkerPoint("pile");
             this._pile = var163;
@@ -173,6 +149,7 @@ class MassGrave1 extends LoreManager {
         }
         new Crow(level9, var160, var163.cy);
         var level10: pr.Level = this.level;
+        var var169: tool.CPoint;
         if (this._pile == null) {
             var169 = super.getMarkerPoint("pile");
             this._pile = var169;
@@ -180,6 +157,7 @@ class MassGrave1 extends LoreManager {
             var169 = this._pile;
         }
         var var180: Int = var169.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var183: tool.CPoint;
         if (this._pile == null) {
             var183 = super.getMarkerPoint("pile");
             this._pile = var183;
@@ -188,6 +166,7 @@ class MassGrave1 extends LoreManager {
         }
         new Crow(level10, var180, var183.cy);
         var level11: pr.Level = this.level;
+        var var189: tool.CPoint;
         if (this._pile == null) {
             var189 = super.getMarkerPoint("pile");
             this._pile = var189;
@@ -195,6 +174,7 @@ class MassGrave1 extends LoreManager {
             var189 = this._pile;
         }
         var var200: Int = var189.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var203: tool.CPoint;
         if (this._pile == null) {
             var203 = super.getMarkerPoint("pile");
             this._pile = var203;
@@ -203,6 +183,7 @@ class MassGrave1 extends LoreManager {
         }
         new Crow(level11, var200, var203.cy);
         var level12: pr.Level = this.level;
+        var var209: tool.CPoint;
         if (this._pile == null) {
             var209 = super.getMarkerPoint("pile");
             this._pile = var209;
@@ -210,6 +191,7 @@ class MassGrave1 extends LoreManager {
             var209 = this._pile;
         }
         var var220: Int = var209.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var223: tool.CPoint;
         if (this._pile == null) {
             var223 = super.getMarkerPoint("pile");
             this._pile = var223;
@@ -218,6 +200,7 @@ class MassGrave1 extends LoreManager {
         }
         new Crow(level12, var220, var223.cy);
         var level13: pr.Level = this.level;
+        var var229: tool.CPoint;
         if (this._pile == null) {
             var229 = super.getMarkerPoint("pile");
             this._pile = var229;
@@ -225,6 +208,7 @@ class MassGrave1 extends LoreManager {
             var229 = this._pile;
         }
         var var240: Int = var229.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var243: tool.CPoint;
         if (this._pile == null) {
             var243 = super.getMarkerPoint("pile");
             this._pile = var243;
@@ -233,6 +217,7 @@ class MassGrave1 extends LoreManager {
         }
         new Crow(level13, var240, var243.cy);
         var level14: pr.Level = this.level;
+        var var249: tool.CPoint;
         if (this._pile == null) {
             var249 = super.getMarkerPoint("pile");
             this._pile = var249;
@@ -240,6 +225,7 @@ class MassGrave1 extends LoreManager {
             var249 = this._pile;
         }
         var var260: Int = var249.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var263: tool.CPoint;
         if (this._pile == null) {
             var263 = super.getMarkerPoint("pile");
             this._pile = var263;
@@ -248,6 +234,7 @@ class MassGrave1 extends LoreManager {
         }
         new Crow(level14, var260, var263.cy);
         var level15: pr.Level = this.level;
+        var var269: tool.CPoint;
         if (this._pile == null) {
             var269 = super.getMarkerPoint("pile");
             this._pile = var269;
@@ -255,6 +242,7 @@ class MassGrave1 extends LoreManager {
             var269 = this._pile;
         }
         var var280: Int = var269.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var283: tool.CPoint;
         if (this._pile == null) {
             var283 = super.getMarkerPoint("pile");
             this._pile = var283;
@@ -263,6 +251,7 @@ class MassGrave1 extends LoreManager {
         }
         new Crow(level15, var280, var283.cy);
         var level16: pr.Level = this.level;
+        var var289: tool.CPoint;
         if (this._pile == null) {
             var289 = super.getMarkerPoint("pile");
             this._pile = var289;
@@ -270,6 +259,7 @@ class MassGrave1 extends LoreManager {
             var289 = this._pile;
         }
         var var300: Int = var289.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var303: tool.CPoint;
         if (this._pile == null) {
             var303 = super.getMarkerPoint("pile");
             this._pile = var303;
@@ -278,6 +268,7 @@ class MassGrave1 extends LoreManager {
         }
         new Crow(level16, var300, var303.cy);
         var level17: pr.Level = this.level;
+        var var308: tool.CPoint;
         if (this._pile == null) {
             var308 = super.getMarkerPoint("pile");
             this._pile = var308;
@@ -285,6 +276,7 @@ class MassGrave1 extends LoreManager {
             var308 = this._pile;
         }
         var var319: Int = var308.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var322: tool.CPoint;
         if (this._pile == null) {
             var322 = super.getMarkerPoint("pile");
             this._pile = var322;
@@ -293,6 +285,7 @@ class MassGrave1 extends LoreManager {
         }
         new Rat(level17, var319, var322.cy);
         var level18: pr.Level = this.level;
+        var var328: tool.CPoint;
         if (this._pile == null) {
             var328 = super.getMarkerPoint("pile");
             this._pile = var328;
@@ -300,6 +293,7 @@ class MassGrave1 extends LoreManager {
             var328 = this._pile;
         }
         var var339: Int = var328.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var342: tool.CPoint;
         if (this._pile == null) {
             var342 = super.getMarkerPoint("pile");
             this._pile = var342;
@@ -308,6 +302,7 @@ class MassGrave1 extends LoreManager {
         }
         new Rat(level18, var339, var342.cy);
         var level19: pr.Level = this.level;
+        var var348: tool.CPoint;
         if (this._pile == null) {
             var348 = super.getMarkerPoint("pile");
             this._pile = var348;
@@ -315,6 +310,7 @@ class MassGrave1 extends LoreManager {
             var348 = this._pile;
         }
         var var359: Int = var348.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var362: tool.CPoint;
         if (this._pile == null) {
             var362 = super.getMarkerPoint("pile");
             this._pile = var362;
@@ -323,6 +319,7 @@ class MassGrave1 extends LoreManager {
         }
         new Rat(level19, var359, var362.cy);
         var level20: pr.Level = this.level;
+        var var368: tool.CPoint;
         if (this._pile == null) {
             var368 = super.getMarkerPoint("pile");
             this._pile = var368;
@@ -330,6 +327,7 @@ class MassGrave1 extends LoreManager {
             var368 = this._pile;
         }
         var var379: Int = var368.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var382: tool.CPoint;
         if (this._pile == null) {
             var382 = super.getMarkerPoint("pile");
             this._pile = var382;
@@ -338,6 +336,7 @@ class MassGrave1 extends LoreManager {
         }
         new Rat(level20, var379, var382.cy);
         var level21: pr.Level = this.level;
+        var var388: tool.CPoint;
         if (this._pile == null) {
             var388 = super.getMarkerPoint("pile");
             this._pile = var388;
@@ -345,6 +344,7 @@ class MassGrave1 extends LoreManager {
             var388 = this._pile;
         }
         var var399: Int = var388.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var402: tool.CPoint;
         if (this._pile == null) {
             var402 = super.getMarkerPoint("pile");
             this._pile = var402;
@@ -364,15 +364,10 @@ class MassGrave1 extends LoreManager {
     }
 
     public override function postUpdate(dt: Float): Void {
-        var var49: tool.CPoint;
-        var var69: tool.CPoint;
-        var var27: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var126: tool.CPoint;
-        var var147: tool.CPoint;
         super.postUpdate(dt);
         if (!this.cd._hasSetS(417333248, 0.06, false)) {
             var fx: Fx = this.get_fx();
+            var var49: tool.CPoint;
             if (this._pile == null) {
                 var49 = super.getMarkerPoint("pile");
                 this._pile = var49;
@@ -380,6 +375,7 @@ class MassGrave1 extends LoreManager {
                 var49 = this._pile;
             }
             var var66: Float = (var49.cx + 0.5) * 24.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1);
+            var var69: tool.CPoint;
             if (this._pile == null) {
                 var69 = super.getMarkerPoint("pile");
                 this._pile = var69;
@@ -392,6 +388,7 @@ class MassGrave1 extends LoreManager {
         }
         var cd3: tool.Cooldown = this.cd;
         var var94: Float = 0.03 * this.cd.baseFps;
+        var var27: Bool;
         if (cd3.fastCheck.exists(#if deadcells_windows 843055104 #else 849346560 #end)) {
             var27 = true;
         } else {
@@ -408,6 +405,7 @@ class MassGrave1 extends LoreManager {
                     if (get3 != null) {
                         get3.frames = var102;
                     } else {
+                        var cdInst2: tool.Cooldown.CdInst;
                         cdInst2 = new tool.Cooldown.CdInst(#if deadcells_windows 843055104 #else 849346560 #end, var102);
                         cd3.fastCheck.set(#if deadcells_windows 843055104 #else 849346560 #end, cdInst2);
                         cd3.cdList.push(cdInst2);
@@ -418,6 +416,7 @@ class MassGrave1 extends LoreManager {
         }
         if (!var27) {
             var fx2: Fx = this.get_fx();
+            var var126: tool.CPoint;
             if (this._pile == null) {
                 var126 = super.getMarkerPoint("pile");
                 this._pile = var126;
@@ -425,6 +424,7 @@ class MassGrave1 extends LoreManager {
                 var126 = this._pile;
             }
             var var144: Float = (var126.cx + 0.5) * 24.0 + Math.random() * 45.0 * (Std.random(2) * 2 - 1);
+            var var147: tool.CPoint;
             if (this._pile == null) {
                 var147 = super.getMarkerPoint("pile");
                 this._pile = var147;

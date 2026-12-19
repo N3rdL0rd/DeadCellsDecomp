@@ -98,8 +98,6 @@ class BibleBullet extends en.Bullet {
     }
 
     public function addHitCount(): Void {
-        var var21: Int;
-        var var66: Float;
         this.hitCount++;
         var baseAtk2: tool.atk.AttackData = this.baseAtk;
         var var5: tool.atk.AttackData = tool.atk.AttackData._create(baseAtk2.source, baseAtk2.baseDmg, baseAtk2.sourceTier);
@@ -128,6 +126,7 @@ class BibleBullet extends en.Bullet {
         var propsCount: Int = cast(this.itemInf.props.count, Int);
         var atk2: tool.atk.AttackData = this.atk;
         var dmgMultiplier2: Float = atk2.dmgMultiplier;
+        var var21: Int;
         if (hitCount2 < propsCount) {
             var21 = hitCount2;
         } else {
@@ -139,6 +138,7 @@ class BibleBullet extends en.Bullet {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
             var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(52428800);
+            var var66: Float;
             if (get2 == null) {
                 var66 = 0.0;
             } else {
@@ -254,74 +254,10 @@ class BibleBullet extends en.Bullet {
     }
 
     public override dynamic function canHit(e: Entity): Bool {
-        var parent2: Entity;
         var var67: Bool;
-        var parent3: Entity;
-        var var69: Bool;
-        var var9: Null<Int>;
-        var var7: Entity;
-        var var15: Bool;
-        var var13: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var var138: LevelMap;
-        var var18: LevelMap;
-        var var39: Bool;
-        var var224: LevelMap;
-        var var226: Int;
-        var var229: Int;
-        var var42: Bool;
-        var var43: SpotFlags;
-        var var234: Int;
-        var var240: LevelMap;
-        var var37: LevelMap;
-        var var45: Bool;
-        var var331: LevelMap;
-        var var333: Int;
-        var var336: Int;
-        var var46: Bool;
-        var var341: SpotFlags;
-        var var345: Int;
-        var var350: Bool;
-        var var360: Int;
-        var var361: Int;
-        var var53: Int;
-        var var373: LevelMap;
-        var wid2: Int;
-        var var392: Bool;
-        var wid3: Int;
-        var var406: LevelMap;
-        var var59: Bool;
-        var var460: LevelMap;
-        var var462: Int;
-        var wid4: Int;
-        var var465: Int;
-        var var61: Bool;
-        var var470: SpotFlags;
-        var var474: Int;
-        var var480: Int;
-        var var486: Int;
-        var var489: LevelMap;
-        var wid5: Int;
-        var var511: Bool;
-        var wid6: Int;
-        var var525: LevelMap;
-        var var580: Bool;
-        var var582: LevelMap;
-        var var584: Int;
-        var wid7: Int;
-        var var587: Int;
-        var var590: Bool;
-        var var593: SpotFlags;
-        var var597: Int;
-        var var603: Int;
-        var var62: ((Int, Int) -> Bool);
-        var var615: Int;
-        var var617: Int;
-        var var642: Int;
-        var var652: Int;
         if (!this.destroyed && e.canBeHitBy(this)) {
             if (this.parent != null && Std.is(this.parent, en.Hero)) {
+                var parent2: Entity;
                 parent2 = this.parent;
                 var67 = parent2.life > 0 && !parent2.destroyed;
             } else {
@@ -330,6 +266,11 @@ class BibleBullet extends en.Bullet {
         } else {
             var67 = false;
         }
+        var parent3: Entity;
+        var var69: Bool;
+        var var9: Null<Int>;
+        var var7: Entity;
+        var var15: Bool;
         if (var67) {
             parent3 = this.parent;
             var69 = false;
@@ -338,12 +279,15 @@ class BibleBullet extends en.Bullet {
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var15 = false;
             } else {
+                var var13: LevelMap;
                 if (parent3._level == null) {
                     var13 = null;
                 } else {
                     var13 = parent3._level.map;
                 }
+                var eCx: Int;
                 eCx = e.cx;
+                var eCy: Int;
                 eCy = e.cy;
                 var15 = eCx < 0 || eCx >= var13.wid || eCy < 0 || eCy >= var13.hei || var13.collisions[eCx + eCy * var13.wid] & 1 != 0;
             }
@@ -365,11 +309,14 @@ class BibleBullet extends en.Bullet {
             var var31: Int = var115;
             var var32: Int = var124;
             var var33: Int = var135;
+            var var138: LevelMap;
             if (parent3._level == null) {
                 var138 = null;
             } else {
                 var138 = parent3._level.map;
             }
+            var var18: LevelMap;
+            var var39: Bool;
             if (var104 >= 0 && var104 < var138.wid && var115 >= 0 && var115 < var138.hei) {
                 if (var104 < 0 || var104 >= var138.wid || var115 < 0 || var115 >= var138.hei || var138.collisions[var104 + var115 * var138.wid] & 1 != 0 && var138.collisions[var104 + var115 * var138.wid] & 4 == 0) {
                     if (var69) {
@@ -421,19 +368,25 @@ class BibleBullet extends en.Bullet {
                     var39 = false;
                 }
             }
+            var var42: Bool;
             if (!var39) {
+                var var224: LevelMap;
                 if (parent3._level == null) {
                     var224 = null;
                 } else {
                     var224 = parent3._level.map;
                 }
+                var var226: Int;
                 var226 = cast(var9, Int);
+                var var229: Int;
                 var229 = var104 + var115 * var224.wid;
                 if (var229 >= var224.fastSpots.length) {
                     var42 = false;
                 } else {
+                    var var43: SpotFlags;
                     var43 = var224.fastSpots[var229];
                     if (var43 != null) {
+                        var var234: Int;
                         if (var226 > 31) {
                             var234 = var43.high;
                         } else {
@@ -447,12 +400,16 @@ class BibleBullet extends en.Bullet {
             } else {
                 var42 = true;
             }
+            var var350: Bool;
             if (var42) {
+                var var240: LevelMap;
                 if (parent3._level == null) {
                     var240 = null;
                 } else {
                     var240 = parent3._level.map;
                 }
+                var var37: LevelMap;
+                var var45: Bool;
                 if (var124 >= 0 && var124 < var240.wid && var135 >= 0 && var135 < var240.hei) {
                     if (var124 < 0 || var124 >= var240.wid || var135 < 0 || var135 >= var240.hei || var240.collisions[var124 + var135 * var240.wid] & 1 != 0 && var240.collisions[var124 + var135 * var240.wid] & 4 == 0) {
                         if (var69) {
@@ -504,19 +461,25 @@ class BibleBullet extends en.Bullet {
                         var45 = false;
                     }
                 }
+                var var46: Bool;
                 if (!var45) {
+                    var var331: LevelMap;
                     if (parent3._level == null) {
                         var331 = null;
                     } else {
                         var331 = parent3._level.map;
                     }
+                    var var333: Int;
                     var333 = cast(var9, Int);
+                    var var336: Int;
                     var336 = var124 + var135 * var331.wid;
                     if (var336 >= var331.fastSpots.length) {
                         var46 = false;
                     } else {
+                        var var341: SpotFlags;
                         var341 = var331.fastSpots[var336];
                         if (var341 != null) {
+                            var var345: Int;
                             if (var333 > 31) {
                                 var345 = var341.high;
                             } else {
@@ -549,9 +512,11 @@ class BibleBullet extends en.Bullet {
                 var33 = var124;
             }
             if (var32 < var136) {
+                var var360: Int;
                 var360 = var136;
                 var136 = var32;
                 var32 = var360;
+                var var361: Int;
                 var361 = var31;
                 var31 = var33;
                 var33 = var361;
@@ -564,21 +529,28 @@ class BibleBullet extends en.Bullet {
             var var51: Int = (var31 < var33 ? 1 : -1);
             var var370: Bool = true;
             if (var359) {
+                var var53: Int;
                 var53 = var32 + 1;
                 for (var371 in var136...var53) {
+                    var var373: LevelMap;
                     if (var7._level == null) {
                         var373 = null;
                     } else {
                         var373 = var7._level.map;
                     }
+                    var var406: LevelMap;
+                    var var59: Bool;
                     if (var50 >= 0 && var50 < var373.wid && var371 >= 0 && var371 < var373.hei) {
+                        var var392: Bool;
                         if (var50 >= 0 && var50 < var373.wid && var371 >= 0 && var371 < var373.hei) {
+                            var wid2: Int;
                             wid2 = var373.wid;
                             var392 = var373.collisions[var50 + var371 * var373.wid] & 1 != 0;
                         } else {
                             var392 = true;
                         }
                         if (var392) {
+                            var wid3: Int;
                             wid3 = var373.wid;
                             if (var373.collisions[var50 + var371 * var373.wid] & 4 == 0) {
                                 if (var69) {
@@ -633,20 +605,27 @@ class BibleBullet extends en.Bullet {
                             var59 = false;
                         }
                     }
+                    var var61: Bool;
                     if (!var59) {
+                        var var460: LevelMap;
                         if (var7._level == null) {
                             var460 = null;
                         } else {
                             var460 = var7._level.map;
                         }
+                        var var462: Int;
                         var462 = cast(var9, Int);
+                        var wid4: Int;
                         wid4 = var460.wid;
+                        var var465: Int;
                         var465 = var50 + var371 * var460.wid;
                         if (var465 >= var460.fastSpots.length) {
                             var61 = false;
                         } else {
+                            var var470: SpotFlags;
                             var470 = var460.fastSpots[var465];
                             if (var470 != null) {
+                                var var474: Int;
                                 if (var462 > 31) {
                                     var474 = var470.high;
                                 } else {
@@ -664,6 +643,7 @@ class BibleBullet extends en.Bullet {
                         var370 = false;
                         break;
                     }
+                    var var480: Int;
                     var480 = var369 - var365;
                     var369 = var480;
                     if (var480 < 0) {
@@ -672,21 +652,28 @@ class BibleBullet extends en.Bullet {
                     }
                 }
             } else {
+                var var486: Int;
                 var486 = var32 + 1;
                 for (var487 in var136...var486) {
+                    var var489: LevelMap;
                     if (var7._level == null) {
                         var489 = null;
                     } else {
                         var489 = var7._level.map;
                     }
+                    var var525: LevelMap;
+                    var var580: Bool;
                     if (var487 >= 0 && var487 < var489.wid && var50 >= 0 && var50 < var489.hei) {
+                        var var511: Bool;
                         if (var487 >= 0 && var487 < var489.wid && var50 >= 0 && var50 < var489.hei) {
+                            var wid5: Int;
                             wid5 = var489.wid;
                             var511 = var489.collisions[var487 + var50 * var489.wid] & 1 != 0;
                         } else {
                             var511 = true;
                         }
                         if (var511) {
+                            var wid6: Int;
                             wid6 = var489.wid;
                             if (var489.collisions[var487 + var50 * var489.wid] & 4 == 0) {
                                 if (var69) {
@@ -741,20 +728,27 @@ class BibleBullet extends en.Bullet {
                             var580 = false;
                         }
                     }
+                    var var590: Bool;
                     if (!var580) {
+                        var var582: LevelMap;
                         if (var7._level == null) {
                             var582 = null;
                         } else {
                             var582 = var7._level.map;
                         }
+                        var var584: Int;
                         var584 = cast(var9, Int);
+                        var wid7: Int;
                         wid7 = var582.wid;
+                        var var587: Int;
                         var587 = var487 + var50 * var582.wid;
                         if (var587 >= var582.fastSpots.length) {
                             var590 = false;
                         } else {
+                            var var593: SpotFlags;
                             var593 = var582.fastSpots[var587];
                             if (var593 != null) {
+                                var var597: Int;
                                 if (var584 > 31) {
                                     var597 = var593.high;
                                 } else {
@@ -772,6 +766,7 @@ class BibleBullet extends en.Bullet {
                         var370 = false;
                         break;
                     }
+                    var var603: Int;
                     var603 = var369 - var365;
                     var369 = var603;
                     if (var603 < 0) {
@@ -786,11 +781,14 @@ class BibleBullet extends en.Bullet {
         var var608: Int = var115;
         var var609: Int = var124;
         var var610: Int = var135;
+        var var62: ((Int, Int) -> Bool);
         if (var69) {
             var62 = parent3.isPositionEmptyWithoutOneWay;
         } else {
             var62 = parent3.isPositionEmpty;
         }
+        var var615: Int;
+        var var617: Int;
         if (var62(var104, var115) && var62(var124, var135)) {
             var var614: Int = var135 - var115;
             var615 = var124 - var104;
@@ -828,6 +826,7 @@ class BibleBullet extends en.Bullet {
                     var635 = false;
                     break;
                 }
+                var var642: Int;
                 var642 = var632 - var628;
                 var632 = var642;
                 if (var642 < 0) {
@@ -842,6 +841,7 @@ class BibleBullet extends en.Bullet {
                     var635 = false;
                     break;
                 }
+                var var652: Int;
                 var652 = var632 - var628;
                 var632 = var652;
                 if (var652 < 0) {

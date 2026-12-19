@@ -11,8 +11,6 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
     public var mods: haxe.ds.StringMap<GameplayMod>;
 
     public function new() {
-        var var151: String;
-        var cmdId: String;
         super();
         this.showPct = false;
         this.longVoteLabels = true;
@@ -41,6 +39,8 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
             var var15: String = k;
             var createEnum2: Dynamic = Type.createEnum(GameplayMod, k, null);
             var e: GameplayMod = createEnum2;
+            var var151: String;
+            var cmdId: String;
             switch (e) {
                 case ForcedDarkness:
                     cmdId = "dark";
@@ -112,25 +112,6 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out6: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var ofString2: haxe.io.Bytes;
-        var var76: Int;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var mods2: haxe.ds.StringMap<GameplayMod> = this.mods;
         if (mods2 == null) {
@@ -150,23 +131,30 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
             }
             var var30: Int = var9.length + 1;
             if (var30 >= 0 && var30 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var30;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -176,35 +164,47 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
             }
             for (var63 in var9) {
                 if (var63 == null) {
+                    var out6: haxe.io.BytesBuffer;
                     out6 = __ctx.out;
                     if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                         (@:privateAccess out6.__expand(0));
                     }
+                    var b5: hl.Bytes;
                     b5 = (@:privateAccess out6.b);
+                    var pos5: Int;
                     pos5 = (@:privateAccess out6.pos);
                     @:privateAccess out6.pos = pos5 + 1;
                     b5[pos5] = 0;
                 } else {
+                    var ofString2: haxe.io.Bytes;
                     ofString2 = haxe.io.Bytes.ofString(var63, null);
+                    var var76: Int;
                     var76 = ofString2.length + 1;
                     if (var76 >= 0 && var76 < 128) {
+                        var out7: haxe.io.BytesBuffer;
                         out7 = __ctx.out;
                         if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                             (@:privateAccess out7.__expand(0));
                         }
+                        var b6: hl.Bytes;
                         b6 = (@:privateAccess out7.b);
+                        var pos6: Int;
                         pos6 = (@:privateAccess out7.pos);
                         @:privateAccess out7.pos = pos6 + 1;
                         b6[pos6] = var76;
                     } else {
+                        var out8: haxe.io.BytesBuffer;
                         out8 = __ctx.out;
                         if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                             (@:privateAccess out8.__expand(0));
                         }
+                        var b7: hl.Bytes;
                         b7 = (@:privateAccess out8.b);
+                        var pos7: Int;
                         pos7 = (@:privateAccess out8.pos);
                         @:privateAccess out8.pos = pos7 + 1;
                         b7[pos7] = 128;
+                        var out9: haxe.io.BytesBuffer;
                         out9 = __ctx.out;
                         if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                             (@:privateAccess out9.__expand(0));
@@ -228,10 +228,7 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: haxe.ds.StringMap<GameplayMod>;
         var var28: Int;
-        var k0: String;
-        var v0: GameplayMod;
         super.unserialize(__ctx);
                 var var15: Int = __ctx.input.get(__ctx.inPos++);
         if (var15 == 128) {
@@ -239,6 +236,7 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
             __ctx.inPos += 4;
         }
         var var22: Int = var15;
+        var var8: haxe.ds.StringMap<GameplayMod>;
         if (var15 == 0) {
             var8 = null;
         } else {
@@ -253,12 +251,14 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
                     var28 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var k0: String;
                 if (var28 == 0) {
                     k0 = null;
                 } else {
                     k0 = __ctx.input.getString(__ctx.inPos, var28 - 1, null);
                     __ctx.inPos += var28 - 1;
                 }
+                var v0: GameplayMod;
                 v0 = hxbit.enumSer.Macros.Level_GameplayMod.doUnserialize(__ctx);
                 var8.set(k0, v0);
             }

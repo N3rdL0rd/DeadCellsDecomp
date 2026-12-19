@@ -251,14 +251,9 @@ class RewardPopup extends Process {
     }
 
     public override function onResize(): Void {
-        var var41: Int;
-        var var47: Int;
-        var var55: Int;
-        var var63: Int;
-        var var253: Int;
-        var var273: Int;
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
+        var var41: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var41 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -267,6 +262,7 @@ class RewardPopup extends Process {
         blackBG2.posChanged = true;
         blackBG2.scaleX = var41;
         var blackBG3: HSprite = this.blackBG;
+        var var47: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var47 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -275,6 +271,7 @@ class RewardPopup extends Process {
         blackBG3.posChanged = true;
         blackBG3.scaleY = var47;
         var box2: UIBox = this.box;
+        var var55: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var55 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -282,6 +279,7 @@ class RewardPopup extends Process {
         }
         var var58: Float = var55 * 0.4;
         var var59: Int = Std.int(var58);
+        var var63: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var63 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -374,6 +372,7 @@ class RewardPopup extends Process {
         botLine4.posChanged = true;
         botLine4.y = var246;
         var wrapper2: h2d.Object<Dynamic> = this.wrapper;
+        var var253: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var253 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -381,6 +380,7 @@ class RewardPopup extends Process {
         }
         var box4: UIBox = this.box;
         var var268: Float = var253 - (box4.wid + Std.int(box4.padH * box4.get_pixelScale()) * 2) >> 1;
+        var var273: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var273 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -416,26 +416,24 @@ class RewardPopup extends Process {
     }
 
     public override function update(): Void {
-        var var54: Int;
-        var var62: Bool;
-        var var66: Int;
-        var var19: Bool;
-        var var78: Int;
-        var var21: Bool;
-        var var88: Bool;
         super.update();
         this.fxPool.update(this.tmod * 0.5, null);
         var controller2: tool.Controller.ControllerAccess = this.controller;
+        var var88: Bool;
         if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
             var parent2: tool.Controller = controller2.parent;
             if (!parent2.padIsPressed(parent2.get_bindings().padA[14]) && !parent2.padIsPressed(parent2.get_bindings().padB[14]) && !parent2.padIsPressed(parent2.get_bindings().padC[14])) {
+                var var54: Int;
                 var54 = parent2.get_bindings().primary[14];
+                var var62: Bool;
                 if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var54 >= 0) {
                     var62 = hxd.Key.isPressed(var54);
                 } else {
                     var62 = false;
                 }
+                var var19: Bool;
                 if (!var62) {
+                    var var66: Int;
                     var66 = parent2.get_bindings().secondary[14];
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var66 >= 0) {
                         var19 = hxd.Key.isPressed(var66);
@@ -446,7 +444,9 @@ class RewardPopup extends Process {
                     var19 = true;
                 }
                 if (!var19) {
+                    var var78: Int;
                     var78 = parent2.get_bindings().third[14];
+                    var var21: Bool;
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var78 >= 0) {
                         var21 = hxd.Key.isPressed(var78);
                     } else {

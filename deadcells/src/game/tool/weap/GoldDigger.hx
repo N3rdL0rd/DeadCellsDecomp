@@ -33,20 +33,6 @@ class GoldDigger extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var101: Float;
-        var var104: Float;
-        var var106: Int;
-        var pf: Platform;
-        var var113: Float;
-        var owner3: en.Hero;
-        var owner4: en.Hero;
-        var owner5: en.Hero;
-        var item3: tool.InventItem;
-        var var199: Int;
-        var assetsFxTile: tool.FxTileCache;
-        var var55: String;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         super.playReleaseSfx(null, null, false, null, null);
         if (super.isLastCycle()) {
@@ -61,16 +47,21 @@ class GoldDigger extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var var91: Int = (var87 > 0.0 ? 1 : -1);
             var var99: Float = 0.5 + (owner2.dx + owner2.bdx + (var87 < 0.0 ? -var87 : var87)) * 5.0;
+            var var101: Float;
             if (owner2.get_pf() == null) {
                 var101 = 0.0;
             } else {
+                var var104: Float;
                 var104 = owner2.cx + owner2.xr;
+                var var106: Int;
                 if (var91 == -1) {
                     var106 = owner2.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = owner2.get_pf();
                     var106 = pf.left + pf.wid - 1 + 1;
                 }
+                var var113: Float;
                 var113 = var104 - var106;
                 var101 = (var113 < 0.0 ? -var113 : var113);
             }
@@ -96,12 +87,18 @@ class GoldDigger extends tool.Cooldown.Weapon {
                     throw "cycle exceed";
             }
             if (super.isLastCycle()) {
+                var owner3: en.Hero;
                 owner3 = this.owner;
+                var owner4: en.Hero;
                 owner4 = this.owner;
                 this.owner._level.fx.radiusExplosion((owner3.cx + owner3.xr) * 24.0 + this.owner.dir * 24 * 3, (owner4.cy + owner4.yr) * 24.0, 3.5, 12292352, 0.25);
+                var owner5: en.Hero;
                 owner5 = this.owner;
+                var item3: tool.InventItem;
                 item3 = this.item;
+                var var199: Int;
                 var199 = (Std.int(cast(this.itemInf.props.range, Float)) : Int) * this.owner.dir;
+                var assetsFxTile: tool.FxTileCache;
                 assetsFxTile = Assets.fxTile;
                 new pow.SeismicStomp(owner5, item3, false, true, var199, 16777215, null, assetsFxTile._fxBigGoldenRock[Std.random(assetsFxTile._fxBigGoldenRock.length)], null);
             }
@@ -113,6 +110,7 @@ class GoldDigger extends tool.Cooldown.Weapon {
         if (item4._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item4.kind;
+            var var55: String;
             switch (kind2) {
                 case Weapon(enumParam261):
                     var55 = enumParam261;
@@ -146,6 +144,7 @@ class GoldDigger extends tool.Cooldown.Weapon {
         var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = item4._itemData;
         var anyHit: Bool = false;
         var owner8: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner8._team == null) {
             e = null;
         } else {
@@ -153,6 +152,7 @@ class GoldDigger extends tool.Cooldown.Weapon {
             e = var252.opponentsIterator.reset(var252);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
@@ -369,20 +369,20 @@ class GoldDigger extends tool.Cooldown.Weapon {
     }
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
-        var a: AnimManager;
-        var cinfAnimSpd: Float;
-        var var15: Float;
-        var var31: Float;
         if (this.evolved) {
             var evolvedAnim: String = cinf.props.altAnim;
             if (evolvedAnim != null) {
+                var a: AnimManager;
                 a = this.owner.spr.get_anim().play(evolvedAnim, null, null).stopOnLastFrame();
+                var var15: Float;
                 if (cinf.animSpd != null) {
+                    var cinfAnimSpd: Float;
                     cinfAnimSpd = cast(cinf.animSpd, Float);
                     var15 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
                 } else {
                     var15 = 1.0;
                 }
+                var var31: Float;
                 var31 = var15 * super.get_curSkill().getCastSpeed();
                 if (!a.destroyed && a.stack.length > 0) {
                     a.stack[a.stack.length - 1].speed = var31;
@@ -397,11 +397,11 @@ class GoldDigger extends tool.Cooldown.Weapon {
     }
 
     public function replaceItem(): Void {
-        var var15: String;
         var newItem: tool.InventItem = this.item.clone(true, this.itemInf.commonProps.item);
         this.owner.inventory.replace(this.item, newItem);
         this.item = newItem;
         var item2: tool.InventItem = this.item;
+        var var15: String;
         if (item2._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item2.kind;

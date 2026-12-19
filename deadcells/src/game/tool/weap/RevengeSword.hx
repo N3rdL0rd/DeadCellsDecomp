@@ -16,11 +16,11 @@ class RevengeSword extends tool.Cooldown.Weapon {
     }
 
     public function onOwnerDamaged(a: tool.atk.AttackData): Void {
-        var var10: String;
         var item2: tool.InventItem = this.item;
         if (item2._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item2.kind;
+            var var10: String;
             switch (kind2) {
                 case Weapon(enumParam59):
                     var10 = enumParam59;
@@ -59,22 +59,6 @@ class RevengeSword extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var41: Int;
-        var var49: Float;
-        var var51: Float;
-        var var55: Float;
-        var var57: Int;
-        var pf: Platform;
-        var var64: Float;
-        var var78: Int;
-        var var88: Float;
-        var var91: Float;
-        var var95: Float;
-        var var98: Int;
-        var pf2: Platform;
-        var var107: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
         var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = super.get_curSkillInf().props;
@@ -82,18 +66,25 @@ class RevengeSword extends tool.Cooldown.Weapon {
             var owner2: en.Hero = this.owner;
             var var38: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
             if (owner2.life > 0 && !owner2.destroyed) {
+                var var41: Int;
                 var41 = (var38 > 0.0 ? 1 : -1);
+                var var49: Float;
                 var49 = 0.5 + (owner2.dx + owner2.bdx + (var38 < 0.0 ? -var38 : var38)) * 5.0;
+                var var51: Float;
                 if (owner2.get_pf() == null) {
                     var51 = 0.0;
                 } else {
+                    var var55: Float;
                     var55 = owner2.cx + owner2.xr;
+                    var var57: Int;
                     if (var41 == -1) {
                         var57 = owner2.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = owner2.get_pf();
                         var57 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var64: Float;
                     var64 = var55 - var57;
                     var51 = (var64 < 0.0 ? -var64 : var64);
                 }
@@ -105,18 +96,25 @@ class RevengeSword extends tool.Cooldown.Weapon {
             var owner3: en.Hero = this.owner;
             var var73: Float = 0.1 * this.owner.dir;
             if (owner3.life > 0 && !owner3.destroyed) {
+                var var78: Int;
                 var78 = (var73 > 0.0 ? 1 : -1);
+                var var88: Float;
                 var88 = 0.5 + (owner3.dx + owner3.bdx + (var73 < 0.0 ? -var73 : var73)) * 5.0;
+                var var91: Float;
                 if (owner3.get_pf() == null) {
                     var91 = 0.0;
                 } else {
+                    var var95: Float;
                     var95 = owner3.cx + owner3.xr;
+                    var var98: Int;
                     if (var78 == -1) {
                         var98 = owner3.get_pf().left;
                     } else {
+                        var pf2: Platform;
                         pf2 = owner3.get_pf();
                         var98 = pf2.left + pf2.wid - 1 + 1;
                     }
+                    var var107: Float;
                     var107 = var95 - var98;
                     var91 = (var107 < 0.0 ? -var107 : var107);
                 }
@@ -127,6 +125,7 @@ class RevengeSword extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner4: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner4._team == null) {
             e = null;
         } else {
@@ -134,6 +133,7 @@ class RevengeSword extends tool.Cooldown.Weapon {
             e = var114.opponentsIterator.reset(var114);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);

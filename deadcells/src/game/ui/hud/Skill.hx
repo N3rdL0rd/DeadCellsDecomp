@@ -70,12 +70,6 @@ class Skill extends h2d.Layers {
     public var tmpPoint: h2d.col.Point;
 
     public function new(act: Null<Int>, p: h2d.Object<Dynamic>, ctrlBg: Bool = true, _showTierIcon: Bool = false) {
-        var var22: Int;
-        var var25: { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; };
-        var ii3: tool.InventItem;
-        var id2: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var33: String = "";
         var var32: String = "";
         var var95: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
@@ -103,13 +97,19 @@ class Skill extends h2d.Layers {
             var tierAll: Array<{ var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }> = (cast (Data.tier.all));
             var var18: Int = 0;
             while (var18 < tierAll.length) {
+                var var22: Int;
                 var22 = var18;
                 var18++;
+                var var25: { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; };
                 var25 = tierAll[var22];
+                var ii3: tool.InventItem;
                 ii3 = this.ii;
+                var id2: String;
                 id2 = var25.id;
                 if (ii3._itemData == null) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
+                    var kind2: tool.InventItemKind;
                     kind2 = ii3.kind;
                     switch (kind2) {
                         case Weapon(var31):
@@ -421,22 +421,6 @@ class Skill extends h2d.Layers {
     }
 
     public function updateAmmo(): Void {
-        var e: h2d.Bitmap;
-        var r: Float;
-        var j: Int;
-        var maxAmmo: Int;
-        var partialAmmoIcon2: h2d.Bitmap;
-        var curAmmoIsUnavailable: Bool;
-        var color: Int;
-        var e1Color: h3d.Vector;
-        var var241: Int;
-        var leftOver: Float;
-        var partialAmmoIcon3: h2d.Bitmap;
-        var partialAmmoIcon4: h2d.Bitmap;
-        var partialAmmoIcon5: h2d.Bitmap;
-        var partialAmmoIcon6: h2d.Bitmap;
-        var partialAmmoIconColor: h3d.Vector;
-        var var296: Int;
         if (this.ii == null || this.disableAmmo || !this.hasAmmo()) {
             return;
         }
@@ -446,6 +430,9 @@ class Skill extends h2d.Layers {
         if (this.getMaxAmmo() == 1) {
             return;
         }
+        var e: h2d.Bitmap;
+        var r: Float;
+        var color: Int;
         if (this.getMaxAmmo() > 15) {
             this.ammoBarMode = true;
             var ammoIconsLength: Int = this.ammoIcons.length;
@@ -490,6 +477,7 @@ class Skill extends h2d.Layers {
             var162.scaleY = -r;
         } else {
             this.ammoBarMode = false;
+            var j: Int;
             if (this.ammoIcons.length != this.getMaxAmmo()) {
                 var e: h2d.Bitmap = null;
                 for (e_it in this.ammoIcons) {
@@ -500,6 +488,7 @@ class Skill extends h2d.Layers {
                 }
                 this.ammoIcons = ([] : Array<h2d.Bitmap>);
                 j = 0;
+                var maxAmmo: Int;
                 maxAmmo = this.getMaxAmmo();
                 while (j < maxAmmo) {
                     j++;
@@ -516,6 +505,7 @@ class Skill extends h2d.Layers {
                 }
             } else {
                 if (this.partialAmmoIcon != null) {
+                    var partialAmmoIcon2: h2d.Bitmap;
                     partialAmmoIcon2 = this.partialAmmoIcon;
                     if (partialAmmoIcon2 != null && partialAmmoIcon2.parent != null) {
                         partialAmmoIcon2.parent.removeChild(partialAmmoIcon2);
@@ -530,6 +520,7 @@ class Skill extends h2d.Layers {
                 this.partialAmmoIcon.alpha = 0.0;
             }
             for (e1 in this.ammoIcons) {
+                var curAmmoIsUnavailable: Bool;
                 curAmmoIsUnavailable = ammo < this.ammoIcons.length - j;
                 e1.alpha = (curAmmoIsUnavailable ? 0.2 : 1.0);
                 color = 8635452;
@@ -540,29 +531,38 @@ class Skill extends h2d.Layers {
                         color = 13386334;
                     }
                 }
+                var e1Color: h3d.Vector;
                 e1Color = e1.color;
+                var var241: Int;
                 var241 = Std.int(255.0) << 24 | color;
                 e1Color.x = (var241 >> 16 & 255) / 255.0;
                 e1Color.y = (var241 >> 8 & 255) / 255.0;
                 e1Color.z = (var241 & 255) / 255.0;
                 e1Color.w = (var241 >>> 24) / 255.0;
                 if (this.allowPartialAmmo && curAmmoIsUnavailable) {
+                    var leftOver: Float;
                     leftOver = ammo - (this.ammoIcons.length - (j + 1));
                     if (leftOver > 0.0 && leftOver < 1.0) {
                         this.partialAmmoIcon.alpha = 1.0;
+                        var partialAmmoIcon3: h2d.Bitmap;
                         partialAmmoIcon3 = this.partialAmmoIcon;
                         partialAmmoIcon3.posChanged = true;
                         partialAmmoIcon3.x = e1.x;
+                        var partialAmmoIcon4: h2d.Bitmap;
                         partialAmmoIcon4 = this.partialAmmoIcon;
                         partialAmmoIcon4.posChanged = true;
                         partialAmmoIcon4.y = e1.y + e1.scaleY;
+                        var partialAmmoIcon5: h2d.Bitmap;
                         partialAmmoIcon5 = this.partialAmmoIcon;
                         partialAmmoIcon5.posChanged = true;
                         partialAmmoIcon5.scaleY = e1.scaleY * leftOver * -1.0;
+                        var partialAmmoIcon6: h2d.Bitmap;
                         partialAmmoIcon6 = this.partialAmmoIcon;
                         partialAmmoIcon6.posChanged = true;
                         partialAmmoIcon6.scaleX = e1.scaleX;
+                        var partialAmmoIconColor: h3d.Vector;
                         partialAmmoIconColor = this.partialAmmoIcon.color;
+                        var var296: Int;
                         var296 = Std.int(255.0) << 24 | color;
                         partialAmmoIconColor.x = (var296 >> 16 & 255) / 255.0;
                         partialAmmoIconColor.y = (var296 >> 8 & 255) / 255.0;
@@ -634,10 +634,6 @@ class Skill extends h2d.Layers {
     }
 
     public function setBgColors(i: tool.InventItem, isInit: Bool = true): Void {
-        var ii2: tool.InventItem;
-        var tId: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var25: String = "";
         var byId2: haxe.ds.StringMap<Dynamic>;
         var var78: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
@@ -717,10 +713,14 @@ class Skill extends h2d.Layers {
         var newActiveTiers: Array<{ var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }> = ([] : Array<{ var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }>);
         for (t in (cast (cast (Data.tier.all)) : Array<{ var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }>)) {
             if (pr.Game.ME == null) {
+                var ii2: tool.InventItem;
                 ii2 = this.ii;
+                var tId: String;
                 tId = t.id;
                 if (ii2._itemData == null) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
+                    var kind2: tool.InventItemKind;
                     kind2 = ii2.kind;
                     switch (kind2) {
                         case Weapon(enumParam910):
@@ -2879,9 +2879,6 @@ class Skill extends h2d.Layers {
     }
 
     public function setUpgradeLevel(l: Int): Void {
-        var var7: Null<Int>;
-        var var9: Null<Float>;
-        var var10: Null<Float>;
         if (l <= 0 && this.upIcon != null) {
             var upIcon2: h2d.Bitmap = this.upIcon;
             if (upIcon2 != null && upIcon2.parent != null) {
@@ -2892,8 +2889,11 @@ class Skill extends h2d.Layers {
         }
         if (l > 0 && l < 4) {
             if (this.upIcon == null) {
+                var var7: Null<Int>;
                 var7 = l - 1;
+                var var9: Null<Float>;
                 var9 = 0.5;
+                var var10: Null<Float>;
                 var10 = 0.5;
                 if (var10 == null) {
                     var10 = 0.0;
@@ -2961,9 +2961,6 @@ class Skill extends h2d.Layers {
     }
 
     public function setCount(i: Int, max: Null<Int>): Void {
-        var cptTxt2: Text;
-        var text2: String;
-        var var22: String;
         if (this.cptFlow == null || this.cptTxt == null) {
             this.cptFlow = new h2d.Flow(null);
             this.cptFlow.set_borderWidth(10);
@@ -2979,8 +2976,11 @@ class Skill extends h2d.Layers {
             this.cptMax = max;
             this.cptTxt.set_text("" + i);
             if (max != null) {
+                var cptTxt2: Text;
                 cptTxt2 = this.cptTxt;
+                var text2: String;
                 text2 = cptTxt2.text;
+                var var22: String;
                 if (max == null) {
                     var22 = null;
                 } else {
@@ -3046,20 +3046,6 @@ class Skill extends h2d.Layers {
     }
 
     public function highlight(color: Int = 16762368, time: Float = 1.75): Void {
-        var p: HParticle;
-        var var87: Float;
-        var pFps: Int;
-        var pFps2: Float;
-        var var91: Float;
-        var var93: Float;
-        var var101: Float;
-        var var106: Float;
-        var var107: Float;
-        var var122: Float;
-        var var129: Float;
-        var var141: Float;
-        var var145: Float;
-        var var146: Float;
         var pps: Int = 6;
         var nparts: Int = Math.round(time * pps);
         var t: h2d.Tile = Assets.fx.getTile("squareGlow", 0, 0.5, 0.5, null);
@@ -3076,23 +3062,37 @@ class Skill extends h2d.Layers {
         var var71: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
         var pscale: Float = (Std.int(this.get_pixelScale() * var71) + 12) / t.width;
         for (i in 0...nparts) {
+            var p: HParticle;
             p = HUD.ME.createPart(t, pt.x, pt.y, false);
+            var var87: Float;
             var87 = i / (nparts - 1);
+            var pFps: Int;
             pFps = p.fps;
+            var pFps2: Float;
             pFps2 = p.fps;
+            var var91: Float;
             var91 = var87 * time * pFps2;
+            var var93: Float;
             var93 = (var87 * time * pFps2 < 0.0 ? 0.0 : var91);
             p.visible = !p.killed && var93 <= 0.0;
             p.delayF = var93;
+            var var101: Float;
             var101 = 16777215 >>> 16;
+            var var106: Float;
             var106 = ((color >>> 16) - var101) * 1.0;
+            var var107: Float;
             var107 = var101 + var106;
             p.r = Std.int((var101 + var106 > 0.0 ? var107 + 0.5 : (var107 < 0.0 ? var107 - 0.5 : 0.0))) / 255.0;
+            var var122: Float;
             var122 = 16777215 >>> 8 & 255;
+            var var129: Float;
             var129 = var122 + ((color >>> 8 & 255) - var122) * 1.0;
             p.g = Std.int((var129 > 0.0 ? var129 + 0.5 : (var129 < 0.0 ? var129 - 0.5 : 0.0))) / 255.0;
+            var var141: Float;
             var141 = 16777215 & 255;
+            var var145: Float;
             var145 = ((color & 255) - var141) * 1.0;
+            var var146: Float;
             var146 = var141 + var145;
             p.b = Std.int((var141 + var145 > 0.0 ? var146 + 0.5 : (var146 < 0.0 ? var146 - 0.5 : 0.0))) / 255.0;
             p.setScale(pscale);
@@ -3255,71 +3255,6 @@ class Skill extends h2d.Layers {
     }
 
     public function onResize(): Void {
-        var frameData2: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var38: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var frameData3: FrameData;
-        var realX3: Float;
-        var realY3: Float;
-        var realWid3: Float;
-        var realHei3: Float;
-        var var672: h2d.col.IPoint;
-        var rawTileWidth2: Float;
-        var rawTileHeight2: Float;
-        var var782: Float;
-        var r: Float;
-        var var786: Float;
-        var var790: Int;
-        var pixelScale17: Float;
-        var h: Float;
-        var var799: h2d.Bitmap;
-        var var807: Float;
-        var var811: Int;
-        var pixelScale18: Float;
-        var var819: Float;
-        var var824: h2d.Bitmap;
-        var var829: Float;
-        var var833: Int;
-        var pixelScale19: Float;
-        var var837: Float;
-        var var842: h2d.Bitmap;
-        var pixelScale20: Float;
-        var var848: Float;
-        var var853: h2d.Bitmap;
-        var var861: h2d.Bitmap;
-        var var869: Float;
-        var var873: Int;
-        var pixelScale21: Float;
-        var var881: Float;
-        var var886: h2d.Bitmap;
-        var var891: Float;
-        var var895: Int;
-        var pixelScale22: Float;
-        var var899: Float;
-        var var904: h2d.Bitmap;
-        var pixelScale23: Float;
-        var var910: Float;
-        var var915: h2d.Bitmap;
-        var i: Int;
-        var var923: Float;
-        var var927: Int;
-        var var930: Float;
-        var totalHei: Float;
-        var var948: Float;
-        var var952: Int;
-        var var953: Float;
-        var var956: Float;
-        var var958: Float;
-        var var964: Float;
-        var var967: Float;
-        var var971: Float;
-        var var973: Float;
-        var var975: Float;
         if (this.mainBg != null) {
             var mainBg2: UIBox = this.mainBg;
             var var7: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
@@ -3384,13 +3319,19 @@ class Skill extends h2d.Layers {
             var var144: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
             var var148: Int = Std.int(this.get_pixelScale() * var144);
             var gbHL2: HSprite = this.gbHL;
+            var var38: h2d.col.IPoint;
             if (!gbHL2.destroyed && gbHL2.lib != null && gbHL2.groupName != null && gbHL2.frameData != null) {
+                var frameData2: FrameData;
                 frameData2 = gbHL2.frameData;
                 gbHL2.rawTile.setPosition(frameData2.x, frameData2.y);
                 gbHL2.rawTile.setSize(frameData2.wid, frameData2.hei);
+                var realX2: Float;
                 realX2 = frameData2.realX;
+                var realY2: Float;
                 realY2 = frameData2.realY;
+                var realWid2: Float;
                 realWid2 = frameData2.realWid;
+                var realHei2: Float;
                 realHei2 = frameData2.realHei;
                 var38 = new h2d.col.IPoint();
                 if (!gbHL2.pivot.isUndefined && !gbHL2.pivot.usingFactor) {
@@ -3403,7 +3344,9 @@ class Skill extends h2d.Layers {
                     }
                 }
             } else {
+                var rawTileWidth: Float;
                 rawTileWidth = gbHL2.rawTile.width;
+                var rawTileHeight: Float;
                 rawTileHeight = gbHL2.rawTile.height;
                 var38 = new h2d.col.IPoint();
                 if (!gbHL2.pivot.isUndefined && !gbHL2.pivot.usingFactor) {
@@ -3616,13 +3559,19 @@ class Skill extends h2d.Layers {
             var var647: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
             var var651: Int = Std.int(this.get_pixelScale() * var647);
             var lvlBg4: HSprite = this.lvlBg;
+            var var672: h2d.col.IPoint;
             if (!lvlBg4.destroyed && lvlBg4.lib != null && lvlBg4.groupName != null && lvlBg4.frameData != null) {
+                var frameData3: FrameData;
                 frameData3 = lvlBg4.frameData;
                 lvlBg4.rawTile.setPosition(frameData3.x, frameData3.y);
                 lvlBg4.rawTile.setSize(frameData3.wid, frameData3.hei);
+                var realX3: Float;
                 realX3 = frameData3.realX;
+                var realY3: Float;
                 realY3 = frameData3.realY;
+                var realWid3: Float;
                 realWid3 = frameData3.realWid;
+                var realHei3: Float;
                 realHei3 = frameData3.realHei;
                 var672 = new h2d.col.IPoint();
                 if (!lvlBg4.pivot.isUndefined && !lvlBg4.pivot.usingFactor) {
@@ -3635,7 +3584,9 @@ class Skill extends h2d.Layers {
                     }
                 }
             } else {
+                var rawTileWidth2: Float;
                 rawTileWidth2 = lvlBg4.rawTile.width;
+                var rawTileHeight2: Float;
                 rawTileHeight2 = lvlBg4.rawTile.height;
                 var672 = new h2d.col.IPoint();
                 if (!lvlBg4.pivot.isUndefined && !lvlBg4.pivot.usingFactor) {
@@ -3661,56 +3612,105 @@ class Skill extends h2d.Layers {
             lvlBg3.y = var754;
         }
         var w: Int = 3;
+        var h: Float;
+        var i: Int;
+        var var923: Float;
+        var var927: Int;
+        var var930: Float;
+        var totalHei: Float;
+        var var948: Float;
+        var var952: Int;
+        var var953: Float;
+        var var956: Float;
+        var var958: Float;
+        var var964: Float;
+        var var967: Float;
+        var var971: Float;
+        var var973: Float;
+        var var975: Float;
         if (this.ammoBarMode) {
             if (this.ammoIcons[0] != null) {
                 if (this.ammoIcons[1] != null) {
+                    var var782: Float;
                     var782 = this.ammoIcons[1].scaleY / this.ammoIcons[0].scaleY;
+                    var r: Float;
                     r = (var782 < 0.0 ? -var782 : var782);
+                    var var786: Float;
                     var786 = Skill.ICONBG_SIZE;
+                    var var790: Int;
                     var790 = Std.int(this.get_pixelScale() * var786);
+                    var pixelScale17: Float;
                     pixelScale17 = this.get_pixelScale();
                     h = var790 - 4.0 * pixelScale17;
+                    var var799: h2d.Bitmap;
                     var799 = this.ammoIcons[0];
+                    var var807: Float;
                     var807 = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
+                    var var811: Int;
                     var811 = Std.int(this.get_pixelScale() * var807);
+                    var pixelScale18: Float;
                     pixelScale18 = this.get_pixelScale();
+                    var var819: Float;
                     var819 = var811 - (w + 3) * pixelScale18;
                     var799.posChanged = true;
                     var799.x = var819;
+                    var var824: h2d.Bitmap;
                     var824 = this.ammoIcons[0];
+                    var var829: Float;
                     var829 = Skill.ICONBG_SIZE;
+                    var var833: Int;
                     var833 = Std.int(this.get_pixelScale() * var829);
+                    var pixelScale19: Float;
                     pixelScale19 = this.get_pixelScale();
+                    var var837: Float;
                     var837 = var833 - pixelScale19;
                     var824.posChanged = true;
                     var824.y = var837;
+                    var var842: h2d.Bitmap;
                     var842 = this.ammoIcons[0];
+                    var pixelScale20: Float;
                     pixelScale20 = this.get_pixelScale();
+                    var var848: Float;
                     var848 = w * pixelScale20;
                     var842.posChanged = true;
                     var842.scaleX = var848;
+                    var var853: h2d.Bitmap;
                     var853 = this.ammoIcons[0];
                     var853.posChanged = true;
                     var853.scaleY = -h;
+                    var var861: h2d.Bitmap;
                     var861 = this.ammoIcons[1];
+                    var var869: Float;
                     var869 = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
+                    var var873: Int;
                     var873 = Std.int(this.get_pixelScale() * var869);
+                    var pixelScale21: Float;
                     pixelScale21 = this.get_pixelScale();
+                    var var881: Float;
                     var881 = var873 - (w + 3) * pixelScale21;
                     var861.posChanged = true;
                     var861.x = var881;
+                    var var886: h2d.Bitmap;
                     var886 = this.ammoIcons[1];
+                    var var891: Float;
                     var891 = Skill.ICONBG_SIZE;
+                    var var895: Int;
                     var895 = Std.int(this.get_pixelScale() * var891);
+                    var pixelScale22: Float;
                     pixelScale22 = this.get_pixelScale();
+                    var var899: Float;
                     var899 = var895 - pixelScale22;
                     var886.posChanged = true;
                     var886.y = var899;
+                    var var904: h2d.Bitmap;
                     var904 = this.ammoIcons[1];
+                    var pixelScale23: Float;
                     pixelScale23 = this.get_pixelScale();
+                    var var910: Float;
                     var910 = w * pixelScale23;
                     var904.posChanged = true;
                     var904.scaleX = var910;
+                    var var915: h2d.Bitmap;
                     var915 = this.ammoIcons[1];
                     var915.posChanged = true;
                     var915.scaleY = -h * r;

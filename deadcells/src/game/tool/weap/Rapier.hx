@@ -11,13 +11,6 @@ class Rapier extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var47: Float;
-        var var51: Float;
-        var var53: Int;
-        var pf: Platform;
-        var var60: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
         var owner2: en.Hero = this.owner;
@@ -25,16 +18,21 @@ class Rapier extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var var37: Int = (var34 > 0.0 ? 1 : -1);
             var var45: Float = 0.5 + (owner2.dx + owner2.bdx + (var34 < 0.0 ? -var34 : var34)) * 5.0;
+            var var47: Float;
             if (owner2.get_pf() == null) {
                 var47 = 0.0;
             } else {
+                var var51: Float;
                 var51 = owner2.cx + owner2.xr;
+                var var53: Int;
                 if (var37 == -1) {
                     var53 = owner2.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = owner2.get_pf();
                     var53 = pf.left + pf.wid - 1 + 1;
                 }
+                var var60: Float;
                 var60 = var51 - var53;
                 var47 = (var60 < 0.0 ? -var60 : var60);
             }
@@ -48,6 +46,7 @@ class Rapier extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner3: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner3._team == null) {
             e = null;
         } else {
@@ -55,6 +54,7 @@ class Rapier extends tool.Cooldown.Weapon {
             e = var70.opponentsIterator.reset(var70);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
@@ -83,7 +83,6 @@ class Rapier extends tool.Cooldown.Weapon {
     }
 
     public override function fixedUpdate(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (this.owner.affects[3].length > 0) {
             var ownerCd: tool.Cooldown = this.owner.cd;
@@ -101,6 +100,7 @@ class Rapier extends tool.Cooldown.Weapon {
                     if (get2 != null) {
                         get2.frames = var29;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(1539309568, var29);
                         ownerCd.fastCheck.set(1539309568, cdInst);
                         ownerCd.cdList.push(cdInst);

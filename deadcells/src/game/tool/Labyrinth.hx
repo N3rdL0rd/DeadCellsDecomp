@@ -11,8 +11,6 @@ class Labyrinth {
     public var endNode: tool.Labyrinth.LabyrinthNode;
 
     public function new(width: Int, height: Int, startCoords: Array<Int>, endCoords: Array<Int>) {
-        var var21: tool.Labyrinth.LabyrinthNode;
-        var var36: tool.Labyrinth.LabyrinthNode;
         this.width = width;
         this.height = height;
         var var6: Array<tool.Labyrinth.LabyrinthNode> = ([] : Array<tool.Labyrinth.LabyrinthNode>);
@@ -22,12 +20,14 @@ class Labyrinth {
             }
         }
         this.nodes = var6;
+        var var21: tool.Labyrinth.LabyrinthNode;
         if (startCoords == null) {
             var21 = this.getNode(0, 0);
         } else {
             var21 = this.getNode(startCoords[0], startCoords[1]);
         }
         this.startNode = var21;
+        var var36: tool.Labyrinth.LabyrinthNode;
         if (endCoords == null) {
             var36 = this.getNode(width - 1, height - 1);
         } else {
@@ -56,7 +56,6 @@ class Labyrinth {
     }
 
     public function buildGraph(rseed: Rand): Void {
-        var neighbors: Array<tool.Labyrinth.LabyrinthNode>;
         for (n in this.nodes) {
             n.parent = null;
             n.children = ([] : Array<tool.Labyrinth.LabyrinthNode>);
@@ -80,6 +79,7 @@ class Labyrinth {
                     unconnected.push(var11);
                 }
             }
+            var neighbors: Array<tool.Labyrinth.LabyrinthNode>;
             neighbors = ([] : Array<tool.Labyrinth.LabyrinthNode>);
             for (var69 in unconnected) {
                 if (var69.isNeighborOf(node)) {

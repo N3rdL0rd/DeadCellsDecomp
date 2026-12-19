@@ -91,12 +91,6 @@ class GardenerSickleBullet extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var get3: SpriteLib;
-        var var74: Null<Int>;
-        var var76: Null<Float>;
-        var var78: Null<Float>;
-        var e: HSprite;
-        var ePivot: SpritePivot;
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
         var var6: Int = Const.DP_FOREGROUND;
@@ -110,9 +104,13 @@ class GardenerSickleBullet extends en.Bullet {
         var groupInfo: LibGroup = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas").groups.get("spin");
         var retinasLength: Int = this.retinas.length;
         for (i in 0...retinasLength) {
+            var get3: SpriteLib;
             get3 = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
+            var var74: Null<Int>;
             var74 = 0;
+            var var76: Null<Float>;
             var76 = 0.5;
+            var var78: Null<Float>;
             var78 = 0.5;
             if (var78 == null) {
                 var78 = 0.0;
@@ -123,10 +121,12 @@ class GardenerSickleBullet extends en.Bullet {
             if (var74 == null) {
                 var74 = 0;
             }
+            var e: HSprite;
             e = new HSprite(get3, "spin", var74, null);
             if (null != null) {
                 null.addChild(e);
             }
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = cast(var76, Float);
             ePivot.centerFactorY = cast(var78, Float);
@@ -146,13 +146,13 @@ class GardenerSickleBullet extends en.Bullet {
     }
 
     public override function setGlowColor(inner: Int, outer: Null<Int>, power: Null<Float>, sspr: HSprite): Void {
-        var glowShader: GlowKey;
         super.setGlowColor(inner, outer, power, sspr);
         if (this.retinas != null) {
             var var9: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
             var9[0] = cast { inner: inner, outer: outer };
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var9);
             for (retina in this.retinas) {
+                var glowShader: GlowKey;
                 glowShader = (cast retina.getShader(GlowKey) : GlowKey);
                 if (glowShader == null) {
                     glowShader = new GlowKey(null);
@@ -196,7 +196,6 @@ class GardenerSickleBullet extends en.Bullet {
     }
 
     public function addHitCount(): Void {
-        var var24: Int;
         this.hitCount++;
         this.setAppropriateGlowColor();
         if (this.atk == null || this.baseAtk == null) {
@@ -235,6 +234,7 @@ class GardenerSickleBullet extends en.Bullet {
         var propsCount: Int = cast(this.itemInf.props.count, Int);
         var atk2: tool.atk.AttackData = this.atk;
         var dmgMultiplier2: Float = atk2.dmgMultiplier;
+        var var24: Int;
         if (hitCount2 < propsCount) {
             var24 = hitCount2;
         } else {
@@ -302,13 +302,6 @@ class GardenerSickleBullet extends en.Bullet {
     }
 
     public override function postUpdate(): Void {
-        var var32: Float;
-        var var40: Float;
-        var anim: AnimManager;
-        var anim2: AnimManager;
-        var var19: AnimInstance;
-        var genSpeed2: Float;
-        var var69: Float;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -318,6 +311,7 @@ class GardenerSickleBullet extends en.Bullet {
         spr3.scaleX = this.dir * ((this.sprScaleX + this.sprScaleY) * 0.5);
         for (retina in this.retinas) {
             retina.posChanged = true;
+            var var32: Float;
             if (this.spr != null) {
                 var32 = this.spr.x;
             } else {
@@ -325,17 +319,23 @@ class GardenerSickleBullet extends en.Bullet {
             }
             retina.x = var32;
             retina.posChanged = true;
+            var var40: Float;
             if (this.spr != null) {
                 var40 = this.spr.y;
             } else {
                 var40 = (this.cy + this.yr) * 24.0;
             }
             retina.y = var40;
+            var anim: AnimManager;
             anim = retina.get_anim();
+            var anim2: AnimManager;
             anim2 = this.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {
+                var var19: AnimInstance;
                 var19 = anim.stack[anim.stack.length - 1];
+                var genSpeed2: Float;
                 genSpeed2 = anim2.genSpeed;
+                var var69: Float;
                 if (!anim2.destroyed && anim2.stack.length > 0) {
                     var69 = anim2.stack[anim2.stack.length - 1].speed;
                 } else {
@@ -413,19 +413,6 @@ class GardenerSickleBullet extends en.Bullet {
 
     public function checkTouchParent(): Void {
         var var35: Bool;
-        var parent6: Entity;
-        var var54: Float;
-        var parent2: Entity;
-        var var73: Float;
-        var fx2: Fx;
-        var parent7: Entity;
-        var appropriateGlowColor: Int;
-        var var20: Null<Int>;
-        var lAudio2: LevelAudio;
-        var loadCache2: hxd.res.Sound;
-        var parent8: Entity;
-        var parent3: Entity;
-        var parent4: Entity;
         if (this.parent != null) {
             var parent5: Entity = this.parent;
             var35 = !(parent5.life > 0 && !parent5.destroyed);
@@ -434,24 +421,37 @@ class GardenerSickleBullet extends en.Bullet {
         }
         if (!var35 && !this.cd.fastCheck.exists(-1998585856)) {
             if (this.parent.affects[3].length <= 0) {
+                var parent6: Entity;
                 parent6 = this.parent;
+                var var54: Float;
                 var54 = (this.cx + this.xr) * 24.0 - (parent6.cx + parent6.xr) * 24.0;
+                var parent2: Entity;
                 parent2 = this.parent;
+                var var73: Float;
                 var73 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5);
                 if (Math.sqrt(var54 * var54 + var73 * var73) < this.parent.radius + this.pickupWidth) {
+                    var fx2: Fx;
                     fx2 = this._level.fx;
+                    var parent7: Entity;
                     parent7 = this.parent;
+                    var appropriateGlowColor: Int;
                     appropriateGlowColor = this.getAppropriateGlowColor();
+                    var var20: Null<Int>;
                     if (this.dx > 0.0) {
                         var20 = -1;
                     } else {
                         var20 = 1;
                     }
                     fx2.shieldParryStart(parent7, appropriateGlowColor, var20);
+                    var lAudio2: LevelAudio;
                     lAudio2 = this._level.lAudio;
+                    var loadCache2: hxd.res.Sound;
                     loadCache2 = (cast hxd.Res.get_loader().loadCache("sfx/active/active_sickle_grab.wav", hxd.res.Sound) : hxd.res.Sound);
+                    var parent8: Entity;
                     parent8 = this.parent;
+                    var parent3: Entity;
                     parent3 = this.parent;
+                    var parent4: Entity;
                     parent4 = this.parent;
                     lAudio2.playEventAt(loadCache2, (parent8.cx + parent8.xr) * 24.0 + ((this.cx + this.xr) * 24.0 < (parent3.cx + parent3.xr) * 24.0 ? -1 : 1) * 10, (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5, null, null, null);
                     super.destroy();

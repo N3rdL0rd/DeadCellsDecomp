@@ -58,8 +58,6 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
-        var var32: AnimInstance;
-        var propsSpeed: Null<Float>;
         if (!this.disableSounds && !this.customSoundManagement) {
             super.playReleaseSfx(null, null, false, null, null);
         }
@@ -83,7 +81,9 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             spr3.y = var76;
             var play2: AnimManager = this.spr.get_anim().play("TentacleOut", null, null);
             if (!play2.destroyed && play2.stack.length > 0) {
+                var var32: AnimInstance;
                 var32 = play2.stack[play2.stack.length - 1];
+                var propsSpeed: Null<Float>;
                 propsSpeed = cinf.props.speed;
                 var32.speed = cast(propsSpeed, Float);
             }
@@ -100,18 +100,6 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public function launchTentacle(cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
-        var var26: LevelMap;
-        var var80: LevelMap;
-        var cx2: Int;
-        var var83: Int;
-        var yr2: Float;
-        var var30: LevelMap;
-        var groundYr: Float;
-        var var37: Bool;
-        var var109: LevelMap;
-        var var111: Int;
-        var var112: Int;
-        var cdInst: tool.Cooldown.CdInst;
         this.chain = new tool.HookChain(this.owner, "hookChain", "kunai", cast(cinf.props.range, Float) * 24.0, () -> pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068));
         this.chain.item = this.item;
         this.chain.visible = false;
@@ -120,8 +108,10 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         a.addTag(7);
         a.addTag(14);
+        var var80: LevelMap;
         this.chain.onUpdateCb = function() {
         var e: tool.Team.TeamIterator;
+        var cdInst: tool.Cooldown.CdInst;
         var cdInst: Float;
         var var18: Bool;
         var var21: Bool;
@@ -207,7 +197,9 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         var chain2: tool.HookChain = this.chain;
         this.lastGrapX = chain2.owner.get_shootX() + chain2.dir * chain2.maxChainLength * chain2.ratio;
         var owner2: en.Hero = this.owner;
+        var var37: Bool;
         if (owner2._level != null) {
+            var var26: LevelMap;
             if (owner2._level == null) {
                 var26 = null;
             } else {
@@ -219,15 +211,23 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 } else {
                     var80 = owner2._level.map;
                 }
+                var cx2: Int;
                 cx2 = owner2.cx;
+                var var83: Int;
                 var83 = owner2.cy + 1;
+                var var109: LevelMap;
+                var var111: Int;
+                var var112: Int;
                 if (cx2 < 0 || cx2 >= var80.wid || var83 < 0 || var83 >= var80.hei || var80.collisions[cx2 + var83 * var80.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = owner2.yr;
+                    var var30: LevelMap;
                     if (owner2._level == null) {
                         var30 = null;
                     } else {
                         var30 = owner2._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var30.getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr);
                     if (yr2 >= groundYr && owner2.dy == 0.0) {
                         var37 = true;
@@ -275,9 +275,6 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var e: tool.Team.TeamIterator;
-        var var51: tool.Team;
-        var e1: Entity;
         super.onExecute();
         var ownerCd: tool.Cooldown = this.owner.cd;
         var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1241513984 | (this.item.permanentId & 2097151));
@@ -294,13 +291,16 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         if (super.get_cycle() == 1) {
             var anyHit: Bool = false;
             var owner2: en.Hero = this.owner;
+            var e: tool.Team.TeamIterator;
             if (owner2._team == null) {
                 e = null;
             } else {
+                var var51: tool.Team;
                 var51 = owner2._team;
                 e = var51.opponentsIterator.reset(var51);
             }
             while (e.hasNext()) {
+                var e1: Entity;
                 e1 = e.next();
                 if (super.canHit(e1, null)) {
                     this.hitFromWeapon(e1);
@@ -388,19 +388,8 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public function punchHit(): Void {
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var get2: tool.Cooldown.CdInst;
-        var owner3: en.Hero;
-        var var88: Float;
-        var var93: Int;
-        var var102: Float;
-        var var104: Float;
-        var var108: Float;
-        var var110: Int;
-        var pf: Platform;
-        var var117: Float;
         var inf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = this.wInfos.strikeChain[2];
+        var e: tool.Team.TeamIterator;
         var canHit: ((Entity) -> Bool) = function(e: Entity): Bool {
         var var73: Bool;
         var var79: tool.Area;
@@ -454,6 +443,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         var var32: Null<Int>;
         var var724: Entity;
         var var745: Bool;
+        var get2: tool.Cooldown.CdInst;
         var get2: LevelMap;
         var eCx2: Int;
         var eCy2: Int;
@@ -1250,6 +1240,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             e = var40.opponentsIterator.reset(var40);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (canHit(e1) && !e1.cd._hasSetF(1457520640, cast(inf.props.duration, Float) * e1.cd.baseFps, false)) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -1260,21 +1251,30 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                     if (e1.life > 0 && !e1.destroyed) {
                         e1.bump(this.owner.dir * cast(inf.props.bump, Float), 0.0, null);
                     } else {
+                        var owner3: en.Hero;
                         owner3 = this.owner;
+                        var var88: Float;
                         var88 = this.owner.dir * cast(inf.props.bump, Float);
                         if (owner3.life > 0 && !owner3.destroyed) {
+                            var var93: Int;
                             var93 = (var88 > 0.0 ? 1 : -1);
+                            var var102: Float;
                             var102 = 0.5 + (owner3.dx + owner3.bdx + (var88 < 0.0 ? -var88 : var88)) * 5.0;
+                            var var104: Float;
                             if (owner3.get_pf() == null) {
                                 var104 = 0.0;
                             } else {
+                                var var108: Float;
                                 var108 = owner3.cx + owner3.xr;
+                                var var110: Int;
                                 if (var93 == -1) {
                                     var110 = owner3.get_pf().left;
                                 } else {
+                                    var pf: Platform;
                                     pf = owner3.get_pf();
                                     var110 = pf.left + pf.wid - 1 + 1;
                                 }
+                                var var117: Float;
                                 var117 = var108 - var110;
                                 var104 = (var117 < 0.0 ? -var117 : var117);
                             }
@@ -1289,16 +1289,6 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public override function postUpdate(): Void {
-        var otherPlaying: Bool;
-        var anim: AnimManager;
-        var var37: AnimManager;
-        var var79: Bool;
-        var spr2: HSprite;
-        var spr3: HSprite;
-        var owner2: en.Hero;
-        var var104: Float;
-        var owner3: en.Hero;
-        var var119: Float;
         super.postUpdate();
         var sprLevel2: pr.Level = this.sprLevel;
         if (sprLevel2 != this.owner._level) {
@@ -1310,11 +1300,15 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         }
         var otherPlaying1: Bool = false;
         for (weapon in this.owner.weaponsManager.mainWeapons) {
+            var otherPlaying: Bool;
             otherPlaying = weapon != null && weapon != this && weapon.get_curSkill().chargeF > 0.0;
         }
         if (this.spr.visible) {
+            var var79: Bool;
             if (this.cinf != null && !otherPlaying1) {
+                var anim: AnimManager;
                 anim = this.owner.spr.get_anim();
+                var var37: AnimManager;
                 if (!anim.destroyed && anim.stack.length > 0) {
                     if (anim.stack[0].group != this.cinf.animId) {
                         var37 = this.owner.spr.get_anim();
@@ -1333,13 +1327,19 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 this.spr.set_visible(false);
             } else {
                 if (this.cinf != null) {
+                    var spr2: HSprite;
                     spr2 = this.spr;
                     spr2.posChanged = true;
                     spr2.scaleX = this.owner.dir;
+                    var spr3: HSprite;
                     spr3 = this.spr;
+                    var owner2: en.Hero;
                     owner2 = this.owner;
+                    var var104: Float;
                     var104 = (owner2.cx + owner2.xr) * 24.0 + cast(this.cinf.fxProps.fxOffset[0], Float) * this.owner.dir;
+                    var owner3: en.Hero;
                     owner3 = this.owner;
+                    var var119: Float;
                     var119 = (owner3.cy + owner3.yr) * 24.0 + cast(this.cinf.fxProps.fxOffset[1], Float);
                     spr3.posChanged = true;
                     spr3.x = var104;
@@ -1351,25 +1351,24 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public override function fixedUpdate(): Void {
-        var owner3: en.Hero;
-        var var13: Bool;
-        var dir: Int;
-        var owner4: en.Hero;
-        var owner2: en.Hero;
-        var var50: Int;
-        var owner5: en.Hero;
         if (this.owner.cd.fastCheck.exists(1241513984 | (this.item.permanentId & 2097151))) {
+            var var13: Bool;
             if (this.hookX != null && Math.abs(this.owner.cx - cast(this.hookX, Float)) > 1.0) {
+                var owner3: en.Hero;
                 owner3 = this.owner;
                 var13 = Math.abs((owner3.cx + owner3.xr) * 24.0 - this.lastX) > 5.0;
             } else {
                 var13 = false;
             }
             if (var13) {
+                var dir: Int;
                 dir = (cast(this.hookX, Float) < this.owner.cx ? -1 : 1);
+                var owner4: en.Hero;
                 owner4 = this.owner;
                 this.lastX = (owner4.cx + owner4.xr) * 24.0;
+                var owner2: en.Hero;
                 owner2 = this.owner;
+                var var50: Int;
                 var50 = (dir >= 0 ? 1 : -1);
                 if (owner2.onDirChange != null && owner2.dir != var50) {
                     owner2.onDirChange(var50);
@@ -1377,6 +1376,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 owner2.dir = var50;
                 this.owner.dx = dir * cast(this.itemInf.props.speed, Float);
                 this.owner.dy = 0.0;
+                var owner5: en.Hero;
                 owner5 = this.owner;
                 owner5.bdx *= 0.1;
                 this.owner.bdy = 0.0;
@@ -1417,44 +1417,44 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public function pullOwnerTo(hookX: Int, canChainWithCrit: Bool): Void {
-        var var16: LevelMap;
-        var var67: LevelMap;
-        var cx2: Int;
-        var var70: Int;
-        var yr2: Float;
-        var var20: LevelMap;
-        var groundYr: Float;
-        var var29: Bool;
-        var var94: LevelMap;
-        var var96: Int;
-        var var97: Int;
         var dir: Int = (hookX < this.owner.cx ? -1 : 1);
         var owner3: en.Hero = this.owner;
         this.lastX = (owner3.cx + owner3.xr) * 24.0 - 6 * dir;
         this.hookX = (hookX : Float);
         var t: Float = 1.0 / cast(this.itemInf.props.speed, Float);
         var owner2: en.Hero = this.owner;
+        var var29: Bool;
         if (owner2._level != null) {
+            var var16: LevelMap;
             if (owner2._level == null) {
                 var16 = null;
             } else {
                 var16 = owner2._level.map;
             }
             if (var16 != null) {
+                var var67: LevelMap;
                 if (owner2._level == null) {
                     var67 = null;
                 } else {
                     var67 = owner2._level.map;
                 }
+                var cx2: Int;
                 cx2 = owner2.cx;
+                var var70: Int;
                 var70 = owner2.cy + 1;
+                var var94: LevelMap;
+                var var96: Int;
+                var var97: Int;
                 if (cx2 < 0 || cx2 >= var67.wid || var70 < 0 || var70 >= var67.hei || var67.collisions[cx2 + var70 * var67.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = owner2.yr;
+                    var var20: LevelMap;
                     if (owner2._level == null) {
                         var20 = null;
                     } else {
                         var20 = owner2._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var20.getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr);
                     if (yr2 >= groundYr && owner2.dy == 0.0) {
                         var29 = true;
@@ -1516,34 +1516,6 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public static function __anon_36269(cinf: __ClosureCtx_23173, this_: Entity): Void {
-        var var28: (Void -> Void);
-        var var83: Float;
-        var var84: Float;
-        var var88: Float;
-        var var36: Float;
-        var owner2: en.Hero;
-        var var41: LevelMap;
-        var var109: LevelMap;
-        var cx2: Int;
-        var var113: Int;
-        var yr2: Float;
-        var var44: LevelMap;
-        var var50: Bool;
-        var var138: LevelMap;
-        var var140: Int;
-        var var141: Int;
-        var var156: Bool;
-        var owner4: en.Hero;
-        var var162: LevelMap;
-        var var165: LevelMap;
-        var cx3: Int;
-        var var170: Int;
-        var yr3: Float;
-        var var190: LevelMap;
-        var var224: Bool;
-        var var204: LevelMap;
-        var var206: Int;
-        var var207: Int;
         if ((switch (cinf) { case __ClosureCtx_23173.Ctx(_, __param): __param; }).chain == null) {
             return;
         }
@@ -1556,17 +1528,22 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             var22.speed = cast(propsSpeed, Float);
         }
         var var27: (Void -> Bool) = () -> (switch (cinf) { case __ClosureCtx_23173.Ctx(_, __param): __param; }).spr.set_visible(false);
+        var var28: (Void -> Void);
         var28 = var27;
         setPlayRatio2.onEnd(var28);
         (switch (cinf) { case __ClosureCtx_23173.Ctx(_, __param): __param; }).playHitSfx(null, null, false, null, null);
         if (Std.is(this_, en.Mob)) {
             var owner3: en.Hero = (switch (cinf) { case __ClosureCtx_23173.Ctx(_, __param): __param; }).owner;
+            var var83: Float;
+            var var36: Float;
             if (this_ == null) {
                 var83 = 99999.0;
             } else {
+                var var84: Float;
                 if (this_ == null) {
                     var84 = 99999.0;
                 } else {
+                    var var88: Float;
                     var88 = owner3.cx + owner3.xr - (this_.cx + this_.xr);
                     var36 = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (this_.cy + this_.yr - 0.020833333333333332 * this_.hei);
                     var84 = var88 * var88 + var36 * var36;
@@ -1574,24 +1551,36 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 var83 = Math.sqrt(var84);
             }
             var var33: Float = cast((switch (cinf) { case __ClosureCtx_23173.Ctx(__param, _): __param; }).props.limit, Float);
+            var var156: Bool;
             if (!(var33 < var83)) {
+                var owner2: en.Hero;
                 owner2 = (switch (cinf) { case __ClosureCtx_23173.Ctx(_, __param): __param; }).owner;
+                var var50: Bool;
                 if (owner2._level != null) {
+                    var var41: LevelMap;
                     if (owner2._level == null) {
                         var41 = null;
                     } else {
                         var41 = owner2._level.map;
                     }
                     if (var41 != null) {
+                        var var109: LevelMap;
                         if (owner2._level == null) {
                             var109 = null;
                         } else {
                             var109 = owner2._level.map;
                         }
+                        var cx2: Int;
                         cx2 = owner2.cx;
+                        var var113: Int;
                         var113 = owner2.cy + 1;
+                        var var138: LevelMap;
+                        var var140: Int;
+                        var var141: Int;
                         if (cx2 < 0 || cx2 >= var109.wid || var113 < 0 || var113 >= var109.hei || var109.collisions[cx2 + var113 * var109.wid] & 1 != 0) {
+                            var yr2: Float;
                             yr2 = owner2.yr;
+                            var var44: LevelMap;
                             if (owner2._level == null) {
                                 var44 = null;
                             } else {
@@ -1639,23 +1628,34 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 var156 = true;
             }
             if (var156) {
+                var owner4: en.Hero;
                 owner4 = (switch (cinf) { case __ClosureCtx_23173.Ctx(_, __param): __param; }).owner;
+                var var224: Bool;
                 if (owner4._level != null) {
+                    var var162: LevelMap;
                     if (owner4._level == null) {
                         var162 = null;
                     } else {
                         var162 = owner4._level.map;
                     }
                     if (var162 != null) {
+                        var var165: LevelMap;
                         if (owner4._level == null) {
                             var165 = null;
                         } else {
                             var165 = owner4._level.map;
                         }
+                        var cx3: Int;
                         cx3 = owner4.cx;
+                        var var170: Int;
                         var170 = owner4.cy + 1;
+                        var var204: LevelMap;
+                        var var206: Int;
+                        var var207: Int;
                         if (cx3 < 0 || cx3 >= var165.wid || var170 < 0 || var170 >= var165.hei || var165.collisions[cx3 + var170 * var165.wid] & 1 != 0) {
+                            var yr3: Float;
                             yr3 = owner4.yr;
+                            var var190: LevelMap;
                             if (owner4._level == null) {
                                 var190 = null;
                             } else {
@@ -1713,7 +1713,6 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public static function __anon_36271(cinf: __ClosureCtx_23173): Void {
-        var var27: (Void -> Void);
         if ((switch (cinf) { case __ClosureCtx_23173.Ctx(_, __param): __param; }).chain == null) {
             return;
         }
@@ -1726,6 +1725,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             var21.speed = cast(propsSpeed, Float);
         }
         var var26: (Void -> Bool) = () -> (switch (cinf) { case __ClosureCtx_23173.Ctx(_, __param): __param; }).spr.set_visible(false);
+        var var27: (Void -> Void);
         var27 = var26;
         setPlayRatio2.onEnd(var27);
         var chain2: tool.HookChain = (switch (cinf) { case __ClosureCtx_23173.Ctx(_, __param): __param; }).chain;
@@ -1740,7 +1740,6 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public static function __anon_36273(cinf: __ClosureCtx_23173): Void {
-        var var24: (Void -> Void);
         if ((switch (cinf) { case __ClosureCtx_23173.Ctx(_, __param): __param; }).chain == null) {
             return;
         }
@@ -1752,6 +1751,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             var17.speed = cast(propsSpeed, Float);
         }
         var var23: (Void -> Bool) = () -> (switch (cinf) { case __ClosureCtx_23173.Ctx(_, __param): __param; }).spr.set_visible(false);
+        var var24: (Void -> Void);
         var24 = var23;
         play2.onEnd(var24);
         (switch (cinf) { case __ClosureCtx_23173.Ctx(_, __param): __param; }).anticipateNext = false;
@@ -1761,12 +1761,12 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public static function __anon_36278(nrmShader: __ClosureCtx_23181): Void {
-        var curPage: Int;
-        var normalMapFromSprite: h3d.mat.Texture;
         if ((switch (nrmShader) { case __ClosureCtx_23181.Ctx(_, __param): __param; }).spr != null && (switch (nrmShader) { case __ClosureCtx_23181.Ctx(__param, _): __param; }) != null) {
             var spr2: HSprite = (switch (nrmShader) { case __ClosureCtx_23181.Ctx(_, __param): __param; }).spr;
             if (spr2.frameData != null) {
+                var curPage: Int;
                 curPage = (switch (nrmShader) { case __ClosureCtx_23181.Ctx(_, __param): __param; }).spr.frameData.page;
+                var normalMapFromSprite: h3d.mat.Texture;
                 normalMapFromSprite = (switch (nrmShader) { case __ClosureCtx_23181.Ctx(_, __param): __param; }).spr.lib.getNormalMapFromSprite((switch (nrmShader) { case __ClosureCtx_23181.Ctx(_, __param): __param; }).spr);
                 (switch (nrmShader) { case __ClosureCtx_23181.Ctx(__param, _): __param; }).texture__ = normalMapFromSprite;
             }

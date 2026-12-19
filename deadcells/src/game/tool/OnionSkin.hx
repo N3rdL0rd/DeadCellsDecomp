@@ -56,45 +56,23 @@ class OnionSkin extends h2d.Bitmap {
     }
 
     public static function fromEntity(e: Entity, custTile: h2d.Tile, c: Null<Int>, alpha: Float = 0.3, sec: Float = 1.0, fadeOutMovement: Bool = true, useColorAdjust: Bool = false, colorAdjustAlpha: Float = 1.0): tool.OnionSkin {
-        var frameData2: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var28: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var var128: h2d.Tile;
-        var var160: Float;
-        var var169: Float;
-        var oColor: h3d.Vector;
-        var var186: Int;
-        var var196: Float;
-        var var199: Float;
-        var var202: Float;
-        var var203: Float;
-        var var204: Float;
-        var var205: Float;
-        var var206: Float;
-        var var212: Float;
-        var var218: Float;
-        var var224: Float;
-        var var52: { var alpha: Float; var color: Int; };
-        var colorAdjust: { @:optional var contrast: Null<Float>; @:optional var gain: { var alpha: Float; var color: Int; }; @:optional var hue: Null<Float>; @:optional var lightness: Null<Float>; @:optional var saturation: Null<Float>; };
-        var colorMatrixShader: h3d.shader.ColorMatrix;
-        var oColor2: h3d.Vector;
-        var var59: Null<Float>;
-        var var252: Int;
         var o: tool.OnionSkin = tool.OnionSkin.getOne(e._level);
+        var var128: h2d.Tile;
         if (custTile == null) {
             var eSpr: HSprite = e.spr;
+            var var28: h2d.col.IPoint;
             if (!eSpr.destroyed && eSpr.lib != null && eSpr.groupName != null && eSpr.frameData != null) {
+                var frameData2: FrameData;
                 frameData2 = eSpr.frameData;
                 eSpr.rawTile.setPosition(frameData2.x, frameData2.y);
                 eSpr.rawTile.setSize(frameData2.wid, frameData2.hei);
+                var realX2: Float;
                 realX2 = frameData2.realX;
+                var realY2: Float;
                 realY2 = frameData2.realY;
+                var realWid2: Float;
                 realWid2 = frameData2.realWid;
+                var realHei2: Float;
                 realHei2 = frameData2.realHei;
                 var28 = new h2d.col.IPoint();
                 if (!eSpr.pivot.isUndefined && !eSpr.pivot.usingFactor) {
@@ -107,7 +85,9 @@ class OnionSkin extends h2d.Bitmap {
                     }
                 }
             } else {
+                var rawTileWidth: Float;
                 rawTileWidth = eSpr.rawTile.width;
+                var rawTileHeight: Float;
                 rawTileHeight = eSpr.rawTile.height;
                 var28 = new h2d.col.IPoint();
                 if (!eSpr.pivot.isUndefined && !eSpr.pivot.usingFactor) {
@@ -133,6 +113,7 @@ class OnionSkin extends h2d.Bitmap {
             o.ds = -(0.005 + Math.random() * 0.007);
         }
         o.posChanged = true;
+        var var160: Float;
         if (e.spr != null) {
             var160 = e.spr.x;
         } else {
@@ -140,6 +121,7 @@ class OnionSkin extends h2d.Bitmap {
         }
         o.x = var160;
         o.posChanged = true;
+        var var169: Float;
         if (e.spr != null) {
             var169 = e.spr.y;
         } else {
@@ -152,6 +134,7 @@ class OnionSkin extends h2d.Bitmap {
         o.scaleY = e.spr.scaleY;
         if (c != null) {
             if (useColorAdjust) {
+                var oColor: h3d.Vector;
                 oColor = o.color;
                 oColor.x = 1.0;
                 oColor.y = 1.0;
@@ -159,10 +142,15 @@ class OnionSkin extends h2d.Bitmap {
                 oColor.w = 1.0;
                 o.blendMode = h2d.BlendMode.Alpha;
                 o.maxAlpha = alpha;
+                var var186: Int;
                 var186 = cast(c, Int);
+                var var196: Float;
                 var196 = (var186 >> 16 & 255) / 255.0;
+                var var199: Float;
                 var199 = (var186 >> 8 & 255) / 255.0;
+                var var202: Float;
                 var202 = (var186 & 255) / 255.0;
+                var var203: Float;
                 if (var199 >= var196 && var202 >= var196) {
                     var203 = var196;
                 } else {
@@ -172,6 +160,7 @@ class OnionSkin extends h2d.Bitmap {
                         var203 = var202;
                     }
                 }
+                var var204: Float;
                 if (var196 >= var199 && var196 >= var202) {
                     var204 = var196;
                 } else {
@@ -181,12 +170,17 @@ class OnionSkin extends h2d.Bitmap {
                         var204 = var202;
                     }
                 }
+                var var205: Float;
                 var205 = var204 - var203;
+                var var206: Float;
                 var206 = 0.0;
                 if (var205 != 0.0) {
                     var205 / var204;
+                    var var212: Float;
                     var212 = ((var204 - var196) / 6.0 + var205 / 2.0) / var205;
+                    var var218: Float;
                     var218 = ((var204 - var199) / 6.0 + var205 / 2.0) / var205;
+                    var var224: Float;
                     var224 = ((var204 - var202) / 6.0 + var205 / 2.0) / var205;
                     if (var196 == var204) {
                         var206 = var224 - var218;
@@ -205,9 +199,12 @@ class OnionSkin extends h2d.Bitmap {
                     if (!(1.0 < var206)) {
                     }
                 }
+                var var52: { var alpha: Float; var color: Int; };
                 var52 = { color: cast(c, Int), alpha: colorAdjustAlpha };
+                var colorAdjust: { @:optional var contrast: Null<Float>; @:optional var gain: { var alpha: Float; var color: Int; }; @:optional var hue: Null<Float>; @:optional var lightness: Null<Float>; @:optional var saturation: Null<Float>; };
                 colorAdjust = cast { gain: var52 };
                 if (o.get_colorMatrix() == null) {
+                    var colorMatrixShader: h3d.shader.ColorMatrix;
                     colorMatrixShader = new h3d.shader.ColorMatrix(null);
                     colorMatrixShader.setPriority(10);
                     (cast o.superAddShader(colorMatrixShader) : h3d.shader.ColorMatrix);
@@ -217,11 +214,14 @@ class OnionSkin extends h2d.Bitmap {
                 o.set_colorMatrix(null);
                 o.blendMode = h2d.BlendMode.Add;
                 o.maxAlpha = 1.0;
+                var oColor2: h3d.Vector;
                 oColor2 = o.color;
+                var var59: Null<Float>;
                 var59 = alpha;
                 if (var59 == null) {
                     var59 = 1.0;
                 }
+                var var252: Int;
                 var252 = Std.int(cast(var59, Float) * 255.0) << 24 | cast(c, Int);
                 oColor2.x = (var252 >> 16 & 255) / 255.0;
                 oColor2.y = (var252 >> 8 & 255) / 255.0;

@@ -14,14 +14,6 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var55: Float;
-        var var59: Float;
-        var var61: Int;
-        var pf: Platform;
-        var var68: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var var104: Int;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
         var owner2: en.Hero = this.owner;
@@ -29,16 +21,21 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var var45: Int = (var42 > 0.0 ? 1 : -1);
             var var53: Float = 0.5 + (owner2.dx + owner2.bdx + (var42 < 0.0 ? -var42 : var42)) * 5.0;
+            var var55: Float;
             if (owner2.get_pf() == null) {
                 var55 = 0.0;
             } else {
+                var var59: Float;
                 var59 = owner2.cx + owner2.xr;
+                var var61: Int;
                 if (var45 == -1) {
                     var61 = owner2.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = owner2.get_pf();
                     var61 = pf.left + pf.wid - 1 + 1;
                 }
+                var var68: Float;
                 var68 = var59 - var61;
                 var55 = (var68 < 0.0 ? -var68 : var68);
             }
@@ -48,6 +45,7 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner3: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner3._team == null) {
             e = null;
         } else {
@@ -55,6 +53,7 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
             e = var73.opponentsIterator.reset(var73);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
@@ -68,6 +67,7 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
             var var85: Float = owner4.cx + owner4.xr;
             var var97: Float = (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5;
             var fxProps2: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; } = super.get_curSkillInf().fxProps;
+            var var104: Int;
             if (fxProps2.fxOffset != null) {
                 var104 = cast(super.get_curSkillInf().fxProps.fxOffset[1], Int);
             } else {
@@ -182,11 +182,11 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
     }
 
     public override function fixedUpdate(): Void {
-        var var10: Float;
-        var var9: Bool;
         super.fixedUpdate();
+        var var9: Bool;
         if (this.owner.cd.fastCheck.exists(1293942784)) {
             var get2: tool.Cooldown.CdInst = this.owner.cd.fastCheck.get(1293942784);
+            var var10: Float;
             if (get2 == null) {
                 var10 = 0.0;
             } else {

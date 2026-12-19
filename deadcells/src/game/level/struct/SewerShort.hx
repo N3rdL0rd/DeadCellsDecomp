@@ -107,7 +107,6 @@ class SewerShort extends level.LevelStruct {
     }
 
     public override function buildSecondaryRooms(): Void {
-        var rooms: Array<RoomNode>;
         var exitIds: Array<String> = ([] : Array<String>);
         for (var10 in this.exits) {
             exitIds.push(var10.uid);
@@ -120,6 +119,7 @@ class SewerShort extends level.LevelStruct {
         super.addRooms("Combat", null, 7, 1, "start", exitIds, null);
         super.addRooms("Combat", null, 8, 1, "start", exitIds, null);
         super.addRooms("Combat", null, 11, 1, "start", "exitCross", null);
+        var rooms: Array<RoomNode>;
         if (!this.user.itemMeta.hasPermanentItem("TeleportKey")) {
             var exit: RoomNode = super.getId("eRoof");
             rooms = ([] : Array<RoomNode>);
@@ -140,7 +140,6 @@ class SewerShort extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
-        var var20: ((Dynamic, Dynamic) -> Int);
         var var1: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var10 in this.all) {
             if (!var10.isInZBranch()) {
@@ -162,6 +161,7 @@ class SewerShort extends level.LevelStruct {
         for (r in var41) {
             super.createTeleportAfter(r, null);
         }
+        var var20: ((Dynamic, Dynamic) -> Int);
         if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
             var20 = null;
         } else {
@@ -188,8 +188,8 @@ class SewerShort extends level.LevelStruct {
     }
 
     public override function finalize(): Void {
-        var n: RoomNode;
         super.finalize();
+        var n: RoomNode;
         if (!this.user.itemMeta.hasPermanentItem("TeleportKey") && this.user.story.getNpcProgress(NpcId.SewerCreature) == 0) {
             n = super.createNode(null, "SewerCreature", null, "afterEntranceCreature").addAfter(null, "start");
             n.npcs.push(NpcId.SewerCreature);

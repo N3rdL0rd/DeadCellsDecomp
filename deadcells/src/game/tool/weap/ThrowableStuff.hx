@@ -8,22 +8,21 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
     }
 
     public function onOwnerAttackResultDealt(atk: tool.atk.AttackData, target: Entity): Void {
-        var i: Int;
-        var item2: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var19: String;
-        var var48: Int;
         if (target.life <= 0 && atk.source != null && Std.is(atk.source, en.Hero) && Std.is(target, en.Mob)) {
             if (!(cast target : en.Mob).isTrashMob()) {
                 this.gainAmmo();
             }
             if (this.item.hasAffix("DeepPockets") && (atk.sourceItem == this.item || atk.sourceWeapon == this)) {
+                var i: Int;
                 i = 0;
+                var item2: tool.InventItem;
                 item2 = this.item;
                 if (item2._itemData == null) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
+                    var kind2: tool.InventItemKind;
                     kind2 = item2.kind;
+                    var var19: String;
                     switch (kind2) {
                         case Weapon(enumParam51):
                             var19 = enumParam51;
@@ -54,6 +53,7 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
                     }
                     item2._itemData = dataItem.byId.get(var19);
                 }
+                var var48: Int;
                 var48 = (cast(item2._itemData.commonProps.ammo, Int) : Int) - 1;
                 while (i < var48) {
                     i++;
@@ -64,19 +64,14 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
     }
 
     public function gainAmmo(): Void {
-        var var16: Bool;
-        var var14: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
-        var var21: Bool;
-        var var26: Int;
-        var var25: Int;
         if ((pr.Game.ME == null || pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.unlimitedAmmo) && this.item.ammo >= this.item.getMaxAmmo()) {
             return;
         }
         pr.Game.ME.hud.highlightItem(this.item);
         var item2: tool.InventItem = this.item;
         var var41: Int = item2.ammo + 1;
+        var var16: Bool;
+        var var14: String;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             var16 = false;
         } else {
@@ -111,9 +106,12 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
             }
             var16 = var14 != null;
         }
+        var var21: Bool;
         if (var16) {
             if (item2._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var kind3: tool.InventItemKind;
                 kind3 = item2.kind;
                 switch (kind3) {
                     case Weapon(enumParam97):
@@ -149,8 +147,10 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
         } else {
             var21 = false;
         }
+        var var25: Int;
         if (var21) {
             var maxAmmo: Int = item2.getMaxAmmo();
+            var var26: Int;
             if (var41 < 0) {
                 var26 = 0;
             } else {
@@ -169,8 +169,6 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var47: Float;
-        var ang: Float;
         super.onExecute();
         super.consumeAmmo();
         var c: Null<Int> = super.get_curSkillInf().glowColor;
@@ -205,6 +203,8 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
         th.importantMob(2.0);
         th.is(en.Mob, cast 10);
         var t: Entity = th.getBest();
+        var var47: Float;
+        var ang: Float;
         if (t == null) {
             if (this.owner.dir == 1) {
                 var47 = 0.0;

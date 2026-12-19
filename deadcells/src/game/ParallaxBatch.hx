@@ -23,12 +23,12 @@ class ParallaxBatch extends HSpriteBatch {
     }
 
     public function createLayer(prio: Int, scrollX: Null<Float> = 1.0, scrollY: Null<Float> = 1.0): ParallaxLayer {
-        var var10: ((Dynamic, Dynamic) -> Int);
         var l: ParallaxLayer = new ParallaxLayer(this, prio);
         l.scrollX = cast(scrollX, Float);
         l.scrollY = cast(scrollY, Float);
         this.layers.push(l);
         var layers2: Array<ParallaxLayer> = cast this.layers;
+        var var10: ((Dynamic, Dynamic) -> Int);
         if (ParallaxBatch.sortLayers == null) {
             var10 = null;
         } else {
@@ -184,10 +184,6 @@ class ParallaxLayer {
     }
 
     public function hfill(tiles: Array<h2d.Tile>, y: Float, from: Null<Float>, to: Null<Float>, density: Null<Float> = 1.0, rnd: ((Int) -> Int), onAdd: ((ParallaxElement, Int) -> Void)): Void {
-        var ti: Null<Int>;
-        var e: ParallaxElement;
-        var var78: Float;
-        var eT: h2d.Tile;
         var bounds: h2d.col.Bounds = this.parent.bounds;
         if (rnd == null) {
             rnd = Std.random;
@@ -211,6 +207,7 @@ class ParallaxLayer {
             ideck.push(i);
         }
         ideck.shuffle();
+        var ti: Null<Int>;
         while (true) {
             var var54: Float = curWid;
             if (!(var54 < targetWid)) {
@@ -227,22 +224,21 @@ class ParallaxLayer {
         var dx: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curX: Null<Float> = from;
         for (ti in indices) {
+            var e: ParallaxElement;
             e = this.alloc(tiles[cast(ti, Int)]);
             e.setPosition(cast(curX, Float), y);
             if (onAdd != null) {
                 onAdd(e, cast(ti, Int));
             }
+            var var78: Float;
             var78 = cast(curX, Float);
+            var eT: h2d.Tile;
             eT = e.t;
             curX = var78 + (e.t.width + space) * dx / scale;
         }
     }
 
     public function vfill(tiles: Array<h2d.Tile>, x: Float, from: Null<Float>, to: Null<Float>, density: Null<Float> = 1.0, rnd: ((Int) -> Int), onAdd: ((ParallaxElement, Int) -> Void)): Void {
-        var ti: Null<Int>;
-        var e: ParallaxElement;
-        var var78: Float;
-        var eT: h2d.Tile;
         var bounds: h2d.col.Bounds = this.parent.bounds;
         if (rnd == null) {
             rnd = Std.random;
@@ -266,6 +262,7 @@ class ParallaxLayer {
             ideck.push(i);
         }
         ideck.shuffle();
+        var ti: Null<Int>;
         while (true) {
             var var54: Float = curHei;
             if (!(var54 < targetHei)) {
@@ -282,19 +279,21 @@ class ParallaxLayer {
         var dy: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curY: Null<Float> = from;
         for (ti in indices) {
+            var e: ParallaxElement;
             e = this.alloc(tiles[cast(ti, Int)]);
             e.setPosition(x, cast(curY, Float));
             if (onAdd != null) {
                 onAdd(e, cast(ti, Int));
             }
+            var var78: Float;
             var78 = cast(curY, Float);
+            var eT: h2d.Tile;
             eT = e.t;
             curY = var78 + (e.t.height + space) * dy / scale;
         }
     }
 
     public function hfillRand(tiles: Array<h2d.Tile>, y: Float, from: Null<Float>, to: Null<Float>, minSpace: Int, maxSpace: Int, rnd: ((Int) -> Int)): Void {
-        var var26: Bool;
         var bounds: h2d.col.Bounds = this.parent.bounds;
         if (rnd == null) {
             rnd = Std.random;
@@ -318,6 +317,7 @@ class ParallaxLayer {
         var dx: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curX: Null<Float> = from;
         while (true) {
+            var var26: Bool;
             if (dx > 0) {
                 var26 = cast(curX, Float) < cast(to, Float);
             } else {

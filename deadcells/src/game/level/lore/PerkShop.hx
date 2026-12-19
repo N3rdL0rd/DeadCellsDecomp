@@ -17,18 +17,9 @@ class PerkShop extends LoreManager {
     public var size: Int;
 
     public function new(l: pr.Level, r: Room) {
-        var var12: tool.CPoint;
-        var var22: tool.CPoint;
-        var var28: tool.CPoint;
-        var var42: tool.CPoint;
-        var var48: tool.CPoint;
-        var var62: tool.CPoint;
-        var var68: tool.CPoint;
-        var var82: tool.CPoint;
-        var var88: tool.CPoint;
-        var var102: tool.CPoint;
         super(l, r);
         var level2: pr.Level = this.level;
+        var var12: tool.CPoint;
         if (this._pile == null) {
             var12 = super.getMarkerPoint("pile");
             this._pile = var12;
@@ -36,6 +27,7 @@ class PerkShop extends LoreManager {
             var12 = this._pile;
         }
         var var19: Int = var12.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var22: tool.CPoint;
         if (this._pile == null) {
             var22 = super.getMarkerPoint("pile");
             this._pile = var22;
@@ -44,6 +36,7 @@ class PerkShop extends LoreManager {
         }
         new Rat(level2, var19, var22.cy);
         var level3: pr.Level = this.level;
+        var var28: tool.CPoint;
         if (this._pile == null) {
             var28 = super.getMarkerPoint("pile");
             this._pile = var28;
@@ -51,6 +44,7 @@ class PerkShop extends LoreManager {
             var28 = this._pile;
         }
         var var39: Int = var28.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var42: tool.CPoint;
         if (this._pile == null) {
             var42 = super.getMarkerPoint("pile");
             this._pile = var42;
@@ -59,6 +53,7 @@ class PerkShop extends LoreManager {
         }
         new Rat(level3, var39, var42.cy);
         var level4: pr.Level = this.level;
+        var var48: tool.CPoint;
         if (this._pile == null) {
             var48 = super.getMarkerPoint("pile");
             this._pile = var48;
@@ -66,6 +61,7 @@ class PerkShop extends LoreManager {
             var48 = this._pile;
         }
         var var59: Int = var48.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var62: tool.CPoint;
         if (this._pile == null) {
             var62 = super.getMarkerPoint("pile");
             this._pile = var62;
@@ -74,6 +70,7 @@ class PerkShop extends LoreManager {
         }
         new Rat(level4, var59, var62.cy);
         var level5: pr.Level = this.level;
+        var var68: tool.CPoint;
         if (this._pile == null) {
             var68 = super.getMarkerPoint("pile");
             this._pile = var68;
@@ -81,6 +78,7 @@ class PerkShop extends LoreManager {
             var68 = this._pile;
         }
         var var79: Int = var68.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var82: tool.CPoint;
         if (this._pile == null) {
             var82 = super.getMarkerPoint("pile");
             this._pile = var82;
@@ -89,6 +87,7 @@ class PerkShop extends LoreManager {
         }
         new Rat(level5, var79, var82.cy);
         var level6: pr.Level = this.level;
+        var var88: tool.CPoint;
         if (this._pile == null) {
             var88 = super.getMarkerPoint("pile");
             this._pile = var88;
@@ -96,6 +95,7 @@ class PerkShop extends LoreManager {
             var88 = this._pile;
         }
         var var99: Int = var88.cx + Std.random(3) * (Std.random(2) * 2 - 1);
+        var var102: tool.CPoint;
         if (this._pile == null) {
             var102 = super.getMarkerPoint("pile");
             this._pile = var102;
@@ -115,12 +115,12 @@ class PerkShop extends LoreManager {
     }
 
     public override function init(): Void {
-        var var32: Int;
         var userUserStats: UserStats = pr.Game.ME.user.userStats;
         var var25: Int = 0 + userUserStats.deathByTrapCL + userUserStats.deathByTrap + userUserStats.deathByFatalFall + userUserStats.deathByInfection + userUserStats.deathBySuicide;
         for (var12 in userUserStats.monsters) {
             var25 += var12.killedBy;
         }
+        var var32: Int;
         if (var25 >= 1000) {
             var32 = 2;
         } else {
@@ -136,14 +136,6 @@ class PerkShop extends LoreManager {
     }
 
     public override function initGfx(): Void {
-        var sPivot: SpritePivot;
-        var sLib2: SpriteLib;
-        var sGroupName: String;
-        var var17: LibGroup;
-        var sLib: SpriteLib;
-        var sGroupName2: String;
-        var var54: LibGroup;
-        var var22: FrameData;
         super.initGfx();
         var s: HSprite = super.getSprite("shopPerk");
         if (s != null) {
@@ -161,6 +153,7 @@ class PerkShop extends LoreManager {
                     s.lib.addChild(s);
                 }
                 if (s.pivot.isUndefined) {
+                    var sPivot: SpritePivot;
                     sPivot = s.pivot;
                     sPivot.centerFactorX = s.lib.defaultCenterX;
                     sPivot.centerFactorY = s.lib.defaultCenterY;
@@ -172,21 +165,28 @@ class PerkShop extends LoreManager {
                 s.groupName = "shopPerk";
             }
             if (!s.destroyed && s.lib != null && s.groupName != null) {
+                var sLib2: SpriteLib;
                 sLib2 = s.lib;
+                var sGroupName: String;
                 sGroupName = s.groupName;
+                var var17: LibGroup;
                 if (sGroupName == null) {
                     var17 = sLib2.currentGroup;
                 } else {
                     var17 = sLib2.groups.get(sGroupName);
                 }
                 s.group = var17;
+                var sLib: SpriteLib;
                 sLib = s.lib;
+                var sGroupName2: String;
                 sGroupName2 = s.groupName;
+                var var54: LibGroup;
                 if (sGroupName2 == null) {
                     var54 = sLib.currentGroup;
                 } else {
                     var54 = sLib.groups.get(sGroupName2);
                 }
+                var var22: FrameData;
                 if (var54 == null) {
                     var22 = null;
                 } else {
@@ -230,47 +230,27 @@ class PerkShop extends LoreManager {
     }
 
     public override function postUpdate(dt: Float): Void {
-        var fx: Fx;
-        var var50: tool.CPoint;
-        var var67: Float;
-        var var70: tool.CPoint;
-        var var75: Int;
-        var var80: Float;
-        var fx2: Fx;
-        var var96: tool.CPoint;
-        var var114: Float;
-        var var117: tool.CPoint;
-        var var122: Int;
-        var var130: Float;
-        var fx3: Fx;
-        var var147: tool.CPoint;
-        var var165: Float;
-        var var168: tool.CPoint;
-        var var173: Int;
-        var var181: Float;
-        var var27: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
-        var fx4: Fx;
-        var var230: tool.CPoint;
-        var var248: Float;
-        var var251: tool.CPoint;
-        var var256: Int;
-        var var262: Float;
-        var fx5: Fx;
-        var var269: tool.CPoint;
-        var var287: Float;
-        var var290: tool.CPoint;
-        var var295: Int;
-        var var302: Float;
-        var fx6: Fx;
-        var var310: tool.CPoint;
-        var var328: Float;
-        var var331: tool.CPoint;
-        var var336: Int;
-        var var344: Float;
         super.postUpdate(dt);
         if (!this.cd._hasSetS(417333248, 0.06, false)) {
             var size2: Int = this.size;
+            var fx: Fx;
+            var var50: tool.CPoint;
+            var var67: Float;
+            var var70: tool.CPoint;
+            var var75: Int;
+            var var80: Float;
+            var fx2: Fx;
+            var var96: tool.CPoint;
+            var var114: Float;
+            var var117: tool.CPoint;
+            var var122: Int;
+            var var130: Float;
+            var fx3: Fx;
+            var var147: tool.CPoint;
+            var var165: Float;
+            var var168: tool.CPoint;
+            var var173: Int;
+            var var181: Float;
             switch (size2) {
                 case 0:
                     fx = this.get_fx();
@@ -330,6 +310,7 @@ class PerkShop extends LoreManager {
         }
         var cd3: tool.Cooldown = this.cd;
         var var197: Float = 0.03 * this.cd.baseFps;
+        var var27: Bool;
         if (cd3.fastCheck.exists(#if deadcells_windows 843055104 #else 849346560 #end)) {
             var27 = true;
         } else {
@@ -346,6 +327,7 @@ class PerkShop extends LoreManager {
                     if (get3 != null) {
                         get3.frames = var205;
                     } else {
+                        var cdInst2: tool.Cooldown.CdInst;
                         cdInst2 = new tool.Cooldown.CdInst(#if deadcells_windows 843055104 #else 849346560 #end, var205);
                         cd3.fastCheck.set(#if deadcells_windows 843055104 #else 849346560 #end, cdInst2);
                         cd3.cdList.push(cdInst2);
@@ -356,6 +338,24 @@ class PerkShop extends LoreManager {
         }
         if (!var27) {
             var size3: Int = this.size;
+            var fx4: Fx;
+            var var230: tool.CPoint;
+            var var248: Float;
+            var var251: tool.CPoint;
+            var var256: Int;
+            var var262: Float;
+            var fx5: Fx;
+            var var269: tool.CPoint;
+            var var287: Float;
+            var var290: tool.CPoint;
+            var var295: Int;
+            var var302: Float;
+            var fx6: Fx;
+            var var310: tool.CPoint;
+            var var328: Float;
+            var var331: tool.CPoint;
+            var var336: Int;
+            var var344: Float;
             switch (size3) {
                 case 0:
                     fx4 = this.get_fx();

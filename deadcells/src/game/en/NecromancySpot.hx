@@ -55,34 +55,6 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
-        var a: Float;
-        var radius1: Float;
-        var px: Float;
-        var py: Float;
-        var var145: Int;
-        var var84: Float;
-        var var152: Float;
-        var var89: Float;
-        var var166: Float;
-        var var173: Float;
-        var var185: Float;
-        var var189: Float;
-        var var190: Float;
-        var var221: Float;
-        var pFps: Int;
-        var pFps2: Float;
-        var var224: Float;
-        var var226: Float;
-        var pKilled: Bool;
-        var var254: Int;
-        var var258: Float;
-        var var263: Float;
-        var var264: Float;
-        var var279: Float;
-        var var287: Float;
-        var var300: Float;
-        var var305: Float;
-        var var306: Float;
         super.onCooldownEnd(k, subIndex);
         if (k == "resurrectDelay") {
             var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
@@ -137,6 +109,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             var colorParticles1: Int = 12357623;
             var colorParticles2: Int = 6306536;
             var p: HParticle = fx.allocDisk(x, y, radius, colorDisc, null);
+            var a: Float;
             p.a = 0.5;
             p.set_lifeS(0.15);
             p = fx.allocRadius(x, y, radius - 10.0, colorDisc, null);
@@ -145,26 +118,38 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             p.dsFrict = 0.6;
             p.set_lifeS(0.1);
             var n: Int = 30;
+            var px: Float;
+            var py: Float;
             for (i in 0...n) {
                 a = 6.28 * i / n + rnd(0.0, 0.2, true);
+                var radius1: Float;
                 radius1 = radius + rnd(0.0, 10.0, true);
                 px = x + Math.cos(a) * radius1;
                 py = y + Math.sin(a) * radius1;
                 p = fx.allocBg(fxDotWhite, px, py, (null : { var __alloc: Int; }));
+                var var145: Int;
                 if (irnd(0, 1) == 0) {
                     var145 = colorParticles1;
                 } else {
                     var145 = colorParticles2;
                 }
+                var var84: Float;
                 var84 = 16777215 >>> 16;
+                var var152: Float;
                 var152 = ((var145 >>> 16) - var84) * 1.0;
+                var var89: Float;
                 var89 = var84 + var152;
                 p.r = Std.int((var84 + var152 > 0.0 ? var89 + 0.5 : (var89 < 0.0 ? var89 - 0.5 : 0.0))) / 255.0;
+                var var166: Float;
                 var166 = 16777215 >>> 8 & 255;
+                var var173: Float;
                 var173 = var166 + ((var145 >>> 8 & 255) - var166) * 1.0;
                 p.g = Std.int((var173 > 0.0 ? var173 + 0.5 : (var173 < 0.0 ? var173 - 0.5 : 0.0))) / 255.0;
+                var var185: Float;
                 var185 = 16777215 & 255;
+                var var189: Float;
                 var189 = ((var145 & 255) - var185) * 1.0;
+                var var190: Float;
                 var190 = var185 + var189;
                 p.b = Std.int((var185 + var189 > 0.0 ? var190 + 0.5 : (var190 < 0.0 ? var190 - 0.5 : 0.0))) / 255.0;
                 p.alphaFlicker = 0.5;
@@ -172,11 +157,17 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 p.gy = -rnd(0.0, 0.1);
                 p.frictX = p.frictY = rnd(0.9, 0.96);
                 p.set_lifeS(rnd(1.5, 3.0));
+                var var221: Float;
                 var221 = rnd(0.1, 0.3);
+                var pFps: Int;
                 pFps = p.fps;
+                var pFps2: Float;
                 pFps2 = p.fps;
+                var var224: Float;
                 var224 = var221 * pFps2;
+                var var226: Float;
                 var226 = (var221 * pFps2 < 0.0 ? 0.0 : var224);
+                var pKilled: Bool;
                 pKilled = p.killed;
                 p.visible = !p.killed && var226 <= 0.0;
                 p.delayF = var226;
@@ -188,20 +179,29 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 px = x + Math.cos(a) * radius;
                 py = y + Math.sin(a) * radius;
                 p = fx.allocBg(fxLightning, px, py, (null : { var __alloc: Int; }));
+                var var254: Int;
                 if (irnd(0, 1) == 0) {
                     var254 = colorParticles1;
                 } else {
                     var254 = colorParticles2;
                 }
+                var var258: Float;
                 var258 = 16777215 >>> 16;
+                var var263: Float;
                 var263 = ((var254 >>> 16) - var258) * 1.0;
+                var var264: Float;
                 var264 = var258 + var263;
                 p.r = Std.int((var258 + var263 > 0.0 ? var264 + 0.5 : (var264 < 0.0 ? var264 - 0.5 : 0.0))) / 255.0;
+                var var279: Float;
                 var279 = 16777215 >>> 8 & 255;
+                var var287: Float;
                 var287 = var279 + ((var254 >>> 8 & 255) - var279) * 1.0;
                 p.g = Std.int((var287 > 0.0 ? var287 + 0.5 : (var287 < 0.0 ? var287 - 0.5 : 0.0))) / 255.0;
+                var var300: Float;
                 var300 = 16777215 & 255;
+                var var305: Float;
                 var305 = ((var254 & 255) - var300) * 1.0;
+                var var306: Float;
                 var306 = var300 + var305;
                 p.b = Std.int((var300 + var305 > 0.0 ? var306 + 0.5 : (var306 < 0.0 ? var306 - 0.5 : 0.0))) / 255.0;
                 p.scaleX = p.scaleY = rnd(0.75, 1.25);
@@ -220,47 +220,23 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
     }
 
     public function activateByNecromant(necromancerSource: en.mob.Necromant): Entity {
-        var cy: Int;
-        var v: Int;
-        var offX: Float;
-        var offY: Float;
-        var x: Float;
-        var y: Float;
-        var ang: Float;
-        var p: HParticle;
-        var c: Int;
-        var var331: Float;
-        var var334: Float;
-        var var337: Float;
-        var var351: Float;
-        var var123: Float;
-        var var358: Float;
-        var var370: Float;
-        var var125: Float;
-        var var375: Float;
-        var pT: h2d.Tile;
-        var width2: Int;
-        var height2: Int;
-        var var427: Float;
-        var pT2: h2d.Tile;
-        var var452: Float;
-        var pFps: Int;
-        var pFps2: Float;
-        var var455: Float;
-        var var457: Float;
         if (!this.canStartNecromancy()) {
             return null;
         }
         this.activator = necromancerSource;
         var dmgTier: Int = this._level.map.mobDmgTier;
         var lifeTier: Int = this._level.map.mobLifeTier;
+        var x: Float;
+        var y: Float;
         var inf: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(this.mobKind);
+        var cy: Int;
         if (inf.genTags & 1 << 4 != 0) {
             cy = this._level.map.getCeilY(this.cx, this.cy, null, null);
         } else {
             cy = this.cy;
         }
         var e: en.Mob = en.Mob.create(this.mobKind, this._level, this.cx, cy, dmgTier, lifeTier);
+        var v: Int;
         for (l in e.loots) {
             switch ((l : LootType)) {
                 case MoneyGold(enumParam486):
@@ -361,11 +337,13 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         var ly: Float = fromY;
         var n: Int = ceil(d / step);
         for (i in 0...n) {
+            var offX: Float;
             if (i != 0 && i != n - 1) {
                 offX = rnd(2.0, 4.0, true);
             } else {
                 offX = 0.0;
             }
+            var offY: Float;
             if (i != 0 && i != n - 1) {
                 offY = rnd(2.0, 4.0, true);
             } else {
@@ -374,39 +352,61 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             x = fromX + cos(a) * d * ((1 + i) / n) + offX;
             y = fromY + sin(a) * d * ((1 + i) / n) + offY;
             for (j in 0...5) {
+                var ang: Float;
                 ang = atan2(ly - y, lx - x);
+                var p: HParticle;
                 p = fx.allocTop(_assetsTile._fxLongLine[Std.random(_assetsTile._fxLongLine.length)], x + rnd(0.0, 1.0, true), y + rnd(0.0, 1.0, true), (null : { var __alloc: Int; }));
+                var c: Int;
                 c = lerpColor(cast(colorStart, Int), cast(colorEnd, Int), clamp(i / n + 0.5, 0.0, 1.0));
+                var var331: Float;
                 var331 = 16777215 >>> 16;
+                var var334: Float;
                 var334 = c >>> 16;
+                var var337: Float;
                 var337 = var331 + (var334 - var331) * 1.0;
                 p.r = Std.int((var331 + (var334 - var331) * 1.0 > 0.0 ? var337 + 0.5 : (var337 < 0.0 ? var337 - 0.5 : 0.0))) / 255.0;
+                var var351: Float;
                 var351 = 16777215 >>> 8 & 255;
+                var var123: Float;
                 var123 = c >>> 8 & 255;
+                var var358: Float;
                 var358 = var351 + (var123 - var351) * 1.0;
                 p.g = Std.int((var351 + (var123 - var351) * 1.0 > 0.0 ? var358 + 0.5 : (var358 < 0.0 ? var358 - 0.5 : 0.0))) / 255.0;
+                var var370: Float;
                 var370 = 16777215 & 255;
+                var var125: Float;
                 var125 = c & 255;
+                var var375: Float;
                 var375 = var370 + (var125 - var370) * 1.0;
                 p.b = Std.int((var370 + (var125 - var370) * 1.0 > 0.0 ? var375 + 0.5 : (var375 < 0.0 ? var375 - 0.5 : 0.0))) / 255.0;
                 p.setFadeS(rnd(0.6, 0.8) * (1.0 - i / n), 0.1 * j, 0.2 + 0.1 * j);
+                var pT: h2d.Tile;
                 pT = p.t;
+                var width2: Int;
                 width2 = pT.width;
                 pT.dx = -Std.int(0.08 * pT.width);
+                var height2: Int;
                 height2 = pT.height;
                 pT.dy = -Std.int(0.5 * pT.height);
                 p.animXr = 0.08;
                 p.animYr = 0.5;
+                var var427: Float;
                 var427 = sqrt(dist(x - lx, ly - y)) + step * 0.5 + rnd(0.0, 4.0);
+                var pT2: h2d.Tile;
                 pT2 = p.t;
                 p.scaleX = var427 / p.t.width;
                 p.scaleY = rnd(1.0, 1.5, true);
                 p.rotation = ang + rnd(0.0, 0.02, true);
                 p.set_lifeS(rnd(0.2, 0.3));
+                var var452: Float;
                 var452 = j * (0.2 * i / n);
+                var pFps: Int;
                 pFps = p.fps;
+                var pFps2: Float;
                 pFps2 = p.fps;
+                var var455: Float;
                 var455 = var452 * pFps2;
+                var var457: Float;
                 var457 = (var452 * pFps2 < 0.0 ? 0.0 : var455);
                 p.visible = !p.killed && var457 <= 0.0;
                 p.delayF = var457;
@@ -430,116 +430,116 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
     }
 
     public override function postUpdate(): Void {
-        var wrap: ((Float, Float, Float) -> Float);
-        var sqrt: ((Float) -> Float);
-        var sin: ((Float) -> Float);
-        var signMod: ((Float, Float) -> Float);
-        var sign: ((Float) -> Int);
-        var round: ((Float) -> Int);
-        var rnd: ((Float, Float, ?Null<Bool>) -> Float);
-        var randRange: ((Float, Float, (Void -> Float)) -> Float);
-        var rand: ((Null<Int>, (Void -> Float)) -> Int);
-        var rad: ((Float) -> Float);
-        var mod: ((Float, Float) -> Float);
-        var min: ((Float, Float) -> Float);
-        var max: ((Float, Float) -> Float);
-        var lerpColor: ((Int, Int, Float) -> Int);
-        var lerp: ((Float, Float, Float) -> Float);
-        var isNaN: ((Float) -> Bool);
-        var isEven: ((Int) -> Bool);
-        var irnd: ((Int, Int, ?Null<Bool>) -> Int);
-        var int: ((Int) -> Int);
-        var imin: ((Int, Int) -> Int);
-        var floor: ((Float) -> Int);
-        var distGx: ((Float, Float, Float, Float) -> Float);
-        var distBetween: ((Float, Float, Float, Float) -> Float);
-        var dist: ((Float, Float) -> Float);
-        var deg: ((Float) -> Float);
-        var cos: ((Float) -> Float);
-        var fx: Fx;
-        var x: Float;
-        var y: Float;
-        var _assetsTile: tool.FxTileCache;
-        var var101: Float;
-        var color: Int;
-        var clamp: ((Float, Float, Float) -> Float);
-        var ceil: ((Float) -> Int);
-        var brightnessInt: ((Int, Float) -> Int);
-        var atan2: ((Float, Float) -> Float);
-        var abs: ((Float) -> Float);
-        var PIHALF: Float;
-        var PI2: Float;
-        var PI: Float;
-        var GRID: Int;
-        var ratio: Float;
-        var maxAlpha: Float;
-        var p: HParticle;
-        var var117: Float;
-        var var123: Float;
-        var var137: Float;
-        var var144: Float;
-        var var156: Float;
-        var var161: Float;
-        var var182: Float;
         super.postUpdate();
         if (this.cd.fastCheck.exists(683671552)) {
             if (!this.cd._hasSetF(687865856, 0.1 * this.cd.baseFps, false)) {
+                var wrap: ((Float, Float, Float) -> Float);
                 wrap = MLib.fwrap;
+                var sqrt: ((Float) -> Float);
                 sqrt = Math.sqrt;
+                var sin: ((Float) -> Float);
                 sin = Math.sin;
+                var signMod: ((Float, Float) -> Float);
                 signMod = MLib.hMod;
+                var sign: ((Float) -> Int);
                 sign = MLib.sign;
+                var round: ((Float) -> Int);
                 round = MLib.round;
+                var rnd: ((Float, Float, ?Null<Bool>) -> Float);
                 rnd = Lib.rnd;
+                var randRange: ((Float, Float, (Void -> Float)) -> Float);
                 randRange = MLib.frandRange;
+                var rand: ((Null<Int>, (Void -> Float)) -> Int);
                 rand = MLib.rand;
+                var rad: ((Float) -> Float);
                 rad = MLib.toRad;
+                var mod: ((Float, Float) -> Float);
                 mod = MLib.sMod;
+                var min: ((Float, Float) -> Float);
                 min = MLib.fmin;
+                var max: ((Float, Float) -> Float);
                 max = MLib.fmax;
+                var lerpColor: ((Int, Int, Float) -> Int);
                 lerpColor = Color.interpolateInt;
+                var lerp: ((Float, Float, Float) -> Float);
                 lerp = MLib.lerp;
+                var isNaN: ((Float) -> Bool);
                 isNaN = Math.isNaN;
+                var isEven: ((Int) -> Bool);
                 isEven = MLib.isEven;
+                var irnd: ((Int, Int, ?Null<Bool>) -> Int);
                 irnd = Lib.irnd;
+                var int: ((Int) -> Int);
                 int = (v) -> v;
+                var imin: ((Int, Int) -> Int);
                 imin = MLib.min;
+                var floor: ((Float) -> Int);
                 floor = MLib.floor;
+                var distGx: ((Float, Float, Float, Float) -> Float);
+                var dist: ((Float, Float) -> Float);
                 distGx = MathEx.dist;
+                var distBetween: ((Float, Float, Float, Float) -> Float);
                 distBetween = Lib.distance;
                 dist = MLib.dist2Sq;
+                var deg: ((Float) -> Float);
                 deg = MLib.toDeg;
+                var cos: ((Float) -> Float);
                 cos = Math.cos;
+                var fx: Fx;
                 fx = this._level.fx;
+                var x: Float;
                 x = super.get_headX();
+                var y: Float;
                 y = this.get_headY();
+                var _assetsTile: tool.FxTileCache;
                 _assetsTile = Assets.fxTile;
+                var var101: Float;
                 var101 = this.cd._getRatio(683671552);
+                var color: Int;
                 color = 12993279;
+                var clamp: ((Float, Float, Float) -> Float);
                 clamp = MLib.fclamp;
+                var ceil: ((Float) -> Int);
                 ceil = MLib.ceil;
+                var brightnessInt: ((Int, Float) -> Int);
                 brightnessInt = Color.brightnessInt;
+                var atan2: ((Float, Float) -> Float);
                 atan2 = Math.atan2;
+                var abs: ((Float) -> Float);
                 abs = MLib.fabs;
+                var PIHALF: Float;
                 PIHALF = 1.5707963267948966;
+                var PI2: Float;
                 PI2 = 6.283185307179586;
+                var PI: Float;
                 PI = 3.141592653589793;
+                var GRID: Int;
                 GRID = 24;
+                var ratio: Float;
                 ratio = 1.0 - var101;
+                var maxAlpha: Float;
                 maxAlpha = 0.2 + 0.8 * ratio;
+                var p: HParticle;
                 p = fx.allocBg(_assetsTile._fxDirt[Std.random(_assetsTile._fxDirt.length)], x + rnd(0.0, 2.0, true), y + rnd(0.0, 2.0, true), (null : { var __alloc: Int; }));
+                var var117: Float;
                 var117 = 16777215 >>> 16;
+                var var123: Float;
                 var123 = var117 + ((color >>> 16) - var117) * 1.0;
                 p.r = Std.int((var123 > 0.0 ? var123 + 0.5 : (var123 < 0.0 ? var123 - 0.5 : 0.0))) / 255.0;
+                var var137: Float;
                 var137 = 16777215 >>> 8 & 255;
+                var var144: Float;
                 var144 = var137 + ((color >>> 8 & 255) - var137) * 1.0;
                 p.g = Std.int((var144 > 0.0 ? var144 + 0.5 : (var144 < 0.0 ? var144 - 0.5 : 0.0))) / 255.0;
+                var var156: Float;
                 var156 = 16777215 & 255;
+                var var161: Float;
                 var161 = var156 + ((color & 255) - var156) * 1.0;
                 p.b = Std.int((var161 > 0.0 ? var161 + 0.5 : (var161 < 0.0 ? var161 - 0.5 : 0.0))) / 255.0;
                 p.setFadeS(rnd(0.5, 0.9) * maxAlpha, 0.2, 0.2);
                 p.dx = 0.0;
                 p.dy = 0.0;
+                var var182: Float;
                 var182 = rnd(2.0, 3.0);
                 p.scaleX = p.scaleY = var182 * ratio;
                 p.rotation = rnd(0.0, 6.28);
@@ -559,13 +559,6 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var mobKind2: String = this.mobKind;
         if (mobKind2 == null) {
@@ -581,23 +574,30 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(mobKind2, null);
             var var20: Int = ofString2.length + 1;
             if (var20 >= 0 && var20 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var20;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -621,13 +621,13 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var v0: String;
         super.unserialize(__ctx);
         var var15: Int = __ctx.input.get(__ctx.inPos++);
         if (var15 == 128) {
             var15 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var v0: String;
         if (var15 == 0) {
             v0 = null;
         } else {

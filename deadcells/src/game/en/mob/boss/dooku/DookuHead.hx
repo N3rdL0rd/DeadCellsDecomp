@@ -101,7 +101,6 @@ class DookuHead extends Entity {
     }
 
     public override function postUpdate(): Void {
-        var newFx: String;
         super.postUpdate();
         if (this.get_shouldOpen()) {
             if (this.lastHeadFx != null && this.lastHeadFx.killed == false) {
@@ -109,6 +108,7 @@ class DookuHead extends Entity {
                 this.lastHeadFx.y = (this.cy + this.yr) * 24.0;
                 this.lastHeadFx.rotation = 0.01745329238 * (this.targetAngle / 180.0 * 50.0 - 20.0);
             } else {
+                var newFx: String;
                 newFx = this.getFxSpr();
                 if (newFx != "") {
                     this.lastHeadFx = this._level.fx.playDookuAnim(this.dooku.sbDookuFxAdd, newFx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1, false, 6, 1.2, null);
@@ -169,22 +169,6 @@ class DookuHead extends Entity {
     }
 
     public function changeSpr(openMouthSpr: String, newSpr: String): Void {
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var60: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var62: LibGroup;
-        var var65: FrameData;
-        var pivot3: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName4: String;
-        var var133: LibGroup;
-        var lib5: SpriteLib;
-        var groupName5: String;
-        var var138: LibGroup;
-        var var141: FrameData;
         var lastSpr: String = this.spr.groupName;
         if (this.get_shouldOpen()) {
             var spr2: HSprite = this.spr;
@@ -205,6 +189,7 @@ class DookuHead extends Entity {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = spr2.pivot;
                     pivot2.centerFactorX = spr2.lib.defaultCenterX;
                     pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -216,21 +201,28 @@ class DookuHead extends Entity {
                 spr2.groupName = openMouthSpr;
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                var lib3: SpriteLib;
                 lib3 = spr2.lib;
+                var groupName2: String;
                 groupName2 = spr2.groupName;
+                var var60: LibGroup;
                 if (groupName2 == null) {
                     var60 = lib3.currentGroup;
                 } else {
                     var60 = lib3.groups.get(groupName2);
                 }
                 spr2.group = var60;
+                var lib2: SpriteLib;
                 lib2 = spr2.lib;
+                var groupName3: String;
                 groupName3 = spr2.groupName;
+                var var62: LibGroup;
                 if (groupName3 == null) {
                     var62 = lib2.currentGroup;
                 } else {
                     var62 = lib2.groups.get(groupName3);
                 }
+                var var65: FrameData;
                 if (var62 == null) {
                     var65 = null;
                 } else {
@@ -272,6 +264,7 @@ class DookuHead extends Entity {
                     spr3.lib.addChild(spr3);
                 }
                 if (spr3.pivot.isUndefined) {
+                    var pivot3: SpritePivot;
                     pivot3 = spr3.pivot;
                     pivot3.centerFactorX = spr3.lib.defaultCenterX;
                     pivot3.centerFactorY = spr3.lib.defaultCenterY;
@@ -283,21 +276,28 @@ class DookuHead extends Entity {
                 spr3.groupName = newSpr;
             }
             if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null) {
+                var lib4: SpriteLib;
                 lib4 = spr3.lib;
+                var groupName4: String;
                 groupName4 = spr3.groupName;
+                var var133: LibGroup;
                 if (groupName4 == null) {
                     var133 = lib4.currentGroup;
                 } else {
                     var133 = lib4.groups.get(groupName4);
                 }
                 spr3.group = var133;
+                var lib5: SpriteLib;
                 lib5 = spr3.lib;
+                var groupName5: String;
                 groupName5 = spr3.groupName;
+                var var138: LibGroup;
                 if (groupName5 == null) {
                     var138 = lib5.currentGroup;
                 } else {
                     var138 = lib5.groups.get(groupName5);
                 }
+                var var141: FrameData;
                 if (var138 == null) {
                     var141 = null;
                 } else {
@@ -380,10 +380,6 @@ class DookuHead extends Entity {
     }
 
     public function setAndlockSpr(newSpr: String, cond: (Void -> Bool), forcedTargetAngle: Null<Float>): Void {
-        var pivot2: SpritePivot;
-        var var52: LibGroup;
-        var var54: LibGroup;
-        var var57: FrameData;
         if (forcedTargetAngle != null) {
             this.targetAngle = cast(forcedTargetAngle, Float);
         }
@@ -405,6 +401,7 @@ class DookuHead extends Entity {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -418,6 +415,7 @@ class DookuHead extends Entity {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var52: LibGroup;
             if (groupName2 == null) {
                 var52 = lib3.currentGroup;
             } else {
@@ -426,11 +424,13 @@ class DookuHead extends Entity {
             spr2.group = var52;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var54: LibGroup;
             if (groupName3 == null) {
                 var54 = lib2.currentGroup;
             } else {
                 var54 = lib2.groups.get(groupName3);
             }
+            var var57: FrameData;
             if (var54 == null) {
                 var57 = null;
             } else {

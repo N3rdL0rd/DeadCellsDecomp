@@ -37,8 +37,6 @@ class AlucardCoffin extends Entity {
     }
 
     public function startDisappearing(): Void {
-        var var39: (Void -> Float);
-        var var41: ((Float) -> Void);
         var reverse2: AnimManager = this.spr.get_anim().play("ukood_coffin", null, null).reverse();
         if (!reverse2.destroyed && reverse2.stack.length > 0) {
             reverse2.stack[reverse2.stack.length - 1].speed = 0.5;
@@ -79,12 +77,14 @@ class AlucardCoffin extends Entity {
         this._level.scroller.addChildAt(this.glow_wireframe, Const.DP_ROOM_MAIN);
         var tw2: Tweenie = this.tw;
         var var38: (Void -> Dynamic) = () -> (this.cy + this.yr) * 24.0;
+        var var39: (Void -> Float);
         if (var38 == null) {
             var39 = null;
         } else {
             var39 = () -> cast(var38(), Float);
         }
         var var40: ((Dynamic) -> Void) = (_setV) -> this.setPosPixel((this.cx + this.xr) * 24.0, cast(_setV, Float));
+        var var41: ((Float) -> Void);
         var41 = var40;
         var _tween: Tween = tw2.create_(var39, var41, baseY, baseY - 40.0, TType.TEaseIn, 1200.0);
         _tween.onEnd = function() {
@@ -124,8 +124,6 @@ class AlucardCoffin extends Entity {
     }
 
     public function flash(): Void {
-        var var32: (Void -> Float);
-        var var34: ((Float) -> Void);
         var atlas: SpriteLib = this._level.lDisp.level.slib;
         var hSprite: HSprite = new HSprite(atlas, "ukood_coffin_glow", 0, null);
         if (null != null) {
@@ -160,12 +158,14 @@ class AlucardCoffin extends Entity {
         this._level.scroller.addChildAt(this.glow, Const.DP_ROOM_MAIN);
         var tw2: Tweenie = this.tw;
         var var31: (Void -> Dynamic) = () -> this.glow.alpha;
+        var var32: (Void -> Float);
         if (var31 == null) {
             var32 = null;
         } else {
             var32 = () -> cast(var31(), Float);
         }
         var var33: ((Dynamic) -> Void) = (_setV) -> this.glow.alpha = cast(_setV, Float);
+        var var34: ((Float) -> Void);
         var34 = var33;
         var _tween: Tween = Tweenie.inlineL357(tw2, var32, var34, cast 0, 1.0, 700.0);
         _tween.onEnd = () -> this.disappear();

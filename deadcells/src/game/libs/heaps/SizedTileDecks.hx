@@ -8,11 +8,8 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 
 abstract SizedTileDecks(Array<SizedTileDeck>) from Array<SizedTileDeck> to Array<SizedTileDeck> {
     public static function fromGroup(slib: SpriteLib, k: String, px: Null<Float>, py: Null<Float>, rnd: ((Int) -> Int)): Array<SizedTileDeck> {
-        var group: LibGroup;
-        var fd: FrameData;
-        var key: Int;
-        var deck: SizedTileDeck;
         var map: haxe.ds.IntMap<SizedTileDeck> = new haxe.ds.IntMap<SizedTileDeck>();
+        var group: LibGroup;
         if (k == null) {
             group = slib.currentGroup;
         } else {
@@ -22,11 +19,14 @@ abstract SizedTileDecks(Array<SizedTileDeck>) from Array<SizedTileDeck> to Array
             return ([] : Array<SizedTileDeck>);
         }
         var framesLength: Int = group.frames.length;
+        var deck: SizedTileDeck;
         for (f in 0...framesLength) {
+            var fd: FrameData;
             fd = group.frames[f];
             if (fd == null) {
                 continue;
             }
+            var key: Int;
             key = fd.realWid << 16 | fd.realHei;
             deck = map.get(key);
             if (deck == null) {
@@ -48,11 +48,11 @@ abstract SizedTileDecks(Array<SizedTileDeck>) from Array<SizedTileDeck> to Array
         return decks;
     }
     public function getBestFit(wid: Int, hei: Int): { var hei: Int; var tile: h2d.Tile; var wid: Int; } {
-        var score: Int;
         var bestScore: Float = Math.POSITIVE_INFINITY;
         var bestDeck: SizedTileDeck = null;
         for (d in this) {
             if (wid >= d.wid && hei >= d.hei) {
+                var score: Int;
                 score = wid - d.wid + (hei - d.hei);
                 if (score < bestScore) {
                     bestScore = score;

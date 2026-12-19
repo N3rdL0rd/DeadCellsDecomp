@@ -165,7 +165,6 @@ class KingsFinger extends en.Mob {
     }
 
     public override function initSkills(): Void {
-        var var49: Null<Float>;
         super.initSkills();
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shieldCharge");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
@@ -289,6 +288,7 @@ class KingsFinger extends en.Mob {
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         var propsRange: Float = cast(inf1.props.range, Int);
         var propsRange2: Null<Int> = inf1.props.range;
+        var var49: Null<Float>;
         if (propsRange2 != null) {
             var49 = (cast(propsRange2, Int) : Float);
         } else {
@@ -530,10 +530,6 @@ class KingsFinger extends en.Mob {
     }
 
     public function stompHit(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, scx: Float, scy: Int): Void {
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var a: tool.atk.AttackData;
-        var var138: Int;
         if (inf.props.distance != null) {
             var var7: Float = scx - this.stompStart;
             1.0 - (var7 < 0.0 ? -var7 : var7) / cast(inf.props.distance, Float);
@@ -543,6 +539,7 @@ class KingsFinger extends en.Mob {
         var loaderTmp1 = hxd.Res.get_loader();
         audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/stomp_char3.wav", hxd.res.Sound) : hxd.res.Sound), scx * 24.0, scy * 24, null, null, null);
         this._level.viewport.shakeS(0.0, 0.3, 1.0);
+        var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
         } else {
@@ -550,15 +547,18 @@ class KingsFinger extends en.Mob {
             e = var74.opponentsIterator.reset(var74);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this) && !(e1.cy + e1.yr < scy - (cast(inf.props.height, Float) - 1.0)) && scy >= e1.cy) {
                 var var101: Float = (e1.cx + e1.xr) * 24.0 - scx * 24.0;
                 if ((var101 < 0.0 ? -var101 : var101) <= 48.0 && !e1.cd._hasSetF(1386217472, cast(inf.props.effectCD, Float) * e1.cd.baseFps, false)) {
+                    var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                     a.addTag(7);
                     a.addTag(9);
                     tool.atk.AttackUtils.hit(a, e1);
                     if (a.isSuccess()) {
+                        var var138: Int;
                         if (e1 == null) {
                             var138 = this.dir;
                         } else {
@@ -575,81 +575,28 @@ class KingsFinger extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var var9: LevelMap;
-        var var64: Int;
-        var var16: Bool;
-        var var17: SpotFlags;
-        var var69: Int;
-        var var14: LevelMap;
-        var var83: Int;
-        var var22: Bool;
-        var var88: SpotFlags;
-        var var92: Int;
-        var var98: LevelMap;
-        var var109: Int;
-        var var23: Bool;
-        var var114: SpotFlags;
-        var var118: Int;
-        var var124: LevelMap;
-        var var137: Int;
-        var var24: Bool;
-        var var142: SpotFlags;
-        var var146: Int;
-        var pf: Platform;
-        var cx2: Int;
-        var var156: Int;
-        var var26: Bool;
-        var cd2: tool.Cooldown;
-        var e: tool.Team.TeamIterator;
-        var var191: tool.Team;
-        var e1: Entity;
-        var dir2: Int;
-        var var200: Int;
-        var var223: Float;
-        var var227: Bool;
-        var a: tool.atk.AttackData;
-        var cd3: tool.Cooldown;
-        var var303: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var337: Int;
-        var cd4: tool.Cooldown;
-        var var357: Float;
-        var var435: Bool;
-        var var409: Bool;
-        var var455: LevelMap;
-        var stompLeft2: Int;
-        var stompY2: Int;
-        var var474: Bool;
-        var var476: LevelMap;
-        var stompLeft3: Int;
-        var var482: Int;
-        var var500: Bool;
-        var var516: LevelMap;
-        var stompRight2: Int;
-        var stompY3: Int;
-        var var537: Bool;
-        var var539: LevelMap;
-        var stompRight3: Int;
-        var var545: Int;
-        var var563: Bool;
         super.fixedUpdate();
+        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
         if (this.cd.fastCheck.exists(134217728) && !this.cd.fastCheck.exists(1845493760)) {
             inf = super.getOldSkillInfos("shieldCharge");
             super.removeAllAffects(15);
             if (this.delayedVolte == null) {
+                var var9: LevelMap;
                 if (this._level == null) {
                     var9 = null;
                 } else {
                     var9 = this._level.map;
                 }
+                var var64: Int;
                 var64 = this.cx + this.dir + this.cy * var9.wid;
+                var var16: Bool;
                 if (var64 >= var9.fastSpots.length) {
                     var16 = false;
                 } else {
+                    var var17: SpotFlags;
                     var17 = var9.fastSpots[var64];
                     if (var17 != null) {
+                        var var69: Int;
                         if (31 < 17) {
                             var69 = var17.high;
                         } else {
@@ -660,18 +607,23 @@ class KingsFinger extends en.Mob {
                         var16 = false;
                     }
                 }
+                var var22: Bool;
                 if (!var16) {
+                    var var14: LevelMap;
                     if (this._level == null) {
                         var14 = null;
                     } else {
                         var14 = this._level.map;
                     }
+                    var var83: Int;
                     var83 = this.cx + this.dir * 2 + this.cy * var14.wid;
                     if (var83 >= var14.fastSpots.length) {
                         var22 = false;
                     } else {
+                        var var88: SpotFlags;
                         var88 = var14.fastSpots[var83];
                         if (var88 != null) {
+                            var var92: Int;
                             if (31 < 17) {
                                 var92 = var88.high;
                             } else {
@@ -685,18 +637,23 @@ class KingsFinger extends en.Mob {
                 } else {
                     var22 = true;
                 }
+                var var23: Bool;
                 if (!var22) {
+                    var var98: LevelMap;
                     if (this._level == null) {
                         var98 = null;
                     } else {
                         var98 = this._level.map;
                     }
+                    var var109: Int;
                     var109 = this.cx + this.dir + (this.cy - 1) * var98.wid;
                     if (var109 >= var98.fastSpots.length) {
                         var23 = false;
                     } else {
+                        var var114: SpotFlags;
                         var114 = var98.fastSpots[var109];
                         if (var114 != null) {
+                            var var118: Int;
                             if (31 < 17) {
                                 var118 = var114.high;
                             } else {
@@ -710,18 +667,23 @@ class KingsFinger extends en.Mob {
                 } else {
                     var23 = true;
                 }
+                var var24: Bool;
                 if (!var23) {
+                    var var124: LevelMap;
                     if (this._level == null) {
                         var124 = null;
                     } else {
                         var124 = this._level.map;
                     }
+                    var var137: Int;
                     var137 = this.cx + this.dir * 2 + (this.cy - 1) * var124.wid;
                     if (var137 >= var124.fastSpots.length) {
                         var24 = false;
                     } else {
+                        var var142: SpotFlags;
                         var142 = var124.fastSpots[var137];
                         if (var142 != null) {
+                            var var146: Int;
                             if (31 < 17) {
                                 var146 = var142.high;
                             } else {
@@ -735,10 +697,14 @@ class KingsFinger extends en.Mob {
                 } else {
                     var24 = true;
                 }
+                var var26: Bool;
                 if (!var24) {
                     if (super.get_pf() != null) {
+                        var pf: Platform;
                         pf = super.get_pf();
+                        var cx2: Int;
                         cx2 = this.cx;
+                        var var156: Int;
                         if (this.dir == -1) {
                             var156 = cx2 - pf.left;
                         } else {
@@ -752,6 +718,7 @@ class KingsFinger extends en.Mob {
                     var26 = true;
                 }
                 if (var26) {
+                    var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     cd2._unsetK(134217728);
                     this.dx /= 2.0;
@@ -760,22 +727,29 @@ class KingsFinger extends en.Mob {
                 }
             }
             super.setAffectS(96, 0.1, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), null);
+            var e: tool.Team.TeamIterator;
             if (this._team == null) {
                 e = null;
             } else {
+                var var191: tool.Team;
                 var191 = this._team;
                 e = var191.opponentsIterator.reset(var191);
             }
             while (e.hasNext()) {
+                var e1: Entity;
                 e1 = e.next();
+                var var227: Bool;
                 if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
+                    var dir2: Int;
                     dir2 = this.dir;
+                    var var200: Int;
                     if (e1 == null) {
                         var200 = this.dir;
                     } else {
                         var200 = ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                     }
                     if (dir2 == var200) {
+                        var var223: Float;
                         var223 = (this.cx + this.xr) * 24.0 - (e1.cx + e1.xr) * 24.0;
                         var227 = (var223 < 0.0 ? -var223 : var223) <= 86.4;
                     } else {
@@ -786,6 +760,7 @@ class KingsFinger extends en.Mob {
                 }
                 if (var227 && e1.cy >= this.cy - 2 && this.cy + 1 >= e1.cy) {
                     if (!e1.cd._hasSetS(1887436800, cast(inf.props.effectCD, Float), false)) {
+                        var a: tool.atk.AttackData;
                         a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                         tool.atk.AttackUtils.hit(a, e1);
                         if (a.isSuccess()) {
@@ -796,8 +771,11 @@ class KingsFinger extends en.Mob {
                                 e1.bump(this.dir * 0.6, 0.3, null);
                                 super.cancelVelocities();
                                 super.bump(-this.dir * 0.3, 0.0, null);
+                                var cd3: tool.Cooldown;
                                 cd3 = this.cd;
+                                var var303: Float;
                                 var303 = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
+                                var get4: tool.Cooldown.CdInst;
                                 get4 = cd3.fastCheck.get(1845493760);
                                 if (get4 != null && var303 < get4.frames && false) {
                                     continue;
@@ -812,6 +790,7 @@ class KingsFinger extends en.Mob {
                                     if (get4 != null) {
                                         get4.frames = var303;
                                     } else {
+                                        var cdInst2: tool.Cooldown.CdInst;
                                         cdInst2 = new tool.Cooldown.CdInst(1845493760, var303);
                                         cd3.fastCheck.set(1845493760, cdInst2);
                                         cd3.cdList.push(cdInst2);
@@ -827,13 +806,16 @@ class KingsFinger extends en.Mob {
                 }
             }
             var aTarget2: Entity = this.aTarget;
+            var var337: Int;
             if (aTarget2 == null) {
                 var337 = this.dir;
             } else {
                 var337 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
             }
             if (var337 != this.dir) {
+                var cd4: tool.Cooldown;
                 cd4 = this.cd;
+                var var357: Float;
                 var357 = cast(inf.props.stayDuration, Float) * this.cd.baseFps;
                 if (!cd4.fastCheck.exists(2071986176)) {
                     cd4._setF(2071986176, var357, false);
@@ -848,11 +830,13 @@ class KingsFinger extends en.Mob {
             this.spr.get_anim().stopWithStateAnims();
         }
         inf = super.getOldSkillInfos("stomp");
+        var var435: Bool;
         if (this.stompLeft == -1.0 && this.stompRight == -1.0) {
             var435 = false;
         } else {
             var cd5: tool.Cooldown = this.cd;
             var var405: Float = cast(inf.props.tick, Float) * this.cd.baseFps;
+            var var409: Bool;
             if (cd5.fastCheck.exists(1384120320)) {
                 var409 = true;
             } else {
@@ -866,25 +850,33 @@ class KingsFinger extends en.Mob {
             this.stompHit(inf, this.stompRight, this.stompY);
             if (this.stompLeft != -1.0) {
                 this.stompLeft -= cast(inf.props.speed, Float);
+                var var474: Bool;
                 if (!(this.stompStart - cast(inf.props.distance, Float) >= this.stompLeft)) {
+                    var var455: LevelMap;
                     if (this._level == null) {
                         var455 = null;
                     } else {
                         var455 = this._level.map;
                     }
+                    var stompLeft2: Int;
                     stompLeft2 = Std.int(this.stompLeft);
+                    var stompY2: Int;
                     stompY2 = this.stompY;
                     var474 = stompLeft2 < 0 || stompLeft2 >= var455.wid || stompY2 < 0 || stompY2 >= var455.hei || var455.collisions[stompLeft2 + stompY2 * var455.wid] & 1 != 0;
                 } else {
                     var474 = true;
                 }
+                var var500: Bool;
                 if (!var474) {
+                    var var476: LevelMap;
                     if (this._level == null) {
                         var476 = null;
                     } else {
                         var476 = this._level.map;
                     }
+                    var stompLeft3: Int;
                     stompLeft3 = Std.int(this.stompLeft);
+                    var var482: Int;
                     var482 = this.stompY + 1;
                     var500 = !(stompLeft3 < 0 || stompLeft3 >= var476.wid || var482 < 0 || var482 >= var476.hei || var476.collisions[stompLeft3 + var482 * var476.wid] & 1 != 0);
                 } else {
@@ -896,25 +888,33 @@ class KingsFinger extends en.Mob {
             }
             if (this.stompRight != -1.0) {
                 this.stompRight += cast(inf.props.speed, Float);
+                var var537: Bool;
                 if (!(this.stompRight >= this.stompStart + cast(inf.props.distance, Float))) {
+                    var var516: LevelMap;
                     if (this._level == null) {
                         var516 = null;
                     } else {
                         var516 = this._level.map;
                     }
+                    var stompRight2: Int;
                     stompRight2 = Std.int(this.stompRight);
+                    var stompY3: Int;
                     stompY3 = this.stompY;
                     var537 = stompRight2 < 0 || stompRight2 >= var516.wid || stompY3 < 0 || stompY3 >= var516.hei || var516.collisions[stompRight2 + stompY3 * var516.wid] & 1 != 0;
                 } else {
                     var537 = true;
                 }
+                var var563: Bool;
                 if (!var537) {
+                    var var539: LevelMap;
                     if (this._level == null) {
                         var539 = null;
                     } else {
                         var539 = this._level.map;
                     }
+                    var stompRight3: Int;
                     stompRight3 = Std.int(this.stompRight);
+                    var var545: Int;
                     var545 = this.stompY + 1;
                     var563 = !(stompRight3 < 0 || stompRight3 >= var539.wid || var545 < 0 || var545 >= var539.hei || var539.collisions[stompRight3 + var545 * var539.wid] & 1 != 0);
                 } else {

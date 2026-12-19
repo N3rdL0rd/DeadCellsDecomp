@@ -96,11 +96,11 @@ class S_Fly extends en.Mob {
     }
 
     public function onFlee(r: Float): Void {
-        var var42: Float;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(559939584, (1.2 + Math.random() * 1.0000000000000002) * this.cd.baseFps, false);
         super.cancelVelocities();
         var aTarget2: Entity = this.aTarget;
+        var var42: Float;
         if (aTarget2 == null) {
             var42 = 0.0;
         } else {
@@ -117,84 +117,25 @@ class S_Fly extends en.Mob {
 
     public override function inDetectArea(e: Entity): Bool {
         var var3: Float;
-        var var62: Float;
-        var var68: Float;
-        var var81: Float;
-        var var12: Bool;
-        var var13: Null<Int>;
-        var var2: Entity;
-        var var20: Bool;
-        var var17: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var var163: LevelMap;
-        var var23: LevelMap;
-        var var38: Bool;
-        var var249: LevelMap;
-        var var251: Int;
-        var var254: Int;
-        var var41: Bool;
-        var var42: SpotFlags;
-        var var259: Int;
-        var var265: LevelMap;
-        var var36: LevelMap;
-        var var44: Bool;
-        var var356: LevelMap;
-        var var358: Int;
-        var var361: Int;
-        var var45: Bool;
-        var var366: SpotFlags;
-        var var370: Int;
-        var var375: Bool;
-        var var385: Int;
-        var var386: Int;
-        var var52: Int;
-        var var398: LevelMap;
-        var wid2: Int;
-        var var417: Bool;
-        var wid3: Int;
-        var var431: LevelMap;
-        var var58: Bool;
-        var var485: LevelMap;
-        var var487: Int;
-        var wid4: Int;
-        var var490: Int;
-        var var60: Bool;
-        var var495: SpotFlags;
-        var var499: Int;
-        var var505: Int;
-        var var511: Int;
-        var var514: LevelMap;
-        var wid5: Int;
-        var var536: Bool;
-        var wid6: Int;
-        var var550: LevelMap;
-        var var605: Bool;
-        var var607: LevelMap;
-        var var609: Int;
-        var wid7: Int;
-        var var612: Int;
-        var var615: Bool;
-        var var618: SpotFlags;
-        var var622: Int;
-        var var628: Int;
-        var var61: ((Int, Int) -> Bool);
-        var var640: Int;
-        var var642: Int;
-        var var667: Int;
-        var var677: Int;
         if (e == null) {
             var3 = 99999.0;
         } else {
+            var var62: Float;
             if (e == null) {
                 var62 = 99999.0;
             } else {
+                var var68: Float;
                 var68 = this.cx + this.xr - (e.cx + e.xr);
+                var var81: Float;
                 var81 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                 var62 = var68 * var68 + var81 * var81;
             }
             var3 = Math.sqrt(var62);
         }
+        var var12: Bool;
+        var var13: Null<Int>;
+        var var2: Entity;
+        var var20: Bool;
         if (var3 < (cast 15) * 0.6) {
             var12 = false;
             var13 = null;
@@ -202,12 +143,15 @@ class S_Fly extends en.Mob {
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var20 = false;
             } else {
+                var var17: LevelMap;
                 if (this._level == null) {
                     var17 = null;
                 } else {
                     var17 = this._level.map;
                 }
+                var eCx: Int;
                 eCx = e.cx;
+                var eCy: Int;
                 eCy = e.cy;
                 var20 = eCx < 0 || eCx >= var17.wid || eCy < 0 || eCy >= var17.hei || var17.collisions[eCx + eCy * var17.wid] & 1 != 0;
             }
@@ -229,11 +173,14 @@ class S_Fly extends en.Mob {
             var var30: Int = var138;
             var var31: Int = var147;
             var var32: Int = var160;
+            var var163: LevelMap;
             if (this._level == null) {
                 var163 = null;
             } else {
                 var163 = this._level.map;
             }
+            var var23: LevelMap;
+            var var38: Bool;
             if (var125 >= 0 && var125 < var163.wid && var138 >= 0 && var138 < var163.hei) {
                 if (var125 < 0 || var125 >= var163.wid || var138 < 0 || var138 >= var163.hei || var163.collisions[var125 + var138 * var163.wid] & 1 != 0 && var163.collisions[var125 + var138 * var163.wid] & 4 == 0) {
                     if (var12) {
@@ -285,19 +232,25 @@ class S_Fly extends en.Mob {
                     var38 = false;
                 }
             }
+            var var41: Bool;
             if (!var38) {
+                var var249: LevelMap;
                 if (this._level == null) {
                     var249 = null;
                 } else {
                     var249 = this._level.map;
                 }
+                var var251: Int;
                 var251 = cast(var13, Int);
+                var var254: Int;
                 var254 = var125 + var138 * var249.wid;
                 if (var254 >= var249.fastSpots.length) {
                     var41 = false;
                 } else {
+                    var var42: SpotFlags;
                     var42 = var249.fastSpots[var254];
                     if (var42 != null) {
+                        var var259: Int;
                         if (var251 > 31) {
                             var259 = var42.high;
                         } else {
@@ -311,12 +264,16 @@ class S_Fly extends en.Mob {
             } else {
                 var41 = true;
             }
+            var var375: Bool;
             if (var41) {
+                var var265: LevelMap;
                 if (this._level == null) {
                     var265 = null;
                 } else {
                     var265 = this._level.map;
                 }
+                var var36: LevelMap;
+                var var44: Bool;
                 if (var147 >= 0 && var147 < var265.wid && var160 >= 0 && var160 < var265.hei) {
                     if (var147 < 0 || var147 >= var265.wid || var160 < 0 || var160 >= var265.hei || var265.collisions[var147 + var160 * var265.wid] & 1 != 0 && var265.collisions[var147 + var160 * var265.wid] & 4 == 0) {
                         if (var12) {
@@ -368,19 +325,25 @@ class S_Fly extends en.Mob {
                         var44 = false;
                     }
                 }
+                var var45: Bool;
                 if (!var44) {
+                    var var356: LevelMap;
                     if (this._level == null) {
                         var356 = null;
                     } else {
                         var356 = this._level.map;
                     }
+                    var var358: Int;
                     var358 = cast(var13, Int);
+                    var var361: Int;
                     var361 = var147 + var160 * var356.wid;
                     if (var361 >= var356.fastSpots.length) {
                         var45 = false;
                     } else {
+                        var var366: SpotFlags;
                         var366 = var356.fastSpots[var361];
                         if (var366 != null) {
+                            var var370: Int;
                             if (var358 > 31) {
                                 var370 = var366.high;
                             } else {
@@ -413,9 +376,11 @@ class S_Fly extends en.Mob {
                 var32 = var147;
             }
             if (var31 < var161) {
+                var var385: Int;
                 var385 = var161;
                 var161 = var31;
                 var31 = var385;
+                var var386: Int;
                 var386 = var30;
                 var30 = var32;
                 var32 = var386;
@@ -428,21 +393,28 @@ class S_Fly extends en.Mob {
             var var50: Int = (var30 < var32 ? 1 : -1);
             var var395: Bool = true;
             if (var384) {
+                var var52: Int;
                 var52 = var31 + 1;
                 for (var396 in var161...var52) {
+                    var var398: LevelMap;
                     if (var2._level == null) {
                         var398 = null;
                     } else {
                         var398 = var2._level.map;
                     }
+                    var var431: LevelMap;
+                    var var58: Bool;
                     if (var49 >= 0 && var49 < var398.wid && var396 >= 0 && var396 < var398.hei) {
+                        var var417: Bool;
                         if (var49 >= 0 && var49 < var398.wid && var396 >= 0 && var396 < var398.hei) {
+                            var wid2: Int;
                             wid2 = var398.wid;
                             var417 = var398.collisions[var49 + var396 * var398.wid] & 1 != 0;
                         } else {
                             var417 = true;
                         }
                         if (var417) {
+                            var wid3: Int;
                             wid3 = var398.wid;
                             if (var398.collisions[var49 + var396 * var398.wid] & 4 == 0) {
                                 if (var12) {
@@ -497,20 +469,27 @@ class S_Fly extends en.Mob {
                             var58 = false;
                         }
                     }
+                    var var60: Bool;
                     if (!var58) {
+                        var var485: LevelMap;
                         if (var2._level == null) {
                             var485 = null;
                         } else {
                             var485 = var2._level.map;
                         }
+                        var var487: Int;
                         var487 = cast(var13, Int);
+                        var wid4: Int;
                         wid4 = var485.wid;
+                        var var490: Int;
                         var490 = var49 + var396 * var485.wid;
                         if (var490 >= var485.fastSpots.length) {
                             var60 = false;
                         } else {
+                            var var495: SpotFlags;
                             var495 = var485.fastSpots[var490];
                             if (var495 != null) {
+                                var var499: Int;
                                 if (var487 > 31) {
                                     var499 = var495.high;
                                 } else {
@@ -528,6 +507,7 @@ class S_Fly extends en.Mob {
                         var395 = false;
                         break;
                     }
+                    var var505: Int;
                     var505 = var394 - var390;
                     var394 = var505;
                     if (var505 < 0) {
@@ -536,21 +516,28 @@ class S_Fly extends en.Mob {
                     }
                 }
             } else {
+                var var511: Int;
                 var511 = var31 + 1;
                 for (var512 in var161...var511) {
+                    var var514: LevelMap;
                     if (var2._level == null) {
                         var514 = null;
                     } else {
                         var514 = var2._level.map;
                     }
+                    var var550: LevelMap;
+                    var var605: Bool;
                     if (var512 >= 0 && var512 < var514.wid && var49 >= 0 && var49 < var514.hei) {
+                        var var536: Bool;
                         if (var512 >= 0 && var512 < var514.wid && var49 >= 0 && var49 < var514.hei) {
+                            var wid5: Int;
                             wid5 = var514.wid;
                             var536 = var514.collisions[var512 + var49 * var514.wid] & 1 != 0;
                         } else {
                             var536 = true;
                         }
                         if (var536) {
+                            var wid6: Int;
                             wid6 = var514.wid;
                             if (var514.collisions[var512 + var49 * var514.wid] & 4 == 0) {
                                 if (var12) {
@@ -605,20 +592,27 @@ class S_Fly extends en.Mob {
                             var605 = false;
                         }
                     }
+                    var var615: Bool;
                     if (!var605) {
+                        var var607: LevelMap;
                         if (var2._level == null) {
                             var607 = null;
                         } else {
                             var607 = var2._level.map;
                         }
+                        var var609: Int;
                         var609 = cast(var13, Int);
+                        var wid7: Int;
                         wid7 = var607.wid;
+                        var var612: Int;
                         var612 = var512 + var49 * var607.wid;
                         if (var612 >= var607.fastSpots.length) {
                             var615 = false;
                         } else {
+                            var var618: SpotFlags;
                             var618 = var607.fastSpots[var612];
                             if (var618 != null) {
+                                var var622: Int;
                                 if (var609 > 31) {
                                     var622 = var618.high;
                                 } else {
@@ -636,6 +630,7 @@ class S_Fly extends en.Mob {
                         var395 = false;
                         break;
                     }
+                    var var628: Int;
                     var628 = var394 - var390;
                     var394 = var628;
                     if (var628 < 0) {
@@ -650,11 +645,14 @@ class S_Fly extends en.Mob {
         var var633: Int = var138;
         var var634: Int = var147;
         var var635: Int = var160;
+        var var61: ((Int, Int) -> Bool);
         if (var12) {
             var61 = this.isPositionEmptyWithoutOneWay;
         } else {
             var61 = this.isPositionEmpty;
         }
+        var var640: Int;
+        var var642: Int;
         if (var61(var125, var138) && var61(var147, var160)) {
             var var639: Int = var160 - var138;
             var640 = var147 - var125;
@@ -692,6 +690,7 @@ class S_Fly extends en.Mob {
                     var660 = false;
                     break;
                 }
+                var var667: Int;
                 var667 = var657 - var653;
                 var657 = var667;
                 if (var667 < 0) {
@@ -706,6 +705,7 @@ class S_Fly extends en.Mob {
                     var660 = false;
                     break;
                 }
+                var var677: Int;
                 var677 = var657 - var653;
                 var657 = var677;
                 if (var677 < 0) {
@@ -799,42 +799,32 @@ class S_Fly extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var cd2: tool.Cooldown;
-        var aTarget4: Entity;
-        var aTarget2: Entity;
-        var aTarget5: Entity;
-        var var99: Float;
-        var a: Float;
-        var d: Float;
-        var moveSpeedMul: Float;
-        var move2: tool.AutoMove;
-        var aTarget6: Entity;
-        var var166: Float;
-        var aTarget3: Entity;
-        var cd3: tool.Cooldown;
-        var cd4: tool.Cooldown;
-        var wander2: tool.FPoint;
-        var var254: Float;
-        var var259: Float;
         if (super.hasSkillCharging()) {
             this.dx *= 0.3;
             this.dy *= 0.3;
             return;
         }
+        var a: Float;
+        var d: Float;
         if (this.aTarget != null) {
             if (!this.cd.fastCheck.exists(559939584) && super.lookAtDelayed(this.aTarget)) {
                 if (!this.cd.fastCheck.exists(650117120)) {
+                    var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     cd2._setF(650117120, (2.0 + Math.random()) * this.cd.baseFps, false);
                     this.side = Std.random(2) * 2 - 1;
                 }
                 super.get_mvFly().speed = super.getMoveSpeedMul();
+                var aTarget4: Entity;
                 aTarget4 = this.aTarget;
+                var aTarget2: Entity;
                 aTarget2 = this.aTarget;
                 this.move.gotoPixel((aTarget4.cx + aTarget4.xr) * 24.0 + this.side * 25, (aTarget2.cy + aTarget2.yr) * 24.0 - (20.0 + Math.random() * 10.0));
             }
             if (this.cd.fastCheck.exists(559939584)) {
+                var aTarget5: Entity;
                 aTarget5 = this.aTarget;
+                var var99: Float;
                 if (aTarget5 == null) {
                     var99 = 0.0;
                 } else {
@@ -842,27 +832,37 @@ class S_Fly extends en.Mob {
                 }
                 a = 3.14 + var99 + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
                 d = (4.0 + Math.random() * 3.0) * 24.0;
+                var moveSpeedMul: Float;
                 moveSpeedMul = super.getMoveSpeedMul();
                 super.get_mvFly().speed = 0.7 * moveSpeedMul;
+                var move2: tool.AutoMove;
                 move2 = this.move;
+                var aTarget6: Entity;
                 aTarget6 = this.aTarget;
+                var var166: Float;
                 var166 = (aTarget6.cx + aTarget6.xr) * 24.0 + Math.cos(a) * d;
+                var aTarget3: Entity;
                 aTarget3 = this.aTarget;
                 move2.gotoPixel(var166, (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5 + Math.sin(a) * d);
             }
         } else {
             if (this.attach == null) {
                 this.attach = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 cd3._unsetK(645922816);
             }
             if (!this.cd.fastCheck.exists(645922816)) {
+                var cd4: tool.Cooldown;
                 cd4 = this.cd;
                 cd4._setF(645922816, (1.5 + Math.random() * 1.5) * this.cd.baseFps, false);
                 a = Math.random() * 6.28;
                 d = 2.0 + Math.random() * 18.0;
+                var wander2: tool.FPoint;
                 wander2 = this.wander;
+                var var254: Float;
                 var254 = this.attach.x + Math.cos(a) * d;
+                var var259: Float;
                 var259 = this.attach.y + Math.sin(a) * d;
                 wander2.x = var254;
                 wander2.y = var259;
@@ -877,26 +877,18 @@ class S_Fly extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var13: Float;
-        var var30: Float;
-        var var43: Float;
-        var var20: Bool;
-        var d: Float;
-        var var54: Float;
-        var var64: Float;
-        var var70: Float;
-        var var80: Float;
-        var r: Int;
-        var a: Float;
-        var base: Float;
         super.fixedUpdate();
         var flyRadius: Int = 24;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 59993) : Array<en.mob.S_Fly>)) {
+            var var20: Bool;
             if (e != this && !e.destroyed) {
+                var var13: Float;
                 if (e == null) {
                     var13 = 99999.0;
                 } else {
+                    var var30: Float;
                     var30 = this.cx + this.xr - (e.cx + e.xr);
+                    var var43: Float;
                     var43 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     var13 = var30 * var30 + var43 * var43;
                 }
@@ -905,18 +897,26 @@ class S_Fly extends en.Mob {
                 var20 = false;
             }
             if (var20) {
+                var d: Float;
                 if (e == null) {
                     d = 99999.0;
                 } else {
+                    var var54: Float;
                     var54 = (this.cx + this.xr) * 24.0;
+                    var var64: Float;
                     var64 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var var70: Float;
                     var70 = (e.cx + e.xr) * 24.0;
+                    var var80: Float;
                     var80 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     d = (var54 - var70) * (var54 - var70) + (var64 - var80) * (var64 - var80);
                 }
+                var r: Int;
                 r = flyRadius * 2;
                 if (r * r >= d) {
+                    var a: Float;
                     a = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                    var base: Float;
                     base = 0.04 * (r - Math.sqrt(d)) / 24.0;
                     this.dx -= Math.cos(a) * base * 0.5;
                     e.dx += Math.cos(a) * base * 0.5;

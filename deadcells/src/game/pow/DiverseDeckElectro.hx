@@ -75,10 +75,6 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
     }
 
     public function initBalls(): Void {
-        var ddLightningBalls2: Array<en.DiverseDeckLightningBall>;
-        var var48: pr.Level;
-        var ownerCx: Int;
-        var ownerCy: Int;
         var var24;
         var item3: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -96,9 +92,13 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
         this.ddLightningBalls = ([] : Array<en.DiverseDeckLightningBall>);
         var endLightningCount2: Int = this.endLightningCount;
         for (i in 0...endLightningCount2) {
+            var ddLightningBalls2: Array<en.DiverseDeckLightningBall>;
             ddLightningBalls2 = cast this.ddLightningBalls;
+            var var48: pr.Level;
             var48 = this.owner._level;
+            var ownerCx: Int;
             ownerCx = this.owner.cx;
+            var ownerCy: Int;
             ownerCy = this.owner.cy;
             if (this.item == null) {
                 var24 = null;
@@ -456,13 +456,10 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
     }
 
     public function onSkillActivated(k: String, id: Int): Void {
-        var var12: Int;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var19: String;
         var var25: Bool;
         if ((cast this.owner : en.Hero).inventory.getActiveOn(id) != this.item) {
             var endLightningCount2: Int = this.endLightningCount;
+            var var12: Int;
             if (this.item.hasAffix("Legendary")) {
                 var12 = this.legMaxOrbs;
             } else {
@@ -472,8 +469,11 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
                 } else {
                     var item3: tool.InventItem = this.item;
                     if (item3._itemData == null) {
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                         dataItem = Data.item;
+                        var kind2: tool.InventItemKind;
                         kind2 = item3.kind;
+                        var var19: String;
                         switch (kind2) {
                             case Weapon(enumParam53):
                                 var19 = enumParam53;

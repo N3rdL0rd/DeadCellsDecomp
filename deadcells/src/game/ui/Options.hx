@@ -272,10 +272,9 @@ class Options extends OptionsBase {
     }
 
     public function showGamepadRebind(): Void {
-        var var45: Int;
-        var var57: Int;
         super.createScroller(0.75);
         var scrollerFlow2: h2d.Flow = this.scrollerFlow;
+        var var45: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -284,6 +283,7 @@ class Options extends OptionsBase {
         scrollerFlow2.set_paddingLeft(Std.int(var45 * 0.1) + Std.int(this.get_pixelScale() * 40.0));
         var scrollerFlow3: h2d.Flow = this.scrollerFlow;
         var scrollerFlow4: h2d.Flow = this.scrollerFlow;
+        var var57: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var57 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -341,10 +341,9 @@ class Options extends OptionsBase {
     }
 
     public function showKeyboardRebind(): Void {
-        var var30: Int;
-        var var42: Int;
         super.createScroller(0.75);
         var scrollerFlow2: h2d.Flow = this.scrollerFlow;
+        var var30: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var30 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -353,6 +352,7 @@ class Options extends OptionsBase {
         scrollerFlow2.set_paddingLeft(Std.int(var30 * 0.1) + Std.int(this.get_pixelScale() * 40.0));
         var scrollerFlow3: h2d.Flow = this.scrollerFlow;
         var scrollerFlow4: h2d.Flow = this.scrollerFlow;
+        var var42: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var42 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -494,11 +494,6 @@ class Options extends OptionsBase {
     }
 
     public function showVideo(): Void {
-        var f: String;
-        var var189: Int;
-        var var47: ((Float) -> Void);
-        var var376: ((Float) -> Void);
-        var var396: ((Float) -> Void);
         super.createScroller(0.0);
         this.title.set_text(GetText.inlineL113(Lang.t, "VIDÉO", null));
         super.addRadioWidget(GetText.inlineL113(Lang.t, "Plein écran", null), null, () -> Main.ME.options.displayMode = 1, Main.ME.options.displayMode == 1, this.scrollerFlow);
@@ -549,8 +544,10 @@ class Options extends OptionsBase {
         var available_fonts: Array<String> = ([] : Array<String>);
         available_fonts = cast Lang.getCompatibleFonts(Lang.getCurrentCharset()).copy();
         var i: Int = 0;
+        var f: String;
         while (i < available_fonts.length) {
             f = available_fonts[i];
+            var var189: Int;
             var189 = -1;
             var var190: Int = -1;
             for (var192 in Lang.CUSTOM_FONTS) {
@@ -619,14 +616,17 @@ class Options extends OptionsBase {
         super.addToggleWidget(GetText.inlineL113(Lang.t, "Place le sac à dos à côté des armes", null), null, this.toggleBackpackNextToWeapon, Main.ME.options.backpackNextToWeapon, this.scrollerFlow);
         var var360: String = GetText.inlineL113(Lang.t, "Pourcentage de transparence de l'icone backpack", null);
         var backpackAlphaChanged2: ((Float) -> Float) = this.backpackAlphaChanged;
+        var var47: ((Float) -> Void);
         var47 = backpackAlphaChanged2;
         super.addSliderWidget(var360, var47, Main.ME.options.backpackAlpha, 0.1, this.scrollerFlow, true, false, 0.0, 1.0, null);
         var var374: String = GetText.inlineL113(Lang.t, "U29_HUD_ALPHA_NAME", null);
         var hudAlphaChanged2: ((Float) -> Float) = this.hudAlphaChanged;
+        var var376: ((Float) -> Void);
         var376 = hudAlphaChanged2;
         super.addSliderWidget(var374, var376, Main.ME.options.hudAlpha, 0.1, this.scrollerFlow, true, false, 0.0, 1.0, null);
         var var394: String = GetText.inlineL113(Lang.t, "U29_HUD_SIZE_NAME", null);
         var hudSizeChanged2: ((Float) -> Float) = this.hudSizeChanged;
+        var var396: ((Float) -> Void);
         var396 = hudSizeChanged2;
         super.addSliderWidget(var394, var396, Main.ME.options.hudSize, 0.1, this.scrollerFlow, true, false, 0.5, 1.5, null);
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_VIDEO_SEPARATOR_HUD_ELEMENTS", null), this.scrollerFlow);
@@ -682,7 +682,6 @@ class Options extends OptionsBase {
     }
 
     public function showAccessibility(): Void {
-        var var142: Int;
         super.createScroller(0.0);
         this.title.set_text(GetText.inlineL113(Lang.t, "U29_ACCESSIBILITY_NAME", null));
         super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer les Flash Lumineux", null), GetText.inlineL113(Lang.t, "U29_ENABLE_BRIGHT_FLASHES_DESC", null), __anon_37197, Main.ME.options.lightFlashes, this.scrollerFlow);
@@ -698,6 +697,7 @@ class Options extends OptionsBase {
                 throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
             }
             var var139: Float = cast(v02, Float) * 0.01;
+            var var142: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                 var142 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -853,10 +853,10 @@ class Options extends OptionsBase {
     }
 
     public function particleLimiterChanged(value: Float): Void {
-        var passBlockValues: Array<Int>;
         Main.ME.options.particleLimiterValue = value;
         var pct: Float = value * 100.0;
         var var8: Int = Std.int(pct);
+        var passBlockValues: Array<Int>;
         switch (var8) {
             case 0:
                 var var23: hl.Bytes = new hl.Bytes(8);
@@ -924,7 +924,6 @@ class Options extends OptionsBase {
     }
 
     public function showSound(): Void {
-        var var189: Int;
         super.createScroller(0.0);
         Audio.ME.fadeModalEffect(0.0);
         this.title.set_text(GetText.inlineL113(Lang.t, "SONS", null));
@@ -948,6 +947,7 @@ class Options extends OptionsBase {
                 throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
             }
             var var186: Float = cast(v02, Float) * 0.01;
+            var var189: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                 var189 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -1181,20 +1181,11 @@ class Options extends OptionsBase {
     }
 
     public function showMods(): Void {
-        var var64: Int;
-        var index: Int;
-        var var35: Dynamic;
-        var int642: Dynamic;
-        var var39: Bool;
-        var enable: Bool;
-        var untranslated2: String;
-        var var100: String;
-        var var40: (Void -> Bool);
-        var tw: OptionWidget;
         var localBG: h2d.Graphics = super.createScroller(1.0);
         var modStates: Array<tool.mod.ModManager.ModState> = cast tool.mod.ModManager.instance.getMods();
         this.title.set_text(GetText.inlineL113(Lang.t, "MODS", null));
         var text: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Les nouveaux abonnement de mod peuvent mettre un peu de temps à s'afficher ici.", null), Text.COLORS.get("ST"), true, this.mainFlow);
+        var var64: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var64 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -1204,10 +1195,14 @@ class Options extends OptionsBase {
         text.set_textAlign(h2d.Align.Center);
         super.addRadioWidget(GetText.inlineL113(Lang.t, "Aucun", null), null, () -> this.activatedMods = ([] : Array<haxe.Int64>), this.activatedMods.length == 0, this.scrollerFlow);
         for (modState in modStates) {
+            var index: Int;
             index = 0;
+            var var39: Bool;
             while (true) {
                 if (index < this.activatedMods.length) {
+                    var var35: Dynamic;
                     var35 = this.activatedMods[index];
+                    var int642: Dynamic;
                     int642 = (modState.item.id : UID).getInt64();
                     var39 = var35.high != int642.high;
                     if (!var39) {
@@ -1223,8 +1218,11 @@ class Options extends OptionsBase {
                 }
                 index++;
             }
+            var enable: Bool;
             enable = index < this.activatedMods.length;
+            var untranslated2: String;
             untranslated2 = Lang.t.untranslated(modState.name);
+            var var100: String;
             if (!enable && !modState.isCompatibleWith(cast this.activatedMods)) {
                 var100 = GetText.inlineL113(Lang.t, "Ce mod n'est pas compatible avec ceux déjà activés", null);
             } else {
@@ -1234,6 +1232,7 @@ class Options extends OptionsBase {
                     var100 = null;
                 }
             }
+            var var40: (Void -> Bool);
             var40 = () -> {
         var activatedMods2: Array<Dynamic>;
         var var8: Dynamic;
@@ -1270,6 +1269,7 @@ class Options extends OptionsBase {
         return false;
     };
             var39 = enable;
+            var tw: OptionWidget;
             tw = super.addToggleWidget(untranslated2, var100, var40, enable, this.scrollerFlow);
             if (!this.cd.fastCheck.exists(306184192) && modState.activated) {
                 this.curWidgetId = this.widgets.indexOf(tw, null);
@@ -1282,9 +1282,6 @@ class Options extends OptionsBase {
     }
 
     public function showCredits(): Void {
-        var var150: Int;
-        var var163: Int;
-        var var785: Int;
         this.title.set_text(GetText.inlineL113(Lang.t, "CREDITS", null));
         var mainFlow2: h2d.Flow = this.mainFlow;
         var bg2: BG = this.bg;
@@ -1294,6 +1291,7 @@ class Options extends OptionsBase {
             throw "Castle - GUI : there is no float value for " + var146;
         }
         var process2: Process = bg2.process;
+        var var150: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var150 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -1304,6 +1302,7 @@ class Options extends OptionsBase {
         mainFlow2.posChanged = true;
         mainFlow2.y = var155;
         this.mainFlow.set_verticalSpacing(0);
+        var var163: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var163 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -1474,6 +1473,7 @@ class Options extends OptionsBase {
         this.mainFlow.addSpacing(Std.int(this.get_pixelScale() * 5.0));
         f = new h2d.Flow(this.mainFlow);
         f.set_paddingLeft(Std.int(this.get_pixelScale() * 20.0));
+        var var785: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var785 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -1618,7 +1618,6 @@ class Options extends OptionsBase {
     }
 
     public function addForbiddenAlertText(text: String, color: Int = 11184810): Void {
-        var var37: Int;
         var text2: Text = new Text(null, true, null);
         text2.set_text(text);
         text2.set_textColor(11184810);
@@ -1628,6 +1627,7 @@ class Options extends OptionsBase {
             throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
         }
         var var34: Float = cast(v02, Float) * 0.01;
+        var var37: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var37 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -1654,30 +1654,12 @@ class Options extends OptionsBase {
     }
 
     public function showStream(): Void {
-        var var86: Int;
-        var mainFlow4: h2d.Flow;
-        var mainFlow5: h2d.Flow;
-        var var108: Int;
-        var d: { var nick: String; var service: String; var serviceName: String; var url: String; };
-        var warningText: Text;
-        var v02: Null<Float>;
-        var var139: Float;
-        var var144: Int;
-        var var147: Float;
-        var var150: Int;
-        var toggleTwitch: (Void -> Bool);
-        var subText: String;
-        var localBG: h2d.Graphics;
-        var tw: OptionWidget;
-        var var236: Int;
-        var var57: Int;
-        var sw: OptionWidget;
-        var var67: Int;
         this.title.set_text(GetText.inlineL113(Lang.t, "Intégration streaming", null).toUpperCase());
         if (this.streamStatus == null) {
             this.mainFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
             var mainFlow3: h2d.Flow = this.mainFlow;
             var mainFlow2: h2d.Flow = this.mainFlow;
+            var var86: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                 var86 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -1690,6 +1672,17 @@ class Options extends OptionsBase {
             }
         } else {
             var streamStatus2: tool.Result = this.streamStatus;
+            var mainFlow4: h2d.Flow;
+            var mainFlow5: h2d.Flow;
+            var var108: Int;
+            var d: { var nick: String; var service: String; var serviceName: String; var url: String; };
+            var warningText: Text;
+            var v02: Null<Float>;
+            var var139: Float;
+            var var144: Int;
+            var var147: Float;
+            var var150: Int;
+            var toggleTwitch: (Void -> Bool);
             switch (streamStatus2) {
                 case Error(e):
                     this.mainFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
@@ -1733,6 +1726,7 @@ class Options extends OptionsBase {
     };
                     super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer l'intégration streaming", null), null, toggleTwitch, Main.ME.options.useTwitch, null).needResize = true;
                     if (Main.ME.options.useTwitch) {
+                        var subText: String;
                         if (d.nick == null) {
                             subText = GetText.inlineL113(Lang.t, "Aucun compte actuellement associé", null);
                         } else {
@@ -1746,17 +1740,23 @@ class Options extends OptionsBase {
     }, 0, null);
                         }
                         if (this.streamStatus != null && d.nick != null) {
+                            var localBG: h2d.Graphics;
                             localBG = super.createScroller(3.5);
                             super.addToggleWidget(GetText.inlineL113(Lang.t, "Utiliser le nouveau système de vote", null), GetText.inlineL113(Lang.t, "Les votes passeront par le widget plutôt que par le tchat. Nécessite que vous activiez l'extension \"Dead Cells\" sur votre chaine Twitch.", null), __anon_37289, Main.ME.options.twitchNewVoteSystem, this.scrollerFlow).needResize = true;
                             super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer le Poulet", null), GetText.inlineL113(Lang.t, "Un spectateur sera tiré au sort parmis ceux s'étant proposé et sera garant de votre potion !", null), __anon_37290, Main.ME.options.twitchChicken, this.scrollerFlow).needResize = true;
+                            var tw: OptionWidget;
                             tw = super.addToggleWidget(GetText.inlineL113(Lang.t, "Autoriser le Poulet à vous soigner en dehors de vos demandes.", null), GetText.inlineL113(Lang.t, "Celui devra attendre votre demande si désactivé.", null), __anon_37291, Main.ME.options.twitchFreeChicken, this.scrollerFlow);
+                            var var236: Int;
                             var236 = Std.int(this.get_pixelScale() * 25.0);
                             this.scrollerFlow.getProperties(tw).paddingLeft = var236;
                             tw = super.addToggleWidget(GetText.inlineL113(Lang.t, "Autoriser le Poulet à parler.", null), GetText.inlineL113(Lang.t, "Le spectateur qui contrôle le Poulet pourra le faire parler.", null), __anon_37292, Main.ME.options.twitchChickenSpeak, this.scrollerFlow);
+                            var var57: Int;
                             var57 = Std.int(this.get_pixelScale() * 25.0);
                             this.scrollerFlow.getProperties(tw).paddingLeft = var57;
                             if (pr.Game.ME != null && !pr.Game.ME.destroyed && en.tpet.CaptainChicken.getCurrent() != null) {
+                                var sw: OptionWidget;
                                 sw = super.addSimpleWidget(GetText.inlineL113(Lang.t, "Bannir le Poulet actuel", null), null, __anon_37293, 0, this.scrollerFlow);
+                                var var67: Int;
                                 var67 = Std.int(this.get_pixelScale() * 25.0);
                                 this.scrollerFlow.getProperties(sw).paddingLeft = var67;
                             }
@@ -1812,7 +1812,6 @@ class Options extends OptionsBase {
     }
 
     public function refreshStreamStatus(): Void {
-        var var43: CdInst;
         this.autoRefreshStreamStatus = true;
         var cd2: Cooldown = this.cd;
         var var23: Float = 5.0 * this.cd.baseFps;
@@ -1846,6 +1845,7 @@ class Options extends OptionsBase {
                         tool.ServerApi.getStreamStatus(this.onStreamStatus);
                     }
                 } else {
+                    var var43: CdInst;
                     var43 = cd2._getCdObject(310378496);
                     if (var43 == null) {
                         throw 'cannot bind onComplete(${310378496}): cooldown ${310378496} isn\'t running';
@@ -1897,64 +1897,31 @@ class Options extends OptionsBase {
     }
 
     public override function update(): Void {
-        var outerHeight: Int;
-        var controller2: tool.Controller.ControllerAccess;
-        var parent2: tool.Controller;
-        var var77: Int;
-        var var85: Bool;
-        var var89: Int;
-        var var24: Bool;
-        var var101: Int;
-        var var26: Bool;
-        var var111: Bool;
-        var var131: Bool;
-        var creditsFlow2: h2d.Flow;
-        var var138: Float;
-        var var144: Float;
-        var var31: Float;
-        var controller3: tool.Controller.ControllerAccess;
-        var parent3: tool.Controller;
-        var var186: Int;
-        var var196: Bool;
-        var var200: Int;
-        var var209: Bool;
-        var var213: Int;
-        var var34: Bool;
-        var var223: Bool;
-        var var243: Bool;
-        var creditsFlow3: h2d.Flow;
-        var var254: Float;
-        var sliderScroller2: HSprite;
-        var boxScrollerY: Float;
-        var boxScroller2: UIBox;
-        var var270: Float;
-        var var278: Float;
-        var parent4: tool.Controller;
-        var var324: Int;
-        var var334: Bool;
-        var var338: Int;
-        var var348: Bool;
-        var var352: Int;
-        var var362: Bool;
-        var var363: Bool;
-        var titleScreen: TitleScreen;
-        var curSection2: OptionsSection;
         super.update();
         if (!this.cd.fastCheck.exists(285212672)) {
             if (this.curSection == OptionsSection.S_Credits && this.creditsFlow != null && this.cbmpScroller != null) {
+                var outerHeight: Int;
                 outerHeight = this.creditsFlow.get_outerHeight();
                 if (this.cbmpScroller.height < outerHeight) {
+                    var controller2: tool.Controller.ControllerAccess;
                     controller2 = this.controller;
+                    var var131: Bool;
                     if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
+                        var parent2: tool.Controller;
                         parent2 = controller2.parent;
+                        var var111: Bool;
                         if (!parent2.padIsDown(parent2.get_bindings().padA[12]) && !parent2.padIsDown(parent2.get_bindings().padB[12]) && !parent2.padIsDown(parent2.get_bindings().padC[12])) {
+                            var var77: Int;
                             var77 = parent2.get_bindings().primary[12];
+                            var var85: Bool;
                             if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var77 >= 0) {
                                 var85 = hxd.Key.isDown(var77);
                             } else {
                                 var85 = false;
                             }
+                            var var24: Bool;
                             if (!var85) {
+                                var var89: Int;
                                 var89 = parent2.get_bindings().secondary[12];
                                 if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var89 >= 0) {
                                     var24 = hxd.Key.isDown(var89);
@@ -1965,7 +1932,9 @@ class Options extends OptionsBase {
                                 var24 = true;
                             }
                             if (!var24) {
+                                var var101: Int;
                                 var101 = parent2.get_bindings().third[12];
+                                var var26: Bool;
                                 if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var101 >= 0) {
                                     var26 = hxd.Key.isDown(var101);
                                 } else {
@@ -1983,10 +1952,14 @@ class Options extends OptionsBase {
                         var131 = false;
                     }
                     if (var131) {
+                        var creditsFlow2: h2d.Flow;
                         creditsFlow2 = this.creditsFlow;
+                        var var138: Float;
                         var138 = this.creditsFlow.y - Std.int(this.get_pixelScale() * 2.0);
+                        var var144: Float;
                         var144 = this.cbmpScroller.height - this.creditsFlow.get_outerHeight();
                         creditsFlow2.posChanged = true;
+                        var var31: Float;
                         if (var138 < var144) {
                             var31 = var144;
                         } else {
@@ -1994,17 +1967,25 @@ class Options extends OptionsBase {
                         }
                         creditsFlow2.y = var31;
                     }
+                    var controller3: tool.Controller.ControllerAccess;
                     controller3 = this.controller;
+                    var var243: Bool;
                     if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
+                        var parent3: tool.Controller;
                         parent3 = controller3.parent;
+                        var var223: Bool;
                         if (!parent3.padIsDown(parent3.get_bindings().padA[10]) && !parent3.padIsDown(parent3.get_bindings().padB[10]) && !parent3.padIsDown(parent3.get_bindings().padC[10])) {
+                            var var186: Int;
                             var186 = parent3.get_bindings().primary[10];
+                            var var196: Bool;
                             if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var186 >= 0) {
                                 var196 = hxd.Key.isDown(var186);
                             } else {
                                 var196 = false;
                             }
+                            var var209: Bool;
                             if (!var196) {
+                                var var200: Int;
                                 var200 = parent3.get_bindings().secondary[10];
                                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var200 >= 0) {
                                     var209 = hxd.Key.isDown(var200);
@@ -2015,7 +1996,9 @@ class Options extends OptionsBase {
                                 var209 = true;
                             }
                             if (!var209) {
+                                var var213: Int;
                                 var213 = parent3.get_bindings().third[10];
+                                var var34: Bool;
                                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var213 >= 0) {
                                     var34 = hxd.Key.isDown(var213);
                                 } else {
@@ -2033,31 +2016,44 @@ class Options extends OptionsBase {
                         var243 = false;
                     }
                     if (var243) {
+                        var creditsFlow3: h2d.Flow;
                         creditsFlow3 = this.creditsFlow;
+                        var var254: Float;
                         var254 = this.creditsFlow.y + Std.int(this.get_pixelScale() * 2.0);
                         creditsFlow3.posChanged = true;
                         creditsFlow3.y = (var254 > 0.0 ? 0.0 : var254);
                     }
+                    var sliderScroller2: HSprite;
                     sliderScroller2 = this.sliderScroller;
+                    var boxScrollerY: Float;
                     boxScrollerY = this.boxScroller.y;
+                    var boxScroller2: UIBox;
                     boxScroller2 = this.boxScroller;
+                    var var270: Float;
                     var270 = boxScroller2.hei + Std.int(boxScroller2.padV * boxScroller2.get_pixelScale()) * 2;
+                    var var278: Float;
                     var278 = this.creditsFlow.y / (this.creditsFlow.get_outerHeight() - this.cbmpScroller.height);
                     sliderScroller2.posChanged = true;
                     sliderScroller2.y = boxScrollerY + var270 * -var278;
                 }
             }
             var controller4: tool.Controller.ControllerAccess = this.controller;
+            var var363: Bool;
             if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
+                var parent4: tool.Controller;
                 parent4 = controller4.parent;
                 if (!parent4.padIsPressed(parent4.get_bindings().padA[9]) && !parent4.padIsPressed(parent4.get_bindings().padB[9]) && !parent4.padIsPressed(parent4.get_bindings().padC[9])) {
+                    var var324: Int;
                     var324 = parent4.get_bindings().primary[9];
+                    var var334: Bool;
                     if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var324 >= 0) {
                         var334 = hxd.Key.isPressed(var324);
                     } else {
                         var334 = false;
                     }
+                    var var348: Bool;
                     if (!var334) {
+                        var var338: Int;
                         var338 = parent4.get_bindings().secondary[9];
                         if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var338 >= 0) {
                             var348 = hxd.Key.isPressed(var338);
@@ -2068,7 +2064,9 @@ class Options extends OptionsBase {
                         var348 = true;
                     }
                     if (!var348) {
+                        var var352: Int;
                         var352 = parent4.get_bindings().third[9];
+                        var var362: Bool;
                         if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var352 >= 0) {
                             var362 = hxd.Key.isPressed(var352);
                         } else {
@@ -2088,7 +2086,9 @@ class Options extends OptionsBase {
                 this.destroyed = true;
                 Main.ME.options.save();
                 Pkg_libs_Process.resizeAll();
+                var titleScreen: TitleScreen;
                 titleScreen = TitleScreen.ME;
+                var curSection2: OptionsSection;
                 curSection2 = this.curSection;
                 switch (curSection2) {
                     case S_Mods(isCustomMode):
@@ -2100,10 +2100,10 @@ class Options extends OptionsBase {
     }
 
     public override function postUpdate(): Void {
-        var var9: Float;
         super.postUpdate();
         var selection2: HSprite = this.selection;
         var alpha2: Float = selection2.alpha;
+        var var9: Float;
         if (this.cd.fastCheck.exists(285212672)) {
             var9 = (0.5 + 0.25 * Math.cos(this.ftime * 0.5) - this.selection.alpha) * 0.2;
         } else {
@@ -2584,7 +2584,6 @@ class Options extends OptionsBase {
     }
 
     public static function __anon_37278(f: __ClosureCtx_24180, this_: String, text: String, idImg: String): Void {
-        var var36: h2d.col.IPoint;
         var ow: OptionWidget = new OptionWidget((switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }), (switch (f) { case __ClosureCtx_24180.Ctx(__param, _): __param; }));
         ow.set_verticalAlign(h2d.FlowAlign.Middle);
         (switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }).widgets.push(ow);
@@ -2612,6 +2611,7 @@ class Options extends OptionsBase {
         ow.getGlobalX = () -> (switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }).selection.parent.globalToLocal(text1.localToGlobal(null)).x;
         ow.getGlobalY = () -> (switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }).selection.parent.globalToLocal(text1.localToGlobal(null)).y;
         var selection2: HSprite = (switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }).selection;
+        var var36: h2d.col.IPoint;
         if (!selection2.destroyed && selection2.lib != null && selection2.groupName != null && selection2.frameData != null) {
             var frameData2: FrameData = selection2.frameData;
             selection2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -2696,9 +2696,8 @@ class Options extends OptionsBase {
     }
 
     public static function __anon_37293(): Void {
-        var u: String;
-        var var20: String;
         var current: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
+        var u: String;
         if (current == null) {
             u = null;
         } else {
@@ -2706,6 +2705,7 @@ class Options extends OptionsBase {
         }
         var twitch2: tool.TwitchIrc = pr.Game.ME.twitch;
         var var18: String = GetText.inlineL113(Lang.t, "::user:: a été destitué du rôle de Poulet.", { _user: "@" + u });
+        var var20: String;
         if (twitch2.mainChannel == null) {
             var20 = "__main";
         } else {

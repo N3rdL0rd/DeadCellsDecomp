@@ -14,7 +14,6 @@ class Cavern extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var var157: Null<Int>;
         this.branches = ([] : Array<String>);
         this.endNode = super.createExit("T_Giant", null, 63, "end");
         var createNode2: RoomNode = super.createNode("Entrance", null, 63, "start");
@@ -31,6 +30,7 @@ class Cavern extends level.LevelStruct {
             node.branchBetween("start", this.rng.arrayPick((cast branches : Array<Dynamic>)), null, null);
         }
         var userStory: tool.StoryManager = this.user.story;
+        var var157: Null<Int>;
         if (userStory.counters.exists("metGardener")) {
             var157 = userStory.counters.get("metGardener");
         } else {
@@ -271,9 +271,6 @@ class Cavern extends level.LevelStruct {
     }
 
     public override function finalize(): Void {
-        var item2: RoomNode;
-        var var57: tool.DecisionHelper.DecisionElement;
-        var r: RoomNode;
         super.finalize();
         var targets: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var10 in this.all) {
@@ -286,12 +283,15 @@ class Cavern extends level.LevelStruct {
         var dhElementsCount: Int = dh.elementsCount;
         for (var44 in 0...dhElementsCount) {
             if (!dh.all[var44].out) {
+                var item2: RoomNode;
                 item2 = dh.all[var44].item;
+                var var57: tool.DecisionHelper.DecisionElement;
                 var57 = dh.all[var44];
                 var57.score += dr.calcDistanceCond((var1) -> var1 == item2, true);
             }
         }
         var kr: RoomNode = dh.getBest();
+        var r: RoomNode;
         if (kr != null && dr != null) {
             r = super.createRunicZDoor(null, super.createNode(null, "ChristmasSkin", null, null), 4, null, 0, null, null);
             r.addBefore(dr, null);

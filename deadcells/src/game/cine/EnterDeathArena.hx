@@ -9,10 +9,10 @@ import libs.misc.Tweenie.Tween;
 
 class EnterDeathArena extends GameCinematic {
     public function new(hero: en.Hero) {
-        var heroAngToChain: Float;
         super();
         var deathChain: DeathChain = new DeathChain(pr.Game.ME.curLevel, (hero.cx + hero.xr) * 24.0, (pr.Game.ME.curLevel.map.hei - 10) * 24, null, hero, this);
         deathChain.init();
+        var heroAngToChain: Float;
         if (deathChain == null) {
             heroAngToChain = 0.0;
         } else {

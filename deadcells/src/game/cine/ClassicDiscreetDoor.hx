@@ -5,8 +5,8 @@ package cine;
 
 class ClassicDiscreetDoor extends GameCinematic {
     public function new(hero: en.Hero, door: en.Interactive, onWonder: (Void -> Void)) {
-        var sfx: hxd.res.Sound;
         super();
+        var sfx: hxd.res.Sound;
         if (Std.is(door, en.inter.exit.BgDoor)) {
             var loaderTmp: hxd.res.Loader = hxd.Res.get_loader();
             sfx = (cast loaderTmp.loadCache("sfx/gpfeedback/daily_endbonus.wav", hxd.res.Sound) : hxd.res.Sound);

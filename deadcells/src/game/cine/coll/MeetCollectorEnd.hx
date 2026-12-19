@@ -28,18 +28,6 @@ class MeetCollectorEnd extends GameCinematic {
     public var boss: en.mob.boss.Collector;
 
     public function new(onEnd: (Void -> Void)) {
-        var c: UpgradeCell;
-        var var51: LevelMap;
-        var var149: LevelMap;
-        var cx2: Int;
-        var var154: Int;
-        var yr2: Float;
-        var var54: LevelMap;
-        var groundYr: Float;
-        var var62: Bool;
-        var var178: LevelMap;
-        var var180: Int;
-        var var181: Int;
         super();
         this.hero = pr.Game.ME.hero;
         this.collector = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 54831) : Array<en.inter.npc.Collector>)[0];
@@ -56,6 +44,7 @@ class MeetCollectorEnd extends GameCinematic {
         var posCureMachineHole: tool.FPoint = new tool.FPoint(cureMachine2.hole.x, cureMachine2.hole.y);
         var cells: Array<UpgradeCell> = ([] : Array<UpgradeCell>);
         var i: Int = 0;
+        var c: UpgradeCell;
         while (i < 100) {
             i++;
             c = new UpgradeCell(pr.Game.ME, true, cast 0, null);
@@ -96,6 +85,7 @@ class MeetCollectorEnd extends GameCinematic {
             c.addChildAt(blueGlow, 0);
         }
         this.hero.substractCells(this.hero.cells, true);
+        var var54: LevelMap;
         if (this.boss != null) {
             this.onSkip = function(): Void {
 
@@ -216,6 +206,8 @@ class MeetCollectorEnd extends GameCinematic {
     
         }, 0, null);
         var hero2: en.Hero = this.hero;
+        var var51: LevelMap;
+        var var62: Bool;
         if (hero2._level != null) {
             if (hero2._level == null) {
                 var51 = null;
@@ -223,20 +215,28 @@ class MeetCollectorEnd extends GameCinematic {
                 var51 = hero2._level.map;
             }
             if (var51 != null) {
+                var var149: LevelMap;
                 if (hero2._level == null) {
                     var149 = null;
                 } else {
                     var149 = hero2._level.map;
                 }
+                var cx2: Int;
                 cx2 = hero2.cx;
+                var var154: Int;
                 var154 = hero2.cy + 1;
+                var var178: LevelMap;
+                var var180: Int;
+                var var181: Int;
                 if (cx2 < 0 || cx2 >= var149.wid || var154 < 0 || var154 >= var149.hei || var149.collisions[cx2 + var154 * var149.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = hero2.yr;
                     if (hero2._level == null) {
                         var54 = null;
                     } else {
                         var54 = hero2._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var54.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                     if (yr2 >= groundYr && hero2.dy == 0.0) {
                         var62 = true;
@@ -2285,52 +2285,41 @@ class MeetCollectorEnd extends GameCinematic {
     }
 
     public override function update(): Void {
-        var var8: LevelMap;
-        var var65: LevelMap;
-        var cx2: Int;
-        var var68: Int;
-        var yr2: Float;
-        var var12: LevelMap;
-        var groundYr: Float;
-        var var22: Bool;
-        var var92: LevelMap;
-        var var94: Int;
-        var var95: Int;
-        var var44: Bool;
-        var var175: CdInst;
-        var collector3: en.inter.npc.Collector;
-        var collector2: en.inter.npc.Collector;
-        var p: HParticle;
-        var var51: AnimManager;
-        var var256: en.inter.npc.Collector;
-        var var257: en.inter.npc.Collector;
-        var var61: AnimManager;
-        var var317: en.inter.npc.Collector;
-        var var318: en.inter.npc.Collector;
         super.update();
+        var var22: Bool;
         if (this.cd.fastCheck.exists(171966464)) {
             var hero2: en.Hero = this.hero;
             if (hero2._level != null) {
+                var var8: LevelMap;
                 if (hero2._level == null) {
                     var8 = null;
                 } else {
                     var8 = hero2._level.map;
                 }
                 if (var8 != null) {
+                    var var65: LevelMap;
                     if (hero2._level == null) {
                         var65 = null;
                     } else {
                         var65 = hero2._level.map;
                     }
+                    var cx2: Int;
                     cx2 = hero2.cx;
+                    var var68: Int;
                     var68 = hero2.cy + 1;
+                    var var92: LevelMap;
+                    var var94: Int;
+                    var var95: Int;
                     if (cx2 < 0 || cx2 >= var65.wid || var68 < 0 || var68 >= var65.hei || var65.collisions[cx2 + var68 * var65.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = hero2.yr;
+                        var var12: LevelMap;
                         if (hero2._level == null) {
                             var12 = null;
                         } else {
                             var12 = hero2._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var12.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                         if (yr2 >= groundYr && hero2.dy == 0.0) {
                             var22 = true;
@@ -2389,6 +2378,7 @@ class MeetCollectorEnd extends GameCinematic {
         }
         var cd3: Cooldown = this.cd;
         var var144: Float = (1.0 + Math.random()) * this.cd.baseFps;
+        var var44: Bool;
         if (cd3.fastCheck.exists(180355072)) {
             var44 = true;
         } else {
@@ -2415,6 +2405,7 @@ class MeetCollectorEnd extends GameCinematic {
                     if (var153 <= 0.0) {
                         (null : () -> Dynamic)();
                     } else {
+                        var var175: CdInst;
                         var175 = cd3._getCdObject(180355072);
                         if (var175 == null) {
                             throw 'cannot bind onComplete(${180355072}): cooldown ${180355072} isn\'t running';
@@ -2427,9 +2418,18 @@ class MeetCollectorEnd extends GameCinematic {
         }
         if (!var44) {
             var anim: AnimManager = this.collector.spr.get_anim();
+            var p: HParticle;
+            var var51: AnimManager;
+            var var256: en.inter.npc.Collector;
+            var var257: en.inter.npc.Collector;
+            var var61: AnimManager;
+            var var317: en.inter.npc.Collector;
+            var var318: en.inter.npc.Collector;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group == "npcCollectorIdlePotion") {
+                    var collector3: en.inter.npc.Collector;
                     collector3 = this.collector;
+                    var collector2: en.inter.npc.Collector;
                     collector2 = this.collector;
                     p = pr.Game.ME.curLevel.fx.playAnimOld("collectorElectricA", (collector3.cx + collector3.xr) * 24.0 + this.collector.dir * 35, (collector2.cy + collector2.yr) * 24.0 - collector2.hei * 0.5 + 30.0, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.35, null, null);
                     p.rotation = Math.random() * 6.28;

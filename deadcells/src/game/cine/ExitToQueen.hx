@@ -11,11 +11,10 @@ class ExitToQueen extends GameCinematic {
     public var blackScreen: h2d.Bitmap;
 
     public function new(game: pr.Game, hero: en.Hero, to: String) {
-        var var38: Int;
-        var var45: Int;
         super();
         this.blackScreen = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, cast 1, null), null);
         var blackScreen2: h2d.Bitmap = this.blackScreen;
+        var var38: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var38 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -24,6 +23,7 @@ class ExitToQueen extends GameCinematic {
         blackScreen2.posChanged = true;
         blackScreen2.scaleX = var38;
         var blackScreen3: h2d.Bitmap = this.blackScreen;
+        var var45: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var45 = Process.CUSTOM_STAGE_HEIGHT;
         } else {

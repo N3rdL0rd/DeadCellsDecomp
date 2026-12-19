@@ -11,16 +11,11 @@ enum __ClosureCtx_23214 {
 
 class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
-        var var17: Bool;
-        var var15: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
-        var var23: Bool;
-        var var28: Int;
-        var var27: Int;
         super(o, i);
         var item2: tool.InventItem = this.item;
         var maxAmmo: Int = this.item.getMaxAmmo();
+        var var17: Bool;
+        var var15: String;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             var17 = false;
         } else {
@@ -55,9 +50,12 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
             }
             var17 = var15 != null;
         }
+        var var23: Bool;
         if (var17) {
             if (item2._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var kind3: tool.InventItemKind;
                 kind3 = item2.kind;
                 switch (kind3) {
                     case Weapon(enumParam79):
@@ -93,8 +91,10 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         } else {
             var23 = false;
         }
+        var var27: Int;
         if (var23) {
             var maxAmmo2: Int = item2.getMaxAmmo();
+            var var28: Int;
             if (maxAmmo < 0) {
                 var28 = 0;
             } else {
@@ -117,12 +117,6 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
     }
 
     public override function onOutOfAmmoTry(): Void {
-        var tcx: Int;
-        var txr: Float;
-        var tcy: Int;
-        var dirToAmmo: Int;
-        var map4: LevelMap;
-        var var188: Int;
         var targetAmmo: en.loot.Ammo = null;
         for (a in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
             if (a.item == this.item && a._team == pr.Game.ME.hero._team) {
@@ -137,6 +131,10 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
                 }
             }
         }
+        var tcx: Int;
+        var txr: Float;
+        var tcy: Int;
+        var dirToAmmo: Int;
         if (targetAmmo != null && !targetAmmo.magneting) {
             tcx = targetAmmo.cx;
             txr = targetAmmo.xr;
@@ -159,6 +157,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
             if (!var20) {
                 tcy--;
             } else {
+                var map4: LevelMap;
                 map4 = this.owner._level.map;
                 var20 = tcx - dirToAmmo < 0 || tcx - dirToAmmo >= map4.wid || tcy < 0 || tcy >= map4.hei || map4.collisions[tcx - dirToAmmo + tcy * map4.wid] & 1 != 0;
                 if (!var20) {
@@ -178,6 +177,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         this.owner.cancelVelocities();
         var owner4: en.Hero = this.owner;
         var owner2: en.Hero = this.owner;
+        var var188: Int;
         if (targetAmmo == null) {
             var188 = owner2.dir;
         } else {
@@ -211,7 +211,6 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var12: String;
         super.onExecute();
         super.consumeAmmo();
         var range: Float = (cast 11) * 0.66;
@@ -219,6 +218,7 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item3.kind;
+            var var12: String;
             switch (kind2) {
                 case Weapon(enumParam144):
                     var12 = enumParam144;
@@ -278,13 +278,6 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
     }
 
     public function resetAmmo(): Void {
-        var var26: Bool;
-        var var24: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
-        var var31: Bool;
-        var var35: Int;
-        var var95: Int;
         var targetAmmo: en.loot.Ammo = null;
         if (this.owner == null || this.owner._level == null) {
             return;
@@ -311,6 +304,8 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         }
         var item2: tool.InventItem = this.item;
         var maxAmmo: Int = this.item.getMaxAmmo();
+        var var26: Bool;
+        var var24: String;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             var26 = false;
         } else {
@@ -345,9 +340,12 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
             }
             var26 = var24 != null;
         }
+        var var31: Bool;
         if (var26) {
             if (item2._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var kind3: tool.InventItemKind;
                 kind3 = item2.kind;
                 switch (kind3) {
                     case Weapon(enumParam109):
@@ -383,8 +381,10 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         } else {
             var31 = false;
         }
+        var var95: Int;
         if (var31) {
             var maxAmmo2: Int = item2.getMaxAmmo();
+            var var35: Int;
             if (maxAmmo < 0) {
                 var35 = 0;
             } else {

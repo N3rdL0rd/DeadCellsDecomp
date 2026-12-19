@@ -40,9 +40,9 @@ class PiggyBankKid extends en.inter.Npc {
     }
 
     public override function initGfx(): Void {
-        var var33: Int;
         this.piggy = (pr.Level.inlineL41(this._level.entitiesByClass, 31900) : Array<Dynamic>)[0];
         var piggy2: en.inter.PiggyBank = this.piggy;
+        var var33: Int;
         if (piggy2 == null) {
             var33 = this.dir;
         } else {
@@ -77,8 +77,6 @@ class PiggyBankKid extends en.inter.Npc {
     }
 
     public override function fixedUpdate(): Void {
-        var var32: Int;
-        var var53: Int;
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(520093696)) {
             return;
@@ -89,6 +87,7 @@ class PiggyBankKid extends en.inter.Npc {
         var heroCy: Float = this._level.game.hero.cy;
         if (Math.sqrt((cx2 - heroCx) * (cx2 - heroCx) + (cy2 - heroCy) * (cy2 - heroCy)) > 9.0) {
             var piggy2: en.inter.PiggyBank = this.piggy;
+            var var32: Int;
             if (piggy2 == null) {
                 var32 = this.dir;
             } else {
@@ -104,6 +103,7 @@ class PiggyBankKid extends en.inter.Npc {
         }
         if (!this.crying) {
             var gameHero: en.Hero = this._level.game.hero;
+            var var53: Int;
             if (gameHero == null) {
                 var53 = this.dir;
             } else {

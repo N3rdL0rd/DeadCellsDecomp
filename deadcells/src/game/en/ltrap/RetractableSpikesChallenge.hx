@@ -43,14 +43,14 @@ class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
     }
 
     public override function postUpdate(): Void {
-        var var49: Bool;
-        var var9: Bool;
         super.postUpdate();
+        var var49: Bool;
         if (!this.cd.fastCheck.exists(165675008) && this.inGround) {
             var49 = false;
         } else {
             var cd2: tool.Cooldown = this.cd;
             var var27: Float = 0.03 * this.cd.baseFps;
+            var var9: Bool;
             if (cd2.fastCheck.exists(954204160)) {
                 var9 = true;
             } else {

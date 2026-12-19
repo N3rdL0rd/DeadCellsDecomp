@@ -947,12 +947,10 @@ class CellFlask extends en.deco.Pendulum {
 
     public override function initChain(offset: Int = 0): Void {
         var r: Room;
-        var var5: LevelMap;
-        var fcx: Int;
-        var fcy: Int;
         if (this._level == null) {
             r = null;
         } else {
+            var var5: LevelMap;
             if (this._level == null) {
                 var5 = null;
             } else {
@@ -963,7 +961,9 @@ class CellFlask extends en.deco.Pendulum {
         }
         if (r != null) {
             for (fz in r.getMarkersOfType("CustomDeco")) {
+                var fcx: Int;
                 fcx = fz.cx + r.x;
+                var fcy: Int;
                 fcy = fz.cy + r.y;
                 if (fz.customId.indexOf("flaskZone", null) != -1 && this.cx >= fcx && this.cx < fcx + fz.width && this.cy >= fcy && this.cy < fcy + fz.height) {
                     this.zone = cast(Std.parseInt(fz.customId.substr(-1, null)), Int);
@@ -981,8 +981,6 @@ class CellFlask extends en.deco.Pendulum {
     }
 
     public override function initTingle(dir: Int, fromHero: Bool): Void {
-        var var26: Float;
-        var var61: Float;
         super.initTingle(dir, fromHero);
         if (en.deco.CellFlask.tingleSounds == null) {
             en.deco.CellFlask.tingleSounds = [(cast hxd.Res.get_loader().loadCache("sfx/env/chain_bottle1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_bottle2.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_bottle3.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_bottle4.wav", hxd.res.Sound) : hxd.res.Sound)];
@@ -990,11 +988,13 @@ class CellFlask extends en.deco.Pendulum {
         if (fromHero) {
             var lAudio2: LevelAudio = this._level.lAudio;
             var var52: hxd.res.Sound = en.deco.CellFlask.tingleSounds[Std.random(en.deco.CellFlask.tingleSounds.length)];
+            var var26: Float;
             if (this.spr != null) {
                 var26 = this.spr.x;
             } else {
                 var26 = (this.cx + this.xr) * 24.0;
             }
+            var var61: Float;
             if (this.spr != null) {
                 var61 = this.spr.y;
             } else {
@@ -1021,13 +1021,6 @@ class CellFlask extends en.deco.Pendulum {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var nameFlask2: String = this.nameFlask;
         if (nameFlask2 == null) {
@@ -1043,23 +1036,30 @@ class CellFlask extends en.deco.Pendulum {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(nameFlask2, null);
             var var21: Int = ofString2.length + 1;
             if (var21 >= 0 && var21 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var21;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -1122,13 +1122,13 @@ class CellFlask extends en.deco.Pendulum {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: String;
         super.unserialize(__ctx);
         var var17: Int = __ctx.input.get(__ctx.inPos++);
         if (var17 == 128) {
             var17 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var8: String;
         if (var17 == 0) {
             var8 = null;
         } else {

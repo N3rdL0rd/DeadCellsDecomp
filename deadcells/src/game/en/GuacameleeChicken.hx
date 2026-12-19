@@ -10,10 +10,6 @@ class GuacameleeChicken extends Entity {
     public var hasTouched: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dir: Int, hasItem: Null<Bool>) {
-        var var38: Float;
-        var var43: Float;
-        var var49: Float;
-        var cdInst: tool.Cooldown.CdInst;
         this.hasTouched = false;
         super(lvl, x, y);
         this.baseWeight = 0.0;
@@ -25,12 +21,14 @@ class GuacameleeChicken extends Entity {
             this.onDirChange(var9);
         }
         this.dir = var9;
+        var var38: Float;
         if (cast(hasItem, Bool)) {
             var38 = -0.5;
         } else {
             var38 = -(0.4 + Math.random() * 0.6);
         }
         this.dy = var38;
+        var var43: Float;
         if (cast(hasItem, Bool)) {
             var43 = 0.75;
         } else {
@@ -39,6 +37,7 @@ class GuacameleeChicken extends Entity {
         this.speed = var43;
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
+        var var49: Float;
         if (cast(hasItem, Bool)) {
             var49 = 99999.0;
         } else {
@@ -57,6 +56,7 @@ class GuacameleeChicken extends Entity {
                 if (get2 != null) {
                     get2.frames = var58;
                 } else {
+                    var cdInst: tool.Cooldown.CdInst;
                     cdInst = new tool.Cooldown.CdInst(#if deadcells_windows 845152256 #else 843055104 #end, var58);
                     cd2.fastCheck.set(#if deadcells_windows 845152256 #else 843055104 #end, cdInst);
                     cd2.cdList.push(cdInst);
@@ -69,10 +69,10 @@ class GuacameleeChicken extends Entity {
     }
 
     public override function initGfx(): Void {
-        var var29: Float;
         super.initGfx();
         super.initSprite(Assets.gameElements, "chickenBlue_fly", 0.5, cast 1, null, false, null, null);
         this.spr.get_anim().registerStateAnim("chickenBlue_fly", 0, 1.0, null);
+        var var29: Float;
         if (this.hasItem) {
             var29 = 1.0;
         } else {
@@ -89,8 +89,6 @@ class GuacameleeChicken extends Entity {
     }
 
     public override function onTouchWall(wDir: Int): Void {
-        var var7: Float;
-        var var34: Float;
         super.onTouchWall(wDir);
         if (Std.random(3) == 0 && !this.hasItem) {
             this.jumpOffScreen();
@@ -100,12 +98,14 @@ class GuacameleeChicken extends Entity {
                 this.onDirChange(var26);
             }
             this.dir = var26;
+            var var7: Float;
             if (this.hasItem) {
                 var7 = -0.5;
             } else {
                 var7 = -(0.5 + Math.random() * 0.5);
             }
             this.dy = var7;
+            var var34: Float;
             if (this.hasItem) {
                 var34 = 0.5;
             } else {
@@ -119,10 +119,10 @@ class GuacameleeChicken extends Entity {
     }
 
     public override function onTouch(e: Entity): Void {
-        var var8: Int;
         if (this.shouldCollide && Std.is(e, en.Hero) && !this.hasTouched) {
             this._level.fx.attackAnnounce(e);
             e.lookAt(this);
+            var var8: Int;
             if (e == null) {
                 var8 = this.dir;
             } else {

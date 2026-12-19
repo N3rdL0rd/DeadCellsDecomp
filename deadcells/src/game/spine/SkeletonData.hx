@@ -35,7 +35,6 @@ class SkeletonData {
     }
 
     public function findBone(boneName: String): spine.BoneData {
-        var bone: spine.BoneData;
         if (boneName == null) {
             throw new spine.support.error.IllegalArgumentException("boneName cannot be null.");
         }
@@ -43,6 +42,7 @@ class SkeletonData {
         var i: Int = 0;
         var n: Int = bones.length;
         while (i < n) {
+            var bone: spine.BoneData;
             bone = bones[i];
             if (bone.name == boneName) {
                 return bone;
@@ -53,7 +53,6 @@ class SkeletonData {
     }
 
     public function findSlot(slotName: String): spine.SlotData {
-        var slot: spine.SlotData;
         if (slotName == null) {
             throw new spine.support.error.IllegalArgumentException("slotName cannot be null.");
         }
@@ -61,6 +60,7 @@ class SkeletonData {
         var i: Int = 0;
         var n: Int = slots.length;
         while (i < n) {
+            var slot: spine.SlotData;
             slot = slots[i];
             if (slot.name == slotName) {
                 return slot;
@@ -99,7 +99,6 @@ class SkeletonData {
     }
 
     public function findAnimation(animationName: String): spine.Animation {
-        var animation: spine.Animation;
         if (animationName == null) {
             throw new spine.support.error.IllegalArgumentException("animationName cannot be null.");
         }
@@ -107,6 +106,7 @@ class SkeletonData {
         var i: Int = 0;
         var n: Int = animations.length;
         while (i < n) {
+            var animation: spine.Animation;
             animation = animations[i];
             if (animation.name == animationName) {
                 return animation;
@@ -117,7 +117,6 @@ class SkeletonData {
     }
 
     public function findIkConstraint(constraintName: String): spine.IkConstraintData {
-        var constraint: spine.IkConstraintData;
         if (constraintName == null) {
             throw new spine.support.error.IllegalArgumentException("constraintName cannot be null.");
         }
@@ -125,6 +124,7 @@ class SkeletonData {
         var i: Int = 0;
         var n: Int = ikConstraints.length;
         while (i < n) {
+            var constraint: spine.IkConstraintData;
             constraint = ikConstraints[i];
             if (constraint.name == constraintName) {
                 return constraint;
@@ -135,7 +135,6 @@ class SkeletonData {
     }
 
     public function findTransformConstraint(constraintName: String): spine.TransformConstraintData {
-        var constraint: spine.TransformConstraintData;
         if (constraintName == null) {
             throw new spine.support.error.IllegalArgumentException("constraintName cannot be null.");
         }
@@ -143,6 +142,7 @@ class SkeletonData {
         var i: Int = 0;
         var n: Int = transformConstraints.length;
         while (i < n) {
+            var constraint: spine.TransformConstraintData;
             constraint = transformConstraints[i];
             if (constraint.name == constraintName) {
                 return constraint;
@@ -153,7 +153,6 @@ class SkeletonData {
     }
 
     public function findPathConstraint(constraintName: String): spine.PathConstraintData {
-        var constraint: spine.PathConstraintData;
         if (constraintName == null) {
             throw new spine.support.error.IllegalArgumentException("constraintName cannot be null.");
         }
@@ -161,6 +160,7 @@ class SkeletonData {
         var i: Int = 0;
         var n: Int = pathConstraints.length;
         while (i < n) {
+            var constraint: spine.PathConstraintData;
             constraint = pathConstraints[i];
             if (constraint.name == constraintName) {
                 return constraint;

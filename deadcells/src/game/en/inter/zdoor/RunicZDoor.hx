@@ -30,11 +30,11 @@ class RunicZDoor extends en.inter.ZDoor {
     public var isSealed: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, destMap: LevelMap, linkId: Int, isArrival: Bool, neededRunes: Int) {
-        var var13: User;
         super(lvl, x, y, destMap, linkId);
         this.isArrival = isArrival;
         this.isOpen = isArrival;
         this.neededRunes = neededRunes;
+        var var13: User;
         if (this._level == null) {
             var13 = null;
         } else {
@@ -48,7 +48,6 @@ class RunicZDoor extends en.inter.ZDoor {
     }
 
     public override function initGfx(): Void {
-        var var26: Int;
         super.initGfx();
         var arrow2: HSprite = this.arrow;
         if (arrow2 != null && arrow2.parent != null) {
@@ -68,6 +67,7 @@ class RunicZDoor extends en.inter.ZDoor {
                 throw "Unknown group " + "smallDoorMeta";
             }
             var var25: Int = (assetsCommon2.groups.get("smallDoorMeta") : LibGroup).frames.length - 1;
+            var var26: Int;
             if (var11 < 0) {
                 var26 = 0;
             } else {
@@ -322,12 +322,11 @@ class RunicZDoor extends en.inter.ZDoor {
     }
 
     public function open(): Void {
-        var var7: (Void -> Float);
-        var var9: ((Float) -> Void);
         this.isOpen = true;
         this.hsDarkDoor.set_visible(true);
         var tw2: Tweenie = this.tw;
         var var6: (Void -> Dynamic) = () -> this.hsDoor.scaleX;
+        var var7: (Void -> Float);
         if (var6 == null) {
             var7 = null;
         } else {
@@ -338,6 +337,7 @@ class RunicZDoor extends en.inter.ZDoor {
         arg0HsDoor.posChanged = true;
         arg0HsDoor.scaleX = cast(_setV, Float);
     };
+        var var9: ((Float) -> Void);
         var9 = var8;
         var _tween: Tween = tw2.create_(var7, var9, null, 0.08 * (this.isArrival ? -1 : 1), TType.TLinear, 100.0);
         _tween.end(function() {
@@ -361,10 +361,10 @@ class RunicZDoor extends en.inter.ZDoor {
     }
 
     public override function onFocus(): Void {
-        var var5: User;
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         if (this.isSealed) {
+            var var5: User;
             if (this._level == null) {
                 var5 = null;
             } else {
@@ -378,15 +378,10 @@ class RunicZDoor extends en.inter.ZDoor {
     }
 
     public override function postUpdate(): Void {
-        var var4: Float;
-        var var21: Float;
-        var var41: Float;
-        var var50: Float;
-        var var64: Float;
-        var var78: Float;
         super.postUpdate();
         var hsIndicator2: HSprite = this.hsIndicator;
         hsIndicator2.posChanged = true;
+        var var4: Float;
         if (this.spr != null) {
             var4 = this.spr.x;
         } else {
@@ -394,6 +389,7 @@ class RunicZDoor extends en.inter.ZDoor {
         }
         hsIndicator2.x = var4 - 1.0;
         hsIndicator2.posChanged = true;
+        var var21: Float;
         if (this.spr != null) {
             var21 = this.spr.y;
         } else {
@@ -404,6 +400,7 @@ class RunicZDoor extends en.inter.ZDoor {
         this.hsIndicator.alpha = 0.8 + var33;
         var hsFront2: HSprite = this.hsFront;
         hsFront2.posChanged = true;
+        var var41: Float;
         if (this.spr != null) {
             var41 = this.spr.x;
         } else {
@@ -411,6 +408,7 @@ class RunicZDoor extends en.inter.ZDoor {
         }
         hsFront2.x = var41;
         hsFront2.posChanged = true;
+        var var50: Float;
         if (this.spr != null) {
             var50 = this.spr.y;
         } else {
@@ -422,6 +420,7 @@ class RunicZDoor extends en.inter.ZDoor {
         hsFront3.scaleX = this.dir;
         var hsDoor2: HSprite = this.hsDoor;
         hsDoor2.posChanged = true;
+        var var64: Float;
         if (this.spr != null) {
             var64 = this.spr.x;
         } else {
@@ -429,6 +428,7 @@ class RunicZDoor extends en.inter.ZDoor {
         }
         hsDoor2.x = var64 + 27 * (this.isArrival ? -1 : 1);
         hsDoor2.posChanged = true;
+        var var78: Float;
         if (this.spr != null) {
             var78 = this.spr.y;
         } else {

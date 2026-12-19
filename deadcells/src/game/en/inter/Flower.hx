@@ -35,15 +35,6 @@ class Flower extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var65: LibGroup;
-        var pivot2: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName3: String;
-        var var94: LibGroup;
-        var lib3: SpriteLib;
-        var groupName4: String;
-        var var98: LibGroup;
-        var var101: FrameData;
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var var4: Int = Const.DP_ROOM_BACK;
@@ -57,6 +48,7 @@ class Flower extends en.Interactive {
             if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName2;
             }
+            var var65: LibGroup;
             if (groupName2 == null) {
                 var65 = lib2.currentGroup;
             } else {
@@ -80,6 +72,7 @@ class Flower extends en.Interactive {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = spr2.pivot;
                     pivot2.centerFactorX = spr2.lib.defaultCenterX;
                     pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -91,21 +84,28 @@ class Flower extends en.Interactive {
                 spr2.groupName = groupName2;
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                var lib4: SpriteLib;
                 lib4 = spr2.lib;
+                var groupName3: String;
                 groupName3 = spr2.groupName;
+                var var94: LibGroup;
                 if (groupName3 == null) {
                     var94 = lib4.currentGroup;
                 } else {
                     var94 = lib4.groups.get(groupName3);
                 }
                 spr2.group = var94;
+                var lib3: SpriteLib;
                 lib3 = spr2.lib;
+                var groupName4: String;
                 groupName4 = spr2.groupName;
+                var var98: LibGroup;
                 if (groupName4 == null) {
                     var98 = lib3.currentGroup;
                 } else {
                     var98 = lib3.groups.get(groupName4);
                 }
+                var var101: FrameData;
                 if (var98 == null) {
                     var101 = null;
                 } else {
@@ -151,10 +151,6 @@ class Flower extends en.Interactive {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var43: Float;
         super.onDamage(a);
         super.colorBlink(16708028, cast 1, 0.25);
         var life2: Int = this.life;
@@ -166,9 +162,13 @@ class Flower extends en.Interactive {
         if (this.life > 0 && !this.destroyed) {
             super.say(var30, null, null, null);
             if (this.lastSay != null) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
+                var var43: Float;
                 if (get2 == null) {
                     var43 = 0.0;
                 } else {
@@ -182,7 +182,6 @@ class Flower extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        var var59: Null<Int>;
         var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("CourtyardKey", null), true, false);
         e.init();
         e.dx = (0.2 + Math.random() * 0.09999999999999998) * (Std.random(2) * 2 - 1);
@@ -190,6 +189,7 @@ class Flower extends en.Interactive {
         var fx2: Fx = this._level.fx;
         var var43: Float = this.cx + this.xr;
         var var55: Float = (this.cy + this.yr) * 24.0 - (5.0 + Math.random() * 5.0);
+        var var59: Null<Int>;
         if (this.lastAtkData != null) {
             var59 = this.lastAtkData.dirSourceToTarget();
         } else {

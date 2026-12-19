@@ -34,16 +34,14 @@ class TrainingMobSwitch extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var13: Room;
-        var var14: LevelMap;
-        var var15: Room;
-        var var25: LevelMap;
         super.postUpdate();
         if (!this.hasLinkedSpawners) {
             for (spawner in (cast pr.Level.inlineL41(this._level.entitiesByClass, 33156) : Array<en.inter.TrainingMobSpawnerStatue>)) {
+                var var13: Room;
                 if (spawner._level == null) {
                     var13 = null;
                 } else {
+                    var var14: LevelMap;
                     if (spawner._level == null) {
                         var14 = null;
                     } else {
@@ -51,9 +49,11 @@ class TrainingMobSwitch extends en.Interactive {
                     }
                     var13 = var14.getRoomAt(spawner.cx, spawner.cy);
                 }
+                var var15: Room;
                 if (this._level == null) {
                     var15 = null;
                 } else {
+                    var var25: LevelMap;
                     if (this._level == null) {
                         var25 = null;
                     } else {
@@ -84,10 +84,6 @@ class TrainingMobSwitch extends en.Interactive {
     }
 
     public function disable(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var51: LibGroup;
-        var var21: FrameData;
         this.isActivated = true;
         var spr2: HSprite = this.spr;
         if (null != null) {
@@ -102,6 +98,7 @@ class TrainingMobSwitch extends en.Interactive {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -115,6 +112,7 @@ class TrainingMobSwitch extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var16: LibGroup;
             if (groupName2 == null) {
                 var16 = lib3.currentGroup;
             } else {
@@ -123,11 +121,13 @@ class TrainingMobSwitch extends en.Interactive {
             spr2.group = var16;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var51: LibGroup;
             if (groupName3 == null) {
                 var51 = lib2.currentGroup;
             } else {
                 var51 = lib2.groups.get(groupName3);
             }
+            var var21: FrameData;
             if (var51 == null) {
                 var21 = null;
             } else {
@@ -153,10 +153,6 @@ class TrainingMobSwitch extends en.Interactive {
     }
 
     public function enable(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var51: LibGroup;
-        var var21: FrameData;
         this.isActivated = false;
         var spr2: HSprite = this.spr;
         if (null != null) {
@@ -171,6 +167,7 @@ class TrainingMobSwitch extends en.Interactive {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -184,6 +181,7 @@ class TrainingMobSwitch extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var16: LibGroup;
             if (groupName2 == null) {
                 var16 = lib3.currentGroup;
             } else {
@@ -192,11 +190,13 @@ class TrainingMobSwitch extends en.Interactive {
             spr2.group = var16;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var51: LibGroup;
             if (groupName3 == null) {
                 var51 = lib2.currentGroup;
             } else {
                 var51 = lib2.groups.get(groupName3);
             }
+            var var21: FrameData;
             if (var51 == null) {
                 var21 = null;
             } else {

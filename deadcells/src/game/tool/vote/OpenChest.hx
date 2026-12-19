@@ -59,23 +59,23 @@ class OpenChest extends tool.Cooldown.TwitchVote {
     }
 
     public override function isSuspended(): Bool {
-        var hero2: en.Hero;
-        var chest2: en.inter.TwitchChest;
-        var var6: Float;
-        var var19: Float;
-        var var25: Float;
-        var var38: Float;
         if (!super.isSuspended()) {
+            var var6: Float;
             if (pr.Game.ME.hero != null && this.chest != null) {
+                var hero2: en.Hero;
                 hero2 = pr.Game.ME.hero;
+                var chest2: en.inter.TwitchChest;
                 chest2 = this.chest;
                 if (chest2 == null) {
                     var6 = 99999.0;
                 } else {
+                    var var19: Float;
                     if (chest2 == null) {
                         var19 = 99999.0;
                     } else {
+                        var var25: Float;
                         var25 = hero2.cx + hero2.xr - (chest2.cx + chest2.xr);
+                        var var38: Float;
                         var38 = hero2.cy + hero2.yr - 0.020833333333333332 * hero2.hei - (chest2.cy + chest2.yr - 0.020833333333333332 * chest2.hei);
                         var19 = var25 * var25 + var38 * var38;
                     }

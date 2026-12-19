@@ -24,8 +24,6 @@ class UIBox extends h2d.Layers {
     public var isAdjusted: Bool;
 
     public function new(idTile: String, wid: Float, hei: Float, padH: Int, padV: Int) {
-        var var126: Int;
-        var var145: Int;
         super(null);
         var pixelScale: Float = this.get_pixelScale();
         this.posChanged = true;
@@ -64,6 +62,7 @@ class UIBox extends h2d.Layers {
                 throw "You forget to set BorderW & BorderH in UIBox for " + idTile;
         }
         var var118: Float = this.borderW * 2;
+        var var126: Int;
         if (Std.int(this.get_pixelScale() * var118) < wid) {
             var126 = Std.int((wid > 0.0 ? wid + 0.5 : (wid < 0.0 ? wid - 0.5 : 0.0)));
         } else {
@@ -72,6 +71,7 @@ class UIBox extends h2d.Layers {
         }
         this.wid = var126;
         var var136: Float = this.borderH * 2;
+        var var145: Int;
         if (Std.int(this.get_pixelScale() * var136) < hei) {
             var145 = Std.int((hei > 0.0 ? hei + 0.5 : (hei < 0.0 ? hei - 0.5 : 0.0)));
         } else {
@@ -311,14 +311,13 @@ class UIBox extends h2d.Layers {
     }
 
     public function onResize(newWid: Float, newHei: Float): Void {
-        var var48: Int;
-        var var67: Int;
         if (Std.int((newWid > 0.0 ? newWid + 0.5 : (newWid < 0.0 ? newWid - 0.5 : 0.0))) == this.wid) {
             if (Std.int((newHei > 0.0 ? newHei + 0.5 : (newHei < 0.0 ? newHei - 0.5 : 0.0))) == this.hei) {
                 return;
             }
         }
         var var40: Float = this.borderW * 2;
+        var var48: Int;
         if (Std.int(this.get_pixelScale() * var40) < newWid) {
             var48 = Std.int((newWid > 0.0 ? newWid + 0.5 : (newWid < 0.0 ? newWid - 0.5 : 0.0)));
         } else {
@@ -327,6 +326,7 @@ class UIBox extends h2d.Layers {
         }
         this.wid = var48;
         var var58: Float = this.borderH * 2;
+        var var67: Int;
         if (Std.int(this.get_pixelScale() * var58) < newHei) {
             var67 = Std.int((newHei > 0.0 ? newHei + 0.5 : (newHei < 0.0 ? newHei - 0.5 : 0.0)));
         } else {

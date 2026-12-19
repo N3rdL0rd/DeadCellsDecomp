@@ -192,8 +192,6 @@ class PoisonSpit extends en.Bullet {
     }
 
     public override function postUpdate(): Void {
-        var var79: Float;
-        var var88: Float;
         super.postUpdate();
         this.r += (this.dx + this.bdx) * 0.8 * super.get_tmod();
         var spr2: HSprite = this.spr;
@@ -205,6 +203,7 @@ class PoisonSpit extends en.Bullet {
         this.rSec += (this.dx + this.bdx) * 0.57 * super.get_tmod();
         var sec2: HSprite = this.sec;
         sec2.posChanged = true;
+        var var79: Float;
         if (this.spr != null) {
             var79 = this.spr.x;
         } else {
@@ -212,6 +211,7 @@ class PoisonSpit extends en.Bullet {
         }
         sec2.x = var79;
         sec2.posChanged = true;
+        var var88: Float;
         if (this.spr != null) {
             var88 = this.spr.y;
         } else {

@@ -25,13 +25,6 @@ class MonsterStat implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         var id2: String = this.id;
         if (id2 == null) {
             var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -46,23 +39,30 @@ class MonsterStat implements hxbit.Serializable {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(id2, null);
             var var18: Int = ofString2.length + 1;
             if (var18 >= 0 && var18 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var18;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -170,7 +170,6 @@ class MonsterStat implements hxbit.Serializable {
     }
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
-        var v0: String;
         var input2: haxe.io.Bytes = __ctx.input;
         var inPos2: Int = __ctx.inPos;
         var var4: Int = inPos2;
@@ -180,6 +179,7 @@ class MonsterStat implements hxbit.Serializable {
             var12 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var v0: String;
         if (var12 == 0) {
             v0 = null;
         } else {
@@ -241,13 +241,6 @@ class BiomeStat implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         var id2: String = this.id;
         if (id2 == null) {
             var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -262,23 +255,30 @@ class BiomeStat implements hxbit.Serializable {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(id2, null);
             var var18: Int = ofString2.length + 1;
             if (var18 >= 0 && var18 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var18;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -330,7 +330,6 @@ class BiomeStat implements hxbit.Serializable {
     }
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
-        var v0: String;
         var input2: haxe.io.Bytes = __ctx.input;
         var inPos2: Int = __ctx.inPos;
         var var4: Int = inPos2;
@@ -340,6 +339,7 @@ class BiomeStat implements hxbit.Serializable {
             var11 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var v0: String;
         if (var11 == 0) {
             v0 = null;
         } else {
@@ -511,17 +511,17 @@ class UserStats implements hxbit.Serializable {
     }
 
     public function checkWeaponsUnlockedAchievement(): Void {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var get2: Dynamic;
-        var var30: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         var t: Int = 0;
         for (m in pr.Game.ME.user.itemMeta.itemProgress) {
             if (m != null) {
                 if ((cast Data.item.byId.get(m.itemId) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }) != null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var byId2: haxe.ds.StringMap<Dynamic>;
                 byId2 = dataItem.byId;
+                var get2: Dynamic;
                 get2 = byId2.get(m.itemId);
+                var var30: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
                 var30 = get2;
                 if (var30.group != 4 && var30.group != 5 && var30.group != 6 || !(cast Data.item.byId.get(m.itemId) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).droppable || (cast Data.item.byId.get(m.itemId) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).cellCost <= 0) {
                     continue;
@@ -537,9 +537,9 @@ class UserStats implements hxbit.Serializable {
     }
 
     public function get_weaponsUnlocked(): Int {
-        var var17: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         var out: Int = 0;
         for (m in pr.Game.ME.user.itemMeta.itemProgress) {
+            var var17: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
             var17 = Data.item.byId.get(m.itemId);
             if ((var17.group == 4 || var17.group == 5 || var17.group == 6) && m.unlocked) {
                 out++;
@@ -570,9 +570,9 @@ class UserStats implements hxbit.Serializable {
     }
 
     public function get_activesUnlocked(): Int {
-        var var17: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         var out: Int = 0;
         for (m in pr.Game.ME.user.itemMeta.itemProgress) {
+            var var17: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
             var17 = Data.item.byId.get(m.itemId);
             if ((var17.group == 0 || var17.group == 1 || var17.group == 2 || var17.group == 3) && m.unlocked) {
                 out++;
@@ -945,118 +945,6 @@ class UserStats implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out42: haxe.io.BytesBuffer;
-        var b29: hl.Bytes;
-        var pos29: Int;
-        var out43: haxe.io.BytesBuffer;
-        var b30: hl.Bytes;
-        var pos30: Int;
-        var out44: haxe.io.BytesBuffer;
-        var out70: haxe.io.BytesBuffer;
-        var b48: hl.Bytes;
-        var pos48: Int;
-        var out71: haxe.io.BytesBuffer;
-        var b49: hl.Bytes;
-        var pos49: Int;
-        var out72: haxe.io.BytesBuffer;
-        var out86: haxe.io.BytesBuffer;
-        var b59: hl.Bytes;
-        var pos59: Int;
-        var out87: haxe.io.BytesBuffer;
-        var b60: hl.Bytes;
-        var pos60: Int;
-        var out88: haxe.io.BytesBuffer;
-        var out109: haxe.io.BytesBuffer;
-        var b75: hl.Bytes;
-        var pos75: Int;
-        var out110: haxe.io.BytesBuffer;
-        var b76: hl.Bytes;
-        var pos76: Int;
-        var out111: haxe.io.BytesBuffer;
-        var out112: haxe.io.BytesBuffer;
-        var b77: hl.Bytes;
-        var pos77: Int;
-        var var1195: Int;
-        var var1203: Int;
-        var out113: haxe.io.BytesBuffer;
-        var b78: hl.Bytes;
-        var pos78: Int;
-        var out114: haxe.io.BytesBuffer;
-        var b79: hl.Bytes;
-        var pos79: Int;
-        var out115: haxe.io.BytesBuffer;
-        var pos80: Int;
-        var b80: hl.Bytes;
-        var pos81: Int;
-        var pos82: Int;
-        var from2: String;
-        var out116: haxe.io.BytesBuffer;
-        var b81: hl.Bytes;
-        var pos83: Int;
-        var ofString3: haxe.io.Bytes;
-        var length2: Int;
-        var var1249: Int;
-        var out117: haxe.io.BytesBuffer;
-        var b82: hl.Bytes;
-        var pos84: Int;
-        var out118: haxe.io.BytesBuffer;
-        var b83: hl.Bytes;
-        var pos85: Int;
-        var out119: haxe.io.BytesBuffer;
-        var pos86: Int;
-        var b84: hl.Bytes;
-        var pos87: Int;
-        var pos88: Int;
-        var to2: String;
-        var out120: haxe.io.BytesBuffer;
-        var b85: hl.Bytes;
-        var pos89: Int;
-        var ofString4: haxe.io.Bytes;
-        var length3: Int;
-        var var1301: Int;
-        var out121: haxe.io.BytesBuffer;
-        var b86: hl.Bytes;
-        var pos90: Int;
-        var out122: haxe.io.BytesBuffer;
-        var b87: hl.Bytes;
-        var pos91: Int;
-        var out123: haxe.io.BytesBuffer;
-        var pos92: Int;
-        var b88: hl.Bytes;
-        var pos93: Int;
-        var pos94: Int;
-        var out125: haxe.io.BytesBuffer;
-        var b90: hl.Bytes;
-        var pos96: Int;
-        var out126: haxe.io.BytesBuffer;
-        var b91: hl.Bytes;
-        var pos97: Int;
-        var out127: haxe.io.BytesBuffer;
-        var out128: haxe.io.BytesBuffer;
-        var b92: hl.Bytes;
-        var pos98: Int;
-        var ofString5: haxe.io.Bytes;
-        var length4: Int;
-        var var1405: Int;
-        var out129: haxe.io.BytesBuffer;
-        var b93: hl.Bytes;
-        var pos99: Int;
-        var out130: haxe.io.BytesBuffer;
-        var b94: hl.Bytes;
-        var pos100: Int;
-        var out131: haxe.io.BytesBuffer;
-        var pos101: Int;
-        var b95: hl.Bytes;
-        var pos102: Int;
-        var pos103: Int;
-        var get2: Dynamic;
-        var var31: Float;
-        var out132: haxe.io.BytesBuffer;
-        var pos104: Int;
-        var pos105: Int;
-        var bytesAlignBuffer: hl.Bytes;
-        var var1455: Single;
-        var pos106: Int;
         var runs2: Int = this.runs;
         if (runs2 >= 0 && runs2 < 128) {
             var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -1409,23 +1297,30 @@ class UserStats implements hxbit.Serializable {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(lastDailyRunWon2, null);
             var var442: Int = ofString2.length + 1;
             if (var442 >= 0 && var442 < 128) {
+                var out42: haxe.io.BytesBuffer;
                 out42 = __ctx.out;
                 if ((@:privateAccess out42.pos) == (@:privateAccess out42.size)) {
                     (@:privateAccess out42.__expand(0));
                 }
+                var b29: hl.Bytes;
                 b29 = (@:privateAccess out42.b);
+                var pos29: Int;
                 pos29 = (@:privateAccess out42.pos);
                 @:privateAccess out42.pos = pos29 + 1;
                 b29[pos29] = var442;
             } else {
+                var out43: haxe.io.BytesBuffer;
                 out43 = __ctx.out;
                 if ((@:privateAccess out43.pos) == (@:privateAccess out43.size)) {
                     (@:privateAccess out43.__expand(0));
                 }
+                var b30: hl.Bytes;
                 b30 = (@:privateAccess out43.b);
+                var pos30: Int;
                 pos30 = (@:privateAccess out43.pos);
                 @:privateAccess out43.pos = pos30 + 1;
                 b30[pos30] = 128;
+                var out44: haxe.io.BytesBuffer;
                 out44 = __ctx.out;
                 if ((@:privateAccess out44.size) < (@:privateAccess out44.pos) + 4) {
                     (@:privateAccess out44.__expand(0));
@@ -1656,23 +1551,30 @@ class UserStats implements hxbit.Serializable {
         } else {
             var var736: Int = biomes2.length + 1;
             if (var736 >= 0 && var736 < 128) {
+                var out70: haxe.io.BytesBuffer;
                 out70 = __ctx.out;
                 if ((@:privateAccess out70.pos) == (@:privateAccess out70.size)) {
                     (@:privateAccess out70.__expand(0));
                 }
+                var b48: hl.Bytes;
                 b48 = (@:privateAccess out70.b);
+                var pos48: Int;
                 pos48 = (@:privateAccess out70.pos);
                 @:privateAccess out70.pos = pos48 + 1;
                 b48[pos48] = var736;
             } else {
+                var out71: haxe.io.BytesBuffer;
                 out71 = __ctx.out;
                 if ((@:privateAccess out71.pos) == (@:privateAccess out71.size)) {
                     (@:privateAccess out71.__expand(0));
                 }
+                var b49: hl.Bytes;
                 b49 = (@:privateAccess out71.b);
+                var pos49: Int;
                 pos49 = (@:privateAccess out71.pos);
                 @:privateAccess out71.pos = pos49 + 1;
                 b49[pos49] = 128;
+                var out72: haxe.io.BytesBuffer;
                 out72 = __ctx.out;
                 if ((@:privateAccess out72.size) < (@:privateAccess out72.pos) + 4) {
                     (@:privateAccess out72.__expand(0));
@@ -1801,23 +1703,30 @@ class UserStats implements hxbit.Serializable {
         } else {
             var var906: Int = monsters2.length + 1;
             if (var906 >= 0 && var906 < 128) {
+                var out86: haxe.io.BytesBuffer;
                 out86 = __ctx.out;
                 if ((@:privateAccess out86.pos) == (@:privateAccess out86.size)) {
                     (@:privateAccess out86.__expand(0));
                 }
+                var b59: hl.Bytes;
                 b59 = (@:privateAccess out86.b);
+                var pos59: Int;
                 pos59 = (@:privateAccess out86.pos);
                 @:privateAccess out86.pos = pos59 + 1;
                 b59[pos59] = var906;
             } else {
+                var out87: haxe.io.BytesBuffer;
                 out87 = __ctx.out;
                 if ((@:privateAccess out87.pos) == (@:privateAccess out87.size)) {
                     (@:privateAccess out87.__expand(0));
                 }
+                var b60: hl.Bytes;
                 b60 = (@:privateAccess out87.b);
+                var pos60: Int;
                 pos60 = (@:privateAccess out87.pos);
                 @:privateAccess out87.pos = pos60 + 1;
                 b60[pos60] = 128;
+                var out88: haxe.io.BytesBuffer;
                 out88 = __ctx.out;
                 if ((@:privateAccess out88.size) < (@:privateAccess out88.pos) + 4) {
                     (@:privateAccess out88.__expand(0));
@@ -2007,23 +1916,30 @@ class UserStats implements hxbit.Serializable {
         } else {
             var var1150: Int = biomesTransitions2.length + 1;
             if (var1150 >= 0 && var1150 < 128) {
+                var out109: haxe.io.BytesBuffer;
                 out109 = __ctx.out;
                 if ((@:privateAccess out109.pos) == (@:privateAccess out109.size)) {
                     (@:privateAccess out109.__expand(0));
                 }
+                var b75: hl.Bytes;
                 b75 = (@:privateAccess out109.b);
+                var pos75: Int;
                 pos75 = (@:privateAccess out109.pos);
                 @:privateAccess out109.pos = pos75 + 1;
                 b75[pos75] = var1150;
             } else {
+                var out110: haxe.io.BytesBuffer;
                 out110 = __ctx.out;
                 if ((@:privateAccess out110.pos) == (@:privateAccess out110.size)) {
                     (@:privateAccess out110.__expand(0));
                 }
+                var b76: hl.Bytes;
                 b76 = (@:privateAccess out110.b);
+                var pos76: Int;
                 pos76 = (@:privateAccess out110.pos);
                 @:privateAccess out110.pos = pos76 + 1;
                 b76[pos76] = 128;
+                var out111: haxe.io.BytesBuffer;
                 out111 = __ctx.out;
                 if ((@:privateAccess out111.size) < (@:privateAccess out111.pos) + 4) {
                     (@:privateAccess out111.__expand(0));
@@ -2033,15 +1949,19 @@ class UserStats implements hxbit.Serializable {
             }
             for (var21 in biomesTransitions2) {
                 if (var21 == null) {
+                    var out112: haxe.io.BytesBuffer;
                     out112 = __ctx.out;
                     if ((@:privateAccess out112.pos) == (@:privateAccess out112.size)) {
                         (@:privateAccess out112.__expand(0));
                     }
+                    var b77: hl.Bytes;
                     b77 = (@:privateAccess out112.b);
+                    var pos77: Int;
                     pos77 = (@:privateAccess out112.pos);
                     @:privateAccess out112.pos = pos77 + 1;
                     b77[pos77] = 0;
                 } else {
+                    var var1195: Int;
                     var1195 = 0;
                     if (var21.from != null) {
                         var1195 = var1195 | 1;
@@ -2049,77 +1969,107 @@ class UserStats implements hxbit.Serializable {
                     if (var21.to != null) {
                         var1195 = var1195 | 2;
                     }
+                    var var1203: Int;
                     var1203 = var1195 + 1;
                     if (var1195 + 1 >= 0 && var1195 + 1 < 128) {
+                        var out113: haxe.io.BytesBuffer;
                         out113 = __ctx.out;
                         if ((@:privateAccess out113.pos) == (@:privateAccess out113.size)) {
                             (@:privateAccess out113.__expand(0));
                         }
+                        var b78: hl.Bytes;
                         b78 = (@:privateAccess out113.b);
+                        var pos78: Int;
                         pos78 = (@:privateAccess out113.pos);
                         @:privateAccess out113.pos = pos78 + 1;
                         b78[pos78] = var1203;
                     } else {
+                        var out114: haxe.io.BytesBuffer;
                         out114 = __ctx.out;
                         if ((@:privateAccess out114.pos) == (@:privateAccess out114.size)) {
                             (@:privateAccess out114.__expand(0));
                         }
+                        var b79: hl.Bytes;
                         b79 = (@:privateAccess out114.b);
+                        var pos79: Int;
                         pos79 = (@:privateAccess out114.pos);
                         @:privateAccess out114.pos = pos79 + 1;
                         b79[pos79] = 128;
+                        var out115: haxe.io.BytesBuffer;
                         out115 = __ctx.out;
+                        var pos80: Int;
                         pos80 = (@:privateAccess out115.pos);
                         if ((@:privateAccess out115.size) < (@:privateAccess out115.pos) + 4) {
                             (@:privateAccess out115.__expand(0));
                         }
+                        var b80: hl.Bytes;
                         b80 = (@:privateAccess out115.b);
+                        var pos81: Int;
                         pos81 = (@:privateAccess out115.pos);
                         b80.setI32((@:privateAccess out115.pos), var1203);
+                        var pos82: Int;
                         pos82 = (@:privateAccess out115.pos);
                         @:privateAccess out115.pos += 4;
                     }
                     if (var1195 & 1 != 0) {
+                        var from2: String;
                         from2 = var21.from;
                         if (from2 == null) {
+                            var out116: haxe.io.BytesBuffer;
                             out116 = __ctx.out;
                             if ((@:privateAccess out116.pos) == (@:privateAccess out116.size)) {
                                 (@:privateAccess out116.__expand(0));
                             }
+                            var b81: hl.Bytes;
                             b81 = (@:privateAccess out116.b);
+                            var pos83: Int;
                             pos83 = (@:privateAccess out116.pos);
                             @:privateAccess out116.pos = pos83 + 1;
                             b81[pos83] = 0;
                         } else {
+                            var ofString3: haxe.io.Bytes;
                             ofString3 = haxe.io.Bytes.ofString(from2, null);
+                            var length2: Int;
                             length2 = ofString3.length;
+                            var var1249: Int;
                             var1249 = ofString3.length + 1;
                             if (var1249 >= 0 && var1249 < 128) {
+                                var out117: haxe.io.BytesBuffer;
                                 out117 = __ctx.out;
                                 if ((@:privateAccess out117.pos) == (@:privateAccess out117.size)) {
                                     (@:privateAccess out117.__expand(0));
                                 }
+                                var b82: hl.Bytes;
                                 b82 = (@:privateAccess out117.b);
+                                var pos84: Int;
                                 pos84 = (@:privateAccess out117.pos);
                                 @:privateAccess out117.pos = pos84 + 1;
                                 b82[pos84] = var1249;
                             } else {
+                                var out118: haxe.io.BytesBuffer;
                                 out118 = __ctx.out;
                                 if ((@:privateAccess out118.pos) == (@:privateAccess out118.size)) {
                                     (@:privateAccess out118.__expand(0));
                                 }
+                                var b83: hl.Bytes;
                                 b83 = (@:privateAccess out118.b);
+                                var pos85: Int;
                                 pos85 = (@:privateAccess out118.pos);
                                 @:privateAccess out118.pos = pos85 + 1;
                                 b83[pos85] = 128;
+                                var out119: haxe.io.BytesBuffer;
                                 out119 = __ctx.out;
+                                var pos86: Int;
                                 pos86 = (@:privateAccess out119.pos);
                                 if ((@:privateAccess out119.size) < (@:privateAccess out119.pos) + 4) {
                                     (@:privateAccess out119.__expand(0));
                                 }
+                                var b84: hl.Bytes;
                                 b84 = (@:privateAccess out119.b);
+                                var pos87: Int;
                                 pos87 = (@:privateAccess out119.pos);
                                 b84.setI32((@:privateAccess out119.pos), var1249);
+                                var pos88: Int;
                                 pos88 = (@:privateAccess out119.pos);
                                 @:privateAccess out119.pos += 4;
                             }
@@ -2127,46 +2077,64 @@ class UserStats implements hxbit.Serializable {
                         }
                     }
                     if (var1195 & 2 != 0) {
+                        var to2: String;
                         to2 = var21.to;
                         if (to2 == null) {
+                            var out120: haxe.io.BytesBuffer;
                             out120 = __ctx.out;
                             if ((@:privateAccess out120.pos) == (@:privateAccess out120.size)) {
                                 (@:privateAccess out120.__expand(0));
                             }
+                            var b85: hl.Bytes;
                             b85 = (@:privateAccess out120.b);
+                            var pos89: Int;
                             pos89 = (@:privateAccess out120.pos);
                             @:privateAccess out120.pos = pos89 + 1;
                             b85[pos89] = 0;
                         } else {
+                            var ofString4: haxe.io.Bytes;
                             ofString4 = haxe.io.Bytes.ofString(to2, null);
+                            var length3: Int;
                             length3 = ofString4.length;
+                            var var1301: Int;
                             var1301 = ofString4.length + 1;
                             if (var1301 >= 0 && var1301 < 128) {
+                                var out121: haxe.io.BytesBuffer;
                                 out121 = __ctx.out;
                                 if ((@:privateAccess out121.pos) == (@:privateAccess out121.size)) {
                                     (@:privateAccess out121.__expand(0));
                                 }
+                                var b86: hl.Bytes;
                                 b86 = (@:privateAccess out121.b);
+                                var pos90: Int;
                                 pos90 = (@:privateAccess out121.pos);
                                 @:privateAccess out121.pos = pos90 + 1;
                                 b86[pos90] = var1301;
                             } else {
+                                var out122: haxe.io.BytesBuffer;
                                 out122 = __ctx.out;
                                 if ((@:privateAccess out122.pos) == (@:privateAccess out122.size)) {
                                     (@:privateAccess out122.__expand(0));
                                 }
+                                var b87: hl.Bytes;
                                 b87 = (@:privateAccess out122.b);
+                                var pos91: Int;
                                 pos91 = (@:privateAccess out122.pos);
                                 @:privateAccess out122.pos = pos91 + 1;
                                 b87[pos91] = 128;
+                                var out123: haxe.io.BytesBuffer;
                                 out123 = __ctx.out;
+                                var pos92: Int;
                                 pos92 = (@:privateAccess out123.pos);
                                 if ((@:privateAccess out123.size) < (@:privateAccess out123.pos) + 4) {
                                     (@:privateAccess out123.__expand(0));
                                 }
+                                var b88: hl.Bytes;
                                 b88 = (@:privateAccess out123.b);
+                                var pos93: Int;
                                 pos93 = (@:privateAccess out123.pos);
                                 b88.setI32((@:privateAccess out123.pos), var1301);
+                                var pos94: Int;
                                 pos94 = (@:privateAccess out123.pos);
                                 @:privateAccess out123.pos += 4;
                             }
@@ -2196,23 +2164,30 @@ class UserStats implements hxbit.Serializable {
             }
             var var1355: Int = var1349.length + 1;
             if (var1355 >= 0 && var1355 < 128) {
+                var out125: haxe.io.BytesBuffer;
                 out125 = __ctx.out;
                 if ((@:privateAccess out125.pos) == (@:privateAccess out125.size)) {
                     (@:privateAccess out125.__expand(0));
                 }
+                var b90: hl.Bytes;
                 b90 = (@:privateAccess out125.b);
+                var pos96: Int;
                 pos96 = (@:privateAccess out125.pos);
                 @:privateAccess out125.pos = pos96 + 1;
                 b90[pos96] = var1355;
             } else {
+                var out126: haxe.io.BytesBuffer;
                 out126 = __ctx.out;
                 if ((@:privateAccess out126.pos) == (@:privateAccess out126.size)) {
                     (@:privateAccess out126.__expand(0));
                 }
+                var b91: hl.Bytes;
                 b91 = (@:privateAccess out126.b);
+                var pos97: Int;
                 pos97 = (@:privateAccess out126.pos);
                 @:privateAccess out126.pos = pos97 + 1;
                 b91[pos97] = 128;
+                var out127: haxe.io.BytesBuffer;
                 out127 = __ctx.out;
                 if ((@:privateAccess out127.size) < (@:privateAccess out127.pos) + 4) {
                     (@:privateAccess out127.__expand(0));
@@ -2222,65 +2197,90 @@ class UserStats implements hxbit.Serializable {
             }
             for (var1389 in var1349) {
                 if (var1389 == null) {
+                    var out128: haxe.io.BytesBuffer;
                     out128 = __ctx.out;
                     if ((@:privateAccess out128.pos) == (@:privateAccess out128.size)) {
                         (@:privateAccess out128.__expand(0));
                     }
+                    var b92: hl.Bytes;
                     b92 = (@:privateAccess out128.b);
+                    var pos98: Int;
                     pos98 = (@:privateAccess out128.pos);
                     @:privateAccess out128.pos = pos98 + 1;
                     b92[pos98] = 0;
                 } else {
+                    var ofString5: haxe.io.Bytes;
                     ofString5 = haxe.io.Bytes.ofString(var1389, null);
+                    var length4: Int;
                     length4 = ofString5.length;
+                    var var1405: Int;
                     var1405 = ofString5.length + 1;
                     if (var1405 >= 0 && var1405 < 128) {
+                        var out129: haxe.io.BytesBuffer;
                         out129 = __ctx.out;
                         if ((@:privateAccess out129.pos) == (@:privateAccess out129.size)) {
                             (@:privateAccess out129.__expand(0));
                         }
+                        var b93: hl.Bytes;
                         b93 = (@:privateAccess out129.b);
+                        var pos99: Int;
                         pos99 = (@:privateAccess out129.pos);
                         @:privateAccess out129.pos = pos99 + 1;
                         b93[pos99] = var1405;
                     } else {
+                        var out130: haxe.io.BytesBuffer;
                         out130 = __ctx.out;
                         if ((@:privateAccess out130.pos) == (@:privateAccess out130.size)) {
                             (@:privateAccess out130.__expand(0));
                         }
+                        var b94: hl.Bytes;
                         b94 = (@:privateAccess out130.b);
+                        var pos100: Int;
                         pos100 = (@:privateAccess out130.pos);
                         @:privateAccess out130.pos = pos100 + 1;
                         b94[pos100] = 128;
+                        var out131: haxe.io.BytesBuffer;
                         out131 = __ctx.out;
+                        var pos101: Int;
                         pos101 = (@:privateAccess out131.pos);
                         if ((@:privateAccess out131.size) < (@:privateAccess out131.pos) + 4) {
                             (@:privateAccess out131.__expand(0));
                         }
+                        var b95: hl.Bytes;
                         b95 = (@:privateAccess out131.b);
+                        var pos102: Int;
                         pos102 = (@:privateAccess out131.pos);
                         b95.setI32((@:privateAccess out131.pos), var1405);
+                        var pos103: Int;
                         pos103 = (@:privateAccess out131.pos);
                         @:privateAccess out131.pos += 4;
                     }
                     (@:privateAccess __ctx.out.__add((@:privateAccess ofString5.b), 0, ofString5.length));
                 }
+                var get2: Dynamic;
                 get2 = incentivizedBiomesStats2.get(var1389);
+                var var31: Float;
                 var31 = cast(get2, Float);
+                var out132: haxe.io.BytesBuffer;
                 out132 = __ctx.out;
+                var pos104: Int;
                 pos104 = (@:privateAccess out132.pos);
                 if ((@:privateAccess out132.size) < (@:privateAccess out132.pos) + 4) {
                     (@:privateAccess out132.__expand(0));
                 }
+                var pos105: Int;
                 pos105 = (@:privateAccess out132.pos);
                 if ((@:privateAccess out132.pos) & 3 == 0) {
                     (@:privateAccess out132.b).setF32((@:privateAccess out132.pos), var31);
                 } else {
+                    var bytesAlignBuffer: hl.Bytes;
                     bytesAlignBuffer = (@:privateAccess haxe.io.Bytes.alignBuffer);
+                    var var1455: Single;
                     var1455 = var31;
                     bytesAlignBuffer.setF32(0, var1455);
                     ((@:privateAccess out132.b)).blit((@:privateAccess out132.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                 }
+                var pos106: Int;
                 pos106 = (@:privateAccess out132.pos);
                 @:privateAccess out132.pos += 4;
             }
@@ -2408,37 +2408,6 @@ class UserStats implements hxbit.Serializable {
     }
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
-        var var21: String;
-        var var34: Array<BiomeStat>;
-        var e0: BiomeStat;
-        var var400: Array<MonsterStat>;
-        var e01: MonsterStat;
-        var var498: Array<{ var from: String; var to: String; }>;
-        var input38: haxe.io.Bytes;
-        var inPos3: Int;
-        var var57: Int;
-        var var507: Int;
-        var e02: { var from: String; var to: String; };
-        var var515: Int;
-        var var516: String;
-        var var23: String;
-        var input39: haxe.io.Bytes;
-        var inPos39: Int;
-        var var522: Int;
-        var var524: Int;
-        var var63: String;
-        var input40: haxe.io.Bytes;
-        var inPos40: Int;
-        var var543: Int;
-        var var545: Int;
-        var var555: String;
-        var var70: haxe.Constraints.IMap<Dynamic, Dynamic>;
-        var input42: haxe.io.Bytes;
-        var inPos42: Int;
-        var var585: Int;
-        var var587: Int;
-        var k0: String;
-        var v0: Float;
         var input2: haxe.io.Bytes = __ctx.input;
         var inPos2: Int = __ctx.inPos;
         var var4: Int = inPos2;
@@ -2578,6 +2547,7 @@ class UserStats implements hxbit.Serializable {
             var221 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var21: String;
         if (var221 == 0) {
             var21 = null;
         } else {
@@ -2674,12 +2644,14 @@ class UserStats implements hxbit.Serializable {
             var326 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var34: Array<BiomeStat>;
         if (var326 == 0) {
             var34 = null;
         } else {
             var34 = ([] : Array<BiomeStat>);
             var var337: Int = var326 - 1;
             for (var37 in 0...var337) {
+                var e0: BiomeStat;
                 e0 = (cast __ctx.getRef(BiomeStat, BiomeStat.__clid) : BiomeStat);
                 var34[var37] = e0;
             }
@@ -2734,12 +2706,14 @@ class UserStats implements hxbit.Serializable {
             var391 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var400: Array<MonsterStat>;
         if (var391 == 0) {
             var400 = null;
         } else {
             var400 = ([] : Array<MonsterStat>);
             var var406: Int = var391 - 1;
             for (var45 in 0...var406) {
+                var e01: MonsterStat;
                 e01 = (cast __ctx.getRef(MonsterStat, MonsterStat.__clid) : MonsterStat);
                 var400[var45] = e01;
             }
@@ -2818,37 +2792,51 @@ class UserStats implements hxbit.Serializable {
             var490 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var498: Array<{ var from: String; var to: String; }>;
         if (var490 == 0) {
             var498 = null;
         } else {
             var498 = ([] : Array<{ var from: String; var to: String; }>);
             var var504: Int = var490 - 1;
             for (var55 in 0...var504) {
+                var input38: haxe.io.Bytes;
                 input38 = __ctx.input;
+                var inPos3: Int;
                 inPos3 = __ctx.inPos;
+                var var57: Int;
                 var57 = inPos3;
                 __ctx.inPos = inPos3 + 1;
+                var var507: Int;
                 var507 = input38.get(inPos3);
                 if (var507 == 128) {
                     var507 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var e02: { var from: String; var to: String; };
                 if (var507 == 0) {
                     e02 = null;
                 } else {
+                    var var515: Int;
                     var515 = var507 - 1;
+                    var var516: String;
                     var516 = null;
+                    var var23: String;
                     var23 = null;
                     if (var515 & 1 != 0) {
+                        var input39: haxe.io.Bytes;
                         input39 = __ctx.input;
+                        var inPos39: Int;
                         inPos39 = __ctx.inPos;
+                        var var522: Int;
                         var522 = inPos39;
                         __ctx.inPos = inPos39 + 1;
+                        var var524: Int;
                         var524 = input39.get(inPos39);
                         if (var524 == 128) {
                             var524 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
                         }
+                        var var63: String;
                         if (var524 == 0) {
                             var63 = null;
                         } else {
@@ -2858,15 +2846,20 @@ class UserStats implements hxbit.Serializable {
                         var23 = var63;
                     }
                     if (var515 & 2 != 0) {
+                        var input40: haxe.io.Bytes;
                         input40 = __ctx.input;
+                        var inPos40: Int;
                         inPos40 = __ctx.inPos;
+                        var var543: Int;
                         var543 = inPos40;
                         __ctx.inPos = inPos40 + 1;
+                        var var545: Int;
                         var545 = input40.get(inPos40);
                         if (var545 == 128) {
                             var545 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
                         }
+                        var var555: String;
                         if (var545 == 0) {
                             var555 = null;
                         } else {
@@ -2893,6 +2886,7 @@ class UserStats implements hxbit.Serializable {
             __ctx.inPos += 4;
         }
         var var580: Int = var572;
+        var var70: haxe.Constraints.IMap<Dynamic, Dynamic>;
         if (var572 == 0) {
             var70 = null;
         } else {
@@ -2902,21 +2896,27 @@ class UserStats implements hxbit.Serializable {
                 if (var580 <= 0) {
                     break;
                 }
+                var input42: haxe.io.Bytes;
                 input42 = __ctx.input;
+                var inPos42: Int;
                 inPos42 = __ctx.inPos;
+                var var585: Int;
                 var585 = inPos42;
                 __ctx.inPos = inPos42 + 1;
+                var var587: Int;
                 var587 = input42.get(inPos42);
                 if (var587 == 128) {
                     var587 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var k0: String;
                 if (var587 == 0) {
                     k0 = null;
                 } else {
                     k0 = __ctx.input.getString(__ctx.inPos, var587 - 1, null);
                     __ctx.inPos += var587 - 1;
                 }
+                var v0: Float;
                 v0 = __ctx.input.getFloat(__ctx.inPos);
                 __ctx.inPos += 4;
                 var70.set(k0, v0);

@@ -14,8 +14,6 @@ class IntroduceAmazonTactic extends GameCinematic {
     public var hero: en.Hero;
 
     public function new(_hero: en.Hero) {
-        var var56: Int;
-        var var69: Int;
         super();
         var game: pr.Game = pr.Game.ME;
         this.hero = _hero;
@@ -28,6 +26,7 @@ class IntroduceAmazonTactic extends GameCinematic {
         var name: String = langT.get(servante2._infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
+        var var56: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var56 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -36,6 +35,7 @@ class IntroduceAmazonTactic extends GameCinematic {
         var var63: Int = Std.int(var56 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
         nameBossTxt.posChanged = true;
         nameBossTxt.x = var63;
+        var var69: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var69 = Process.CUSTOM_STAGE_HEIGHT;
         } else {

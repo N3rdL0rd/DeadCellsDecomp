@@ -162,9 +162,9 @@ class BossRushStatueSelector extends GridSelector {
     }
 
     public function getSectionIndex(index: Int): Int {
-        var section: { var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; };
         var sectionsLength: Int = this.sections.length;
         for (i in 0...sectionsLength) {
+            var section: { var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; };
             section = this.sections[i];
             if (index >= section.firstIndex) {
                 if (i + 1 >= this.sections.length) {
@@ -297,10 +297,6 @@ class BossRushStatueSelector extends GridSelector {
     }
 
     public function updateBackground(bgSpr: HSprite, selected: Bool, hasCursor: Bool): Void {
-        var bgSprPivot: SpritePivot;
-        var var55: LibGroup;
-        var var57: LibGroup;
-        var var60: FrameData;
         var bgGroup: String = "iconBRStatueBack";
         if (selected) {
             bgGroup = bgGroup + "Select";
@@ -326,6 +322,7 @@ class BossRushStatueSelector extends GridSelector {
                 bgSpr.lib.addChild(bgSpr);
             }
             if (bgSpr.pivot.isUndefined) {
+                var bgSprPivot: SpritePivot;
                 bgSprPivot = bgSpr.pivot;
                 bgSprPivot.centerFactorX = bgSpr.lib.defaultCenterX;
                 bgSprPivot.centerFactorY = bgSpr.lib.defaultCenterY;
@@ -339,6 +336,7 @@ class BossRushStatueSelector extends GridSelector {
         if (!bgSpr.destroyed && bgSpr.lib != null && bgSpr.groupName != null) {
             var bgSprLib2: SpriteLib = bgSpr.lib;
             var bgSprGroupName: String = bgSpr.groupName;
+            var var55: LibGroup;
             if (bgSprGroupName == null) {
                 var55 = bgSprLib2.currentGroup;
             } else {
@@ -347,11 +345,13 @@ class BossRushStatueSelector extends GridSelector {
             bgSpr.group = var55;
             var bgSprLib: SpriteLib = bgSpr.lib;
             var bgSprGroupName2: String = bgSpr.groupName;
+            var var57: LibGroup;
             if (bgSprGroupName2 == null) {
                 var57 = bgSprLib.currentGroup;
             } else {
                 var57 = bgSprLib.groups.get(bgSprGroupName2);
             }
+            var var60: FrameData;
             if (var57 == null) {
                 var60 = null;
             } else {
@@ -377,16 +377,16 @@ class BossRushStatueSelector extends GridSelector {
     }
 
     public override function setMainFlowPos(): Void {
-        var var15: Int;
-        var var25: Int;
         this.mainFlow.reflow();
         var mainFlow2: h2d.Flow = this.mainFlow;
+        var var15: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var15 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
             var15 = hxd.Window.getInstance().get_width();
         }
         var var20: Float = var15 / 3.0 - this.mainFlow.get_outerWidth() / 2.0;
+        var var25: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var25 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {

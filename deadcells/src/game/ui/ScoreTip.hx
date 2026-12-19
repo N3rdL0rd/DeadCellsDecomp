@@ -21,13 +21,11 @@ class ScoreTip extends Process {
     public var fromY: Float;
 
     public function new(e: Entity, v: Null<Int> = 0, stepExtra: Null<Int> = 0, isTop: Null<Bool> = false) {
-        var var64: Float;
-        var var91: String;
-        var t: String;
         super(e._level.game);
         this.e = e;
         this.level = e._level;
         this.fromX = (e.cx + e.xr) * 24.0;
+        var var64: Float;
         if (cast(isTop, Bool)) {
             var64 = (e.cy + e.yr) * 24.0 - e.hei;
         } else {
@@ -47,6 +45,8 @@ class ScoreTip extends Process {
         this.offY = 40.0;
         this.text = new Text(this.f, true, null);
         var text2: Text = this.text;
+        var var91: String;
+        var t: String;
         if (cast(isTop, Bool)) {
             var langT: GetText = Lang.t;
             var5 = Std.int(cast 5);

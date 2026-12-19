@@ -51,82 +51,6 @@ class BeholderPit extends BiomeDisp {
     }
 
     public override function decorateRoom(r: Room): Void {
-        var mcx: Int;
-        var mcy: Int;
-        var mCustomId: String;
-        var var118: Int;
-        var var120: Null<Float>;
-        var var34: Null<Float>;
-        var hSprite: HSprite;
-        var pivot2: SpritePivot;
-        var addShader2: hxsl.Shader;
-        var addShader3: hxsl.Shader;
-        var var138: Int;
-        var var140: Null<Float>;
-        var var142: Null<Float>;
-        var hSprite2: HSprite;
-        var pivot3: SpritePivot;
-        var addShader4: hxsl.Shader;
-        var addShader5: hxsl.Shader;
-        var var182: Int;
-        var var47: Int;
-        var var185: Null<Float>;
-        var var187: Null<Float>;
-        var e: HSprite;
-        var ePivot: SpritePivot;
-        var addShader6: hxsl.Shader;
-        var addShader7: hxsl.Shader;
-        var shader2: hxsl.Shader;
-        var var224: NormalMap;
-        var scale__2: h3d.Vector;
-        var var57: Int;
-        var var226: Float;
-        var var58: Int;
-        var var228: Null<Float>;
-        var var63: Null<Float>;
-        var ePivot2: SpritePivot;
-        var addShader8: hxsl.Shader;
-        var addShader9: hxsl.Shader;
-        var shader3: hxsl.Shader;
-        var var264: NormalMap;
-        var scale__3: h3d.Vector;
-        var var268: Null<Float>;
-        var var71: Null<Float>;
-        var ePivot3: SpritePivot;
-        var var289: Float;
-        var var69: Int;
-        var addShader10: hxsl.Shader;
-        var var76: Int;
-        var var329: Int;
-        var var331: Null<Float>;
-        var var333: Null<Float>;
-        var hSprite3: HSprite;
-        var pivot4: SpritePivot;
-        var var369: Int;
-        var var371: Null<Float>;
-        var var373: Null<Float>;
-        var hSprite4: HSprite;
-        var pivot5: SpritePivot;
-        var var409: Int;
-        var var411: Null<Float>;
-        var var413: Null<Float>;
-        var hSprite5: HSprite;
-        var pivot6: SpritePivot;
-        var var449: Int;
-        var var451: Null<Float>;
-        var var453: Null<Float>;
-        var hSprite6: HSprite;
-        var pivot7: SpritePivot;
-        var var489: Int;
-        var var491: Null<Float>;
-        var var493: Null<Float>;
-        var hSprite7: HSprite;
-        var pivot8: SpritePivot;
-        var var530: Int;
-        var var532: Null<Float>;
-        var var534: Null<Float>;
-        var hSprite8: HSprite;
-        var pivot9: SpritePivot;
         super.decorateRoom(r);
         var var5: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
         var5[0] = cast { inner: 1160175, outer: 63231, animationTextureMask: (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture(), animationSpeed: 0.049999999999999996 };
@@ -134,10 +58,86 @@ class BeholderPit extends BiomeDisp {
         var glowShader: GlowKey = new GlowKey(colorsData);
         var normalShader: NormalMap = new NormalMap(this.level.norm);
         for (m in r.getMarkersOfType("CustomDeco")) {
+            var mcx: Int;
             mcx = r.x + m.cx;
+            var mcy: Int;
             mcy = r.y + m.cy;
+            var mCustomId: String;
             mCustomId = m.customId;
             if (mCustomId != null) {
+                var var118: Int;
+                var var120: Null<Float>;
+                var var34: Null<Float>;
+                var hSprite: HSprite;
+                var pivot2: SpritePivot;
+                var addShader2: hxsl.Shader;
+                var addShader3: hxsl.Shader;
+                var var138: Int;
+                var var140: Null<Float>;
+                var var142: Null<Float>;
+                var hSprite2: HSprite;
+                var pivot3: SpritePivot;
+                var addShader4: hxsl.Shader;
+                var addShader5: hxsl.Shader;
+                var var182: Int;
+                var var47: Int;
+                var var185: Null<Float>;
+                var var187: Null<Float>;
+                var e: HSprite;
+                var ePivot: SpritePivot;
+                var addShader6: hxsl.Shader;
+                var addShader7: hxsl.Shader;
+                var shader2: hxsl.Shader;
+                var var224: NormalMap;
+                var scale__2: h3d.Vector;
+                var var57: Int;
+                var var226: Float;
+                var var58: Int;
+                var var228: Null<Float>;
+                var var63: Null<Float>;
+                var ePivot2: SpritePivot;
+                var addShader8: hxsl.Shader;
+                var addShader9: hxsl.Shader;
+                var shader3: hxsl.Shader;
+                var var264: NormalMap;
+                var scale__3: h3d.Vector;
+                var var268: Null<Float>;
+                var var71: Null<Float>;
+                var ePivot3: SpritePivot;
+                var var289: Float;
+                var var69: Int;
+                var addShader10: hxsl.Shader;
+                var var76: Int;
+                var var329: Int;
+                var var331: Null<Float>;
+                var var333: Null<Float>;
+                var hSprite3: HSprite;
+                var pivot4: SpritePivot;
+                var var369: Int;
+                var var371: Null<Float>;
+                var var373: Null<Float>;
+                var hSprite4: HSprite;
+                var pivot5: SpritePivot;
+                var var409: Int;
+                var var411: Null<Float>;
+                var var413: Null<Float>;
+                var hSprite5: HSprite;
+                var pivot6: SpritePivot;
+                var var449: Int;
+                var var451: Null<Float>;
+                var var453: Null<Float>;
+                var hSprite6: HSprite;
+                var pivot7: SpritePivot;
+                var var489: Int;
+                var var491: Null<Float>;
+                var var493: Null<Float>;
+                var hSprite7: HSprite;
+                var pivot8: SpritePivot;
+                var var530: Int;
+                var var532: Null<Float>;
+                var var534: Null<Float>;
+                var hSprite8: HSprite;
+                var pivot9: SpritePivot;
                 switch (mCustomId) {
                     case "CemBuilding":
                         var118 = Const.DP_ROOM_WALLS_BG;
@@ -682,8 +682,6 @@ class BeholderPit extends BiomeDisp {
     }
 
     public function addSmallDoors(z: DecoZone): Void {
-        var doorX: Int;
-        var lightX: Int;
         var d: { var space: Int; var tile: String; } = this.rng.arrayPick((cast this.smallDoorTiles : Array<Dynamic>));
         var ndoors: Int = Std.int((z.xmax - z.xmin) / d.space);
         if (ndoors == 0) {
@@ -694,8 +692,10 @@ class BeholderPit extends BiomeDisp {
         var floorY: Int = z.ymax * 24;
         var lightY: Int = floorY - 48;
         for (i in 0...ndoors) {
+            var doorX: Int;
             doorX = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
             if (i < ndoors - 1) {
+                var lightX: Int;
                 lightX = doorX + (Std.int(tile.width + margin) >> 1);
                 super.addTorch(lightX, lightY, null);
             }
@@ -835,12 +835,6 @@ class BeholderPit extends BiomeDisp {
     }
 
     public function addCandleBones(z: DecoZone): Void {
-        var candleX: Int;
-        var sbAlcovesTorches2: HSpriteBatch;
-        var fx: HSpriteBE;
-        var fxPivot: SpritePivot;
-        var fxPivot2: SpritePivot;
-        var var124: AnimManager;
         var n: Int = Std.int((z.xmax - z.xmin) / 4.0);
         if (n == 0) {
             return;
@@ -850,14 +844,18 @@ class BeholderPit extends BiomeDisp {
         var floorY: Int = z.ymax * 24;
         var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
         for (i in 0...n) {
+            var candleX: Int;
             candleX = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
             super.addPixelTile(this.groupMainProps, tile, candleX, floorY, 786432, null, null, null, null, null);
             if (fxLevelCandle != null) {
+                var sbAlcovesTorches2: HSpriteBatch;
                 sbAlcovesTorches2 = this.sbAlcovesTorches;
                 if (sbAlcovesTorches2.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
                     sbAlcovesTorches2.tile.setTexture(fxLevelCandle.pages[0].innerTex);
                 }
+                var fx: HSpriteBE;
                 fx = new HSpriteBE(sbAlcovesTorches2, fxLevelCandle, "fxCandleBones", 0);
+                var fxPivot: SpritePivot;
                 fxPivot = fx.pivot;
                 fxPivot.centerFactorX = 0.0;
                 fxPivot.centerFactorY = 0.0;
@@ -874,6 +872,7 @@ class BeholderPit extends BiomeDisp {
                     }
                 }
                 fx._animManager.play("fxCandleBones", 99999, null);
+                var fxPivot2: SpritePivot;
                 fxPivot2 = fx.pivot;
                 fxPivot2.centerFactorX = 0.5;
                 fxPivot2.centerFactorY = 1.0;
@@ -891,6 +890,7 @@ class BeholderPit extends BiomeDisp {
                         fx.onAnimManAlloc(fx._animManager);
                     }
                 }
+                var var124: AnimManager;
                 var124 = fx._animManager;
                 if (!var124.destroyed && var124.stack.length > 0) {
                     var124.stack[var124.stack.length - 1].speed = 0.25;
@@ -906,12 +906,12 @@ class BeholderPit extends BiomeDisp {
     }
 
     public override function clear(): Void {
-        var e: h2d.Object<Dynamic>;
         super.clear();
         if (this.sbAlcovesTorches != null) {
             var sbAlcovesTorchesChildren: Array<h2d.Object<Dynamic>> = cast this.sbAlcovesTorches.children;
             var length2: Int = sbAlcovesTorchesChildren.length;
             for (var6 in 0...length2) {
+                var e: h2d.Object<Dynamic>;
                 e = sbAlcovesTorchesChildren[var6];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);

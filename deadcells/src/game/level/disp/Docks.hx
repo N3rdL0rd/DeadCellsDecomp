@@ -32,8 +32,6 @@ class Docks extends BiomeDisp {
     public var sbWaterFx: HSpriteBatch;
 
     public function new(p: pr.Level, map: LevelMap) {
-        var var45: Int;
-        var var47: Int;
         super(p, map, null);
         var levelMap: LevelMap = this.level.map;
         var bounds: h2d.col.Bounds = new h2d.col.Bounds();
@@ -41,7 +39,9 @@ class Docks extends BiomeDisp {
         for (var13 in levelMap.rooms) {
             for (var17 in (cast var13.markers : Array<Marker>)) {
                 if (var17.kind == "ReflectWater") {
+                    var var45: Int;
                     var45 = var13.x + var17.cx;
+                    var var47: Int;
                     var47 = var13.y + var17.cy;
                     if (var8 || var45 < bounds.xMin) {
                         bounds.xMin = var45;
@@ -276,15 +276,15 @@ class Docks extends BiomeDisp {
     }
 
     public override function decorateRoom(r: Room): Void {
-        var mcx: Int;
-        var mcy: Int;
-        var mCustomId: String;
         super.decorateRoom(r);
         var m: Marker = null;
+        var mcx: Int;
+        var mcy: Int;
         for (m_it in r.getMarkersOfType("CustomDeco")) {
             m = m_it;
             mcx = r.x + m.cx;
             mcy = r.y + m.cy;
+            var mCustomId: String;
             mCustomId = m.customId;
             switch (mCustomId) {
                 case "wallTrSmall5", "wallTrSmallLeft5":
@@ -303,62 +303,27 @@ class Docks extends BiomeDisp {
     }
 
     public override function decorateLevel(): Void {
-        var var84: Int;
-        var var97: Int;
-        var rng2: Rand;
-        var seed2: Float;
-        var var102: Float;
-        var var105: Int;
-        var var26: Int;
-        var var134: Int;
-        var var137: Int;
-        var cx: Int;
-        var var179: Float;
-        var levelFx: Fx;
-        var e: Emitter;
-        var emitters2: Array<Emitter>;
-        var var59: (Void -> Bool);
-        var var61: (Void -> Void);
-        var levelSlib: SpriteLib;
-        var sbCaustics2: HSpriteBatch;
-        var tile2: h2d.Tile;
-        var isDisposed2: Bool;
-        var caustic: HSpriteBE;
-        var causticPivot: SpritePivot;
-        var var229: AnimManager;
-        var rng3: Rand;
-        var seed3: Float;
-        var var235: Float;
-        var var39: Int;
-        var var243: Float;
-        var stack2: Array<AnimInstance>;
-        var var261: AnimManager;
-        var play2: AnimManager;
-        var levelSlib2: SpriteLib;
-        var sbCaustics3: HSpriteBatch;
-        var var270: Null<Float>;
-        var tile3: h2d.Tile;
-        var isDisposed3: Bool;
-        var causticPivot2: SpritePivot;
-        var var303: AnimManager;
-        var rng4: Rand;
-        var seed4: Float;
-        var var309: Float;
-        var var321: Float;
-        var var344: AnimManager;
         super.decorateLevel();
+        var cx: Int;
         for (pf in this.lmap.listDecoPlatforms(15, 8192, 10)) {
+            var var84: Int;
             var84 = Std.int(pf.wid / 3.0);
             for (x in 0...var84) {
                 super.addTile(this.groupBackWalls, "bridgeRamp", pf.cx + x * 3, pf.cy, cast 0, cast 1, cast 0, cast 1, null, null, null, null, null, null);
             }
+            var var97: Int;
             var97 = Math.round((pf.wid - 10) / 10.0);
             for (x in 0...var97) {
+                var rng2: Rand;
                 rng2 = this.rng;
+                var seed2: Float;
                 seed2 = rng2.seed;
+                var var102: Float;
                 var102 = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var102;
+                var var105: Int;
                 var105 = pf.cx + 8;
+                var var26: Int;
                 var26 = Std.int(var102);
                 var26 = var26 & 1073741823;
                 var26 = var26 % 3;
@@ -373,7 +338,9 @@ class Docks extends BiomeDisp {
         for (var45 in this.level.map.rooms) {
             for (var47 in (cast var45.markers : Array<Marker>)) {
                 if (var47.kind == "CustomDeco" && var47.customId == "bridge") {
+                    var var134: Int;
                     var134 = var45.x + var47.cx;
+                    var var137: Int;
                     var137 = var45.y + var47.cy;
                     if (var43 || var134 < var114) {
                         var114 = var134;
@@ -396,9 +363,12 @@ class Docks extends BiomeDisp {
         for (x in 0...var155) {
             cx = Std.int(var114 + x * 6);
             super.addTile(this.groupGameplayProps, "bridgeTileFull", cx, cy, cast 0, cast 0, cast 0, cast 0, null, null, null, null, null, null);
+            var var179: Float;
             var179 = (cx + 3) * 24;
             super.addDecoLight(var179, (var115 + 1.0) * 24.0, "BridgeArch");
+            var levelFx: Fx;
             levelFx = this.level.fx;
+            var e: Emitter;
             e = new Emitter("waterPool", 60);
             if (null != null) {
                 e.x = cast(null, Float);
@@ -410,8 +380,10 @@ class Docks extends BiomeDisp {
                 e.tickS = cast(null, Float);
             }
             e.padding = 100;
+            var emitters2: Array<Emitter>;
             emitters2 = cast levelFx.emitters;
             levelFx.emitters.push(e);
+            var var59: (Void -> Bool);
             var59 = () -> {
         var var44: Float;
         var hei2: Float;
@@ -440,16 +412,23 @@ class Docks extends BiomeDisp {
             e.y = (var115 + 3.0) * 24.0 + 2.0;
             e.setSize(72.0, 5.0);
             e.tickS = 0.25;
+            var var61: (Void -> Void);
             var61 = () -> this.level.fx.waterShore(this.sbWaterFx, e);
             e.onUpdate = var61;
+            var levelSlib: SpriteLib;
             levelSlib = this.level.slib;
+            var sbCaustics2: HSpriteBatch;
             sbCaustics2 = this.sbCaustics;
+            var tile2: h2d.Tile;
             tile2 = sbCaustics2.tile;
+            var isDisposed2: Bool;
             isDisposed2 = sbCaustics2.tile.isDisposed();
             if (isDisposed2 && levelSlib.pages.length == 1) {
                 sbCaustics2.tile.setTexture(levelSlib.pages[0].innerTex);
             }
+            var caustic: HSpriteBE;
             caustic = new HSpriteBE(sbCaustics2, levelSlib, "fxCaustic", 0);
+            var causticPivot: SpritePivot;
             causticPivot = caustic.pivot;
             causticPivot.centerFactorX = 0.0;
             causticPivot.centerFactorY = 0.0;
@@ -467,16 +446,23 @@ class Docks extends BiomeDisp {
                     caustic.onAnimManAlloc(caustic._animManager);
                 }
             }
+            var var229: AnimManager;
             var229 = caustic._animManager;
+            var rng3: Rand;
             rng3 = this.rng;
+            var seed3: Float;
             seed3 = rng3.seed;
+            var var235: Float;
             var235 = (rng3.seed * 16807.0) % 2147483647.0;
             rng3.seed = var235;
+            var var39: Int;
             var39 = Std.int(var235);
             var39 = var39 & 1073741823;
             var39 = var39 % 10007;
+            var var243: Float;
             var243 = 0.8 + var39 / 10007.0 * 0.19999999999999996;
             if (!var229.destroyed && var229.stack.length > 0) {
+                var stack2: Array<AnimInstance>;
                 stack2 = cast var229.stack;
                 var39 = var229.stack.length;
                 var39 = var229.stack.length - 1;
@@ -491,21 +477,29 @@ class Docks extends BiomeDisp {
                     caustic.onAnimManAlloc(caustic._animManager);
                 }
             }
+            var var261: AnimManager;
             var261 = caustic._animManager;
+            var play2: AnimManager;
             play2 = caustic._animManager.play("fxCaustic", null, null);
             play2.loop(null);
+            var levelSlib2: SpriteLib;
             levelSlib2 = this.level.slib;
+            var sbCaustics3: HSpriteBatch;
             sbCaustics3 = this.sbCaustics;
+            var var270: Null<Float>;
             var270 = 0.5;
             if (var270 == null) {
                 var270 = 0.0;
             }
+            var tile3: h2d.Tile;
             tile3 = sbCaustics3.tile;
+            var isDisposed3: Bool;
             isDisposed3 = sbCaustics3.tile.isDisposed();
             if (isDisposed3 && levelSlib2.pages.length == 1) {
                 sbCaustics3.tile.setTexture(levelSlib2.pages[0].innerTex);
             }
             caustic = new HSpriteBE(sbCaustics3, levelSlib2, "fxPillarCaustic", 0);
+            var causticPivot2: SpritePivot;
             causticPivot2 = caustic.pivot;
             causticPivot2.centerFactorX = cast(var270, Float);
             causticPivot2.centerFactorY = 0.0;
@@ -523,11 +517,16 @@ class Docks extends BiomeDisp {
                     caustic.onAnimManAlloc(caustic._animManager);
                 }
             }
+            var var303: AnimManager;
             var303 = caustic._animManager;
+            var rng4: Rand;
             rng4 = this.rng;
+            var seed4: Float;
             seed4 = rng4.seed;
+            var var309: Float;
             var309 = (rng4.seed * 16807.0) % 2147483647.0;
             rng4.seed = var309;
+            var var321: Float;
             var321 = 0.8 + ((Std.int(var309) & 1073741823) : Int) % 10007 / 10007.0 * 0.19999999999999996;
             if (!var303.destroyed && var303.stack.length > 0) {
                 var303.stack[var303.stack.length - 1].speed = var321;
@@ -541,6 +540,7 @@ class Docks extends BiomeDisp {
                     caustic.onAnimManAlloc(caustic._animManager);
                 }
             }
+            var var344: AnimManager;
             var344 = caustic._animManager;
             caustic._animManager.play("fxPillarCaustic", null, null).loop(null);
         }
@@ -562,24 +562,15 @@ class Docks extends BiomeDisp {
     }
 
     public override function postUpdate(): Void {
-        var var16: Float;
         super.postUpdate();
         for (b in this.boats) {
+            var var16: Float;
             var16 = Math.cos(this.ftime * b.r + b.s);
             b.e.scaleX = 1.0 + 0.12 * var16;
         }
     }
 
     public function renderBackground(): Void {
-        var e: ParallaxElement;
-        var var71: Float;
-        var var72: Float;
-        var boats2: Array<{ var e: ParallaxElement; var r: Float; var s: Float; }>;
-        var rng3: Rand;
-        var var66: Int;
-        var rng2: Rand;
-        var var73: Float;
-        var var76: { var e: ParallaxElement; var r: Float; var s: Float; };
         var atlas: SpriteLib = this.level.slib;
         if (atlas.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -648,32 +639,41 @@ class Docks extends BiomeDisp {
         var scrollX: Array<Float> = cast hl.types.ArrayBase.allocF64(var189, 3);
         var y: Array<Int> = [1, 2, 3];
         var n: Int = 3;
+        var e: ParallaxElement;
         for (f in 0...n) {
             l = p1.createLayer(1, scrollX[f], 1.0);
             e = l.alloc(atlas.getTile("boat", f, 0.45, 1.0, null));
+            var var71: Float;
             var71 = vpX;
+            var var72: Float;
             var72 = vpW;
             var72 *= x[f];
             var71 += var72;
             var72 = this.horizonY;
             e.setPosition(var71, this.horizonY + y[f]);
+            var boats2: Array<{ var e: ParallaxElement; var r: Float; var s: Float; }>;
             boats2 = cast this.boats;
+            var rng3: Rand;
             rng3 = this.rng;
             var71 = rng3.seed;
             var71 = rng3.seed * 16807.0;
             var71 %= 2147483647.0;
             rng3.seed = var71;
+            var var66: Int;
             var66 = Std.int(var71);
             var66 = var66 & 1073741823;
             var66 = var66 % 10007;
             var72 = var66;
             var72 /= 10007.0;
             var72 *= 15.0;
+            var rng2: Rand;
             rng2 = this.rng;
+            var var73: Float;
             var73 = rng2.seed;
             var73 = rng2.seed * 16807.0;
             var73 %= 2147483647.0;
             rng2.seed = var73;
+            var var76: { var e: ParallaxElement; var r: Float; var s: Float; };
             var76 = cast {};
             var76.e = e;
             var76.s = var72;
@@ -734,41 +734,6 @@ class Docks extends BiomeDisp {
     }
 
     public function renderFrontRocks(): Void {
-        var rng2: Rand;
-        var var27: Null<Bool>;
-        var seed2: Float;
-        var var87: Float;
-        var var25: Int;
-        var var91: Float;
-        var var33: Float;
-        var var34: Float;
-        var t: h2d.Tile;
-        var rng3: Rand;
-        var var124: Float;
-        var rng4: Rand;
-        var var39: Float;
-        var sx: Float;
-        var rng5: Rand;
-        var seed3: Float;
-        var var143: Float;
-        var sy: Float;
-        var tHeight: Int;
-        var var159: Int;
-        var min: Int;
-        var rng6: Rand;
-        var water2: h2d.col.Bounds;
-        var yMin2: Float;
-        var var165: Int;
-        var seed4: Float;
-        var var169: Float;
-        var y: Int;
-        var p: Parallax;
-        var bmp: h2d.Bitmap;
-        var reflected: Reflected;
-        var bmpAddShader: hxsl.Shader;
-        var bmpTile: h2d.Tile;
-        var var209: Float;
-        var bmpTile2: h2d.Tile;
         var levelSlib: SpriteLib = this.level.slib;
         if (0 < 0 || !levelSlib.groups.exists("waterRock") || (levelSlib.groups.get("waterRock") : LibGroup).frames.length <= 0) {
             throw "Unknown group " + "waterRock";
@@ -779,18 +744,25 @@ class Docks extends BiomeDisp {
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         var w: Float = (lmapBounds.xMax - lmapBounds.xMin) * 0.5;
         for (i in 0...n) {
+            var rng2: Rand;
             rng2 = this.rng;
+            var var27: Null<Bool>;
             var27 = true;
             if (var27 == null) {
                 var27 = false;
             }
+            var seed2: Float;
             seed2 = rng2.seed;
+            var var87: Float;
             var87 = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var87;
+            var var25: Int;
             var25 = Std.int(var87);
             var25 = var25 & 1073741823;
             var25 = var25 % 10007;
+            var var91: Float;
             var91 = var25 / 10007.0 * (w * 0.6 / n);
+            var var33: Float;
             if (cast(var27, Bool)) {
                 var33 = rng2.seed;
                 var33 = rng2.seed * 16807.0;
@@ -800,6 +772,7 @@ class Docks extends BiomeDisp {
             } else {
                 var25 = 1;
             }
+            var var34: Float;
             var34 = i;
             var34 /= n;
             var33 = w * var34;
@@ -812,33 +785,54 @@ class Docks extends BiomeDisp {
         rng7.seed = var110;
         var b: Array<Float> = (cast pos.splice(Math.round(var107 + ((Std.int(var110) & 1073741823) : Int) % 10007 / 10007.0 * (n * 0.65 - var107)) - 1, 2) : Array<Float>);
         var posLength: Int = pos.length;
+        var y: Int;
+        var p: Parallax;
         for (i in 0...posLength) {
+            var t: h2d.Tile;
             t = this.level.slib.getTile("waterRock", i % frames, 0.5, 1.0, null);
+            var rng3: Rand;
             rng3 = this.rng;
+            var var124: Float;
             var124 = (rng3.seed * 16807.0) % 2147483647.0;
             rng3.seed = var124;
             if (((Std.int(var124) & 1073741823) : Int) % 2 == 0) {
                 t.flipX();
             }
+            var rng4: Rand;
             rng4 = this.rng;
+            var var39: Float;
             var39 = rng4.seed;
             var39 = rng4.seed * 16807.0;
             var39 %= 2147483647.0;
             rng4.seed = var39;
+            var sx: Float;
             sx = 0.8 + ((Std.int(var39) & 1073741823) : Int) % 10007 / 10007.0 * 0.3999999999999999;
+            var rng5: Rand;
             rng5 = this.rng;
+            var seed3: Float;
             seed3 = rng5.seed;
+            var var143: Float;
             var143 = (rng5.seed * 16807.0) % 2147483647.0;
             rng5.seed = var143;
+            var sy: Float;
             sy = 0.6 + ((Std.int(var143) & 1073741823) : Int) % 10007 / 10007.0 * 0.4;
+            var tHeight: Int;
             tHeight = t.height;
+            var var159: Int;
             var159 = Math.ceil(t.height * sy / 24.0);
+            var min: Int;
             min = 1 + var159;
+            var rng6: Rand;
             rng6 = this.rng;
+            var water2: h2d.col.Bounds;
             water2 = this.water;
+            var yMin2: Float;
             yMin2 = water2.yMin;
+            var var165: Int;
             var165 = Std.int(water2.yMax - water2.yMin - 4.0);
+            var seed4: Float;
             seed4 = rng6.seed;
+            var var169: Float;
             var169 = (rng6.seed * 16807.0) % 2147483647.0;
             rng6.seed = var169;
             y = min + ((Std.int(var169) & 1073741823) : Int) % ((var165 - min + 1) : Int);
@@ -847,6 +841,7 @@ class Docks extends BiomeDisp {
             p.x = pos[i];
             p.posChanged = true;
             p.y = this.horizonY + y * 24 + 3.0;
+            var bmp: h2d.Bitmap;
             bmp = new h2d.Bitmap(t, p);
             bmp.posChanged = true;
             bmp.scaleX = sx;
@@ -854,11 +849,16 @@ class Docks extends BiomeDisp {
             bmp.scaleY = sy;
             bmp.blendMode = h2d.BlendMode.None;
             super.applyLayerConf(bmp, "MainFrontWalls");
+            var reflected: Reflected;
             reflected = new Reflected(this.horizonY + y * 24);
+            var bmpAddShader: hxsl.Shader;
             bmpAddShader = bmp.addShader(reflected);
             (cast bmpAddShader : Reflected);
+            var bmpTile: h2d.Tile;
             bmpTile = bmp.tile;
+            var var209: Float;
             var209 = p.x - bmp.tile.width * 0.5;
+            var bmpTile2: h2d.Tile;
             bmpTile2 = bmp.tile;
             this.addWaterShore(var209, p.y, bmp.tile.width, p.scrollX);
         }

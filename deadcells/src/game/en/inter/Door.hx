@@ -127,27 +127,6 @@ class Door extends en.Interactive {
     }
 
     public function updateDoorSkin(): Void {
-        var var16: Float;
-        var var20: Float;
-        var var26: Float;
-        var var31: Float;
-        var var145: Float;
-        var var39: Float;
-        var var151: Float;
-        var var157: Float;
-        var var163: Float;
-        var var51: Int;
-        var var184: Int;
-        var var185: Int;
-        var var186: Int;
-        var var188: Float;
-        var var189: Int;
-        var var191: Float;
-        var var193: Float;
-        var var199: Float;
-        var var201: Float;
-        var var202: Float;
-        var var203: Float;
         this.gradient.set_visible(this.spr.visible && this.life > 0);
         this.face.set_visible(this.side.set_visible(this.hinge.set_visible(this.spr.visible)));
         if (!this.occlusion.destroyed) {
@@ -157,6 +136,7 @@ class Door extends en.Interactive {
             this.darkColorsApplied = true;
             var scrollerFogColor: h3d.Vector = this._level.lDisp.level.scroller.fogColor;
             var w2: Float = scrollerFogColor.w;
+            var var16: Float;
             if (w2 < 0.0) {
                 var16 = 0.0;
             } else {
@@ -168,6 +148,7 @@ class Door extends en.Interactive {
             }
             var var110: Int = Std.int(var16 * 255.0 + 0.499) << 24;
             var x2: Float = scrollerFogColor.x;
+            var var20: Float;
             if (x2 < 0.0) {
                 var20 = 0.0;
             } else {
@@ -179,6 +160,7 @@ class Door extends en.Interactive {
             }
             var var116: Int = var110 | Std.int(var20 * 255.0 + 0.499) << 16;
             var y2: Float = scrollerFogColor.y;
+            var var26: Float;
             if (y2 < 0.0) {
                 var26 = 0.0;
             } else {
@@ -190,6 +172,7 @@ class Door extends en.Interactive {
             }
             var var123: Int = var116 | Std.int(var26 * 255.0 + 0.499) << 8;
             var z2: Float = scrollerFogColor.z;
+            var var31: Float;
             if (z2 < 0.0) {
                 var31 = 0.0;
             } else {
@@ -203,6 +186,7 @@ class Door extends en.Interactive {
             var var140: Float = (var131 >> 16 & 255) / 255.0;
             var var142: Float = (var131 >> 8 & 255) / 255.0;
             var var144: Float = (var131 & 255) / 255.0;
+            var var145: Float;
             if (var142 >= var140 && var144 >= var140) {
                 var145 = var140;
             } else {
@@ -212,6 +196,7 @@ class Door extends en.Interactive {
                     var145 = var144;
                 }
             }
+            var var39: Float;
             if (var140 >= var142 && var140 >= var144) {
                 var39 = var140;
             } else {
@@ -226,8 +211,11 @@ class Door extends en.Interactive {
             var var42: Float = 0.0;
             if (var40 != 0.0) {
                 var42 = var40 / var39;
+                var var151: Float;
                 var151 = ((var39 - var140) / 6.0 + var40 / 2.0) / var40;
+                var var157: Float;
                 var157 = ((var39 - var142) / 6.0 + var40 / 2.0) / var40;
+                var var163: Float;
                 var163 = ((var39 - var144) / 6.0 + var40 / 2.0) / var40;
                 if (var140 == var39) {
                     var41 = var163 - var157;
@@ -247,17 +235,29 @@ class Door extends en.Interactive {
                     var41 -= 1.0;
                 }
             }
+            var var184: Int;
+            var var185: Int;
+            var var186: Int;
             if (var42 == 0.0) {
+                var var51: Int;
                 var51 = Math.round(0.1 * 255.0);
                 var184 = var51;
                 var185 = var51;
                 var186 = var51;
             } else {
+                var var188: Float;
                 var188 = var41 * 6.0;
+                var var189: Int;
                 var189 = Math.floor(var41 * 6.0);
+                var var191: Float;
                 var191 = 0.1 * (1.0 - var42);
+                var var193: Float;
                 var193 = 0.1 * (1.0 - var42 * (var188 - var189));
+                var var199: Float;
                 var199 = 0.1 * (1.0 - var42 * (1.0 - (var188 - var189)));
+                var var201: Float;
+                var var202: Float;
+                var var203: Float;
                 if (var189 != 0 && var189 != 6) {
                     switch (var189) {
                         case 1:
@@ -343,33 +343,11 @@ class Door extends en.Interactive {
     }
 
     public function initDoorSkin(faceId: String, sideId: String, hingeId: String, gradientId: String, sideWid: Null<Int>, lib: SpriteLib): Void {
-        var var94: SpriteLib;
-        var var102: SpriteLib;
-        var var38: Float;
-        var var44: Float;
-        var var50: Float;
-        var var55: Float;
-        var var199: Float;
-        var var63: Float;
-        var var238: Int;
-        var var239: Int;
-        var var240: Int;
-        var var255: Float;
-        var var256: Float;
-        var var257: Float;
-        var var318: SpriteLib;
-        var frameData2: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var88: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
         super.initSprite(Assets.gameElements, "empty", null, null, null, null, null, null);
         if (lib == null) {
             lib = Assets.common;
         }
+        var var94: SpriteLib;
         if (lib == Assets.common) {
             var94 = this.getLevelAtlas(hingeId);
         } else {
@@ -382,6 +360,7 @@ class Door extends en.Interactive {
         hingePivot.usingFactor = true;
         hingePivot.isUndefined = false;
         this._level.scroller.addChildAt(this.hinge, Const.DP_ROOM_BACK);
+        var var102: SpriteLib;
         if (lib == Assets.common) {
             var102 = this.getLevelAtlas(faceId);
         } else {
@@ -451,6 +430,7 @@ class Door extends en.Interactive {
         var gradient2: HSprite = this.gradient;
         var scrollerAmbientLight: h3d.Vector = this._level.lDisp.level.scroller.ambientLight;
         var w2: Float = scrollerAmbientLight.w;
+        var var38: Float;
         if (w2 < 0.0) {
             var38 = 0.0;
         } else {
@@ -462,6 +442,7 @@ class Door extends en.Interactive {
         }
         var var165: Int = Std.int(var38 * 255.0 + 0.499) << 24;
         var x2: Float = scrollerAmbientLight.x;
+        var var44: Float;
         if (x2 < 0.0) {
             var44 = 0.0;
         } else {
@@ -473,6 +454,7 @@ class Door extends en.Interactive {
         }
         var var41: Int = var165 | Std.int(var44 * 255.0 + 0.499) << 16;
         var y2: Float = scrollerAmbientLight.y;
+        var var50: Float;
         if (y2 < 0.0) {
             var50 = 0.0;
         } else {
@@ -484,6 +466,7 @@ class Door extends en.Interactive {
         }
         var var177: Int = var41 | Std.int(var50 * 255.0 + 0.499) << 8;
         var z2: Float = scrollerAmbientLight.z;
+        var var55: Float;
         if (z2 < 0.0) {
             var55 = 0.0;
         } else {
@@ -497,6 +480,7 @@ class Door extends en.Interactive {
         var var194: Float = (var185 >> 16 & 255) / 255.0;
         var var196: Float = (var185 >> 8 & 255) / 255.0;
         var var198: Float = (var185 & 255) / 255.0;
+        var var199: Float;
         if (var196 >= var194 && var198 >= var194) {
             var199 = var194;
         } else {
@@ -506,6 +490,7 @@ class Door extends en.Interactive {
                 var199 = var198;
             }
         }
+        var var63: Float;
         if (var194 >= var196 && var194 >= var198) {
             var63 = var194;
         } else {
@@ -541,6 +526,9 @@ class Door extends en.Interactive {
                 var65 -= 1.0;
             }
         }
+        var var238: Int;
+        var var239: Int;
+        var var240: Int;
         if (var66 == 0.0) {
             var var75: Int = Math.round(0.1 * 255.0);
             var238 = var75;
@@ -552,6 +540,9 @@ class Door extends en.Interactive {
             var var245: Float = 0.1 * (1.0 - var66);
             var var247: Float = 0.1 * (1.0 - var66 * (var242 - var243));
             var var253: Float = 0.1 * (1.0 - var66 * (1.0 - (var242 - var243)));
+            var var255: Float;
+            var var256: Float;
+            var var257: Float;
             if (var243 != 0 && var243 != 6) {
                 switch (var243) {
                     case 1:
@@ -596,6 +587,7 @@ class Door extends en.Interactive {
         color2.w = (var285 >>> 24) / 255.0;
         this._level.scroller.addChildAt(this.gradient, Const.DP_ROOM_BACK);
         this.closedSideId = sideId;
+        var var318: SpriteLib;
         if (lib == Assets.common) {
             var318 = this.getLevelAtlas(sideId);
         } else {
@@ -610,13 +602,19 @@ class Door extends en.Interactive {
         this._level.scroller.addChildAt(this.side, Const.DP_ROOM_BACK);
         if (sideWid == null) {
             var side2: HSprite = this.side;
+            var var88: h2d.col.IPoint;
             if (!side2.destroyed && side2.lib != null && side2.groupName != null && side2.frameData != null) {
+                var frameData2: FrameData;
                 frameData2 = side2.frameData;
                 side2.rawTile.setPosition(frameData2.x, frameData2.y);
                 side2.rawTile.setSize(frameData2.wid, frameData2.hei);
+                var realX2: Float;
                 realX2 = frameData2.realX;
+                var realY2: Float;
                 realY2 = frameData2.realY;
+                var realWid2: Float;
                 realWid2 = frameData2.realWid;
+                var realHei2: Float;
                 realHei2 = frameData2.realHei;
                 var88 = new h2d.col.IPoint();
                 if (!side2.pivot.isUndefined && !side2.pivot.usingFactor) {
@@ -629,7 +627,9 @@ class Door extends en.Interactive {
                     }
                 }
             } else {
+                var rawTileWidth: Float;
                 rawTileWidth = side2.rawTile.width;
+                var rawTileHeight: Float;
                 rawTileHeight = side2.rawTile.height;
                 var88 = new h2d.col.IPoint();
                 if (!side2.pivot.isUndefined && !side2.pivot.usingFactor) {
@@ -703,13 +703,6 @@ class Door extends en.Interactive {
     }
 
     public function open(openDir: Int, durationMs: Null<Int> = 400, finalRatio: Null<Float> = 0.75): Void {
-        var var16: (Void -> Float);
-        var var18: ((Float) -> Void);
-        var var20: Null<Float>;
-        var _tween: Tween;
-        var var60: (Void -> Float);
-        var var62: ((Float) -> Void);
-        var var70: Null<Float>;
         if (this._breakable && this.broken || !this._closed) {
             return;
         }
@@ -720,19 +713,23 @@ class Door extends en.Interactive {
         }
         this.dir = var40;
         this.openFactor = cast(finalRatio, Float);
+        var _tween: Tween;
         if (cast(finalRatio, Float) < 1.0) {
             var tw2: Tweenie = this.tw;
             var var15: (Void -> Dynamic) = () -> this.fxOpenFactor;
+            var var16: (Void -> Float);
             if (var15 == null) {
                 var16 = null;
             } else {
                 var16 = () -> cast(var15(), Float);
             }
             var var17: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
+            var var18: ((Float) -> Void);
             var18 = var17;
             var var11: Null<Float> = cast 0;
             var var49: Float = this.openFactor + 0.09;
             var var19: TType = TType.TLinear;
+            var var20: Null<Float>;
             if (durationMs != null) {
                 var20 = (cast(durationMs, Int) : Float);
             } else {
@@ -743,16 +740,19 @@ class Door extends en.Interactive {
         } else {
             var tw3: Tweenie = this.tw;
             var var59: (Void -> Dynamic) = () -> this.fxOpenFactor;
+            var var60: (Void -> Float);
             if (var59 == null) {
                 var60 = null;
             } else {
                 var60 = () -> cast(var59(), Float);
             }
             var var61: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
+            var var62: ((Float) -> Void);
             var62 = var61;
             var var65: Null<Float> = cast 0;
             var openFactor2: Float = this.openFactor;
             var var67: TType = TType.TEaseOut;
+            var var70: Null<Float>;
             if (durationMs != null) {
                 var70 = (cast(durationMs, Int) : Float);
             } else {
@@ -793,8 +793,6 @@ class Door extends en.Interactive {
     }
 
     public function openWithAKick(by: en.Hero): Void {
-        var var39: (Void -> Float);
-        var var41: ((Float) -> Void);
         var var58: Int = (((this.cx + this.xr) * 24.0 < (by.cx + by.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var58) {
             this.onDirChange(var58);
@@ -827,12 +825,14 @@ class Door extends en.Interactive {
         this.openFactor = 1.0;
         var tw2: Tweenie = this.tw;
         var var38: (Void -> Dynamic) = () -> this.fxOpenFactor;
+        var var39: (Void -> Float);
         if (var38 == null) {
             var39 = null;
         } else {
             var39 = () -> cast(var38(), Float);
         }
         var var40: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
+        var var41: ((Float) -> Void);
         var41 = var40;
         var _tween: Tween = tw2.create_(var39, var41, cast 0, 1.0, TType.TLinear, cast 200);
         _tween.delayMs(50.0);
@@ -841,8 +841,6 @@ class Door extends en.Interactive {
     }
 
     public function openFast(dir: Int, finalFactor: Null<Float> = 0.7): Void {
-        var var32: (Void -> Float);
-        var var34: ((Float) -> Void);
         var var5: Int = (dir >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var5) {
             this.onDirChange(var5);
@@ -865,12 +863,14 @@ class Door extends en.Interactive {
         this.openFactor = 1.0;
         var tw2: Tweenie = this.tw;
         var var31: (Void -> Dynamic) = () -> this.fxOpenFactor;
+        var var32: (Void -> Float);
         if (var31 == null) {
             var32 = null;
         } else {
             var32 = () -> cast(var31(), Float);
         }
         var var33: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
+        var var34: ((Float) -> Void);
         var34 = var33;
         var _tween: Tween = tw2.create_(var32, var34, cast 0, 1.0, TType.TLinear, cast 200);
         _tween.delayMs(50.0);
@@ -879,8 +879,6 @@ class Door extends en.Interactive {
     }
 
     public function closeFast(cb: (Void -> Void)): Void {
-        var var21: (Void -> Float);
-        var var23: ((Float) -> Void);
         var var4: Null<Float> = 0.04;
         var var5: Null<Float> = 0.5;
         if (var5 == null) {
@@ -895,12 +893,14 @@ class Door extends en.Interactive {
         this.openFactor = 0.0;
         var tw2: Tweenie = this.tw;
         var var20: (Void -> Dynamic) = () -> this.fxOpenFactor;
+        var var21: (Void -> Float);
         if (var20 == null) {
             var21 = null;
         } else {
             var21 = () -> cast(var20(), Float);
         }
         var var22: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
+        var var23: ((Float) -> Void);
         var23 = var22;
         var _tween: Tween = tw2.create_(var21, var23, null, 0.0, TType.TEaseIn, cast 230);
         _tween.end(() -> {
@@ -994,8 +994,6 @@ class Door extends en.Interactive {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var var9: (Void -> Float);
-        var var11: ((Float) -> Void);
         super.applyAttackResult(a);
         var dirSourceToTarget2: Int = a.dirSourceToTarget();
         this.lastHitDir = dirSourceToTarget2;
@@ -1007,12 +1005,14 @@ class Door extends en.Interactive {
         if (this.life > 0) {
             var tw2: Tweenie = this.tw;
             var var8: (Void -> Dynamic) = () -> this.fxOpenFactor;
+            var var9: (Void -> Float);
             if (var8 == null) {
                 var9 = null;
             } else {
                 var9 = () -> cast(var8(), Float);
             }
             var var10: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
+            var var11: ((Float) -> Void);
             var11 = var10;
             var _tween: Tween = tw2.create_(var9, var11, 0.08 + Math.random() * 0.039999999999999994, 0.0, TType.TLinear, 150.0);
         }
@@ -1047,31 +1047,19 @@ class Door extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        var var86: Int;
-        var var100: Float;
-        var var108: Float;
-        var var121: Float;
-        var var41: Bool;
-        var var129: Float;
-        var var42: Bool;
-        var eCd: tool.Cooldown;
-        var var150: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         this.broken = true;
         this.set_closed(false);
         this.openFactor = 1.0;
         var tw2: Tweenie = this.tw;
         var var7: (Void -> Dynamic) = () -> this.fxOpenFactor;
+        var var8: (Void -> Float);
         if (var7 == null) {
             var8 = null;
         } else {
             var8 = () -> cast(var7(), Float);
         }
         var var9: ((Dynamic) -> Void) = (_setV) -> this.fxOpenFactor = cast(_setV, Float);
+        var var10: ((Float) -> Void);
         var10 = var9;
         var _tween: Tween = tw2.create_(var8, var10, cast 0, 1.0, TType.TBurnIn, cast 150);
         _tween.end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(0.7, TType.TEaseOut, cast 1500);
@@ -1085,13 +1073,21 @@ class Door extends en.Interactive {
             this.lastHitDir = var79;
         }
         this.doorExplosionFx();
+        var var108: Float;
+        var var121: Float;
+        var var129: Float;
+        var var42: Bool;
+        var cdInst: tool.Cooldown.CdInst;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+            var var86: Int;
             if (e == null) {
                 var86 = this.dir;
             } else {
                 var86 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
             }
+            var var41: Bool;
             if (var86 == this.lastHitDir) {
+                var var100: Float;
                 if (e == null) {
                     var100 = 99999.0;
                 } else {
@@ -1112,8 +1108,11 @@ class Door extends en.Interactive {
             if (var42 && e.canBeHitBy(this) && e._team == this._level.teamMob) {
                 e.bump(this.lastHitDir * 0.4, 0.0, null);
                 e.setAffectS(8, 3.0);
+                var eCd: tool.Cooldown;
                 eCd = e.cd;
+                var var150: Float;
                 var150 = Math.ffloor(3.0 * e.cd.baseFps * 1000.0) / 1000.0;
+                var get2: tool.Cooldown.CdInst;
                 get2 = eCd.fastCheck.get(574619648);
                 if (get2 != null && var150 < get2.frames && false) {
                     continue;
@@ -1144,6 +1143,7 @@ class Door extends en.Interactive {
             var gCd: tool.Cooldown = g.cd;
             var var200: Float = Math.ffloor((cast 1) * g.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
+            var cdInst2: tool.Cooldown.CdInst;
             if (get3 == null || !(var200 < get3.frames) || !false) {
                 if (var200 <= 0.0 && get3 != null) {
                     if (get3 != null) {
@@ -2134,17 +2134,13 @@ class Door extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var56: Float;
-        var var18: Bool;
-        var var134: Float;
-        var var196: Float;
-        var var224: Float;
-        var var228: Bool;
         super.fixedUpdate();
         if (this._closed && !this.broken && this._breakable) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 17969) : Array<en.Homunculus>)) {
+                var var18: Bool;
                 if (e.cy >= this.cy - Std.int(this.hei / 24.0) && this.cy >= e.cy) {
                     if (e.dir == ((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1)) {
+                        var var56: Float;
                         var56 = e.cx - this.cx;
                         var18 = (var56 < 0.0 ? -var56 : var56) <= 1.0;
                     } else {
@@ -2161,16 +2157,20 @@ class Door extends en.Interactive {
                 if (h.cy >= this.cy - Std.int(this.hei / 24.0) && this.cy >= h.cy) {
                     if (h.canBreakDoors()) {
                         if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1)) {
+                            var var134: Float;
                             var134 = h.cx - this.cx;
                             if ((var134 < 0.0 ? -var134 : var134) <= 1.0 && !this.cd._hasSetF(1010827264, this.cd.baseFps, false)) {
                                 tool.atk.AttackUtils.createFromHeroAndHit(h, 1, Std.int((h.brutalityTier + h.survivalTier + h.tacticTier) / 3.0), this);
                             }
                         }
                     }
+                    var var196: Float;
                     var196 = (this.cx + this.xr) * 24.0 - (h.cx + h.xr) * 24.0;
+                    var var228: Bool;
                     if ((var196 < 0.0 ? -var196 : var196) <= 31.200000000000003) {
                         if (h.affects[96].length > 0) {
                             if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1)) {
+                                var var224: Float;
                                 var224 = h.dx + h.bdx;
                                 var228 = (var224 < 0.0 ? -var224 : var224) >= 0.1;
                             } else {
@@ -2204,42 +2204,6 @@ class Door extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var21: h2d.col.IPoint;
-        var var184: h2d.col.IPoint;
-        var var290: h2d.col.IPoint;
-        var var393: Float;
-        var side8: HSprite;
-        var openSideId2: String;
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var433: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var435: LibGroup;
-        var var438: FrameData;
-        var side9: HSprite;
-        var closedSideId2: String;
-        var pivot3: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName4: String;
-        var var507: LibGroup;
-        var lib5: SpriteLib;
-        var groupName5: String;
-        var var512: LibGroup;
-        var var515: FrameData;
-        var var581: h2d.col.IPoint;
-        var var672: h2d.col.IPoint;
-        var var763: h2d.col.IPoint;
-        var var854: h2d.col.IPoint;
-        var frameData9: FrameData;
-        var realX9: Float;
-        var realY9: Float;
-        var realWid9: Float;
-        var realHei9: Float;
-        var var957: h2d.col.IPoint;
-        var rawTileWidth8: Float;
-        var rawTileHeight8: Float;
         super.postUpdate();
         var hinge2: HSprite = this.hinge;
         hinge2.posChanged = true;
@@ -2260,6 +2224,7 @@ class Door extends en.Interactive {
         var face3: HSprite = this.face;
         var hei2: Float = this.hei;
         var face2: HSprite = this.face;
+        var var21: h2d.col.IPoint;
         if (!face2.destroyed && face2.lib != null && face2.groupName != null && face2.frameData != null) {
             var frameData2: FrameData = face2.frameData;
             face2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -2299,6 +2264,7 @@ class Door extends en.Interactive {
         var side2: HSprite = this.side;
         var hei3: Float = this.hei;
         var side3: HSprite = this.side;
+        var var184: h2d.col.IPoint;
         if (!side3.destroyed && side3.lib != null && side3.groupName != null && side3.frameData != null) {
             var frameData3: FrameData = side3.frameData;
             side3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -2347,6 +2313,7 @@ class Door extends en.Interactive {
         var side4: HSprite = this.side;
         var faceX: Float = this.face.x;
         var face7: HSprite = this.face;
+        var var290: h2d.col.IPoint;
         if (!face7.destroyed && face7.lib != null && face7.groupName != null && face7.frameData != null) {
             var frameData4: FrameData = face7.frameData;
             face7.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -2394,6 +2361,7 @@ class Door extends en.Interactive {
             var r: Float = 0.6;
             var side7: HSprite = this.side;
             side7.posChanged = true;
+            var var393: Float;
             if (this.fxOpenFactor < r) {
                 var393 = this.dir * (1.0 - this.fxOpenFactor);
             } else {
@@ -2401,7 +2369,9 @@ class Door extends en.Interactive {
             }
             side7.scaleX = var393;
             if (this.fxOpenFactor >= r && this.side.groupName != this.openSideId) {
+                var side8: HSprite;
                 side8 = this.side;
+                var openSideId2: String;
                 openSideId2 = this.openSideId;
                 if (null != null) {
                     if (null.pages == null || null.pages.length == 0) {
@@ -2420,6 +2390,7 @@ class Door extends en.Interactive {
                         side8.lib.addChild(side8);
                     }
                     if (side8.pivot.isUndefined) {
+                        var pivot2: SpritePivot;
                         pivot2 = side8.pivot;
                         pivot2.centerFactorX = side8.lib.defaultCenterX;
                         pivot2.centerFactorY = side8.lib.defaultCenterY;
@@ -2431,21 +2402,28 @@ class Door extends en.Interactive {
                     side8.groupName = openSideId2;
                 }
                 if (!side8.destroyed && side8.lib != null && side8.groupName != null) {
+                    var lib3: SpriteLib;
                     lib3 = side8.lib;
+                    var groupName2: String;
                     groupName2 = side8.groupName;
+                    var var433: LibGroup;
                     if (groupName2 == null) {
                         var433 = lib3.currentGroup;
                     } else {
                         var433 = lib3.groups.get(groupName2);
                     }
                     side8.group = var433;
+                    var lib2: SpriteLib;
                     lib2 = side8.lib;
+                    var groupName3: String;
                     groupName3 = side8.groupName;
+                    var var435: LibGroup;
                     if (groupName3 == null) {
                         var435 = lib2.currentGroup;
                     } else {
                         var435 = lib2.groups.get(groupName3);
                     }
+                    var var438: FrameData;
                     if (var435 == null) {
                         var438 = null;
                     } else {
@@ -2470,7 +2448,9 @@ class Door extends en.Interactive {
                 }
             }
             if (this.fxOpenFactor < r && this.side.groupName != this.closedSideId) {
+                var side9: HSprite;
                 side9 = this.side;
+                var closedSideId2: String;
                 closedSideId2 = this.closedSideId;
                 if (null != null) {
                     if (null.pages == null || null.pages.length == 0) {
@@ -2489,6 +2469,7 @@ class Door extends en.Interactive {
                         side9.lib.addChild(side9);
                     }
                     if (side9.pivot.isUndefined) {
+                        var pivot3: SpritePivot;
                         pivot3 = side9.pivot;
                         pivot3.centerFactorX = side9.lib.defaultCenterX;
                         pivot3.centerFactorY = side9.lib.defaultCenterY;
@@ -2500,21 +2481,28 @@ class Door extends en.Interactive {
                     side9.groupName = closedSideId2;
                 }
                 if (!side9.destroyed && side9.lib != null && side9.groupName != null) {
+                    var lib4: SpriteLib;
                     lib4 = side9.lib;
+                    var groupName4: String;
                     groupName4 = side9.groupName;
+                    var var507: LibGroup;
                     if (groupName4 == null) {
                         var507 = lib4.currentGroup;
                     } else {
                         var507 = lib4.groups.get(groupName4);
                     }
                     side9.group = var507;
+                    var lib5: SpriteLib;
                     lib5 = side9.lib;
+                    var groupName5: String;
                     groupName5 = side9.groupName;
+                    var var512: LibGroup;
                     if (groupName5 == null) {
                         var512 = lib5.currentGroup;
                     } else {
                         var512 = lib5.groups.get(groupName5);
                     }
+                    var var515: FrameData;
                     if (var512 == null) {
                         var515 = null;
                     } else {
@@ -2546,6 +2534,7 @@ class Door extends en.Interactive {
         gradient2.y = this.face.y;
         var gradient3: HSprite = this.gradient;
         var face8: HSprite = this.face;
+        var var581: h2d.col.IPoint;
         if (!face8.destroyed && face8.lib != null && face8.groupName != null && face8.frameData != null) {
             var frameData5: FrameData = face8.frameData;
             face8.rawTile.setPosition(frameData5.x, frameData5.y);
@@ -2582,6 +2571,7 @@ class Door extends en.Interactive {
         face8.rawTile.dy = var581.y;
         var var653: Float = face8.rawTile.width * this.face.scaleX;
         var gradient4: HSprite = this.gradient;
+        var var672: h2d.col.IPoint;
         if (!gradient4.destroyed && gradient4.lib != null && gradient4.groupName != null && gradient4.frameData != null) {
             var frameData6: FrameData = gradient4.frameData;
             gradient4.rawTile.setPosition(frameData6.x, frameData6.y);
@@ -2620,6 +2610,7 @@ class Door extends en.Interactive {
         gradient3.scaleX = var653 / gradient4.rawTile.width;
         var gradient5: HSprite = this.gradient;
         var face9: HSprite = this.face;
+        var var763: h2d.col.IPoint;
         if (!face9.destroyed && face9.lib != null && face9.groupName != null && face9.frameData != null) {
             var frameData7: FrameData = face9.frameData;
             face9.rawTile.setPosition(frameData7.x, frameData7.y);
@@ -2656,6 +2647,7 @@ class Door extends en.Interactive {
         face9.rawTile.dy = var763.y;
         var var835: Float = face9.rawTile.height * this.face.scaleY;
         var gradient6: HSprite = this.gradient;
+        var var854: h2d.col.IPoint;
         if (!gradient6.destroyed && gradient6.lib != null && gradient6.groupName != null && gradient6.frameData != null) {
             var frameData8: FrameData = gradient6.frameData;
             gradient6.rawTile.setPosition(frameData8.x, frameData8.y);
@@ -2700,13 +2692,19 @@ class Door extends en.Interactive {
             var sideX: Float = this.side.x;
             var sideScaleX: Float = this.side.scaleX;
             var side10: HSprite = this.side;
+            var var957: h2d.col.IPoint;
             if (!side10.destroyed && side10.lib != null && side10.groupName != null && side10.frameData != null) {
+                var frameData9: FrameData;
                 frameData9 = side10.frameData;
                 side10.rawTile.setPosition(frameData9.x, frameData9.y);
                 side10.rawTile.setSize(frameData9.wid, frameData9.hei);
+                var realX9: Float;
                 realX9 = frameData9.realX;
+                var realY9: Float;
                 realY9 = frameData9.realY;
+                var realWid9: Float;
                 realWid9 = frameData9.realWid;
+                var realHei9: Float;
                 realHei9 = frameData9.realHei;
                 var957 = new h2d.col.IPoint();
                 if (!side10.pivot.isUndefined && !side10.pivot.usingFactor) {
@@ -2719,7 +2717,9 @@ class Door extends en.Interactive {
                     }
                 }
             } else {
+                var rawTileWidth8: Float;
                 rawTileWidth8 = side10.rawTile.width;
+                var rawTileHeight8: Float;
                 rawTileHeight8 = side10.rawTile.height;
                 var957 = new h2d.col.IPoint();
                 if (!side10.pivot.isUndefined && !side10.pivot.usingFactor) {

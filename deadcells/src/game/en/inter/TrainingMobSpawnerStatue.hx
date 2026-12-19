@@ -79,8 +79,8 @@ class TrainingMobSpawnerStatue extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var8: Bool;
         super.fixedUpdate();
+        var var8: Bool;
         if (this.hasSpawned) {
             var spawnedMob2: en.Mob = this.spawnedMob;
             var8 = !(spawnedMob2.life > 0 && !spawnedMob2.destroyed);
@@ -116,12 +116,6 @@ class TrainingMobSpawnerStatue extends en.Interactive {
     }
 
     public function updateStatueVisual(): Void {
-        var var14: Null<Float>;
-        var var15: Null<Float>;
-        var hSprite: HSprite;
-        var pivot2: SpritePivot;
-        var var42: h2d.col.IPoint;
-        var var213: h2d.col.IPoint;
         if (this.spr != null) {
             this._level.scroller.removeChild(this.spr);
         }
@@ -137,7 +131,9 @@ class TrainingMobSpawnerStatue extends en.Interactive {
         if (this.selectedMob == "NoMob") {
             var loreAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
             if (loreAtlas != null) {
+                var var14: Null<Float>;
                 var14 = 0.5;
+                var var15: Null<Float>;
                 var15 = cast 0;
                 if (var15 == null) {
                     var15 = 0.0;
@@ -145,10 +141,12 @@ class TrainingMobSpawnerStatue extends en.Interactive {
                 if (var14 == null) {
                     var14 = 0.0;
                 }
+                var hSprite: HSprite;
                 hSprite = new HSprite(loreAtlas, "dummyTrainingRoom", 0, null);
                 if (null != null) {
                     null.addChild(hSprite);
                 }
+                var pivot2: SpritePivot;
                 pivot2 = hSprite.pivot;
                 pivot2.centerFactorX = cast(var14, Float);
                 pivot2.centerFactorY = cast(var15, Float);
@@ -174,6 +172,7 @@ class TrainingMobSpawnerStatue extends en.Interactive {
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
         var spr2: HSprite = this.spr;
+        var var42: h2d.col.IPoint;
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
             var frameData2: FrameData = spr2.frameData;
             spr2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -210,6 +209,7 @@ class TrainingMobSpawnerStatue extends en.Interactive {
         spr2.rawTile.dy = var42.y;
         this.hei = spr2.rawTile.height;
         var spr3: HSprite = this.spr;
+        var var213: h2d.col.IPoint;
         if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
             var frameData3: FrameData = spr3.frameData;
             spr3.rawTile.setPosition(frameData3.x, frameData3.y);

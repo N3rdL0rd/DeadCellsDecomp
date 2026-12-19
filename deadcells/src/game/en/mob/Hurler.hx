@@ -260,8 +260,6 @@ class Hurler extends en.Mob {
     }
 
     public override function initSkills(): Void {
-        var var10: (Void -> Void);
-        var var23: ((Float) -> Void);
         super.initSkills();
         this.jumpBack = super.addAttack_tool_skill_OldMobSkill(tool.skill.mobSkill.JumpBack, "jumpBack");
         var melee: tool.skill.mobSkill.Melee = super.addAttack_tool_skill_mobSkill_Melee(tool.skill.mobSkill.Melee, "melee");
@@ -271,6 +269,7 @@ class Hurler extends en.Mob {
         meleeAtkAnim();
         return this.barrelSpr.set_visible(true);
     };
+        var var10: (Void -> Void);
         var10 = var8;
         melee.dynOnAttackAnim = var10;
         melee.dynOnExecute = function(_arg: Float) {
@@ -300,6 +299,7 @@ class Hurler extends en.Mob {
         barrelCd._setF(var88, 99999.0 * barrel.cd.baseFps, false);
     };
         var var12: ((Float) -> Bool) = (_arg) -> this.barrelSpr.set_visible(false);
+        var var23: ((Float) -> Void);
         var23 = var12;
         melee.dynOnInterrupt = var23;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("hurl");
@@ -318,21 +318,13 @@ class Hurler extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var var5: Room;
-        var var7: LevelMap;
-        var var14: Room;
-        var var16: LevelMap;
-        var var10: Room;
-        var var22: LevelMap;
-        var var27: Room;
-        var var29: LevelMap;
-        var var34: Room;
-        var var36: LevelMap;
         if (!super.inDetectArea(e)) {
+            var var5: Room;
             if (this.hurl.getTouchingAreaFor(e) != null) {
                 if (e._level == null) {
                     var5 = null;
                 } else {
+                    var var7: LevelMap;
                     if (e._level == null) {
                         var7 = null;
                     } else {
@@ -343,10 +335,12 @@ class Hurler extends en.Mob {
             } else {
                 return false;
             }
+            var var14: Room;
             if (var5 != null) {
                 if (e._level == null) {
                     var14 = null;
                 } else {
+                    var var16: LevelMap;
                     if (e._level == null) {
                         var16 = null;
                     } else {
@@ -357,9 +351,11 @@ class Hurler extends en.Mob {
             } else {
                 return false;
             }
+            var var10: Room;
             if (this._level == null) {
                 var10 = null;
             } else {
+                var var22: LevelMap;
                 if (this._level == null) {
                     var22 = null;
                 } else {
@@ -367,10 +363,12 @@ class Hurler extends en.Mob {
                 }
                 var10 = var22.getRoomAt(this.cx, this.cy);
             }
+            var var27: Room;
             if (var14 != var10) {
                 if (e._level == null) {
                     var27 = null;
                 } else {
+                    var var29: LevelMap;
                     if (e._level == null) {
                         var29 = null;
                     } else {
@@ -381,9 +379,11 @@ class Hurler extends en.Mob {
             } else {
                 return true;
             }
+            var var34: Room;
             if (this._level == null) {
                 var34 = null;
             } else {
+                var var36: LevelMap;
                 if (this._level == null) {
                     var36 = null;
                 } else {

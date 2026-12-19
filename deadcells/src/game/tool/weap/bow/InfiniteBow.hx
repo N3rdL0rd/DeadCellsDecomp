@@ -13,10 +13,6 @@ class InfiniteBow extends tool.weap.BaseBow {
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
-        var pivot2: SpritePivot;
-        var var94: LibGroup;
-        var var96: LibGroup;
-        var var99: FrameData;
         super.shoot(bulletsOut);
         super.consumeAmmo();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -51,6 +47,7 @@ class InfiniteBow extends tool.weap.BaseBow {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = bSpr.pivot;
                 pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                 pivot2.centerFactorY = bSpr.lib.defaultCenterY;
@@ -64,6 +61,7 @@ class InfiniteBow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
+            var var94: LibGroup;
             if (groupName2 == null) {
                 var94 = lib3.currentGroup;
             } else {
@@ -72,11 +70,13 @@ class InfiniteBow extends tool.weap.BaseBow {
             bSpr.group = var94;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
+            var var96: LibGroup;
             if (groupName3 == null) {
                 var96 = lib2.currentGroup;
             } else {
                 var96 = lib2.groups.get(groupName3);
             }
+            var var99: FrameData;
             if (var96 == null) {
                 var99 = null;
             } else {

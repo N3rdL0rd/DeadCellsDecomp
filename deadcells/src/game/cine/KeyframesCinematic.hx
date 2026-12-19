@@ -24,11 +24,6 @@ class KeyframesCinematic extends GameCinematic {
     public var fxPool: ParticlePool;
 
     public function new(path: String, seq: Array<String>) {
-        var load2: hxd.res.Any;
-        var entry2: hxd.fs.FileEntry;
-        var str: String;
-        var data: { var animation_frame_count: Int; var animation_groups: Array<Dynamic>; var canvas_size: Array<Int>; var features: Array<Dynamic>; var formatVersion: String; var frame_rate: Float; var key: Int; var name: String; };
-        var kf: HKeyFrames;
         this.zoom = 1.0;
         this.shake = 0.0;
         this.repeatId = -1;
@@ -42,9 +37,14 @@ class KeyframesCinematic extends GameCinematic {
         this.zoomPt = { xr: 0.5, yr: 0.5 };
         this.kfs = ([] : Array<h2d.KeyFrames>);
         for (file in seq) {
+            var load2: hxd.res.Any;
+            var kf: HKeyFrames;
             load2 = hxd.Res.load(path + file + ".kf.json");
+            var entry2: hxd.fs.FileEntry;
             entry2 = load2.entry;
+            var str: String;
             str = load2.entry.getBytes().toString();
+            var data: { var animation_frame_count: Int; var animation_groups: Array<Dynamic>; var canvas_size: Array<Int>; var features: Array<Dynamic>; var formatVersion: String; var frame_rate: Float; var key: Int; var name: String; };
             data = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(str)).doParse());
             kf = new HKeyFrames(data, path, this.zoomWrapper);
             kf.set_smooth(false);
@@ -85,7 +85,6 @@ class KeyframesCinematic extends GameCinematic {
     }
 
     public function next(): Void {
-        var kf: h2d.KeyFrames;
         this.setZoom(1.0);
         this.zoomPt.xr = 0.5;
         this.zoomPt.yr = 0.5;
@@ -104,6 +103,7 @@ class KeyframesCinematic extends GameCinematic {
             return;
         }
         for (i in 0...this.kfs.length) {
+            var kf: h2d.KeyFrames;
             kf = this.kfs[i];
             kf.pause = this.cur != i || this.paused;
             kf.set_visible(this.cur == i);
@@ -136,22 +136,9 @@ class KeyframesCinematic extends GameCinematic {
     }
 
     public override function onResize(): Void {
-        var var36: Int;
-        var var45: Int;
-        var mask2: h2d.Graphics;
-        var var22: Float;
-        var var19: Int;
-        var mask3: h2d.Graphics;
-        var var65: Float;
-        var var71: Float;
-        var mask4: h2d.Graphics;
-        var mask5: h2d.Graphics;
-        var var89: Float;
-        var var94: Float;
-        var var114: Int;
-        var var121: Int;
         super.onResize();
         var scale: Float = Main.ME.pixelScale / 3.0;
+        var var36: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var36 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -159,6 +146,7 @@ class KeyframesCinematic extends GameCinematic {
         }
         var var41: Float = (var36 - 1920.0 * scale) * 0.5;
         var x: Int = Std.int(var41);
+        var var45: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var45 = Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -171,8 +159,11 @@ class KeyframesCinematic extends GameCinematic {
         if (this.mask != null) {
             this.mask.clear();
             this.mask.beginFill(0, 1.0);
+            var var19: Int;
             if (x > 0) {
+                var mask2: h2d.Graphics;
                 mask2 = this.mask;
+                var var22: Float;
                 var22 = x;
                 var19 = Process.CUSTOM_STAGE_HEIGHT;
                 if (var19 > 0) {
@@ -181,7 +172,9 @@ class KeyframesCinematic extends GameCinematic {
                     var19 = hxd.Window.getInstance().get_height();
                 }
                 mask2.drawRect(0.0, 0.0, var22, var19);
+                var mask3: h2d.Graphics;
                 mask3 = this.mask;
+                var var65: Float;
                 var65 = xMax;
                 var19 = Process.CUSTOM_STAGE_WIDTH;
                 if (var19 > 0) {
@@ -190,6 +183,7 @@ class KeyframesCinematic extends GameCinematic {
                     var19 = hxd.Window.getInstance().get_width();
                 }
                 var19 -= xMax;
+                var var71: Float;
                 var71 = var19;
                 var19 = Process.CUSTOM_STAGE_HEIGHT;
                 if (var19 > 0) {
@@ -200,6 +194,7 @@ class KeyframesCinematic extends GameCinematic {
                 mask3.drawRect(var65, 0.0, var71, var19);
             }
             if (y > 0) {
+                var mask4: h2d.Graphics;
                 mask4 = this.mask;
                 var19 = Process.CUSTOM_STAGE_WIDTH;
                 if (var19 > 0) {
@@ -208,7 +203,9 @@ class KeyframesCinematic extends GameCinematic {
                     var19 = hxd.Window.getInstance().get_width();
                 }
                 mask4.drawRect(0.0, 0.0, var19, y);
+                var mask5: h2d.Graphics;
                 mask5 = this.mask;
+                var var89: Float;
                 var89 = yMax;
                 var19 = Process.CUSTOM_STAGE_WIDTH;
                 if (var19 > 0) {
@@ -216,6 +213,7 @@ class KeyframesCinematic extends GameCinematic {
                 } else {
                     var19 = hxd.Window.getInstance().get_width();
                 }
+                var var94: Float;
                 var94 = var19;
                 var19 = Process.CUSTOM_STAGE_HEIGHT;
                 if (var19 > 0) {
@@ -232,12 +230,14 @@ class KeyframesCinematic extends GameCinematic {
             this.bg.clear();
             this.bg.beginFill(0, cast 1);
             var bg2: h2d.Graphics = this.bg;
+            var var114: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var114 = Process.CUSTOM_STAGE_WIDTH;
             } else {
                 var114 = hxd.Window.getInstance().get_width();
             }
             var var116: Float = var114;
+            var var121: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var121 = Process.CUSTOM_STAGE_HEIGHT;
             } else {

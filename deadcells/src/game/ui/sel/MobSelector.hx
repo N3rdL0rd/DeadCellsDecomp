@@ -154,22 +154,15 @@ class MobSelector extends GridSelector {
 
     public override function beforeUpdateSelection(): Void {
         var var3: { var id: String; var spr: HSprite; };
-        var var24: { var id: String; var spr: HSprite; };
-        var var2: HSprite;
-        var var36: { var id: String; var spr: HSprite; };
-        var var48: { var id: String; var spr: HSprite; };
-        var userUserStats2: UserStats;
-        var var64: { var id: String; var spr: HSprite; };
-        var hasSeenMob3: Bool;
-        var var75: HSprite;
-        var var79: { var id: String; var spr: HSprite; };
         if (super.getEntryAt(this.curX, this.curY) == null) {
             var3 = null;
         } else {
             var3 = this.mobs[super.getEntryAt(this.curX, this.curY).i];
         }
+        var var2: HSprite;
         if (var3 != null) {
             var userUserStats: UserStats = pr.Game.ME.user.userStats;
+            var var24: { var id: String; var spr: HSprite; };
             if (super.getEntryAt(this.curX, this.curY) == null) {
                 var24 = null;
             } else {
@@ -179,6 +172,7 @@ class MobSelector extends GridSelector {
             if (!hasSeenMob2) {
                 var2 = this.lockedSprite;
             } else {
+                var var36: { var id: String; var spr: HSprite; };
                 if (super.getEntryAt(this.curX, this.curY) == null) {
                     var36 = null;
                 } else {
@@ -190,22 +184,28 @@ class MobSelector extends GridSelector {
             var2 = this.lockedSprite;
         }
         if (var2 != null) {
+            var var48: { var id: String; var spr: HSprite; };
             if (super.getEntryAt(this.curX, this.curY) == null) {
                 var48 = null;
             } else {
                 var48 = this.mobs[super.getEntryAt(this.curX, this.curY).i];
             }
+            var var75: HSprite;
             if (var48 != null) {
+                var userUserStats2: UserStats;
                 userUserStats2 = pr.Game.ME.user.userStats;
+                var var64: { var id: String; var spr: HSprite; };
                 if (super.getEntryAt(this.curX, this.curY) == null) {
                     var64 = null;
                 } else {
                     var64 = this.mobs[super.getEntryAt(this.curX, this.curY).i];
                 }
+                var hasSeenMob3: Bool;
                 hasSeenMob3 = userUserStats2.hasSeenMob(var64.id);
                 if (!hasSeenMob3) {
                     var75 = this.lockedSprite;
                 } else {
+                    var var79: { var id: String; var spr: HSprite; };
                     if (super.getEntryAt(this.curX, this.curY) == null) {
                         var79 = null;
                     } else {
@@ -222,18 +222,15 @@ class MobSelector extends GridSelector {
 
     public override function updateRightFlow(): Void {
         var var3: { var id: String; var spr: HSprite; };
-        var var33: { var id: String; var spr: HSprite; };
-        var var2: HSprite;
-        var var45: { var id: String; var spr: HSprite; };
-        var var62: String;
-        var var68: { var id: String; var spr: HSprite; };
         if (super.getEntryAt(this.curX, this.curY) == null) {
             var3 = null;
         } else {
             var3 = this.mobs[super.getEntryAt(this.curX, this.curY).i];
         }
+        var var2: HSprite;
         if (var3 != null) {
             var userUserStats: UserStats = pr.Game.ME.user.userStats;
+            var var33: { var id: String; var spr: HSprite; };
             if (super.getEntryAt(this.curX, this.curY) == null) {
                 var33 = null;
             } else {
@@ -243,6 +240,7 @@ class MobSelector extends GridSelector {
             if (!hasSeenMob2) {
                 var2 = this.lockedSprite;
             } else {
+                var var45: { var id: String; var spr: HSprite; };
                 if (super.getEntryAt(this.curX, this.curY) == null) {
                     var45 = null;
                 } else {
@@ -255,11 +253,13 @@ class MobSelector extends GridSelector {
         }
         var2.set_visible(true);
         var nameText2: Text = this.nameText;
+        var var62: String;
         if (this.isEntryLocked(super.getEntryAt(this.curX, this.curY).i)) {
             var62 = GetText.inlineL113(Lang.t, "VERROUILLÉ", null);
         } else {
             var langT: GetText = Lang.t;
             var dataMob: cdb.Types.IndexId<Dynamic, Dynamic> = Data.mob;
+            var var68: { var id: String; var spr: HSprite; };
             if (super.getEntryAt(this.curX, this.curY) == null) {
                 var68 = null;
             } else {
@@ -280,12 +280,6 @@ class MobSelector extends GridSelector {
     }
 
     public override function onResize(): Void {
-        var var50: Int;
-        var var60: Int;
-        var mobSpr: HSprite;
-        var pixelScale: Float;
-        var mobSpr2: HSprite;
-        var mobSpr3: HSprite;
         super.onResize();
         var rightFlowWid2: Float = this.rightFlowWid;
         this.rightFlow.set_minWidth(this.rightFlow.set_maxWidth(Std.int(this.get_pixelScale() * rightFlowWid2)));
@@ -294,12 +288,14 @@ class MobSelector extends GridSelector {
         this.rightFlow.reflow();
         this.mainFlow.reflow();
         var mainFlow2: h2d.Flow = this.mainFlow;
+        var var50: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var50 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
             var50 = hxd.Window.getInstance().get_width();
         }
         var var55: Float = var50 / 2.0 - this.mainFlow.get_outerWidth() / 2.0;
+        var var60: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var60 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -317,15 +313,19 @@ class MobSelector extends GridSelector {
             if (mob.spr == null) {
                 continue;
             }
+            var mobSpr: HSprite;
             mobSpr = mob.spr;
+            var pixelScale: Float;
             pixelScale = this.get_pixelScale();
             mobSpr.posChanged = true;
             mobSpr.scaleX = pixelScale;
             mobSpr.posChanged = true;
             mobSpr.scaleY = pixelScale;
+            var mobSpr2: HSprite;
             mobSpr2 = mob.spr;
             mobSpr2.posChanged = true;
             mobSpr2.x = globalRightFlowCenterX;
+            var mobSpr3: HSprite;
             mobSpr3 = mob.spr;
             mobSpr3.posChanged = true;
             mobSpr3.y = globalRightFlowCenterY;

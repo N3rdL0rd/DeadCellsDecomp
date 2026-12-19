@@ -11,8 +11,6 @@ class TopClockTower extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var userStory: tool.StoryManager;
-        var var96: Null<Int>;
         var createNode2: RoomNode = super.createNode("Entrance", null, null, "start");
         var createNode3: RoomNode = super.createNode(null, "BossTimeKeeper", 15, "end");
         createNode3.set_parent(createNode2);
@@ -48,7 +46,9 @@ class TopClockTower extends level.LevelStruct {
             if (!tool.utils.GameUtils.haveVisitedBiome("DookuCastle")) {
                 super.createExit("T_DookuCastleHard", "PurpleCastleExit", null, "eDooku").addAfter(null, "end");
             } else {
+                var userStory: tool.StoryManager;
                 userStory = this.user.story;
+                var var96: Null<Int>;
                 if (userStory.counters.exists("alucardInClockTowerWithoutDoor")) {
                     var96 = userStory.counters.get("alucardInClockTowerWithoutDoor");
                 } else {

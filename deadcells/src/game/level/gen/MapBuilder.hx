@@ -31,9 +31,6 @@ class MapBuilder {
     }
 
     public function initRoomNodes(): Void {
-        var var17: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; };
-        var var18: ((RoomNode) -> Bool);
-        var var19: ((Dynamic) -> Bool);
         this.roomNodes = ([] : Array<RoomNode>);
         var id: Int = 0;
         var stack: Array<RoomNode> = [this.genMapData.root];
@@ -51,8 +48,11 @@ class MapBuilder {
         if (placed.length < this.roomNodes.length) {
             var var38: Array<RoomNode> = ([] : Array<RoomNode>);
             for (var42 in this.roomNodes) {
+                var var17: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; };
                 var17 = placed;
+                var var18: ((RoomNode) -> Bool);
                 var18 = (var1) -> var1 == var42;
+                var var19: ((Dynamic) -> Bool);
                 var19 = var18;
                 if (Lambda.exists(var17, var19)) {
                     var38.push(var42);
@@ -63,32 +63,6 @@ class MapBuilder {
     }
 
     public function buildMap(): LevelMap {
-        var item2: Dynamic;
-        var r1: RoomRect;
-        var next2: Dynamic;
-        var var35: Bool;
-        var datHei: Int;
-        var rn: RoomNode;
-        var rd: Room;
-        var rnId: Int;
-        var rnId2: Int;
-        var cnId: Int;
-        var viewportRectYMax: Int;
-        var var298: Int;
-        var datViewportRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-        var var300: Int;
-        var viewportRectYMin: Int;
-        var var305: Int;
-        var datViewportRect2: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-        var var307: Int;
-        var viewportRectXMax: Int;
-        var var318: Int;
-        var datViewportRect3: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-        var var320: Int;
-        var viewportRectXMin: Int;
-        var var325: Int;
-        var datViewportRect4: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-        var var327: Int;
         this.initRoomNodes();
         var root: RoomNode = this.genMapData.root;
         var xmin: Int = root.x;
@@ -121,8 +95,11 @@ class MapBuilder {
         if (this.genMapData.rects != null) {
             var var21 = (@:privateAccess this.genMapData.rects.h);
             while (var21 != null) {
+                var item2: Dynamic;
                 item2 = var21.item;
+                var r1: RoomRect;
                 r1 = var21.item;
+                var next2: Dynamic;
                 next2 = var21.next;
                 var21 = var21.next;
                 r1.x -= xmin - pad;
@@ -136,6 +113,7 @@ class MapBuilder {
         dat.seed = this.seed;
         var var29: Null<Int> = 1;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.infos.flagsProps;
+        var var35: Bool;
         if (var29 != null) {
             var35 = infosFlagsProps.genFlags & 1 << cast(var29, Int) != 0;
         } else {
@@ -156,6 +134,7 @@ class MapBuilder {
         if (var35 && !root.isZRoot) {
             var datWid: Int = dat.wid;
             for (cx in 0...datWid) {
+                var datHei: Int;
                 datHei = dat.hei;
                 for (cy in 0...datHei) {
                     dat.setCell(cx, cy, ColType.Invisible);
@@ -165,6 +144,8 @@ class MapBuilder {
         var hasError: Bool = false;
         var drooms: Array<Room> = ([] : Array<Room>);
         var roomNodesLength: Int = this.roomNodes.length;
+        var rn: RoomNode;
+        var rd: Room;
         for (i in 0...roomNodesLength) {
             rn = this.roomNodes[i];
             if (rn.template == null) {
@@ -194,6 +175,7 @@ class MapBuilder {
             if (rn.template == null) {
                 continue;
             }
+            var rnId: Int;
             rnId = rn.id;
             rd = drooms[rn.id];
             this.fillRoomData(rn, rd, dat, inRoomCells, drooms);
@@ -228,6 +210,7 @@ class MapBuilder {
             if (rn.template == null) {
                 continue;
             }
+            var rnId2: Int;
             rnId2 = rn.id;
             rd = drooms[rn.id];
             if (rn.parent != null && !rn.isZRoot) {
@@ -235,6 +218,7 @@ class MapBuilder {
             }
             rd.children = ([] : Array<Room>);
             for (cn in rn.children) {
+                var cnId: Int;
                 cnId = cn.id;
                 rd.children.push(drooms[cn.id]);
             }
@@ -252,9 +236,13 @@ class MapBuilder {
                     }
                     if (m.width == r.wid) {
                         if (m.cy > 0 && m.customId != "up") {
+                            var viewportRectYMax: Int;
                             viewportRectYMax = dat.viewportRect.yMax;
+                            var var298: Int;
                             var298 = r.y + m.cy;
+                            var datViewportRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
                             datViewportRect = dat.viewportRect;
+                            var var300: Int;
                             if (var298 < viewportRectYMax) {
                                 var300 = var298;
                             } else {
@@ -262,9 +250,13 @@ class MapBuilder {
                             }
                             datViewportRect.yMax = var300;
                         } else {
+                            var viewportRectYMin: Int;
                             viewportRectYMin = dat.viewportRect.yMin;
+                            var var305: Int;
                             var305 = r.y + m.cy;
+                            var datViewportRect2: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
                             datViewportRect2 = dat.viewportRect;
+                            var var307: Int;
                             if (viewportRectYMin < var305) {
                                 var307 = var305;
                             } else {
@@ -275,9 +267,13 @@ class MapBuilder {
                     } else {
                         if (m.height == r.hei) {
                             if (m.cx > 0 && m.customId != "left") {
+                                var viewportRectXMax: Int;
                                 viewportRectXMax = dat.viewportRect.xMax;
+                                var var318: Int;
                                 var318 = r.x + m.cx;
+                                var datViewportRect3: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
                                 datViewportRect3 = dat.viewportRect;
+                                var var320: Int;
                                 if (var318 < viewportRectXMax) {
                                     var320 = var318;
                                 } else {
@@ -285,9 +281,13 @@ class MapBuilder {
                                 }
                                 datViewportRect3.xMax = var320;
                             } else {
+                                var viewportRectXMin: Int;
                                 viewportRectXMin = dat.viewportRect.xMin;
+                                var var325: Int;
                                 var325 = r.x + m.cx;
+                                var datViewportRect4: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
                                 datViewportRect4 = dat.viewportRect;
+                                var var327: Int;
                                 if (viewportRectXMin < var325) {
                                     var327 = var325;
                                 } else {
@@ -784,8 +784,6 @@ class MapBuilder {
     }
 
     public function fillRoomData(rn: RoomNode, rd: Room, dat: LevelMap, inRoomCells: Array<Bool>, drooms: Array<Room>): Void {
-        var var169: Int;
-        var var171: Int;
         var var39: ColType = cast null;
         var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId2: haxe.ds.StringMap<Dynamic>;
@@ -868,7 +866,9 @@ class MapBuilder {
             lnk = lnk_it;
             if (lnk != rn.parentLink && rn.childrenLinks.indexOf(lnk, null) < 0) {
                 for (p in (cast lnk.cells : Array<tool.CPoint>)) {
+                    var var169: Int;
                     var169 = rn.x + p.cx;
+                    var var171: Int;
                     var171 = rn.y + p.cy;
                     var39 = ColType.Plain;
                     dat.setCell(var169, var171, var39);

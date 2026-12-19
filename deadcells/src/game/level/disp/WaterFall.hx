@@ -89,9 +89,9 @@ class WaterFall extends Process {
     }
 
     public override function update(): Void {
-        var var9: Bool;
         var levelViewport: Viewport = this.lDisp.level.viewport;
         var bounds: h2d.col.Bounds = this.water.getBounds(this.water.parent, this.cullingBounds);
+        var var9: Bool;
         if (bounds == null) {
             var9 = false;
         } else {
@@ -107,8 +107,6 @@ class WaterFall extends Process {
     }
 
     public override function postUpdate(): Void {
-        var var18: Bool;
-        var var148: Bool;
         super.postUpdate();
         var var2: Float = this.cx * 24;
         var var59: Float = this.lDisp.level.viewport.x + this.lDisp.level.viewport.wid * 0.5 - this.cx * 24;
@@ -118,9 +116,11 @@ class WaterFall extends Process {
         water2.x = this.x;
         this.water.tile.setPosition(0, Std.int(this.ftime * -this.speedWater));
         var vp: Viewport = this.lDisp.level.viewport;
+        var var148: Bool;
         if (this.x >= vp.realX - vp.wid * 0.5 - 50.0 && vp.realX + vp.wid * 0.5 + 50.0 >= this.x && vp.realY - vp.hei * 0.5 - 50.0 < this.ymax && this.ymin < vp.realY + vp.hei * 0.5 + 50.0) {
             var cd2: Cooldown = this.cd;
             var var110: Float = 0.03 * this.cd.baseFps;
+            var var18: Bool;
             if (cd2.fastCheck.exists(239075328)) {
                 var18 = true;
             } else {

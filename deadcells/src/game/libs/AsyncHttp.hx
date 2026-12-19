@@ -72,12 +72,12 @@ class AsyncHttp {
 
 
     public function setParameter(param: String, value: String): AsyncHttp {
-        var var9: ((Dynamic) -> Bool);
         if (this.started != null) {
             throw "started";
         }
         var params2: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; } = this.params;
         var var8: (({ var param: String; var value: String; }) -> Bool) = (p) -> p.param != param;
+        var var9: ((Dynamic) -> Bool);
         var9 = var8;
         this.params = Lambda.filter(params2, var9);
         this.params.push(cast { param: param, value: value });
@@ -112,118 +112,6 @@ class AsyncHttp {
     }
 
     public function doStart(): Void {
-        var var16: Int;
-        var var18: sys.net.Socket;
-        var length2: Int;
-        var p: { var param: String; var value: String; };
-        var length3: Int;
-        var paramBytes: hl.Bytes;
-        var var28: hl.Ref<Int>;
-        var var29: hl.Bytes;
-        var string3: String;
-        var var150: Int;
-        var valueBytes: hl.Bytes;
-        var var30: hl.Ref<Int>;
-        var var32: hl.Bytes;
-        var string4: String;
-        var bytes2: hl.Bytes;
-        var var34: Int;
-        var var39: Int;
-        var var40: Int;
-        var bytes3: hl.Bytes;
-        var var158: hl.Ref<Int>;
-        var var159: hl.Bytes;
-        var bytes4: hl.Bytes;
-        var var41: Int;
-        var bytes5: hl.Bytes;
-        var var166: hl.Ref<Int>;
-        var var167: hl.Bytes;
-        var bytes6: hl.Bytes;
-        var var42: Int;
-        var bytes7: hl.Bytes;
-        var var175: hl.Ref<Int>;
-        var var176: hl.Bytes;
-        var bytes8: hl.Bytes;
-        var var43: Int;
-        var bytes9: hl.Bytes;
-        var var183: hl.Ref<Int>;
-        var var184: hl.Bytes;
-        var var44: Int;
-        var bytes10: hl.Bytes;
-        var var45: Int;
-        var bytes11: hl.Bytes;
-        var var199: hl.Ref<Int>;
-        var var200: hl.Bytes;
-        var bytes12: hl.Bytes;
-        var bytes13: hl.Bytes;
-        var var207: hl.Ref<Int>;
-        var var208: hl.Bytes;
-        var uriBytes: hl.Bytes;
-        var uriLength: Int;
-        var var47: Int;
-        var uriBytes2: hl.Bytes;
-        var var214: hl.Ref<Int>;
-        var var215: hl.Bytes;
-        var var48: Int;
-        var bytes16: hl.Bytes;
-        var var49: Int;
-        var var50: Int;
-        var bytes17: hl.Bytes;
-        var var241: hl.Ref<Int>;
-        var var242: hl.Bytes;
-        var headers2: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; };
-        var var53: ((Dynamic) -> Bool);
-        var var249: hl.Bytes;
-        var var54: Int;
-        var var252: hl.Bytes;
-        var var253: hl.Ref<Int>;
-        var var254: hl.Bytes;
-        var var258: hl.Bytes;
-        var var55: Int;
-        var var261: hl.Bytes;
-        var var262: hl.Ref<Int>;
-        var var263: hl.Bytes;
-        var var264: String;
-        var var266: hl.Bytes;
-        var var56: Int;
-        var var267: hl.Bytes;
-        var var268: hl.Ref<Int>;
-        var var269: hl.Bytes;
-        var var272: hl.Bytes;
-        var var57: Int;
-        var var275: hl.Bytes;
-        var var276: hl.Ref<Int>;
-        var var277: hl.Bytes;
-        var var280: hl.Bytes;
-        var var58: Int;
-        var var283: hl.Bytes;
-        var var284: hl.Ref<Int>;
-        var var285: hl.Bytes;
-        var var290: hl.Ref<Int>;
-        var var291: hl.Bytes;
-        var var293: String;
-        var var295: String;
-        var bytes18: hl.Bytes;
-        var var59: Int;
-        var bytes19: hl.Bytes;
-        var var299: hl.Ref<Int>;
-        var var300: hl.Bytes;
-        var var302: hl.Ref<Int>;
-        var var303: hl.Bytes;
-        var var305: String;
-        var var307: String;
-        var bytes20: hl.Bytes;
-        var var60: Int;
-        var bytes21: hl.Bytes;
-        var var311: hl.Ref<Int>;
-        var var312: hl.Bytes;
-        var var61: Int;
-        var var324: ((Dynamic) -> Bool);
-        var var63: Int;
-        var var64: Int;
-        var var65: Int;
-        var uriBytes3: hl.Bytes;
-        var var384: hl.Ref<Int>;
         this.lastActive = Sys.time();
         this.responseData = null;
         var url_regexp: EReg = new EReg("^(https?://)?([a-zA-Z\\.0-9_-]+)(:[0-9]+)?(.*)$", "");
@@ -245,6 +133,7 @@ class AsyncHttp {
         this.secure = matched3 == "https://";
         var12 = 3;
         var portString: String = url_regexp.matched(var12);
+        var var16: Int;
         if (portString != null && portString != "") {
             var12 = 1;
             var16 = portString.length;
@@ -257,6 +146,7 @@ class AsyncHttp {
             var12 = (this.secure ? 443 : 80);
         }
         this.port = var12;
+        var var18: sys.net.Socket;
         if (this.secure) {
             var18 = new sys.ssl.Socket();
         } else {
@@ -269,6 +159,7 @@ class AsyncHttp {
         this.multipart = this.file != null;
         this.boundary = null;
         var uri: String = null;
+        var p: { var param: String; var value: String; };
         if (this.multipart) {
             this.post = true;
             var12 = 1000;
@@ -299,6 +190,7 @@ class AsyncHttp {
             var12 = 0;
             var params2: Array<{ var param: String; var value: String; }> = cast this.params;
             while (true) {
+                var length2: Int;
                 length2 = params2.length;
                 if (var12 >= length2) {
                     break;
@@ -331,6 +223,7 @@ class AsyncHttp {
             var12 = 0;
             var params3: Array<{ var param: String; var value: String; }> = cast this.params;
             while (true) {
+                var length3: Int;
                 length3 = params3.length;
                 if (var12 >= length3) {
                     break;
@@ -343,23 +236,39 @@ class AsyncHttp {
                     uri = uri + "&";
                 }
                 var16 = 0;
+                var paramBytes: hl.Bytes;
                 paramBytes = (@:privateAccess p.param.bytes);
+                var var28: hl.Ref<Int>;
                 var28 = new hl.Ref(var16);
+                var var29: hl.Bytes;
                 var29 = (@:privateAccess paramBytes.urlEncode(var28));
+                var string3: String;
                 string3 = (@:privateAccess String.__alloc__(var29, var16));
+                var var150: Int;
                 var150 = 0;
+                var valueBytes: hl.Bytes;
                 valueBytes = (@:privateAccess p.value.bytes);
+                var var30: hl.Ref<Int>;
                 var30 = new hl.Ref(var150);
+                var var32: hl.Bytes;
                 var32 = (@:privateAccess valueBytes.urlEncode(var30));
+                var string4: String;
                 string4 = (@:privateAccess String.__alloc__(var32, var150));
                 uri = uri + string3 + "=" + string4;
             }
         }
         var b1: haxe.io.BytesBuffer = new haxe.io.BytesBuffer();
+        var var39: Int;
+        var var40: Int;
+        var var41: Int;
+        var var42: Int;
+        var var43: Int;
         if (this.method != null) {
             var method2: String = this.method;
             var12 = 0;
+            var var34: Int;
             if (haxe.io.Encoding.RawNative == null) {
+                var bytes2: hl.Bytes;
                 bytes2 = (@:privateAccess method2.bytes);
                 var34 = 0;
                 var39 = method2.length;
@@ -367,15 +276,19 @@ class AsyncHttp {
                 var39 = var39 << 1;
                 (@:privateAccess b1.__add(bytes2, var34, var39));
             } else {
+                var bytes3: hl.Bytes;
                 bytes3 = (@:privateAccess method2.bytes);
+                var var158: hl.Ref<Int>;
                 var158 = new hl.Ref(var12);
                 var34 = 0;
+                var var159: hl.Bytes;
                 var159 = bytes3.utf16ToUtf8(var34, var158);
                 var34 = 0;
                 (@:privateAccess b1.__add(var159, var34, var12));
             }
             var34 = 0;
             if (haxe.io.Encoding.RawNative == null) {
+                var bytes4: hl.Bytes;
                 bytes4 = (@:privateAccess " ".bytes);
                 var39 = 0;
                 var40 = " ".length;
@@ -383,9 +296,12 @@ class AsyncHttp {
                 var40 = var40 << 1;
                 (@:privateAccess b1.__add(bytes4, var39, var40));
             } else {
+                var bytes5: hl.Bytes;
                 bytes5 = (@:privateAccess " ".bytes);
+                var var166: hl.Ref<Int>;
                 var166 = new hl.Ref(var34);
                 var39 = 0;
+                var var167: hl.Bytes;
                 var167 = bytes5.utf16ToUtf8(var39, var166);
                 var39 = 0;
                 (@:privateAccess b1.__add(var167, var39, var34));
@@ -394,6 +310,7 @@ class AsyncHttp {
             if (this.post) {
                 var39 = 0;
                 if (haxe.io.Encoding.RawNative == null) {
+                    var bytes6: hl.Bytes;
                     bytes6 = (@:privateAccess "POST ".bytes);
                     var40 = 0;
                     var41 = "POST ".length;
@@ -401,9 +318,12 @@ class AsyncHttp {
                     var41 = var41 << 1;
                     (@:privateAccess b1.__add(bytes6, var40, var41));
                 } else {
+                    var bytes7: hl.Bytes;
                     bytes7 = (@:privateAccess "POST ".bytes);
+                    var var175: hl.Ref<Int>;
                     var175 = new hl.Ref(var39);
                     var40 = 0;
+                    var var176: hl.Bytes;
                     var176 = bytes7.utf16ToUtf8(var40, var175);
                     var40 = 0;
                     (@:privateAccess b1.__add(var176, var40, var39));
@@ -411,6 +331,7 @@ class AsyncHttp {
             } else {
                 var40 = 0;
                 if (haxe.io.Encoding.RawNative == null) {
+                    var bytes8: hl.Bytes;
                     bytes8 = (@:privateAccess "GET ".bytes);
                     var41 = 0;
                     var42 = "GET ".length;
@@ -418,9 +339,12 @@ class AsyncHttp {
                     var42 = var42 << 1;
                     (@:privateAccess b1.__add(bytes8, var41, var42));
                 } else {
+                    var bytes9: hl.Bytes;
                     bytes9 = (@:privateAccess "GET ".bytes);
+                    var var183: hl.Ref<Int>;
                     var183 = new hl.Ref(var40);
                     var41 = 0;
+                    var var184: hl.Bytes;
                     var184 = bytes9.utf16ToUtf8(var41, var183);
                     var41 = 0;
                     (@:privateAccess b1.__add(var184, var41, var40));
@@ -428,6 +352,7 @@ class AsyncHttp {
             }
         }
         var41 = 0;
+        var var44: Int;
         if (haxe.io.Encoding.RawNative == null) {
             var requestBytes: hl.Bytes = (@:privateAccess request.bytes);
             var42 = 0;
@@ -443,6 +368,8 @@ class AsyncHttp {
             var42 = 0;
             (@:privateAccess b1.__add(var189, var42, var41));
         }
+        var var45: Int;
+        var var47: Int;
         if (!this.post && uri != null) {
             var42 = 0;
             var var192: Null<Int> = var42;
@@ -451,6 +378,7 @@ class AsyncHttp {
             if (var42 >= var43) {
                 var42 = 0;
                 if (haxe.io.Encoding.RawNative == null) {
+                    var bytes10: hl.Bytes;
                     bytes10 = (@:privateAccess "&".bytes);
                     var43 = 0;
                     var44 = "&".length;
@@ -458,9 +386,12 @@ class AsyncHttp {
                     var44 = var44 << 1;
                     (@:privateAccess b1.__add(bytes10, var43, var44));
                 } else {
+                    var bytes11: hl.Bytes;
                     bytes11 = (@:privateAccess "&".bytes);
+                    var var199: hl.Ref<Int>;
                     var199 = new hl.Ref(var42);
                     var43 = 0;
+                    var var200: hl.Bytes;
                     var200 = bytes11.utf16ToUtf8(var43, var199);
                     var43 = 0;
                     (@:privateAccess b1.__add(var200, var43, var42));
@@ -468,15 +399,19 @@ class AsyncHttp {
             } else {
                 var43 = 0;
                 if (haxe.io.Encoding.RawNative == null) {
+                    var bytes12: hl.Bytes;
                     bytes12 = (@:privateAccess "?".bytes);
                     var44 = 0;
                     var45 = "?".length;
                     var45 = var45 << 1;
                     (@:privateAccess b1.__add(bytes12, var44, var45));
                 } else {
+                    var bytes13: hl.Bytes;
                     bytes13 = (@:privateAccess "?".bytes);
+                    var var207: hl.Ref<Int>;
                     var207 = new hl.Ref(var43);
                     var44 = 0;
+                    var var208: hl.Bytes;
                     var208 = bytes13.utf16ToUtf8(var44, var207);
                     var44 = 0;
                     (@:privateAccess b1.__add(var208, var44, var43));
@@ -484,15 +419,20 @@ class AsyncHttp {
             }
             var44 = 0;
             if (haxe.io.Encoding.RawNative == null) {
+                var uriBytes: hl.Bytes;
                 uriBytes = (@:privateAccess uri.bytes);
                 var45 = 0;
+                var uriLength: Int;
                 uriLength = uri.length;
                 var47 = 1;
                 (@:privateAccess b1.__add(uriBytes, var45, uriLength << 1));
             } else {
+                var uriBytes2: hl.Bytes;
                 uriBytes2 = (@:privateAccess uri.bytes);
+                var var214: hl.Ref<Int>;
                 var214 = new hl.Ref(var44);
                 var45 = 0;
+                var var215: hl.Bytes;
                 var215 = uriBytes2.utf16ToUtf8(var45, var214);
                 var45 = 0;
                 (@:privateAccess b1.__add(var215, var45, var44));
@@ -500,6 +440,7 @@ class AsyncHttp {
         }
         var var220: String = " HTTP/1.1\r\nHost: " + this.host + "\r\n";
         var45 = 0;
+        var var48: Int;
         if (haxe.io.Encoding.RawNative == null) {
             var bytes14: hl.Bytes = (@:privateAccess var220.bytes);
             var47 = var220.length;
@@ -512,6 +453,11 @@ class AsyncHttp {
             (@:privateAccess b1.__add(bytes15.utf16ToUtf8(0, var225), 0, var45));
         }
         var clength: Int = 0;
+        var var49: Int;
+        var var50: Int;
+        var var58: Int;
+        var var59: Int;
+        var var60: Int;
         if (this.postData != null) {
             var47 = this.postData.length;
             clength = var47;
@@ -521,6 +467,7 @@ class AsyncHttp {
             var var237: String = var235 + "\r\n";
             var47 = 0;
             if (haxe.io.Encoding.RawNative == null) {
+                var bytes16: hl.Bytes;
                 bytes16 = (@:privateAccess var237.bytes);
                 var48 = 0;
                 var49 = var237.length;
@@ -528,17 +475,47 @@ class AsyncHttp {
                 var49 = var49 << 1;
                 (@:privateAccess b1.__add(bytes16, var48, var49));
             } else {
+                var bytes17: hl.Bytes;
                 bytes17 = (@:privateAccess var237.bytes);
+                var var241: hl.Ref<Int>;
                 var241 = new hl.Ref(var47);
                 var48 = 0;
+                var var242: hl.Bytes;
                 var242 = bytes17.utf16ToUtf8(var48, var241);
                 var48 = 0;
                 (@:privateAccess b1.__add(var242, var48, var47));
             }
         } else {
             if (this.post && uri != null) {
+                var var249: hl.Bytes;
+                var var54: Int;
+                var var252: hl.Bytes;
+                var var253: hl.Ref<Int>;
+                var var254: hl.Bytes;
+                var var258: hl.Bytes;
+                var var55: Int;
+                var var261: hl.Bytes;
+                var var262: hl.Ref<Int>;
+                var var263: hl.Bytes;
+                var var264: String;
+                var var266: hl.Bytes;
+                var var56: Int;
+                var var267: hl.Bytes;
+                var var268: hl.Ref<Int>;
+                var var269: hl.Bytes;
+                var var272: hl.Bytes;
+                var var57: Int;
+                var var275: hl.Bytes;
+                var var276: hl.Ref<Int>;
+                var var277: hl.Bytes;
+                var var280: hl.Bytes;
+                var var283: hl.Bytes;
+                var var284: hl.Ref<Int>;
+                var var285: hl.Bytes;
                 if (!this.multipart) {
+                    var headers2: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; };
                     headers2 = this.headers;
+                    var var53: ((Dynamic) -> Bool);
                     if (((h) -> h.header == "Content-Type") == null) {
                         var53 = null;
                     } else {
@@ -725,12 +702,17 @@ class AsyncHttp {
                     var57 = 6;
                     var56 += var57;
                     clength = var56;
+                    var var290: hl.Ref<Int>;
                     var290 = new hl.Ref(var56);
+                    var var291: hl.Bytes;
                     var291 = Native.n6267_itos(var56, var290);
+                    var var293: String;
                     var293 = "Content-Length: " + (@:privateAccess String.__alloc__(var291, var56));
+                    var var295: String;
                     var295 = var293 + "\r\n";
                     var56 = 0;
                     if (haxe.io.Encoding.RawNative == null) {
+                        var bytes18: hl.Bytes;
                         bytes18 = (@:privateAccess var295.bytes);
                         var57 = 0;
                         var58 = var295.length;
@@ -738,9 +720,12 @@ class AsyncHttp {
                         var58 = var58 << 1;
                         (@:privateAccess b1.__add(bytes18, var57, var58));
                     } else {
+                        var bytes19: hl.Bytes;
                         bytes19 = (@:privateAccess var295.bytes);
+                        var var299: hl.Ref<Int>;
                         var299 = new hl.Ref(var56);
                         var57 = 0;
+                        var var300: hl.Bytes;
                         var300 = bytes19.utf16ToUtf8(var57, var299);
                         var57 = 0;
                         (@:privateAccess b1.__add(var300, var57, var56));
@@ -748,12 +733,17 @@ class AsyncHttp {
                 } else {
                     var57 = uri.length;
                     clength = var57;
+                    var var302: hl.Ref<Int>;
                     var302 = new hl.Ref(var57);
+                    var var303: hl.Bytes;
                     var303 = Native.n6267_itos(var57, var302);
+                    var var305: String;
                     var305 = "Content-Length: " + (@:privateAccess String.__alloc__(var303, var57));
+                    var var307: String;
                     var307 = var305 + "\r\n";
                     var57 = 0;
                     if (haxe.io.Encoding.RawNative == null) {
+                        var bytes20: hl.Bytes;
                         bytes20 = (@:privateAccess var307.bytes);
                         var58 = 0;
                         var59 = var307.length;
@@ -761,9 +751,12 @@ class AsyncHttp {
                         var59 = var59 << 1;
                         (@:privateAccess b1.__add(bytes20, var58, var59));
                     } else {
+                        var bytes21: hl.Bytes;
                         bytes21 = (@:privateAccess var307.bytes);
+                        var var311: hl.Ref<Int>;
                         var311 = new hl.Ref(var57);
                         var58 = 0;
+                        var var312: hl.Bytes;
                         var312 = bytes21.utf16ToUtf8(var58, var311);
                         var58 = 0;
                         (@:privateAccess b1.__add(var312, var58, var57));
@@ -772,6 +765,7 @@ class AsyncHttp {
             }
         }
         var58 = 0;
+        var var61: Int;
         if (haxe.io.Encoding.RawNative == null) {
             var bytes22: hl.Bytes = (@:privateAccess "Connection: close\r\n".bytes);
             var59 = 0;
@@ -788,6 +782,7 @@ class AsyncHttp {
             (@:privateAccess b1.__add(var320, var59, var58));
         }
         var headers3: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; } = this.headers;
+        var var324: ((Dynamic) -> Bool);
         if (((h) -> h.header.toLowerCase() == "accept-encoding") == null) {
             var324 = null;
         } else {
@@ -798,6 +793,7 @@ class AsyncHttp {
         }
         var59 = 0;
         var headers4: Array<{ var header: String; var value: String; }> = cast this.headers;
+        var var65: Int;
         while (true) {
             var61 = headers4.length;
             if (var59 >= var61) {
@@ -808,6 +804,8 @@ class AsyncHttp {
             var59++;
             var hHeader: String = h.header;
             var60 = 0;
+            var var63: Int;
+            var var64: Int;
             if (haxe.io.Encoding.RawNative == null) {
                 var bytes24: hl.Bytes = (@:privateAccess hHeader.bytes);
                 var61 = 0;
@@ -893,7 +891,9 @@ class AsyncHttp {
                 if (haxe.io.Encoding.RawNative == null) {
                     (@:privateAccess b1.__add((@:privateAccess uri.bytes), 0, uri.length << 1));
                 } else {
+                    var uriBytes3: hl.Bytes;
                     uriBytes3 = (@:privateAccess uri.bytes);
+                    var var384: hl.Ref<Int>;
                     var384 = new hl.Ref(var65);
                     (@:privateAccess b1.__add(uriBytes3.utf16ToUtf8(0, var384), 0, var65));
                 }
@@ -990,7 +990,6 @@ class AsyncHttp {
     }
 
     public function writeData(): Bool {
-        var bound: haxe.io.Bytes;
         if (this.buf == null) {
             this.buf = haxe.io.Bytes.alloc((this.bufsize = 4096));
             this.bufpos = this.bufsize;
@@ -1009,6 +1008,7 @@ class AsyncHttp {
             this.bufsize = k + add;
         } else {
             if (this.bufpos == this.bufsize && this.file != null) {
+                var bound: haxe.io.Bytes;
                 bound = haxe.io.Bytes.ofString("\r\n--" + this.boundary + "--", null);
                 this.buf.blit(0, bound, 0, bound.length);
                 this.bufpos = 0;
@@ -1023,7 +1023,6 @@ class AsyncHttp {
     }
 
     public function doRead(): Void {
-        var var86: Int;
         this.lastActive = Sys.time();
         try {
             if (this.secure && this.handshaking) {
@@ -1072,6 +1071,7 @@ class AsyncHttp {
         if (this.responseHeaders != null && !this.closed && (@:privateAccess this.output.b.pos) > 0) {
             var var80: AsyncHttpWorker = AsyncHttp.WORKER;
             var bPos: Int = (@:privateAccess this.output.b.pos);
+            var var86: Int;
             if (this.size == null) {
                 var86 = 0;
             } else {
@@ -1082,7 +1082,6 @@ class AsyncHttp {
     }
 
     public function readHeader(): Bool {
-        var c: Int;
         if (this.buf == null) {
             this.bufpos = 0;
             this.buf = haxe.io.Bytes.alloc((this.bufsize = 4));
@@ -1102,6 +1101,7 @@ class AsyncHttp {
             }
             (@:privateAccess this.hbuffer.__add((@:privateAccess buf2.b), 0, bufsize2));
             var bufsize3: Int = this.bufsize;
+            var c: Int;
             switch (bufsize3) {
                 case 1:
                     c = this.buf.get(0);
@@ -1171,11 +1171,6 @@ class AsyncHttp {
     }
 
     public function parseHeader(): Void {
-        var a: Array<String>;
-        var hname: String;
-        var hval: String;
-        var rtrim2: String;
-        var toLowerCase2: String;
         var headers: Array<String> = this.hbuffer.getBytes().toString().split("\r\n");
         var response: String = headers.shift();
         var rp: Array<String> = response.split(" ");
@@ -1189,16 +1184,21 @@ class AsyncHttp {
         this.size = null;
         this.chunked = false;
         for (hline in headers) {
+            var a: Array<String>;
             a = hline.split(": ");
+            var hname: String;
             hname = a.shift();
+            var hval: String;
             if (a.length == 1) {
                 hval = a[0];
             } else {
                 hval = a.join(": ");
             }
+            var rtrim2: String;
             rtrim2 = StringTools.rtrim(hval);
             hval = StringTools.ltrim(rtrim2);
             rh.set(hname, hval);
+            var toLowerCase2: String;
             toLowerCase2 = hname.toLowerCase();
             switch (toLowerCase2) {
                 case "content-encoding":
@@ -1251,13 +1251,11 @@ class AsyncHttp {
     }
 
     public function readChunk(chunk_re: EReg, api: haxe.io.Output, buf: haxe.io.Bytes, len: Int): Bool {
-        var b: haxe.io.BytesBuffer;
-        var chunk_buf2: haxe.io.Bytes;
-        var p: { var len: Int; var pos: Int; };
-        var cstr: String;
         if (this.chunk_size == null) {
             if (this.chunk_buf != null) {
+                var b: haxe.io.BytesBuffer;
                 b = new haxe.io.BytesBuffer();
+                var chunk_buf2: haxe.io.Bytes;
                 chunk_buf2 = this.chunk_buf;
                 (@:privateAccess b.__add((@:privateAccess chunk_buf2.b), 0, chunk_buf2.length));
                 if (len < 0 || buf.length < len) {
@@ -1271,8 +1269,10 @@ class AsyncHttp {
             var bufStr: String = buf.toString();
             var crlfIdx: Int = bufStr.indexOf("\r\n", null);
             if (crlfIdx > 0 && chunk_re.match(bufStr.substr(0, crlfIdx + 2))) {
+                var p: { var len: Int; var pos: Int; };
                 p = chunk_re.matchedPos();
                 if (len >= p.len) {
+                    var cstr: String;
                     cstr = chunk_re.matched(1);
                     this.chunk_size = Std.parseInt("0x" + cstr);
                     if (cstr == "0") {
@@ -1319,7 +1319,6 @@ class AsyncHttp {
     }
 
     public function resolveUrl(u: String): String {
-        var ref: String;
         if (u.charCodeAt(0) == 47) {
             if (u.charCodeAt(1) == 47) {
                 return this.url.substr(0, this.url.indexOf(":", null)) + ":" + u;
@@ -1328,6 +1327,7 @@ class AsyncHttp {
         }
         if (u.charCodeAt(0) == 63) {
             var p: Int = this.url.lastIndexOf("?", null);
+            var ref: String;
             if (p < 0) {
                 ref = this.url;
             } else {

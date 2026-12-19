@@ -388,16 +388,6 @@ class Grenader extends en.Mob {
 
     public override function inDetectArea(e: Entity): Bool {
         var oldSkill: OldSkill;
-        var var9: Room;
-        var var11: LevelMap;
-        var var23: Room;
-        var var25: LevelMap;
-        var var14: Room;
-        var var31: LevelMap;
-        var var36: Room;
-        var var38: LevelMap;
-        var var43: Room;
-        var var45: LevelMap;
         if (!super.inDetectArea(e)) {
             oldSkill = super.getOldSkill("grenade");
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -406,10 +396,12 @@ class Grenader extends en.Mob {
         } else {
             return true;
         }
+        var var9: Room;
         if (Std.downcast(oldSkill, tool.skill.OldMobSkill).getTouchingAreaFor(e) != null) {
             if (e._level == null) {
                 var9 = null;
             } else {
+                var var11: LevelMap;
                 if (e._level == null) {
                     var11 = null;
                 } else {
@@ -420,10 +412,12 @@ class Grenader extends en.Mob {
         } else {
             return false;
         }
+        var var23: Room;
         if (var9 != null) {
             if (e._level == null) {
                 var23 = null;
             } else {
+                var var25: LevelMap;
                 if (e._level == null) {
                     var25 = null;
                 } else {
@@ -434,9 +428,11 @@ class Grenader extends en.Mob {
         } else {
             return false;
         }
+        var var14: Room;
         if (this._level == null) {
             var14 = null;
         } else {
+            var var31: LevelMap;
             if (this._level == null) {
                 var31 = null;
             } else {
@@ -444,10 +440,12 @@ class Grenader extends en.Mob {
             }
             var14 = var31.getRoomAt(this.cx, this.cy);
         }
+        var var36: Room;
         if (var23 != var14) {
             if (e._level == null) {
                 var36 = null;
             } else {
+                var var38: LevelMap;
                 if (e._level == null) {
                     var38 = null;
                 } else {
@@ -458,9 +456,11 @@ class Grenader extends en.Mob {
         } else {
             return true;
         }
+        var var43: Room;
         if (this._level == null) {
             var43 = null;
         } else {
+            var var45: LevelMap;
             if (this._level == null) {
                 var45 = null;
             } else {
@@ -479,35 +479,10 @@ class Grenader extends en.Mob {
     }
 
     public function explosion(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, g: en.Grenade, feedBack: Float): Void {
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var var73: Float;
-        var var79: Float;
-        var var88: Float;
-        var var94: Float;
-        var var102: Float;
-        var var28: Bool;
-        var var112: Int;
-        var var133: Float;
-        var var46: String;
-        var var41: Array<Float>;
-        var var150: Float;
-        var var159: Float;
-        var var164: Float;
-        var var177: Float;
-        var var190: Float;
-        var var208: Float;
-        var var224: Float;
-        var var232: Float;
-        var var265: Float;
-        var var267: Float;
-        var var277: Float;
-        var var290: Float;
-        var var296: Float;
-        var var298: Bool;
         var r: Float = inf.radius * 24.0;
         g._level.fx.deflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r, 16711680, 6041984);
         g._level.viewport.shakeS(feedBack, feedBack, 0.5 * feedBack);
+        var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
         } else {
@@ -515,14 +490,21 @@ class Grenader extends en.Mob {
             e = var68.opponentsIterator.reset(var68);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
+            var var28: Bool;
             if (e1.canBeHitBy(g)) {
+                var var73: Float;
                 if (e1 == null) {
                     var73 = 99999.0;
                 } else {
+                    var var79: Float;
                     var79 = (g.cx + g.xr) * 24.0;
+                    var var88: Float;
                     var88 = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
+                    var var94: Float;
                     var94 = (e1.cx + e1.xr) * 24.0;
+                    var var102: Float;
                     var102 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
                     var73 = (var79 - var94) * (var79 - var94) + (var88 - var102) * (var88 - var102);
                 }
@@ -536,6 +518,7 @@ class Grenader extends en.Mob {
                 a.carrier = g;
                 tool.atk.AttackUtils.hit(a, e1);
                 if (a.isSuccess()) {
+                    var var112: Int;
                     if (e1 == null) {
                         var112 = g.dir;
                     } else {
@@ -547,6 +530,7 @@ class Grenader extends en.Mob {
         }
         var infRadius: Float = inf.radius;
         var infPower: Dynamic = inf.power;
+        var var133: Float;
         if (infPower == null) {
             var133 = 0.0;
         } else {
@@ -561,6 +545,7 @@ class Grenader extends en.Mob {
                         if (var38 != String) {
                             var133 = 0.0;
                         } else {
+                            var var46: String;
                             if (infPower == null) {
                                 var46 = null;
                             } else {
@@ -569,18 +554,24 @@ class Grenader extends en.Mob {
                             var133 = cast(Std.parseInt("0x" + var46.substr(1, 999)), Int);
                         }
                     } else {
+                        var var41: Array<Float>;
                         var41 = infPower;
                         if (var41.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var150: Float;
                                 var150 = var41[0];
+                                var var159: Float;
                                 if (null == null) {
                                     var159 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var164: Float;
                                     var164 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var164;
                                     var159 = 0.9 + ((Std.int(var164) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var177: Float;
                                 var177 = var150 * var159;
+                                var var190: Float;
                                 if (Type.typeof(var41[0]) == Type.ValueType.TInt) {
                                     var190 = Std.int((var177 > 0.0 ? var177 + 0.5 : (var177 < 0.0 ? var177 - 0.5 : 0.0)));
                                 } else {
@@ -595,10 +586,13 @@ class Grenader extends en.Mob {
                                 var133 = (var41[0] + var41[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var208: Float;
                                     var208 = var41[0];
                                     var133 = var208 + Math.random() * (var41[1] - var208);
                                 } else {
+                                    var var224: Float;
                                     var224 = var41[0];
+                                    var var232: Float;
                                     var232 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var232;
                                     var133 = var224 + ((Std.int(var232) & 1073741823) : Int) % 10007 / 10007.0 * (var41[1] - var224);
@@ -612,23 +606,29 @@ class Grenader extends en.Mob {
         }
         if (!(0.0 >= var133) && g._level != null) {
             for (var21 in g._level.listCurrentQuadElements) {
+                var var265: Float;
                 if (var21 == null) {
                     var265 = 99999.0;
                 } else {
+                    var var267: Float;
                     if (var21 == null) {
                         var267 = 99999.0;
                     } else {
+                        var var277: Float;
                         var277 = g.cx + g.xr - (var21.cx + var21.xr);
+                        var var290: Float;
                         var290 = g.cy + g.yr - 0.020833333333333332 * g.hei - (var21.cy + var21.yr - 0.020833333333333332 * var21.hei);
                         var267 = var277 * var277 + var290 * var290;
                     }
                     var265 = Math.sqrt(var267);
                 }
                 if (var265 < infRadius) {
+                    var var296: Float;
                     var296 = var133 * g.getIntensityFromDist(var21, infRadius);
                     if (var296 <= 0.0) {
                         continue;
                     }
+                    var var298: Bool;
                     var298 = true;
                     if (g.parent != null) {
                         var298 = Std.is(g.parent, en.Hero);

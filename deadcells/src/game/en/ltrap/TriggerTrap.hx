@@ -58,29 +58,11 @@ class TriggerTrap extends en.LevelTrap {
     }
 
     public override function initGfx(): Void {
-        var var8: Int;
-        var var21: Int;
-        var var72: Null<Int>;
-        var var74: Null<Float>;
-        var var76: Null<Float>;
-        var e: HSprite;
-        var ePivot: SpritePivot;
-        var var92: Float;
-        var eFrameData: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var44: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var eRawTile: h2d.Tile;
-        var eRawTile2: h2d.Tile;
-        var eRawTile3: h2d.Tile;
-        var var170: Float;
         super.initGfx();
         super.initSprite(Assets.gameElements, "fixation", 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
         var var57: Float = this.radius / Assets.gameElements.getTile("chain", 0, (null : libs.heaps.slib.TileFlipMode)).width;
+        var var8: Int;
+        var var21: Int;
         if (var57 > 0.0) {
             var8 = Std.int(var57 + 0.5);
             var21 = (var8 < var57 ? var8 + 1 : var8);
@@ -99,8 +81,11 @@ class TriggerTrap extends en.LevelTrap {
         this.chains = var24;
         var chainsLength: Int = this.chains.length;
         for (i in 0...chainsLength) {
+            var var72: Null<Int>;
             var72 = 0;
+            var var74: Null<Float>;
             var74 = cast 0;
+            var var76: Null<Float>;
             var76 = 0.5;
             if (var76 == null) {
                 var76 = 0.0;
@@ -111,10 +96,12 @@ class TriggerTrap extends en.LevelTrap {
             if (var72 == null) {
                 var72 = 0;
             }
+            var e: HSprite;
             e = new HSprite(Assets.gameElements, "chain", var72, null);
             if (null != null) {
                 null.addChild(e);
             }
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = cast(var74, Float);
             ePivot.centerFactorY = cast(var76, Float);
@@ -123,14 +110,21 @@ class TriggerTrap extends en.LevelTrap {
             if (null != null) {
                 e.smooth = null;
             }
+            var var92: Float;
             var92 = this.radius / this.chains.length;
+            var var44: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
+                var eFrameData: FrameData;
                 eFrameData = e.frameData;
                 e.rawTile.setPosition(eFrameData.x, eFrameData.y);
                 e.rawTile.setSize(eFrameData.wid, eFrameData.hei);
+                var realX2: Float;
                 realX2 = eFrameData.realX;
+                var realY2: Float;
                 realY2 = eFrameData.realY;
+                var realWid2: Float;
                 realWid2 = eFrameData.realWid;
+                var realHei2: Float;
                 realHei2 = eFrameData.realHei;
                 var44 = new h2d.col.IPoint();
                 if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
@@ -143,7 +137,9 @@ class TriggerTrap extends en.LevelTrap {
                     }
                 }
             } else {
+                var rawTileWidth: Float;
                 rawTileWidth = e.rawTile.width;
+                var rawTileHeight: Float;
                 rawTileHeight = e.rawTile.height;
                 var44 = new h2d.col.IPoint();
                 if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
@@ -156,11 +152,15 @@ class TriggerTrap extends en.LevelTrap {
                     }
                 }
             }
+            var eRawTile: h2d.Tile;
             eRawTile = e.rawTile;
             e.rawTile.dx = var44.x;
+            var eRawTile2: h2d.Tile;
             eRawTile2 = e.rawTile;
             e.rawTile.dy = var44.y;
+            var eRawTile3: h2d.Tile;
             eRawTile3 = e.rawTile;
+            var var170: Float;
             var170 = var92 / e.rawTile.width;
             e.posChanged = true;
             e.scaleX = var170;
@@ -230,18 +230,18 @@ class TriggerTrap extends en.LevelTrap {
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
         super.onCooldownEnd(k, subIndex);
         if (k == "triggerCD") {
             var tw2: Tweenie = this.tw;
             var var7: (Void -> Dynamic) = () -> this.ang;
+            var var8: (Void -> Float);
             if (var7 == null) {
                 var8 = null;
             } else {
                 var8 = () -> cast(var7(), Float);
             }
             var var9: ((Dynamic) -> Void) = (_setV) -> this.ang = cast(_setV, Float);
+            var var10: ((Float) -> Void);
             var10 = var9;
             var _tween: Tween = tw2.create_(var8, var10, null, this.endingAng, TType.TBurnIn, 0.5 * 1000.0);
             var tween: Tween = _tween;
@@ -290,62 +290,47 @@ class TriggerTrap extends en.LevelTrap {
     }
 
     public override function fixedUpdate(): Void {
-        var e: tool.Team.TeamIterator;
-        var var63: tool.Team;
-        var e1: Entity;
-        var var72: Float;
-        var var86: Float;
-        var var92: Float;
-        var var100: Float;
-        var var107: Float;
-        var hero: en.Hero;
-        var var30: Array<Float>;
-        var var151: Float;
-        var var154: Float;
-        var var159: Float;
-        var var16: Float;
-        var var186: Float;
-        var var189: Float;
-        var var204: Float;
-        var var210: Float;
-        var a: tool.atk.AttackData;
-        var dir: Int;
-        var cd2: tool.Cooldown;
-        var mob: en.Mob;
-        var var276: Array<Float>;
-        var var288: Float;
-        var var291: Float;
-        var var298: Float;
-        var var328: Float;
-        var var331: Float;
-        var var346: Float;
-        var var352: Float;
-        var cd3: tool.Cooldown;
         super.fixedUpdate();
         if (this.triggered && !this.isBallInCollision()) {
             var anyHit: Bool = false;
+            var e: tool.Team.TeamIterator;
             if (this._team == null) {
                 e = null;
             } else {
+                var var63: tool.Team;
                 var63 = this._team;
                 e = var63.opponentsIterator.reset(var63);
             }
             while (e.hasNext()) {
+                var e1: Entity;
                 e1 = e.next();
+                var var72: Float;
                 var72 = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
+                var var86: Float;
                 var86 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
+                var var92: Float;
                 var92 = (e1.cx + e1.xr) * 24.0;
+                var var100: Float;
                 var100 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                var var107: Float;
                 var107 = Math.sqrt((var92 - var72) * (var92 - var72) + (var100 - var86) * (var100 - var86));
                 if (this.bRadius + e1.radius >= var107 && !e1.cd._hasSetF(926941184, (cast 1) * e1.cd.baseFps, false)) {
+                    var var16: Float;
+                    var a: tool.atk.AttackData;
+                    var dir: Int;
                     if (Std.is(e1, en.Hero)) {
+                        var hero: en.Hero;
                         hero = this._level.game.hero;
+                        var var30: Array<Float>;
                         var30 = [15.0];
+                        var var151: Float;
                         if (var30.length == 1) {
                             if (Cdb.NO_RANDOM) {
                                 var151 = var30[0];
                             } else {
+                                var var154: Float;
                                 var154 = var30[0];
+                                var var159: Float;
                                 if (null == null) {
                                     var159 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
@@ -356,6 +341,7 @@ class TriggerTrap extends en.LevelTrap {
                                     var159 = 0.9 + ((Std.int(var16) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var16 = var154 * var159;
+                                var var186: Float;
                                 if (Type.typeof(var30[0]) == Type.ValueType.TInt) {
                                     var186 = Std.int((var16 > 0.0 ? var16 + 0.5 : (var16 < 0.0 ? var16 - 0.5 : 0.0)));
                                 } else {
@@ -365,10 +351,13 @@ class TriggerTrap extends en.LevelTrap {
                             }
                         } else {
                             if (null == null) {
+                                var var189: Float;
                                 var189 = var30[0];
                                 var151 = var189 + Math.random() * (var30[1] - var189);
                             } else {
+                                var var204: Float;
                                 var204 = var30[0];
+                                var var210: Float;
                                 var210 = (null.seed * 16807.0) % 2147483647.0;
                                 null.seed = var210;
                                 var151 = var204 + ((Std.int(var210) & 1073741823) : Int) % 10007 / 10007.0 * (var30[1] - var204);
@@ -385,19 +374,25 @@ class TriggerTrap extends en.LevelTrap {
                             hero.setAffectS(8, 0.15);
                             hero.bump(-dir * (cast 3), -0.25, null);
                             Boot.ME.slowMo(0.4, 0.3, null, null);
+                            var cd2: tool.Cooldown;
                             cd2 = this.cd;
                             cd2._setF(931135488, this.cd.baseFps, false);
                             anyHit = true;
                         }
                     } else {
                         if (Std.is(e1, en.Mob)) {
+                            var mob: en.Mob;
                             mob = (cast e1 : en.Mob);
+                            var var276: Array<Float>;
                             var276 = [30.0];
+                            var var288: Float;
                             if (var276.length == 1) {
                                 if (Cdb.NO_RANDOM) {
                                     var288 = var276[0];
                                 } else {
+                                    var var291: Float;
                                     var291 = var276[0];
+                                    var var298: Float;
                                     if (null == null) {
                                         var298 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
@@ -408,6 +403,7 @@ class TriggerTrap extends en.LevelTrap {
                                         var298 = 0.9 + ((Std.int(var16) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
                                     var16 = var291 * var298;
+                                    var var328: Float;
                                     if (Type.typeof(var276[0]) == Type.ValueType.TInt) {
                                         var328 = Std.int((var16 > 0.0 ? var16 + 0.5 : (var16 < 0.0 ? var16 - 0.5 : 0.0)));
                                     } else {
@@ -417,10 +413,13 @@ class TriggerTrap extends en.LevelTrap {
                                 }
                             } else {
                                 if (null == null) {
+                                    var var331: Float;
                                     var331 = var276[0];
                                     var288 = var331 + Math.random() * (var276[1] - var331);
                                 } else {
+                                    var var346: Float;
                                     var346 = var276[0];
+                                    var var352: Float;
                                     var352 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var352;
                                     var288 = var346 + ((Std.int(var352) & 1073741823) : Int) % 10007 / 10007.0 * (var276[1] - var346);
@@ -438,6 +437,7 @@ class TriggerTrap extends en.LevelTrap {
                                 mob.setAffectS(104, 0.66, cast 10, null);
                                 mob.setAffectS(8, 0.5);
                                 mob.bump(-dir * (cast 3), -0.25, null);
+                                var cd3: tool.Cooldown;
                                 cd3 = this.cd;
                                 cd3._setF(931135488, this.cd.baseFps, false);
                                 anyHit = true;
@@ -455,10 +455,10 @@ class TriggerTrap extends en.LevelTrap {
     }
 
     public function isBallInCollision(): Bool {
-        var var46: Int;
         var map2: LevelMap = this._level.map;
         var var24: Int = Std.int(((this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius) * 0.041666666666666664);
         var var40: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius) * 0.041666666666666664);
+        var var46: Int;
         if (var24 >= 0 && var24 < map2.wid && var40 >= 0 && var40 < map2.hei) {
             var46 = map2.collisions[var24 + var40 * map2.wid];
         } else {
@@ -468,33 +468,25 @@ class TriggerTrap extends en.LevelTrap {
     }
 
     public function hitFx(): Void {
-        var var7: (Void -> Float);
-        var var9: ((Float) -> Void);
-        var ball2: HSprite;
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var37: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var105: LibGroup;
-        var var42: FrameData;
         if (!this.hit) {
             var dir: Int = (this.isFromRightSide() ? -1 : 1);
             var tw2: Tweenie = this.tw;
             var var6: (Void -> Dynamic) = () -> this.globalAlpha;
+            var var7: (Void -> Float);
             if (var6 == null) {
                 var7 = null;
             } else {
                 var7 = () -> cast(var6(), Float);
             }
             var var8: ((Dynamic) -> Void) = (_setV) -> this.globalAlpha = cast(_setV, Float);
+            var var9: ((Float) -> Void);
             var9 = var8;
             var _tween: Tween = tw2.create_(var7, var9, null, 0.0, TType.TBurn, 0.5 * 1000.0);
             var twAlpha: Tween = _tween;
             _tween.onEnd = () -> this.destroy();
             this.hit = true;
             if (!this.cd._hasSetF(929038336, 99999.0 * this.cd.baseFps, false)) {
+                var ball2: HSprite;
                 ball2 = this.ball;
                 if (null != null) {
                     if (null.pages == null || null.pages.length == 0) {
@@ -508,6 +500,7 @@ class TriggerTrap extends en.LevelTrap {
                         ball2.lib.addChild(ball2);
                     }
                     if (ball2.pivot.isUndefined) {
+                        var pivot2: SpritePivot;
                         pivot2 = ball2.pivot;
                         pivot2.centerFactorX = ball2.lib.defaultCenterX;
                         pivot2.centerFactorY = ball2.lib.defaultCenterY;
@@ -519,21 +512,28 @@ class TriggerTrap extends en.LevelTrap {
                     ball2.groupName = "rondinBroken";
                 }
                 if (!ball2.destroyed && ball2.lib != null && ball2.groupName != null) {
+                    var lib3: SpriteLib;
                     lib3 = ball2.lib;
+                    var groupName2: String;
                     groupName2 = ball2.groupName;
+                    var var37: LibGroup;
                     if (groupName2 == null) {
                         var37 = lib3.currentGroup;
                     } else {
                         var37 = lib3.groups.get(groupName2);
                     }
                     ball2.group = var37;
+                    var lib2: SpriteLib;
                     lib2 = ball2.lib;
+                    var groupName3: String;
                     groupName3 = ball2.groupName;
+                    var var105: LibGroup;
                     if (groupName3 == null) {
                         var105 = lib2.currentGroup;
                     } else {
                         var105 = lib2.groups.get(groupName3);
                     }
+                    var var42: FrameData;
                     if (var105 == null) {
                         var42 = null;
                     } else {
@@ -562,11 +562,6 @@ class TriggerTrap extends en.LevelTrap {
     }
 
     public override function postUpdate(): Void {
-        var e: HSprite;
-        var var34: Float;
-        var var46: Float;
-        var var58: Float;
-        var var68: Float;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -581,12 +576,17 @@ class TriggerTrap extends en.LevelTrap {
         }
         var chainsLength: Int = this.chains.length;
         for (i in 0...chainsLength) {
+            var e: HSprite;
             e = this.chains[i];
+            var var34: Float;
             var34 = this.cx + this.xr;
+            var var46: Float;
             var46 = Math.cos(this.ang) * i * this.radius / this.chains.length;
             e.posChanged = true;
             e.x = var34 * 24.0 + var46;
+            var var58: Float;
             var58 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var var68: Float;
             var68 = Math.sin(this.ang) * i * this.radius / this.chains.length;
             e.posChanged = true;
             e.y = var58 + var68;
@@ -604,11 +604,11 @@ class TriggerTrap extends en.LevelTrap {
     }
 
     public function updateGlobalAlpha(): Void {
-        var e: HSprite;
         this.ball.alpha = this.globalAlpha;
         this.spr.alpha = this.globalAlpha;
         var chainsLength: Int = this.chains.length;
         for (i in 0...chainsLength) {
+            var e: HSprite;
             e = this.chains[i];
             e.alpha = this.globalAlpha;
         }

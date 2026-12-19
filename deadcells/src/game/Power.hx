@@ -11,7 +11,6 @@ class Power implements hxbit.Serializable {
     public var __uid: Int;
 
     public function new(owner: Entity, item: tool.InventItem) {
-        var var25: Int;
         var var13: Int = hxbit.Serializer.SEQ << 24;
         var var16: Int = hxbit.Serializer.UID + 1;
         hxbit.Serializer.UID = var16;
@@ -19,6 +18,7 @@ class Power implements hxbit.Serializable {
         this.destroyed = false;
         owner._level.registerPower(this);
         this.accu = 0.0;
+        var var25: Int;
         if (item == null) {
             var25 = Std.int((owner.brutalityTier + owner.survivalTier + owner.tacticTier) / 3.0);
         } else {
@@ -63,7 +63,6 @@ class Power implements hxbit.Serializable {
     }
 
     public function setDurationS(v: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         var var18: Float = Math.ffloor(v * this.cd.baseFps * 1000.0) / 1000.0;
         var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(241172480);
@@ -79,6 +78,7 @@ class Power implements hxbit.Serializable {
                 if (get2 != null) {
                     get2.frames = var18;
                 } else {
+                    var cdInst: tool.Cooldown.CdInst;
                     cdInst = new tool.Cooldown.CdInst(241172480, var18);
                     cd2.fastCheck.set(241172480, cdInst);
                     cd2.cdList.push(cdInst);
@@ -103,11 +103,11 @@ class Power implements hxbit.Serializable {
     }
 
     public function preUpdate(): Void {
-        var var22: Float;
         var owner2: Entity = this.owner;
         if (owner2.life > 0 && !owner2.destroyed) {
             this.cd.update(this.owner._level.tmod);
             var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(241172480);
+            var var22: Float;
             if (get2 == null) {
                 var22 = 0.0;
             } else {

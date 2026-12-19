@@ -94,9 +94,9 @@ class DebugHud extends Pkg_libs_Process {
     }
 
     public override function onResize(): Void {
-        var var15: Int;
         super.onResize();
         var flow2: h2d.Flow = this.flow;
+        var var15: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var15 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -122,14 +122,6 @@ class DebugHud extends Pkg_libs_Process {
     }
 
     public override function postUpdate(): Void {
-        var var162: String;
-        var var177: String;
-        var var186: String;
-        var hcParent2: tool.Controller;
-        var var51: Int;
-        var var292: Bool;
-        var var296: Int;
-        var var303: Int;
         var var56: Int = 0;
         var var55: Bool;
         var var307: Int;
@@ -298,17 +290,20 @@ class DebugHud extends Pkg_libs_Process {
         }
         var g: pr.Game = pr.Game.ME;
         var statsText2: h2d.Text = this.statsText;
+        var var162: String;
         if (g != null) {
             var162 = " fx=" + g.curLevel.fx.pool.nalloc;
         } else {
             var162 = "";
         }
+        var var177: String;
         if (g != null) {
             var177 = ' critters=${g.curLevel.countActiveCritters()}/${g.curLevel.critters.length}';
         } else {
             var177 = "";
         }
         var var178: String = var162 + var177;
+        var var186: String;
         if (g != null) {
             var186 = " splatters=" + g.curLevel.splatters.length;
         } else {
@@ -332,15 +327,20 @@ class DebugHud extends Pkg_libs_Process {
             var movementSticks: Array<Int> = hc.getMovementSticks(null);
             var hcLeftDeadZone: Null<Float> = hc.leftDeadZone;
             if (!hc.manualLock && !hc.parent.isLocked && (hc.parent.exclusiveId == null || hc.parent.exclusiveId == hc.id) && !(Sys.time() < hc.parent.suspendTimer)) {
+                var hcParent2: tool.Controller;
                 hcParent2 = hc.parent;
+                var var51: Int;
                 var51 = hcParent2.get_bindings().primary[11];
+                var var292: Bool;
                 if (hcParent2.mode & tool.Controller.ENABLE_KEY != 0 && var51 >= 0) {
                     var292 = hxd.Key.isDown(var51);
                 } else {
                     var292 = false;
                 }
                 if (!var292) {
+                    var var296: Int;
                     var296 = hcParent2.get_bindings().secondary[11];
+                    var var303: Int;
                     var303 = hcParent2.mode & tool.Controller.ENABLE_KEY;
                     var56 = 0;
                     if (var303 == 0 || var296 < 0) {

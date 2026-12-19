@@ -73,8 +73,6 @@ class Fisherfish extends en.inter.Npc {
     }
 
     public override function onActivate(hero: en.Hero, longPress: Bool): Void {
-        var var15: User;
-        var var39: User;
         super.onActivate(hero, longPress);
         var onComplete: (Void -> Void) = () -> {
         this.closeAllSays();
@@ -88,6 +86,7 @@ class Fisherfish extends en.inter.Npc {
         gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
         gc.cm.__add(() -> gc.heroWalkUntilEntity(hero, this, cast 120, 2.0, null), 0, null);
         gc.cm.__add(function() {}, 0, "walk");
+        var var15: User;
         if (this._level == null) {
             var15 = null;
         } else {
@@ -105,6 +104,7 @@ class Fisherfish extends en.inter.Npc {
         var3.story.setNpcProgress(this.npcId, 2);
         return;
     }, 0, null);
+            var var39: User;
             if (this._level == null) {
                 var39 = null;
             } else {

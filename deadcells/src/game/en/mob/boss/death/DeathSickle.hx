@@ -46,13 +46,13 @@ class DeathSickle extends Entity {
     }
 
     public override function init(): Void {
-        var var18: Float;
         super.init();
         if (this.cd.fastCheck.exists(750780416)) {
             this.spr.alpha = 0.0;
             super.set_sprAlpha(0.0);
             var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(750780416);
             var var17: TType = TType.TEaseOut;
+            var var18: Float;
             if (get2 == null) {
                 var18 = 0.0;
             } else {
@@ -115,14 +115,13 @@ class DeathSickle extends Entity {
     }
 
     public override function onTouch(e: Entity): Void {
-        var var11: Bool;
-        var var43: Bool;
-        var var20: LevelMap;
         super.onTouch(e);
+        var var43: Bool;
         if (e._targetable && super.isOpponent(e) && this.canHit(e)) {
             var cd2: tool.Cooldown = this.cd;
             var var26: Int = 402653184 | (e.__uid & 2097151);
             var cdBaseFps: Float = this.cd.baseFps;
+            var var11: Bool;
             if (cd2.fastCheck.exists(var26)) {
                 var11 = true;
             } else {
@@ -135,6 +134,7 @@ class DeathSickle extends Entity {
         }
         if (var43) {
             var var46: Dynamic = 10;
+            var var20: LevelMap;
             if (this._level == null) {
                 var20 = null;
             } else {

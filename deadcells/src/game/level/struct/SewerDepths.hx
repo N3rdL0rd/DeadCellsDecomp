@@ -72,7 +72,6 @@ class SewerDepths extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
-        var var20: ((Dynamic, Dynamic) -> Int);
         var var1: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var10 in this.all) {
             if (!var10.isInZBranch()) {
@@ -101,6 +100,7 @@ class SewerDepths extends level.LevelStruct {
         for (r in var53) {
             super.createTeleportAfter(r, null);
         }
+        var var20: ((Dynamic, Dynamic) -> Int);
         if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
             var20 = null;
         } else {
@@ -124,14 +124,6 @@ class SewerDepths extends level.LevelStruct {
     }
 
     public override function finalize(): Void {
-        var var64: tool.DecisionHelper.DecisionElement;
-        var var88: tool.DecisionHelper.DecisionElement;
-        var rng2: Rand;
-        var var103: Float;
-        var var132: tool.DecisionHelper.DecisionElement;
-        var var161: tool.DecisionHelper.DecisionElement;
-        var rng3: Rand;
-        var var176: Float;
         super.finalize();
         var exit: RoomNode = super.getId("exit");
         var var5: Array<RoomNode> = ([] : Array<RoomNode>);
@@ -148,6 +140,7 @@ class SewerDepths extends level.LevelStruct {
         var dhElementsCount: Int = dh.elementsCount;
         for (var57 in 0...dhElementsCount) {
             if (!dh.all[var57].out) {
+                var var64: tool.DecisionHelper.DecisionElement;
                 var64 = dh.all[var57];
                 var64.score += (dh.all[var57].item : RoomNode).calcDistanceCond((var0) -> var0.forcedTemplate != null && var0.forcedTemplate.id == "SewerSecret", true) * 2;
             }
@@ -155,9 +148,12 @@ class SewerDepths extends level.LevelStruct {
         var dhElementsCount2: Int = dh.elementsCount;
         for (var79 in 0...dhElementsCount2) {
             if (!dh.all[var79].out) {
+                var var88: tool.DecisionHelper.DecisionElement;
                 var88 = dh.all[var79];
                 dh.all[var79].item;
+                var rng2: Rand;
                 rng2 = this.rng;
+                var var103: Float;
                 var103 = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var103;
                 var88.score += ((Std.int(var103) & 1073741823) : Int) % 10007 / 10007.0;
@@ -168,6 +164,7 @@ class SewerDepths extends level.LevelStruct {
         var dhElementsCount3: Int = dh.elementsCount;
         for (var123 in 0...dhElementsCount3) {
             if (!dh.all[var123].out) {
+                var var132: tool.DecisionHelper.DecisionElement;
                 var132 = dh.all[var123];
                 var132.score += (dh.all[var123].item : RoomNode).calcDistanceCond(__anon_33554, true) * 2;
             }
@@ -175,9 +172,12 @@ class SewerDepths extends level.LevelStruct {
         var dhElementsCount4: Int = dh.elementsCount;
         for (var152 in 0...dhElementsCount4) {
             if (!dh.all[var152].out) {
+                var var161: tool.DecisionHelper.DecisionElement;
                 var161 = dh.all[var152];
                 dh.all[var152].item;
+                var rng3: Rand;
                 rng3 = this.rng;
+                var var176: Float;
                 var176 = (rng3.seed * 16807.0) % 2147483647.0;
                 rng3.seed = var176;
                 var161.score += ((Std.int(var176) & 1073741823) : Int) % 10007 / 10007.0;

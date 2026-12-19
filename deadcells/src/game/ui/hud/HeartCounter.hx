@@ -169,20 +169,6 @@ class HeartCounter extends h2d.Layers {
     }
 
     public function highlight(color: Int = 16762368, time: Float = 1.75): Void {
-        var p: HParticle;
-        var var84: Float;
-        var pFps2: Int;
-        var pFps: Float;
-        var var87: Float;
-        var var89: Float;
-        var var96: Float;
-        var var101: Float;
-        var var102: Float;
-        var var116: Float;
-        var var123: Float;
-        var var135: Float;
-        var var139: Float;
-        var var140: Float;
         var pps: Int = 6;
         var nparts: Int = Math.round(time * pps);
         var t: h2d.Tile = Assets.fx.getTile("squareGlow", 0, 0.5, 0.5, null);
@@ -196,23 +182,37 @@ class HeartCounter extends h2d.Layers {
         var var75: Float = HeartCounter.HEIGHT;
         var pscaleH: Float = Std.int(this.get_pixelScale() * var75) / t.height;
         for (i in 0...nparts) {
+            var p: HParticle;
             p = HUD.ME.createPart(t, pt.x, pt.y, false);
+            var var84: Float;
             var84 = i / (nparts - 1);
+            var pFps2: Int;
             pFps2 = p.fps;
+            var pFps: Float;
             pFps = p.fps;
+            var var87: Float;
             var87 = var84 * time * pFps;
+            var var89: Float;
             var89 = (var84 * time * pFps < 0.0 ? 0.0 : var87);
             p.visible = !p.killed && var89 <= 0.0;
             p.delayF = var89;
+            var var96: Float;
             var96 = 16777215 >>> 16;
+            var var101: Float;
             var101 = ((color >>> 16) - var96) * 1.0;
+            var var102: Float;
             var102 = var96 + var101;
             p.r = Std.int((var96 + var101 > 0.0 ? var102 + 0.5 : (var102 < 0.0 ? var102 - 0.5 : 0.0))) / 255.0;
+            var var116: Float;
             var116 = 16777215 >>> 8 & 255;
+            var var123: Float;
             var123 = var116 + ((color >>> 8 & 255) - var116) * 1.0;
             p.g = Std.int((var123 > 0.0 ? var123 + 0.5 : (var123 < 0.0 ? var123 - 0.5 : 0.0))) / 255.0;
+            var var135: Float;
             var135 = 16777215 & 255;
+            var var139: Float;
             var139 = ((color & 255) - var135) * 1.0;
+            var var140: Float;
             var140 = var135 + var139;
             p.b = Std.int((var135 + var139 > 0.0 ? var140 + 0.5 : (var140 < 0.0 ? var140 - 0.5 : 0.0))) / 255.0;
             p.scaleX = pscaleW;

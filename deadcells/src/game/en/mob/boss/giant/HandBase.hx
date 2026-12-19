@@ -47,17 +47,6 @@ class ShootGridPattern implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var var52: Int;
-        var out6: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
         var grid2: Array<Null<Bool>> = cast this.grid;
         if (grid2 == null) {
             var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -71,23 +60,30 @@ class ShootGridPattern implements hxbit.Serializable {
         } else {
             var var19: Int = grid2.length + 1;
             if (var19 >= 0 && var19 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var19;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -96,12 +92,16 @@ class ShootGridPattern implements hxbit.Serializable {
                 @:privateAccess out5.pos += 4;
             }
             for (var10 in grid2) {
+                var var52: Int;
                 var52 = (var10 ? 1 : 0);
+                var out6: haxe.io.BytesBuffer;
                 out6 = __ctx.out;
                 if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                     (@:privateAccess out6.__expand(0));
                 }
+                var b5: hl.Bytes;
                 b5 = (@:privateAccess out6.b);
+                var pos5: Int;
                 pos5 = (@:privateAccess out6.pos);
                 @:privateAccess out6.pos = pos5 + 1;
                 b5[pos5] = var52;
@@ -312,7 +312,6 @@ class HandBase extends en.Mob {
     }
 
     public override function initGfx(): Void {
-        var var53: h2d.col.IPoint;
         super.initGfx();
         this.time = 0.0;
         super.initSprite(Assets.lib.get("atlas/giant.atlas"), (this.right ? "rightHandClosed" : "leftHandClosed"), 0.5, 0.5, null, null, null, null);
@@ -371,6 +370,7 @@ class HandBase extends en.Mob {
         this.maskShader = new h3d.shader.AlphaMap(t);
         var maskShaderUvScale__: h3d.Vector = this.maskShader.uvScale__;
         var spr2: HSprite = this.spr;
+        var var53: h2d.col.IPoint;
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
             var frameData2: FrameData = spr2.frameData;
             spr2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -452,8 +452,6 @@ class HandBase extends en.Mob {
     }
 
     public function moveToStep(): Void {
-        var moveTargetSkill2: String;
-        var oldSkill: OldSkill;
         var dt: Float = 0.03333333333333333;
         if (this.moveTargetReached) {
             this.collisionMode = CollisionMode.Normal;
@@ -466,7 +464,9 @@ class HandBase extends en.Mob {
             this.moveTargetReached = true;
             this.collisionMode = CollisionMode.Normal;
             if (this.moveTargetSkill != null) {
+                var moveTargetSkill2: String;
                 moveTargetSkill2 = this.moveTargetSkill;
+                var oldSkill: OldSkill;
                 oldSkill = super.getOldSkill(moveTargetSkill2);
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + moveTargetSkill2;
@@ -576,12 +576,8 @@ class HandBase extends en.Mob {
     }
 
     public function shockWaveHit(x: Float, y: Float, power: Dynamic): Void {
-        var e: tool.Team.TeamIterator;
-        var var38: Float;
-        var var46: Float;
-        var var25: Bool;
-        var var77: Bool;
         this._level.fx.behemothAttack(x, y);
+        var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
         } else {
@@ -590,12 +586,16 @@ class HandBase extends en.Mob {
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
+            var var38: Float;
             var38 = (e1.cx + e1.xr) * 24.0;
+            var var46: Float;
             var46 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+            var var77: Bool;
             if ((var38 - x) * (var38 - x) + (var46 - y) * (var46 - y) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e1.cd;
                 var var56: Int = 2084569088 | (this.__uid & 2097151);
                 var var59: Float = 0.5 * e1.cd.baseFps;
+                var var25: Bool;
                 if (e1Cd.fastCheck.exists(var56)) {
                     var25 = true;
                 } else {
@@ -617,7 +617,6 @@ class HandBase extends en.Mob {
     }
 
     public override function initSkills(): Void {
-        var shootAng: Float;
         super.initSkills();
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("stomp");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
@@ -729,6 +728,7 @@ class HandBase extends en.Mob {
     };
         atk2.dynOnInterrupt = function(_arg): Void { this.resetAction(); };
         var dir: Int = (this.right ? -1 : 1);
+        var shootAng: Float;
         if (this.right) {
             shootAng = Math.PI;
         } else {
@@ -785,42 +785,42 @@ class HandBase extends en.Mob {
     }
 
     public function bulletHellWave(nbullets: Int, offset: Float, speed: Float, a: tool.atk.AttackData): Void {
-        var shootAng: Float;
-        var b: en.bu.MagicBall;
-        var fx2: Fx;
-        var bCx: Int;
-        var bCx2: Float;
-        var bXr: Float;
-        var var62: Float;
-        var bCy: Int;
-        var bCy2: Float;
-        var bYr: Float;
-        var var68: Float;
-        var bHei: Float;
-        var bSpr: HSprite;
         var oldSkill: OldSkill = super.getOldSkill("shootGrid");
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "shootGrid";
         }
         Std.downcast(oldSkill, tool.skill.OldMobSkill).playReleaseSfx(null, null, false, 0.0, null);
         for (i in 0...nbullets) {
+            var shootAng: Float;
             shootAng = Math.PI * 2.0 * i / nbullets + offset;
+            var b: en.bu.MagicBall;
             b = new en.bu.MagicBall(this, a, shootAng, speed / 30.0, 16737860);
             b.init();
             b.initOrigin((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+            var fx2: Fx;
             fx2 = this._level.fx;
+            var bCx: Int;
             bCx = b.cx;
+            var bCx2: Float;
             bCx2 = b.cx;
+            var bXr: Float;
             bXr = b.xr;
+            var var62: Float;
             var62 = bCx2 + b.xr;
+            var bCy: Int;
             bCy = b.cy;
+            var bCy2: Float;
             bCy2 = b.cy;
+            var bYr: Float;
             bYr = b.yr;
+            var var68: Float;
             var68 = bCy2 + b.yr;
+            var bHei: Float;
             bHei = b.hei;
             fx2.playAnimOld("shot", var62 * 24.0, var68 * 24.0 - b.hei * 0.5, this.dir, null, null, null);
             b.maxDist = 480.0;
             b.tail = en.BulletTail.Line(7819992, 1.0, null);
+            var bSpr: HSprite;
             bSpr = b.spr;
             bSpr.posChanged = true;
             bSpr.scaleX = 1.0;
@@ -845,10 +845,10 @@ class HandBase extends en.Mob {
     }
 
     public override function onTouch(e: Entity): Void {
-        var var6: Int;
         super.onTouch(e);
         if (Std.is(e, en.inter.door.EtheralDoor)) {
             var var5: en.inter.door.EtheralDoor = (cast e : en.inter.door.EtheralDoor);
+            var var6: Int;
             if (e == null) {
                 var6 = this.dir;
             } else {
@@ -860,7 +860,6 @@ class HandBase extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var cd2: tool.Cooldown;
         super.set_targetable(this.giant.isReady());
         this.moveToStep();
         super.fixedUpdate();
@@ -870,6 +869,7 @@ class HandBase extends en.Mob {
                 this._level.viewport.shakeS(0.0, 3.0, 2.0);
                 this._level.viewport.bumpAng(1.57, 6.0);
                 super.cancelVelocities();
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._unsetK(1067450368);
                 var audioTmp1 = this._level.lAudio;
@@ -944,14 +944,6 @@ class HandBase extends en.Mob {
 
     public function checkSwipeDamages(): Void {
         var e: tool.Team.TeamIterator;
-        var var9: Float;
-        var var49: Float;
-        var var57: Float;
-        var var63: Float;
-        var var71: Float;
-        var var17: Bool;
-        var var22: Bool;
-        var var105: Bool;
         if (this._team == null) {
             e = null;
         } else {
@@ -960,13 +952,19 @@ class HandBase extends en.Mob {
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
+            var var17: Bool;
             if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
+                var var9: Float;
                 if (e1 == null) {
                     var9 = 99999.0;
                 } else {
+                    var var49: Float;
                     var49 = (this.cx + this.xr) * 24.0;
+                    var var57: Float;
                     var57 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var var63: Float;
                     var63 = (e1.cx + e1.xr) * 24.0;
+                    var var71: Float;
                     var71 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
                     var9 = Math.sqrt((var49 - var63) * (var49 - var63) + (var57 - var71) * (var57 - var71));
                 }
@@ -974,10 +972,12 @@ class HandBase extends en.Mob {
             } else {
                 var17 = false;
             }
+            var var105: Bool;
             if (var17) {
                 var e1Cd: tool.Cooldown = e1.cd;
                 var var85: Int = -1614807040 | (this.__uid & 2097151);
                 var cdBaseFps: Float = e1.cd.baseFps;
+                var var22: Bool;
                 if (e1Cd.fastCheck.exists(var85)) {
                     var22 = true;
                 } else {
@@ -1013,14 +1013,6 @@ class HandBase extends en.Mob {
 
     public function checkStompDamages(skillInfo: String): Void {
         var e: tool.Team.TeamIterator;
-        var var10: Float;
-        var var41: Float;
-        var var49: Float;
-        var var55: Float;
-        var var63: Float;
-        var var18: Bool;
-        var var23: Bool;
-        var var97: Bool;
         if (this._team == null) {
             e = null;
         } else {
@@ -1029,13 +1021,19 @@ class HandBase extends en.Mob {
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
+            var var18: Bool;
             if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
+                var var10: Float;
                 if (e1 == null) {
                     var10 = 99999.0;
                 } else {
+                    var var41: Float;
                     var41 = (this.cx + this.xr) * 24.0;
+                    var var49: Float;
                     var49 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var var55: Float;
                     var55 = (e1.cx + e1.xr) * 24.0;
+                    var var63: Float;
                     var63 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
                     var10 = Math.sqrt((var41 - var55) * (var41 - var55) + (var49 - var63) * (var49 - var63));
                 }
@@ -1043,10 +1041,12 @@ class HandBase extends en.Mob {
             } else {
                 var18 = false;
             }
+            var var97: Bool;
             if (var18) {
                 var e1Cd: tool.Cooldown = e1.cd;
                 var var77: Int = -1612709888 | (this.__uid & 2097151);
                 var cdBaseFps: Float = e1.cd.baseFps;
+                var var23: Bool;
                 if (e1Cd.fastCheck.exists(var77)) {
                     var23 = true;
                 } else {
@@ -1313,10 +1313,9 @@ class HandBase extends en.Mob {
     }
 
     public function startAction(action: en.mob.boss.giant.GHAction): Void {
+        this.move.stop();
         var targetX: Int;
         var var87: Int;
-        var var118: Int;
-        this.move.stop();
         switch (action) {
             case GH_Idle, GH_Stomp:
             case GH_Grounded:
@@ -1350,6 +1349,7 @@ class HandBase extends en.Mob {
                     this.laserViseOnlyOnNextShoot = false;
                     this.resetAction();
                 } else {
+                    var var118: Int;
                     if (this.right) {
                         var118 = (this.giant.combatZoneCXMax - 1) * 24;
                     } else {
@@ -1379,27 +1379,6 @@ class HandBase extends en.Mob {
     }
 
     public function updateStomp(): Void {
-        var keepLeft: Bool;
-        var keepRight: Bool;
-        var giantCombatZoneCWid: Int;
-        var cxL: Int;
-        var cxR: Int;
-        var var30: LevelMap;
-        var var163: Int;
-        var var32: Bool;
-        var var177: LevelMap;
-        var var182: Int;
-        var var199: Bool;
-        var var40: (Void -> Void);
-        var var221: LevelMap;
-        var var228: Int;
-        var var43: Bool;
-        var var246: LevelMap;
-        var var251: Int;
-        var var268: Bool;
-        var var287: (Void -> Void);
-        var cd2: tool.Cooldown;
-        var oldSkill: OldSkill;
         this.hasGravity = false;
         if (this.cd.fastCheck.exists(1088421888)) {
             var gameHero: en.Hero = this._level.game.hero;
@@ -1428,63 +1407,82 @@ class HandBase extends en.Mob {
             var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("stomp");
             this.dy += cast(inf.props.speed, Float);
             if ((this.cy + this.yr) * 24.0 >= (this.giant.combatZoneCYMax - 1 + 1) * 24) {
+                var keepLeft: Bool;
                 keepLeft = true;
+                var keepRight: Bool;
                 keepRight = true;
+                var giantCombatZoneCWid: Int;
                 giantCombatZoneCWid = this.giant.combatZoneCWid;
                 for (d in 0...giantCombatZoneCWid) {
+                    var cxL: Int;
                     cxL = this.cx + d * -1;
+                    var cxR: Int;
                     cxR = this.cx + d;
+                    var var32: Bool;
                     if (keepLeft) {
+                        var var30: LevelMap;
                         if (this._level == null) {
                             var30 = null;
                         } else {
                             var30 = this._level.map;
                         }
+                        var var163: Int;
                         var163 = this.giant.combatZoneCYMax - 1 + 1;
                         var32 = cxL < 0 || cxL >= var30.wid || var163 < 0 || var163 >= var30.hei || var30.collisions[cxL + var163 * var30.wid] & 1 != 0;
                     } else {
                         var32 = false;
                     }
+                    var var199: Bool;
                     if (var32) {
+                        var var177: LevelMap;
                         if (this._level == null) {
                             var177 = null;
                         } else {
                             var177 = this._level.map;
                         }
+                        var var182: Int;
                         var182 = this.giant.combatZoneCYMax - 1;
                         var199 = !(cxL < 0 || cxL >= var177.wid || var182 < 0 || var182 >= var177.hei || var177.collisions[cxL + var182 * var177.wid] & 1 != 0);
                     } else {
                         var199 = false;
                     }
                     if (var199) {
+                        var var40: (Void -> Void);
                         var40 = () -> __anon_30277(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxL + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
                         this.delayer.addS(null, var40, d * 0.05);
                     } else {
                         keepLeft = false;
                     }
+                    var var43: Bool;
                     if (keepRight) {
+                        var var221: LevelMap;
                         if (this._level == null) {
                             var221 = null;
                         } else {
                             var221 = this._level.map;
                         }
+                        var var228: Int;
                         var228 = this.giant.combatZoneCYMax - 1 + 1;
                         var43 = cxR < 0 || cxR >= var221.wid || var228 < 0 || var228 >= var221.hei || var221.collisions[cxR + var228 * var221.wid] & 1 != 0;
                     } else {
                         var43 = false;
                     }
+                    var var268: Bool;
                     if (var43) {
+                        var var246: LevelMap;
                         if (this._level == null) {
                             var246 = null;
                         } else {
                             var246 = this._level.map;
                         }
+                        var var251: Int;
                         var251 = this.giant.combatZoneCYMax - 1;
                         var268 = !(cxR < 0 || cxR >= var246.wid || var251 < 0 || var251 >= var246.hei || var246.collisions[cxR + var251 * var246.wid] & 1 != 0);
                     } else {
                         var268 = false;
                     }
                     if (var268) {
+                        var var287: (Void -> Void);
                         var287 = () -> __anon_30278(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxR + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
                         this.delayer.addS(null, var287, d * 0.05);
                     } else {
@@ -1493,11 +1491,13 @@ class HandBase extends en.Mob {
                 }
                 this._level.viewport.shakeS(0.0, 2.0, 1.5);
                 this._level.viewport.bumpAng(1.57, 4.0);
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._unsetK(144703488);
                 super.lockAiS(inf.lockAiAfter);
                 super.cancelVelocities();
                 this.delayer.addS("resetAction", this.resetAction, inf.lockAiAfter);
+                var oldSkill: OldSkill;
                 oldSkill = super.getOldSkill("stomp");
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "stomp";
@@ -1508,12 +1508,12 @@ class HandBase extends en.Mob {
     }
 
     public function updateSwipe(): Void {
-        var cd2: tool.Cooldown;
         this.hasGravity = false;
         if (this.cd.fastCheck.exists(1075838976)) {
             var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("swipe");
             var dir: Int = (this.right ? -1 : 1);
             if (dir > 0 && (this.cx + this.xr) * 24.0 >= (this.giant.combatZoneCXMax - 2) * 24 || dir < 0 && (this.giant.combatZoneCXMin + 2) * 24 >= (this.cx + this.xr) * 24.0) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._unsetK(1075838976);
                 super.lockAiS(inf.lockAiAfter);
@@ -1574,13 +1574,6 @@ class HandBase extends en.Mob {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out15: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out16: haxe.io.BytesBuffer;
-        var b10: hl.Bytes;
-        var pos10: Int;
-        var out17: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var var3: Int = (this.right ? 1 : 0);
         var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -1726,23 +1719,30 @@ class HandBase extends en.Mob {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(moveTargetSkill2, null);
             var var228: Int = ofString2.length + 1;
             if (var228 >= 0 && var228 < 128) {
+                var out15: haxe.io.BytesBuffer;
                 out15 = __ctx.out;
                 if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
                     (@:privateAccess out15.__expand(0));
                 }
+                var b9: hl.Bytes;
                 b9 = (@:privateAccess out15.b);
+                var pos9: Int;
                 pos9 = (@:privateAccess out15.pos);
                 @:privateAccess out15.pos = pos9 + 1;
                 b9[pos9] = var228;
             } else {
+                var out16: haxe.io.BytesBuffer;
                 out16 = __ctx.out;
                 if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
                     (@:privateAccess out16.__expand(0));
                 }
+                var b10: hl.Bytes;
                 b10 = (@:privateAccess out16.b);
+                var pos10: Int;
                 pos10 = (@:privateAccess out16.pos);
                 @:privateAccess out16.pos = pos10 + 1;
                 b10[pos10] = 128;
+                var out17: haxe.io.BytesBuffer;
                 out17 = __ctx.out;
                 if ((@:privateAccess out17.size) < (@:privateAccess out17.pos) + 4) {
                     (@:privateAccess out17.__expand(0));
@@ -1835,7 +1835,6 @@ class HandBase extends en.Mob {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var23: String;
         super.unserialize(__ctx);
         this.right = __ctx.input.get(__ctx.inPos++) != 0;
         this.giant = (cast __ctx.getRef(en.mob.boss.Giant, en.mob.boss.Giant.__clid) : en.mob.boss.Giant);
@@ -1871,6 +1870,7 @@ class HandBase extends en.Mob {
             var93 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var23: String;
         if (var93 == 0) {
             var23 = null;
         } else {
@@ -1888,15 +1888,6 @@ class HandBase extends en.Mob {
     }
 
     public static function __anon_30260(arg0: __ClosureCtx_15468, dir: Float): Void {
-        var anyBullet: Bool;
-        var var55: en.mob.boss.giant.HandBase;
-        var shootGrid2: en.mob.boss.giant.HandBase.ShootGridPattern;
-        var shootGridHei2: Int;
-        var var57: en.mob.boss.giant.HandBase;
-        var shootGrid3: en.mob.boss.giant.HandBase.ShootGridPattern;
-        var var60: en.mob.boss.giant.HandBase;
-        var shootGrid4: en.mob.boss.giant.HandBase.ShootGridPattern;
-        var delay: Float;
         var cd3: tool.Cooldown = (switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; }).cd;
         cd3._setF(1082130432, Math.POSITIVE_INFINITY * (switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; }).cd.baseFps, false);
         var speed: Null<Float> = (switch (arg0) { case __ClosureCtx_15468.Ctx(_, _, _, __param, _): __param; }).props.speed;
@@ -1904,12 +1895,18 @@ class HandBase extends en.Mob {
         var maxDelay: Float = 0.0;
         var shootGridWid: Int = (switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; }).shootGrid.wid;
         for (sx in 0...shootGridWid) {
+            var anyBullet: Bool;
             anyBullet = false;
+            var var55: en.mob.boss.giant.HandBase;
             var55 = (switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; });
+            var shootGrid2: en.mob.boss.giant.HandBase.ShootGridPattern;
             shootGrid2 = var55.shootGrid;
+            var shootGridHei2: Int;
             shootGridHei2 = var55.shootGrid.hei;
             for (sy in 0...shootGridHei2) {
+                var var57: en.mob.boss.giant.HandBase;
                 var57 = (switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; });
+                var shootGrid3: en.mob.boss.giant.HandBase.ShootGridPattern;
                 shootGrid3 = var57.shootGrid;
                 if (var57.shootGrid.get(sx, sy)) {
                     anyBullet = true;
@@ -1919,8 +1916,11 @@ class HandBase extends en.Mob {
             if (!anyBullet) {
                 continue;
             }
+            var var60: en.mob.boss.giant.HandBase;
             var60 = (switch (arg0) { case __ClosureCtx_15468.Ctx(__param, _, _, _, _): __param; });
+            var shootGrid4: en.mob.boss.giant.HandBase.ShootGridPattern;
             shootGrid4 = var60.shootGrid;
+            var delay: Float;
             delay = (var60.shootGrid.wid - 1 - sx) * delayQ;
             if (maxDelay < delay) {
                 maxDelay = delay;

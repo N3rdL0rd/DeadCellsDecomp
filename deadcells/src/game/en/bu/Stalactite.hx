@@ -17,7 +17,6 @@ class Stalactite extends en.Bullet {
     public var groundY: Float;
 
     public function new(from: Entity, atk: tool.atk.AttackData) {
-        var var12: LevelMap;
         super(from, atk, Math.PI * 0.5, 0.8, null);
         this.pierceCount += 999;
         this.radius = 6.0;
@@ -25,6 +24,7 @@ class Stalactite extends en.Bullet {
         this.ignoreWalls = true;
         super.set_easeSpritePos(true);
         this.isAlwaysUpdated = true;
+        var var12: LevelMap;
         if (this._level == null) {
             var12 = null;
         } else {
@@ -34,12 +34,6 @@ class Stalactite extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var85: LibGroup;
-        var var89: LibGroup;
-        var var25: FrameData;
-        var var45: (Void -> Float);
-        var var47: ((Float) -> Void);
         super.initGfx();
         var spr2: HSprite = this.spr;
         var lib2: SpriteLib = spr2.lib;
@@ -59,6 +53,7 @@ class Stalactite extends en.Bullet {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -72,6 +67,7 @@ class Stalactite extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib4: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var85: LibGroup;
             if (groupName2 == null) {
                 var85 = lib4.currentGroup;
             } else {
@@ -80,11 +76,13 @@ class Stalactite extends en.Bullet {
             spr2.group = var85;
             var lib3: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var89: LibGroup;
             if (groupName3 == null) {
                 var89 = lib3.currentGroup;
             } else {
                 var89 = lib3.groups.get(groupName3);
             }
+            var var25: FrameData;
             if (var89 == null) {
                 var25 = null;
             } else {
@@ -115,12 +113,14 @@ class Stalactite extends en.Bullet {
         super.createLight(9237234, 1.2 * cast(var34, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         var tw2: Tweenie = this.tw;
         var var44: (Void -> Dynamic) = () -> this.sprAlpha;
+        var var45: (Void -> Float);
         if (var44 == null) {
             var45 = null;
         } else {
             var45 = () -> cast(var44(), Float);
         }
         var var46: ((Dynamic) -> Void) = (_setV) -> this.set_sprAlpha(cast(_setV, Float));
+        var var47: ((Float) -> Void);
         var47 = var46;
         var _tween: Tween = Tweenie.inlineL357(tw2, var45, var47, cast 0, 1.0, 250.0);
     }
@@ -138,8 +138,6 @@ class Stalactite extends en.Bullet {
     }
 
     public override function postUpdate(): Void {
-        var var70: Float;
-        var var30: LevelMap;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -150,12 +148,14 @@ class Stalactite extends en.Bullet {
         var q: Float = ((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.oy) * 2.0 / (this.groundY - this.oy);
         if (q < 1.0) {
             var fx2: Fx = this._level.fx;
+            var var70: Float;
             if (this.spr != null) {
                 var70 = this.spr.x;
             } else {
                 var70 = (this.cx + this.xr) * 24.0;
             }
             var oy2: Float = this.oy;
+            var var30: LevelMap;
             if (this._level == null) {
                 var30 = null;
             } else {

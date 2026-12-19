@@ -300,7 +300,6 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onBossLevelUp(): Void {
-        var var34: Float;
         super.onBossLevelUp();
         var hand: en.mob.boss.giant.HandBase = null;
         for (hand_it in this.hands) {
@@ -317,6 +316,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var10 = 0.35;
         }
         this._level.fx.customMask(16777215, cast(var10, Float), 0.04, cast(var11, Float), cast(var11, Float) * 1.5, null);
+        var var34: Float;
         if (this.bossRushModifiers.enabled) {
             var34 = this.bossRushModifiers.onLevelUpLockTimeMultiplier;
         } else {
@@ -339,14 +339,10 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function cacheCombatZone(id: String): Void {
         var var5: Room;
-        var var7: LevelMap;
-        var var21: Room;
-        var var23: LevelMap;
-        var var31: Room;
-        var var33: LevelMap;
         if (this._level == null) {
             var5 = null;
         } else {
+            var var7: LevelMap;
             if (this._level == null) {
                 var7 = null;
             } else {
@@ -356,9 +352,11 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         for (m in var5.getMarkersOfType("CustomSpot")) {
             if (m.customId == id) {
+                var var21: Room;
                 if (this._level == null) {
                     var21 = null;
                 } else {
+                    var var23: LevelMap;
                     if (this._level == null) {
                         var23 = null;
                     } else {
@@ -367,9 +365,11 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var21 = var23.getRoomAt(this.cx, this.cy);
                 }
                 this.combatZoneCXMin = var21.x + m.cx;
+                var var31: Room;
                 if (this._level == null) {
                     var31 = null;
                 } else {
+                    var var33: LevelMap;
                     if (this._level == null) {
                         var33 = null;
                     } else {
@@ -836,8 +836,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function setGlowAlpha(v: Float, right: Bool, dir: Int): Void {
-        var shoulderGlow: HSprite;
         this.impulseDir = dir;
+        var shoulderGlow: HSprite;
         if (right) {
             shoulderGlow = this.rightShoulderGlow;
         } else {
@@ -866,13 +866,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function applyLaser(fromX: Float, fromY: Float, toX: Float, dir: Int): Void {
-        var e: tool.Team.TeamIterator;
-        var var74: Float;
-        var d: Float;
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var a: tool.atk.AttackData;
         var toY: Int = this.combatZoneCYMax * 24;
         this._level.fx.giantLaserBeam(fromX, fromY, toX, toY, dir);
+        var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
         } else {
@@ -884,6 +880,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var var50: Float = (e1.cx + e1.xr) * 24.0;
             var var59: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
             var var66: Float = (fromX - toX) * (fromX - toX) + (fromY - toY) * (fromY - toY);
+            var var74: Float;
             if (var66 == 0.0) {
                 var74 = (var50 - fromX) * (var50 - fromX) + (var59 - fromY) * (var59 - fromY);
             } else {
@@ -893,6 +890,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var var90: Float = fromY + var85 * (toY - fromY);
                 var74 = (var50 - var87) * (var50 - var87) + (var59 - var90) * (var59 - var90);
             }
+            var d: Float;
             d = Math.sqrt(var74);
             if (d < 6.0) {
                 e1.cancelVelocities();
@@ -902,7 +900,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var strength: Float = Math.max(Math.abs(dist / 24.0), 2.0);
                 e1.bump(dir * strength / 30.0 * 2.0, 0.0, null);
                 if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this) && !e1.cd._hasSetF(1654652928, e1.cd.baseFps, false)) {
+                    var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                     inf = super.getOldSkillInfos("laserVise");
+                    var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                     tool.atk.AttackUtils.hit(a, e1);
                 }
@@ -911,178 +911,6 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function postUpdate(): Void {
-        var cd3: tool.Cooldown;
-        var var123: Float;
-        var var19: Bool;
-        var sayTime: Float;
-        var openRate: Float;
-        var cd4: tool.Cooldown;
-        var var241: Float;
-        var var2243: Float;
-        var cd5: tool.Cooldown;
-        var spr5: HSprite;
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var44: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var617: LibGroup;
-        var var49: FrameData;
-        var jaws3: HSprite;
-        var pivot3: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName4: String;
-        var var685: LibGroup;
-        var lib5: SpriteLib;
-        var groupName5: String;
-        var var690: LibGroup;
-        var var693: FrameData;
-        var spr6: HSprite;
-        var pivot4: SpritePivot;
-        var lib6: SpriteLib;
-        var groupName6: String;
-        var var769: LibGroup;
-        var lib7: SpriteLib;
-        var groupName7: String;
-        var var774: LibGroup;
-        var var777: FrameData;
-        var jaws4: HSprite;
-        var pivot5: SpritePivot;
-        var lib8: SpriteLib;
-        var groupName8: String;
-        var var853: LibGroup;
-        var lib9: SpriteLib;
-        var groupName9: String;
-        var var858: LibGroup;
-        var var861: FrameData;
-        var spr7: HSprite;
-        var pivot6: SpritePivot;
-        var lib10: SpriteLib;
-        var groupName10: String;
-        var var944: LibGroup;
-        var lib11: SpriteLib;
-        var groupName11: String;
-        var var949: LibGroup;
-        var var952: FrameData;
-        var spr8: HSprite;
-        var pivot7: SpritePivot;
-        var lib12: SpriteLib;
-        var groupName12: String;
-        var var1033: LibGroup;
-        var lib13: SpriteLib;
-        var groupName13: String;
-        var var1038: LibGroup;
-        var var1041: FrameData;
-        var jaws5: HSprite;
-        var pivot8: SpritePivot;
-        var lib14: SpriteLib;
-        var groupName14: String;
-        var var1117: LibGroup;
-        var lib15: SpriteLib;
-        var groupName15: String;
-        var var1122: LibGroup;
-        var var1125: FrameData;
-        var spr9: HSprite;
-        var pivot9: SpritePivot;
-        var lib16: SpriteLib;
-        var groupName16: String;
-        var var1207: LibGroup;
-        var lib17: SpriteLib;
-        var groupName17: String;
-        var var1212: LibGroup;
-        var var1215: FrameData;
-        var jaws6: HSprite;
-        var pivot10: SpritePivot;
-        var lib18: SpriteLib;
-        var groupName18: String;
-        var var1291: LibGroup;
-        var lib19: SpriteLib;
-        var groupName19: String;
-        var var1296: LibGroup;
-        var var1299: FrameData;
-        var spr10: HSprite;
-        var pivot11: SpritePivot;
-        var lib20: SpriteLib;
-        var groupName20: String;
-        var var1375: LibGroup;
-        var lib21: SpriteLib;
-        var groupName21: String;
-        var var1380: LibGroup;
-        var var1383: FrameData;
-        var jaws7: HSprite;
-        var pivot12: SpritePivot;
-        var lib22: SpriteLib;
-        var groupName22: String;
-        var var1459: LibGroup;
-        var lib23: SpriteLib;
-        var groupName23: String;
-        var var1464: LibGroup;
-        var var1467: FrameData;
-        var pivot13: SpritePivot;
-        var lib24: SpriteLib;
-        var groupName24: String;
-        var var1543: LibGroup;
-        var lib25: SpriteLib;
-        var groupName25: String;
-        var var1548: LibGroup;
-        var var1551: FrameData;
-        var ruby2: HSprite;
-        var pivot14: SpritePivot;
-        var lib26: SpriteLib;
-        var groupName26: String;
-        var var1634: LibGroup;
-        var lib27: SpriteLib;
-        var groupName27: String;
-        var var1639: LibGroup;
-        var var1642: FrameData;
-        var rubyGlow2: HSprite;
-        var pivot15: SpritePivot;
-        var lib28: SpriteLib;
-        var groupName28: String;
-        var var1719: LibGroup;
-        var lib29: SpriteLib;
-        var groupName29: String;
-        var var1724: LibGroup;
-        var var1727: FrameData;
-        var ruby3: HSprite;
-        var pivot16: SpritePivot;
-        var lib30: SpriteLib;
-        var groupName30: String;
-        var var1807: LibGroup;
-        var lib31: SpriteLib;
-        var groupName31: String;
-        var var1812: LibGroup;
-        var var1815: FrameData;
-        var rubyGlow3: HSprite;
-        var pivot17: SpritePivot;
-        var lib32: SpriteLib;
-        var groupName32: String;
-        var var1892: LibGroup;
-        var lib33: SpriteLib;
-        var groupName33: String;
-        var var1897: LibGroup;
-        var var1900: FrameData;
-        var ruby4: HSprite;
-        var pivot18: SpritePivot;
-        var lib34: SpriteLib;
-        var groupName34: String;
-        var var1977: LibGroup;
-        var lib35: SpriteLib;
-        var groupName35: String;
-        var var1982: LibGroup;
-        var var1985: FrameData;
-        var rubyGlow4: HSprite;
-        var pivot19: SpritePivot;
-        var lib36: SpriteLib;
-        var groupName36: String;
-        var var2062: LibGroup;
-        var lib37: SpriteLib;
-        var groupName37: String;
-        var var2067: LibGroup;
-        var var2070: FrameData;
-        var r: Float;
-        var var2174: Float;
         super.postUpdate();
         this.time += super.get_tmod();
         if (this.lastGroundedHand != null) {
@@ -1098,8 +926,11 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 if (rate < 0.75) {
                     this.jawsOffsetY = cast 24;
+                    var cd3: tool.Cooldown;
                     cd3 = this.cd;
+                    var var123: Float;
                     var123 = 0.1 * this.cd.baseFps;
+                    var var19: Bool;
                     if (cd3.fastCheck.exists(-1623195648)) {
                         var19 = true;
                     } else {
@@ -1115,13 +946,16 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         } else {
             if (this.lastSay != null && this.lastSay.cd.fastCheck.exists(817889280)) {
+                var sayTime: Float;
                 sayTime = this.lastSay.ftime / 60.0;
+                var openRate: Float;
                 openRate = sayTime / 0.1;
                 if (openRate > 1.0) {
                     openRate = 1.0;
                 }
                 this.jawsOffsetX = 0.0;
                 this.jawsOffsetY = openRate * 8.0 + 2.0 * Math.sin(sayTime * 8.0 * Math.PI) * openRate;
+                var cd4: tool.Cooldown;
                 cd4 = this.cd;
                 cd4._setF(-1621098496, 0.2 * this.cd.baseFps, false);
             } else {
@@ -1130,7 +964,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     this.jawsOffsetY = 8.0 * this.cd._getRatio(-1621098496);
                 } else {
                     if (this.lastGroundedHand != null) {
+                        var var241: Float;
                         var241 = this.weakenedTime / 0.2;
+                        var var2243: Float;
                         var2243 = (var241 > 1.0 ? 1.0 : var241);
                         this.jawsOffsetX = 0.0;
                         this.jawsOffsetY = var2243 * 24.0;
@@ -1272,12 +1108,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.stableHeroTime = 0.0;
             }
             if (this.lastGroundedHand != null) {
+                var cd5: tool.Cooldown;
                 cd5 = this.cd;
                 cd5._setF(-1619001344, this.cd.baseFps, false);
             }
             if (this.cd.fastCheck.exists(-1619001344) && this.lastGroundedHand != null) {
                 this.jaws.set_visible(true);
                 if ((this.lastGroundedHand.cx + this.lastGroundedHand.xr) * 24.0 < this.weakenedX) {
+                    var spr5: HSprite;
                     spr5 = this.spr;
                     if (null != null) {
                         if (null.pages == null || null.pages.length == 0) {
@@ -1291,6 +1129,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             spr5.lib.addChild(spr5);
                         }
                         if (spr5.pivot.isUndefined) {
+                            var pivot2: SpritePivot;
                             pivot2 = spr5.pivot;
                             pivot2.centerFactorX = spr5.lib.defaultCenterX;
                             pivot2.centerFactorY = spr5.lib.defaultCenterY;
@@ -1302,21 +1141,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         spr5.groupName = "leftHeadSide";
                     }
                     if (!spr5.destroyed && spr5.lib != null && spr5.groupName != null) {
+                        var lib3: SpriteLib;
                         lib3 = spr5.lib;
+                        var groupName2: String;
                         groupName2 = spr5.groupName;
+                        var var44: LibGroup;
                         if (groupName2 == null) {
                             var44 = lib3.currentGroup;
                         } else {
                             var44 = lib3.groups.get(groupName2);
                         }
                         spr5.group = var44;
+                        var lib2: SpriteLib;
                         lib2 = spr5.lib;
+                        var groupName3: String;
                         groupName3 = spr5.groupName;
+                        var var617: LibGroup;
                         if (groupName3 == null) {
                             var617 = lib2.currentGroup;
                         } else {
                             var617 = lib2.groups.get(groupName3);
                         }
+                        var var49: FrameData;
                         if (var617 == null) {
                             var49 = null;
                         } else {
@@ -1339,6 +1185,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     } else {
                         spr5.setEmptyTexture();
                     }
+                    var jaws3: HSprite;
                     jaws3 = this.jaws;
                     if (null != null) {
                         if (null.pages == null || null.pages.length == 0) {
@@ -1352,6 +1199,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             jaws3.lib.addChild(jaws3);
                         }
                         if (jaws3.pivot.isUndefined) {
+                            var pivot3: SpritePivot;
                             pivot3 = jaws3.pivot;
                             pivot3.centerFactorX = jaws3.lib.defaultCenterX;
                             pivot3.centerFactorY = jaws3.lib.defaultCenterY;
@@ -1363,21 +1211,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         jaws3.groupName = "leftMouthSide";
                     }
                     if (!jaws3.destroyed && jaws3.lib != null && jaws3.groupName != null) {
+                        var lib4: SpriteLib;
                         lib4 = jaws3.lib;
+                        var groupName4: String;
                         groupName4 = jaws3.groupName;
+                        var var685: LibGroup;
                         if (groupName4 == null) {
                             var685 = lib4.currentGroup;
                         } else {
                             var685 = lib4.groups.get(groupName4);
                         }
                         jaws3.group = var685;
+                        var lib5: SpriteLib;
                         lib5 = jaws3.lib;
+                        var groupName5: String;
                         groupName5 = jaws3.groupName;
+                        var var690: LibGroup;
                         if (groupName5 == null) {
                             var690 = lib5.currentGroup;
                         } else {
                             var690 = lib5.groups.get(groupName5);
                         }
+                        var var693: FrameData;
                         if (var690 == null) {
                             var693 = null;
                         } else {
@@ -1401,6 +1256,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         jaws3.setEmptyTexture();
                     }
                 } else {
+                    var spr6: HSprite;
                     spr6 = this.spr;
                     if (null != null) {
                         if (null.pages == null || null.pages.length == 0) {
@@ -1414,6 +1270,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             spr6.lib.addChild(spr6);
                         }
                         if (spr6.pivot.isUndefined) {
+                            var pivot4: SpritePivot;
                             pivot4 = spr6.pivot;
                             pivot4.centerFactorX = spr6.lib.defaultCenterX;
                             pivot4.centerFactorY = spr6.lib.defaultCenterY;
@@ -1425,21 +1282,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         spr6.groupName = "rightHeadSide";
                     }
                     if (!spr6.destroyed && spr6.lib != null && spr6.groupName != null) {
+                        var lib6: SpriteLib;
                         lib6 = spr6.lib;
+                        var groupName6: String;
                         groupName6 = spr6.groupName;
+                        var var769: LibGroup;
                         if (groupName6 == null) {
                             var769 = lib6.currentGroup;
                         } else {
                             var769 = lib6.groups.get(groupName6);
                         }
                         spr6.group = var769;
+                        var lib7: SpriteLib;
                         lib7 = spr6.lib;
+                        var groupName7: String;
                         groupName7 = spr6.groupName;
+                        var var774: LibGroup;
                         if (groupName7 == null) {
                             var774 = lib7.currentGroup;
                         } else {
                             var774 = lib7.groups.get(groupName7);
                         }
+                        var var777: FrameData;
                         if (var774 == null) {
                             var777 = null;
                         } else {
@@ -1462,6 +1326,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     } else {
                         spr6.setEmptyTexture();
                     }
+                    var jaws4: HSprite;
                     jaws4 = this.jaws;
                     if (null != null) {
                         if (null.pages == null || null.pages.length == 0) {
@@ -1475,6 +1340,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             jaws4.lib.addChild(jaws4);
                         }
                         if (jaws4.pivot.isUndefined) {
+                            var pivot5: SpritePivot;
                             pivot5 = jaws4.pivot;
                             pivot5.centerFactorX = jaws4.lib.defaultCenterX;
                             pivot5.centerFactorY = jaws4.lib.defaultCenterY;
@@ -1486,21 +1352,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         jaws4.groupName = "rightMouthSide";
                     }
                     if (!jaws4.destroyed && jaws4.lib != null && jaws4.groupName != null) {
+                        var lib8: SpriteLib;
                         lib8 = jaws4.lib;
+                        var groupName8: String;
                         groupName8 = jaws4.groupName;
+                        var var853: LibGroup;
                         if (groupName8 == null) {
                             var853 = lib8.currentGroup;
                         } else {
                             var853 = lib8.groups.get(groupName8);
                         }
                         jaws4.group = var853;
+                        var lib9: SpriteLib;
                         lib9 = jaws4.lib;
+                        var groupName9: String;
                         groupName9 = jaws4.groupName;
+                        var var858: LibGroup;
                         if (groupName9 == null) {
                             var858 = lib9.currentGroup;
                         } else {
                             var858 = lib9.groups.get(groupName9);
                         }
+                        var var861: FrameData;
                         if (var858 == null) {
                             var861 = null;
                         } else {
@@ -1527,6 +1400,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 if (this.cd.fastCheck.exists(1077936128)) {
                     this.jaws.set_visible(false);
+                    var spr7: HSprite;
                     spr7 = this.spr;
                     if (null != null) {
                         if (null.pages == null || null.pages.length == 0) {
@@ -1540,6 +1414,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             spr7.lib.addChild(spr7);
                         }
                         if (spr7.pivot.isUndefined) {
+                            var pivot6: SpritePivot;
                             pivot6 = spr7.pivot;
                             pivot6.centerFactorX = spr7.lib.defaultCenterX;
                             pivot6.centerFactorY = spr7.lib.defaultCenterY;
@@ -1551,21 +1426,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         spr7.groupName = "headMiddle";
                     }
                     if (!spr7.destroyed && spr7.lib != null && spr7.groupName != null) {
+                        var lib10: SpriteLib;
                         lib10 = spr7.lib;
+                        var groupName10: String;
                         groupName10 = spr7.groupName;
+                        var var944: LibGroup;
                         if (groupName10 == null) {
                             var944 = lib10.currentGroup;
                         } else {
                             var944 = lib10.groups.get(groupName10);
                         }
                         spr7.group = var944;
+                        var lib11: SpriteLib;
                         lib11 = spr7.lib;
+                        var groupName11: String;
                         groupName11 = spr7.groupName;
+                        var var949: LibGroup;
                         if (groupName11 == null) {
                             var949 = lib11.currentGroup;
                         } else {
                             var949 = lib11.groups.get(groupName11);
                         }
+                        var var952: FrameData;
                         if (var949 == null) {
                             var952 = null;
                         } else {
@@ -1591,6 +1473,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     if (this.stableHeroTime > 0.2) {
                         if (this.stableHeroTime < 0.3 && this.stableHeroSide != heroSide) {
+                            var spr8: HSprite;
                             spr8 = this.spr;
                             if (null != null) {
                                 if (null.pages == null || null.pages.length == 0) {
@@ -1604,6 +1487,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     spr8.lib.addChild(spr8);
                                 }
                                 if (spr8.pivot.isUndefined) {
+                                    var pivot7: SpritePivot;
                                     pivot7 = spr8.pivot;
                                     pivot7.centerFactorX = spr8.lib.defaultCenterX;
                                     pivot7.centerFactorY = spr8.lib.defaultCenterY;
@@ -1615,21 +1499,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 spr8.groupName = "headMiddle";
                             }
                             if (!spr8.destroyed && spr8.lib != null && spr8.groupName != null) {
+                                var lib12: SpriteLib;
                                 lib12 = spr8.lib;
+                                var groupName12: String;
                                 groupName12 = spr8.groupName;
+                                var var1033: LibGroup;
                                 if (groupName12 == null) {
                                     var1033 = lib12.currentGroup;
                                 } else {
                                     var1033 = lib12.groups.get(groupName12);
                                 }
                                 spr8.group = var1033;
+                                var lib13: SpriteLib;
                                 lib13 = spr8.lib;
+                                var groupName13: String;
                                 groupName13 = spr8.groupName;
+                                var var1038: LibGroup;
                                 if (groupName13 == null) {
                                     var1038 = lib13.currentGroup;
                                 } else {
                                     var1038 = lib13.groups.get(groupName13);
                                 }
+                                var var1041: FrameData;
                                 if (var1038 == null) {
                                     var1041 = null;
                                 } else {
@@ -1652,6 +1543,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             } else {
                                 spr8.setEmptyTexture();
                             }
+                            var jaws5: HSprite;
                             jaws5 = this.jaws;
                             if (null != null) {
                                 if (null.pages == null || null.pages.length == 0) {
@@ -1665,6 +1557,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     jaws5.lib.addChild(jaws5);
                                 }
                                 if (jaws5.pivot.isUndefined) {
+                                    var pivot8: SpritePivot;
                                     pivot8 = jaws5.pivot;
                                     pivot8.centerFactorX = jaws5.lib.defaultCenterX;
                                     pivot8.centerFactorY = jaws5.lib.defaultCenterY;
@@ -1676,21 +1569,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 jaws5.groupName = "rightMouthSide";
                             }
                             if (!jaws5.destroyed && jaws5.lib != null && jaws5.groupName != null) {
+                                var lib14: SpriteLib;
                                 lib14 = jaws5.lib;
+                                var groupName14: String;
                                 groupName14 = jaws5.groupName;
+                                var var1117: LibGroup;
                                 if (groupName14 == null) {
                                     var1117 = lib14.currentGroup;
                                 } else {
                                     var1117 = lib14.groups.get(groupName14);
                                 }
                                 jaws5.group = var1117;
+                                var lib15: SpriteLib;
                                 lib15 = jaws5.lib;
+                                var groupName15: String;
                                 groupName15 = jaws5.groupName;
+                                var var1122: LibGroup;
                                 if (groupName15 == null) {
                                     var1122 = lib15.currentGroup;
                                 } else {
                                     var1122 = lib15.groups.get(groupName15);
                                 }
+                                var var1125: FrameData;
                                 if (var1122 == null) {
                                     var1125 = null;
                                 } else {
@@ -1717,6 +1617,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         } else {
                             this.jaws.set_visible(true);
                             if (heroSide) {
+                                var spr9: HSprite;
                                 spr9 = this.spr;
                                 if (null != null) {
                                     if (null.pages == null || null.pages.length == 0) {
@@ -1730,6 +1631,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         spr9.lib.addChild(spr9);
                                     }
                                     if (spr9.pivot.isUndefined) {
+                                        var pivot9: SpritePivot;
                                         pivot9 = spr9.pivot;
                                         pivot9.centerFactorX = spr9.lib.defaultCenterX;
                                         pivot9.centerFactorY = spr9.lib.defaultCenterY;
@@ -1741,21 +1643,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     spr9.groupName = "rightHeadSide";
                                 }
                                 if (!spr9.destroyed && spr9.lib != null && spr9.groupName != null) {
+                                    var lib16: SpriteLib;
                                     lib16 = spr9.lib;
+                                    var groupName16: String;
                                     groupName16 = spr9.groupName;
+                                    var var1207: LibGroup;
                                     if (groupName16 == null) {
                                         var1207 = lib16.currentGroup;
                                     } else {
                                         var1207 = lib16.groups.get(groupName16);
                                     }
                                     spr9.group = var1207;
+                                    var lib17: SpriteLib;
                                     lib17 = spr9.lib;
+                                    var groupName17: String;
                                     groupName17 = spr9.groupName;
+                                    var var1212: LibGroup;
                                     if (groupName17 == null) {
                                         var1212 = lib17.currentGroup;
                                     } else {
                                         var1212 = lib17.groups.get(groupName17);
                                     }
+                                    var var1215: FrameData;
                                     if (var1212 == null) {
                                         var1215 = null;
                                     } else {
@@ -1778,6 +1687,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 } else {
                                     spr9.setEmptyTexture();
                                 }
+                                var jaws6: HSprite;
                                 jaws6 = this.jaws;
                                 if (null != null) {
                                     if (null.pages == null || null.pages.length == 0) {
@@ -1791,6 +1701,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         jaws6.lib.addChild(jaws6);
                                     }
                                     if (jaws6.pivot.isUndefined) {
+                                        var pivot10: SpritePivot;
                                         pivot10 = jaws6.pivot;
                                         pivot10.centerFactorX = jaws6.lib.defaultCenterX;
                                         pivot10.centerFactorY = jaws6.lib.defaultCenterY;
@@ -1802,21 +1713,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     jaws6.groupName = "rightMouthSide";
                                 }
                                 if (!jaws6.destroyed && jaws6.lib != null && jaws6.groupName != null) {
+                                    var lib18: SpriteLib;
                                     lib18 = jaws6.lib;
+                                    var groupName18: String;
                                     groupName18 = jaws6.groupName;
+                                    var var1291: LibGroup;
                                     if (groupName18 == null) {
                                         var1291 = lib18.currentGroup;
                                     } else {
                                         var1291 = lib18.groups.get(groupName18);
                                     }
                                     jaws6.group = var1291;
+                                    var lib19: SpriteLib;
                                     lib19 = jaws6.lib;
+                                    var groupName19: String;
                                     groupName19 = jaws6.groupName;
+                                    var var1296: LibGroup;
                                     if (groupName19 == null) {
                                         var1296 = lib19.currentGroup;
                                     } else {
                                         var1296 = lib19.groups.get(groupName19);
                                     }
+                                    var var1299: FrameData;
                                     if (var1296 == null) {
                                         var1299 = null;
                                     } else {
@@ -1840,6 +1758,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     jaws6.setEmptyTexture();
                                 }
                             } else {
+                                var spr10: HSprite;
                                 spr10 = this.spr;
                                 if (null != null) {
                                     if (null.pages == null || null.pages.length == 0) {
@@ -1853,6 +1772,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         spr10.lib.addChild(spr10);
                                     }
                                     if (spr10.pivot.isUndefined) {
+                                        var pivot11: SpritePivot;
                                         pivot11 = spr10.pivot;
                                         pivot11.centerFactorX = spr10.lib.defaultCenterX;
                                         pivot11.centerFactorY = spr10.lib.defaultCenterY;
@@ -1864,21 +1784,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     spr10.groupName = "leftHeadSide";
                                 }
                                 if (!spr10.destroyed && spr10.lib != null && spr10.groupName != null) {
+                                    var lib20: SpriteLib;
                                     lib20 = spr10.lib;
+                                    var groupName20: String;
                                     groupName20 = spr10.groupName;
+                                    var var1375: LibGroup;
                                     if (groupName20 == null) {
                                         var1375 = lib20.currentGroup;
                                     } else {
                                         var1375 = lib20.groups.get(groupName20);
                                     }
                                     spr10.group = var1375;
+                                    var lib21: SpriteLib;
                                     lib21 = spr10.lib;
+                                    var groupName21: String;
                                     groupName21 = spr10.groupName;
+                                    var var1380: LibGroup;
                                     if (groupName21 == null) {
                                         var1380 = lib21.currentGroup;
                                     } else {
                                         var1380 = lib21.groups.get(groupName21);
                                     }
+                                    var var1383: FrameData;
                                     if (var1380 == null) {
                                         var1383 = null;
                                     } else {
@@ -1901,6 +1828,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 } else {
                                     spr10.setEmptyTexture();
                                 }
+                                var jaws7: HSprite;
                                 jaws7 = this.jaws;
                                 if (null != null) {
                                     if (null.pages == null || null.pages.length == 0) {
@@ -1914,6 +1842,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         jaws7.lib.addChild(jaws7);
                                     }
                                     if (jaws7.pivot.isUndefined) {
+                                        var pivot12: SpritePivot;
                                         pivot12 = jaws7.pivot;
                                         pivot12.centerFactorX = jaws7.lib.defaultCenterX;
                                         pivot12.centerFactorY = jaws7.lib.defaultCenterY;
@@ -1925,21 +1854,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     jaws7.groupName = "leftMouthSide";
                                 }
                                 if (!jaws7.destroyed && jaws7.lib != null && jaws7.groupName != null) {
+                                    var lib22: SpriteLib;
                                     lib22 = jaws7.lib;
+                                    var groupName22: String;
                                     groupName22 = jaws7.groupName;
+                                    var var1459: LibGroup;
                                     if (groupName22 == null) {
                                         var1459 = lib22.currentGroup;
                                     } else {
                                         var1459 = lib22.groups.get(groupName22);
                                     }
                                     jaws7.group = var1459;
+                                    var lib23: SpriteLib;
                                     lib23 = jaws7.lib;
+                                    var groupName23: String;
                                     groupName23 = jaws7.groupName;
+                                    var var1464: LibGroup;
                                     if (groupName23 == null) {
                                         var1464 = lib23.currentGroup;
                                     } else {
                                         var1464 = lib23.groups.get(groupName23);
                                     }
+                                    var var1467: FrameData;
                                     if (var1464 == null) {
                                         var1467 = null;
                                     } else {
@@ -1983,6 +1919,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     jaws8.lib.addChild(jaws8);
                 }
                 if (jaws8.pivot.isUndefined) {
+                    var pivot13: SpritePivot;
                     pivot13 = jaws8.pivot;
                     pivot13.centerFactorX = jaws8.lib.defaultCenterX;
                     pivot13.centerFactorY = jaws8.lib.defaultCenterY;
@@ -1994,21 +1931,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 jaws8.groupName = "leftMouthSide";
             }
             if (!jaws8.destroyed && jaws8.lib != null && jaws8.groupName != null) {
+                var lib24: SpriteLib;
                 lib24 = jaws8.lib;
+                var groupName24: String;
                 groupName24 = jaws8.groupName;
+                var var1543: LibGroup;
                 if (groupName24 == null) {
                     var1543 = lib24.currentGroup;
                 } else {
                     var1543 = lib24.groups.get(groupName24);
                 }
                 jaws8.group = var1543;
+                var lib25: SpriteLib;
                 lib25 = jaws8.lib;
+                var groupName25: String;
                 groupName25 = jaws8.groupName;
+                var var1548: LibGroup;
                 if (groupName25 == null) {
                     var1548 = lib25.currentGroup;
                 } else {
                     var1548 = lib25.groups.get(groupName25);
                 }
+                var var1551: FrameData;
                 if (var1548 == null) {
                     var1551 = null;
                 } else {
@@ -2035,6 +1979,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (this.ruby != null) {
             if (this.spr.groupName == "rightHeadSide") {
+                var ruby2: HSprite;
                 ruby2 = this.ruby;
                 if (null != null) {
                     if (null.pages == null || null.pages.length == 0) {
@@ -2048,6 +1993,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         ruby2.lib.addChild(ruby2);
                     }
                     if (ruby2.pivot.isUndefined) {
+                        var pivot14: SpritePivot;
                         pivot14 = ruby2.pivot;
                         pivot14.centerFactorX = ruby2.lib.defaultCenterX;
                         pivot14.centerFactorY = ruby2.lib.defaultCenterY;
@@ -2059,21 +2005,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     ruby2.groupName = "rubyRight";
                 }
                 if (!ruby2.destroyed && ruby2.lib != null && ruby2.groupName != null) {
+                    var lib26: SpriteLib;
                     lib26 = ruby2.lib;
+                    var groupName26: String;
                     groupName26 = ruby2.groupName;
+                    var var1634: LibGroup;
                     if (groupName26 == null) {
                         var1634 = lib26.currentGroup;
                     } else {
                         var1634 = lib26.groups.get(groupName26);
                     }
                     ruby2.group = var1634;
+                    var lib27: SpriteLib;
                     lib27 = ruby2.lib;
+                    var groupName27: String;
                     groupName27 = ruby2.groupName;
+                    var var1639: LibGroup;
                     if (groupName27 == null) {
                         var1639 = lib27.currentGroup;
                     } else {
                         var1639 = lib27.groups.get(groupName27);
                     }
+                    var var1642: FrameData;
                     if (var1639 == null) {
                         var1642 = null;
                     } else {
@@ -2096,6 +2049,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     ruby2.setEmptyTexture();
                 }
+                var rubyGlow2: HSprite;
                 rubyGlow2 = this.rubyGlow;
                 if (null != null) {
                     if (null.pages == null || null.pages.length == 0) {
@@ -2109,6 +2063,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         rubyGlow2.lib.addChild(rubyGlow2);
                     }
                     if (rubyGlow2.pivot.isUndefined) {
+                        var pivot15: SpritePivot;
                         pivot15 = rubyGlow2.pivot;
                         pivot15.centerFactorX = rubyGlow2.lib.defaultCenterX;
                         pivot15.centerFactorY = rubyGlow2.lib.defaultCenterY;
@@ -2120,21 +2075,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     rubyGlow2.groupName = "rubyRightAdd";
                 }
                 if (!rubyGlow2.destroyed && rubyGlow2.lib != null && rubyGlow2.groupName != null) {
+                    var lib28: SpriteLib;
                     lib28 = rubyGlow2.lib;
+                    var groupName28: String;
                     groupName28 = rubyGlow2.groupName;
+                    var var1719: LibGroup;
                     if (groupName28 == null) {
                         var1719 = lib28.currentGroup;
                     } else {
                         var1719 = lib28.groups.get(groupName28);
                     }
                     rubyGlow2.group = var1719;
+                    var lib29: SpriteLib;
                     lib29 = rubyGlow2.lib;
+                    var groupName29: String;
                     groupName29 = rubyGlow2.groupName;
+                    var var1724: LibGroup;
                     if (groupName29 == null) {
                         var1724 = lib29.currentGroup;
                     } else {
                         var1724 = lib29.groups.get(groupName29);
                     }
+                    var var1727: FrameData;
                     if (var1724 == null) {
                         var1727 = null;
                     } else {
@@ -2159,6 +2121,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             } else {
                 if (this.spr.groupName == "headMiddle") {
+                    var ruby3: HSprite;
                     ruby3 = this.ruby;
                     if (null != null) {
                         if (null.pages == null || null.pages.length == 0) {
@@ -2172,6 +2135,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             ruby3.lib.addChild(ruby3);
                         }
                         if (ruby3.pivot.isUndefined) {
+                            var pivot16: SpritePivot;
                             pivot16 = ruby3.pivot;
                             pivot16.centerFactorX = ruby3.lib.defaultCenterX;
                             pivot16.centerFactorY = ruby3.lib.defaultCenterY;
@@ -2183,21 +2147,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         ruby3.groupName = "rubyMiddle";
                     }
                     if (!ruby3.destroyed && ruby3.lib != null && ruby3.groupName != null) {
+                        var lib30: SpriteLib;
                         lib30 = ruby3.lib;
+                        var groupName30: String;
                         groupName30 = ruby3.groupName;
+                        var var1807: LibGroup;
                         if (groupName30 == null) {
                             var1807 = lib30.currentGroup;
                         } else {
                             var1807 = lib30.groups.get(groupName30);
                         }
                         ruby3.group = var1807;
+                        var lib31: SpriteLib;
                         lib31 = ruby3.lib;
+                        var groupName31: String;
                         groupName31 = ruby3.groupName;
+                        var var1812: LibGroup;
                         if (groupName31 == null) {
                             var1812 = lib31.currentGroup;
                         } else {
                             var1812 = lib31.groups.get(groupName31);
                         }
+                        var var1815: FrameData;
                         if (var1812 == null) {
                             var1815 = null;
                         } else {
@@ -2220,6 +2191,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     } else {
                         ruby3.setEmptyTexture();
                     }
+                    var rubyGlow3: HSprite;
                     rubyGlow3 = this.rubyGlow;
                     if (null != null) {
                         if (null.pages == null || null.pages.length == 0) {
@@ -2233,6 +2205,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             rubyGlow3.lib.addChild(rubyGlow3);
                         }
                         if (rubyGlow3.pivot.isUndefined) {
+                            var pivot17: SpritePivot;
                             pivot17 = rubyGlow3.pivot;
                             pivot17.centerFactorX = rubyGlow3.lib.defaultCenterX;
                             pivot17.centerFactorY = rubyGlow3.lib.defaultCenterY;
@@ -2244,21 +2217,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         rubyGlow3.groupName = "rubyMiddleAdd";
                     }
                     if (!rubyGlow3.destroyed && rubyGlow3.lib != null && rubyGlow3.groupName != null) {
+                        var lib32: SpriteLib;
                         lib32 = rubyGlow3.lib;
+                        var groupName32: String;
                         groupName32 = rubyGlow3.groupName;
+                        var var1892: LibGroup;
                         if (groupName32 == null) {
                             var1892 = lib32.currentGroup;
                         } else {
                             var1892 = lib32.groups.get(groupName32);
                         }
                         rubyGlow3.group = var1892;
+                        var lib33: SpriteLib;
                         lib33 = rubyGlow3.lib;
+                        var groupName33: String;
                         groupName33 = rubyGlow3.groupName;
+                        var var1897: LibGroup;
                         if (groupName33 == null) {
                             var1897 = lib33.currentGroup;
                         } else {
                             var1897 = lib33.groups.get(groupName33);
                         }
+                        var var1900: FrameData;
                         if (var1897 == null) {
                             var1900 = null;
                         } else {
@@ -2282,6 +2262,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         rubyGlow3.setEmptyTexture();
                     }
                 } else {
+                    var ruby4: HSprite;
                     ruby4 = this.ruby;
                     if (null != null) {
                         if (null.pages == null || null.pages.length == 0) {
@@ -2295,6 +2276,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             ruby4.lib.addChild(ruby4);
                         }
                         if (ruby4.pivot.isUndefined) {
+                            var pivot18: SpritePivot;
                             pivot18 = ruby4.pivot;
                             pivot18.centerFactorX = ruby4.lib.defaultCenterX;
                             pivot18.centerFactorY = ruby4.lib.defaultCenterY;
@@ -2306,21 +2288,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         ruby4.groupName = "rubyLeft";
                     }
                     if (!ruby4.destroyed && ruby4.lib != null && ruby4.groupName != null) {
+                        var lib34: SpriteLib;
                         lib34 = ruby4.lib;
+                        var groupName34: String;
                         groupName34 = ruby4.groupName;
+                        var var1977: LibGroup;
                         if (groupName34 == null) {
                             var1977 = lib34.currentGroup;
                         } else {
                             var1977 = lib34.groups.get(groupName34);
                         }
                         ruby4.group = var1977;
+                        var lib35: SpriteLib;
                         lib35 = ruby4.lib;
+                        var groupName35: String;
                         groupName35 = ruby4.groupName;
+                        var var1982: LibGroup;
                         if (groupName35 == null) {
                             var1982 = lib35.currentGroup;
                         } else {
                             var1982 = lib35.groups.get(groupName35);
                         }
+                        var var1985: FrameData;
                         if (var1982 == null) {
                             var1985 = null;
                         } else {
@@ -2343,6 +2332,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     } else {
                         ruby4.setEmptyTexture();
                     }
+                    var rubyGlow4: HSprite;
                     rubyGlow4 = this.rubyGlow;
                     if (null != null) {
                         if (null.pages == null || null.pages.length == 0) {
@@ -2356,6 +2346,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             rubyGlow4.lib.addChild(rubyGlow4);
                         }
                         if (rubyGlow4.pivot.isUndefined) {
+                            var pivot19: SpritePivot;
                             pivot19 = rubyGlow4.pivot;
                             pivot19.centerFactorX = rubyGlow4.lib.defaultCenterX;
                             pivot19.centerFactorY = rubyGlow4.lib.defaultCenterY;
@@ -2367,21 +2358,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         rubyGlow4.groupName = "rubyLeftAdd";
                     }
                     if (!rubyGlow4.destroyed && rubyGlow4.lib != null && rubyGlow4.groupName != null) {
+                        var lib36: SpriteLib;
                         lib36 = rubyGlow4.lib;
+                        var groupName36: String;
                         groupName36 = rubyGlow4.groupName;
+                        var var2062: LibGroup;
                         if (groupName36 == null) {
                             var2062 = lib36.currentGroup;
                         } else {
                             var2062 = lib36.groups.get(groupName36);
                         }
                         rubyGlow4.group = var2062;
+                        var lib37: SpriteLib;
                         lib37 = rubyGlow4.lib;
+                        var groupName37: String;
                         groupName37 = rubyGlow4.groupName;
+                        var var2067: LibGroup;
                         if (groupName37 == null) {
                             var2067 = lib37.currentGroup;
                         } else {
                             var2067 = lib37.groups.get(groupName37);
                         }
+                        var var2070: FrameData;
                         if (var2067 == null) {
                             var2070 = null;
                         } else {
@@ -2430,9 +2428,11 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         glowMaskShaderUvScale__.w = 1.0;
         if (super.isChargingSkill("laserVise")) {
             var chargingOldSkill: OldSkill = super.getChargingOldSkill();
+            var r: Float;
             if (chargingOldSkill.chargeF <= 0.01) {
                 r = 1.0;
             } else {
+                var var2174: Float;
                 var2174 = 1.0 - chargingOldSkill.chargeF / (chargingOldSkill.chargeMaxF * chargingOldSkill.chargeMul);
                 r = (var2174 < 0.0 ? 0.0 : (var2174 > 1.0 ? 1.0 : var2174));
             }
@@ -2461,21 +2461,21 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function createStalactiteWave(): Void {
-        var v: Float;
-        var var19: (Void -> Void);
-        var var127: (Void -> Void);
         var NOISE_FREQS: Array<Float> = [1.0, 2.0, 4.0, 8.0, 16.0, 32.0];
         var NOISE_WEIGHTS: Array<Float> = [0.2, 0.5, 1.0, 0.7, 0.5, 0.4];
         var wid: Int = this.combatZoneCXMax - this.combatZoneCXMin >> 1;
         var rmap: RandMap = new RandMap(wid, NOISE_FREQS, NOISE_WEIGHTS, null);
+        var v: Float;
         for (i in 0...wid) {
             v = rmap.data[i];
+            var var19: (Void -> Void);
             var19 = () -> __anon_29555(__ClosureCtx_12071.Ctx(this.createStalactite, this.combatZoneCXMin * 24 + i * 2 * 24, this.combatZoneCYMin * 24));
             this.delayer.addS(null, var19, v * 2.0);
         }
         rmap.shuffle();
         for (i in 0...wid) {
             v = rmap.data[i];
+            var var127: (Void -> Void);
             var127 = () -> __anon_29556(__ClosureCtx_12071.Ctx(this.createStalactite, this.combatZoneCXMin * 24 + i * 2 * 24, this.combatZoneCYMin * 24));
             this.delayer.addS(null, var127, 3.0 + v * 2.0);
         }
@@ -2579,13 +2579,6 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
-        var h: en.Hero;
-        var viewport2: Viewport;
-        var tw2: Tweenie;
-        var var23: (Void -> Dynamic);
-        var var24: (Void -> Float);
-        var var25: ((Dynamic) -> Void);
-        var var26: ((Float) -> Void);
         super.onCooldownEnd(k, idx);
         switch (k) {
             case "screamBump":
@@ -2595,6 +2588,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (var42 >= var11.length) {
                         break;
                     }
+                    var h: en.Hero;
                     h = var11[var42];
                     var42++;
                     h.cancelVelocities();
@@ -2602,15 +2596,21 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             case "screaming":
                 if (!this._level.game.hasCinematic()) {
+                    var viewport2: Viewport;
                     viewport2 = this._level.viewport;
+                    var tw2: Tweenie;
                     tw2 = viewport2.tw;
+                    var var23: (Void -> Dynamic);
                     var23 = () -> viewport2.zoom;
+                    var var24: (Void -> Float);
                     if (var23 == null) {
                         var24 = null;
                     } else {
                         var24 = () -> cast(var23(), Float);
                     }
+                    var var25: ((Dynamic) -> Void);
                     var25 = (var1) -> viewport2.set_zoom(cast(var1, Float));
+                    var var26: ((Float) -> Void);
                     var26 = var25;
                     tw2.create_(var24, var26, null, 1.0, null, 500.0).update(viewport2.updateSizes);
                 }
@@ -2641,54 +2641,54 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function fxBulletPortal(x: Float, y: Float, radius: Float, dir: Int, c: Int): Void {
-        var i: Int;
-        var a: Float;
-        var d: Float;
-        var assetsFxTile: tool.FxTileCache;
-        var var25: Array<Dynamic>;
-        var p: HParticle;
-        var var111: Float;
-        var var118: Float;
-        var var125: Float;
-        var var130: Float;
-        var var131: Float;
-        var var145: Float;
-        var var152: Float;
-        var var164: Float;
-        var var168: Float;
-        var var169: Float;
-        var var182: Float;
-        var var189: Float;
-        var var195: Float;
         var s: Float = radius / 24.0;
         this.portalAng += super.get_tmod() * 0.2;
         var n: Int = 20 + Std.random(5);
+        var i: Int;
+        var p: HParticle;
         for (i in 0...n) {
+            var a: Float;
             a = this.portalAng + 6.28 * i / n + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
+            var d: Float;
             d = radius * (0.7 + Math.random() * 0.30000000000000004);
+            var assetsFxTile: tool.FxTileCache;
             assetsFxTile = Assets.fxTile;
+            var var25: Array<Dynamic>;
             var25 = assetsFxTile._fxDirt;
             p = this.particlePool.alloc(this.sbFxAdd, assetsFxTile._fxDirt[Std.random(assetsFxTile._fxDirt.length)], x + Math.cos(a) * d * 0.5 + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.sin(a) * d + Math.random() * 3.0 * (Std.random(2) * 2 - 1), false, null, null);
+            var var111: Float;
             var111 = 0.25 + Math.random() * 0.55;
+            var var118: Float;
             var118 = Std.random(2) * 2 - 1;
             p.scaleX = p.scaleY = var111 * var118 * s;
+            var var125: Float;
             var125 = 16777215 >>> 16;
+            var var130: Float;
             var130 = ((c >>> 16) - var125) * 1.0;
+            var var131: Float;
             var131 = var125 + var130;
             p.r = Std.int((var125 + var130 > 0.0 ? var131 + 0.5 : (var131 < 0.0 ? var131 - 0.5 : 0.0))) / 255.0;
+            var var145: Float;
             var145 = 16777215 >>> 8 & 255;
+            var var152: Float;
             var152 = var145 + ((c >>> 8 & 255) - var145) * 1.0;
             p.g = Std.int((var152 > 0.0 ? var152 + 0.5 : (var152 < 0.0 ? var152 - 0.5 : 0.0))) / 255.0;
+            var var164: Float;
             var164 = 16777215 & 255;
+            var var168: Float;
             var168 = ((c & 255) - var164) * 1.0;
+            var var169: Float;
             var169 = var164 + var168;
             p.b = Std.int((var164 + var168 > 0.0 ? var169 + 0.5 : (var169 < 0.0 ? var169 - 0.5 : 0.0))) / 255.0;
+            var var182: Float;
             var182 = 0.85 + Math.random() * 0.15000000000000002;
             if (var182 < p.a) {
                 p.a = var182;
             }
             p.maxAlpha = var182;
+            var var189: Float;
             var189 = a + 1.57 + 0.7 * dir;
+            var var195: Float;
             var195 = (1.0 + Math.random()) * s * dir;
             p.moveAng(var189, var195);
             p.dr = (0.07 + Math.random() * 0.03) * dir;
@@ -2787,8 +2787,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function fxEyeSmoke(x: Float, y: Float, c: Int): Void {
-        var p: HParticle;
         var i: Int = 0;
+        var p: HParticle;
         while (i < 15) {
             i++;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -2880,10 +2880,10 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function fxChargeBulletGrid(uid: Int, x: Float, y: Float, radius: Float, ratio: Float, c: Int): Void {
-        var var17: Bool;
         var cd2: tool.Cooldown = this.cd;
         var var47: Int = -1631584256 | (uid & 2097151);
         var var48: Float = 0.02 * this.cd.baseFps;
+        var var17: Bool;
         if (cd2.fastCheck.exists(var47)) {
             var17 = true;
         } else {
@@ -2926,93 +2926,11 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function updateSlotsGfx(right: Bool, level_: Int): Void {
-        var rightShoulderSlots2: HSprite;
-        var assetsGameElements: SpriteLib;
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var19: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var57: LibGroup;
-        var var24: FrameData;
-        var rightShoulderFx2: HSprite;
-        var assetsGameElements2: SpriteLib;
-        var pivot3: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName4: String;
-        var var127: LibGroup;
-        var lib5: SpriteLib;
-        var groupName5: String;
-        var var132: LibGroup;
-        var var135: FrameData;
-        var rightShoulderSlots3: HSprite;
-        var get2: SpriteLib;
-        var var189: String;
-        var pivot4: SpritePivot;
-        var lib6: SpriteLib;
-        var groupName6: String;
-        var var221: LibGroup;
-        var lib7: SpriteLib;
-        var groupName7: String;
-        var var226: LibGroup;
-        var var229: FrameData;
-        var rightShoulderFx3: HSprite;
-        var get3: SpriteLib;
-        var var285: String;
-        var pivot5: SpritePivot;
-        var lib8: SpriteLib;
-        var groupName8: String;
-        var var317: LibGroup;
-        var lib9: SpriteLib;
-        var groupName9: String;
-        var var322: LibGroup;
-        var var325: FrameData;
-        var leftShoulderSlots2: HSprite;
-        var assetsGameElements3: SpriteLib;
-        var pivot6: SpritePivot;
-        var lib10: SpriteLib;
-        var groupName10: String;
-        var var405: LibGroup;
-        var lib11: SpriteLib;
-        var groupName11: String;
-        var var410: LibGroup;
-        var var413: FrameData;
-        var leftShoulderFx2: HSprite;
-        var assetsGameElements4: SpriteLib;
-        var pivot7: SpritePivot;
-        var lib12: SpriteLib;
-        var groupName12: String;
-        var var491: LibGroup;
-        var lib13: SpriteLib;
-        var groupName13: String;
-        var var496: LibGroup;
-        var var499: FrameData;
-        var leftShoulderSlots3: HSprite;
-        var get4: SpriteLib;
-        var var554: String;
-        var pivot8: SpritePivot;
-        var lib14: SpriteLib;
-        var groupName14: String;
-        var var586: LibGroup;
-        var lib15: SpriteLib;
-        var groupName15: String;
-        var var591: LibGroup;
-        var var594: FrameData;
-        var leftShoulderFx3: HSprite;
-        var get5: SpriteLib;
-        var var651: String;
-        var pivot9: SpritePivot;
-        var lib16: SpriteLib;
-        var groupName16: String;
-        var var683: LibGroup;
-        var lib17: SpriteLib;
-        var groupName17: String;
-        var var688: LibGroup;
-        var var691: FrameData;
         if (right) {
             if (this.rightSuperCharges == 0) {
+                var rightShoulderSlots2: HSprite;
                 rightShoulderSlots2 = this.rightShoulderSlots;
+                var assetsGameElements: SpriteLib;
                 assetsGameElements = Assets.gameElements;
                 if (assetsGameElements != null) {
                     if (assetsGameElements.pages == null || assetsGameElements.pages.length == 0) {
@@ -3026,6 +2944,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         rightShoulderSlots2.lib.addChild(rightShoulderSlots2);
                     }
                     if (rightShoulderSlots2.pivot.isUndefined) {
+                        var pivot2: SpritePivot;
                         pivot2 = rightShoulderSlots2.pivot;
                         pivot2.centerFactorX = rightShoulderSlots2.lib.defaultCenterX;
                         pivot2.centerFactorY = rightShoulderSlots2.lib.defaultCenterY;
@@ -3037,21 +2956,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     rightShoulderSlots2.groupName = "empty";
                 }
                 if (!rightShoulderSlots2.destroyed && rightShoulderSlots2.lib != null && rightShoulderSlots2.groupName != null) {
+                    var lib3: SpriteLib;
                     lib3 = rightShoulderSlots2.lib;
+                    var groupName2: String;
                     groupName2 = rightShoulderSlots2.groupName;
+                    var var19: LibGroup;
                     if (groupName2 == null) {
                         var19 = lib3.currentGroup;
                     } else {
                         var19 = lib3.groups.get(groupName2);
                     }
                     rightShoulderSlots2.group = var19;
+                    var lib2: SpriteLib;
                     lib2 = rightShoulderSlots2.lib;
+                    var groupName3: String;
                     groupName3 = rightShoulderSlots2.groupName;
+                    var var57: LibGroup;
                     if (groupName3 == null) {
                         var57 = lib2.currentGroup;
                     } else {
                         var57 = lib2.groups.get(groupName3);
                     }
+                    var var24: FrameData;
                     if (var57 == null) {
                         var24 = null;
                     } else {
@@ -3074,7 +3000,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     rightShoulderSlots2.setEmptyTexture();
                 }
+                var rightShoulderFx2: HSprite;
                 rightShoulderFx2 = this.rightShoulderFx;
+                var assetsGameElements2: SpriteLib;
                 assetsGameElements2 = Assets.gameElements;
                 if (assetsGameElements2 != null) {
                     if (assetsGameElements2.pages == null || assetsGameElements2.pages.length == 0) {
@@ -3088,6 +3016,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         rightShoulderFx2.lib.addChild(rightShoulderFx2);
                     }
                     if (rightShoulderFx2.pivot.isUndefined) {
+                        var pivot3: SpritePivot;
                         pivot3 = rightShoulderFx2.pivot;
                         pivot3.centerFactorX = rightShoulderFx2.lib.defaultCenterX;
                         pivot3.centerFactorY = rightShoulderFx2.lib.defaultCenterY;
@@ -3099,21 +3028,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     rightShoulderFx2.groupName = "empty";
                 }
                 if (!rightShoulderFx2.destroyed && rightShoulderFx2.lib != null && rightShoulderFx2.groupName != null) {
+                    var lib4: SpriteLib;
                     lib4 = rightShoulderFx2.lib;
+                    var groupName4: String;
                     groupName4 = rightShoulderFx2.groupName;
+                    var var127: LibGroup;
                     if (groupName4 == null) {
                         var127 = lib4.currentGroup;
                     } else {
                         var127 = lib4.groups.get(groupName4);
                     }
                     rightShoulderFx2.group = var127;
+                    var lib5: SpriteLib;
                     lib5 = rightShoulderFx2.lib;
+                    var groupName5: String;
                     groupName5 = rightShoulderFx2.groupName;
+                    var var132: LibGroup;
                     if (groupName5 == null) {
                         var132 = lib5.currentGroup;
                     } else {
                         var132 = lib5.groups.get(groupName5);
                     }
+                    var var135: FrameData;
                     if (var132 == null) {
                         var135 = null;
                     } else {
@@ -3137,8 +3073,11 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     rightShoulderFx2.setEmptyTexture();
                 }
             } else {
+                var rightShoulderSlots3: HSprite;
                 rightShoulderSlots3 = this.rightShoulderSlots;
+                var get2: SpriteLib;
                 get2 = Assets.lib.get("atlas/giant.atlas");
+                var var189: String;
                 var189 = "rightShoulderCharge" + this.rightSuperCharges;
                 if (get2 != null) {
                     if (get2.pages == null || get2.pages.length == 0) {
@@ -3157,6 +3096,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         rightShoulderSlots3.lib.addChild(rightShoulderSlots3);
                     }
                     if (rightShoulderSlots3.pivot.isUndefined) {
+                        var pivot4: SpritePivot;
                         pivot4 = rightShoulderSlots3.pivot;
                         pivot4.centerFactorX = rightShoulderSlots3.lib.defaultCenterX;
                         pivot4.centerFactorY = rightShoulderSlots3.lib.defaultCenterY;
@@ -3168,21 +3108,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     rightShoulderSlots3.groupName = var189;
                 }
                 if (!rightShoulderSlots3.destroyed && rightShoulderSlots3.lib != null && rightShoulderSlots3.groupName != null) {
+                    var lib6: SpriteLib;
                     lib6 = rightShoulderSlots3.lib;
+                    var groupName6: String;
                     groupName6 = rightShoulderSlots3.groupName;
+                    var var221: LibGroup;
                     if (groupName6 == null) {
                         var221 = lib6.currentGroup;
                     } else {
                         var221 = lib6.groups.get(groupName6);
                     }
                     rightShoulderSlots3.group = var221;
+                    var lib7: SpriteLib;
                     lib7 = rightShoulderSlots3.lib;
+                    var groupName7: String;
                     groupName7 = rightShoulderSlots3.groupName;
+                    var var226: LibGroup;
                     if (groupName7 == null) {
                         var226 = lib7.currentGroup;
                     } else {
                         var226 = lib7.groups.get(groupName7);
                     }
+                    var var229: FrameData;
                     if (var226 == null) {
                         var229 = null;
                     } else {
@@ -3205,8 +3152,11 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     rightShoulderSlots3.setEmptyTexture();
                 }
+                var rightShoulderFx3: HSprite;
                 rightShoulderFx3 = this.rightShoulderFx;
+                var get3: SpriteLib;
                 get3 = Assets.lib.get("atlas/giant.atlas");
+                var var285: String;
                 var285 = "rightShoulderCharge" + this.rightSuperCharges + "Glow";
                 if (get3 != null) {
                     if (get3.pages == null || get3.pages.length == 0) {
@@ -3225,6 +3175,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         rightShoulderFx3.lib.addChild(rightShoulderFx3);
                     }
                     if (rightShoulderFx3.pivot.isUndefined) {
+                        var pivot5: SpritePivot;
                         pivot5 = rightShoulderFx3.pivot;
                         pivot5.centerFactorX = rightShoulderFx3.lib.defaultCenterX;
                         pivot5.centerFactorY = rightShoulderFx3.lib.defaultCenterY;
@@ -3236,21 +3187,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     rightShoulderFx3.groupName = var285;
                 }
                 if (!rightShoulderFx3.destroyed && rightShoulderFx3.lib != null && rightShoulderFx3.groupName != null) {
+                    var lib8: SpriteLib;
                     lib8 = rightShoulderFx3.lib;
+                    var groupName8: String;
                     groupName8 = rightShoulderFx3.groupName;
+                    var var317: LibGroup;
                     if (groupName8 == null) {
                         var317 = lib8.currentGroup;
                     } else {
                         var317 = lib8.groups.get(groupName8);
                     }
                     rightShoulderFx3.group = var317;
+                    var lib9: SpriteLib;
                     lib9 = rightShoulderFx3.lib;
+                    var groupName9: String;
                     groupName9 = rightShoulderFx3.groupName;
+                    var var322: LibGroup;
                     if (groupName9 == null) {
                         var322 = lib9.currentGroup;
                     } else {
                         var322 = lib9.groups.get(groupName9);
                     }
+                    var var325: FrameData;
                     if (var322 == null) {
                         var325 = null;
                     } else {
@@ -3276,7 +3234,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         } else {
             if (this.leftSuperCharges == 0) {
+                var leftShoulderSlots2: HSprite;
                 leftShoulderSlots2 = this.leftShoulderSlots;
+                var assetsGameElements3: SpriteLib;
                 assetsGameElements3 = Assets.gameElements;
                 if (assetsGameElements3 != null) {
                     if (assetsGameElements3.pages == null || assetsGameElements3.pages.length == 0) {
@@ -3290,6 +3250,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         leftShoulderSlots2.lib.addChild(leftShoulderSlots2);
                     }
                     if (leftShoulderSlots2.pivot.isUndefined) {
+                        var pivot6: SpritePivot;
                         pivot6 = leftShoulderSlots2.pivot;
                         pivot6.centerFactorX = leftShoulderSlots2.lib.defaultCenterX;
                         pivot6.centerFactorY = leftShoulderSlots2.lib.defaultCenterY;
@@ -3301,21 +3262,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     leftShoulderSlots2.groupName = "empty";
                 }
                 if (!leftShoulderSlots2.destroyed && leftShoulderSlots2.lib != null && leftShoulderSlots2.groupName != null) {
+                    var lib10: SpriteLib;
                     lib10 = leftShoulderSlots2.lib;
+                    var groupName10: String;
                     groupName10 = leftShoulderSlots2.groupName;
+                    var var405: LibGroup;
                     if (groupName10 == null) {
                         var405 = lib10.currentGroup;
                     } else {
                         var405 = lib10.groups.get(groupName10);
                     }
                     leftShoulderSlots2.group = var405;
+                    var lib11: SpriteLib;
                     lib11 = leftShoulderSlots2.lib;
+                    var groupName11: String;
                     groupName11 = leftShoulderSlots2.groupName;
+                    var var410: LibGroup;
                     if (groupName11 == null) {
                         var410 = lib11.currentGroup;
                     } else {
                         var410 = lib11.groups.get(groupName11);
                     }
+                    var var413: FrameData;
                     if (var410 == null) {
                         var413 = null;
                     } else {
@@ -3338,7 +3306,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     leftShoulderSlots2.setEmptyTexture();
                 }
+                var leftShoulderFx2: HSprite;
                 leftShoulderFx2 = this.leftShoulderFx;
+                var assetsGameElements4: SpriteLib;
                 assetsGameElements4 = Assets.gameElements;
                 if (assetsGameElements4 != null) {
                     if (assetsGameElements4.pages == null || assetsGameElements4.pages.length == 0) {
@@ -3352,6 +3322,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         leftShoulderFx2.lib.addChild(leftShoulderFx2);
                     }
                     if (leftShoulderFx2.pivot.isUndefined) {
+                        var pivot7: SpritePivot;
                         pivot7 = leftShoulderFx2.pivot;
                         pivot7.centerFactorX = leftShoulderFx2.lib.defaultCenterX;
                         pivot7.centerFactorY = leftShoulderFx2.lib.defaultCenterY;
@@ -3363,21 +3334,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     leftShoulderFx2.groupName = "empty";
                 }
                 if (!leftShoulderFx2.destroyed && leftShoulderFx2.lib != null && leftShoulderFx2.groupName != null) {
+                    var lib12: SpriteLib;
                     lib12 = leftShoulderFx2.lib;
+                    var groupName12: String;
                     groupName12 = leftShoulderFx2.groupName;
+                    var var491: LibGroup;
                     if (groupName12 == null) {
                         var491 = lib12.currentGroup;
                     } else {
                         var491 = lib12.groups.get(groupName12);
                     }
                     leftShoulderFx2.group = var491;
+                    var lib13: SpriteLib;
                     lib13 = leftShoulderFx2.lib;
+                    var groupName13: String;
                     groupName13 = leftShoulderFx2.groupName;
+                    var var496: LibGroup;
                     if (groupName13 == null) {
                         var496 = lib13.currentGroup;
                     } else {
                         var496 = lib13.groups.get(groupName13);
                     }
+                    var var499: FrameData;
                     if (var496 == null) {
                         var499 = null;
                     } else {
@@ -3401,8 +3379,11 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     leftShoulderFx2.setEmptyTexture();
                 }
             } else {
+                var leftShoulderSlots3: HSprite;
                 leftShoulderSlots3 = this.leftShoulderSlots;
+                var get4: SpriteLib;
                 get4 = Assets.lib.get("atlas/giant.atlas");
+                var var554: String;
                 var554 = "leftShoulderCharge" + this.leftSuperCharges;
                 if (get4 != null) {
                     if (get4.pages == null || get4.pages.length == 0) {
@@ -3421,6 +3402,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         leftShoulderSlots3.lib.addChild(leftShoulderSlots3);
                     }
                     if (leftShoulderSlots3.pivot.isUndefined) {
+                        var pivot8: SpritePivot;
                         pivot8 = leftShoulderSlots3.pivot;
                         pivot8.centerFactorX = leftShoulderSlots3.lib.defaultCenterX;
                         pivot8.centerFactorY = leftShoulderSlots3.lib.defaultCenterY;
@@ -3432,21 +3414,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     leftShoulderSlots3.groupName = var554;
                 }
                 if (!leftShoulderSlots3.destroyed && leftShoulderSlots3.lib != null && leftShoulderSlots3.groupName != null) {
+                    var lib14: SpriteLib;
                     lib14 = leftShoulderSlots3.lib;
+                    var groupName14: String;
                     groupName14 = leftShoulderSlots3.groupName;
+                    var var586: LibGroup;
                     if (groupName14 == null) {
                         var586 = lib14.currentGroup;
                     } else {
                         var586 = lib14.groups.get(groupName14);
                     }
                     leftShoulderSlots3.group = var586;
+                    var lib15: SpriteLib;
                     lib15 = leftShoulderSlots3.lib;
+                    var groupName15: String;
                     groupName15 = leftShoulderSlots3.groupName;
+                    var var591: LibGroup;
                     if (groupName15 == null) {
                         var591 = lib15.currentGroup;
                     } else {
                         var591 = lib15.groups.get(groupName15);
                     }
+                    var var594: FrameData;
                     if (var591 == null) {
                         var594 = null;
                     } else {
@@ -3469,8 +3458,11 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     leftShoulderSlots3.setEmptyTexture();
                 }
+                var leftShoulderFx3: HSprite;
                 leftShoulderFx3 = this.leftShoulderFx;
+                var get5: SpriteLib;
                 get5 = Assets.lib.get("atlas/giant.atlas");
+                var var651: String;
                 var651 = "leftShoulderCharge" + this.leftSuperCharges + "Glow";
                 if (get5 != null) {
                     if (get5.pages == null || get5.pages.length == 0) {
@@ -3489,6 +3481,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         leftShoulderFx3.lib.addChild(leftShoulderFx3);
                     }
                     if (leftShoulderFx3.pivot.isUndefined) {
+                        var pivot9: SpritePivot;
                         pivot9 = leftShoulderFx3.pivot;
                         pivot9.centerFactorX = leftShoulderFx3.lib.defaultCenterX;
                         pivot9.centerFactorY = leftShoulderFx3.lib.defaultCenterY;
@@ -3500,21 +3493,28 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     leftShoulderFx3.groupName = var651;
                 }
                 if (!leftShoulderFx3.destroyed && leftShoulderFx3.lib != null && leftShoulderFx3.groupName != null) {
+                    var lib16: SpriteLib;
                     lib16 = leftShoulderFx3.lib;
+                    var groupName16: String;
                     groupName16 = leftShoulderFx3.groupName;
+                    var var683: LibGroup;
                     if (groupName16 == null) {
                         var683 = lib16.currentGroup;
                     } else {
                         var683 = lib16.groups.get(groupName16);
                     }
                     leftShoulderFx3.group = var683;
+                    var lib17: SpriteLib;
                     lib17 = leftShoulderFx3.lib;
+                    var groupName17: String;
                     groupName17 = leftShoulderFx3.groupName;
+                    var var688: LibGroup;
                     if (groupName17 == null) {
                         var688 = lib17.currentGroup;
                     } else {
                         var688 = lib17.groups.get(groupName17);
                     }
+                    var var691: FrameData;
                     if (var688 == null) {
                         var691 = null;
                     } else {
@@ -3542,16 +3542,13 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function fxSlot(pt: h2d.col.Point, spr: HSprite, nparts: Int, glowAlpha: Float): Void {
-        var var18: Float;
-        var var19: Float;
-        var var21: h2d.col.IPoint;
-        var var144: h2d.col.IPoint;
-        var a: Float;
-        var p: HParticle;
         var tmpPoint: h2d.col.Point = new h2d.col.Point();
         tmpPoint.x = pt.x;
         tmpPoint.y = pt.y;
         var tmpPointX: Float = tmpPoint.x;
+        var var18: Float;
+        var var19: Float;
+        var var21: h2d.col.IPoint;
         if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
             var sprFrameData: FrameData = spr.frameData;
             spr.rawTile.setPosition(sprFrameData.x, sprFrameData.y);
@@ -3588,6 +3585,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         spr.rawTile.dy = var21.y;
         tmpPoint.x = tmpPointX + spr.rawTile.dx;
         var tmpPointY: Float = tmpPoint.y;
+        var var144: h2d.col.IPoint;
         if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
             var sprFrameData2: FrameData = spr.frameData;
             spr.rawTile.setPosition(sprFrameData2.x, sprFrameData2.y);
@@ -3626,6 +3624,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         pt = spr.localToGlobal(tmpPoint);
         pt = this._level.scroller.globalToLocal(pt);
         var i: Int = 0;
+        var a: Float;
+        var p: HParticle;
         while (i < nparts) {
             i++;
             var18 = Math.random();
@@ -3722,11 +3722,6 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function updateSuperCharges(right: Bool, newCharges: Int, withFx: Bool = true): Void {
         var oldCharges: Int;
-        var hand: en.mob.boss.giant.Hand;
-        var shoulder: HSprite;
-        var points: Array<h2d.col.Point>;
-        var diff: Int;
-        var pt: h2d.col.Point;
         if (right) {
             oldCharges = this.rightSuperCharges;
         } else {
@@ -3741,11 +3736,13 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.updateSlotsGfx(right, newCharges);
             return;
         }
+        var hand: en.mob.boss.giant.Hand;
         if (right) {
             hand = this.rightHand;
         } else {
             hand = this.leftHand;
         }
+        var shoulder: HSprite;
         if (right) {
             shoulder = this.rightShoulder;
         } else {
@@ -3753,6 +3750,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var color: Int = 16753408;
         var fadeOutTime: Float = 0.3;
+        var points: Array<h2d.col.Point>;
         if (right) {
             points = cast this.rightShoulderSlotPoints;
         } else {
@@ -3767,8 +3765,10 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.delayer.addS("shoulderSlot", () -> __anon_29570(__ClosureCtx_14909.Ctx(right, newCharges, shoulder, points, this)), 0.3);
         } else {
             if (newCharges < oldCharges) {
+                var diff: Int;
                 diff = oldCharges - newCharges;
                 for (i in newCharges...oldCharges) {
+                    var pt: h2d.col.Point;
                     pt = points[i];
                     this.fxSlot(pt, shoulder, Std.int(30 / diff), 1.0 / diff);
                 }
@@ -3836,7 +3836,6 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function applyBossRushModifier(bossRushProps: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }): Void {
-        var var58: Float;
         if (this.bossRushModifiers.enabled) {
             return;
         }
@@ -3861,6 +3860,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.hands.push(rightSecondHand);
         this.bossLevel = 2;
         for (h in this.hands) {
+            var var58: Float;
             var58 = h.getIdleMinTime() * 0.9;
             h.idleTime = Math.random() * var58;
         }
@@ -3871,29 +3871,6 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out27: haxe.io.BytesBuffer;
-        var b15: hl.Bytes;
-        var pos15: Int;
-        var out28: haxe.io.BytesBuffer;
-        var b16: hl.Bytes;
-        var pos16: Int;
-        var out29: haxe.io.BytesBuffer;
-        var out31: haxe.io.BytesBuffer;
-        var b18: hl.Bytes;
-        var pos18: Int;
-        var out32: haxe.io.BytesBuffer;
-        var b19: hl.Bytes;
-        var pos19: Int;
-        var out33: haxe.io.BytesBuffer;
-        var bytesAlignBuffer9: hl.Bytes;
-        var bytesAlignBuffer10: hl.Bytes;
         super.serialize(__ctx);
         __ctx.addKnownRef(this.leftHand);
         __ctx.addKnownRef(this.rightHand);
@@ -3910,23 +3887,30 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var var35: Int = hands2.length + 1;
             if (var35 >= 0 && var35 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var35;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -4163,23 +4147,30 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(moveTargetReachedSignal2, null);
             var var417: Int = ofString2.length + 1;
             if (var417 >= 0 && var417 < 128) {
+                var out27: haxe.io.BytesBuffer;
                 out27 = __ctx.out;
                 if ((@:privateAccess out27.pos) == (@:privateAccess out27.size)) {
                     (@:privateAccess out27.__expand(0));
                 }
+                var b15: hl.Bytes;
                 b15 = (@:privateAccess out27.b);
+                var pos15: Int;
                 pos15 = (@:privateAccess out27.pos);
                 @:privateAccess out27.pos = pos15 + 1;
                 b15[pos15] = var417;
             } else {
+                var out28: haxe.io.BytesBuffer;
                 out28 = __ctx.out;
                 if ((@:privateAccess out28.pos) == (@:privateAccess out28.size)) {
                     (@:privateAccess out28.__expand(0));
                 }
+                var b16: hl.Bytes;
                 b16 = (@:privateAccess out28.b);
+                var pos16: Int;
                 pos16 = (@:privateAccess out28.pos);
                 @:privateAccess out28.pos = pos16 + 1;
                 b16[pos16] = 128;
+                var out29: haxe.io.BytesBuffer;
                 out29 = __ctx.out;
                 if ((@:privateAccess out29.size) < (@:privateAccess out29.pos) + 4) {
                     (@:privateAccess out29.__expand(0));
@@ -4204,23 +4195,30 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var fbits: Int = 0;
             var var462: Int = fbits + 1;
             if (fbits + 1 >= 0 && fbits + 1 < 128) {
+                var out31: haxe.io.BytesBuffer;
                 out31 = __ctx.out;
                 if ((@:privateAccess out31.pos) == (@:privateAccess out31.size)) {
                     (@:privateAccess out31.__expand(0));
                 }
+                var b18: hl.Bytes;
                 b18 = (@:privateAccess out31.b);
+                var pos18: Int;
                 pos18 = (@:privateAccess out31.pos);
                 @:privateAccess out31.pos = pos18 + 1;
                 b18[pos18] = var462;
             } else {
+                var out32: haxe.io.BytesBuffer;
                 out32 = __ctx.out;
                 if ((@:privateAccess out32.pos) == (@:privateAccess out32.size)) {
                     (@:privateAccess out32.__expand(0));
                 }
+                var b19: hl.Bytes;
                 b19 = (@:privateAccess out32.b);
+                var pos19: Int;
                 pos19 = (@:privateAccess out32.pos);
                 @:privateAccess out32.pos = pos19 + 1;
                 b19[pos19] = 128;
+                var out33: haxe.io.BytesBuffer;
                 out33 = __ctx.out;
                 if ((@:privateAccess out33.size) < (@:privateAccess out33.pos) + 4) {
                     (@:privateAccess out33.__expand(0));
@@ -4245,6 +4243,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if ((@:privateAccess out35.pos) & 3 == 0) {
                 (@:privateAccess out35.b).setF32((@:privateAccess out35.pos), vIdleTimeMultiplier);
             } else {
+                var bytesAlignBuffer9: hl.Bytes;
                 bytesAlignBuffer9 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer9.setF32(0, vIdleTimeMultiplier);
                 ((@:privateAccess out35.b)).blit((@:privateAccess out35.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -4258,6 +4257,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if ((@:privateAccess out36.pos) & 3 == 0) {
                 (@:privateAccess out36.b).setF32((@:privateAccess out36.pos), vOnLevelUpLockTimeMultiplier);
             } else {
+                var bytesAlignBuffer10: hl.Bytes;
                 bytesAlignBuffer10 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer10.setF32(0, vOnLevelUpLockTimeMultiplier);
                 ((@:privateAccess out36.b)).blit((@:privateAccess out36.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -4327,9 +4327,6 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var12: Array<en.mob.boss.giant.HandBase>;
-        var e0: en.mob.boss.giant.HandBase;
-        var var34: String;
         super.unserialize(__ctx);
         this.leftHand = (cast __ctx.getRef(en.mob.boss.giant.Hand, en.mob.boss.giant.Hand.__clid) : en.mob.boss.giant.Hand);
         this.rightHand = (cast __ctx.getRef(en.mob.boss.giant.Hand, en.mob.boss.giant.Hand.__clid) : en.mob.boss.giant.Hand);
@@ -4338,12 +4335,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var48 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var12: Array<en.mob.boss.giant.HandBase>;
         if (var48 == 0) {
             var12 = null;
         } else {
             var12 = ([] : Array<en.mob.boss.giant.HandBase>);
             var var59: Int = var48 - 1;
             for (var15 in 0...var59) {
+                var e0: en.mob.boss.giant.HandBase;
                 e0 = (cast __ctx.getRef(en.mob.boss.giant.HandBase, en.mob.boss.giant.HandBase.__clid) : en.mob.boss.giant.HandBase);
                 var12[var15] = e0;
             }
@@ -4401,6 +4400,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var169 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var34: String;
         if (var169 == 0) {
             var34 = null;
         } else {

@@ -145,13 +145,9 @@ class Window extends Process {
     }
 
     public function close(): Void {
-        var var9: Bool;
-        var var75: Int;
-        var var81: Int;
-        var var31: (Void -> Float);
-        var var33: ((Float) -> Void);
         var cd2: Cooldown = this.cd;
         var var39: Float = 99999.0 * this.cd.baseFps;
+        var var9: Bool;
         if (cd2.fastCheck.exists(750780416)) {
             var9 = true;
         } else {
@@ -159,12 +155,14 @@ class Window extends Process {
             var9 = false;
         }
         if (!var9) {
+            var var75: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                 var75 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
             } else {
                 var75 = hxd.Window.getInstance().get_width();
             }
             var var76: Float = var75;
+            var var81: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var81 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -173,12 +171,14 @@ class Window extends Process {
             new h2d.Interactive(var76, var81, this.win, null);
             var tw2: Tweenie = this.tw;
             var var30: (Void -> Dynamic) = () -> this.root.alpha;
+            var var31: (Void -> Float);
             if (var30 == null) {
                 var31 = null;
             } else {
                 var31 = () -> cast(var30(), Float);
             }
             var var32: ((Dynamic) -> Void) = (_setV) -> this.root.alpha = cast(_setV, Float);
+            var var33: ((Float) -> Void);
             var33 = var32;
             var _tween: Tween = Tweenie.inlineL357(tw2, var31, var33, null, 0.0, cast 300);
             _tween.end(this.destroy);

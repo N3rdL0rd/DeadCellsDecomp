@@ -3,16 +3,12 @@ package libs.misc;
 
 class Bresenham {
     public static function getFatLine(x0: Int, y0: Int, x1: Int, y1: Int, respectOrder: Null<Bool> = false): Array<{ var x: Int; var y: Int; }> {
-        var tmp: Int;
-        var deltay: Int;
-        var error: Int;
-        var var44: Int;
-        var var59: Int;
         var pts: Array<{ var x: Int; var y: Int; }> = ([] : Array<{ var x: Int; var y: Int; }>);
         var var31: Int = y1 - y0;
         var var11: Int = x1 - x0;
         var swapXY: Bool = (var31 < 0 ? -var31 : var31) > (var11 < 0 ? -var11 : var11);
         var swapped: Bool = false;
+        var tmp: Int;
         if (swapXY) {
             tmp = x0;
             x0 = y0;
@@ -33,6 +29,7 @@ class Bresenham {
         var deltax: Int = x1 - x0;
         var var33: Int = y1 - y0;
         var var19: Float = (y1 - y0 < 0 ? -var33 : var33);
+        var deltay: Int;
         if (var19 >= 0.0) {
             deltay = Std.int(var19);
         } else {
@@ -40,6 +37,7 @@ class Bresenham {
             deltay = (var19 == var35 ? var35 : var35 - 1);
         }
         var var38: Float = deltax / 2.0;
+        var error: Int;
         if (var38 >= 0.0) {
             error = Std.int(var38);
         } else {
@@ -52,6 +50,7 @@ class Bresenham {
             var var26: Int = x1 + 1;
             for (x in x0...var26) {
                 pts.push({ x: y, y: x });
+                var var44: Int;
                 var44 = error - deltay;
                 error = var44;
                 if (var44 < 0) {
@@ -67,6 +66,7 @@ class Bresenham {
             var var56: Int = x1 + 1;
             for (x in x0...var56) {
                 pts.push({ x: x, y: y });
+                var var59: Int;
                 var59 = error - deltay;
                 error = var59;
                 if (var59 < 0) {

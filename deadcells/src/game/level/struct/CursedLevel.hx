@@ -10,8 +10,6 @@ class CursedLevel extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var createNode4: RoomNode;
-        var createNode6: RoomNode;
         var entrance: String = this.getEntranceRoomKind();
         var createNode2: RoomNode = super.createNode(null, entrance, null, "entrance");
         var createNode3: RoomNode = super.createNode("CursedTreasure", null, 15, null);
@@ -27,10 +25,12 @@ class CursedLevel extends level.LevelStruct {
         var var49: Int = combatCount + 1;
         for (i in 0...var49) {
             if (i == shopIndex) {
+                var createNode4: RoomNode;
                 createNode4 = super.createNode("Teleport", null, null, null);
                 createNode4.set_parent(node);
                 node = createNode4;
             }
+            var createNode6: RoomNode;
             createNode6 = super.createNode((i == shopIndex ? "Shop" : "Combat"), null, 1, null);
             createNode6.set_parent(node);
             node = createNode6;

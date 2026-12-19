@@ -356,8 +356,6 @@ class BackShield extends en.Mob {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var var111: Null<Float>;
-        var cd3: tool.Cooldown;
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
             if (!this.cd._hasSetF(515899392, 0.2 * this.cd.baseFps, false)) {
@@ -367,6 +365,7 @@ class BackShield extends en.Mob {
             var loaderTmp1 = hxd.Res.get_loader();
             audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/weapon/weapon_shield_block.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.6 + Math.random() * 0.20000000000000007, null, null);
             if (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
+                var var111: Null<Float>;
                 var111 = 0.1;
                 if (var111 == null) {
                     var111 = 0.35;
@@ -381,6 +380,7 @@ class BackShield extends en.Mob {
                     super.onDelayedVolteCancel();
                     this.delayedVolte = null;
                 }
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 cd3._setF(2134900736, this.cd.baseFps, false);
                 super.lockAiS(0.3);
@@ -405,62 +405,38 @@ class BackShield extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var3: LevelMap;
-        var var47: LevelMap;
-        var cx2: Int;
-        var var49: Int;
-        var yr2: Float;
-        var var9: LevelMap;
-        var groundYr: Float;
         var var19: Bool;
-        var var72: LevelMap;
-        var var74: Int;
-        var var75: Int;
-        var var97: Float;
-        var minDist: Int;
-        var aTarget3: Entity;
-        var var101: Int;
-        var var115: Float;
-        var var119: Float;
-        var var122: Int;
-        var pf: Platform;
-        var var130: Float;
-        var d: Int;
-        var mvWalk: tool.mv.MobWalk;
-        var aTarget2: Entity;
-        var var160: Int;
-        var move2: tool.AutoMove;
-        var pf2: Platform;
-        var aTarget4: Entity;
-        var var41: Null<Int>;
-        var var185: Int;
-        var var201: Int;
-        var pf3: Platform;
-        var aTarget5: Entity;
-        var var213: Float;
-        var var223: Float;
-        var var237: Float;
         if (this._level != null) {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {
                 var3 = this._level.map;
             }
             if (var3 != null) {
+                var var47: LevelMap;
                 if (this._level == null) {
                     var47 = null;
                 } else {
                     var47 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var49: Int;
                 var49 = this.cy + 1;
+                var var72: LevelMap;
+                var var74: Int;
+                var var75: Int;
                 if (cx2 < 0 || cx2 >= var47.wid || var49 < 0 || var49 >= var47.hei || var47.collisions[cx2 + var49 * var47.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var9: LevelMap;
                     if (this._level == null) {
                         var9 = null;
                     } else {
                         var9 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var19 = true;
@@ -506,34 +482,47 @@ class BackShield extends en.Mob {
         } else {
             if (super.lookAtDelayed(this.aTarget)) {
                 if (super.get_pf() != this.aTarget.get_pf()) {
+                    var var97: Float;
                     var97 = this.cx - this.aTarget.cx;
                     if ((var97 < 0.0 ? -var97 : var97) <= 1.0) {
                         this.move.stop();
                     } else {
+                        var minDist: Int;
                         minDist = 3;
+                        var aTarget3: Entity;
                         aTarget3 = this.aTarget;
+                        var var101: Int;
                         if (aTarget3 == null) {
                             var101 = this.dir;
                         } else {
                             var101 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                         }
+                        var var115: Float;
                         if (super.get_pf() == null) {
                             var115 = 0.0;
                         } else {
+                            var var119: Float;
                             var119 = this.cx + this.xr;
+                            var var122: Int;
                             if (var101 == -1) {
                                 var122 = super.get_pf().left;
                             } else {
+                                var pf: Platform;
                                 pf = super.get_pf();
                                 var122 = pf.left + pf.wid - 1 + 1;
                             }
+                            var var130: Float;
                             var130 = var119 - var122;
                             var115 = (var130 < 0.0 ? -var130 : var130);
                         }
+                        var d: Int;
                         d = Std.int(var115);
                         if (d < minDist && !this.cd._hasSetF(2136997888, 1.2 * this.cd.baseFps, false) && !super.hasSkillCharging()) {
+                            var mvWalk: tool.mv.MobWalk;
                             mvWalk = super.get_mvWalk();
+                            var aTarget2: Entity;
                             aTarget2 = this.aTarget;
+                            var var160: Int;
                             if (aTarget2 == null) {
                                 var160 = this.dir;
                             } else {
@@ -542,34 +531,45 @@ class BackShield extends en.Mob {
                             mvWalk.hJump(-var160 * (minDist - d), 0.2, 0.8, false);
                         } else {
                             if (minDist < d) {
+                                var move2: tool.AutoMove;
                                 move2 = this.move;
+                                var pf2: Platform;
                                 pf2 = super.get_pf();
+                                var aTarget4: Entity;
                                 aTarget4 = this.aTarget;
+                                var var41: Null<Int>;
                                 var41 = minDist;
                                 if (var41 == null) {
                                     var41 = 0;
                                 }
+                                var var185: Int;
                                 if (aTarget4 == null) {
                                     var185 = this.dir;
                                 } else {
                                     var185 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                                 }
+                                var var201: Int;
                                 if (var185 == -1) {
                                     var201 = pf2.left + cast(var41, Int);
                                 } else {
                                     var201 = pf2.left + pf2.wid - 1 - cast(var41, Int);
                                 }
+                                var pf3: Platform;
                                 pf3 = super.get_pf();
                                 move2.goto(var201, pf3.walkY);
                             }
                         }
                     }
                 } else {
+                    var aTarget5: Entity;
                     aTarget5 = this.aTarget;
+                    var var213: Float;
                     if (aTarget5 == null) {
                         var213 = 99999.0;
                     } else {
+                        var var223: Float;
                         var223 = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
+                        var var237: Float;
                         var237 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget5.cy + aTarget5.yr - 0.020833333333333332 * aTarget5.hei);
                         var213 = var223 * var223 + var237 * var237;
                     }

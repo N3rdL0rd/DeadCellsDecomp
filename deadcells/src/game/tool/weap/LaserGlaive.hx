@@ -15,13 +15,11 @@ class LaserGlaive extends tool.Cooldown.Weapon {
     }
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
-        var cinfAnimSpd: Float;
-        var var12: Float;
-        var cinfAnimSpd2: Float;
-        var var51: Float;
         if (cinf.animId != null) {
             var play2: AnimManager = this.owner.spr.get_anim().play(cinf.animId, null, null);
+            var var12: Float;
             if (cinf.animSpd != null) {
+                var cinfAnimSpd: Float;
                 cinfAnimSpd = cast(cinf.animSpd, Float);
                 var12 = (cinfAnimSpd < 0.0 ? -cinfAnimSpd : cinfAnimSpd);
             } else {
@@ -32,7 +30,9 @@ class LaserGlaive extends tool.Cooldown.Weapon {
                 play2.stack[play2.stack.length - 1].speed = var36;
             }
             play2.play(cinf.animId + "_endNoGlaive", 1, true);
+            var var51: Float;
             if (cinf.animSpd != null) {
+                var cinfAnimSpd2: Float;
                 cinfAnimSpd2 = cast(cinf.animSpd, Float);
                 var51 = (cinfAnimSpd2 < 0.0 ? -cinfAnimSpd2 : cinfAnimSpd2);
             } else {
@@ -50,25 +50,6 @@ class LaserGlaive extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var77: Int;
-        var var85: Float;
-        var var87: Float;
-        var var91: Float;
-        var var93: Int;
-        var pf: Platform;
-        var var100: Float;
-        var spd: Null<Float>;
-        var var114: Float;
-        var var44: String;
-        var var39: Array<Float>;
-        var var130: Float;
-        var var139: Float;
-        var var144: Float;
-        var var157: Float;
-        var var170: Float;
-        var var188: Float;
-        var var204: Float;
-        var var212: Float;
         super.onExecute();
         if (this.item.hasAffix("ExtraAmmoFew")) {
             var curSkill: tool.Weapon.WeaponSkill = super.get_curSkill();
@@ -88,18 +69,25 @@ class LaserGlaive extends tool.Cooldown.Weapon {
             var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
             var var73: Float = ownerDir * propsBump;
             if (owner2.life > 0 && !owner2.destroyed) {
+                var var77: Int;
                 var77 = (var73 > 0.0 ? 1 : -1);
+                var var85: Float;
                 var85 = 0.5 + (owner2.dx + owner2.bdx + (var73 < 0.0 ? -var73 : var73)) * 5.0;
+                var var87: Float;
                 if (owner2.get_pf() == null) {
                     var87 = 0.0;
                 } else {
+                    var var91: Float;
                     var91 = owner2.cx + owner2.xr;
+                    var var93: Int;
                     if (var77 == -1) {
                         var93 = owner2.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = owner2.get_pf();
                         var93 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var100: Float;
                     var100 = var91 - var93;
                     var87 = (var100 < 0.0 ? -var100 : var100);
                 }
@@ -109,6 +97,7 @@ class LaserGlaive extends tool.Cooldown.Weapon {
             }
         }
         var props3: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = super.get_curSkillInf().props;
+        var spd: Null<Float>;
         if (props3.speed == null) {
             spd = 1.0;
         } else {
@@ -116,6 +105,7 @@ class LaserGlaive extends tool.Cooldown.Weapon {
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var power3: Dynamic = super.get_curSkillInf().power;
+        var var114: Float;
         if (power3 == null) {
             var114 = 0.0;
         } else {
@@ -130,6 +120,7 @@ class LaserGlaive extends tool.Cooldown.Weapon {
                         if (var36 != String) {
                             var114 = 0.0;
                         } else {
+                            var var44: String;
                             if (power3 == null) {
                                 var44 = null;
                             } else {
@@ -138,18 +129,24 @@ class LaserGlaive extends tool.Cooldown.Weapon {
                             var114 = cast(Std.parseInt("0x" + var44.substr(1, 999)), Int);
                         }
                     } else {
+                        var var39: Array<Float>;
                         var39 = power3;
                         if (var39.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var130: Float;
                                 var130 = var39[0];
+                                var var139: Float;
                                 if (null == null) {
                                     var139 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var144: Float;
                                     var144 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var144;
                                     var139 = 0.9 + ((Std.int(var144) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var157: Float;
                                 var157 = var130 * var139;
+                                var var170: Float;
                                 if (Type.typeof(var39[0]) == Type.ValueType.TInt) {
                                     var170 = Std.int((var157 > 0.0 ? var157 + 0.5 : (var157 < 0.0 ? var157 - 0.5 : 0.0)));
                                 } else {
@@ -164,10 +161,13 @@ class LaserGlaive extends tool.Cooldown.Weapon {
                                 var114 = (var39[0] + var39[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var188: Float;
                                     var188 = var39[0];
                                     var114 = var188 + Math.random() * (var39[1] - var188);
                                 } else {
+                                    var var204: Float;
                                     var204 = var39[0];
+                                    var var212: Float;
                                     var212 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var212;
                                     var114 = var204 + ((Std.int(var212) & 1073741823) : Int) % 10007 / 10007.0 * (var39[1] - var204);

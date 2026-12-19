@@ -384,11 +384,11 @@ class TitleScreen extends Pkg_ui_Process {
     }
 
     public function clearMenu(): Void {
-        var miT: Text;
         this.fControlLabel.set_visible(false);
         this.menuItemsWrapper.removeChildren();
         this.menuItemsWrapper.set_needReflow(true);
         for (mi in this.menuItems) {
+            var miT: Text;
             miT = mi.t;
             if (miT != null && miT.parent != null) {
                 miT.parent.removeChild(miT);
@@ -427,18 +427,6 @@ class TitleScreen extends Pkg_ui_Process {
     }
 
     public function playMenu(): Void {
-        var news2: NewsPanel;
-        var gameExistAndIsCustom: Bool;
-        var gameExistsOnTwitch: Bool;
-        var var68: String;
-        var var22: (Void -> Void);
-        var var78: String;
-        var close2: (((Void -> Void)) -> Void);
-        var var83: String;
-        var var105: String;
-        var var118: String;
-        var var131: String;
-        var var201: (Void -> Void);
         this.isMainMenu = false;
         this.clearMenu();
         if (this.user == null) {
@@ -447,6 +435,7 @@ class TitleScreen extends Pkg_ui_Process {
         if (this.leaderboard != null) {
             this.leaderboard.set_visible(this.user != null && this.user.itemMeta.hasPermanentItem("ScoringKey"));
             if (this.news != null) {
+                var news2: NewsPanel;
                 news2 = this.news;
                 news2.hidden = this.leaderboard.visible;
                 news2.updateVisible();
@@ -461,14 +450,18 @@ class TitleScreen extends Pkg_ui_Process {
         if (currentSaveValid) {
             var gameExists: Bool = tool.Save.gameExists();
             if (gameExists) {
+                var gameExistAndIsCustom: Bool;
                 gameExistAndIsCustom = gameExists && this.user != null && this.user.mainGameData != null && this.user.mainGameData.isCustom;
+                var gameExistsOnTwitch: Bool;
                 gameExistsOnTwitch = gameExists && this.user != null && this.user.mainGameData != null && this.user.mainGameData._twitchMode;
                 if (gameExistsOnTwitch) {
+                    var var68: String;
                     if (gameExistAndIsCustom) {
                         var68 = GetText.inlineL113(Lang.t, "Continuer (mode personnalisé - streaming)", null);
                     } else {
                         var68 = GetText.inlineL113(Lang.t, "Continuer (mode normal - streaming)", null);
                     }
+                    var var22: (Void -> Void);
                     var22 = function() {
         if (!Main.ME.isStreamConfigured()) {
             this.showOptions(OptionsSection.S_Stream);
@@ -476,6 +469,7 @@ class TitleScreen extends Pkg_ui_Process {
             this.close(() -> Main.ME.launchGame(LaunchMode.LoadSave, false, 0.8));
         }
     };
+                    var var78: String;
                     if (!Main.ME.isStreamConfigured()) {
                         var78 = GetText.inlineL113(Lang.t, "Vous devez configurer un compte de streaming pour pouvoir jouer à ce mode.", null);
                     } else {
@@ -484,7 +478,9 @@ class TitleScreen extends Pkg_ui_Process {
                     this.addMenu(var68, var22, var78, null);
                 } else {
                     if (!gameExistsOnTwitch) {
+                        var close2: (((Void -> Void)) -> Void);
                         close2 = this.close;
+                        var var83: String;
                         if (gameExistAndIsCustom) {
                             var83 = GetText.inlineL113(Lang.t, "Continuer (mode personnalisé)", null);
                         } else {
@@ -506,6 +502,7 @@ class TitleScreen extends Pkg_ui_Process {
         }
         return;
     };
+            var var105: String;
             if (gameExists) {
                 var105 = GetText.inlineL113(Lang.t, "(La progression auprès du Collecteur et les Runes seront conservés)", null);
             } else {
@@ -519,12 +516,14 @@ class TitleScreen extends Pkg_ui_Process {
     
         };
             var var117: String = GetText.inlineL113(Lang.t, "Mode personnalisé", null);
+            var var118: String;
             if (customIsEnabled) {
                 var118 = null;
             } else {
                 var118 = GetText.inlineL113(Lang.t, "À débloquer dans le mode normal", null);
             }
             this.addMenu(var117, var112, var118, customIsEnabled);
+            var var131: String;
             if (this.isStreamEnable) {
                 var131 = GetText.inlineL113(Lang.t, "Streaming : Activé", null);
             } else {
@@ -560,6 +559,7 @@ class TitleScreen extends Pkg_ui_Process {
             this.menuItemsWrapper.addSpacing(Std.int(this.get_pixelScale() * 9.0));
         }
         var var200: String = GetText.inlineL113(Lang.t, "UPDATE_POPUP_SHOW", null);
+        var var201: (Void -> Void);
         if ((() -> new UpdatePopUp(null, null)) == null) {
             var201 = null;
         } else {
@@ -741,10 +741,6 @@ class TitleScreen extends Pkg_ui_Process {
     }
 
     public function select(id: Int, instant: Bool = true): Void {
-        var textWidth: Int;
-        var var84: Int;
-        var miInter: h2d.Interactive;
-        var var30: Int;
         if (this.menuItems.length == 0) {
             return;
         }
@@ -772,9 +768,13 @@ class TitleScreen extends Pkg_ui_Process {
         }
         for (mi in this.menuItems) {
             mi.t.onResize();
+            var textWidth: Int;
             textWidth = mi.t.get_textWidth();
+            var var84: Int;
             var84 = Std.int(this.get_pixelScale() * 200.0);
+            var miInter: h2d.Interactive;
             miInter = mi.inter;
+            var var30: Int;
             if (var84 < textWidth) {
                 var30 = textWidth;
             } else {
@@ -804,44 +804,19 @@ class TitleScreen extends Pkg_ui_Process {
     }
 
     public function close(cb: (Void -> Void)): Void {
-        var var10: (Void -> Float);
-        var var12: ((Float) -> Void);
-        var var73: (Void -> Float);
-        var var75: ((Float) -> Void);
-        var var90: (Void -> Float);
-        var var92: ((Float) -> Void);
-        var var25: HSprite;
-        var var34: h2d.col.IPoint;
-        var var187: (Void -> Float);
-        var var189: ((Float) -> Void);
-        var var199: (Void -> Float);
-        var var201: ((Float) -> Void);
-        var var210: (Void -> Float);
-        var var212: ((Float) -> Void);
-        var var221: (Void -> Float);
-        var var223: ((Float) -> Void);
-        var var232: (Void -> Float);
-        var var234: ((Float) -> Void);
-        var tw10: Tweenie;
-        var var246: (Void -> Dynamic);
-        var var247: (Void -> Float);
-        var var248: ((Dynamic) -> Void);
-        var var249: ((Float) -> Void);
-        var var261: (Void -> Float);
-        var var263: ((Float) -> Void);
-        var var272: (Void -> Float);
-        var var274: ((Float) -> Void);
         this.done = true;
         var scale: Float = this.sizeFactorX;
         var d: Int = 2000;
         var tw2: Tweenie = this.tw;
         var var9: (Void -> Dynamic) = () -> this.sizeFactorX;
+        var var10: (Void -> Float);
         if (var9 == null) {
             var10 = null;
         } else {
             var10 = () -> cast(var9(), Float);
         }
         var var11: ((Dynamic) -> Void) = (_setV) -> this.sizeFactorX = cast(_setV, Float);
+        var var12: ((Float) -> Void);
         var12 = var11;
         var _tween: Tween = tw2.create_(var10, var12, scale, scale * 1.1, TType.TEaseOut, (d : Float));
         _tween.update(function() {
@@ -960,6 +935,7 @@ class TitleScreen extends Pkg_ui_Process {
         var wrapperX: Float = this.wrapper.x;
         var var71: Float = this.get_pixelScale() * 45.0;
         var var72: (Void -> Dynamic) = () -> this.wrapper.x;
+        var var73: (Void -> Float);
         if (var72 == null) {
             var73 = null;
         } else {
@@ -970,12 +946,14 @@ class TitleScreen extends Pkg_ui_Process {
         arg0Wrapper.posChanged = true;
         arg0Wrapper.x = cast(_setV, Float);
     };
+        var var75: ((Float) -> Void);
         var75 = var74;
         _tween = tw3.create_(var73, var75, null, wrapperX - Std.int(var71), TType.TEaseOut, (d : Float));
         var tw4: Tweenie = this.tw;
         var wrapperY: Float = this.wrapper.y;
         var var88: Float = this.get_pixelScale() * 25.0;
         var var89: (Void -> Dynamic) = () -> this.wrapper.y;
+        var var90: (Void -> Float);
         if (var89 == null) {
             var90 = null;
         } else {
@@ -986,14 +964,17 @@ class TitleScreen extends Pkg_ui_Process {
         arg0Wrapper.posChanged = true;
         arg0Wrapper.y = cast(_setV, Float);
     };
+        var var92: ((Float) -> Void);
         var92 = var91;
         _tween = tw4.create_(var90, var92, null, wrapperY - Std.int(var88), TType.TEaseOut, (d : Float));
         d = 600;
+        var var25: HSprite;
         if (this.titleScreenBg != null) {
             var25 = this.titleScreenBg.bg;
         } else {
             var25 = null;
         }
+        var var34: h2d.col.IPoint;
         if (!var25.destroyed && var25.lib != null && var25.groupName != null && var25.frameData != null) {
             var frameData4: FrameData = var25.frameData;
             var25.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -1041,23 +1022,27 @@ class TitleScreen extends Pkg_ui_Process {
         mask.blendMode = h2d.BlendMode.Add;
         var tw5: Tweenie = this.tw;
         var var186: (Void -> Dynamic) = () -> mask.alpha;
+        var var187: (Void -> Float);
         if (var186 == null) {
             var187 = null;
         } else {
             var187 = () -> cast(var186(), Float);
         }
         var var188: ((Dynamic) -> Void) = (_setV) -> mask.alpha = cast(_setV, Float);
+        var var189: ((Float) -> Void);
         var189 = var188;
         _tween = Tweenie.inlineL357(tw5, var187, var189, 0.7, 0.0, (d : Float));
         d = 600;
         var tw6: Tweenie = this.tw;
         var var198: (Void -> Dynamic) = () -> this.logo.alpha;
+        var var199: (Void -> Float);
         if (var198 == null) {
             var199 = null;
         } else {
             var199 = () -> cast(var198(), Float);
         }
         var var200: ((Dynamic) -> Void) = (_setV) -> this.logo.alpha = cast(_setV, Float);
+        var var201: ((Float) -> Void);
         var201 = var200;
         _tween = Tweenie.inlineL357(tw6, var199, var201, null, 0.0, (d : Float));
         if (this.news != null) {
@@ -1069,6 +1054,7 @@ class TitleScreen extends Pkg_ui_Process {
         }
         return arg0News.root.alpha;
     };
+            var var210: (Void -> Float);
             if (var209 == null) {
                 var210 = null;
             } else {
@@ -1080,40 +1066,50 @@ class TitleScreen extends Pkg_ui_Process {
             arg0News.root.alpha = cast(_setV, Float);
         }
     };
+            var var212: ((Float) -> Void);
             var212 = var211;
             _tween = Tweenie.inlineL357(tw7, var210, var212, null, 0.0, (d : Float));
         }
         if (this.updateBtn != null) {
             var tw8: Tweenie = this.tw;
             var var220: (Void -> Dynamic) = () -> this.updateBtn.alpha;
+            var var221: (Void -> Float);
             if (var220 == null) {
                 var221 = null;
             } else {
                 var221 = () -> cast(var220(), Float);
             }
             var var222: ((Dynamic) -> Void) = (_setV) -> this.updateBtn.alpha = cast(_setV, Float);
+            var var223: ((Float) -> Void);
             var223 = var222;
             _tween = Tweenie.inlineL357(tw8, var221, var223, null, 0.0, (d : Float));
         }
         var tw9: Tweenie = this.tw;
         var var231: (Void -> Dynamic) = () -> this.selection.alpha;
+        var var232: (Void -> Float);
         if (var231 == null) {
             var232 = null;
         } else {
             var232 = () -> cast(var231(), Float);
         }
         var var233: ((Dynamic) -> Void) = (_setV) -> this.selection.alpha = cast(_setV, Float);
+        var var234: ((Float) -> Void);
         var234 = var233;
         _tween = Tweenie.inlineL357(tw9, var232, var234, null, 0.0, d * 0.5);
         for (e in this.menuItems) {
+            var tw10: Tweenie;
             tw10 = this.tw;
+            var var246: (Void -> Dynamic);
             var246 = () -> e.t.alpha;
+            var var247: (Void -> Float);
             if (var246 == null) {
                 var247 = null;
             } else {
                 var247 = () -> cast(var246(), Float);
             }
+            var var248: ((Dynamic) -> Void);
             var248 = (_setV) -> e.t.alpha = cast(_setV, Float);
+            var var249: ((Float) -> Void);
             var249 = var248;
             _tween = Tweenie.inlineL357(tw10, var247, var249, null, 0.0, (d : Float));
         }
@@ -1122,22 +1118,26 @@ class TitleScreen extends Pkg_ui_Process {
         }
         var tw11: Tweenie = this.tw;
         var var260: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
+        var var261: (Void -> Float);
         if (var260 == null) {
             var261 = null;
         } else {
             var261 = () -> cast(var260(), Float);
         }
         var var262: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
+        var var263: ((Float) -> Void);
         var263 = var262;
         _tween = Tweenie.inlineL357(tw11, var261, var263, null, 0.0, (d : Float));
         var tw12: Tweenie = this.tw;
         var var271: (Void -> Dynamic) = () -> this.help.alpha;
+        var var272: (Void -> Float);
         if (var271 == null) {
             var272 = null;
         } else {
             var272 = () -> cast(var271(), Float);
         }
         var var273: ((Dynamic) -> Void) = (_setV) -> this.help.alpha = cast(_setV, Float);
+        var var274: ((Float) -> Void);
         var274 = var273;
         _tween = Tweenie.inlineL357(tw12, var272, var274, null, 0.0, (d : Float));
         this.delayer.addS("end", cb, 0.3);
@@ -1149,36 +1149,13 @@ class TitleScreen extends Pkg_ui_Process {
     }
 
     public override function onResize(): Void {
-        var var13: HSprite;
-        var var57: HSprite;
-        var var15: HSprite;
-        var var25: h2d.col.IPoint;
-        var var135: Int;
-        var var142: HSprite;
-        var var161: h2d.col.IPoint;
-        var var235: Int;
-        var var244: HSprite;
-        var var263: h2d.col.IPoint;
-        var var333: Float;
-        var var341: Int;
-        var var351: HSprite;
-        var var371: h2d.col.IPoint;
-        var var447: Int;
-        var var457: HSprite;
-        var var477: h2d.col.IPoint;
-        var var550: Float;
-        var var584: Int;
-        var var606: Int;
-        var var704: h2d.col.IPoint;
-        var var790: Int;
-        var var804: Int;
-        var var836: Int;
         super.onResize();
         var v02: Null<Float> = (cast Data.gui.byId.get("ts_panValue") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + "ts_panValue";
         }
         this.pan = cast(v02, Float);
+        var var13: HSprite;
         if (this.titleScreenBg != null) {
             var13 = this.titleScreenBg.bg;
         } else {
@@ -1187,16 +1164,19 @@ class TitleScreen extends Pkg_ui_Process {
         if (var13 == null) {
             return;
         }
+        var var57: HSprite;
         if (this.titleScreenBg != null) {
             var57 = this.titleScreenBg.front;
         } else {
             var57 = null;
         }
+        var var15: HSprite;
         if (this.titleScreenBg != null) {
             var15 = this.titleScreenBg.bg;
         } else {
             var15 = null;
         }
+        var var25: h2d.col.IPoint;
         if (!var15.destroyed && var15.lib != null && var15.groupName != null && var15.frameData != null) {
             var frameData2: FrameData = var15.frameData;
             var15.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -1234,17 +1214,20 @@ class TitleScreen extends Pkg_ui_Process {
         var57.posChanged = true;
         var57.y = var15.rawTile.height;
         var wrapper2: h2d.Object<Dynamic> = this.wrapper;
+        var var135: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var135 = Process.CUSTOM_STAGE_WIDTH;
         } else {
             var135 = hxd.Window.getInstance().get_width();
         }
         var var139: Int = var135 + Std.int(this.get_pixelScale() * this.pan);
+        var var142: HSprite;
         if (this.titleScreenBg != null) {
             var142 = this.titleScreenBg.bg;
         } else {
             var142 = null;
         }
+        var var161: h2d.col.IPoint;
         if (!var142.destroyed && var142.lib != null && var142.groupName != null && var142.frameData != null) {
             var frameData3: FrameData = var142.frameData;
             var142.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -1280,17 +1263,20 @@ class TitleScreen extends Pkg_ui_Process {
         var142.rawTile.dx = var161.x;
         var142.rawTile.dy = var161.y;
         var var230: Float = var139 / var142.rawTile.width;
+        var var235: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var235 = Process.CUSTOM_STAGE_HEIGHT;
         } else {
             var235 = hxd.Window.getInstance().get_height();
         }
         var var241: Int = var235 + Std.int(this.get_pixelScale() * this.pan);
+        var var244: HSprite;
         if (this.titleScreenBg != null) {
             var244 = this.titleScreenBg.bg;
         } else {
             var244 = null;
         }
+        var var263: h2d.col.IPoint;
         if (!var244.destroyed && var244.lib != null && var244.groupName != null && var244.frameData != null) {
             var frameData4: FrameData = var244.frameData;
             var244.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -1327,6 +1313,7 @@ class TitleScreen extends Pkg_ui_Process {
         var244.rawTile.dy = var263.y;
         var var331: Float = var241 / var244.rawTile.height;
         wrapper2.posChanged = true;
+        var var333: Float;
         if (var331 < var230) {
             var333 = var230;
         } else {
@@ -1334,17 +1321,20 @@ class TitleScreen extends Pkg_ui_Process {
         }
         wrapper2.scaleX = var333 * this.sizeFactorX;
         var wrapper3: h2d.Object<Dynamic> = this.wrapper;
+        var var341: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var341 = Process.CUSTOM_STAGE_WIDTH;
         } else {
             var341 = hxd.Window.getInstance().get_width();
         }
         var var348: Int = var341 + Std.int(this.get_pixelScale() * this.pan);
+        var var351: HSprite;
         if (this.titleScreenBg != null) {
             var351 = this.titleScreenBg.bg;
         } else {
             var351 = null;
         }
+        var var371: h2d.col.IPoint;
         if (!var351.destroyed && var351.lib != null && var351.groupName != null && var351.frameData != null) {
             var frameData5: FrameData = var351.frameData;
             var351.rawTile.setPosition(frameData5.x, frameData5.y);
@@ -1380,17 +1370,20 @@ class TitleScreen extends Pkg_ui_Process {
         var351.rawTile.dx = var371.x;
         var351.rawTile.dy = var371.y;
         var var442: Float = var348 / var351.rawTile.width;
+        var var447: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var447 = Process.CUSTOM_STAGE_HEIGHT;
         } else {
             var447 = hxd.Window.getInstance().get_height();
         }
         var var454: Int = var447 + Std.int(this.get_pixelScale() * this.pan);
+        var var457: HSprite;
         if (this.titleScreenBg != null) {
             var457 = this.titleScreenBg.bg;
         } else {
             var457 = null;
         }
+        var var477: h2d.col.IPoint;
         if (!var457.destroyed && var457.lib != null && var457.groupName != null && var457.frameData != null) {
             var frameData6: FrameData = var457.frameData;
             var457.rawTile.setPosition(frameData6.x, frameData6.y);
@@ -1427,6 +1420,7 @@ class TitleScreen extends Pkg_ui_Process {
         var457.rawTile.dy = var477.y;
         var var548: Float = var454 / var457.rawTile.height;
         wrapper3.posChanged = true;
+        var var550: Float;
         if (var548 < var442) {
             var550 = var442;
         } else {
@@ -1458,6 +1452,7 @@ class TitleScreen extends Pkg_ui_Process {
         if (v03 == null) {
             throw "Castle - GUI : there is no float value for " + "ts_offsetMenuX";
         }
+        var var584: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var584 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -1470,6 +1465,7 @@ class TitleScreen extends Pkg_ui_Process {
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + "ts_offsetMenuY";
         }
+        var var606: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var606 = Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -1505,6 +1501,7 @@ class TitleScreen extends Pkg_ui_Process {
         this.select(this.curMenu);
         var help2: Text = this.help;
         var logo3: HSprite = this.logo;
+        var var704: h2d.col.IPoint;
         if (!logo3.destroyed && logo3.lib != null && logo3.groupName != null && logo3.frameData != null) {
             var frameData7: FrameData = logo3.frameData;
             logo3.rawTile.setPosition(frameData7.x, frameData7.y);
@@ -1543,6 +1540,7 @@ class TitleScreen extends Pkg_ui_Process {
         help2.onResize();
         this.help.onResize();
         var padWarning3: Text = this.padWarning;
+        var var790: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var790 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -1554,6 +1552,7 @@ class TitleScreen extends Pkg_ui_Process {
         padWarning3.x = var795;
         this.padWarning.onResize();
         var padWarning4: Text = this.padWarning;
+        var var804: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var804 = Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -1569,6 +1568,7 @@ class TitleScreen extends Pkg_ui_Process {
             build2.posChanged = true;
             build2.x = var828;
             var build3: Text = this.build;
+            var var836: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var836 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -1588,117 +1588,29 @@ class TitleScreen extends Pkg_ui_Process {
     }
 
     public override function update(): Void {
-        var controller2: tool.Controller.ControllerAccess;
-        var parent2: tool.Controller;
-        var var99: Int;
-        var var107: Bool;
-        var var111: Int;
-        var var19: Bool;
-        var var123: Int;
-        var var21: Bool;
-        var var133: Bool;
-        var var153: Bool;
-        var var158: Bool;
-        var controller6: tool.Controller.ControllerAccess;
-        var parent3: tool.Controller;
-        var var200: Int;
-        var var210: Bool;
-        var var214: Int;
-        var var224: Bool;
-        var var228: Int;
-        var var24: Bool;
-        var var238: Bool;
-        var var294: CdInst;
-        var var343: CdInst;
-        var controller7: tool.Controller.ControllerAccess;
-        var parent4: tool.Controller;
-        var var403: Int;
-        var var413: Bool;
-        var var417: Int;
-        var var427: Bool;
-        var var431: Int;
-        var var35: Bool;
-        var var441: Bool;
-        var var461: Bool;
-        var var468: Bool;
-        var controller8: tool.Controller.ControllerAccess;
-        var parent5: tool.Controller;
-        var var510: Int;
-        var var520: Bool;
-        var var524: Int;
-        var var534: Bool;
-        var var538: Int;
-        var var36: Bool;
-        var var548: Bool;
-        var var613: CdInst;
-        var var663: CdInst;
-        var var720: Int;
-        var var730: Bool;
-        var var734: Int;
-        var var744: Bool;
-        var var748: Int;
-        var var37: Bool;
-        var var758: Bool;
-        var var778: Bool;
-        var parent7: tool.Controller;
-        var var820: Int;
-        var var830: Bool;
-        var var834: Int;
-        var var843: Bool;
-        var var847: Int;
-        var var40: Bool;
-        var var857: Bool;
-        var var877: Bool;
-        var var923: Int;
-        var var933: Bool;
-        var var937: Int;
-        var var947: Bool;
-        var var951: Int;
-        var var41: Bool;
-        var var961: Bool;
-        var var981: Bool;
-        var parent9: tool.Controller;
-        var var1023: Int;
-        var var1033: Bool;
-        var var1037: Int;
-        var var1046: Bool;
-        var var1050: Int;
-        var var44: Bool;
-        var var1060: Bool;
-        var var1080: Bool;
-        var var1083: Bool;
-        var cdList2: Array<CdInst>;
-        var k2: Int;
-        var var1141: Int;
-        var var1151: Bool;
-        var var1155: Int;
-        var var1165: Bool;
-        var var1169: Int;
-        var var47: Bool;
-        var var1179: Bool;
-        var news2: NewsPanel;
-        var parent11: tool.Controller;
-        var var1236: Int;
-        var var1246: Bool;
-        var var1250: Int;
-        var var1259: Bool;
-        var var1263: Int;
-        var var63: Bool;
-        var var1273: Bool;
         super.update();
+        var var158: Bool;
         if (!this.newsSelected) {
             if (this.curMenu < this.menuItems.length - 1) {
+                var controller2: tool.Controller.ControllerAccess;
                 controller2 = this.controller;
+                var var153: Bool;
                 if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
+                    var parent2: tool.Controller;
                     parent2 = controller2.parent;
+                    var var133: Bool;
                     if (!parent2.padIsDown(parent2.get_bindings().padA[12]) && !parent2.padIsDown(parent2.get_bindings().padB[12]) && !parent2.padIsDown(parent2.get_bindings().padC[12])) {
+                        var var99: Int;
                         var99 = parent2.get_bindings().primary[12];
+                        var var107: Bool;
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var99 >= 0) {
                             var107 = hxd.Key.isDown(var99);
                         } else {
                             var107 = false;
                         }
+                        var var19: Bool;
                         if (!var107) {
+                            var var111: Int;
                             var111 = parent2.get_bindings().secondary[12];
                             if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var111 >= 0) {
                                 var19 = hxd.Key.isDown(var111);
@@ -1709,7 +1621,9 @@ class TitleScreen extends Pkg_ui_Process {
                             var19 = true;
                         }
                         if (!var19) {
+                            var var123: Int;
                             var123 = parent2.get_bindings().third[12];
+                            var var21: Bool;
                             if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var123 >= 0) {
                                 var21 = hxd.Key.isDown(var123);
                             } else {
@@ -1728,17 +1642,24 @@ class TitleScreen extends Pkg_ui_Process {
                 }
                 var158 = var153 && !this.cd.fastCheck.exists(54525952);
             } else {
+                var controller6: tool.Controller.ControllerAccess;
                 controller6 = this.controller;
                 if (!controller6.manualLock && !controller6.parent.isLocked && (controller6.parent.exclusiveId == null || controller6.parent.exclusiveId == controller6.id) && !(Sys.time() < controller6.parent.suspendTimer)) {
+                    var parent3: tool.Controller;
                     parent3 = controller6.parent;
+                    var var238: Bool;
                     if (!parent3.padIsPressed(parent3.get_bindings().padA[12]) && !parent3.padIsPressed(parent3.get_bindings().padB[12]) && !parent3.padIsPressed(parent3.get_bindings().padC[12])) {
+                        var var200: Int;
                         var200 = parent3.get_bindings().primary[12];
+                        var var210: Bool;
                         if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var200 >= 0) {
                             var210 = hxd.Key.isPressed(var200);
                         } else {
                             var210 = false;
                         }
+                        var var224: Bool;
                         if (!var210) {
+                            var var214: Int;
                             var214 = parent3.get_bindings().secondary[12];
                             if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var214 >= 0) {
                                 var224 = hxd.Key.isPressed(var214);
@@ -1749,7 +1670,9 @@ class TitleScreen extends Pkg_ui_Process {
                             var224 = true;
                         }
                         if (!var224) {
+                            var var228: Int;
                             var228 = parent3.get_bindings().third[12];
+                            var var24: Bool;
                             if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var228 >= 0) {
                                 var24 = hxd.Key.isPressed(var228);
                             } else {
@@ -1796,6 +1719,7 @@ class TitleScreen extends Pkg_ui_Process {
                     if (var274 <= 0.0) {
                         (null : () -> Dynamic)();
                     } else {
+                        var var294: CdInst;
                         var294 = cd2._getCdObject(54525952);
                         if (var294 == null) {
                             throw 'cannot bind onComplete(${54525952}): cooldown ${54525952} isn\'t running';
@@ -1828,6 +1752,7 @@ class TitleScreen extends Pkg_ui_Process {
                     if (var319 <= 0.0) {
                         (null : () -> Dynamic)();
                     } else {
+                        var var343: CdInst;
                         var343 = cd3._getCdObject(218103808);
                         if (var343 == null) {
                             throw 'cannot bind onComplete(${218103808}): cooldown ${218103808} isn\'t running';
@@ -1837,19 +1762,28 @@ class TitleScreen extends Pkg_ui_Process {
                 }
             }
         }
+        var var468: Bool;
         if (!this.newsSelected) {
             if (this.curMenu > 0) {
+                var controller7: tool.Controller.ControllerAccess;
                 controller7 = this.controller;
+                var var461: Bool;
                 if (!controller7.manualLock && !controller7.parent.isLocked && (controller7.parent.exclusiveId == null || controller7.parent.exclusiveId == controller7.id) && !(Sys.time() < controller7.parent.suspendTimer)) {
+                    var parent4: tool.Controller;
                     parent4 = controller7.parent;
+                    var var441: Bool;
                     if (!parent4.padIsDown(parent4.get_bindings().padA[10]) && !parent4.padIsDown(parent4.get_bindings().padB[10]) && !parent4.padIsDown(parent4.get_bindings().padC[10])) {
+                        var var403: Int;
                         var403 = parent4.get_bindings().primary[10];
+                        var var413: Bool;
                         if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var403 >= 0) {
                             var413 = hxd.Key.isDown(var403);
                         } else {
                             var413 = false;
                         }
+                        var var427: Bool;
                         if (!var413) {
+                            var var417: Int;
                             var417 = parent4.get_bindings().secondary[10];
                             if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var417 >= 0) {
                                 var427 = hxd.Key.isDown(var417);
@@ -1860,7 +1794,9 @@ class TitleScreen extends Pkg_ui_Process {
                             var427 = true;
                         }
                         if (!var427) {
+                            var var431: Int;
                             var431 = parent4.get_bindings().third[10];
+                            var var35: Bool;
                             if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var431 >= 0) {
                                 var35 = hxd.Key.isDown(var431);
                             } else {
@@ -1879,17 +1815,24 @@ class TitleScreen extends Pkg_ui_Process {
                 }
                 var468 = var461 && !this.cd.fastCheck.exists(54525952);
             } else {
+                var controller8: tool.Controller.ControllerAccess;
                 controller8 = this.controller;
                 if (!controller8.manualLock && !controller8.parent.isLocked && (controller8.parent.exclusiveId == null || controller8.parent.exclusiveId == controller8.id) && !(Sys.time() < controller8.parent.suspendTimer)) {
+                    var parent5: tool.Controller;
                     parent5 = controller8.parent;
+                    var var548: Bool;
                     if (!parent5.padIsPressed(parent5.get_bindings().padA[10]) && !parent5.padIsPressed(parent5.get_bindings().padB[10]) && !parent5.padIsPressed(parent5.get_bindings().padC[10])) {
+                        var var510: Int;
                         var510 = parent5.get_bindings().primary[10];
+                        var var520: Bool;
                         if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var510 >= 0) {
                             var520 = hxd.Key.isPressed(var510);
                         } else {
                             var520 = false;
                         }
+                        var var534: Bool;
                         if (!var520) {
+                            var var524: Int;
                             var524 = parent5.get_bindings().secondary[10];
                             if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var524 >= 0) {
                                 var534 = hxd.Key.isPressed(var524);
@@ -1900,7 +1843,9 @@ class TitleScreen extends Pkg_ui_Process {
                             var534 = true;
                         }
                         if (!var534) {
+                            var var538: Int;
                             var538 = parent5.get_bindings().third[10];
+                            var var36: Bool;
                             if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var538 >= 0) {
                                 var36 = hxd.Key.isPressed(var538);
                             } else {
@@ -1947,6 +1892,7 @@ class TitleScreen extends Pkg_ui_Process {
                     if (var589 <= 0.0) {
                         (null : () -> Dynamic)();
                     } else {
+                        var var613: CdInst;
                         var613 = cd4._getCdObject(54525952);
                         if (var613 == null) {
                             throw 'cannot bind onComplete(${54525952}): cooldown ${54525952} isn\'t running';
@@ -1979,6 +1925,7 @@ class TitleScreen extends Pkg_ui_Process {
                     if (var639 <= 0.0) {
                         (null : () -> Dynamic)();
                     } else {
+                        var var663: CdInst;
                         var663 = cd5._getCdObject(218103808);
                         if (var663 == null) {
                             throw 'cannot bind onComplete(${218103808}): cooldown ${218103808} isn\'t running';
@@ -1989,16 +1936,22 @@ class TitleScreen extends Pkg_ui_Process {
             }
         }
         var controller9: tool.Controller.ControllerAccess = this.controller;
+        var var778: Bool;
         if (!controller9.manualLock && !controller9.parent.isLocked && (controller9.parent.exclusiveId == null || controller9.parent.exclusiveId == controller9.id) && !(Sys.time() < controller9.parent.suspendTimer)) {
             var parent6: tool.Controller = controller9.parent;
+            var var758: Bool;
             if (!parent6.padIsPressed(parent6.get_bindings().padA[11]) && !parent6.padIsPressed(parent6.get_bindings().padB[11]) && !parent6.padIsPressed(parent6.get_bindings().padC[11])) {
+                var var720: Int;
                 var720 = parent6.get_bindings().primary[11];
+                var var730: Bool;
                 if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var720 >= 0) {
                     var730 = hxd.Key.isPressed(var720);
                 } else {
                     var730 = false;
                 }
+                var var744: Bool;
                 if (!var730) {
+                    var var734: Int;
                     var734 = parent6.get_bindings().secondary[11];
                     if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var734 >= 0) {
                         var744 = hxd.Key.isPressed(var734);
@@ -2009,7 +1962,9 @@ class TitleScreen extends Pkg_ui_Process {
                     var744 = true;
                 }
                 if (!var744) {
+                    var var748: Int;
                     var748 = parent6.get_bindings().third[11];
+                    var var37: Bool;
                     if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var748 >= 0) {
                         var37 = hxd.Key.isPressed(var748);
                     } else {
@@ -2026,18 +1981,25 @@ class TitleScreen extends Pkg_ui_Process {
         } else {
             var778 = false;
         }
+        var var877: Bool;
         if (!var778) {
             var controller3: tool.Controller.ControllerAccess = this.controller;
             if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
+                var parent7: tool.Controller;
                 parent7 = controller3.parent;
+                var var857: Bool;
                 if (!parent7.padIsPressed(parent7.get_bindings().padA[13]) && !parent7.padIsPressed(parent7.get_bindings().padB[13]) && !parent7.padIsPressed(parent7.get_bindings().padC[13])) {
+                    var var820: Int;
                     var820 = parent7.get_bindings().primary[13];
+                    var var830: Bool;
                     if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var820 >= 0) {
                         var830 = hxd.Key.isPressed(var820);
                     } else {
                         var830 = false;
                     }
+                    var var843: Bool;
                     if (!var830) {
+                        var var834: Int;
                         var834 = parent7.get_bindings().secondary[13];
                         if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var834 >= 0) {
                             var843 = hxd.Key.isPressed(var834);
@@ -2048,7 +2010,9 @@ class TitleScreen extends Pkg_ui_Process {
                         var843 = true;
                     }
                     if (!var843) {
+                        var var847: Int;
                         var847 = parent7.get_bindings().third[13];
+                        var var40: Bool;
                         if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var847 >= 0) {
                             var40 = hxd.Key.isPressed(var847);
                         } else {
@@ -2072,16 +2036,22 @@ class TitleScreen extends Pkg_ui_Process {
             this.selectNews(!this.newsSelected);
         }
         var controller10: tool.Controller.ControllerAccess = this.controller;
+        var var981: Bool;
         if (!controller10.manualLock && !controller10.parent.isLocked && (controller10.parent.exclusiveId == null || controller10.parent.exclusiveId == controller10.id) && !(Sys.time() < controller10.parent.suspendTimer)) {
             var parent8: tool.Controller = controller10.parent;
+            var var961: Bool;
             if (!parent8.padIsDown(parent8.get_bindings().padA[12]) && !parent8.padIsDown(parent8.get_bindings().padB[12]) && !parent8.padIsDown(parent8.get_bindings().padC[12])) {
+                var var923: Int;
                 var923 = parent8.get_bindings().primary[12];
+                var var933: Bool;
                 if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var923 >= 0) {
                     var933 = hxd.Key.isDown(var923);
                 } else {
                     var933 = false;
                 }
+                var var947: Bool;
                 if (!var933) {
+                    var var937: Int;
                     var937 = parent8.get_bindings().secondary[12];
                     if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var937 >= 0) {
                         var947 = hxd.Key.isDown(var937);
@@ -2092,7 +2062,9 @@ class TitleScreen extends Pkg_ui_Process {
                     var947 = true;
                 }
                 if (!var947) {
+                    var var951: Int;
                     var951 = parent8.get_bindings().third[12];
+                    var var41: Bool;
                     if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var951 >= 0) {
                         var41 = hxd.Key.isDown(var951);
                     } else {
@@ -2109,18 +2081,26 @@ class TitleScreen extends Pkg_ui_Process {
         } else {
             var981 = false;
         }
+        var var1083: Bool;
         if (!var981) {
             var controller4: tool.Controller.ControllerAccess = this.controller;
+            var var1080: Bool;
             if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
+                var parent9: tool.Controller;
                 parent9 = controller4.parent;
+                var var1060: Bool;
                 if (!parent9.padIsDown(parent9.get_bindings().padA[10]) && !parent9.padIsDown(parent9.get_bindings().padB[10]) && !parent9.padIsDown(parent9.get_bindings().padC[10])) {
+                    var var1023: Int;
                     var1023 = parent9.get_bindings().primary[10];
+                    var var1033: Bool;
                     if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1023 >= 0) {
                         var1033 = hxd.Key.isDown(var1023);
                     } else {
                         var1033 = false;
                     }
+                    var var1046: Bool;
                     if (!var1033) {
+                        var var1037: Int;
                         var1037 = parent9.get_bindings().secondary[10];
                         if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1037 >= 0) {
                             var1046 = hxd.Key.isDown(var1037);
@@ -2131,7 +2111,9 @@ class TitleScreen extends Pkg_ui_Process {
                         var1046 = true;
                     }
                     if (!var1046) {
+                        var var1050: Int;
                         var1050 = parent9.get_bindings().third[10];
+                        var var44: Bool;
                         if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1050 >= 0) {
                             var44 = hxd.Key.isDown(var1050);
                         } else {
@@ -2156,10 +2138,12 @@ class TitleScreen extends Pkg_ui_Process {
             var cd6: Cooldown = this.cd;
             for (var1090 in cd6.cdList) {
                 if (var1090.k == 218103808) {
+                    var cdList2: Array<CdInst>;
                     cdList2 = cast cd6.cdList;
                     cd6.cdList.remove(var1090);
                     var1090.frames = 0.0;
                     var1090.cb = null;
+                    var k2: Int;
                     k2 = var1090.k;
                     cd6.fastCheck.remove(var1090.k);
                     break;
@@ -2167,16 +2151,21 @@ class TitleScreen extends Pkg_ui_Process {
             }
         }
         var controller11: tool.Controller.ControllerAccess = this.controller;
+        var var1179: Bool;
         if (!controller11.manualLock && !controller11.parent.isLocked && (controller11.parent.exclusiveId == null || controller11.parent.exclusiveId == controller11.id) && !(Sys.time() < controller11.parent.suspendTimer)) {
             var parent10: tool.Controller = controller11.parent;
             if (!parent10.padIsPressed(parent10.get_bindings().padA[16]) && !parent10.padIsPressed(parent10.get_bindings().padB[16]) && !parent10.padIsPressed(parent10.get_bindings().padC[16])) {
+                var var1141: Int;
                 var1141 = parent10.get_bindings().primary[16];
+                var var1151: Bool;
                 if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1141 >= 0) {
                     var1151 = hxd.Key.isPressed(var1141);
                 } else {
                     var1151 = false;
                 }
+                var var1165: Bool;
                 if (!var1151) {
+                    var var1155: Int;
                     var1155 = parent10.get_bindings().secondary[16];
                     if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1155 >= 0) {
                         var1165 = hxd.Key.isPressed(var1155);
@@ -2187,7 +2176,9 @@ class TitleScreen extends Pkg_ui_Process {
                     var1165 = true;
                 }
                 if (!var1165) {
+                    var var1169: Int;
                     var1169 = parent10.get_bindings().third[16];
+                    var var47: Bool;
                     if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1169 >= 0) {
                         var47 = hxd.Key.isPressed(var1169);
                     } else {
@@ -2210,6 +2201,7 @@ class TitleScreen extends Pkg_ui_Process {
             if (this.leaderboard != null) {
                 this.leaderboard.set_visible(false);
                 if (this.news != null) {
+                    var news2: NewsPanel;
                     news2 = this.news;
                     news2.hidden = this.leaderboard.visible;
                     news2.updateVisible();
@@ -2221,16 +2213,22 @@ class TitleScreen extends Pkg_ui_Process {
             this.mainMenu();
         } else {
             var controller5: tool.Controller.ControllerAccess = this.controller;
+            var var1273: Bool;
             if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
+                var parent11: tool.Controller;
                 parent11 = controller5.parent;
                 if (!parent11.padIsPressed(parent11.get_bindings().padA[14]) && !parent11.padIsPressed(parent11.get_bindings().padB[14]) && !parent11.padIsPressed(parent11.get_bindings().padC[14])) {
+                    var var1236: Int;
                     var1236 = parent11.get_bindings().primary[14];
+                    var var1246: Bool;
                     if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1236 >= 0) {
                         var1246 = hxd.Key.isPressed(var1236);
                     } else {
                         var1246 = false;
                     }
+                    var var1259: Bool;
                     if (!var1246) {
+                        var var1250: Int;
                         var1250 = parent11.get_bindings().secondary[14];
                         if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1250 >= 0) {
                             var1259 = hxd.Key.isPressed(var1250);
@@ -2241,7 +2239,9 @@ class TitleScreen extends Pkg_ui_Process {
                         var1259 = true;
                     }
                     if (!var1259) {
+                        var var1263: Int;
                         var1263 = parent11.get_bindings().third[14];
+                        var var63: Bool;
                         if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1263 >= 0) {
                             var63 = hxd.Key.isPressed(var1263);
                         } else {
@@ -2274,37 +2274,6 @@ class TitleScreen extends Pkg_ui_Process {
     }
 
     public override function postUpdate(): Void {
-        var var79: Int;
-        var var82: HSprite;
-        var frameData2: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var28: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var var163: Int;
-        var var23: HSprite;
-        var frameData3: FrameData;
-        var realX3: Float;
-        var realY3: Float;
-        var realWid3: Float;
-        var realHei3: Float;
-        var var189: h2d.col.IPoint;
-        var rawTileWidth2: Float;
-        var rawTileHeight3: Float;
-        var var262: Int;
-        var var39: HSprite;
-        var frameData4: FrameData;
-        var realX4: Float;
-        var realY4: Float;
-        var realWid4: Float;
-        var realHei4: Float;
-        var var289: h2d.col.IPoint;
-        var rawTileWidth3: Float;
-        var rawTileHeight4: Float;
-        var var359: Float;
         super.postUpdate();
         SpriteLib.TMOD = this.tmod;
         this.titleScreenBg.updateTitleScreen();
@@ -2323,23 +2292,31 @@ class TitleScreen extends Pkg_ui_Process {
             wrapper2.posChanged = true;
             wrapper2.x = var67 * (this.pan * 0.5) - this.pan * 0.5;
             var wrapper3: h2d.Object<Dynamic> = this.wrapper;
+            var var79: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var79 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
                 var79 = hxd.Window.getInstance().get_height();
             }
+            var var82: HSprite;
             if (this.titleScreenBg != null) {
                 var82 = this.titleScreenBg.bg;
             } else {
                 var82 = null;
             }
+            var var28: h2d.col.IPoint;
             if (!var82.destroyed && var82.lib != null && var82.groupName != null && var82.frameData != null) {
+                var frameData2: FrameData;
                 frameData2 = var82.frameData;
                 var82.rawTile.setPosition(frameData2.x, frameData2.y);
                 var82.rawTile.setSize(frameData2.wid, frameData2.hei);
+                var realX2: Float;
                 realX2 = frameData2.realX;
+                var realY2: Float;
                 realY2 = frameData2.realY;
+                var realWid2: Float;
                 realWid2 = frameData2.realWid;
+                var realHei2: Float;
                 realHei2 = frameData2.realHei;
                 var28 = new h2d.col.IPoint();
                 if (!var82.pivot.isUndefined && !var82.pivot.usingFactor) {
@@ -2352,7 +2329,9 @@ class TitleScreen extends Pkg_ui_Process {
                     }
                 }
             } else {
+                var rawTileWidth: Float;
                 rawTileWidth = var82.rawTile.width;
+                var rawTileHeight: Float;
                 rawTileHeight = var82.rawTile.height;
                 var28 = new h2d.col.IPoint();
                 if (!var82.pivot.isUndefined && !var82.pivot.usingFactor) {
@@ -2368,24 +2347,32 @@ class TitleScreen extends Pkg_ui_Process {
             var82.rawTile.dx = var28.x;
             var82.rawTile.dy = var28.y;
             var rawTileHeight2: Float = var82.rawTile.height;
+            var var163: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var163 = Process.CUSTOM_STAGE_WIDTH;
             } else {
                 var163 = hxd.Window.getInstance().get_width();
             }
             var var168: Int = var163 + Std.int(this.get_pixelScale() * this.pan);
+            var var23: HSprite;
             if (this.titleScreenBg != null) {
                 var23 = this.titleScreenBg.bg;
             } else {
                 var23 = null;
             }
+            var var189: h2d.col.IPoint;
             if (!var23.destroyed && var23.lib != null && var23.groupName != null && var23.frameData != null) {
+                var frameData3: FrameData;
                 frameData3 = var23.frameData;
                 var23.rawTile.setPosition(frameData3.x, frameData3.y);
                 var23.rawTile.setSize(frameData3.wid, frameData3.hei);
+                var realX3: Float;
                 realX3 = frameData3.realX;
+                var realY3: Float;
                 realY3 = frameData3.realY;
+                var realWid3: Float;
                 realWid3 = frameData3.realWid;
+                var realHei3: Float;
                 realHei3 = frameData3.realHei;
                 var189 = new h2d.col.IPoint();
                 if (!var23.pivot.isUndefined && !var23.pivot.usingFactor) {
@@ -2398,7 +2385,9 @@ class TitleScreen extends Pkg_ui_Process {
                     }
                 }
             } else {
+                var rawTileWidth2: Float;
                 rawTileWidth2 = var23.rawTile.width;
+                var rawTileHeight3: Float;
                 rawTileHeight3 = var23.rawTile.height;
                 var189 = new h2d.col.IPoint();
                 if (!var23.pivot.isUndefined && !var23.pivot.usingFactor) {
@@ -2414,24 +2403,32 @@ class TitleScreen extends Pkg_ui_Process {
             var23.rawTile.dx = var189.x;
             var23.rawTile.dy = var189.y;
             var var257: Float = var168 / var23.rawTile.width;
+            var var262: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var262 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
                 var262 = hxd.Window.getInstance().get_height();
             }
             var var268: Int = var262 + Std.int(this.get_pixelScale() * this.pan);
+            var var39: HSprite;
             if (this.titleScreenBg != null) {
                 var39 = this.titleScreenBg.bg;
             } else {
                 var39 = null;
             }
+            var var289: h2d.col.IPoint;
             if (!var39.destroyed && var39.lib != null && var39.groupName != null && var39.frameData != null) {
+                var frameData4: FrameData;
                 frameData4 = var39.frameData;
                 var39.rawTile.setPosition(frameData4.x, frameData4.y);
                 var39.rawTile.setSize(frameData4.wid, frameData4.hei);
+                var realX4: Float;
                 realX4 = frameData4.realX;
+                var realY4: Float;
                 realY4 = frameData4.realY;
+                var realWid4: Float;
                 realWid4 = frameData4.realWid;
+                var realHei4: Float;
                 realHei4 = frameData4.realHei;
                 var289 = new h2d.col.IPoint();
                 if (!var39.pivot.isUndefined && !var39.pivot.usingFactor) {
@@ -2444,7 +2441,9 @@ class TitleScreen extends Pkg_ui_Process {
                     }
                 }
             } else {
+                var rawTileWidth3: Float;
                 rawTileWidth3 = var39.rawTile.width;
+                var rawTileHeight4: Float;
                 rawTileHeight4 = var39.rawTile.height;
                 var289 = new h2d.col.IPoint();
                 if (!var39.pivot.isUndefined && !var39.pivot.usingFactor) {
@@ -2461,6 +2460,7 @@ class TitleScreen extends Pkg_ui_Process {
             var39.rawTile.dy = var289.y;
             var var357: Float = var268 / var39.rawTile.height;
             var var358: Float = var79;
+            var var359: Float;
             if (var357 < var257) {
                 var359 = var257;
             } else {

@@ -76,45 +76,6 @@ class Taunt extends tool.Cooldown.TwitchVote {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out6: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var ofString2: haxe.io.Bytes;
-        var var76: Int;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
-        var get2: String;
-        var out10: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var ofString3: haxe.io.Bytes;
-        var var124: Int;
-        var out11: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out12: haxe.io.BytesBuffer;
-        var b10: hl.Bytes;
-        var pos10: Int;
-        var out13: haxe.io.BytesBuffer;
-        var out15: haxe.io.BytesBuffer;
-        var b12: hl.Bytes;
-        var pos12: Int;
-        var out16: haxe.io.BytesBuffer;
-        var b13: hl.Bytes;
-        var pos13: Int;
-        var out17: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var words2: haxe.ds.StringMap<String> = this.words;
         if (words2 == null) {
@@ -134,23 +95,30 @@ class Taunt extends tool.Cooldown.TwitchVote {
             }
             var var30: Int = var9.length + 1;
             if (var30 >= 0 && var30 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var30;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -160,35 +128,47 @@ class Taunt extends tool.Cooldown.TwitchVote {
             }
             for (var63 in var9) {
                 if (var63 == null) {
+                    var out6: haxe.io.BytesBuffer;
                     out6 = __ctx.out;
                     if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                         (@:privateAccess out6.__expand(0));
                     }
+                    var b5: hl.Bytes;
                     b5 = (@:privateAccess out6.b);
+                    var pos5: Int;
                     pos5 = (@:privateAccess out6.pos);
                     @:privateAccess out6.pos = pos5 + 1;
                     b5[pos5] = 0;
                 } else {
+                    var ofString2: haxe.io.Bytes;
                     ofString2 = haxe.io.Bytes.ofString(var63, null);
+                    var var76: Int;
                     var76 = ofString2.length + 1;
                     if (var76 >= 0 && var76 < 128) {
+                        var out7: haxe.io.BytesBuffer;
                         out7 = __ctx.out;
                         if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                             (@:privateAccess out7.__expand(0));
                         }
+                        var b6: hl.Bytes;
                         b6 = (@:privateAccess out7.b);
+                        var pos6: Int;
                         pos6 = (@:privateAccess out7.pos);
                         @:privateAccess out7.pos = pos6 + 1;
                         b6[pos6] = var76;
                     } else {
+                        var out8: haxe.io.BytesBuffer;
                         out8 = __ctx.out;
                         if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                             (@:privateAccess out8.__expand(0));
                         }
+                        var b7: hl.Bytes;
                         b7 = (@:privateAccess out8.b);
+                        var pos7: Int;
                         pos7 = (@:privateAccess out8.pos);
                         @:privateAccess out8.pos = pos7 + 1;
                         b7[pos7] = 128;
+                        var out9: haxe.io.BytesBuffer;
                         out9 = __ctx.out;
                         if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                             (@:privateAccess out9.__expand(0));
@@ -198,37 +178,50 @@ class Taunt extends tool.Cooldown.TwitchVote {
                     }
                     (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
                 }
+                var get2: String;
                 get2 = words2.get(var63);
                 if (get2 == null) {
+                    var out10: haxe.io.BytesBuffer;
                     out10 = __ctx.out;
                     if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
                         (@:privateAccess out10.__expand(0));
                     }
+                    var b8: hl.Bytes;
                     b8 = (@:privateAccess out10.b);
+                    var pos8: Int;
                     pos8 = (@:privateAccess out10.pos);
                     @:privateAccess out10.pos = pos8 + 1;
                     b8[pos8] = 0;
                 } else {
+                    var ofString3: haxe.io.Bytes;
                     ofString3 = haxe.io.Bytes.ofString(get2, null);
+                    var var124: Int;
                     var124 = ofString3.length + 1;
                     if (var124 >= 0 && var124 < 128) {
+                        var out11: haxe.io.BytesBuffer;
                         out11 = __ctx.out;
                         if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                             (@:privateAccess out11.__expand(0));
                         }
+                        var b9: hl.Bytes;
                         b9 = (@:privateAccess out11.b);
+                        var pos9: Int;
                         pos9 = (@:privateAccess out11.pos);
                         @:privateAccess out11.pos = pos9 + 1;
                         b9[pos9] = var124;
                     } else {
+                        var out12: haxe.io.BytesBuffer;
                         out12 = __ctx.out;
                         if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
                             (@:privateAccess out12.__expand(0));
                         }
+                        var b10: hl.Bytes;
                         b10 = (@:privateAccess out12.b);
+                        var pos10: Int;
                         pos10 = (@:privateAccess out12.pos);
                         @:privateAccess out12.pos = pos10 + 1;
                         b10[pos10] = 128;
+                        var out13: haxe.io.BytesBuffer;
                         out13 = __ctx.out;
                         if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
                             (@:privateAccess out13.__expand(0));
@@ -254,23 +247,30 @@ class Taunt extends tool.Cooldown.TwitchVote {
             var ofString4: haxe.io.Bytes = haxe.io.Bytes.ofString(reason2, null);
             var var173: Int = ofString4.length + 1;
             if (var173 >= 0 && var173 < 128) {
+                var out15: haxe.io.BytesBuffer;
                 out15 = __ctx.out;
                 if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
                     (@:privateAccess out15.__expand(0));
                 }
+                var b12: hl.Bytes;
                 b12 = (@:privateAccess out15.b);
+                var pos12: Int;
                 pos12 = (@:privateAccess out15.pos);
                 @:privateAccess out15.pos = pos12 + 1;
                 b12[pos12] = var173;
             } else {
+                var out16: haxe.io.BytesBuffer;
                 out16 = __ctx.out;
                 if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
                     (@:privateAccess out16.__expand(0));
                 }
+                var b13: hl.Bytes;
                 b13 = (@:privateAccess out16.b);
+                var pos13: Int;
                 pos13 = (@:privateAccess out16.pos);
                 @:privateAccess out16.pos = pos13 + 1;
                 b13[pos13] = 128;
+                var out17: haxe.io.BytesBuffer;
                 out17 = __ctx.out;
                 if ((@:privateAccess out17.size) < (@:privateAccess out17.pos) + 4) {
                     (@:privateAccess out17.__expand(0));
@@ -293,11 +293,8 @@ class Taunt extends tool.Cooldown.TwitchVote {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: haxe.ds.StringMap<String>;
         var var31: Int;
-        var k0: String;
         var var48: Int;
-        var v0: String;
         super.unserialize(__ctx);
                 var var18: Int = __ctx.input.get(__ctx.inPos++);
         if (var18 == 128) {
@@ -305,6 +302,8 @@ class Taunt extends tool.Cooldown.TwitchVote {
             __ctx.inPos += 4;
         }
         var var25: Int = var18;
+        var var8: haxe.ds.StringMap<String>;
+        var v0: String;
         if (var18 == 0) {
             var8 = null;
         } else {
@@ -319,6 +318,7 @@ class Taunt extends tool.Cooldown.TwitchVote {
                     var31 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var k0: String;
                 if (var31 == 0) {
                     k0 = null;
                 } else {

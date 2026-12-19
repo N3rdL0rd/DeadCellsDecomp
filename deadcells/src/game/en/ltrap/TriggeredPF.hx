@@ -37,11 +37,8 @@ class TriggeredPF extends en.LevelTrap {
     }
 
     public override function initGfx(): Void {
-        var doColorize: Bool;
-        var sprColor: h3d.Vector;
-        var var45: Null<Float>;
-        var var53: Int;
         super.initGfx();
+        var doColorize: Bool;
         if (this._level.map.biome.id == "PurpleGarden") {
             this.tIdle = "DLCPurple/unstablePlatformSmallPurpleUp";
             this.tDown = "DLCPurple/unstablePlatformSmallPurpleDown";
@@ -56,11 +53,14 @@ class TriggeredPF extends en.LevelTrap {
         if (this._level.map.biome.id != "Throne" && this._level.map.biome.id != "Giant") {
             super.initSprite(Assets.gameElements, this.tIdle, 0.5, cast 0, Const.DP_ROOM_MAIN, null, null, null);
             if (doColorize) {
+                var sprColor: h3d.Vector;
                 sprColor = this.spr.color;
+                var var45: Null<Float>;
                 var45 = 1.0;
                 if (var45 == null) {
                     var45 = 1.0;
                 }
+                var var53: Int;
                 var53 = Std.int(cast(var45, Float) * 255.0) << 24 | 14712863;
                 sprColor.x = (var53 >> 16 & 255) / 255.0;
                 sprColor.y = (var53 >> 8 & 255) / 255.0;
@@ -98,10 +98,6 @@ class TriggeredPF extends en.LevelTrap {
     }
 
     public function closeGfx(): Void {
-        var var19: (Void -> Float);
-        var var21: ((Float) -> Void);
-        var var48: (Void -> Float);
-        var var50: ((Float) -> Void);
         if (this._level.map.biome.id != "Throne" && this._level.map.biome.id != "Giant") {
             this.spr.get_anim().play(this.tUp, null, null).onEnd(function() {
         var pivot2: SpritePivot;
@@ -180,22 +176,26 @@ class TriggeredPF extends en.LevelTrap {
             this.sprOffsetY = (6 + Std.random(7)) * (Std.random(2) * 2 - 1);
             var tw2: Tweenie = this.tw;
             var var18: (Void -> Dynamic) = () -> this.sprOffsetY;
+            var var19: (Void -> Float);
             if (var18 == null) {
                 var19 = null;
             } else {
                 var19 = () -> cast(var18(), Float);
             }
             var var20: ((Dynamic) -> Void) = (_setV) -> this.sprOffsetY = cast(_setV, Float);
+            var var21: ((Float) -> Void);
             var21 = var20;
             var _tween: Tween = tw2.create_(var19, var21, null, 0.0, TType.TElasticEnd, 250.0);
             var tw3: Tweenie = this.tw;
             var var47: (Void -> Dynamic) = () -> this.spr.alpha;
+            var var48: (Void -> Float);
             if (var47 == null) {
                 var48 = null;
             } else {
                 var48 = () -> cast(var47(), Float);
             }
             var var49: ((Dynamic) -> Void) = (_setV) -> this.spr.alpha = cast(_setV, Float);
+            var var50: ((Float) -> Void);
             var50 = var49;
             _tween = Tweenie.inlineL357(tw3, var48, var50, cast 0, 1.0, 200.0);
             this.visible = true;
@@ -209,25 +209,6 @@ class TriggeredPF extends en.LevelTrap {
 
     public function setCollisionState(closed: Bool): Void {
         var var2: LevelMap;
-        var var6: LevelMap;
-        var var43: LevelMap;
-        var var51: LevelMap;
-        var var59: LevelMap;
-        var var70: LevelMap;
-        var var80: LevelMap;
-        var var88: LevelMap;
-        var var99: LevelMap;
-        var var111: LevelMap;
-        var var120: LevelMap;
-        var var133: LevelMap;
-        var var145: LevelMap;
-        var var155: LevelMap;
-        var var168: LevelMap;
-        var var180: LevelMap;
-        var var190: LevelMap;
-        var var203: LevelMap;
-        var var215: LevelMap;
-        var var225: LevelMap;
         if (this._level == null) {
             var2 = null;
         } else {
@@ -239,6 +220,7 @@ class TriggeredPF extends en.LevelTrap {
         c = c | 8;
         c = (closed ? c | 2 : c & -3);
         c = (closed ? c | 1 : c & -2);
+        var var6: LevelMap;
         if (this._level == null) {
             var6 = null;
         } else {
@@ -247,6 +229,7 @@ class TriggeredPF extends en.LevelTrap {
         var6.collisions[this.cx + this.cy * var6.wid] = c;
         if (this.leftEdge || this.rightEdge) {
             if (this.leftEdge) {
+                var var43: LevelMap;
                 if (this._level == null) {
                     var43 = null;
                 } else {
@@ -254,6 +237,7 @@ class TriggeredPF extends en.LevelTrap {
                 }
                 var43.addSpot(15, this.cx - 1, this.cy);
                 if (closed) {
+                    var var51: LevelMap;
                     if (this._level == null) {
                         var51 = null;
                     } else {
@@ -261,6 +245,7 @@ class TriggeredPF extends en.LevelTrap {
                     }
                     var51.removeSpot(21, this.cx - 1, this.cy);
                 } else {
+                    var var59: LevelMap;
                     if (this._level == null) {
                         var59 = null;
                     } else {
@@ -270,6 +255,7 @@ class TriggeredPF extends en.LevelTrap {
                 }
             }
             if (this.rightEdge) {
+                var var70: LevelMap;
                 if (this._level == null) {
                     var70 = null;
                 } else {
@@ -277,6 +263,7 @@ class TriggeredPF extends en.LevelTrap {
                 }
                 var70.addSpot(14, this.cx + 1, this.cy);
                 if (closed) {
+                    var var80: LevelMap;
                     if (this._level == null) {
                         var80 = null;
                     } else {
@@ -284,6 +271,7 @@ class TriggeredPF extends en.LevelTrap {
                     }
                     var80.removeSpot(21, this.cx + 1, this.cy);
                 } else {
+                    var var88: LevelMap;
                     if (this._level == null) {
                         var88 = null;
                     } else {
@@ -293,6 +281,7 @@ class TriggeredPF extends en.LevelTrap {
                 }
             }
             if (this.leftEdge) {
+                var var99: LevelMap;
                 if (this._level == null) {
                     var99 = null;
                 } else {
@@ -300,6 +289,7 @@ class TriggeredPF extends en.LevelTrap {
                 }
                 var99.addSpot(15, this.cx - 1, this.cy + 1);
                 if (closed) {
+                    var var111: LevelMap;
                     if (this._level == null) {
                         var111 = null;
                     } else {
@@ -307,6 +297,7 @@ class TriggeredPF extends en.LevelTrap {
                     }
                     var111.removeSpot(21, this.cx - 1, this.cy + 1);
                 } else {
+                    var var120: LevelMap;
                     if (this._level == null) {
                         var120 = null;
                     } else {
@@ -316,6 +307,7 @@ class TriggeredPF extends en.LevelTrap {
                 }
             }
             if (this.rightEdge) {
+                var var133: LevelMap;
                 if (this._level == null) {
                     var133 = null;
                 } else {
@@ -323,6 +315,7 @@ class TriggeredPF extends en.LevelTrap {
                 }
                 var133.addSpot(14, this.cx + 1, this.cy + 1);
                 if (closed) {
+                    var var145: LevelMap;
                     if (this._level == null) {
                         var145 = null;
                     } else {
@@ -330,6 +323,7 @@ class TriggeredPF extends en.LevelTrap {
                     }
                     var145.removeSpot(21, this.cx + 1, this.cy + 1);
                 } else {
+                    var var155: LevelMap;
                     if (this._level == null) {
                         var155 = null;
                     } else {
@@ -339,6 +333,7 @@ class TriggeredPF extends en.LevelTrap {
                 }
             }
             if (this.leftEdge) {
+                var var168: LevelMap;
                 if (this._level == null) {
                     var168 = null;
                 } else {
@@ -346,6 +341,7 @@ class TriggeredPF extends en.LevelTrap {
                 }
                 var168.addSpot(15, this.cx - 1, this.cy + 2);
                 if (closed) {
+                    var var180: LevelMap;
                     if (this._level == null) {
                         var180 = null;
                     } else {
@@ -353,6 +349,7 @@ class TriggeredPF extends en.LevelTrap {
                     }
                     var180.removeSpot(21, this.cx - 1, this.cy + 2);
                 } else {
+                    var var190: LevelMap;
                     if (this._level == null) {
                         var190 = null;
                     } else {
@@ -362,6 +359,7 @@ class TriggeredPF extends en.LevelTrap {
                 }
             }
             if (this.rightEdge) {
+                var var203: LevelMap;
                 if (this._level == null) {
                     var203 = null;
                 } else {
@@ -369,6 +367,7 @@ class TriggeredPF extends en.LevelTrap {
                 }
                 var203.addSpot(14, this.cx + 1, this.cy + 2);
                 if (closed) {
+                    var var215: LevelMap;
                     if (this._level == null) {
                         var215 = null;
                     } else {
@@ -376,6 +375,7 @@ class TriggeredPF extends en.LevelTrap {
                     }
                     var215.removeSpot(21, this.cx + 1, this.cy + 2);
                 } else {
+                    var var225: LevelMap;
                     if (this._level == null) {
                         var225 = null;
                     } else {
@@ -459,13 +459,6 @@ class TriggeredPF extends en.LevelTrap {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var triggerTime2: Float = this.triggerTime;
         var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -521,23 +514,30 @@ class TriggeredPF extends en.LevelTrap {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(triggerId2, null);
             var var75: Int = ofString2.length + 1;
             if (var75 >= 0 && var75 < 128) {
+                var out7: haxe.io.BytesBuffer;
                 out7 = __ctx.out;
                 if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                     (@:privateAccess out7.__expand(0));
                 }
+                var b6: hl.Bytes;
                 b6 = (@:privateAccess out7.b);
+                var pos6: Int;
                 pos6 = (@:privateAccess out7.pos);
                 @:privateAccess out7.pos = pos6 + 1;
                 b6[pos6] = var75;
             } else {
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                     (@:privateAccess out8.__expand(0));
                 }
+                var b7: hl.Bytes;
                 b7 = (@:privateAccess out8.b);
+                var pos7: Int;
                 pos7 = (@:privateAccess out8.pos);
                 @:privateAccess out8.pos = pos7 + 1;
                 b7[pos7] = 128;
+                var out9: haxe.io.BytesBuffer;
                 out9 = __ctx.out;
                 if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                     (@:privateAccess out9.__expand(0));
@@ -566,7 +566,6 @@ class TriggeredPF extends en.LevelTrap {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var10: String;
         super.unserialize(__ctx);
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
@@ -579,6 +578,7 @@ class TriggeredPF extends en.LevelTrap {
             var38 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var10: String;
         if (var38 == 0) {
             var10 = null;
         } else {

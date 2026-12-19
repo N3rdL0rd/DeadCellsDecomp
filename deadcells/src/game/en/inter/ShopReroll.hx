@@ -684,7 +684,6 @@ class ShopReroll extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var84: Int;
         super.postUpdate();
         var icon2: h2d.Bitmap = this.icon;
         icon2.posChanged = true;
@@ -701,6 +700,7 @@ class ShopReroll extends en.Interactive {
         }
         if (!this.cd._hasSetF(624951296, 0.5 * this.cd.baseFps, false)) {
             var pText2: Text = this.pText;
+            var var84: Int;
             if (this._level.game.data.money >= Std.int(cast 0)) {
                 var84 = cast(Text.COLORS.get("GO"), Int);
             } else {
@@ -724,26 +724,6 @@ class ShopReroll extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var e: en.inter.ShopBooth;
-        var var106: Int;
-        var var36: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var var115: Int;
-        var var120: Int;
-        var var122: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var134: Int;
-        var var45: Room;
-        var var149: LevelMap;
-        var var156: Room;
-        var var158: LevelMap;
-        var mi: { @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; };
-        var var208: Room;
-        var var210: LevelMap;
-        var var222: Room;
-        var var224: LevelMap;
         super.onActivate(by, lp);
         if (!lp) {
             super.popError(GetText.inlineL113(Lang.t, "Maintenez pour renouveler la boutique", null), null);
@@ -762,19 +742,25 @@ class ShopReroll extends en.Interactive {
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
+        var e: en.inter.ShopBooth;
         var e: en.inter.ShopBooth = null;
         for (e_it in (cast pr.Level.inlineL41(this._level.entitiesByClass, 65409) : Array<en.inter.ShopBooth>)) {
             e = e_it;
+            var var106: Int;
             if (e._level == null) {
                 var106 = -1;
             } else {
+                var var36: LevelMap;
                 if (e._level == null) {
                     var36 = null;
                 } else {
                     var36 = e._level.map;
                 }
+                var eCx: Int;
                 eCx = e.cx;
+                var eCy: Int;
                 eCy = e.cy;
+                var var115: Int;
                 if (eCx >= 0 && eCx < var36.wid && eCy >= 0 && eCy < var36.hei) {
                     var115 = var36.cellToRoom[eCx + eCy * var36.wid];
                 } else {
@@ -782,16 +768,21 @@ class ShopReroll extends en.Interactive {
                 }
                 var106 = var115;
             }
+            var var120: Int;
             if (this._level == null) {
                 var120 = -1;
             } else {
+                var var122: LevelMap;
                 if (this._level == null) {
                     var122 = null;
                 } else {
                     var122 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var cy2: Int;
                 cy2 = this.cy;
+                var var134: Int;
                 if (cx2 >= 0 && cx2 < var122.wid && cy2 >= 0 && cy2 < var122.hei) {
                     var134 = var122.cellToRoom[cx2 + cy2 * var122.wid];
                 } else {
@@ -807,10 +798,13 @@ class ShopReroll extends en.Interactive {
         var n: Int = Std.int(cast 3);
         var i: Int = 0;
         var rerollAffixCount: Int = Std.int(cast 4) + 1 - this.remainUses;
+        var mi: { @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; };
         while (n > 0) {
+            var var45: Room;
             if (this._level == null) {
                 var45 = null;
             } else {
+                var var149: LevelMap;
                 if (this._level == null) {
                     var149 = null;
                 } else {
@@ -821,9 +815,11 @@ class ShopReroll extends en.Interactive {
             if (i >= var45.merchant.items.length) {
                 break;
             }
+            var var156: Room;
             if (this._level == null) {
                 var156 = null;
             } else {
+                var var158: LevelMap;
                 if (this._level == null) {
                     var158 = null;
                 } else {
@@ -858,9 +854,11 @@ class ShopReroll extends en.Interactive {
                 fx2.shopReroll(var189 * 24.0, var195 * 24.0 - e.hei * 0.5, 16754176);
                 x += Std.int(cast 3);
                 n--;
+                var var208: Room;
                 if (this._level == null) {
                     var208 = null;
                 } else {
+                    var var210: LevelMap;
                     if (this._level == null) {
                         var210 = null;
                     } else {
@@ -875,9 +873,11 @@ class ShopReroll extends en.Interactive {
         }
         this.remainUses--;
         var hasNext: Bool = false;
+        var var222: Room;
         if (this._level == null) {
             var222 = null;
         } else {
+            var var224: LevelMap;
             if (this._level == null) {
                 var224 = null;
             } else {
@@ -917,20 +917,6 @@ class ShopReroll extends en.Interactive {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var out10: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var cat2: String = this.cat;
         if (cat2 == null) {
@@ -946,23 +932,30 @@ class ShopReroll extends en.Interactive {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(cat2, null);
             var var19: Int = ofString2.length + 1;
             if (var19 >= 0 && var19 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var19;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -992,23 +985,30 @@ class ShopReroll extends en.Interactive {
             b6[pos6] = 1;
             var oldCat2: Int = cast(this.oldCat, Int);
             if (oldCat2 >= 0 && oldCat2 < 128) {
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                     (@:privateAccess out8.__expand(0));
                 }
+                var b7: hl.Bytes;
                 b7 = (@:privateAccess out8.b);
+                var pos7: Int;
                 pos7 = (@:privateAccess out8.pos);
                 @:privateAccess out8.pos = pos7 + 1;
                 b7[pos7] = oldCat2;
             } else {
+                var out9: haxe.io.BytesBuffer;
                 out9 = __ctx.out;
                 if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
                     (@:privateAccess out9.__expand(0));
                 }
+                var b8: hl.Bytes;
                 b8 = (@:privateAccess out9.b);
+                var pos8: Int;
                 pos8 = (@:privateAccess out9.pos);
                 @:privateAccess out9.pos = pos8 + 1;
                 b8[pos8] = 128;
+                var out10: haxe.io.BytesBuffer;
                 out10 = __ctx.out;
                 if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
                     (@:privateAccess out10.__expand(0));
@@ -1086,13 +1086,13 @@ class ShopReroll extends en.Interactive {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var v0: String;
         super.unserialize(__ctx);
         var var12: Int = __ctx.input.get(__ctx.inPos++);
         if (var12 == 128) {
             var12 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var v0: String;
         if (var12 == 0) {
             v0 = null;
         } else {

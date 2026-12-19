@@ -19,8 +19,8 @@ class SimpleElevator extends en.inter.Elevator {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var21: Int;
         super.onActivate(by, lp);
+        var var21: Int;
         if (this.cy == this.yTop) {
             var21 = this.yBottom;
         } else {

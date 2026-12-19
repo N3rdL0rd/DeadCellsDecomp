@@ -10,12 +10,10 @@ class S_AncientTemple extends Scoring {
     }
 
     public override function buildSecondaryRooms(): Void {
-        var var10: Null<Int>;
-        var var47: Null<Int>;
-        var var70: Null<Int>;
         var rng2: Rand = this.rng;
         var var20: Float = (rng2.seed * 16807.0) % 2147483647.0;
         rng2.seed = var20;
+        var var10: Null<Int>;
         if (((Std.int(var20) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
             var10 = 6;
         } else {
@@ -25,6 +23,7 @@ class S_AncientTemple extends Scoring {
         var rng3: Rand = this.rng;
         var var35: Float = (rng3.seed * 16807.0) % 2147483647.0;
         rng3.seed = var35;
+        var var47: Null<Int>;
         if (((Std.int(var35) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
             var47 = 6;
         } else {
@@ -34,6 +33,7 @@ class S_AncientTemple extends Scoring {
         var rng4: Rand = this.rng;
         var var58: Float = (rng4.seed * 16807.0) % 2147483647.0;
         rng4.seed = var58;
+        var var70: Null<Int>;
         if (((Std.int(var58) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
             var70 = 6;
         } else {

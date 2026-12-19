@@ -310,12 +310,6 @@ class TierSelectFree extends TierSelect {
     }
 
     public override function select(id: Int, instant: Bool = false): Void {
-        var var24: (Void -> Float);
-        var var26: ((Float) -> Void);
-        var var67: (Void -> Float);
-        var var69: ((Float) -> Void);
-        var var89: (Void -> Float);
-        var var91: ((Float) -> Void);
         super.select(id, instant);
         if (instant) {
             var arrowUp2: HSprite = this.arrowUp;
@@ -335,6 +329,7 @@ class TierSelectFree extends TierSelect {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var23: (Void -> Dynamic) = () -> this.arrowUp.x;
+            var var24: (Void -> Float);
             if (var23 == null) {
                 var24 = null;
             } else {
@@ -345,6 +340,7 @@ class TierSelectFree extends TierSelect {
         arg0ArrowUp.posChanged = true;
         arg0ArrowUp.x = cast(_setV, Float);
     };
+            var var26: ((Float) -> Void);
             var26 = var25;
             var _tween: Tween = tw2.create_(var24, var26, null, var48, TType.TEaseOut, cast(v02, Float) * 1000.0);
             var tw3: Tweenie = this.tw;
@@ -354,6 +350,7 @@ class TierSelectFree extends TierSelect {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var66: (Void -> Dynamic) = () -> this.arrowDown.x;
+            var var67: (Void -> Float);
             if (var66 == null) {
                 var67 = null;
             } else {
@@ -364,6 +361,7 @@ class TierSelectFree extends TierSelect {
         arg0ArrowDown.posChanged = true;
         arg0ArrowDown.x = cast(_setV, Float);
     };
+            var var69: ((Float) -> Void);
             var69 = var68;
             _tween = tw3.create_(var67, var69, null, var56, TType.TEaseOut, cast(v03, Float) * 1000.0);
             var tw4: Tweenie = this.tw;
@@ -373,6 +371,7 @@ class TierSelectFree extends TierSelect {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var88: (Void -> Dynamic) = () -> this.arrowDown.y;
+            var var89: (Void -> Float);
             if (var88 == null) {
                 var89 = null;
             } else {
@@ -383,6 +382,7 @@ class TierSelectFree extends TierSelect {
         arg0ArrowDown.posChanged = true;
         arg0ArrowDown.y = cast(_setV, Float);
     };
+            var var91: ((Float) -> Void);
             var91 = var90;
             var var94: TType = TType.TEaseOut;
             _tween = tw4.create_(var89, var91, null, selectionHeight, var94, cast(v04, Float) * 1000.0);
@@ -391,10 +391,6 @@ class TierSelectFree extends TierSelect {
     }
 
     public function scrollIncreaseFeedback(delta: Int): Void {
-        var var47: (Void -> Float);
-        var var26: ((Float) -> Void);
-        var var55: (Void -> Float);
-        var var57: ((Float) -> Void);
         var offset: Int = Std.int(this.get_pixelScale() * 8.0) * -delta;
         var v02: Null<Float> = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
@@ -407,6 +403,7 @@ class TierSelectFree extends TierSelect {
         selection2.y += offset;
         var tw2: Tweenie = this.tw;
         var var24: (Void -> Dynamic) = () -> this.selection.y;
+        var var47: (Void -> Float);
         if (var24 == null) {
             var47 = null;
         } else {
@@ -417,6 +414,7 @@ class TierSelectFree extends TierSelect {
         arg0Selection.posChanged = true;
         arg0Selection.y = cast(_setV, Float);
     };
+        var var26: ((Float) -> Void);
         var26 = var25;
         var _tween: Tween = tw2.create_(var47, var26, null, curSelectionY, TType.TEaseOut, movementTime * 1000.0);
         var arrowToChange: HSprite = this.arrowUpOn;
@@ -427,12 +425,14 @@ class TierSelectFree extends TierSelect {
         this.selectionAlphaOverride = cast 1;
         var tw3: Tweenie = this.tw;
         var var54: (Void -> Dynamic) = () -> arrowToChange.alpha;
+        var var55: (Void -> Float);
         if (var54 == null) {
             var55 = null;
         } else {
             var55 = () -> cast(var54(), Float);
         }
         var var56: ((Dynamic) -> Void) = (_setV) -> arrowToChange.alpha = cast(_setV, Float);
+        var var57: ((Float) -> Void);
         var57 = var56;
         _tween = tw3.create_(var55, var57, null, 0.0, TType.TEaseIn, movementTime * 1.5 * 1000.0);
         _tween.onEnd = function() {
@@ -448,49 +448,26 @@ class TierSelectFree extends TierSelect {
     }
 
     public override function update(): Void {
-        var parent2: tool.Controller;
-        var var70: Int;
-        var var78: Bool;
-        var var82: Int;
-        var var18: Bool;
-        var var94: Int;
-        var var20: Bool;
-        var var104: Bool;
-        var var124: Bool;
-        var cd2: Cooldown;
-        var cd3: Cooldown;
-        var parent3: tool.Controller;
-        var var268: Int;
-        var var278: Bool;
-        var var282: Int;
-        var var291: Bool;
-        var var295: Int;
-        var var37: Bool;
-        var var305: Bool;
-        var var325: Bool;
-        var cd4: Cooldown;
-        var cd5: Cooldown;
-        var parent4: tool.Controller;
-        var var483: Int;
-        var var493: Bool;
-        var var497: Int;
-        var var506: Bool;
-        var var510: Int;
-        var var39: Bool;
-        var var520: Bool;
         super.update();
         if (this.controller != null) {
             var controller4: tool.Controller.ControllerAccess = this.controller;
+            var var124: Bool;
             if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
+                var parent2: tool.Controller;
                 parent2 = controller4.parent;
+                var var104: Bool;
                 if (!parent2.padIsDown(parent2.get_bindings().padA[10]) && !parent2.padIsDown(parent2.get_bindings().padB[10]) && !parent2.padIsDown(parent2.get_bindings().padC[10])) {
+                    var var70: Int;
                     var70 = parent2.get_bindings().primary[10];
+                    var var78: Bool;
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var70 >= 0) {
                         var78 = hxd.Key.isDown(var70);
                     } else {
                         var78 = false;
                     }
+                    var var18: Bool;
                     if (!var78) {
+                        var var82: Int;
                         var82 = parent2.get_bindings().secondary[10];
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var82 >= 0) {
                             var18 = hxd.Key.isDown(var82);
@@ -501,7 +478,9 @@ class TierSelectFree extends TierSelect {
                         var18 = true;
                     }
                     if (!var18) {
+                        var var94: Int;
                         var94 = parent2.get_bindings().third[10];
+                        var var20: Bool;
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var94 >= 0) {
                             var20 = hxd.Key.isDown(var94);
                         } else {
@@ -520,22 +499,31 @@ class TierSelectFree extends TierSelect {
             }
             if (var124 && !this.cd.fastCheck.exists(54525952)) {
                 this.increaseChosenTier(1, this.tiers[this.curTierId].tier);
+                var cd2: Cooldown;
                 cd2 = this.cd;
                 cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                var cd3: Cooldown;
                 cd3 = this.cd;
                 cd3._setCd(218103808, 0.3 * this.cd.baseFps, null);
             }
             var controller2: tool.Controller.ControllerAccess = this.controller;
+            var var325: Bool;
             if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
+                var parent3: tool.Controller;
                 parent3 = controller2.parent;
+                var var305: Bool;
                 if (!parent3.padIsDown(parent3.get_bindings().padA[12]) && !parent3.padIsDown(parent3.get_bindings().padB[12]) && !parent3.padIsDown(parent3.get_bindings().padC[12])) {
+                    var var268: Int;
                     var268 = parent3.get_bindings().primary[12];
+                    var var278: Bool;
                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var268 >= 0) {
                         var278 = hxd.Key.isDown(var268);
                     } else {
                         var278 = false;
                     }
+                    var var291: Bool;
                     if (!var278) {
+                        var var282: Int;
                         var282 = parent3.get_bindings().secondary[12];
                         if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var282 >= 0) {
                             var291 = hxd.Key.isDown(var282);
@@ -546,7 +534,9 @@ class TierSelectFree extends TierSelect {
                         var291 = true;
                     }
                     if (!var291) {
+                        var var295: Int;
                         var295 = parent3.get_bindings().third[12];
+                        var var37: Bool;
                         if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var295 >= 0) {
                             var37 = hxd.Key.isDown(var295);
                         } else {
@@ -565,22 +555,30 @@ class TierSelectFree extends TierSelect {
             }
             if (var325 && !this.cd.fastCheck.exists(54525952)) {
                 this.increaseChosenTier(-1, this.tiers[this.curTierId].tier);
+                var cd4: Cooldown;
                 cd4 = this.cd;
                 cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                var cd5: Cooldown;
                 cd5 = this.cd;
                 cd5._setCd(218103808, 0.3 * this.cd.baseFps, null);
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
+            var var520: Bool;
             if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
+                var parent4: tool.Controller;
                 parent4 = controller3.parent;
                 if (!parent4.padIsPressed(parent4.get_bindings().padA[16]) && !parent4.padIsPressed(parent4.get_bindings().padB[16]) && !parent4.padIsPressed(parent4.get_bindings().padC[16])) {
+                    var var483: Int;
                     var483 = parent4.get_bindings().primary[16];
+                    var var493: Bool;
                     if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var483 >= 0) {
                         var493 = hxd.Key.isPressed(var483);
                     } else {
                         var493 = false;
                     }
+                    var var506: Bool;
                     if (!var493) {
+                        var var497: Int;
                         var497 = parent4.get_bindings().secondary[16];
                         if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var497 >= 0) {
                             var506 = hxd.Key.isPressed(var497);
@@ -591,7 +589,9 @@ class TierSelectFree extends TierSelect {
                         var506 = true;
                     }
                     if (!var506) {
+                        var var510: Int;
                         var510 = parent4.get_bindings().third[16];
+                        var var39: Bool;
                         if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var510 >= 0) {
                             var39 = hxd.Key.isPressed(var510);
                         } else {
@@ -901,11 +901,6 @@ class TierSelectFree extends TierSelect {
     }
 
     public override function validate(): Void {
-        var var32: (Void -> Float);
-        var var34: ((Float) -> Void);
-        var var82: (Void -> Float);
-        var var84: ((Float) -> Void);
-        var var89: Int;
         this.equipTier("BrutalityUp", this.chosenBrut);
         this.equipTier("TacticUp", this.chosenTact);
         this.equipTier("SurvivalUp", this.chosenSurv);
@@ -927,16 +922,19 @@ class TierSelectFree extends TierSelect {
         }
         var tw2: Tweenie = this.tw;
         var var31: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
+        var var32: (Void -> Float);
         if (var31 == null) {
             var32 = null;
         } else {
             var32 = () -> cast(var31(), Float);
         }
         var var33: ((Dynamic) -> Void) = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
+        var var34: ((Float) -> Void);
         var34 = var33;
         tw2.create_(var32, var34, null, 0.0, null, 100.0);
         var tw3: Tweenie = this.tw;
         var var81: (Void -> Dynamic) = () -> this.fb.y;
+        var var82: (Void -> Float);
         if (var81 == null) {
             var82 = null;
         } else {
@@ -947,8 +945,10 @@ class TierSelectFree extends TierSelect {
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(var1, Float);
     };
+        var var84: ((Float) -> Void);
         var84 = var83;
         var fbY: Float = this.fb.y;
+        var var89: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var89 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -962,11 +962,6 @@ class TierSelectFree extends TierSelect {
     }
 
     public function cancel(): Void {
-        var var23: (Void -> Float);
-        var var25: ((Float) -> Void);
-        var var46: (Void -> Float);
-        var var48: ((Float) -> Void);
-        var var52: Int;
         Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
         this.hero.onEquipedItemsChange(true);
         this.closing = true;
@@ -976,16 +971,19 @@ class TierSelectFree extends TierSelect {
         }
         var tw2: Tweenie = this.tw;
         var var22: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
+        var var23: (Void -> Float);
         if (var22 == null) {
             var23 = null;
         } else {
             var23 = () -> cast(var22(), Float);
         }
         var var24: ((Dynamic) -> Void) = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
+        var var25: ((Float) -> Void);
         var25 = var24;
         tw2.create_(var23, var25, null, 0.0, null, 100.0);
         var tw3: Tweenie = this.tw;
         var var45: (Void -> Dynamic) = () -> this.fb.y;
+        var var46: (Void -> Float);
         if (var45 == null) {
             var46 = null;
         } else {
@@ -996,8 +994,10 @@ class TierSelectFree extends TierSelect {
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(var1, Float);
     };
+        var var48: ((Float) -> Void);
         var48 = var47;
         var fbY: Float = this.fb.y;
+        var var52: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var52 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {

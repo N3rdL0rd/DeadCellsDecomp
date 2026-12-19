@@ -13,24 +13,6 @@ class Teleportation extends GameCinematic {
     public var to: Entity;
 
     public function new(hero: en.Hero, from: en.inter.Teleport, to: Entity) {
-        var cdInst: tool.Cooldown.CdInst;
-        var var38: (Void -> Float);
-        var var40: ((Float) -> Void);
-        var var117: (Void -> Float);
-        var var119: ((Float) -> Void);
-        var curLevelViewport3: Viewport;
-        var tw4: Tweenie;
-        var var152: (Void -> Dynamic);
-        var var153: (Void -> Float);
-        var var154: ((Dynamic) -> Void);
-        var var155: ((Float) -> Void);
-        var cd4: Cooldown;
-        var var180: Float;
-        var move3: (Void -> Void);
-        var var186: Float;
-        var var188: CdInst;
-        var var202: CdInst;
-        var var214: CdInst;
         super();
         this.hero = hero;
         this.to = to;
@@ -56,6 +38,7 @@ class Teleportation extends GameCinematic {
                 if (get2 != null) {
                     get2.frames = var84;
                 } else {
+                    var cdInst: tool.Cooldown.CdInst;
                     cdInst = new tool.Cooldown.CdInst(1323302912, var84);
                     heroCd.fastCheck.set(1323302912, cdInst);
                     heroCd.cdList.push(cdInst);
@@ -72,16 +55,19 @@ class Teleportation extends GameCinematic {
         } else {
             var tw3: Tweenie = curLevelViewport2.tw;
             var var37: (Void -> Dynamic) = () -> curLevelViewport2.zoom;
+            var var38: (Void -> Float);
             if (var37 == null) {
                 var38 = null;
             } else {
                 var38 = () -> cast(var37(), Float);
             }
             var var39: ((Dynamic) -> Void) = (var1) -> curLevelViewport2.set_zoom(cast(var1, Float));
+            var var40: ((Float) -> Void);
             var40 = var39;
             tw3.create_(var38, var40, null, 1.1, null, ds * 1000.0).update(curLevelViewport2.updateSizes);
         }
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
+        var var117: (Void -> Float);
         if ((() -> pr.Game.ME.curLevel.scroller.chromaticAberration) == null) {
             var117 = null;
         } else {
@@ -91,6 +77,7 @@ class Teleportation extends GameCinematic {
     
         };
         }
+        var var119: ((Float) -> Void);
         if (((_setV) -> pr.Game.ME.curLevel.scroller.chromaticAberration = cast(_setV, Float)) == null) {
             var119 = null;
         } else {
@@ -190,23 +177,34 @@ class Teleportation extends GameCinematic {
             if (var131 != null) {
                 if (var135 <= 0.0) {
                     hero.visible = false;
+                    var curLevelViewport3: Viewport;
                     curLevelViewport3 = pr.Game.ME.curLevel.viewport;
+                    var tw4: Tweenie;
                     tw4 = curLevelViewport3.tw;
+                    var var152: (Void -> Dynamic);
                     var152 = () -> curLevelViewport3.zoom;
+                    var var153: (Void -> Float);
                     if (var152 == null) {
                         var153 = null;
                     } else {
                         var153 = () -> cast(var152(), Float);
                     }
+                    var var154: ((Dynamic) -> Void);
                     var154 = (var1) -> curLevelViewport3.set_zoom(cast(var1, Float));
+                    var var155: ((Float) -> Void);
                     var155 = var154;
                     tw4.create_(var153, var155, null, 1.7, null, 400.0).update(curLevelViewport3.updateSizes);
                     pr.Game.ME.curLevel.fx.teleportLightBeam((from.cx + from.xr) * 24.0, 200, 0.4);
                     pr.Game.ME.curLevel.fx.customMask(16776658, 1.0, 0.2, 0.2, 0.2, false);
+                    var cd4: Cooldown;
                     cd4 = this.cd;
+                    var var180: Float;
                     var180 = 0.2 * this.cd.baseFps;
+                    var move3: (Void -> Void);
                     move3 = this.move;
+                    var var186: Float;
                     var186 = Math.ffloor(var180 * 1000.0) / 1000.0;
+                    var var188: CdInst;
                     var188 = cd4._getCdObject(796917760);
                     if (var188 != null && var186 < var188.frames && false) {
                     } else {
@@ -229,6 +227,7 @@ class Teleportation extends GameCinematic {
                             if (var186 <= 0.0) {
                                 move3();
                             } else {
+                                var var202: CdInst;
                                 var202 = cd4._getCdObject(796917760);
                                 if (var202 == null) {
                                     throw 'cannot bind onComplete(${796917760}): cooldown ${796917760} isn\'t running';
@@ -238,6 +237,7 @@ class Teleportation extends GameCinematic {
                         }
                     }
                 } else {
+                    var var214: CdInst;
                     var214 = cd3._getCdObject(792723456);
                     if (var214 == null) {
                         throw 'cannot bind onComplete(${792723456}): cooldown ${792723456} isn\'t running';
@@ -249,7 +249,6 @@ class Teleportation extends GameCinematic {
     }
 
     public function move(): Void {
-        var var61: CdInst;
         this.hero.setPosCase(this.to.cx, this.to.cy - 1, null, null);
         this.hero.onTeleportation();
         pr.Game.ME.curLevel.viewport.track(this.hero, true);
@@ -279,6 +278,7 @@ class Teleportation extends GameCinematic {
                 if (var43 <= 0.0) {
                     end2();
                 } else {
+                    var var61: CdInst;
                     var61 = cd2._getCdObject(805306368);
                     if (var61 == null) {
                         throw 'cannot bind onComplete(${805306368}): cooldown ${805306368} isn\'t running';

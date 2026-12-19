@@ -165,10 +165,6 @@ class ScoringInfo extends Process {
     }
 
     public function kill(instant: Bool = false): Void {
-        var var10: (Void -> Float);
-        var var12: ((Float) -> Void);
-        var var29: (Void -> Float);
-        var var31: ((Float) -> Void);
         if (this.killed) {
             return;
         }
@@ -179,6 +175,7 @@ class ScoringInfo extends Process {
         } else {
             var tw2: Tweenie = this.tw;
             var var9: (Void -> Dynamic) = () -> this.root.y;
+            var var10: (Void -> Float);
             if (var9 == null) {
                 var10 = null;
             } else {
@@ -189,16 +186,19 @@ class ScoringInfo extends Process {
         arg0Root.posChanged = true;
         arg0Root.y = cast(_setV, Float);
     };
+            var var12: ((Float) -> Void);
             var12 = var11;
             var _tween: Tween = Tweenie.inlineL357(tw2, var10, var12, null, this.root.y - 20.0, cast 1000);
             var tw3: Tweenie = this.tw;
             var var28: (Void -> Dynamic) = () -> this.root.alpha;
+            var var29: (Void -> Float);
             if (var28 == null) {
                 var29 = null;
             } else {
                 var29 = () -> cast(var28(), Float);
             }
             var var30: ((Dynamic) -> Void) = (_setV) -> this.root.alpha = cast(_setV, Float);
+            var var31: ((Float) -> Void);
             var31 = var30;
             _tween = Tweenie.inlineL357(tw3, var29, var31, null, 0.0, cast 1000);
             _tween.end(this.destroy);
@@ -213,44 +213,37 @@ class ScoringInfo extends Process {
     }
 
     public function checkCombo(): Void {
-        var tw2: Tweenie;
-        var wrapperX: Float;
-        var bounds: h2d.col.Bounds;
-        var var12: (Void -> Dynamic);
-        var var13: (Void -> Float);
-        var var14: ((Dynamic) -> Void);
-        var var15: ((Float) -> Void);
         var _tween: Tween;
-        var bonusPoints: Int;
-        var tw3: Tweenie;
-        var wrapperX2: Float;
-        var bounds2: h2d.col.Bounds;
-        var var57: (Void -> Dynamic);
-        var var58: (Void -> Float);
-        var var59: ((Dynamic) -> Void);
-        var var60: ((Float) -> Void);
         if (pr.Game.ME.scoring.hasBonusPoints()) {
             if (this.isHidden) {
                 this.isHidden = false;
+                var tw2: Tweenie;
                 tw2 = this.tw;
+                var wrapperX: Float;
                 wrapperX = this.wrapper.x;
+                var bounds: h2d.col.Bounds;
                 bounds = this.leftPart.getBounds(null, null);
+                var var12: (Void -> Dynamic);
                 var12 = () -> this.wrapper.x;
+                var var13: (Void -> Float);
                 if (var12 == null) {
                     var13 = null;
                 } else {
                     var13 = () -> cast(var12(), Float);
                 }
+                var var14: ((Dynamic) -> Void);
                 var14 = function(_setV: Dynamic) {
         var arg0Wrapper: h2d.Object<Dynamic> = this.wrapper;
         arg0Wrapper.posChanged = true;
         arg0Wrapper.x = cast(_setV, Float);
     };
+                var var15: ((Float) -> Void);
                 var15 = var14;
                 _tween = Tweenie.inlineL357(tw2, var13, var15, null, wrapperX + (bounds.xMax - bounds.xMin), 200.0);
                 _tween.end(() -> this.fxCombo());
                 this.previousMultCombo = pr.Game.ME.scoring.getBonusPoints();
             } else {
+                var bonusPoints: Int;
                 bonusPoints = pr.Game.ME.scoring.getBonusPoints();
                 if (this.previousMultCombo < bonusPoints) {
                     this.fxCombo();
@@ -260,20 +253,27 @@ class ScoringInfo extends Process {
         } else {
             if (!this.isHidden && !pr.Game.ME.scoring.hasBonusPoints()) {
                 this.isHidden = true;
+                var tw3: Tweenie;
                 tw3 = this.tw;
+                var wrapperX2: Float;
                 wrapperX2 = this.wrapper.x;
+                var bounds2: h2d.col.Bounds;
                 bounds2 = this.leftPart.getBounds(null, null);
+                var var57: (Void -> Dynamic);
                 var57 = () -> this.wrapper.x;
+                var var58: (Void -> Float);
                 if (var57 == null) {
                     var58 = null;
                 } else {
                     var58 = () -> cast(var57(), Float);
                 }
+                var var59: ((Dynamic) -> Void);
                 var59 = function(_setV: Dynamic) {
         var arg0Wrapper: h2d.Object<Dynamic> = this.wrapper;
         arg0Wrapper.posChanged = true;
         arg0Wrapper.x = cast(_setV, Float);
     };
+                var var60: ((Float) -> Void);
                 var60 = var59;
                 _tween = Tweenie.inlineL357(tw3, var58, var60, null, wrapperX2 - (bounds2.xMax - bounds2.xMin), 200.0);
             }
@@ -281,21 +281,10 @@ class ScoringInfo extends Process {
     }
 
     public function fxCombo(): Void {
-        var var6: (Void -> Float);
-        var var8: ((Float) -> Void);
-        var var46: (Void -> Float);
-        var var48: ((Float) -> Void);
-        var var63: (Void -> Float);
-        var var65: ((Float) -> Void);
-        var var109: (Void -> Float);
-        var var111: ((Float) -> Void);
-        var var120: (Void -> Float);
-        var var122: ((Float) -> Void);
-        var var132: (Void -> Float);
-        var var134: ((Float) -> Void);
         var t: Float = 0.3;
         var tw2: Tweenie = this.tw;
         var var5: (Void -> Dynamic) = () -> this.fxNovaCombo.scaleX;
+        var var6: (Void -> Float);
         if (var5 == null) {
             var6 = null;
         } else {
@@ -306,10 +295,12 @@ class ScoringInfo extends Process {
         arg0FxNovaCombo.posChanged = true;
         arg0FxNovaCombo.scaleX = cast(_setV, Float);
     };
+        var var8: ((Float) -> Void);
         var8 = var7;
         var _tween: Tween = Tweenie.inlineL357(tw2, var6, var8, this.get_pixelScale(), 2.0 * this.get_pixelScale(), t * 1000.0);
         var tw3: Tweenie = this.tw;
         var var45: (Void -> Dynamic) = () -> this.fxNovaCombo.scaleY;
+        var var46: (Void -> Float);
         if (var45 == null) {
             var46 = null;
         } else {
@@ -320,16 +311,19 @@ class ScoringInfo extends Process {
         arg0FxNovaCombo.posChanged = true;
         arg0FxNovaCombo.scaleY = cast(_setV, Float);
     };
+        var var48: ((Float) -> Void);
         var48 = var47;
         _tween = Tweenie.inlineL357(tw3, var46, var48, this.get_pixelScale(), 2.0 * this.get_pixelScale(), t * 1000.0);
         var tw4: Tweenie = this.tw;
         var var62: (Void -> Dynamic) = () -> this.fxNovaCombo.alpha;
+        var var63: (Void -> Float);
         if (var62 == null) {
             var63 = null;
         } else {
             var63 = () -> cast(var62(), Float);
         }
         var var64: ((Dynamic) -> Void) = (_setV) -> this.fxNovaCombo.alpha = cast(_setV, Float);
+        var var65: ((Float) -> Void);
         var65 = var64;
         _tween = Tweenie.inlineL357(tw4, var63, var65, 0.75, 0.0, t * 1000.0);
         var spr: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(this.leftPart);
@@ -356,6 +350,7 @@ class ScoringInfo extends Process {
         t = 0.3;
         var tw5: Tweenie = this.tw;
         var var108: (Void -> Dynamic) = () -> spr.scaleX;
+        var var109: (Void -> Float);
         if (var108 == null) {
             var109 = null;
         } else {
@@ -365,10 +360,12 @@ class ScoringInfo extends Process {
         spr.posChanged = true;
         spr.scaleX = cast(_setV, Float);
     };
+        var var111: ((Float) -> Void);
         var111 = var110;
         _tween = Tweenie.inlineL357(tw5, var109, var111, null, 2.0, t * 1000.0);
         var tw6: Tweenie = this.tw;
         var var119: (Void -> Dynamic) = () -> spr.scaleY;
+        var var120: (Void -> Float);
         if (var119 == null) {
             var120 = null;
         } else {
@@ -378,16 +375,19 @@ class ScoringInfo extends Process {
         spr.posChanged = true;
         spr.scaleY = cast(_setV, Float);
     };
+        var var122: ((Float) -> Void);
         var122 = var121;
         _tween = Tweenie.inlineL357(tw6, var120, var122, null, 2.0, t * 1000.0);
         var tw7: Tweenie = this.tw;
         var var131: (Void -> Dynamic) = () -> spr.alpha;
+        var var132: (Void -> Float);
         if (var131 == null) {
             var132 = null;
         } else {
             var132 = () -> cast(var131(), Float);
         }
         var var133: ((Dynamic) -> Void) = (_setV) -> spr.alpha = cast(_setV, Float);
+        var var134: ((Float) -> Void);
         var134 = var133;
         _tween = Tweenie.inlineL357(tw7, var132, var134, cast 1, 0.0, t * 1000.0);
         _tween.end(() -> {
@@ -402,22 +402,11 @@ class ScoringInfo extends Process {
     }
 
     public function fxTime(): Void {
-        var var11: (Void -> Float);
-        var var13: ((Float) -> Void);
-        var var45: (Void -> Float);
-        var var47: ((Float) -> Void);
-        var var62: (Void -> Float);
-        var var64: ((Float) -> Void);
-        var var110: (Void -> Float);
-        var var112: ((Float) -> Void);
-        var var121: (Void -> Float);
-        var var123: ((Float) -> Void);
-        var var133: (Void -> Float);
-        var var135: ((Float) -> Void);
         this.previousTime = Std.int(pr.Game.ME.scoring.getTimeLeftS());
         var t: Float = 0.3;
         var tw2: Tweenie = this.tw;
         var var10: (Void -> Dynamic) = () -> this.fxNovaTime.scaleX;
+        var var11: (Void -> Float);
         if (var10 == null) {
             var11 = null;
         } else {
@@ -428,10 +417,12 @@ class ScoringInfo extends Process {
         arg0FxNovaTime.posChanged = true;
         arg0FxNovaTime.scaleX = cast(_setV, Float);
     };
+        var var13: ((Float) -> Void);
         var13 = var12;
         var _tween: Tween = Tweenie.inlineL357(tw2, var11, var13, this.get_pixelScale() * 0.5, this.get_pixelScale(), t * 1000.0);
         var tw3: Tweenie = this.tw;
         var var44: (Void -> Dynamic) = () -> this.fxNovaTime.scaleY;
+        var var45: (Void -> Float);
         if (var44 == null) {
             var45 = null;
         } else {
@@ -442,16 +433,19 @@ class ScoringInfo extends Process {
         arg0FxNovaTime.posChanged = true;
         arg0FxNovaTime.scaleY = cast(_setV, Float);
     };
+        var var47: ((Float) -> Void);
         var47 = var46;
         _tween = Tweenie.inlineL357(tw3, var45, var47, this.get_pixelScale() * 0.5, this.get_pixelScale(), t * 1000.0);
         var tw4: Tweenie = this.tw;
         var var61: (Void -> Dynamic) = () -> this.fxNovaTime.alpha;
+        var var62: (Void -> Float);
         if (var61 == null) {
             var62 = null;
         } else {
             var62 = () -> cast(var61(), Float);
         }
         var var63: ((Dynamic) -> Void) = (_setV) -> this.fxNovaTime.alpha = cast(_setV, Float);
+        var var64: ((Float) -> Void);
         var64 = var63;
         _tween = Tweenie.inlineL357(tw4, var62, var64, 0.75, 0.0, t * 1000.0);
         var spr: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(this.rightPart);
@@ -478,6 +472,7 @@ class ScoringInfo extends Process {
         t = 0.3;
         var tw5: Tweenie = this.tw;
         var var109: (Void -> Dynamic) = () -> spr.scaleX;
+        var var110: (Void -> Float);
         if (var109 == null) {
             var110 = null;
         } else {
@@ -487,10 +482,12 @@ class ScoringInfo extends Process {
         spr.posChanged = true;
         spr.scaleX = cast(_setV, Float);
     };
+        var var112: ((Float) -> Void);
         var112 = var111;
         _tween = Tweenie.inlineL357(tw5, var110, var112, null, 2.0, t * 1000.0);
         var tw6: Tweenie = this.tw;
         var var120: (Void -> Dynamic) = () -> spr.scaleY;
+        var var121: (Void -> Float);
         if (var120 == null) {
             var121 = null;
         } else {
@@ -500,16 +497,19 @@ class ScoringInfo extends Process {
         spr.posChanged = true;
         spr.scaleY = cast(_setV, Float);
     };
+        var var123: ((Float) -> Void);
         var123 = var122;
         _tween = Tweenie.inlineL357(tw6, var121, var123, null, 2.0, t * 1000.0);
         var tw7: Tweenie = this.tw;
         var var132: (Void -> Dynamic) = () -> spr.alpha;
+        var var133: (Void -> Float);
         if (var132 == null) {
             var133 = null;
         } else {
             var133 = () -> cast(var132(), Float);
         }
         var var134: ((Dynamic) -> Void) = (_setV) -> spr.alpha = cast(_setV, Float);
+        var var135: ((Float) -> Void);
         var135 = var134;
         _tween = Tweenie.inlineL357(tw7, var133, var135, cast 1, 0.0, t * 1000.0);
         _tween.end(() -> {
@@ -524,18 +524,6 @@ class ScoringInfo extends Process {
     }
 
     public override function onResize(): Void {
-        var frameData2: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var19: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var var131: Float;
-        var var166: h2d.col.IPoint;
-        var var265: h2d.col.IPoint;
-        var var361: h2d.col.IPoint;
         super.onResize();
         var comboBG2: HSprite = this.comboBG;
         var pixelScale: Float = this.get_pixelScale();
@@ -564,15 +552,22 @@ class ScoringInfo extends Process {
         textScore2.scaleY = pixelScale4;
         this.textTime.onResize();
         var wrapper2: h2d.Object<Dynamic> = this.wrapper;
+        var var131: Float;
         if (this.isHidden) {
             var comboBG3: HSprite = this.comboBG;
+            var var19: h2d.col.IPoint;
             if (!comboBG3.destroyed && comboBG3.lib != null && comboBG3.groupName != null && comboBG3.frameData != null) {
+                var frameData2: FrameData;
                 frameData2 = comboBG3.frameData;
                 comboBG3.rawTile.setPosition(frameData2.x, frameData2.y);
                 comboBG3.rawTile.setSize(frameData2.wid, frameData2.hei);
+                var realX2: Float;
                 realX2 = frameData2.realX;
+                var realY2: Float;
                 realY2 = frameData2.realY;
+                var realWid2: Float;
                 realWid2 = frameData2.realWid;
+                var realHei2: Float;
                 realHei2 = frameData2.realHei;
                 var19 = new h2d.col.IPoint();
                 if (!comboBG3.pivot.isUndefined && !comboBG3.pivot.usingFactor) {
@@ -585,7 +580,9 @@ class ScoringInfo extends Process {
                     }
                 }
             } else {
+                var rawTileWidth: Float;
                 rawTileWidth = comboBG3.rawTile.width;
+                var rawTileHeight: Float;
                 rawTileHeight = comboBG3.rawTile.height;
                 var19 = new h2d.col.IPoint();
                 if (!comboBG3.pivot.isUndefined && !comboBG3.pivot.usingFactor) {
@@ -612,6 +609,7 @@ class ScoringInfo extends Process {
         wrapper2.y = var141;
         var rightPart2: h2d.Object<Dynamic> = this.rightPart;
         var comboBG4: HSprite = this.comboBG;
+        var var166: h2d.col.IPoint;
         if (!comboBG4.destroyed && comboBG4.lib != null && comboBG4.groupName != null && comboBG4.frameData != null) {
             var frameData3: FrameData = comboBG4.frameData;
             comboBG4.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -653,6 +651,7 @@ class ScoringInfo extends Process {
         var fxNovaCombo2: HSprite = this.fxNovaCombo;
         var leftPartX: Float = this.leftPart.x;
         var comboBG5: HSprite = this.comboBG;
+        var var265: h2d.col.IPoint;
         if (!comboBG5.destroyed && comboBG5.lib != null && comboBG5.groupName != null && comboBG5.frameData != null) {
             var frameData4: FrameData = comboBG5.frameData;
             comboBG5.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -690,6 +689,7 @@ class ScoringInfo extends Process {
         var var338: Float = leftPartX + comboBG5.rawTile.width * this.comboBG.scaleX * 0.5;
         var leftPartY: Float = this.leftPart.y;
         var comboBG6: HSprite = this.comboBG;
+        var var361: h2d.col.IPoint;
         if (!comboBG6.destroyed && comboBG6.lib != null && comboBG6.groupName != null && comboBG6.frameData != null) {
             var frameData5: FrameData = comboBG6.frameData;
             comboBG6.rawTile.setPosition(frameData5.x, frameData5.y);
@@ -738,8 +738,6 @@ class ScoringInfo extends Process {
     }
 
     public override function update(): Void {
-        var var65: pr.Game;
-        var scoring2: ScoringMode;
         super.update();
         this.checkCombo();
         if (pr.Game.ME.scoring.hasBonusPoints()) {
@@ -749,7 +747,9 @@ class ScoringInfo extends Process {
         this.textTime.set_text(Lang.dTime(pr.Game.ME.scoring.getTimeLeftS()));
         if (Std.int(pr.Game.ME.scoring.getTimeLeftS()) < this.previousTime) {
             for (v in this.warningValue) {
+                var var65: pr.Game;
                 var65 = pr.Game.ME;
+                var scoring2: ScoringMode;
                 scoring2 = var65.scoring;
                 if (Std.int(var65.scoring.getTimeLeftS()) == v) {
                     if (v == 120) {

@@ -36,12 +36,10 @@ class ServerApi {
     }
 
     public static function request(url: String, params: haxe.ds.StringMap<String>, userRequired: Null<Bool>, onData: ((tool.Result) -> Void)): Void {
-        var h: AsyncHttp;
-        var k: { function hasNext(): Bool; function next(): String; };
-        var k1: String;
         if (url.charCodeAt(0) != 47) {
             throw "Invalid URL";
         }
+        var h: AsyncHttp;
         if (Main.ME != null && Main.ME.options != null && Main.ME.options.uniqId != null) {
             h = new AsyncHttp(tool.ServerApi.HOST + url);
             h.setTimeout(20.0);
@@ -51,8 +49,10 @@ class ServerApi {
             h.setParameter("version", GitVersion.HASH + ":" + GitVersion.BUILD_DATE);
             h.setParameter("uniqId", Main.ME.options.uniqId);
             if (params != null) {
+                var k: { function hasNext(): Bool; function next(): String; };
                 k = params.keys();
                 while (k.hasNext()) {
+                    var k1: String;
                     k1 = k.next();
                     if (k1 == "key_payload") {
                         continue;
@@ -185,8 +185,6 @@ class ServerApi {
     }
 
     public static function __anon_35073(params: __ClosureCtx_21489, userRequired: String, onData: String): Void {
-        var payload: String;
-        var hash: String;
         if (userRequired == null && cast((switch (params) { case __ClosureCtx_21489.Ctx(_, __param, _, _): __param; }), Bool)) {
             haxe.Timer.delay(() -> (switch (params) { case __ClosureCtx_21489.Ctx(_, _, __param, _): __param; })(tool.Result.Error("Unable to retrieve userId")), 1);
             return;
@@ -198,7 +196,9 @@ class ServerApi {
             (switch (params) { case __ClosureCtx_21489.Ctx(_, _, _, __param): __param; }).setParameter("uname", onData);
             (switch (params) { case __ClosureCtx_21489.Ctx(_, _, _, __param): __param; }).setParameter("pfId", userRequired);
             if ((switch (params) { case __ClosureCtx_21489.Ctx(__param, _, _, _): __param; }) != null && (switch (params) { case __ClosureCtx_21489.Ctx(__param, _, _, _): __param; }).exists("key_payload")) {
+                var payload: String;
                 payload = (switch (params) { case __ClosureCtx_21489.Ctx(__param, _, _, _): __param; }).get("key_payload") + ":" + userRequired;
+                var hash: String;
                 hash = sys.ssl.Digest.make(haxe.io.Bytes.ofString(payload, null), cast "SHA256").toHex();
                 (switch (params) { case __ClosureCtx_21489.Ctx(_, _, _, __param): __param; }).setParameter("key", hash);
             }

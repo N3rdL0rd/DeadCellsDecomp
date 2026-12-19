@@ -76,38 +76,29 @@ class DookuInteractionTurnMobIntoElite extends en.dookuInteractions.DookuInterac
     }
 
     public function getRandomMob(): en.Mob {
-        var var31: tool.DecisionHelper.DecisionElement;
-        var score2: Float;
-        var item2: en.Mob;
-        var parentHero: en.Hero;
-        var var20: Float;
-        var var42: Float;
-        var var50: Float;
-        var var56: Float;
-        var var64: Float;
-        var var86: tool.DecisionHelper.DecisionElement;
-        var score3: Float;
-        var item3: en.Mob;
-        var parentHero2: en.Hero;
-        var var100: Float;
-        var var106: Float;
-        var var116: Float;
-        var var122: Float;
-        var var132: Float;
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.possibleMobs : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var8 in 0...dhElementsCount) {
             if (!dh.all[var8].out) {
+                var var31: tool.DecisionHelper.DecisionElement;
                 var31 = dh.all[var8];
+                var score2: Float;
                 score2 = var31.score;
+                var item2: en.Mob;
                 item2 = dh.all[var8].item;
+                var parentHero: en.Hero;
                 parentHero = this.parent.hero;
+                var var20: Float;
                 if (parentHero == null) {
                     var20 = 99999.0;
                 } else {
+                    var var42: Float;
                     var42 = (item2.cx + item2.xr) * 24.0;
+                    var var50: Float;
                     var50 = (item2.cy + item2.yr) * 24.0 - item2.hei * 0.5;
+                    var var56: Float;
                     var56 = (parentHero.cx + parentHero.xr) * 24.0;
+                    var var64: Float;
                     var64 = (parentHero.cy + parentHero.yr) * 24.0 - parentHero.hei * 0.5;
                     var20 = Math.sqrt((var42 - var56) * (var42 - var56) + (var50 - var64) * (var50 - var64));
                 }
@@ -117,16 +108,25 @@ class DookuInteractionTurnMobIntoElite extends en.dookuInteractions.DookuInterac
         var dhElementsCount2: Int = dh.elementsCount;
         for (var77 in 0...dhElementsCount2) {
             if (!dh.all[var77].out) {
+                var var86: tool.DecisionHelper.DecisionElement;
                 var86 = dh.all[var77];
+                var score3: Float;
                 score3 = var86.score;
+                var item3: en.Mob;
                 item3 = dh.all[var77].item;
+                var parentHero2: en.Hero;
                 parentHero2 = this.parent.hero;
+                var var100: Float;
                 if (parentHero2 == null) {
                     var100 = 99999.0;
                 } else {
+                    var var106: Float;
                     var106 = (item3.cx + item3.xr) * 24.0;
+                    var var116: Float;
                     var116 = (item3.cy + item3.yr) * 24.0 - item3.hei * 0.5;
+                    var var122: Float;
                     var122 = (parentHero2.cx + parentHero2.xr) * 24.0;
+                    var var132: Float;
                     var132 = (parentHero2.cy + parentHero2.yr) * 24.0 - parentHero2.hei * 0.5;
                     var100 = Math.sqrt((var106 - var122) * (var106 - var122) + (var116 - var132) * (var116 - var132));
                 }

@@ -330,8 +330,8 @@ class EDBR_Alucard extends EnterDookuBRCineBase {
     }
 
     public override function canSkip(): Bool {
-        var var6: Null<Int>;
         var userStory: tool.StoryManager = pr.Game.ME.user.story;
+        var var6: Null<Int>;
         if (userStory.counters.exists("hasSeenDookuAlucardCine")) {
             var6 = userStory.counters.get("hasSeenDookuAlucardCine");
         } else {

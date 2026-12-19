@@ -60,12 +60,12 @@ class CaptainChicken extends en.TwitchPet {
     }
 
     public override function say(str: String, bgCol: Null<Int>, offsetX: Null<Int>, offsetY: Null<Int>): Void {
-        var var16: Float;
         super.say(str, bgCol, null, null);
         if (this.lastSay != null) {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
             var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+            var var16: Float;
             if (get2 == null) {
                 var16 = 0.0;
             } else {
@@ -320,8 +320,8 @@ class CaptainChicken extends en.TwitchPet {
     }
 
     public override function dispose(): Void {
-        var var14: Bool;
         super.dispose();
+        var var14: Bool;
         if (this._level.game != null && this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
             var14 = gameHero.life > 0 && !gameHero.destroyed;
@@ -494,21 +494,13 @@ class CaptainChicken extends en.TwitchPet {
     }
 
     public override function postUpdate(): Void {
-        var var5: Room;
-        var var6: LevelMap;
-        var var20: Room;
-        var var22: LevelMap;
-        var var27: Room;
-        var var29: LevelMap;
-        var var42: Room;
-        var var44: LevelMap;
-        var var51: Room;
-        var var53: LevelMap;
         super.postUpdate();
         if (this.permanentLT != null && this._level.game != null) {
+            var var5: Room;
             if (this._level == null) {
                 var5 = null;
             } else {
+                var var6: LevelMap;
                 if (this._level == null) {
                     var6 = null;
                 } else {
@@ -517,11 +509,17 @@ class CaptainChicken extends en.TwitchPet {
                 var5 = var6.getRoomAt(this.cx, this.cy);
             }
             if (var5 != null) {
+                var var42: Room;
+                var var44: LevelMap;
+                var var51: Room;
+                var var53: LevelMap;
                 if (this.permanentLT.visible) {
                     if (!this._level.game.hasCinematic()) {
+                        var var20: Room;
                         if (this._level == null) {
                             var20 = null;
                         } else {
+                            var var22: LevelMap;
                             if (this._level == null) {
                                 var22 = null;
                             } else {
@@ -530,9 +528,11 @@ class CaptainChicken extends en.TwitchPet {
                             var20 = var22.getRoomAt(this.cx, this.cy);
                         }
                         if (var20.rType != "Shop") {
+                            var var27: Room;
                             if (this._level == null) {
                                 var27 = null;
                             } else {
+                                var var29: LevelMap;
                                 if (this._level == null) {
                                     var29 = null;
                                 } else {
@@ -615,344 +615,41 @@ class CaptainChicken extends en.TwitchPet {
     }
 
     public override function fixedUpdate(): Void {
-        var var7: LevelMap;
-        var var128: LevelMap;
-        var cx2: Int;
-        var var131: Int;
-        var yr2: Float;
-        var var11: LevelMap;
-        var groundYr: Float;
-        var var21: Bool;
-        var var154: LevelMap;
-        var var156: Int;
-        var var157: Int;
-        var var20: Float;
-        var cdInst: tool.Cooldown.CdInst;
-        var var202: Float;
-        var cdInst2: tool.Cooldown.CdInst;
-        var bpf: Platform;
-        var parent2: Entity;
-        var var236: Float;
-        var var245: Float;
-        var var258: Float;
-        var var265: LevelMap;
-        var cx3: Int;
-        var cy2: Int;
-        var var285: Bool;
-        var cd5: tool.Cooldown;
-        var var44: Bool;
-        var parent4: Entity;
-        var var365: Float;
-        var parent3: Entity;
-        var var382: Float;
-        var tx2: Float;
-        var ty2: Float;
-        var d: Float;
-        var spd: Float;
-        var a1: Float;
-        var parent5: Entity;
-        var var432: LevelMap;
-        var var435: LevelMap;
-        var cx4: Int;
-        var var440: Int;
-        var yr3: Float;
-        var var460: LevelMap;
-        var var494: Bool;
-        var var474: LevelMap;
-        var var476: Int;
-        var var477: Int;
-        var var502: Float;
-        var target2: Entity;
-        var var535: Int;
-        var gameHero3: en.Hero;
-        var var616: Bool;
-        var target: Entity;
-        var gameHero4: en.Hero;
-        var e: tool.Team.TeamIterator;
-        var var620: tool.Team;
-        var e1: Entity;
-        var is3: Bool;
-        var var631: Float;
-        var var633: Float;
-        var cx5: Int;
-        var cx6: Float;
-        var xr2: Float;
-        var var638: Float;
-        var e1Cx: Int;
-        var e1Cx2: Float;
-        var e1Xr: Float;
-        var var643: Float;
-        var cy3: Int;
-        var cy4: Float;
-        var yr4: Float;
-        var var647: Float;
-        var hei2: Float;
-        var var650: Float;
-        var e1Cy: Int;
-        var e1Cy2: Float;
-        var e1Yr: Float;
-        var var654: Float;
-        var e1Hei: Float;
-        var var657: Float;
-        var var59: Bool;
-        var var665: pr.Level;
-        var gameHero: en.Hero;
-        var is2: Bool;
-        var var65: Bool;
-        var var671: LevelMap;
-        var e1Cx3: Int;
-        var e1Cy3: Int;
-        var wid4: Int;
-        var e1Cx4: Int;
-        var var693: Int;
-        var e1Cy4: Int;
-        var var703: Bool;
-        var cx7: Int;
-        var cx8: Float;
-        var xr3: Float;
-        var var712: Int;
-        var cy5: Int;
-        var cy6: Float;
-        var yr5: Float;
-        var var718: Float;
-        var hei3: Float;
-        var var725: Int;
-        var e1Cx5: Int;
-        var e1Cx6: Float;
-        var e1Xr2: Float;
-        var var734: Int;
-        var e1Cy5: Int;
-        var e1Cy6: Float;
-        var e1Yr2: Float;
-        var var740: Float;
-        var e1Hei2: Float;
-        var var747: Int;
-        var var748: Int;
-        var var749: Int;
-        var var69: Int;
-        var var70: Int;
-        var var751: LevelMap;
-        var wid2: Int;
-        var var770: Bool;
-        var wid5: Int;
-        var var784: LevelMap;
-        var var790: Array<Int>;
-        var var791: Int;
-        var var793: Int;
-        var var795: Int;
-        var var75: Bool;
-        var var838: LevelMap;
-        var var840: Int;
-        var wid6: Int;
-        var var843: Int;
-        var var77: Bool;
-        var fastSpots2: Array<SpotFlags>;
-        var var78: SpotFlags;
-        var var850: Int;
-        var var856: LevelMap;
-        var wid7: Int;
-        var var878: Bool;
-        var wid8: Int;
-        var var23: LevelMap;
-        var var897: Array<Int>;
-        var var898: Int;
-        var var900: Int;
-        var var902: Int;
-        var var80: Bool;
-        var var947: LevelMap;
-        var var949: Int;
-        var wid9: Int;
-        var var952: Int;
-        var var81: Bool;
-        var fastSpots3: Array<SpotFlags>;
-        var var957: SpotFlags;
-        var var961: Int;
-        var var966: Bool;
-        var var969: Int;
-        var var970: Int;
-        var var972: Int;
-        var var974: Int;
-        var var975: Bool;
-        var var976: Int;
-        var var977: Int;
-        var var978: Int;
-        var var979: Int;
-        var var981: Int;
-        var var985: Int;
-        var var85: Int;
-        var var86: Int;
-        var var986: Bool;
-        var var88: Int;
-        var var989: LevelMap;
-        var wid3: Int;
-        var var1008: Bool;
-        var wid10: Int;
-        var var1022: LevelMap;
-        var var1028: Array<Int>;
-        var var1029: Int;
-        var var1031: Int;
-        var var1033: Int;
-        var var94: Bool;
-        var var1076: LevelMap;
-        var var1078: Int;
-        var wid11: Int;
-        var var1081: Int;
-        var var96: Bool;
-        var fastSpots4: Array<SpotFlags>;
-        var var1086: SpotFlags;
-        var var1090: Int;
-        var var1096: Int;
-        var var1102: Int;
-        var var1105: LevelMap;
-        var wid12: Int;
-        var var1127: Bool;
-        var wid13: Int;
-        var var1141: LevelMap;
-        var var1147: Array<Int>;
-        var var1148: Int;
-        var var1150: Int;
-        var var1152: Int;
-        var var1196: Bool;
-        var var1198: LevelMap;
-        var var1200: Int;
-        var wid14: Int;
-        var var1203: Int;
-        var var1206: Bool;
-        var fastSpots5: Array<SpotFlags>;
-        var var1209: SpotFlags;
-        var var1213: Int;
-        var var1219: Int;
-        var var1223: Int;
-        var var1224: Int;
-        var var1225: Int;
-        var var1226: Int;
-        var var97: ((Int, Int) -> Bool);
-        var var1230: Int;
-        var var1231: Int;
-        var var1233: Int;
-        var var1235: Int;
-        var var1236: Bool;
-        var var1237: Int;
-        var var1238: Int;
-        var var1239: Int;
-        var var1240: Int;
-        var var1244: Int;
-        var var1248: Int;
-        var var1249: Int;
-        var var1250: Int;
-        var var1251: Bool;
-        var var1254: Int;
-        var var1256: Bool;
-        var var1258: Int;
-        var var1264: Int;
-        var var1266: Bool;
-        var var1268: Int;
-        var var1273: pr.Level;
-        var gameHero5: en.Hero;
-        var var1277: Float;
-        var var1279: Float;
-        var cx9: Int;
-        var cx10: Float;
-        var xr4: Float;
-        var var1284: Float;
-        var e1Cx7: Int;
-        var e1Cx8: Float;
-        var e1Xr3: Float;
-        var var1289: Float;
-        var cy7: Int;
-        var cy8: Float;
-        var yr6: Float;
-        var var1293: Float;
-        var hei4: Float;
-        var var1296: Float;
-        var e1Cy7: Int;
-        var e1Cy8: Float;
-        var e1Yr3: Float;
-        var var1300: Float;
-        var e1Hei3: Float;
-        var var1303: Float;
-        var var1309: pr.Level;
-        var gameHero2: en.Hero;
-        var var1312: Float;
-        var var1314: Float;
-        var cx11: Int;
-        var cx12: Float;
-        var xr5: Float;
-        var var1319: Float;
-        var targetCx: Int;
-        var targetCx2: Float;
-        var targetXr: Float;
-        var var1324: Float;
-        var cy9: Int;
-        var cy10: Float;
-        var yr7: Float;
-        var var1328: Float;
-        var hei5: Float;
-        var var1331: Float;
-        var targetCy: Int;
-        var targetCy2: Float;
-        var targetYr: Float;
-        var var1335: Float;
-        var targetHei: Float;
-        var var1338: Float;
-        var var1344: Bool;
-        var cd7: tool.Cooldown;
-        var var98: Array<Float>;
-        var dps: Float;
-        var var1375: Float;
-        var var1384: Float;
-        var var1389: Float;
-        var var1402: Float;
-        var var1416: Float;
-        var var1419: Float;
-        var var1435: Float;
-        var var1443: Float;
-        var tick: Float;
-        var var1461: Dynamic;
-        var var1464: Float;
-        var typeof2: Type.ValueType;
-        var var111: String;
-        var var100: Array<Float>;
-        var var1485: Float;
-        var var1494: Float;
-        var var1499: Float;
-        var var1512: Float;
-        var var1526: Float;
-        var var1544: Float;
-        var var1560: Float;
-        var var1568: Float;
-        var gameHero6: en.Hero;
-        var brutalityTier2: Int;
-        var survivalTier2: Int;
-        var tacticTier2: Int;
-        var var1600: Int;
-        var var1602: Dynamic;
-        var var1603: Int;
-        var a: tool.atk.AttackData;
         this.hasGravity = !this.cd.fastCheck.exists(838860800) && !this.cd.fastCheck.exists(1220542464);
         super.fixedUpdate();
+        var var21: Bool;
         if (!this.cd.fastCheck.exists(838860800)) {
             if (this._level != null) {
+                var var7: LevelMap;
                 if (this._level == null) {
                     var7 = null;
                 } else {
                     var7 = this._level.map;
                 }
                 if (var7 != null) {
+                    var var128: LevelMap;
                     if (this._level == null) {
                         var128 = null;
                     } else {
                         var128 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var131: Int;
                     var131 = this.cy + 1;
+                    var var154: LevelMap;
+                    var var156: Int;
+                    var var157: Int;
                     if (cx2 < 0 || cx2 >= var128.wid || var131 < 0 || var131 >= var128.hei || var128.collisions[cx2 + var131 * var128.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var11: LevelMap;
                         if (this._level == null) {
                             var11 = null;
                         } else {
                             var11 = this._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var11.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
                             var21 = true;
@@ -993,6 +690,7 @@ class CaptainChicken extends en.TwitchPet {
         } else {
             var21 = false;
         }
+        var var20: Float;
         if (var21 && !this.cd.fastCheck.exists(1222639616)) {
             var cd2: tool.Cooldown = this.cd;
             var20 = (0.8 + Math.random() * 0.3999999999999999) * this.cd.baseFps * 1000.0;
@@ -1010,6 +708,7 @@ class CaptainChicken extends en.TwitchPet {
                     if (get2 != null) {
                         get2.frames = var20;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(1216348160, var20);
                         cd2.fastCheck.set(1216348160, cdInst);
                         cd2.cdList.push(cdInst);
@@ -1019,6 +718,7 @@ class CaptainChicken extends en.TwitchPet {
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(1216348160);
+            var var202: Float;
             if (get3 == null) {
                 var202 = 0.0;
             } else {
@@ -1039,6 +739,7 @@ class CaptainChicken extends en.TwitchPet {
                     if (get4 != null) {
                         get4.frames = var20;
                     } else {
+                        var cdInst2: tool.Cooldown.CdInst;
                         cdInst2 = new tool.Cooldown.CdInst(1222639616, var20);
                         cd3.fastCheck.set(1222639616, cdInst2);
                         cd3.cdList.push(cdInst2);
@@ -1048,27 +749,36 @@ class CaptainChicken extends en.TwitchPet {
         }
         if (!this.cd.fastCheck.exists(486539264)) {
             if (this.cd.fastCheck.exists(838860800)) {
+                var bpf: Platform;
                 bpf = this.getBeneathPf();
+                var parent2: Entity;
                 parent2 = this.parent;
+                var var236: Float;
                 if (parent2 == null) {
                     var236 = 99999.0;
                 } else {
                     if (parent2 == null) {
                         var20 = 99999.0;
                     } else {
+                        var var245: Float;
                         var245 = this.cx + this.xr - (parent2.cx + parent2.xr);
+                        var var258: Float;
                         var258 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent2.cy + parent2.yr - 0.020833333333333332 * parent2.hei);
                         var20 = var245 * var245 + var258 * var258;
                     }
                     var236 = Math.sqrt(var20);
                 }
+                var var285: Bool;
                 if (var236 <= 7.0 && bpf != null && bpf == this.parent.get_pf()) {
+                    var var265: LevelMap;
                     if (this._level == null) {
                         var265 = null;
                     } else {
                         var265 = this._level.map;
                     }
+                    var cx3: Int;
                     cx3 = this.cx;
+                    var cy2: Int;
                     cy2 = this.cy;
                     var285 = !(cx3 < 0 || cx3 >= var265.wid || cy2 < 0 || cy2 >= var265.hei || var265.collisions[cx3 + cy2 * var265.wid] & 1 != 0);
                 } else {
@@ -1077,8 +787,10 @@ class CaptainChicken extends en.TwitchPet {
                 if (var285) {
                     this.stopFlight();
                 } else {
+                    var cd5: tool.Cooldown;
                     cd5 = this.cd;
                     var20 = 0.3 * this.cd.baseFps;
+                    var var44: Bool;
                     if (cd5.fastCheck.exists(694157312)) {
                         var44 = true;
                     } else {
@@ -1093,19 +805,28 @@ class CaptainChicken extends en.TwitchPet {
                         } else {
                             super.bump(0.0, 0.09 * (0.9 + Math.random() * 0.20000000000000007), null);
                         }
+                        var parent4: Entity;
                         parent4 = this.parent;
+                        var var365: Float;
                         var365 = (parent4.cx + parent4.xr) * 24.0 + Math.random() * 15.0 * (Std.random(2) * 2 - 1);
+                        var parent3: Entity;
                         parent3 = this.parent;
                         this.goto(var365, (parent3.cy + parent3.yr) * 24.0 - 48.0);
                     }
                 }
                 var20 = (this.cx + this.xr) * 24.0;
+                var var382: Float;
                 var382 = (this.cy + this.yr) * 24.0;
+                var tx2: Float;
                 tx2 = this.tx;
+                var ty2: Float;
                 ty2 = this.ty;
+                var d: Float;
                 d = Math.sqrt((var20 - tx2) * (var20 - tx2) + (var382 - ty2) * (var382 - ty2));
                 if (d > 5.0) {
+                    var spd: Float;
                     spd = 0.1 * (d > 144.0 ? 1.5 : 1.0);
+                    var a1: Float;
                     a1 = Math.atan2(this.ty - (this.cy + this.yr) * 24.0, this.tx - (this.cx + this.xr) * 24.0);
                     this.dx += Math.cos(a1) * spd;
                     this.dy += Math.sin(a1) * spd;
@@ -1115,27 +836,38 @@ class CaptainChicken extends en.TwitchPet {
                     this.dy *= 0.75;
                 }
             } else {
+                var parent5: Entity;
                 parent5 = this.parent;
                 this.tx = (parent5.cx + parent5.xr) * 24.0;
                 if (this.getBeneathPf() != this.parent.get_pf()) {
                     this.startFlight();
                 }
+                var var494: Bool;
                 if (this._level != null) {
+                    var var432: LevelMap;
                     if (this._level == null) {
                         var432 = null;
                     } else {
                         var432 = this._level.map;
                     }
                     if (var432 != null) {
+                        var var435: LevelMap;
                         if (this._level == null) {
                             var435 = null;
                         } else {
                             var435 = this._level.map;
                         }
+                        var cx4: Int;
                         cx4 = this.cx;
+                        var var440: Int;
                         var440 = this.cy + 1;
+                        var var474: LevelMap;
+                        var var476: Int;
+                        var var477: Int;
                         if (cx4 < 0 || cx4 >= var435.wid || var440 < 0 || var440 >= var435.hei || var435.collisions[cx4 + var440 * var435.wid] & 1 != 0) {
+                            var yr3: Float;
                             yr3 = this.yr;
+                            var var460: LevelMap;
                             if (this._level == null) {
                                 var460 = null;
                             } else {
@@ -1179,6 +911,7 @@ class CaptainChicken extends en.TwitchPet {
                     var494 = false;
                 }
                 if (var494) {
+                    var var502: Float;
                     var502 = this.tx - (this.cx + this.xr) * 24.0;
                     if ((var502 < 0.0 ? -var502 : var502) > 66.0) {
                         super.bump(0.4 * (0.9 + Math.random() * 0.20000000000000007) * ((this.cx + this.xr) * 24.0 < this.tx ? 1 : -1), -(0.1 + Math.random() * 0.19999999999999998), null);
@@ -1187,7 +920,10 @@ class CaptainChicken extends en.TwitchPet {
                     }
                 }
             }
+            var var535: Int;
+            var target: Entity;
             if (this.target != null) {
+                var target2: Entity;
                 target2 = this.target;
                 if (target2 == null) {
                     var535 = this.dir;
@@ -1198,7 +934,9 @@ class CaptainChicken extends en.TwitchPet {
                 var535 = ((this.cx + this.xr) * 24.0 + 5.0 < this.tx ? 1 : (this.tx < (this.cx + this.xr) * 24.0 - 5.0 ? -1 : 0));
             }
             this.delayedDir(var535);
+            var var616: Bool;
             if (this._level.game.hasGameplayMod(GameplayMod.ChickenLightning) && !this.cd._hasSetS(1224736768, 0.2, false) && !this.cd.fastCheck.exists(689963008) && this._level.game.hero != null) {
+                var gameHero3: en.Hero;
                 gameHero3 = this._level.game.hero;
                 var616 = gameHero3.life > 0 && !gameHero3.destroyed;
             } else {
@@ -1206,45 +944,73 @@ class CaptainChicken extends en.TwitchPet {
             }
             if (var616) {
                 target = null;
+                var gameHero4: en.Hero;
                 gameHero4 = this._level.game.hero;
+                var e: tool.Team.TeamIterator;
                 if (gameHero4._team == null) {
                     e = null;
                 } else {
+                    var var620: tool.Team;
                     var620 = gameHero4._team;
                     e = var620.opponentsIterator.reset(var620);
                 }
                 while (e.hasNext()) {
+                    var e1: Entity;
                     e1 = e.next();
+                    var is3: Bool;
                     is3 = Std.is(e1, en.Mob);
                     if (!is3 && !Std.is(e1, en.inter.door.BasicDoor)) {
                         continue;
                     }
+                    var var59: Bool;
                     if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
+                        var var631: Float;
                         if (e1 == null) {
                             var631 = 99999.0;
                         } else {
+                            var var633: Float;
                             if (e1 == null) {
                                 var633 = 99999.0;
                             } else {
+                                var cx5: Int;
                                 cx5 = this.cx;
+                                var cx6: Float;
                                 cx6 = this.cx;
+                                var xr2: Float;
                                 xr2 = this.xr;
+                                var var638: Float;
                                 var638 = cx6 + this.xr;
+                                var e1Cx: Int;
                                 e1Cx = e1.cx;
+                                var e1Cx2: Float;
                                 e1Cx2 = e1.cx;
+                                var e1Xr: Float;
                                 e1Xr = e1.xr;
+                                var var643: Float;
                                 var643 = var638 - (e1Cx2 + e1.xr);
+                                var cy3: Int;
                                 cy3 = this.cy;
+                                var cy4: Float;
                                 cy4 = this.cy;
+                                var yr4: Float;
                                 yr4 = this.yr;
+                                var var647: Float;
                                 var647 = cy4 + this.yr;
+                                var hei2: Float;
                                 hei2 = this.hei;
+                                var var650: Float;
                                 var650 = var647 - 0.020833333333333332 * this.hei;
+                                var e1Cy: Int;
                                 e1Cy = e1.cy;
+                                var e1Cy2: Float;
                                 e1Cy2 = e1.cy;
+                                var e1Yr: Float;
                                 e1Yr = e1.yr;
+                                var var654: Float;
                                 var654 = e1Cy2 + e1.yr;
+                                var e1Hei: Float;
                                 e1Hei = e1.hei;
+                                var var657: Float;
                                 var657 = var654 - 0.020833333333333332 * e1.hei;
                                 var633 = var643 * var643 + (var650 - var657) * (var650 - var657);
                             }
@@ -1254,21 +1020,30 @@ class CaptainChicken extends en.TwitchPet {
                     } else {
                         var59 = false;
                     }
+                    var var703: Bool;
                     if (var59) {
+                        var var665: pr.Level;
                         var665 = this._level;
+                        var gameHero: en.Hero;
                         gameHero = this._level.game.hero;
+                        var is2: Bool;
                         is2 = Std.is(e1, en.inter.Door);
+                        var var65: Bool;
                         if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
                             var65 = false;
                         } else {
+                            var var671: LevelMap;
                             if (gameHero._level == null) {
                                 var671 = null;
                             } else {
                                 var671 = gameHero._level.map;
                             }
+                            var e1Cx3: Int;
                             e1Cx3 = e1.cx;
+                            var e1Cy3: Int;
                             e1Cy3 = e1.cy;
                             if (e1Cx3 >= 0 && e1Cx3 < var671.wid && e1Cy3 >= 0 && e1Cy3 < var671.hei) {
+                                var wid4: Int;
                                 wid4 = var671.wid;
                                 var65 = var671.collisions[e1Cx3 + e1Cy3 * var671.wid] & 1 != 0;
                             } else {
@@ -1276,49 +1051,86 @@ class CaptainChicken extends en.TwitchPet {
                             }
                         }
                         if (var65) {
+                            var e1Cx4: Int;
                             e1Cx4 = e1.cx;
+                            var var693: Int;
                             var693 = e1.cx - 1;
+                            var e1Cy4: Int;
                             e1Cy4 = e1.cy;
                             var703 = gameHero.sightCheckCase(var693, e1.cy, false, null) || gameHero.sightCheckCase(e1.cx + 1, e1.cy, false, null);
                         } else {
+                            var cx7: Int;
                             cx7 = gameHero.cx;
+                            var cx8: Float;
                             cx8 = gameHero.cx;
+                            var xr3: Float;
                             xr3 = gameHero.xr;
+                            var var712: Int;
                             var712 = Std.int((cx8 + gameHero.xr) * 24.0 / 24.0);
+                            var cy5: Int;
                             cy5 = gameHero.cy;
+                            var cy6: Float;
                             cy6 = gameHero.cy;
+                            var yr5: Float;
                             yr5 = gameHero.yr;
+                            var var718: Float;
                             var718 = (cy6 + gameHero.yr) * 24.0;
+                            var hei3: Float;
                             hei3 = gameHero.hei;
+                            var var725: Int;
                             var725 = Std.int((var718 - gameHero.hei * 0.5) / 24.0);
+                            var e1Cx5: Int;
                             e1Cx5 = e1.cx;
+                            var e1Cx6: Float;
                             e1Cx6 = e1.cx;
+                            var e1Xr2: Float;
                             e1Xr2 = e1.xr;
+                            var var734: Int;
                             var734 = Std.int((e1Cx6 + e1.xr) * 24.0 / 24.0);
+                            var e1Cy5: Int;
                             e1Cy5 = e1.cy;
+                            var e1Cy6: Float;
                             e1Cy6 = e1.cy;
+                            var e1Yr2: Float;
                             e1Yr2 = e1.yr;
+                            var var740: Float;
                             var740 = (e1Cy6 + e1.yr) * 24.0;
+                            var e1Hei2: Float;
                             e1Hei2 = e1.hei;
+                            var var747: Int;
                             var747 = Std.int((var740 - e1.hei * 0.5) / 24.0);
                             if (null != null) {
+                                var var748: Int;
                                 var748 = var712;
+                                var var749: Int;
                                 var749 = var725;
+                                var var69: Int;
                                 var69 = var734;
+                                var var70: Int;
                                 var70 = var747;
+                                var var751: LevelMap;
                                 if (gameHero._level == null) {
                                     var751 = null;
                                 } else {
                                     var751 = gameHero._level.map;
                                 }
+                                var var784: LevelMap;
+                                var var790: Array<Int>;
+                                var var791: Int;
+                                var var793: Int;
+                                var var795: Int;
+                                var var75: Bool;
                                 if (var712 >= 0 && var712 < var751.wid && var725 >= 0 && var725 < var751.hei) {
+                                    var var770: Bool;
                                     if (var712 >= 0 && var712 < var751.wid && var725 >= 0 && var725 < var751.hei) {
+                                        var wid2: Int;
                                         wid2 = var751.wid;
                                         var770 = var751.collisions[var712 + var725 * var751.wid] & 1 != 0;
                                     } else {
                                         var770 = true;
                                     }
                                     if (var770) {
+                                        var wid5: Int;
                                         wid5 = var751.wid;
                                         if (var751.collisions[var712 + var725 * var751.wid] & 4 == 0) {
                                             if (false) {
@@ -1381,21 +1193,29 @@ class CaptainChicken extends en.TwitchPet {
                                         var75 = false;
                                     }
                                 }
+                                var var77: Bool;
                                 if (!var75) {
+                                    var var838: LevelMap;
                                     if (gameHero._level == null) {
                                         var838 = null;
                                     } else {
                                         var838 = gameHero._level.map;
                                     }
+                                    var var840: Int;
                                     var840 = cast(null, Int);
+                                    var wid6: Int;
                                     wid6 = var838.wid;
+                                    var var843: Int;
                                     var843 = var712 + var725 * var838.wid;
                                     if (var843 >= var838.fastSpots.length) {
                                         var77 = false;
                                     } else {
+                                        var fastSpots2: Array<SpotFlags>;
                                         fastSpots2 = cast var838.fastSpots;
+                                        var var78: SpotFlags;
                                         var78 = var838.fastSpots[var843];
                                         if (var78 != null) {
+                                            var var850: Int;
                                             if (var840 > 31) {
                                                 var850 = var78.high;
                                             } else {
@@ -1409,20 +1229,31 @@ class CaptainChicken extends en.TwitchPet {
                                 } else {
                                     var77 = true;
                                 }
+                                var var966: Bool;
                                 if (var77) {
+                                    var var856: LevelMap;
                                     if (gameHero._level == null) {
                                         var856 = null;
                                     } else {
                                         var856 = gameHero._level.map;
                                     }
+                                    var var23: LevelMap;
+                                    var var897: Array<Int>;
+                                    var var898: Int;
+                                    var var900: Int;
+                                    var var902: Int;
+                                    var var80: Bool;
                                     if (var734 >= 0 && var734 < var856.wid && var747 >= 0 && var747 < var856.hei) {
+                                        var var878: Bool;
                                         if (var734 >= 0 && var734 < var856.wid && var747 >= 0 && var747 < var856.hei) {
+                                            var wid7: Int;
                                             wid7 = var856.wid;
                                             var878 = var856.collisions[var734 + var747 * var856.wid] & 1 != 0;
                                         } else {
                                             var878 = true;
                                         }
                                         if (var878) {
+                                            var wid8: Int;
                                             wid8 = var856.wid;
                                             if (var856.collisions[var734 + var747 * var856.wid] & 4 == 0) {
                                                 if (false) {
@@ -1485,21 +1316,29 @@ class CaptainChicken extends en.TwitchPet {
                                             var80 = false;
                                         }
                                     }
+                                    var var81: Bool;
                                     if (!var80) {
+                                        var var947: LevelMap;
                                         if (gameHero._level == null) {
                                             var947 = null;
                                         } else {
                                             var947 = gameHero._level.map;
                                         }
+                                        var var949: Int;
                                         var949 = cast(null, Int);
+                                        var wid9: Int;
                                         wid9 = var947.wid;
+                                        var var952: Int;
                                         var952 = var734 + var747 * var947.wid;
                                         if (var952 >= var947.fastSpots.length) {
                                             var81 = false;
                                         } else {
+                                            var fastSpots3: Array<SpotFlags>;
                                             fastSpots3 = cast var947.fastSpots;
+                                            var var957: SpotFlags;
                                             var957 = var947.fastSpots[var952];
                                             if (var957 != null) {
+                                                var var961: Int;
                                                 if (var949 > 31) {
                                                     var961 = var957.high;
                                                 } else {
@@ -1520,10 +1359,15 @@ class CaptainChicken extends en.TwitchPet {
                                 if (var966) {
                                     var703 = false;
                                 } else {
+                                    var var969: Int;
                                     var969 = var747 - var725;
+                                    var var970: Int;
                                     var970 = var734 - var712;
+                                    var var972: Int;
                                     var972 = (var969 < 0 ? -var969 : var969);
+                                    var var974: Int;
                                     var974 = (var970 < 0 ? -var970 : var970);
+                                    var var975: Bool;
                                     var975 = var972 > var974;
                                     if (var972 > var974) {
                                         var748 = var725;
@@ -1532,36 +1376,56 @@ class CaptainChicken extends en.TwitchPet {
                                         var70 = var734;
                                     }
                                     if (var69 < var748) {
+                                        var var976: Int;
                                         var976 = var748;
                                         var748 = var69;
                                         var69 = var976;
+                                        var var977: Int;
                                         var977 = var749;
                                         var749 = var70;
                                         var70 = var977;
                                     }
+                                    var var978: Int;
                                     var978 = var69 - var748;
+                                    var var979: Int;
                                     var979 = var70 - var749;
+                                    var var981: Int;
                                     var981 = Math.floor((var70 - var749 < 0 ? -var979 : var979));
+                                    var var985: Int;
                                     var985 = Math.floor(var978 / 2.0);
+                                    var var85: Int;
                                     var85 = var749;
+                                    var var86: Int;
                                     var86 = (var749 < var70 ? 1 : -1);
+                                    var var986: Bool;
                                     var986 = true;
                                     if (var975) {
+                                        var var88: Int;
                                         var88 = var69 + 1;
                                         for (var987 in var748...var88) {
+                                            var var989: LevelMap;
                                             if (gameHero._level == null) {
                                                 var989 = null;
                                             } else {
                                                 var989 = gameHero._level.map;
                                             }
+                                            var var1022: LevelMap;
+                                            var var1028: Array<Int>;
+                                            var var1029: Int;
+                                            var var1031: Int;
+                                            var var1033: Int;
+                                            var var94: Bool;
                                             if (var85 >= 0 && var85 < var989.wid && var987 >= 0 && var987 < var989.hei) {
+                                                var var1008: Bool;
                                                 if (var85 >= 0 && var85 < var989.wid && var987 >= 0 && var987 < var989.hei) {
+                                                    var wid3: Int;
                                                     wid3 = var989.wid;
                                                     var1008 = var989.collisions[var85 + var987 * var989.wid] & 1 != 0;
                                                 } else {
                                                     var1008 = true;
                                                 }
                                                 if (var1008) {
+                                                    var wid10: Int;
                                                     wid10 = var989.wid;
                                                     if (var989.collisions[var85 + var987 * var989.wid] & 4 == 0) {
                                                         if (false) {
@@ -1624,21 +1488,29 @@ class CaptainChicken extends en.TwitchPet {
                                                     var94 = false;
                                                 }
                                             }
+                                            var var96: Bool;
                                             if (!var94) {
+                                                var var1076: LevelMap;
                                                 if (gameHero._level == null) {
                                                     var1076 = null;
                                                 } else {
                                                     var1076 = gameHero._level.map;
                                                 }
+                                                var var1078: Int;
                                                 var1078 = cast(null, Int);
+                                                var wid11: Int;
                                                 wid11 = var1076.wid;
+                                                var var1081: Int;
                                                 var1081 = var85 + var987 * var1076.wid;
                                                 if (var1081 >= var1076.fastSpots.length) {
                                                     var96 = false;
                                                 } else {
+                                                    var fastSpots4: Array<SpotFlags>;
                                                     fastSpots4 = cast var1076.fastSpots;
+                                                    var var1086: SpotFlags;
                                                     var1086 = var1076.fastSpots[var1081];
                                                     if (var1086 != null) {
+                                                        var var1090: Int;
                                                         if (var1078 > 31) {
                                                             var1090 = var1086.high;
                                                         } else {
@@ -1656,6 +1528,7 @@ class CaptainChicken extends en.TwitchPet {
                                                 var986 = false;
                                                 break;
                                             }
+                                            var var1096: Int;
                                             var1096 = var985 - var981;
                                             var985 = var1096;
                                             if (var1096 < 0) {
@@ -1664,21 +1537,32 @@ class CaptainChicken extends en.TwitchPet {
                                             }
                                         }
                                     } else {
+                                        var var1102: Int;
                                         var1102 = var69 + 1;
                                         for (var1103 in var748...var1102) {
+                                            var var1105: LevelMap;
                                             if (gameHero._level == null) {
                                                 var1105 = null;
                                             } else {
                                                 var1105 = gameHero._level.map;
                                             }
+                                            var var1141: LevelMap;
+                                            var var1147: Array<Int>;
+                                            var var1148: Int;
+                                            var var1150: Int;
+                                            var var1152: Int;
+                                            var var1196: Bool;
                                             if (var1103 >= 0 && var1103 < var1105.wid && var85 >= 0 && var85 < var1105.hei) {
+                                                var var1127: Bool;
                                                 if (var1103 >= 0 && var1103 < var1105.wid && var85 >= 0 && var85 < var1105.hei) {
+                                                    var wid12: Int;
                                                     wid12 = var1105.wid;
                                                     var1127 = var1105.collisions[var1103 + var85 * var1105.wid] & 1 != 0;
                                                 } else {
                                                     var1127 = true;
                                                 }
                                                 if (var1127) {
+                                                    var wid13: Int;
                                                     wid13 = var1105.wid;
                                                     if (var1105.collisions[var1103 + var85 * var1105.wid] & 4 == 0) {
                                                         if (false) {
@@ -1741,21 +1625,29 @@ class CaptainChicken extends en.TwitchPet {
                                                     var1196 = false;
                                                 }
                                             }
+                                            var var1206: Bool;
                                             if (!var1196) {
+                                                var var1198: LevelMap;
                                                 if (gameHero._level == null) {
                                                     var1198 = null;
                                                 } else {
                                                     var1198 = gameHero._level.map;
                                                 }
+                                                var var1200: Int;
                                                 var1200 = cast(null, Int);
+                                                var wid14: Int;
                                                 wid14 = var1198.wid;
+                                                var var1203: Int;
                                                 var1203 = var1103 + var85 * var1198.wid;
                                                 if (var1203 >= var1198.fastSpots.length) {
                                                     var1206 = false;
                                                 } else {
+                                                    var fastSpots5: Array<SpotFlags>;
                                                     fastSpots5 = cast var1198.fastSpots;
+                                                    var var1209: SpotFlags;
                                                     var1209 = var1198.fastSpots[var1203];
                                                     if (var1209 != null) {
+                                                        var var1213: Int;
                                                         if (var1200 > 31) {
                                                             var1213 = var1209.high;
                                                         } else {
@@ -1773,6 +1665,7 @@ class CaptainChicken extends en.TwitchPet {
                                                 var986 = false;
                                                 break;
                                             }
+                                            var var1219: Int;
                                             var1219 = var985 - var981;
                                             var985 = var1219;
                                             if (var1219 < 0) {
@@ -1784,20 +1677,30 @@ class CaptainChicken extends en.TwitchPet {
                                     var703 = var986;
                                 }
                             } else {
+                                var var1223: Int;
                                 var1223 = var712;
+                                var var1224: Int;
                                 var1224 = var725;
+                                var var1225: Int;
                                 var1225 = var734;
+                                var var1226: Int;
                                 var1226 = var747;
+                                var var97: ((Int, Int) -> Bool);
                                 if (false) {
                                     var97 = gameHero.isPositionEmptyWithoutOneWay;
                                 } else {
                                     var97 = gameHero.isPositionEmpty;
                                 }
                                 if (var97(var712, var725) && var97(var734, var747)) {
+                                    var var1230: Int;
                                     var1230 = var747 - var725;
+                                    var var1231: Int;
                                     var1231 = var734 - var712;
+                                    var var1233: Int;
                                     var1233 = (var1230 < 0 ? -var1230 : var1230);
+                                    var var1235: Int;
                                     var1235 = (var1231 < 0 ? -var1231 : var1231);
+                                    var var1236: Bool;
                                     var1236 = var1233 > var1235;
                                     if (var1233 > var1235) {
                                         var1223 = var725;
@@ -1806,28 +1709,40 @@ class CaptainChicken extends en.TwitchPet {
                                         var1226 = var734;
                                     }
                                     if (var1225 < var1223) {
+                                        var var1237: Int;
                                         var1237 = var1223;
                                         var1223 = var1225;
                                         var1225 = var1237;
+                                        var var1238: Int;
                                         var1238 = var1224;
                                         var1224 = var1226;
                                         var1226 = var1238;
                                     }
+                                    var var1239: Int;
                                     var1239 = var1225 - var1223;
+                                    var var1240: Int;
                                     var1240 = var1226 - var1224;
+                                    var var1244: Int;
                                     var1244 = Math.floor((var1226 - var1224 < 0 ? -var1240 : var1240));
+                                    var var1248: Int;
                                     var1248 = Math.floor(var1239 / 2.0);
+                                    var var1249: Int;
                                     var1249 = var1224;
+                                    var var1250: Int;
                                     var1250 = (var1224 < var1226 ? 1 : -1);
+                                    var var1251: Bool;
                                     var1251 = true;
                                     if (var1236) {
+                                        var var1254: Int;
                                         var1254 = var1225 + 1;
                                         for (var1255 in var1223...var1254) {
+                                            var var1256: Bool;
                                             var1256 = var97(var1249, var1255);
                                             if (!var1256) {
                                                 var1251 = false;
                                                 break;
                                             }
+                                            var var1258: Int;
                                             var1258 = var1248 - var1244;
                                             var1248 = var1258;
                                             if (var1258 < 0) {
@@ -1836,13 +1751,16 @@ class CaptainChicken extends en.TwitchPet {
                                             }
                                         }
                                     } else {
+                                        var var1264: Int;
                                         var1264 = var1225 + 1;
                                         for (var1265 in var1223...var1264) {
+                                            var var1266: Bool;
                                             var1266 = var97(var1265, var1249);
                                             if (!var1266) {
                                                 var1251 = false;
                                                 break;
                                             }
+                                            var var1268: Int;
                                             var1268 = var1248 - var1244;
                                             var1248 = var1268;
                                             if (var1268 < 0) {
@@ -1860,67 +1778,116 @@ class CaptainChicken extends en.TwitchPet {
                     } else {
                         var703 = false;
                     }
+                    var var1344: Bool;
                     if (var703) {
                         if (target != null) {
+                            var var1273: pr.Level;
                             var1273 = this._level;
+                            var gameHero5: en.Hero;
                             gameHero5 = this._level.game.hero;
+                            var var1277: Float;
                             if (e1 == null) {
                                 var1277 = 99999.0;
                             } else {
+                                var var1279: Float;
                                 if (e1 == null) {
                                     var1279 = 99999.0;
                                 } else {
+                                    var cx9: Int;
                                     cx9 = gameHero5.cx;
+                                    var cx10: Float;
                                     cx10 = gameHero5.cx;
+                                    var xr4: Float;
                                     xr4 = gameHero5.xr;
+                                    var var1284: Float;
                                     var1284 = cx10 + gameHero5.xr;
+                                    var e1Cx7: Int;
                                     e1Cx7 = e1.cx;
+                                    var e1Cx8: Float;
                                     e1Cx8 = e1.cx;
+                                    var e1Xr3: Float;
                                     e1Xr3 = e1.xr;
+                                    var var1289: Float;
                                     var1289 = var1284 - (e1Cx8 + e1.xr);
+                                    var cy7: Int;
                                     cy7 = gameHero5.cy;
+                                    var cy8: Float;
                                     cy8 = gameHero5.cy;
+                                    var yr6: Float;
                                     yr6 = gameHero5.yr;
+                                    var var1293: Float;
                                     var1293 = cy8 + gameHero5.yr;
+                                    var hei4: Float;
                                     hei4 = gameHero5.hei;
+                                    var var1296: Float;
                                     var1296 = var1293 - 0.020833333333333332 * gameHero5.hei;
+                                    var e1Cy7: Int;
                                     e1Cy7 = e1.cy;
+                                    var e1Cy8: Float;
                                     e1Cy8 = e1.cy;
+                                    var e1Yr3: Float;
                                     e1Yr3 = e1.yr;
+                                    var var1300: Float;
                                     var1300 = e1Cy8 + e1.yr;
+                                    var e1Hei3: Float;
                                     e1Hei3 = e1.hei;
+                                    var var1303: Float;
                                     var1303 = var1300 - 0.020833333333333332 * e1.hei;
                                     var1279 = var1289 * var1289 + (var1296 - var1303) * (var1296 - var1303);
                                 }
                                 var1277 = Math.sqrt(var1279);
                             }
+                            var var1309: pr.Level;
                             var1309 = this._level;
+                            var gameHero2: en.Hero;
                             gameHero2 = this._level.game.hero;
+                            var var1312: Float;
                             if (target == null) {
                                 var1312 = 99999.0;
                             } else {
+                                var var1314: Float;
                                 if (target == null) {
                                     var1314 = 99999.0;
                                 } else {
+                                    var cx11: Int;
                                     cx11 = gameHero2.cx;
+                                    var cx12: Float;
                                     cx12 = gameHero2.cx;
+                                    var xr5: Float;
                                     xr5 = gameHero2.xr;
+                                    var var1319: Float;
                                     var1319 = cx12 + gameHero2.xr;
+                                    var targetCx: Int;
                                     targetCx = target.cx;
+                                    var targetCx2: Float;
                                     targetCx2 = target.cx;
+                                    var targetXr: Float;
                                     targetXr = target.xr;
+                                    var var1324: Float;
                                     var1324 = var1319 - (targetCx2 + target.xr);
+                                    var cy9: Int;
                                     cy9 = gameHero2.cy;
+                                    var cy10: Float;
                                     cy10 = gameHero2.cy;
+                                    var yr7: Float;
                                     yr7 = gameHero2.yr;
+                                    var var1328: Float;
                                     var1328 = cy10 + gameHero2.yr;
+                                    var hei5: Float;
                                     hei5 = gameHero2.hei;
+                                    var var1331: Float;
                                     var1331 = var1328 - 0.020833333333333332 * gameHero2.hei;
+                                    var targetCy: Int;
                                     targetCy = target.cy;
+                                    var targetCy2: Float;
                                     targetCy2 = target.cy;
+                                    var targetYr: Float;
                                     targetYr = target.yr;
+                                    var var1335: Float;
                                     var1335 = targetCy2 + target.yr;
+                                    var targetHei: Float;
                                     targetHei = target.hei;
+                                    var var1338: Float;
                                     var1338 = var1335 - 0.020833333333333332 * target.hei;
                                     var1314 = var1324 * var1324 + (var1331 - var1338) * (var1331 - var1338);
                                 }
@@ -1938,22 +1905,30 @@ class CaptainChicken extends en.TwitchPet {
                     }
                 }
                 if (target != null) {
+                    var cd7: tool.Cooldown;
                     cd7 = this.cd;
                     cd7._unsetK(1216348160);
+                    var var98: Array<Float>;
                     var98 = [100.0];
+                    var dps: Float;
                     if (var98.length == 1) {
                         if (Cdb.NO_RANDOM) {
                             dps = var98[0];
                         } else {
+                            var var1375: Float;
                             var1375 = var98[0];
+                            var var1384: Float;
                             if (null == null) {
                                 var1384 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
+                                var var1389: Float;
                                 var1389 = (null.seed * 16807.0) % 2147483647.0;
                                 null.seed = var1389;
                                 var1384 = 0.9 + ((Std.int(var1389) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
+                            var var1402: Float;
                             var1402 = var1375 * var1384;
+                            var var1416: Float;
                             if (Type.typeof(var98[0]) == Type.ValueType.TInt) {
                                 var1416 = Std.int((var1402 > 0.0 ? var1402 + 0.5 : (var1402 < 0.0 ? var1402 - 0.5 : 0.0)));
                             } else {
@@ -1963,20 +1938,27 @@ class CaptainChicken extends en.TwitchPet {
                         }
                     } else {
                         if (null == null) {
+                            var var1419: Float;
                             var1419 = var98[0];
                             dps = var1419 + Math.random() * (var98[1] - var1419);
                         } else {
+                            var var1435: Float;
                             var1435 = var98[0];
+                            var var1443: Float;
                             var1443 = (null.seed * 16807.0) % 2147483647.0;
                             null.seed = var1443;
                             dps = var1435 + ((Std.int(var1443) & 1073741823) : Int) % 10007 / 10007.0 * (var98[1] - var1435);
                         }
                     }
+                    var tick: Float;
                     tick = 0.7;
+                    var var1461: Dynamic;
                     var1461 = dps;
+                    var var1464: Float;
                     if (var1461 == null) {
                         var1464 = 0.0;
                     } else {
+                        var typeof2: Type.ValueType;
                         typeof2 = Type.typeof(var1461);
                         switch (typeof2) {
                             case TInt, TFloat:
@@ -1988,6 +1970,7 @@ class CaptainChicken extends en.TwitchPet {
                                     if (var106 != String) {
                                         var1464 = 0.0;
                                     } else {
+                                        var var111: String;
                                         if (var1461 == null) {
                                             var111 = null;
                                         } else {
@@ -1996,18 +1979,24 @@ class CaptainChicken extends en.TwitchPet {
                                         var1464 = cast(Std.parseInt("0x" + var111.substr(1, 999)), Int);
                                     }
                                 } else {
+                                    var var100: Array<Float>;
                                     var100 = var1461;
                                     if (var100.length == 1) {
                                         if (!false && !Cdb.NO_RANDOM) {
+                                            var var1485: Float;
                                             var1485 = var100[0];
+                                            var var1494: Float;
                                             if (null == null) {
                                                 var1494 = 0.9 + Math.random() * 0.20000000000000007;
                                             } else {
+                                                var var1499: Float;
                                                 var1499 = (null.seed * 16807.0) % 2147483647.0;
                                                 null.seed = var1499;
                                                 var1494 = 0.9 + ((Std.int(var1499) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                             }
+                                            var var1512: Float;
                                             var1512 = var1485 * var1494;
+                                            var var1526: Float;
                                             if (Type.typeof(var100[0]) == Type.ValueType.TInt) {
                                                 var1526 = Std.int((var1512 > 0.0 ? var1512 + 0.5 : (var1512 < 0.0 ? var1512 - 0.5 : 0.0)));
                                             } else {
@@ -2022,10 +2011,13 @@ class CaptainChicken extends en.TwitchPet {
                                             var1464 = (var100[0] + var100[1]) * 0.5;
                                         } else {
                                             if (null == null) {
+                                                var var1544: Float;
                                                 var1544 = var100[0];
                                                 var1464 = var1544 + Math.random() * (var100[1] - var1544);
                                             } else {
+                                                var var1560: Float;
                                                 var1560 = var100[0];
+                                                var var1568: Float;
                                                 var1568 = (null.seed * 16807.0) % 2147483647.0;
                                                 null.seed = var1568;
                                                 var1464 = var1560 + ((Std.int(var1568) & 1073741823) : Int) % 10007 / 10007.0 * (var100[1] - var1560);
@@ -2037,21 +2029,29 @@ class CaptainChicken extends en.TwitchPet {
                                 var1464 = 0.0;
                         }
                     }
+                    var gameHero6: en.Hero;
                     gameHero6 = this._level.game.hero;
+                    var brutalityTier2: Int;
                     brutalityTier2 = gameHero6.brutalityTier;
+                    var survivalTier2: Int;
                     survivalTier2 = gameHero6.survivalTier;
+                    var tacticTier2: Int;
                     tacticTier2 = gameHero6.tacticTier;
+                    var var1600: Int;
                     if (tacticTier2 < survivalTier2) {
                         var1600 = survivalTier2;
                     } else {
                         var1600 = tacticTier2;
                     }
+                    var var1602: Dynamic;
                     var1602 = var1464 * tick;
+                    var var1603: Int;
                     if (var1600 < brutalityTier2) {
                         var1603 = brutalityTier2;
                     } else {
                         var1603 = var1600;
                     }
+                    var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromHero(this, var1602, var1603);
                     a.addTag(7);
                     a.dmgType = DamageType.Electricity;
@@ -2075,20 +2075,6 @@ class CaptainChicken extends en.TwitchPet {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out11: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out12: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var out13: haxe.io.BytesBuffer;
-        var out15: haxe.io.BytesBuffer;
-        var b10: hl.Bytes;
-        var pos10: Int;
-        var out16: haxe.io.BytesBuffer;
-        var b11: hl.Bytes;
-        var pos11: Int;
-        var out17: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var color2: Int = this.color;
         if (color2 >= 0 && color2 < 128) {
@@ -2182,23 +2168,30 @@ class CaptainChicken extends en.TwitchPet {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(userNick2, null);
             var var133: Int = ofString2.length + 1;
             if (var133 >= 0 && var133 < 128) {
+                var out11: haxe.io.BytesBuffer;
                 out11 = __ctx.out;
                 if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                     (@:privateAccess out11.__expand(0));
                 }
+                var b7: hl.Bytes;
                 b7 = (@:privateAccess out11.b);
+                var pos7: Int;
                 pos7 = (@:privateAccess out11.pos);
                 @:privateAccess out11.pos = pos7 + 1;
                 b7[pos7] = var133;
             } else {
+                var out12: haxe.io.BytesBuffer;
                 out12 = __ctx.out;
                 if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
                     (@:privateAccess out12.__expand(0));
                 }
+                var b8: hl.Bytes;
                 b8 = (@:privateAccess out12.b);
+                var pos8: Int;
                 pos8 = (@:privateAccess out12.pos);
                 @:privateAccess out12.pos = pos8 + 1;
                 b8[pos8] = 128;
+                var out13: haxe.io.BytesBuffer;
                 out13 = __ctx.out;
                 if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
                     (@:privateAccess out13.__expand(0));
@@ -2222,23 +2215,30 @@ class CaptainChicken extends en.TwitchPet {
             var ofString3: haxe.io.Bytes = haxe.io.Bytes.ofString(displayName2, null);
             var var182: Int = ofString3.length + 1;
             if (var182 >= 0 && var182 < 128) {
+                var out15: haxe.io.BytesBuffer;
                 out15 = __ctx.out;
                 if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
                     (@:privateAccess out15.__expand(0));
                 }
+                var b10: hl.Bytes;
                 b10 = (@:privateAccess out15.b);
+                var pos10: Int;
                 pos10 = (@:privateAccess out15.pos);
                 @:privateAccess out15.pos = pos10 + 1;
                 b10[pos10] = var182;
             } else {
+                var out16: haxe.io.BytesBuffer;
                 out16 = __ctx.out;
                 if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
                     (@:privateAccess out16.__expand(0));
                 }
+                var b11: hl.Bytes;
                 b11 = (@:privateAccess out16.b);
+                var pos11: Int;
                 pos11 = (@:privateAccess out16.pos);
                 @:privateAccess out16.pos = pos11 + 1;
                 b11[pos11] = 128;
+                var out17: haxe.io.BytesBuffer;
                 out17 = __ctx.out;
                 if ((@:privateAccess out17.size) < (@:privateAccess out17.pos) + 4) {
                     (@:privateAccess out17.__expand(0));
@@ -2275,8 +2275,6 @@ class CaptainChicken extends en.TwitchPet {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var12: String;
-        var var14: String;
         super.unserialize(__ctx);
         var var18: Int = __ctx.input.get(__ctx.inPos++);
         if (var18 == 128) {
@@ -2301,6 +2299,7 @@ class CaptainChicken extends en.TwitchPet {
             var50 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var12: String;
         if (var50 == 0) {
             var12 = null;
         } else {
@@ -2313,6 +2312,7 @@ class CaptainChicken extends en.TwitchPet {
             var67 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var14: String;
         if (var67 == 0) {
             var14 = null;
         } else {

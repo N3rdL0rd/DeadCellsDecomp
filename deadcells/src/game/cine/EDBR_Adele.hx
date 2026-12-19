@@ -280,8 +280,8 @@ class EDBR_Adele extends EnterDookuBRCineBase {
     }
 
     public override function canSkip(): Bool {
-        var var6: Null<Int>;
         var userStory: tool.StoryManager = pr.Game.ME.user.story;
+        var var6: Null<Int>;
         if (userStory.counters.exists("hasSeenDookuAdeleCine")) {
             var6 = userStory.counters.get("hasSeenDookuAdeleCine");
         } else {

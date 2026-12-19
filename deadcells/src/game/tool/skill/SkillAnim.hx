@@ -21,11 +21,6 @@ class SkillAnim extends tool.skill.SkillEvent {
     }
 
     public override function trigger(overrideDir: Null<Int>): Void {
-        var anim2: AnimManager;
-        var duration2: Float;
-        var sprLib: SpriteLib;
-        var group2: String;
-        var var25: LibGroup;
         if (this.name == null || this.name == "" || this.skill.owner == null || this.skill.owner.spr == null || this.skill.owner.spr.get_anim() == null) {
             return;
         }
@@ -42,11 +37,16 @@ class SkillAnim extends tool.skill.SkillEvent {
             spr.get_anim().loop(durationF);
         } else {
             if (this.duration != null) {
+                var anim2: AnimManager;
                 anim2 = spr.get_anim();
+                var duration2: Float;
                 duration2 = cast(this.duration, Float);
                 if (!anim2.destroyed && anim2.stack.length > 0) {
+                    var sprLib: SpriteLib;
                     sprLib = anim2.spr.lib;
+                    var group2: String;
                     group2 = anim2.stack[0].group;
+                    var var25: LibGroup;
                     if (group2 == null) {
                         var25 = sprLib.currentGroup;
                     } else {

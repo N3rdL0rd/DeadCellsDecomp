@@ -24,84 +24,49 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
     }
 
     public override function onExecute(): Bool {
-        var dist: Int;
-        var var14: LevelMap;
-        var var71: LevelMap;
-        var cx2: Int;
-        var var74: Int;
-        var yr3: Float;
-        var var18: LevelMap;
-        var groundYr: Float;
-        var var25: Bool;
-        var var99: LevelMap;
-        var var101: Int;
-        var var102: Int;
-        var var119: Int;
-        var owner4: en.Hero;
-        var owner5: en.Hero;
-        var fx2: Fx;
-        var cx3: Int;
-        var cx4: Float;
-        var var24: Float;
-        var var140: Float;
-        var cy2: Int;
-        var yr2: Float;
-        var owner6: en.Hero;
-        var owner7: en.Hero;
-        var var190: LevelMap;
-        var var193: LevelMap;
-        var cx5: Int;
-        var var198: Int;
-        var yr4: Float;
-        var var218: LevelMap;
-        var var251: Bool;
-        var var231: LevelMap;
-        var var233: Int;
-        var var234: Int;
-        var owner9: en.Hero;
-        var owner10: en.Hero;
-        var owner11: en.Hero;
-        var owner2: en.Hero;
-        var e: tool.Team.TeamIterator;
-        var atk: tool.atk.AttackData;
-        var dirBump: Int;
-        var var378: Float;
-        var var383: Int;
-        var var391: Float;
-        var var393: Float;
-        var var397: Float;
-        var var400: Int;
-        var pf: Platform;
-        var var408: Float;
         super.onExecute();
         this.owner._level.viewport.shakeS(0.5, 0.8, 0.4);
         var cycle: Int = super.get_cycle();
+        var dist: Int;
+        var var25: Bool;
+        var var24: Float;
+        var var251: Bool;
         switch (cycle) {
             case 0:
                 dist = 5;
                 this.owner._level.viewport.bumpAng(Math.PI / 2.0, cast 4);
                 var owner3: en.Hero = this.owner;
                 if (owner3._level != null) {
+                    var var14: LevelMap;
                     if (owner3._level == null) {
                         var14 = null;
                     } else {
                         var14 = owner3._level.map;
                     }
                     if (var14 != null) {
+                        var var71: LevelMap;
                         if (owner3._level == null) {
                             var71 = null;
                         } else {
                             var71 = owner3._level.map;
                         }
+                        var cx2: Int;
                         cx2 = owner3.cx;
+                        var var74: Int;
                         var74 = owner3.cy + 1;
+                        var var99: LevelMap;
+                        var var101: Int;
+                        var var102: Int;
                         if (cx2 < 0 || cx2 >= var71.wid || var74 < 0 || var74 >= var71.hei || var71.collisions[cx2 + var74 * var71.wid] & 1 != 0) {
+                            var yr3: Float;
                             yr3 = owner3.yr;
+                            var var18: LevelMap;
                             if (owner3._level == null) {
                                 var18 = null;
                             } else {
                                 var18 = owner3._level.map;
                             }
+                            var groundYr: Float;
                             groundYr = var18.getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr);
                             if (yr3 >= groundYr && owner3.dy == 0.0) {
                                 var25 = true;
@@ -140,18 +105,27 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                     var25 = false;
                 }
                 if (var25) {
+                    var var119: Int;
                     var119 = dist + 1;
                     for (x in 1...var119) {
                         if (this.owner.sightCheckCase(this.owner.cx + this.owner.dir * x, this.owner.cy, false, null)) {
+                            var owner4: en.Hero;
                             owner4 = this.owner;
+                            var owner5: en.Hero;
                             owner5 = this.owner;
+                            var fx2: Fx;
                             fx2 = this.owner._level.fx;
+                            var cx3: Int;
                             cx3 = owner4.cx;
+                            var cx4: Float;
                             cx4 = owner4.cx;
                             var24 = owner4.xr;
+                            var var140: Float;
                             var140 = (cx4 + var24) * 24.0 + this.owner.dir * 24 * x;
+                            var cy2: Int;
                             cy2 = owner5.cy;
                             var24 = owner5.cy;
+                            var yr2: Float;
                             yr2 = owner5.yr;
                             var24 += owner5.yr;
                             var24 *= 24.0;
@@ -159,7 +133,9 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                         }
                     }
                     if (this.owner.sightCheckCase(this.owner.cx + this.owner.dir * dist, this.owner.cy, false, null)) {
+                        var owner6: en.Hero;
                         owner6 = this.owner;
+                        var owner7: en.Hero;
                         owner7 = this.owner;
                         this.owner._level.fx.groundStones((owner6.cx + owner6.xr) * 24.0 + this.owner.dir * 24 * dist, (owner7.cy + owner7.yr) * 24.0, null, 1.0);
                     }
@@ -169,21 +145,30 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                 this.owner._level.viewport.bumpAng(Math.PI / 2.0, cast 4);
                 var owner8: en.Hero = this.owner;
                 if (owner8._level != null) {
+                    var var190: LevelMap;
                     if (owner8._level == null) {
                         var190 = null;
                     } else {
                         var190 = owner8._level.map;
                     }
                     if (var190 != null) {
+                        var var193: LevelMap;
                         if (owner8._level == null) {
                             var193 = null;
                         } else {
                             var193 = owner8._level.map;
                         }
+                        var cx5: Int;
                         cx5 = owner8.cx;
+                        var var198: Int;
                         var198 = owner8.cy + 1;
+                        var var231: LevelMap;
+                        var var233: Int;
+                        var var234: Int;
                         if (cx5 < 0 || cx5 >= var193.wid || var198 < 0 || var198 >= var193.hei || var193.collisions[cx5 + var198 * var193.wid] & 1 != 0) {
+                            var yr4: Float;
                             yr4 = owner8.yr;
+                            var var218: LevelMap;
                             if (owner8._level == null) {
                                 var218 = null;
                             } else {
@@ -227,16 +212,21 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                     var251 = false;
                 }
                 if (var251 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * dist, this.owner.cy, false, null)) {
+                    var owner9: en.Hero;
                     owner9 = this.owner;
+                    var owner10: en.Hero;
                     owner10 = this.owner;
                     this.owner._level.fx.groundStones((owner9.cx + owner9.xr) * 24.0 + this.owner.dir * 24 * dist, (owner10.cy + owner10.yr) * 24.0, null, 1.33);
+                    var owner11: en.Hero;
                     owner11 = this.owner;
+                    var owner2: en.Hero;
                     owner2 = this.owner;
                     this.owner._level.fx.landDirt((owner11.cx + owner11.xr) * 24.0 + this.owner.dir * 24 * dist, (owner2.cy + owner2.yr) * 24.0);
                 }
         }
         var anyHit: Bool = false;
         var owner12: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner12._team == null) {
             e = null;
         } else {
@@ -253,6 +243,7 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                 var ownerCd: tool.Cooldown = this.owner.cd;
                 ownerCd._setF(1300234240, cast(this.itemInf.props.duration2, Float) * this.owner.cd.baseFps, false);
             }
+            var atk: tool.atk.AttackData;
             atk = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
             atk.setTag(2, this.owner.cd.fastCheck.exists(1298137088));
             tool.atk.AttackUtils.hit(atk, e1);
@@ -261,21 +252,30 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                     e1.bump(0.2 * this.owner.dir, -cast(this.itemInf.props.height, Float), null);
                 } else {
                     if (super.get_cycle() == 1) {
+                        var dirBump: Int;
                         dirBump = (this.owner.cx + 4 * this.owner.dir < e1.cx ? 1 : -1);
+                        var var378: Float;
                         var378 = 0.1 * dirBump;
                         if (e1.life > 0 && !e1.destroyed) {
+                            var var383: Int;
                             var383 = (var378 > 0.0 ? 1 : -1);
+                            var var391: Float;
                             var391 = 0.5 + (e1.dx + e1.bdx + (var378 < 0.0 ? -var378 : var378)) * 5.0;
+                            var var393: Float;
                             if (e1.get_pf() == null) {
                                 var393 = 0.0;
                             } else {
+                                var var397: Float;
                                 var397 = e1.cx + e1.xr;
+                                var var400: Int;
                                 if (var383 == -1) {
                                     var400 = e1.get_pf().left;
                                 } else {
+                                    var pf: Platform;
                                     pf = e1.get_pf();
                                     var400 = pf.left + pf.wid - 1 + 1;
                                 }
+                                var var408: Float;
                                 var408 = var397 - var400;
                                 var393 = (var408 < 0.0 ? -var408 : var408);
                             }

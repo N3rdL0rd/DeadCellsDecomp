@@ -310,25 +310,6 @@ class ExplosiveBarrel extends en.Interactive {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var var41: Entity;
-        var var43: Entity;
-        var var46: Entity;
-        var var7: en.Bullet;
-        var trueSource: Entity;
-        var var52: Int;
-        var var19: LevelMap;
-        var var66: LevelMap;
-        var cx2: Int;
-        var var70: Int;
-        var yr2: Float;
-        var var21: LevelMap;
-        var groundYr: Float;
-        var var12: Bool;
-        var var96: LevelMap;
-        var var98: Int;
-        var var99: Int;
-        var var129: Bool;
-        var var125: Entity;
         super.onDamage(a);
         if (a.hasTag(19)) {
             this.explode();
@@ -337,12 +318,15 @@ class ExplosiveBarrel extends en.Interactive {
         if (a.hasTag(12) || a.hasTag(18) || a.hasTag(0)) {
             return;
         }
+        var var41: Entity;
         if (a.carrier != null) {
             var41 = a.carrier;
         } else {
             var41 = a.source;
         }
+        var trueSource: Entity;
         if (var41 != null) {
+            var var43: Entity;
             if (a.carrier != null) {
                 var43 = a.carrier;
             } else {
@@ -350,11 +334,13 @@ class ExplosiveBarrel extends en.Interactive {
             }
             var is2: Bool = Std.is(var43, en.Bullet);
             if (is2) {
+                var var46: Entity;
                 if (a.carrier != null) {
                     var46 = a.carrier;
                 } else {
                     var46 = a.source;
                 }
+                var var7: en.Bullet;
                 var7 = (cast var46 : en.Bullet);
                 trueSource = var7.parent;
             } else {
@@ -371,6 +357,7 @@ class ExplosiveBarrel extends en.Interactive {
             }
         }
         var aSource: Entity = a.source;
+        var var52: Int;
         if (aSource == null) {
             var52 = this.dir;
         } else {
@@ -381,27 +368,38 @@ class ExplosiveBarrel extends en.Interactive {
             this.onDirChange(var59);
         }
         this.dir = var59;
+        var var12: Bool;
         if (this._level != null) {
+            var var19: LevelMap;
             if (this._level == null) {
                 var19 = null;
             } else {
                 var19 = this._level.map;
             }
             if (var19 != null) {
+                var var66: LevelMap;
                 if (this._level == null) {
                     var66 = null;
                 } else {
                     var66 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var70: Int;
                 var70 = this.cy + 1;
+                var var96: LevelMap;
+                var var98: Int;
+                var var99: Int;
                 if (cx2 < 0 || cx2 >= var66.wid || var70 < 0 || var70 >= var66.hei || var66.collisions[cx2 + var70 * var66.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var21: LevelMap;
                     if (this._level == null) {
                         var21 = null;
                     } else {
                         var21 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var21.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var12 = true;
@@ -444,10 +442,12 @@ class ExplosiveBarrel extends en.Interactive {
         if (a.source != null && Std.is(a.source, en.inter.ExplosiveBarrel)) {
             this.setActivatedByHero((cast a.source : en.inter.ExplosiveBarrel).activatedByHero);
         } else {
+            var var129: Bool;
             if (a.source != null && a.source._team == this._level.teamHero) {
                 var129 = true;
             } else {
                 if (a.carrier != null) {
+                    var var125: Entity;
                     if (a.carrier != null) {
                         var125 = a.carrier;
                     } else {
@@ -471,11 +471,6 @@ class ExplosiveBarrel extends en.Interactive {
     }
 
     public override function onTouch(e: Entity): Void {
-        var hero: en.Hero;
-        var atk: tool.atk.AttackData;
-        var var37: Int;
-        var door: en.inter.Door;
-        var other: en.inter.ExplosiveBarrel;
         super.onTouch(e);
         if (this.activatedByHero && this._level.teamHero.opposingTeams.indexOf(e._team, null) == -1) {
             return;
@@ -485,14 +480,17 @@ class ExplosiveBarrel extends en.Interactive {
         }
         if (this.activated && this.bouncing && e._targetable && super.isOpponent(e)) {
             if (Std.is(e, en.Hero)) {
+                var hero: en.Hero;
                 hero = (cast e : en.Hero);
                 if (hero.isDodgingWithoutParry()) {
                     return;
                 }
+                var atk: tool.atk.AttackData;
                 atk = tool.atk.AttackUtils.createFromMob(this, 1, 1);
                 atk.addTag(10);
                 tool.atk.AttackUtils.hit(atk, e);
                 if (atk.isBlocked() || hero.get_isRollParry()) {
+                    var var37: Int;
                     var37 = (e.dir >= 0 ? 1 : -1);
                     if (this.onDirChange != null && this.dir != var37) {
                         this.onDirChange(var37);
@@ -507,12 +505,14 @@ class ExplosiveBarrel extends en.Interactive {
                 return;
             }
             if (Std.is(e, en.inter.Door)) {
+                var door: en.inter.Door;
                 door = (cast e : en.inter.Door);
                 if (!door._closed || !door._breakable) {
                     return;
                 }
             }
             if (Std.is(e, en.inter.ExplosiveBarrel)) {
+                var other: en.inter.ExplosiveBarrel;
                 other = (cast e : en.inter.ExplosiveBarrel);
                 if (other.activatedByHero) {
                     this.setActivatedByHero(true);
@@ -548,24 +548,6 @@ class ExplosiveBarrel extends en.Interactive {
     }
 
     public function explode(): Void {
-        var ratio: Float;
-        var dmg: Float;
-        var atk: tool.atk.AttackData;
-        var dist: Float;
-        var var136: Float;
-        var var144: Float;
-        var var150: Float;
-        var var158: Float;
-        var forceX: Float;
-        var forceY: Float;
-        var var220: Float;
-        var var222: Float;
-        var var232: Float;
-        var var247: Float;
-        var gameHero: en.Hero;
-        var var57: Bool;
-        var var326: Null<Float>;
-        var var365: Null<Float>;
         super.destroy();
         this.haveExploded = true;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
@@ -606,8 +588,11 @@ class ExplosiveBarrel extends en.Interactive {
             }
         }
         var touchedWall: Bool = false;
+        var atk: tool.atk.AttackData;
         for (e in targets) {
+            var ratio: Float;
             ratio = this.getIntensityFromDist(e, this.range);
+            var dmg: Float;
             dmg = ratio;
             if (e._team == this._level.teamHero) {
                 dmg = ratio * this.damage;
@@ -628,16 +613,23 @@ class ExplosiveBarrel extends en.Interactive {
             atk.addTag(21);
             tool.atk.AttackUtils.hit(atk, e);
             if (atk.isSuccess()) {
+                var dist: Float;
                 if (e == null) {
                     dist = 99999.0;
                 } else {
+                    var var136: Float;
                     var136 = (this.cx + this.xr) * 24.0;
+                    var var144: Float;
                     var144 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var var150: Float;
                     var150 = (e.cx + e.xr) * 24.0;
+                    var var158: Float;
                     var158 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     dist = Math.sqrt((var136 - var150) * (var136 - var150) + (var144 - var158) * (var144 - var158));
                 }
+                var forceX: Float;
                 forceX = ratio * cast(this.explosionInf.props.bump, Float) * ((e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0) / dist;
+                var forceY: Float;
                 forceY = ratio * cast(this.explosionInf.props.bump, Float) * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) / dist;
                 e.bump(forceX, forceY, null);
                 if (Std.is(e, en.Hero) && e.collisionMode == CollisionMode.Ladder) {
@@ -649,19 +641,24 @@ class ExplosiveBarrel extends en.Interactive {
             }
         }
         for (entity in this._level.listCurrentQuadElements) {
+            var var220: Float;
             if (entity == null) {
                 var220 = 99999.0;
             } else {
+                var var222: Float;
                 if (entity == null) {
                     var222 = 99999.0;
                 } else {
+                    var var232: Float;
                     var232 = this.cx + this.xr - (entity.cx + entity.xr);
+                    var var247: Float;
                     var247 = this.cy + this.yr - 0.020833333333333332 * this.hei - (entity.cy + entity.yr - 0.020833333333333332 * entity.hei);
                     var222 = var232 * var232 + var247 * var247;
                 }
                 var220 = Math.sqrt(var222);
             }
             if (var220 < this.range) {
+                var gameHero: en.Hero;
                 gameHero = this._level.game.hero;
                 tool.atk.AttackUtils.createFromHeroAndHit(this._level.game.hero, 1, Std.int((gameHero.brutalityTier + gameHero.survivalTier + gameHero.tacticTier) / 3.0), entity);
             }
@@ -669,6 +666,7 @@ class ExplosiveBarrel extends en.Interactive {
         this._level.lAudio.playEventAt(this.sfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         var viewport2: Viewport = this._level.viewport;
         var var296: Float = (this.cx + this.xr) * 24.0 - viewport2.x;
+        var var57: Bool;
         if (((viewport2.wid >> 1) + 100 : Float) >= (var296 < 0.0 ? -var296 : var296)) {
             var var315: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport2.y;
             var57 = (var315 < 0.0 ? -var315 : var315) <= ((viewport2.hei >> 1) + 100 : Float);
@@ -678,6 +676,7 @@ class ExplosiveBarrel extends en.Interactive {
         if (var57) {
             var shakeForce: Float = (touchedWall ? 0.8 : 0.4);
             this._level.viewport.shakeS(shakeForce, shakeForce, 1.0);
+            var var326: Null<Float>;
             if (this.lessBright) {
                 var326 = 0.05;
             } else {
@@ -695,6 +694,7 @@ class ExplosiveBarrel extends en.Interactive {
             var var345: pr.Level = this._level;
             var var349: Float = this.cx + this.xr;
             var var361: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var var365: Null<Float>;
             if (this.lessBright) {
                 var365 = 0.5;
             } else {
@@ -706,18 +706,18 @@ class ExplosiveBarrel extends en.Interactive {
     }
 
     public function getIntensityFromDist(target: Entity, maxRangeCase: Float): Float {
-        var var4: Float;
-        var var13: Float;
-        var var19: Float;
-        var var32: Float;
         var fullDist: Int = 2;
+        var var4: Float;
         if (target == null) {
             var4 = 99999.0;
         } else {
+            var var13: Float;
             if (target == null) {
                 var13 = 99999.0;
             } else {
+                var var19: Float;
                 var19 = this.cx + this.xr - (target.cx + target.xr);
+                var var32: Float;
                 var32 = this.cy + this.yr - 0.020833333333333332 * this.hei - (target.cy + target.yr - 0.020833333333333332 * target.hei);
                 var13 = var19 * var19 + var32 * var32;
             }
@@ -731,19 +731,19 @@ class ExplosiveBarrel extends en.Interactive {
     }
 
     public function bounce(isWall: Bool = false, triggerDelay: Bool = true): Void {
-        var var40: Float;
-        var var15: Null<Int>;
         this.bouncing = true;
         this.bumpResistance = 0.0;
         this.bdx = this.bdy = 0.0;
         super.bump(this.dir * this.forceX, -(isWall ? 0.5 : 1.0) * this.forceY, null);
         var fx2: Fx = this._level.fx;
         var var28: Float = this.cx + this.xr;
+        var var40: Float;
         if (isWall) {
             var40 = (this.cx + this.xr) * 24.0 - this.dir * this.radius;
         } else {
             var40 = (this.cy + this.yr) * 24.0;
         }
+        var var15: Null<Int>;
         if (isWall) {
             var15 = this.dir;
         } else {
@@ -761,37 +761,12 @@ class ExplosiveBarrel extends en.Interactive {
     }
 
     public function setActivatedByHero(byHero: Bool): Void {
-        var var43: Float;
-        var typeof2: Type.ValueType;
-        var var30: String;
-        var var18: Array<Float>;
-        var var59: Float;
-        var var22: Float;
-        var var69: Float;
-        var var81: Float;
-        var var94: Float;
-        var var112: Float;
-        var var128: Float;
-        var var136: Float;
-        var var167: Float;
-        var typeof3: Type.ValueType;
-        var var295: String;
-        var var179: Array<Float>;
-        var var192: Float;
-        var var201: Float;
-        var var206: Float;
-        var var218: Float;
-        var var234: Float;
-        var var252: Float;
-        var var268: Float;
-        var var276: Float;
-        var var309: Int;
-        var var312: Null<Int>;
         if (this.activatedByHero == byHero) {
             return;
         }
         this.activatedByHero = byHero;
         this.radius = (this.activatedByHero ? 1.2 : 1.0) * 24.0;
+        var var43: Float;
         if (this.activatedByHero) {
             var43 = 0.0;
         } else {
@@ -799,6 +774,7 @@ class ExplosiveBarrel extends en.Interactive {
             if (explosionInfPower == null) {
                 var43 = 0.0;
             } else {
+                var typeof2: Type.ValueType;
                 typeof2 = Type.typeof(explosionInfPower);
                 switch (typeof2) {
                     case TInt, TFloat:
@@ -810,6 +786,7 @@ class ExplosiveBarrel extends en.Interactive {
                             if (var15 != String) {
                                 var43 = 0.0;
                             } else {
+                                var var30: String;
                                 if (explosionInfPower == null) {
                                     var30 = null;
                                 } else {
@@ -818,18 +795,24 @@ class ExplosiveBarrel extends en.Interactive {
                                 var43 = cast(Std.parseInt("0x" + var30.substr(1, 999)), Int);
                             }
                         } else {
+                            var var18: Array<Float>;
                             var18 = explosionInfPower;
                             if (var18.length == 1) {
                                 if (!false && !Cdb.NO_RANDOM) {
+                                    var var59: Float;
                                     var59 = var18[0];
+                                    var var22: Float;
                                     if (null == null) {
                                         var22 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
+                                        var var69: Float;
                                         var69 = (null.seed * 16807.0) % 2147483647.0;
                                         null.seed = var69;
                                         var22 = 0.9 + ((Std.int(var69) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
+                                    var var81: Float;
                                     var81 = var59 * var22;
+                                    var var94: Float;
                                     if (Type.typeof(var18[0]) == Type.ValueType.TInt) {
                                         var94 = Std.int((var81 > 0.0 ? var81 + 0.5 : (var81 < 0.0 ? var81 - 0.5 : 0.0)));
                                     } else {
@@ -844,10 +827,13 @@ class ExplosiveBarrel extends en.Interactive {
                                     var43 = (var18[0] + var18[1]) * 0.5;
                                 } else {
                                     if (null == null) {
+                                        var var112: Float;
                                         var112 = var18[0];
                                         var43 = var112 + Math.random() * (var18[1] - var112);
                                     } else {
+                                        var var128: Float;
                                         var128 = var18[0];
+                                        var var136: Float;
                                         var136 = (null.seed * 16807.0) % 2147483647.0;
                                         null.seed = var136;
                                         var43 = var128 + ((Std.int(var136) & 1073741823) : Int) % 10007 / 10007.0 * (var18[1] - var128);
@@ -861,11 +847,13 @@ class ExplosiveBarrel extends en.Interactive {
             }
         }
         this.damage = var43;
+        var var167: Float;
         if (this.activatedByHero) {
             var propsPower2: Dynamic = this.explosionInf.props.power2;
             if (propsPower2 == null) {
                 var167 = 0.0;
             } else {
+                var typeof3: Type.ValueType;
                 typeof3 = Type.typeof(propsPower2);
                 switch (typeof3) {
                     case TInt, TFloat:
@@ -877,6 +865,7 @@ class ExplosiveBarrel extends en.Interactive {
                             if (var175 != String) {
                                 var167 = 0.0;
                             } else {
+                                var var295: String;
                                 if (propsPower2 == null) {
                                     var295 = null;
                                 } else {
@@ -885,18 +874,24 @@ class ExplosiveBarrel extends en.Interactive {
                                 var167 = cast(Std.parseInt("0x" + var295.substr(1, 999)), Int);
                             }
                         } else {
+                            var var179: Array<Float>;
                             var179 = propsPower2;
                             if (var179.length == 1) {
                                 if (!false && !Cdb.NO_RANDOM) {
+                                    var var192: Float;
                                     var192 = var179[0];
+                                    var var201: Float;
                                     if (null == null) {
                                         var201 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
+                                        var var206: Float;
                                         var206 = (null.seed * 16807.0) % 2147483647.0;
                                         null.seed = var206;
                                         var201 = 0.9 + ((Std.int(var206) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
+                                    var var218: Float;
                                     var218 = var192 * var201;
+                                    var var234: Float;
                                     if (Type.typeof(var179[0]) == Type.ValueType.TInt) {
                                         var234 = Std.int((var218 > 0.0 ? var218 + 0.5 : (var218 < 0.0 ? var218 - 0.5 : 0.0)));
                                     } else {
@@ -911,10 +906,13 @@ class ExplosiveBarrel extends en.Interactive {
                                     var167 = (var179[0] + var179[1]) * 0.5;
                                 } else {
                                     if (null == null) {
+                                        var var252: Float;
                                         var252 = var179[0];
                                         var167 = var252 + Math.random() * (var179[1] - var252);
                                     } else {
+                                        var var268: Float;
                                         var268 = var179[0];
+                                        var var276: Float;
                                         var276 = (null.seed * 16807.0) % 2147483647.0;
                                         null.seed = var276;
                                         var167 = var268 + ((Std.int(var276) & 1073741823) : Int) % 10007 / 10007.0 * (var179[1] - var268);
@@ -931,11 +929,13 @@ class ExplosiveBarrel extends en.Interactive {
         }
         this.mobDamage = var167;
         var mobInfo: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get("ExplosiveBarrel");
+        var var309: Int;
         if (this.activatedByHero) {
             var309 = cast(mobInfo.flesh1, Int);
         } else {
             var309 = cast(mobInfo.glowInnerColor, Int);
         }
+        var var312: Null<Int>;
         if (this.activatedByHero) {
             var312 = mobInfo.flesh2;
         } else {

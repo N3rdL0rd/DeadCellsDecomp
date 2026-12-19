@@ -9,8 +9,6 @@ class RandMap {
     public var rnd: (Void -> Float);
 
     public function new(size: Int, freqs: Array<Float>, weights: Array<Float>, rnd: (Void -> Float)) {
-        var dataLength: Int;
-        var var47: Array<Float>;
         if (freqs.length != weights.length) {
             throw "freqs & weights must have the same number of elements";
         }
@@ -30,7 +28,9 @@ class RandMap {
         this.noises = var15;
         var freqsLength2: Int = freqs.length;
         for (i in 0...freqsLength2) {
+            var dataLength: Int;
             dataLength = this.data.length;
+            var var47: Array<Float>;
             var47 = ([] : Array<Float>);
             if (dataLength > 0) {
                 var47[dataLength - 1] = cast(null, Float);
@@ -41,20 +41,18 @@ class RandMap {
     }
 
     public function shuffle(): Void {
-        var phase: Float;
-        var dataLength: Int;
-        var var38: Array<Float>;
-        var dataLength3: Int;
-        var data2: Array<Float>;
         if (this.data.length == 1) {
             this.data[0] = this.rnd();
             return;
         }
         var freqsLength: Int = this.freqs.length;
         for (i in 0...freqsLength) {
+            var phase: Float;
             phase = this.rnd() * 2.0 * Math.PI;
+            var dataLength: Int;
             dataLength = this.data.length;
             for (j in 0...dataLength) {
+                var var38: Array<Float>;
                 var38 = this.noises[i];
                 var38[j] = Math.sin(2.0 * Math.PI * this.freqs[i] * j / this.data.length + phase);
             }
@@ -65,8 +63,10 @@ class RandMap {
         }
         var noisesLength: Int = this.noises.length;
         for (i in 0...noisesLength) {
+            var dataLength3: Int;
             dataLength3 = this.data.length;
             for (j in 0...dataLength3) {
+                var data2: Array<Float>;
                 data2 = this.data;
                 data2[j] = data2[j] + this.weights[i] * this.noises[i][j];
             }
@@ -92,8 +92,6 @@ class RandMap {
     }
 
     public function getDensityThreshold(density: Float): Float {
-        var threshold: Float;
-        var d: Int;
         var dataLength: Int = this.data.length;
         var var5: Array<Int> = ([] : Array<Int>);
         if (dataLength > 0) {
@@ -108,7 +106,9 @@ class RandMap {
         var max: Float = density * this.data.length;
         var indicesLength: Int = indices.length;
         for (i in 0...indicesLength) {
+            var threshold: Float;
             threshold = this.data[indices[i]];
+            var d: Int;
             d = 0;
             for (v in this.data) {
                 if (v >= threshold) {

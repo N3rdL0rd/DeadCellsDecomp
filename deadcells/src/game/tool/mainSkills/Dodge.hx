@@ -36,11 +36,11 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function prepare(): Bool {
-        var cd2: tool.Cooldown;
         if (this.canUse() && this.hero.controlsLocked() && !this.hero.weaponsManager.tryToCancelCharge(false)) {
             if (!this.hero._level.game.hasCinematic()) {
                 if (this.hero.affects[8].length <= 0) {
                     if (this.hero.affects[23].length <= 0 && (pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<Dynamic>).length == 0) {
+                        var cd2: tool.Cooldown;
                         cd2 = this.cd;
                         cd2._setF(744488960, 0.3 * this.cd.baseFps, false);
                     }
@@ -159,36 +159,15 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function onStart(): Void {
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var40: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var188: LibGroup;
-        var var44: FrameData;
-        var var303: Float;
-        var var60: Int;
-        var var65: Int;
-        var var345: Float;
-        var var69: Int;
-        var var74: Int;
-        var var385: Float;
-        var var78: Int;
-        var var83: Int;
-        var var427: Float;
-        var var87: Int;
-        var var92: Int;
-        var var469: Float;
-        var var95: Int;
-        var var98: Int;
-        var posx: Int;
         var cd2: tool.Cooldown = this.cd;
         cd2._unsetK(744488960);
         (new en.PerfectDodgeCollision(this, this.hero._level, this.hero.cx, this.hero.cy, this.hero, cast(this.skillInfos.props.duration2, Float))).init();
         this.hero.setAffectS(3, this.duration);
         this.hero.weaponsManager.cancelWeaponsAnticipation();
         this.hero.interruptHeroSkills();
+        var var74: Int;
+        var var427: Float;
+        var var469: Float;
         if (this.hero.inventory.hasEquipedAffix("BombDodge") && !this.cd.fastCheck.exists(746586112)) {
             var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; } = Data.affix.byId.get("BombDodge");
             var cd3: tool.Cooldown = this.cd;
@@ -196,6 +175,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var g: en.Grenade = new en.Grenade(this.hero, 3.0);
             g.init();
             var gSpr: HSprite = g.spr;
+            var pivot2: SpritePivot;
             if (null != null) {
                 if (null.pages == null || null.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
@@ -218,17 +198,24 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             if (gSpr.groupName != "alchemyGrenade") {
                 gSpr.groupName = "alchemyGrenade";
             }
+            var lib3: SpriteLib;
+            var var44: FrameData;
             if (!gSpr.destroyed && gSpr.lib != null && gSpr.groupName != null) {
                 lib3 = gSpr.lib;
+                var groupName2: String;
                 groupName2 = gSpr.groupName;
+                var var40: LibGroup;
                 if (groupName2 == null) {
                     var40 = lib3.currentGroup;
                 } else {
                     var40 = lib3.groups.get(groupName2);
                 }
                 gSpr.group = var40;
+                var lib2: SpriteLib;
                 lib2 = gSpr.lib;
+                var groupName3: String;
                 groupName3 = gSpr.groupName;
+                var var188: LibGroup;
                 if (groupName3 == null) {
                     var188 = lib2.currentGroup;
                 } else {
@@ -1127,6 +1114,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var var279: pr.Level = this.hero._level;
             var var283: Int = this.hero.cx + -2;
             var groundY: Int = this.hero._level.map.getGroundY(this.hero.cx, this.hero.cy);
+            var var303: Float;
             if (cast(null, Bool)) {
                 var303 = (0.8 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1);
             } else {
@@ -1136,6 +1124,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var brutalityTier3: Int = hero5.brutalityTier;
             var survivalTier3: Int = hero5.survivalTier;
             var tacticTier3: Int = hero5.tacticTier;
+            var var60: Int;
             if (tacticTier3 < survivalTier3) {
                 var60 = survivalTier3;
             } else {
@@ -1144,6 +1133,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var var314: Float = var303 * cast(inf1.props.aoeDuration, Float);
             var propsDuration: Float = cast(inf1.props.duration, Float);
             var propsDps: Null<Int> = inf1.props.dps;
+            var var65: Int;
             if (var60 < brutalityTier3) {
                 var65 = brutalityTier3;
             } else {
@@ -1153,6 +1143,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var var321: pr.Level = this.hero._level;
             var var323: Int = this.hero.cx + -1;
             var groundY2: Int = this.hero._level.map.getGroundY(this.hero.cx, this.hero.cy);
+            var var345: Float;
             if (cast(null, Bool)) {
                 var345 = (0.8 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1);
             } else {
@@ -1162,6 +1153,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var brutalityTier4: Int = hero6.brutalityTier;
             var survivalTier4: Int = hero6.survivalTier;
             var tacticTier4: Int = hero6.tacticTier;
+            var var69: Int;
             if (tacticTier4 < survivalTier4) {
                 var69 = survivalTier4;
             } else {
@@ -1179,6 +1171,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var var363: pr.Level = this.hero._level;
             var heroCx: Int = this.hero.cx;
             var groundY3: Int = this.hero._level.map.getGroundY(this.hero.cx, this.hero.cy);
+            var var385: Float;
             if (cast(null, Bool)) {
                 var385 = (0.8 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1);
             } else {
@@ -1188,6 +1181,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var brutalityTier5: Int = hero7.brutalityTier;
             var survivalTier5: Int = hero7.survivalTier;
             var tacticTier5: Int = hero7.tacticTier;
+            var var78: Int;
             if (tacticTier5 < survivalTier5) {
                 var78 = survivalTier5;
             } else {
@@ -1196,6 +1190,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var var396: Float = var385 * cast(inf1.props.aoeDuration, Float);
             var propsDuration3: Float = cast(inf1.props.duration, Float);
             var propsDps3: Null<Int> = inf1.props.dps;
+            var var83: Int;
             if (var78 < brutalityTier5) {
                 var83 = brutalityTier5;
             } else {
@@ -1214,6 +1209,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var brutalityTier6: Int = hero8.brutalityTier;
             var survivalTier6: Int = hero8.survivalTier;
             var tacticTier6: Int = hero8.tacticTier;
+            var var87: Int;
             if (tacticTier6 < survivalTier6) {
                 var87 = survivalTier6;
             } else {
@@ -1222,6 +1218,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var var438: Float = var427 * cast(inf1.props.aoeDuration, Float);
             var propsDuration4: Float = cast(inf1.props.duration, Float);
             var propsDps4: Null<Int> = inf1.props.dps;
+            var var92: Int;
             if (var87 < brutalityTier6) {
                 var92 = brutalityTier6;
             } else {
@@ -1240,6 +1237,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var brutalityTier7: Int = hero9.brutalityTier;
             var survivalTier7: Int = hero9.survivalTier;
             var tacticTier7: Int = hero9.tacticTier;
+            var var95: Int;
             if (tacticTier7 < survivalTier7) {
                 var95 = survivalTier7;
             } else {
@@ -1248,6 +1246,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var var480: Float = var469 * cast(inf1.props.aoeDuration, Float);
             var propsDuration5: Float = cast(inf1.props.duration, Float);
             var propsDps5: Null<Int> = inf1.props.dps;
+            var var98: Int;
             if (var95 < brutalityTier7) {
                 var98 = brutalityTier7;
             } else {
@@ -1262,6 +1261,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             var map3: LevelMap = this.hero._level.map;
             var var506: Int = this.hero.cx - this.hero.dir;
             var heroCy2: Int = this.hero.cy;
+            var posx: Int;
             if (var506 < 0 || var506 >= map3.wid || heroCy2 < 0 || heroCy2 >= map3.hei || map3.collisions[var506 + heroCy2 * map3.wid] & 1 != 0) {
                 posx = this.hero.cx;
             } else {
@@ -1299,60 +1299,6 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
     }
 
     public function perfectDodge(a: tool.atk.AttackData): Void {
-        var var20: Bool;
-        var duration: Null<Float>;
-        var hero4: en.Hero;
-        var hero2: en.Hero;
-        var var175: pr.Level;
-        var var179: Float;
-        var var185: Float;
-        var hei2: Float;
-        var var41: Float;
-        var var189: Float;
-        var var190: Float;
-        var propsRange: Float;
-        var var195: Float;
-        var var196: Float;
-        var var197: Null<Float>;
-        var hero5: en.Hero;
-        var hero3: en.Hero;
-        var fx2: Fx;
-        var var205: Float;
-        var var211: Float;
-        var hei3: Float;
-        var var215: Float;
-        var var216: Float;
-        var propsRange2: Float;
-        var var220: Float;
-        var var221: Null<Float>;
-        var e: tool.Team.TeamIterator;
-        var var223: tool.Team;
-        var e1: Entity;
-        var hero7: en.Hero;
-        var var232: Float;
-        var var234: Float;
-        var var252: Float;
-        var var253: Float;
-        var var55: Bool;
-        var propsDuration: Null<Float>;
-        var var264: Float;
-        var typeof2: Type.ValueType;
-        var var70: String;
-        var var65: Array<Float>;
-        var var280: Float;
-        var var286: Float;
-        var var287: Float;
-        var var291: Int;
-        var var310: Float;
-        var var313: Int;
-        var var314: Float;
-        var var332: Float;
-        var var347: Float;
-        var seed2: Float;
-        var var352: Float;
-        var var353: Float;
-        var propsCount: Null<Int>;
-        var var390: hl.Ref<Float>;
         if (!this.hero.inventory.hasItem("P_DodgeHeal") && !this.hero.inventory.hasItem("P_DodgeSlow")) {
             return;
         }
@@ -1361,6 +1307,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
         cd2._setF(738197504, 0.3 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
         var var102: Float = 0.5 * this.cd.baseFps;
+        var var20: Bool;
         if (cd3.fastCheck.exists(740294656)) {
             var20 = true;
         } else {
@@ -1371,6 +1318,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
         if (playFX) {
             this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/perk_perfectdodge.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         }
+        var duration: Null<Float>;
         if (this.hero.inventory.hasItem("P_DodgeHeal")) {
             duration = (cast Data.item.byId.get("P_DodgeHeal") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.duration;
             this.hero.setAffectS(41, cast(duration, Float));
@@ -1380,62 +1328,95 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
         }
         if (this.hero.inventory.hasItem("P_DodgeSlow")) {
             var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get("P_DodgeSlow");
+            var var41: Float;
             if (playFX) {
                 this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/perk_perfectdodge_tactical_retreat.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+                var hero4: en.Hero;
                 hero4 = this.hero;
+                var hero2: en.Hero;
                 hero2 = this.hero;
+                var var175: pr.Level;
                 var175 = this.hero._level;
+                var var179: Float;
                 var179 = hero4.cx + hero4.xr;
+                var var185: Float;
                 var185 = hero2.cy + hero2.yr;
+                var hei2: Float;
                 hei2 = hero2.hei;
                 var41 = 0.5;
+                var var189: Float;
                 var189 = hei2 * var41;
+                var var190: Float;
                 var190 = var185 * 24.0 - var189;
+                var propsRange: Float;
                 propsRange = cast(inf.props.range, Float);
                 var41 = 24.0;
+                var var195: Float;
                 var195 = propsRange * var41;
                 var41 = 1.3;
+                var var196: Float;
                 var196 = var195 * var41;
                 var41 = 0.5;
+                var var197: Null<Float>;
                 var197 = var41;
                 FlashLight.create(var175, var179 * 24.0, var190, 7625956, var196, var197, null, null);
+                var hero5: en.Hero;
                 hero5 = this.hero;
+                var hero3: en.Hero;
                 hero3 = this.hero;
+                var fx2: Fx;
                 fx2 = this.hero._level.fx;
+                var var205: Float;
                 var205 = hero5.cx + hero5.xr;
+                var var211: Float;
                 var211 = hero3.cy + hero3.yr;
+                var hei3: Float;
                 hei3 = hero3.hei;
                 var41 = 0.5;
+                var var215: Float;
                 var215 = hei3 * var41;
+                var var216: Float;
                 var216 = var211 * 24.0 - var215;
+                var propsRange2: Float;
                 propsRange2 = cast(inf.props.range, Float);
                 var41 = 24.0;
+                var var220: Float;
                 var220 = propsRange2 * var41;
                 var41 = 0.1;
+                var var221: Null<Float>;
                 var221 = var41;
                 fx2.frostNova(var205 * 24.0, var216, var220, var221);
             }
             var hero6: en.Hero = this.hero;
+            var e: tool.Team.TeamIterator;
             if (hero6._team == null) {
                 e = null;
             } else {
+                var var223: tool.Team;
                 var223 = hero6._team;
                 e = var223.opponentsIterator.reset(var223);
             }
             while (e.hasNext()) {
+                var e1: Entity;
                 e1 = e.next();
+                var var55: Bool;
                 if (e1.life > 0 && !e1.destroyed && Std.is(e1, en.Mob)) {
+                    var hero7: en.Hero;
                     hero7 = this.hero;
+                    var var232: Float;
                     if (e1 == null) {
                         var232 = 99999.0;
                     } else {
+                        var var234: Float;
                         if (e1 == null) {
                             var234 = 99999.0;
                         } else {
                             var41 = hero7.cx;
                             var41 += hero7.xr;
                             var41 -= e1.cx + e1.xr;
+                            var var252: Float;
                             var252 = hero7.cy + hero7.yr - 0.020833333333333332 * hero7.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                            var var253: Float;
                             var253 = var41 * var41;
                             var234 = var253 + var252 * var252;
                         }
@@ -1446,10 +1427,13 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                     var55 = false;
                 }
                 if (var55) {
+                    var propsDuration: Null<Float>;
                     propsDuration = inf.props.duration;
+                    var var264: Float;
                     if (propsDuration == null) {
                         var264 = 0.0;
                     } else {
+                        var typeof2: Type.ValueType;
                         typeof2 = Type.typeof(propsDuration);
                         switch (typeof2) {
                             case TInt, TFloat:
@@ -1461,6 +1445,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                                     if (var62 != String) {
                                         var264 = 0.0;
                                     } else {
+                                        var var70: String;
                                         if (propsDuration == null) {
                                             var70 = null;
                                         } else {
@@ -1469,12 +1454,16 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                                         var264 = cast(Std.parseInt("0x" + var70.substr(1, 999)), Int);
                                     }
                                 } else {
+                                    var var65: Array<Float>;
                                     var65 = cast cast propsDuration;
                                     if (var65.length == 1) {
                                         if (!false && !Cdb.NO_RANDOM) {
+                                            var var280: Float;
                                             var280 = var65[0];
+                                            var var287: Float;
                                             if (null == null) {
                                                 var41 = 0.9;
+                                                var var286: Float;
                                                 var286 = Math.random() * 0.20000000000000007;
                                                 var41 += var286;
                                                 var287 = var41;
@@ -1483,12 +1472,16 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                                                 var41 *= 16807.0;
                                                 var41 %= 2147483647.0;
                                                 null.seed = var41;
+                                                var var291: Int;
                                                 var291 = Std.int(var41);
                                                 var287 = 0.9 + ((var291 & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                             }
                                             var41 = var280 * var287;
+                                            var var314: Float;
                                             if (Type.typeof(var65[0]) == Type.ValueType.TInt) {
+                                                var var310: Float;
                                                 var310 = (var41 > 0.0 ? var41 + 0.5 : (var41 < 0.0 ? var41 - 0.5 : 0.0));
+                                                var var313: Int;
                                                 var313 = Std.int(var310);
                                                 var314 = var313;
                                             } else {
@@ -1503,15 +1496,20 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                                             var264 = (var65[0] + var65[1]) * 0.5;
                                         } else {
                                             if (null == null) {
+                                                var var332: Float;
                                                 var332 = var65[0];
                                                 var41 = var332 + Math.random() * (var65[1] - var332);
                                                 var264 = var41;
                                             } else {
+                                                var var347: Float;
                                                 var347 = var65[0];
+                                                var seed2: Float;
                                                 seed2 = null.seed;
                                                 var41 = 16807.0;
+                                                var var352: Float;
                                                 var352 = seed2 * var41;
                                                 var41 = 2147483647.0;
+                                                var var353: Float;
                                                 var353 = var352 % var41;
                                                 null.seed = var353;
                                                 var41 = var347 + ((Std.int(var353) & 1073741823) : Int) % 10007 / 10007.0 * (var65[1] - var347);
@@ -1526,7 +1524,9 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
                     }
                     duration = Const.scaleValueToTier(var264, this.hero.getRelevantPerkTier(inf.id), cast(inf.commonProps.customScaling, Float));
                     duration = Math.min(cast(inf.commonProps.scaledValueCap, Float), duration);
+                    var propsCount: Null<Int>;
                     propsCount = inf.props.count;
+                    var var390: hl.Ref<Float>;
                     if (propsCount == null) {
                         var390 = null;
                     } else {

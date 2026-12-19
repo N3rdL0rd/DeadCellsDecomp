@@ -27,35 +27,35 @@ class MonsterDoor extends en.inter.ZDoor {
     public var isExit: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, destMap: LevelMap, linkId: Int, isExit: Bool) {
-        var var15: User;
-        var var17: Null<Int>;
-        var var34: User;
-        var var42: Null<Int>;
-        var var46: Bool;
         super(lvl, x, y, destMap, linkId);
         this.hei = 168.0;
         this.radius = this.hei * 0.5;
         super.set_targetable(false);
         this.visited = true;
         this.isExit = isExit;
+        var var15: User;
         if (this._level == null) {
             var15 = null;
         } else {
             var15 = this._level.game.user;
         }
         var story2: tool.StoryManager = var15.story;
+        var var17: Null<Int>;
         if (story2.counters.exists("kingKilled")) {
             var17 = story2.counters.get("kingKilled");
         } else {
             var17 = 0;
         }
+        var var46: Bool;
         if (var17 != 1) {
+            var var34: User;
             if (this._level == null) {
                 var34 = null;
             } else {
                 var34 = this._level.game.user;
             }
             var story3: tool.StoryManager = var34.story;
+            var var42: Null<Int>;
             if (story3.counters.exists("kickedBackByBerserk")) {
                 var42 = story3.counters.get("kickedBackByBerserk");
             } else {
@@ -70,33 +70,6 @@ class MonsterDoor extends en.inter.ZDoor {
     }
 
     public override function initGfx(): Void {
-        var var67: Room;
-        var var68: LevelMap;
-        var var263: Room;
-        var var265: LevelMap;
-        var var277: Room;
-        var var279: LevelMap;
-        var var290: Room;
-        var var292: LevelMap;
-        var var305: Room;
-        var var307: LevelMap;
-        var var318: Room;
-        var var320: LevelMap;
-        var fx2: Fx;
-        var var342: Null<Float>;
-        var var72: Null<Float>;
-        var e: Emitter;
-        var fx3: Fx;
-        var var74: Null<Float>;
-        var var82: Null<Float>;
-        var e1: Emitter;
-        var fx4: Fx;
-        var var390: Null<Float>;
-        var var397: Null<Float>;
-        var fx5: Fx;
-        var var418: Null<Float>;
-        var var425: Null<Float>;
-        var e11: Emitter;
         super.initGfx();
         this.defLight.killed = true;
         var var5: Null<Int> = 0;
@@ -273,9 +246,11 @@ class MonsterDoor extends en.inter.ZDoor {
             this._level.lDisp.applyLayerConf(w1, "MainFrontWalls");
             this._level.lDisp.applyLayerConf(w2, "MainFrontWalls");
             this._level.lDisp.applyLayerConf(w3, "MainFrontWalls");
+            var var67: Room;
             if (this._level == null) {
                 var67 = null;
             } else {
+                var var68: LevelMap;
                 if (this._level == null) {
                     var68 = null;
                 } else {
@@ -284,9 +259,11 @@ class MonsterDoor extends en.inter.ZDoor {
                 var67 = var68.getRoomAt(this.cx, this.cy);
             }
             var var261: Float = (var67.x + 13) * 24;
+            var var263: Room;
             if (this._level == null) {
                 var263 = null;
             } else {
+                var var265: LevelMap;
                 if (this._level == null) {
                     var265 = null;
                 } else {
@@ -299,9 +276,11 @@ class MonsterDoor extends en.inter.ZDoor {
             w1.posChanged = true;
             var var275: Int = (var263.y + 13) * 24;
             w1.y = var275;
+            var var277: Room;
             if (this._level == null) {
                 var277 = null;
             } else {
+                var var279: LevelMap;
                 if (this._level == null) {
                     var279 = null;
                 } else {
@@ -310,9 +289,11 @@ class MonsterDoor extends en.inter.ZDoor {
                 var277 = var279.getRoomAt(this.cx, this.cy);
             }
             var var288: Float = (var277.x + 1) * 24;
+            var var290: Room;
             if (this._level == null) {
                 var290 = null;
             } else {
+                var var292: LevelMap;
                 if (this._level == null) {
                     var292 = null;
                 } else {
@@ -325,9 +306,11 @@ class MonsterDoor extends en.inter.ZDoor {
             w2.posChanged = true;
             var var302: Int = (var290.y + 14) * 24;
             w2.y = var302;
+            var var305: Room;
             if (this._level == null) {
                 var305 = null;
             } else {
+                var var307: LevelMap;
                 if (this._level == null) {
                     var307 = null;
                 } else {
@@ -336,9 +319,11 @@ class MonsterDoor extends en.inter.ZDoor {
                 var305 = var307.getRoomAt(this.cx, this.cy);
             }
             var var316: Float = (var305.x + 5) * 24;
+            var var318: Room;
             if (this._level == null) {
                 var318 = null;
             } else {
+                var var320: LevelMap;
                 if (this._level == null) {
                     var320 = null;
                 } else {
@@ -351,10 +336,15 @@ class MonsterDoor extends en.inter.ZDoor {
             w3.posChanged = true;
             var var330: Int = (var318.y + 14) * 24;
             w3.y = var330;
+            var e1: Emitter;
             if (this.isExit) {
+                var fx2: Fx;
                 fx2 = this._level.fx;
+                var var342: Null<Float>;
                 var342 = (this.cx + this.xr) * 24.0 - 48.0;
+                var var72: Null<Float>;
                 var72 = (this.cy + this.yr) * 24.0;
+                var e: Emitter;
                 e = new Emitter("monsterDoorSmoke0", 60);
                 if (var342 != null) {
                     e.x = cast(var342, Float);
@@ -389,8 +379,11 @@ class MonsterDoor extends en.inter.ZDoor {
         return false;
     };
                 e.onUpdate = () -> this._level.fx.dustSmoke(e.x + Math.random() * 40.0 * (Std.random(2) * 2 - 1), e.y + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 0, cast 1);
+                var fx3: Fx;
                 fx3 = this._level.fx;
+                var var74: Null<Float>;
                 var74 = (this.cx + this.xr) * 24.0 - 48.0;
+                var var82: Null<Float>;
                 var82 = (this.cy + this.yr) * 24.0;
                 e1 = new Emitter("monsterDoorFire0", 60);
                 if (var74 != null) {
@@ -405,8 +398,11 @@ class MonsterDoor extends en.inter.ZDoor {
                 e1.activeCond = () -> __anon_24232(__ClosureCtx_5315.Ctx(fx3, e1));
                 e1.onUpdate = () -> __anon_24233(__ClosureCtx_10273.Ctx(this, e1));
             } else {
+                var fx4: Fx;
                 fx4 = this._level.fx;
+                var var390: Null<Float>;
                 var390 = (this.cx + this.xr) * 24.0;
+                var var397: Null<Float>;
                 var397 = (this.cy + this.yr) * 24.0;
                 e1 = new Emitter("monsterDoorSmoke0", 60);
                 if (var390 != null) {
@@ -420,9 +416,13 @@ class MonsterDoor extends en.inter.ZDoor {
                 fx4.emitters.push(e1);
                 e1.activeCond = () -> __anon_24234(__ClosureCtx_5315.Ctx(fx4, e1));
                 e1.onUpdate = () -> __anon_24235(__ClosureCtx_10273.Ctx(this, e1));
+                var fx5: Fx;
                 fx5 = this._level.fx;
+                var var418: Null<Float>;
                 var418 = (this.cx + this.xr) * 24.0;
+                var var425: Null<Float>;
                 var425 = (this.cy + this.yr) * 24.0;
+                var e11: Emitter;
                 e11 = new Emitter("monsterDoorFire0", 60);
                 if (var418 != null) {
                     e11.x = cast(var418, Float);
@@ -495,12 +495,6 @@ class MonsterDoor extends en.inter.ZDoor {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var13: Int;
-        var var14: Int;
-        var var24: Bool;
-        var get2: String;
-        var get3: String;
-        var var27: pr.Game;
         if (by.inDanger()) {
             by.popError(GetText.inlineL113(Lang.t, "Eliminez d'abord les ennemis proches !", null), null);
             return;
@@ -512,7 +506,9 @@ class MonsterDoor extends en.inter.ZDoor {
             tool.DLC.installMaskCacheDirty = true;
             var var43: Bool = tool.DLC.installMaskCacheDirty;
             if (var43) {
+                var var13: Int;
                 var13 = 0;
+                var var14: Int;
                 var14 = 1;
                 for (var21 in Type.allEnums(tool.DLCId)) {
                     if (Api.isDlcInstalled(tool.DLC.getSteamId(var21))) {
@@ -536,11 +532,15 @@ class MonsterDoor extends en.inter.ZDoor {
                 case Purple:
                     var43 = tool.DLC.installMask & 16 != 0;
             }
+            var var24: Bool;
             if (var43) {
                 var24 = true;
             } else {
+                var get2: String;
                 get2 = Lang.t.get("Nécessite le DLC ::dlcName::", { _dlcName: tool.DLC.getDLCName(var11) });
+                var get3: String;
                 get3 = Lang.t.get("Aller sur la boutique || PC terminology for Shop", null);
+                var var27: pr.Game;
                 var27 = pr.Game.ME;
                 if (var27 != null && tool.DLC.canShowStore()) {
                     var27.modalPause();
@@ -569,20 +569,6 @@ class MonsterDoor extends en.inter.ZDoor {
     }
 
     public override function postUpdate(): Void {
-        var doorBack2: HSprite;
-        var var43: Float;
-        var circle3: HSprite;
-        var circle4: HSprite;
-        var circle5: HSprite;
-        var var69: Float;
-        var shadow3: HSprite;
-        var doorBack3: HSprite;
-        var var85: Float;
-        var circle6: HSprite;
-        var circle7: HSprite;
-        var circle8: HSprite;
-        var var112: Float;
-        var shadow4: HSprite;
         super.postUpdate();
         var circle2: HSprite = this.circle;
         circle2.posChanged = true;
@@ -597,42 +583,56 @@ class MonsterDoor extends en.inter.ZDoor {
         if (this.cd.fastCheck.exists(413138944)) {
             var r: Float = this.cd._getRatio(413138944) * this.shakePow;
             if (this.cd.fastCheck.exists(920649728)) {
+                var doorBack2: HSprite;
                 doorBack2 = this.doorBack;
+                var var43: Float;
                 var43 = 1.0 - (0.02 + Math.random() * 0.039999999999999994) * r;
                 doorBack2.posChanged = true;
                 doorBack2.scaleX = var43;
                 doorBack2.posChanged = true;
                 doorBack2.scaleY = var43;
+                var circle3: HSprite;
                 circle3 = this.circle;
                 circle3.posChanged = true;
                 circle3.x += r;
+                var circle4: HSprite;
                 circle4 = this.circle;
                 circle4.posChanged = true;
                 circle4.rotation = r * 0.12;
+                var circle5: HSprite;
                 circle5 = this.circle;
+                var var69: Float;
                 var69 = circle5.y + (1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1) * r;
                 circle5.posChanged = true;
                 circle5.y = var69;
+                var shadow3: HSprite;
                 shadow3 = this.shadow;
                 shadow3.posChanged = true;
                 shadow3.y += 3.0 * r;
             } else {
+                var doorBack3: HSprite;
                 doorBack3 = this.doorBack;
+                var var85: Float;
                 var85 = 1.0 + (0.02 + Math.random() * 0.039999999999999994) * r;
                 doorBack3.posChanged = true;
                 doorBack3.scaleX = var85;
                 doorBack3.posChanged = true;
                 doorBack3.scaleY = var85;
+                var circle6: HSprite;
                 circle6 = this.circle;
                 circle6.posChanged = true;
                 circle6.x -= r;
+                var circle7: HSprite;
                 circle7 = this.circle;
                 circle7.posChanged = true;
                 circle7.rotation = r * 0.12;
+                var circle8: HSprite;
                 circle8 = this.circle;
+                var var112: Float;
                 var112 = circle8.y + (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1) * r;
                 circle8.posChanged = true;
                 circle8.y = var112;
+                var shadow4: HSprite;
                 shadow4 = this.shadow;
                 shadow4.posChanged = true;
                 shadow4.y += r;
@@ -688,8 +688,6 @@ class MonsterDoor extends en.inter.ZDoor {
     }
 
     public static function __anon_24232(arg0: __ClosureCtx_5315): Bool {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = (switch (arg0) { case __ClosureCtx_5315.Ctx(__param, _): __param; }).viewport;
         var x2: Float = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).x;
         var y2: Float = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).y;
@@ -699,7 +697,9 @@ class MonsterDoor extends en.inter.ZDoor {
             var wid2: Float = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).wid;
             if (x2 + wid2 >= var25) {
                 if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
+                    var var44: Float;
                     var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
+                    var hei2: Float;
                     hei2 = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).hei;
                     if (y2 + hei2 >= var44) {
                         return true;
@@ -716,8 +716,6 @@ class MonsterDoor extends en.inter.ZDoor {
     }
 
     public static function __anon_24234(arg0: __ClosureCtx_5315): Bool {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = (switch (arg0) { case __ClosureCtx_5315.Ctx(__param, _): __param; }).viewport;
         var x2: Float = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).x;
         var y2: Float = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).y;
@@ -727,7 +725,9 @@ class MonsterDoor extends en.inter.ZDoor {
             var wid2: Float = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).wid;
             if (x2 + wid2 >= var25) {
                 if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
+                    var var44: Float;
                     var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
+                    var hei2: Float;
                     hei2 = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).hei;
                     if (y2 + hei2 >= var44) {
                         return true;

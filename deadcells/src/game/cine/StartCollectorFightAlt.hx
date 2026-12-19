@@ -27,9 +27,6 @@ class StartCollectorFightAlt extends GameCinematic {
     public var boss: en.mob.boss.Collector;
 
     public function new(hero: en.Hero) {
-        var c: UpgradeCell;
-        var var119: Int;
-        var var134: Int;
         super();
         this.hero = hero;
         this.boss = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 24919) : Array<en.mob.boss.Collector>)[0];
@@ -37,6 +34,7 @@ class StartCollectorFightAlt extends GameCinematic {
         hero.resetTpItems();
         var cells: Array<UpgradeCell> = ([] : Array<UpgradeCell>);
         var i: Int = 0;
+        var c: UpgradeCell;
         while (i < 100) {
             i++;
             c = new UpgradeCell(pr.Game.ME, true, cast 0, null);
@@ -89,6 +87,7 @@ class StartCollectorFightAlt extends GameCinematic {
             var name: String = langT.get(boss2._infos.name, null);
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             pr.Game.ME.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
+            var var119: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var119 = Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -97,6 +96,7 @@ class StartCollectorFightAlt extends GameCinematic {
             var var128: Int = Std.int(var119 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
             nameBossTxt.posChanged = true;
             nameBossTxt.x = var128;
+            var var134: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var134 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -1116,28 +1116,22 @@ class StartCollectorFightAlt extends GameCinematic {
     }
 
     public override function postUpdate(): Void {
-        var var15: Bool;
-        var var64: Float;
-        var var19: CdInst;
-        var var83: CdInst;
-        var var95: Bool;
-        var var174: Bool;
-        var var180: Float;
-        var var183: CdInst;
-        var var204: CdInst;
-        var var220: Bool;
         super.postUpdate();
         if (this.cd.fastCheck.exists(167772160)) {
             pr.Game.ME.curLevel.fx.beamMeUpCollector(this.boss);
             pr.Game.ME.curLevel.fx.beamMeUpCollector(this.hero);
         }
+        var var95: Bool;
         if (this.cd.fastCheck.exists(507510784)) {
             var cd2: Cooldown = this.cd;
             var var58: Float = 0.2 * this.cd.baseFps;
+            var var15: Bool;
             if (cd2.fastCheck.exists(574619648)) {
                 var15 = true;
             } else {
+                var var64: Float;
                 var64 = Math.ffloor(var58 * 1000.0) / 1000.0;
+                var var19: CdInst;
                 var19 = cd2._getCdObject(574619648);
                 if (var19 != null && var64 < var19.frames && false) {
                 } else {
@@ -1160,6 +1154,7 @@ class StartCollectorFightAlt extends GameCinematic {
                         if (var64 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
+                            var var83: CdInst;
                             var83 = cd2._getCdObject(574619648);
                             if (var83 == null) {
                                 throw 'cannot bind onComplete(${574619648}): cooldown ${574619648} isn\'t running';
@@ -1182,13 +1177,17 @@ class StartCollectorFightAlt extends GameCinematic {
             var heroRadius: Float = this.hero.radius;
             pr.Game.ME.curLevel.fx.lightningBolt((boss3.cx + boss3.xr) * 24.0 + 25 * this.boss.dir, (boss2.cy + boss2.yr) * 24.0 - boss2.hei * 0.5 - 25.0, (hero3.cx + hero3.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5 + Math.random() * heroRadius * (Std.random(2) * 2 - 1), 5.0, cast(Text.COLORS.get("CE"), Int), 2740223, cast 1, true, false);
         }
+        var var220: Bool;
         if (this.cd.fastCheck.exists(163577856)) {
             var cd3: Cooldown = this.cd;
             var var170: Float = (0.1 + Math.random() * 0.19999999999999998) * this.cd.baseFps;
+            var var174: Bool;
             if (cd3.fastCheck.exists(180355072)) {
                 var174 = true;
             } else {
+                var var180: Float;
                 var180 = Math.ffloor(var170 * 1000.0) / 1000.0;
+                var var183: CdInst;
                 var183 = cd3._getCdObject(180355072);
                 if (var183 != null && var180 < var183.frames && false) {
                 } else {
@@ -1211,6 +1210,7 @@ class StartCollectorFightAlt extends GameCinematic {
                         if (var180 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
+                            var var204: CdInst;
                             var204 = cd3._getCdObject(180355072);
                             if (var204 == null) {
                                 throw 'cannot bind onComplete(${180355072}): cooldown ${180355072} isn\'t running';

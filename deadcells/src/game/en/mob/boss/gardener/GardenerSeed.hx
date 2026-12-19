@@ -18,7 +18,6 @@ class GardenerSeed extends en.Interactive {
     public var pickedCx: Int;
 
     public function new(coll: en.mob.boss.GardenerBoss, cx: Int, cy: Int) {
-        var var13: LevelMap;
         this.done = false;
         super(coll._level, cx, cy);
         this.coll = coll;
@@ -29,6 +28,7 @@ class GardenerSeed extends en.Interactive {
         this.radius = this.inf.radius * 24.0;
         this.hei = this.radius * 2.0;
         this.frict = 1.0;
+        var var13: LevelMap;
         if (this._level == null) {
             var13 = null;
         } else {
@@ -42,15 +42,6 @@ class GardenerSeed extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var54: LibGroup;
-        var pivot2: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName3: String;
-        var var83: LibGroup;
-        var lib3: SpriteLib;
-        var groupName4: String;
-        var var87: LibGroup;
-        var var90: FrameData;
         super.initGfx();
         super.initSprite(Assets.gameElements, "seed_spore", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         var spr2: HSprite = this.spr;
@@ -61,6 +52,7 @@ class GardenerSeed extends en.Interactive {
             if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName2;
             }
+            var var54: LibGroup;
             if (groupName2 == null) {
                 var54 = lib2.currentGroup;
             } else {
@@ -84,6 +76,7 @@ class GardenerSeed extends en.Interactive {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = spr2.pivot;
                     pivot2.centerFactorX = spr2.lib.defaultCenterX;
                     pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -95,21 +88,28 @@ class GardenerSeed extends en.Interactive {
                 spr2.groupName = groupName2;
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                var lib4: SpriteLib;
                 lib4 = spr2.lib;
+                var groupName3: String;
                 groupName3 = spr2.groupName;
+                var var83: LibGroup;
                 if (groupName3 == null) {
                     var83 = lib4.currentGroup;
                 } else {
                     var83 = lib4.groups.get(groupName3);
                 }
                 spr2.group = var83;
+                var lib3: SpriteLib;
                 lib3 = spr2.lib;
+                var groupName4: String;
                 groupName4 = spr2.groupName;
+                var var87: LibGroup;
                 if (groupName4 == null) {
                     var87 = lib3.currentGroup;
                 } else {
                     var87 = lib3.groups.get(groupName4);
                 }
+                var var90: FrameData;
                 if (var87 == null) {
                     var90 = null;
                 } else {
@@ -174,9 +174,9 @@ class GardenerSeed extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var3: LevelMap;
         var var25: Bool;
         if (this.inWall) {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {
@@ -196,22 +196,11 @@ class GardenerSeed extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var var10: Float;
-        var cdInst: tool.Cooldown.CdInst;
-        var var20: LevelMap;
-        var var58: LevelMap;
-        var cx2: Int;
-        var var61: Int;
-        var yr2: Float;
-        var var24: LevelMap;
-        var var30: Bool;
-        var var87: LevelMap;
-        var var89: Int;
-        var var90: Int;
         super.postUpdate();
         var cd2: tool.Cooldown = this.cd;
         var var34: Float = 0.05 * this.cd.baseFps;
+        var var9: Bool;
+        var var10: Float;
         if (cd2.fastCheck.exists(1975517184)) {
             var9 = true;
         } else {
@@ -229,6 +218,7 @@ class GardenerSeed extends en.Interactive {
                     if (get2 != null) {
                         get2.frames = var10;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(1975517184, var10);
                         cd2.fastCheck.set(1975517184, cdInst);
                         cd2.cdList.push(cdInst);
@@ -240,22 +230,32 @@ class GardenerSeed extends en.Interactive {
         if (!var9) {
             this._level.fx.mushSpores((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -0.5 + Math.random(), 7682459, null);
         }
+        var var30: Bool;
         if (this._level != null) {
+            var var20: LevelMap;
             if (this._level == null) {
                 var20 = null;
             } else {
                 var20 = this._level.map;
             }
             if (var20 != null) {
+                var var58: LevelMap;
                 if (this._level == null) {
                     var58 = null;
                 } else {
                     var58 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var61: Int;
                 var61 = this.cy + 1;
+                var var87: LevelMap;
+                var var89: Int;
+                var var90: Int;
                 if (cx2 < 0 || cx2 >= var58.wid || var61 < 0 || var61 >= var58.hei || var58.collisions[cx2 + var61 * var58.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var24: LevelMap;
                     if (this._level == null) {
                         var24 = null;
                     } else {

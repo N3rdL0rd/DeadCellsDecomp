@@ -35,13 +35,6 @@ class AnimatedPaintingBase extends en.Deco {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out4: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out5: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out6: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var speed2: Float = this.speed;
         var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -70,23 +63,30 @@ class AnimatedPaintingBase extends en.Deco {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(group2, null);
             var var46: Int = ofString2.length + 1;
             if (var46 >= 0 && var46 < 128) {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out4.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos3 + 1;
                 b3[pos3] = var46;
             } else {
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
                     (@:privateAccess out5.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out5.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out5.pos);
                 @:privateAccess out5.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out6: haxe.io.BytesBuffer;
                 out6 = __ctx.out;
                 if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
                     (@:privateAccess out6.__expand(0));
@@ -120,7 +120,6 @@ class AnimatedPaintingBase extends en.Deco {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var9: String;
         super.unserialize(__ctx);
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
@@ -130,6 +129,7 @@ class AnimatedPaintingBase extends en.Deco {
             var18 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var9: String;
         if (var18 == 0) {
             var9 = null;
         } else {

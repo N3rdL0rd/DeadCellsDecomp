@@ -143,20 +143,20 @@ class S_HeroChicken extends en.Mob {
     }
 
     public override function addThreat(source: Entity, v: Float, max: Float = 999.0): Void {
-        var var8: Float;
-        var var17: Float;
-        var var11: Float;
-        var var34: Float;
         if (Std.is(source, en.Interactive)) {
             return;
         }
+        var var8: Float;
         if (source == null) {
             var8 = 99999.0;
         } else {
+            var var17: Float;
             if (source == null) {
                 var17 = 99999.0;
             } else {
+                var var11: Float;
                 var11 = this.cx + this.xr - (source.cx + source.xr);
+                var var34: Float;
                 var34 = this.cy + this.yr - 0.020833333333333332 * this.hei - (source.cy + source.yr - 0.020833333333333332 * source.hei);
                 var17 = var11 * var11 + var34 * var34;
             }
@@ -183,69 +183,26 @@ class S_HeroChicken extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var t: Entity;
-        var var5: Float;
-        var var43: Float;
-        var var49: Float;
-        var var62: Float;
-        var h: tool.DecisionHelper;
-        var hElementsCount: Int;
-        var item2: tool.CPoint;
-        var var144: Float;
-        var var152: Float;
-        var var156: Float;
-        var var160: Float;
-        var var163: tool.DecisionHelper.DecisionElement;
-        var hElementsCount2: Int;
-        var var194: tool.DecisionHelper.DecisionElement;
-        var best: tool.CPoint;
-        var move2: tool.AutoMove;
-        var var254: Int;
-        var left2: Int;
-        var pf: Platform;
-        var var262: Int;
-        var var263: Int;
-        var pf2: Platform;
-        var var270: Float;
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var var282: Int;
-        var var288: Float;
-        var var293: Int;
-        var var303: Float;
-        var var306: Float;
-        var var310: Float;
-        var var313: Int;
-        var pf3: Platform;
-        var var322: Float;
-        var propsFrict: Null<Float>;
-        var cd5: tool.Cooldown;
-        var cd6: tool.Cooldown;
-        var move3: tool.AutoMove;
-        var pf4: Platform;
-        var var404: Int;
-        var tCx: Int;
-        var var406: Int;
-        var pf5: Platform;
-        var move4: tool.AutoMove;
-        var left3: Int;
-        var tCx2: Int;
-        var var414: Int;
-        var pf6: Platform;
         if (super.get_pf() == null) {
             return;
         }
+        var t: Entity;
         if (this.aTarget == null) {
             t = this.parent;
         } else {
             t = this.aTarget;
         }
+        var var5: Float;
         if (t == null) {
             var5 = 99999.0;
         } else {
+            var var43: Float;
             if (t == null) {
                 var43 = 99999.0;
             } else {
+                var var49: Float;
                 var49 = this.cx + this.xr - (t.cx + t.xr);
+                var var62: Float;
                 var62 = this.cy + this.yr - 0.020833333333333332 * this.hei - (t.cy + t.yr - 0.020833333333333332 * t.hei);
                 var43 = var49 * var49 + var62 * var62;
             }
@@ -262,27 +219,38 @@ class S_HeroChicken extends en.Mob {
         } else {
             if (t == this.parent) {
                 if (t.get_pf() != null && t.get_pf() != super.get_pf() && super.canTeleportNow() && this.teleport.isReady() && !super.moveBlocked()) {
+                    var h: tool.DecisionHelper;
                     h = new tool.DecisionHelper((cast t.get_pf().getPoints() : Array<Dynamic>));
+                    var hElementsCount: Int;
                     hElementsCount = h.elementsCount;
                     for (var28 in 0...hElementsCount) {
                         if (!h.all[var28].out) {
+                            var item2: tool.CPoint;
                             item2 = h.all[var28].item;
+                            var var144: Float;
                             var144 = t.cx + t.xr;
+                            var var152: Float;
                             var152 = t.cy + t.yr - 0.020833333333333332 * t.hei;
+                            var var156: Float;
                             var156 = item2.cx + 0.5;
+                            var var160: Float;
                             var160 = item2.cy + 0.5;
+                            var var163: tool.DecisionHelper.DecisionElement;
                             var163 = h.all[var28];
                             var163.score += -Math.sqrt((var144 - var156) * (var144 - var156) + (var152 - var160) * (var152 - var160));
                         }
                     }
+                    var hElementsCount2: Int;
                     hElementsCount2 = h.elementsCount;
                     for (var178 in 0...hElementsCount2) {
                         if (!h.all[var178].out) {
                             h.all[var178].item;
+                            var var194: tool.DecisionHelper.DecisionElement;
                             var194 = h.all[var178];
                             var194.score += Math.random() * 2.0;
                         }
                     }
+                    var best: tool.CPoint;
                     best = h.getBest();
                     if (best != null) {
                         this.teleportTo(best.cx, best.cy);
@@ -290,11 +258,17 @@ class S_HeroChicken extends en.Mob {
                 } else {
                     if (t.get_pf() != null && t.get_pf() == super.get_pf()) {
                         if (!this.cd._hasSetF(1732247552, (1.0 + Math.random()) * this.cd.baseFps, false)) {
+                            var move2: tool.AutoMove;
                             move2 = this.move;
+                            var var254: Int;
                             var254 = t.cx + Std.random(4 + 1) * (Std.random(2) * 2 - 1);
+                            var left2: Int;
                             left2 = super.get_pf().left;
+                            var pf: Platform;
                             pf = super.get_pf();
+                            var var262: Int;
                             var262 = pf.left + pf.wid - 1;
+                            var var263: Int;
                             if (var254 < left2) {
                                 var263 = left2;
                             } else {
@@ -304,34 +278,46 @@ class S_HeroChicken extends en.Mob {
                                     var263 = var254;
                                 }
                             }
+                            var pf2: Platform;
                             pf2 = super.get_pf();
                             move2.goto(var263, pf2.walkY);
                         }
                     }
                 }
             } else {
+                var var270: Float;
                 var270 = t.cx - this.cx;
                 if ((var270 < 0.0 ? -var270 : var270) > 2.0 && !this.cd.fastCheck.exists(140509184)) {
+                    var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                     inf = super.getOldSkillInfos("jump");
+                    var var282: Int;
                     var282 = ((this.cx < t.cx ? 1 : -1) >= 0 ? 1 : -1);
                     if (this.onDirChange != null && this.dir != var282) {
                         this.onDirChange(var282);
                     }
                     this.dir = var282;
+                    var var288: Float;
                     var288 = this.dir * cast(inf.props.bump, Float);
                     if (this.life > 0 && !this.destroyed) {
+                        var var293: Int;
                         var293 = (var288 > 0.0 ? 1 : -1);
+                        var var303: Float;
                         var303 = 0.5 + (this.dx + this.bdx + (var288 < 0.0 ? -var288 : var288)) * 5.0;
+                        var var306: Float;
                         if (super.get_pf() == null) {
                             var306 = 0.0;
                         } else {
+                            var var310: Float;
                             var310 = this.cx + this.xr;
+                            var var313: Int;
                             if (var293 == -1) {
                                 var313 = super.get_pf().left;
                             } else {
+                                var pf3: Platform;
                                 pf3 = super.get_pf();
                                 var313 = pf3.left + pf3.wid - 1 + 1;
                             }
+                            var var322: Float;
                             var322 = var310 - var313;
                             var306 = (var322 < 0.0 ? -var322 : var322);
                         }
@@ -339,34 +325,48 @@ class S_HeroChicken extends en.Mob {
                             super.bump(var288, -0.3, true);
                         }
                     }
+                    var propsFrict: Null<Float>;
                     propsFrict = inf.props.frict;
                     this.frict = cast(propsFrict, Float);
+                    var cd5: tool.Cooldown;
                     cd5 = this.cd;
                     cd5._setF(140509184, inf.coolDown * (0.8 + Math.random() * 0.3999999999999999) * this.cd.baseFps, false);
+                    var cd6: tool.Cooldown;
                     cd6 = this.cd;
                     cd6._setF(1226833920, cast(inf.props.duration, Float) * this.cd.baseFps, false);
                 } else {
                     if (this.cx < t.cx) {
+                        var move3: tool.AutoMove;
                         move3 = this.move;
+                        var pf4: Platform;
                         pf4 = super.get_pf();
+                        var var404: Int;
                         var404 = pf4.left + pf4.wid - 1;
+                        var tCx: Int;
                         tCx = t.cx;
+                        var var406: Int;
                         if (var404 < tCx) {
                             var406 = var404;
                         } else {
                             var406 = tCx;
                         }
+                        var pf5: Platform;
                         pf5 = super.get_pf();
                         move3.goto(var406, pf5.walkY);
                     } else {
+                        var move4: tool.AutoMove;
                         move4 = this.move;
+                        var left3: Int;
                         left3 = super.get_pf().left;
+                        var tCx2: Int;
                         tCx2 = t.cx;
+                        var var414: Int;
                         if (tCx2 < left3) {
                             var414 = left3;
                         } else {
                             var414 = tCx2;
                         }
+                        var pf6: Platform;
                         pf6 = super.get_pf();
                         move4.goto(var414, pf6.walkY);
                     }
@@ -393,21 +393,21 @@ class S_HeroChicken extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var26: Float;
-        var var27: Float;
-        var var33: Float;
-        var var46: Float;
-        var var12: Bool;
         super.fixedUpdate();
+        var var12: Bool;
         if (this.maxParentDist > 0.0) {
             var parent2: Entity = this.parent;
+            var var26: Float;
             if (parent2 == null) {
                 var26 = 99999.0;
             } else {
+                var var27: Float;
                 if (parent2 == null) {
                     var27 = 99999.0;
                 } else {
+                    var var33: Float;
                     var33 = this.cx + this.xr - (parent2.cx + parent2.xr);
+                    var var46: Float;
                     var46 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent2.cy + parent2.yr - 0.020833333333333332 * parent2.hei);
                     var27 = var33 * var33 + var46 * var46;
                 }

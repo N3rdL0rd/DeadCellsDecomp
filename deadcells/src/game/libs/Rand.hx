@@ -15,10 +15,10 @@ class Rand {
     }
 
     public function range(min: Float, max: Float, randSign: Null<Bool> = false): Float {
-        var var35: Int;
         var var14: Float = (this.seed * 16807.0) % 2147483647.0;
         this.seed = var14;
         var var21: Float = min + ((Std.int(var14) & 1073741823) : Int) % 10007 / 10007.0 * (max - min);
+        var var35: Int;
         if (cast(randSign, Bool)) {
             var var27: Float = (this.seed * 16807.0) % 2147483647.0;
             this.seed = var27;

@@ -759,13 +759,6 @@ class MobSkill extends tool.skill.Skill {
 
     public override function prepare(data: Null<Int>): Bool {
         var var33: Bool;
-        var owner3: Entity;
-        var var16: Float;
-        var var59: Float;
-        var var72: Float;
-        var var23: Bool;
-        var otherSkill: tool.skill.Skill;
-        var sameSkillLock: Float;
         if ((cast this.owner : en.Mob) != null) {
             var owner2: en.Mob = (cast this.owner : en.Mob);
             var33 = !(owner2.life > 0 && !owner2.destroyed);
@@ -781,12 +774,17 @@ class MobSkill extends tool.skill.Skill {
         }
         if (!this.allowSameSkillNearby) {
             for (e in this.owner._team.asMobs) {
+                var var23: Bool;
                 if (e != this.owner && e.type == (cast this.owner : en.Mob).type && e.life > 0) {
+                    var owner3: Entity;
                     owner3 = this.owner;
+                    var var16: Float;
                     if (e == null) {
                         var16 = 99999.0;
                     } else {
+                        var var59: Float;
                         var59 = owner3.cx + owner3.xr - (e.cx + e.xr);
+                        var var72: Float;
                         var72 = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                         var16 = var59 * var59 + var72 * var72;
                     }
@@ -797,10 +795,12 @@ class MobSkill extends tool.skill.Skill {
                 if (var23) {
                     continue;
                 }
+                var otherSkill: tool.skill.Skill;
                 otherSkill = e.getSkill(this.id);
                 if (otherSkill.chargeF > 0.0) {
                     continue;
                 }
+                var sameSkillLock: Float;
                 sameSkillLock = this.getSameSkillLockDuration(otherSkill.chargeMaxF, otherSkill.cooldownMaxF);
                 otherSkill.cooldownF = sameSkillLock;
             }
@@ -852,20 +852,20 @@ class MobSkill extends tool.skill.Skill {
     }
 
     public function announce(): Void {
-        var viewport2: Viewport;
-        var headX: Float;
-        var headY: Float;
-        var var8: Float;
-        var var31: Float;
-        var var13: Bool;
         this.announced = true;
         if (this.hasAnnounceFx) {
+            var var13: Bool;
             if (this.owner._level.viewport != null) {
+                var viewport2: Viewport;
                 viewport2 = this.owner._level.viewport;
+                var headX: Float;
                 headX = this.owner.get_headX();
+                var headY: Float;
                 headY = this.owner.get_headY();
+                var var8: Float;
                 var8 = headX - viewport2.x;
                 if (((viewport2.wid >> 1) + -25 : Float) >= (var8 < 0.0 ? -var8 : var8)) {
+                    var var31: Float;
                     var31 = headY - viewport2.y;
                     var13 = (var31 < 0.0 ? -var31 : var31) <= ((viewport2.hei >> 1) + -25 : Float);
                 } else {
@@ -911,9 +911,6 @@ class MobSkill extends tool.skill.Skill {
     }
 
     public function checkForPrepare(): Void {
-        var hasRestrictingStatusEffect: Bool;
-        var var73: Int;
-        var var28: Bool;
         var ownerAsMob: en.Mob = (cast this.owner : en.Mob);
         var isReady: Bool = !this.manual && super.isReady() && this.owner.canUpdate();
         if (!isReady) {
@@ -939,6 +936,7 @@ class MobSkill extends tool.skill.Skill {
         if (isInGlobalCD) {
             return;
         }
+        var hasRestrictingStatusEffect: Bool;
         if (!this.owner.isUnconscious()) {
             hasRestrictingStatusEffect = this.owner.affects[23].length > 0 || this.owner.affects[9].length > 0;
         } else {
@@ -959,10 +957,12 @@ class MobSkill extends tool.skill.Skill {
         if (!canUseOnTarget) {
             return;
         }
+        var var28: Bool;
         if (this.needFacing()) {
             var owner2: Entity = this.owner;
             var ownerAsMobATarget: Entity = ownerAsMob.aTarget;
             var dir2: Int = owner2.dir;
+            var var73: Int;
             if (ownerAsMobATarget == null) {
                 var73 = owner2.dir;
             } else {
@@ -980,14 +980,12 @@ class MobSkill extends tool.skill.Skill {
     }
 
     public override function chargeUpdate(): Void {
-        var var18: Float;
-        var var24: Float;
-        var var32: Float;
         super.chargeUpdate();
         if (this.chargeF < 0.0) {
             return;
         }
         if (!this.announced) {
+            var var18: Float;
             if (this.chargeF > 0.0) {
                 var18 = super.framesToSec(this.chargeF);
             } else {
@@ -997,6 +995,7 @@ class MobSkill extends tool.skill.Skill {
                 this.announce();
             }
         }
+        var var24: Float;
         if (this.chargeF > 0.0) {
             var24 = super.framesToSec(this.chargeF);
         } else {
@@ -1005,6 +1004,7 @@ class MobSkill extends tool.skill.Skill {
         if (0.32 + 0.2 >= var24) {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
+            var var32: Float;
             if (this.chargeF > 0.0) {
                 var32 = super.framesToSec(this.chargeF);
             } else {
@@ -1016,14 +1016,12 @@ class MobSkill extends tool.skill.Skill {
 
     public function hasSanctuaryProtection(e: Entity): Bool {
         var var6: Room;
-        var var8: LevelMap;
-        var var11: Room;
-        var var17: LevelMap;
         if (e.inSanctuaryRoom((cast this.owner : en.Mob))) {
             var owner2: en.Mob = (cast this.owner : en.Mob);
             if (owner2._level == null) {
                 var6 = null;
             } else {
+                var var8: LevelMap;
                 if (owner2._level == null) {
                     var8 = null;
                 } else {
@@ -1034,9 +1032,11 @@ class MobSkill extends tool.skill.Skill {
         } else {
             return false;
         }
+        var var11: Room;
         if (e._level == null) {
             var11 = null;
         } else {
+            var var17: LevelMap;
             if (e._level == null) {
                 var17 = null;
             } else {

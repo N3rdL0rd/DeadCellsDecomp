@@ -24,21 +24,13 @@ class LockedDoorButton extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var25: Float;
-        var var30: Float;
-        var var36: Float;
-        var var41: Float;
-        var var45: Float;
-        var var50: Float;
-        var var56: Float;
-        var var61: Float;
-        var var189: Int;
         super.initGfx();
         super.initSprite(Assets.common, "lock", 0.5, 1.0, Const.DP_ROOM_WALLS, null, null, null);
         this._level.lDisp.applyLayerConf(this.spr, "MainProps", true);
         var lDisp2: LevelDisp = this._level.lDisp;
         var scrollerAmbientLight: h3d.Vector = lDisp2.level.scroller.ambientLight;
         var w2: Float = scrollerAmbientLight.w;
+        var var25: Float;
         if (w2 < 0.0) {
             var25 = 0.0;
         } else {
@@ -50,6 +42,7 @@ class LockedDoorButton extends en.Interactive {
         }
         var var90: Int = Std.int(var25 * 255.0 + 0.499) << 24;
         var x2: Float = scrollerAmbientLight.x;
+        var var30: Float;
         if (x2 < 0.0) {
             var30 = 0.0;
         } else {
@@ -61,6 +54,7 @@ class LockedDoorButton extends en.Interactive {
         }
         var var96: Int = var90 | Std.int(var30 * 255.0 + 0.499) << 16;
         var y2: Float = scrollerAmbientLight.y;
+        var var36: Float;
         if (y2 < 0.0) {
             var36 = 0.0;
         } else {
@@ -72,6 +66,7 @@ class LockedDoorButton extends en.Interactive {
         }
         var var103: Int = var96 | Std.int(var36 * 255.0 + 0.499) << 8;
         var z2: Float = scrollerAmbientLight.z;
+        var var41: Float;
         if (z2 < 0.0) {
             var41 = 0.0;
         } else {
@@ -84,6 +79,7 @@ class LockedDoorButton extends en.Interactive {
         var var111: Int = var103 | Std.int(var41 * 255.0 + 0.499) & 16777215;
         var scrollerFogColor: h3d.Vector = lDisp2.level.scroller.fogColor;
         var w3: Float = scrollerFogColor.w;
+        var var45: Float;
         if (w3 < 0.0) {
             var45 = 0.0;
         } else {
@@ -95,6 +91,7 @@ class LockedDoorButton extends en.Interactive {
         }
         var var119: Int = Std.int(var45 * 255.0 + 0.499) << 24;
         var x3: Float = scrollerFogColor.x;
+        var var50: Float;
         if (x3 < 0.0) {
             var50 = 0.0;
         } else {
@@ -106,6 +103,7 @@ class LockedDoorButton extends en.Interactive {
         }
         var var125: Int = var119 | Std.int(var50 * 255.0 + 0.499) << 16;
         var y3: Float = scrollerFogColor.y;
+        var var56: Float;
         if (y3 < 0.0) {
             var56 = 0.0;
         } else {
@@ -117,6 +115,7 @@ class LockedDoorButton extends en.Interactive {
         }
         var var132: Int = var125 | Std.int(var56 * 255.0 + 0.499) << 8;
         var z3: Float = scrollerFogColor.z;
+        var var61: Float;
         if (z3 < 0.0) {
             var61 = 0.0;
         } else {
@@ -128,6 +127,7 @@ class LockedDoorButton extends en.Interactive {
         }
         var var140: Int = var132 | Std.int(var61 * 255.0 + 0.499) & 16777215;
         var var141: Int = Type.enumIndex(Type.typeof(var111));
+        var var189: Int;
         switch (var141) {
             case 1:
                 var var143: Float = var111 >>> 16;
@@ -177,9 +177,6 @@ class LockedDoorButton extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var i: tool.InventItem;
-        var onlyName: String;
-        var var33: String;
         var var32: String = "";
         var onlyName2: String;
         var var116: String;
@@ -234,6 +231,7 @@ class LockedDoorButton extends en.Interactive {
         var kind2: tool.InventItemKind;
         var var85: Bool;
         var kind3: tool.InventItemKind;
+        var i: tool.InventItem;
         if (!this.hasKey()) {
             i = tool.InventItem.fromItem(this.door.keyKind, null);
             var audioRecv = this._level.lAudio;
@@ -242,6 +240,8 @@ class LockedDoorButton extends en.Interactive {
             i = tool.InventItem.fromItem(this.door.keyKind, null);
             var langT: GetText = Lang.t;
             var iKind: tool.InventItemKind = i.kind;
+            var onlyName: String;
+            var var33: String;
             switch (iKind) {
                 case Weapon(_):
                     onlyName = i.getOnlyName(false);

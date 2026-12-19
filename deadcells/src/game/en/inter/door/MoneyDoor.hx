@@ -37,10 +37,10 @@ class MoneyDoor extends en.inter.Door {
 
     public function get_price(): Null<Int> {
         var var3: Room;
-        var var5: LevelMap;
         if (this._level == null) {
             var3 = null;
         } else {
+            var var5: LevelMap;
             if (this._level == null) {
                 var5 = null;
             } else {
@@ -53,10 +53,10 @@ class MoneyDoor extends en.inter.Door {
 
     public function get_curse(): Null<Int> {
         var var3: Room;
-        var var5: LevelMap;
         if (this._level == null) {
             var3 = null;
         } else {
+            var var5: LevelMap;
             if (this._level == null) {
                 var5 = null;
             } else {
@@ -88,10 +88,6 @@ class MoneyDoor extends en.inter.Door {
     }
 
     public override function onDie(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var56: LibGroup;
-        var var21: FrameData;
         super.onDie();
         var face2: HSprite = this.face;
         if (null != null) {
@@ -106,6 +102,7 @@ class MoneyDoor extends en.inter.Door {
                 face2.lib.addChild(face2);
             }
             if (face2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = face2.pivot;
                 pivot2.centerFactorX = face2.lib.defaultCenterX;
                 pivot2.centerFactorY = face2.lib.defaultCenterY;
@@ -119,6 +116,7 @@ class MoneyDoor extends en.inter.Door {
         if (!face2.destroyed && face2.lib != null && face2.groupName != null) {
             var lib3: SpriteLib = face2.lib;
             var groupName2: String = face2.groupName;
+            var var16: LibGroup;
             if (groupName2 == null) {
                 var16 = lib3.currentGroup;
             } else {
@@ -127,11 +125,13 @@ class MoneyDoor extends en.inter.Door {
             face2.group = var16;
             var lib2: SpriteLib = face2.lib;
             var groupName3: String = face2.groupName;
+            var var56: LibGroup;
             if (groupName3 == null) {
                 var56 = lib2.currentGroup;
             } else {
                 var56 = lib2.groups.get(groupName3);
             }
+            var var21: FrameData;
             if (var56 == null) {
                 var21 = null;
             } else {

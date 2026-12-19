@@ -48,8 +48,8 @@ class CardLockedDoor extends en.inter.door.LockedDoor {
     }
 
     public override function minimapTracking(): Void {
-        var var3: LevelMap;
         super.minimapTracking();
+        var var3: LevelMap;
         if (this._level == null) {
             var3 = null;
         } else {

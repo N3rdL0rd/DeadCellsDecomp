@@ -48,83 +48,6 @@ class LightningWhip extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var19: String;
-        var var94: Float;
-        var map2: LevelMap;
-        var var100: Int;
-        var var104: Int;
-        var map3: LevelMap;
-        var var129: Int;
-        var var42: Bool;
-        var var43: SpotFlags;
-        var var136: Int;
-        var tx: Float;
-        var ty: Float;
-        var fx2: Fx;
-        var shootX: Float;
-        var var44: Float;
-        var var222: Int;
-        var var241: Float;
-        var var243: Float;
-        var var265: Float;
-        var a1: Float;
-        var itemInfProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
-        var range2: Null<Float>;
-        var next: Entity;
-        var fx4: Fx;
-        var eCx: Int;
-        var eCx2: Float;
-        var eXr: Float;
-        var var539: Float;
-        var eCy: Int;
-        var eCy2: Float;
-        var eYr: Float;
-        var var547: Float;
-        var eHei: Float;
-        var var551: Float;
-        var nextCx: Int;
-        var nextCx2: Float;
-        var nextXr: Float;
-        var var555: Float;
-        var nextCy: Int;
-        var nextCy2: Float;
-        var nextYr: Float;
-        var var563: Float;
-        var nextHei: Float;
-        var eCx3: Int;
-        var eCx4: Float;
-        var eXr2: Float;
-        var var579: Float;
-        var eCy3: Int;
-        var eCy4: Float;
-        var eYr2: Float;
-        var var587: Float;
-        var eHei2: Float;
-        var var591: Float;
-        var nextCx3: Int;
-        var nextCx4: Float;
-        var nextXr2: Float;
-        var var595: Float;
-        var nextCy3: Int;
-        var nextCy4: Float;
-        var nextYr2: Float;
-        var var601: Float;
-        var nextHei2: Float;
-        var power4: Dynamic;
-        var var613: Float;
-        var typeof2: Type.ValueType;
-        var var732: String;
-        var var74: Array<Float>;
-        var var631: Float;
-        var var640: Float;
-        var var645: Float;
-        var var658: Float;
-        var var671: Float;
-        var var689: Float;
-        var var705: Float;
-        var var713: Float;
-        var itemInfProps2: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
-        var prct4: Null<Float>;
         super.onExecute();
         var range: Null<Float> = super.get_curSkillInf().props.range;
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
@@ -132,6 +55,7 @@ class LightningWhip extends tool.Cooldown.Weapon {
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item3.kind;
+            var var19: String;
             switch (kind2) {
                 case Weapon(enumParam759):
                     var19 = enumParam759;
@@ -166,22 +90,34 @@ class LightningWhip extends tool.Cooldown.Weapon {
         var anyHit: Bool = false;
         var targets: Array<Entity> = ([] : Array<Entity>);
         var e: Entity = this.getNextTarget(targets, cast(range, Float));
+        var tx: Float;
+        var ty: Float;
+        var var44: Float;
         if (e == null) {
             var d: Int = 0;
             while (true) {
+                var var94: Float;
                 var94 = d;
+                var var42: Bool;
                 if (var94 < cast(range, Float)) {
+                    var map2: LevelMap;
                     map2 = this.owner._level.map;
+                    var var100: Int;
                     var100 = this.owner.cx + this.owner.dir * d;
+                    var var104: Int;
                     var104 = Std.int(this.get_shootY() / 24.0);
                     if (var100 < 0 || var100 >= map2.wid || var104 < 0 || var104 >= map2.hei || map2.collisions[var100 + var104 * map2.wid] & 1 != 0) {
+                        var map3: LevelMap;
                         map3 = this.owner._level.map;
+                        var var129: Int;
                         var129 = this.owner.cx + this.owner.dir * d + Std.int(this.get_shootY() / 24.0) * map3.wid;
                         if (var129 >= map3.fastSpots.length) {
                             var42 = false;
                         } else {
+                            var var43: SpotFlags;
                             var43 = map3.fastSpots[var129];
                             if (var43 != null) {
+                                var var136: Int;
                                 if (31 < 30) {
                                     var136 = var43.high;
                                 } else {
@@ -207,7 +143,9 @@ class LightningWhip extends tool.Cooldown.Weapon {
             ty = this.get_shootY() + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
             this.owner._level.fx.lightningBoltWhip(this.get_shootX(), this.get_shootY(), tx, ty, 8.0 + Math.random() * 7.0, 14886952, 16755035, false);
             if (super.isLastCycle()) {
+                var fx2: Fx;
                 fx2 = this.owner._level.fx;
+                var shootX: Float;
                 shootX = this.get_shootX();
                 var44 = this.get_shootY();
                 var44 += (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
@@ -219,6 +157,7 @@ class LightningWhip extends tool.Cooldown.Weapon {
         }
         var owner3: en.Hero = this.owner;
         var owner2: en.Hero = this.owner;
+        var var222: Int;
         if (e == null) {
             var222 = owner2.dir;
         } else {
@@ -230,13 +169,16 @@ class LightningWhip extends tool.Cooldown.Weapon {
         }
         owner3.dir = var236;
         var owner4: en.Hero = this.owner;
+        var var241: Float;
         if (e == null) {
             var241 = 99999.0;
         } else {
+            var var243: Float;
             if (e == null) {
                 var243 = 99999.0;
             } else {
                 var44 = owner4.cx + owner4.xr - (e.cx + e.xr);
+                var var265: Float;
                 var265 = owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                 var243 = var44 * var44 + var265 * var265;
             }
@@ -244,6 +186,7 @@ class LightningWhip extends tool.Cooldown.Weapon {
         }
         if (cast(range, Float) < var241 - e.radius) {
             var owner5: en.Hero = this.owner;
+            var a1: Float;
             if (e == null) {
                 a1 = 0.0;
             } else {
@@ -286,59 +229,104 @@ class LightningWhip extends tool.Cooldown.Weapon {
             while (i < cast(propsCount, Int)) {
                 i++;
                 targets.push(e);
+                var itemInfProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
                 itemInfProps = this.itemInf.props;
+                var range2: Null<Float>;
                 range2 = itemInfProps.range;
+                var next: Entity;
                 next = this.getNextTarget(targets, cast(itemInfProps.range, Float));
                 if (next == null) {
                     break;
                 }
+                var fx4: Fx;
                 fx4 = this.owner._level.fx;
+                var eCx: Int;
                 eCx = e.cx;
+                var eCx2: Float;
                 eCx2 = e.cx;
+                var eXr: Float;
                 eXr = e.xr;
+                var var539: Float;
                 var539 = eCx2 + e.xr;
+                var eCy: Int;
                 eCy = e.cy;
+                var eCy2: Float;
                 eCy2 = e.cy;
+                var eYr: Float;
                 eYr = e.yr;
+                var var547: Float;
                 var547 = (eCy2 + e.yr) * 24.0;
+                var eHei: Float;
                 eHei = e.hei;
+                var var551: Float;
                 var551 = var547 - e.hei * 0.5;
+                var nextCx: Int;
                 nextCx = next.cx;
+                var nextCx2: Float;
                 nextCx2 = next.cx;
+                var nextXr: Float;
                 nextXr = next.xr;
+                var var555: Float;
                 var555 = nextCx2 + next.xr;
+                var nextCy: Int;
                 nextCy = next.cy;
+                var nextCy2: Float;
                 nextCy2 = next.cy;
+                var nextYr: Float;
                 nextYr = next.yr;
+                var var563: Float;
                 var563 = (nextCy2 + next.yr) * 24.0;
+                var nextHei: Float;
                 nextHei = next.hei;
                 fx4.lightningBoltWhip(var539 * 24.0, var551, var555 * 24.0, var563 - next.hei * 0.5, 8.0 + Math.random() * 7.0, 16691261, 16777153, true);
+                var eCx3: Int;
                 eCx3 = e.cx;
+                var eCx4: Float;
                 eCx4 = e.cx;
+                var eXr2: Float;
                 eXr2 = e.xr;
+                var var579: Float;
                 var579 = eCx4 + e.xr;
+                var eCy3: Int;
                 eCy3 = e.cy;
+                var eCy4: Float;
                 eCy4 = e.cy;
+                var eYr2: Float;
                 eYr2 = e.yr;
+                var var587: Float;
                 var587 = (eCy4 + e.yr) * 24.0;
+                var eHei2: Float;
                 eHei2 = e.hei;
+                var var591: Float;
                 var591 = var587 - e.hei * 0.5;
+                var nextCx3: Int;
                 nextCx3 = next.cx;
+                var nextCx4: Float;
                 nextCx4 = next.cx;
+                var nextXr2: Float;
                 nextXr2 = next.xr;
+                var var595: Float;
                 var595 = nextCx4 + next.xr;
+                var nextCy3: Int;
                 nextCy3 = next.cy;
+                var nextCy4: Float;
                 nextCy4 = next.cy;
+                var nextYr2: Float;
                 nextYr2 = next.yr;
+                var var601: Float;
                 var601 = nextCy4 + next.yr;
+                var nextHei2: Float;
                 nextHei2 = next.hei;
                 this.checkForQuadTreeElementsOnWay(var579 * 24.0, var591, var595 * 24.0, var601 * 24.0 - next.hei * 0.5);
                 e = next;
                 a = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
+                var power4: Dynamic;
                 power4 = super.get_curSkillInf().power;
+                var var613: Float;
                 if (power4 == null) {
                     var613 = 0.0;
                 } else {
+                    var typeof2: Type.ValueType;
                     typeof2 = Type.typeof(power4);
                     switch (typeof2) {
                         case TInt, TFloat:
@@ -350,6 +338,7 @@ class LightningWhip extends tool.Cooldown.Weapon {
                                 if (var71 != String) {
                                     var613 = 0.0;
                                 } else {
+                                    var var732: String;
                                     if (power4 == null) {
                                         var732 = null;
                                     } else {
@@ -358,18 +347,24 @@ class LightningWhip extends tool.Cooldown.Weapon {
                                     var613 = cast(Std.parseInt("0x" + var732.substr(1, 999)), Int);
                                 }
                             } else {
+                                var var74: Array<Float>;
                                 var74 = power4;
                                 if (var74.length == 1) {
                                     if (!false && !Cdb.NO_RANDOM) {
+                                        var var631: Float;
                                         var631 = var74[0];
+                                        var var640: Float;
                                         if (null == null) {
                                             var640 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
+                                            var var645: Float;
                                             var645 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var645;
                                             var640 = 0.9 + ((Std.int(var645) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
+                                        var var658: Float;
                                         var658 = var631 * var640;
+                                        var var671: Float;
                                         if (Type.typeof(var74[0]) == Type.ValueType.TInt) {
                                             var671 = Std.int((var658 > 0.0 ? var658 + 0.5 : (var658 < 0.0 ? var658 - 0.5 : 0.0)));
                                         } else {
@@ -384,10 +379,13 @@ class LightningWhip extends tool.Cooldown.Weapon {
                                         var613 = (var74[0] + var74[1]) * 0.5;
                                     } else {
                                         if (null == null) {
+                                            var var689: Float;
                                             var689 = var74[0];
                                             var613 = var689 + Math.random() * (var74[1] - var689);
                                         } else {
+                                            var var705: Float;
                                             var705 = var74[0];
+                                            var var713: Float;
                                             var713 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var713;
                                             var613 = var705 + ((Std.int(var713) & 1073741823) : Int) % 10007 / 10007.0 * (var74[1] - var705);
@@ -399,7 +397,9 @@ class LightningWhip extends tool.Cooldown.Weapon {
                             var613 = 0.0;
                     }
                 }
+                var itemInfProps2: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
                 itemInfProps2 = this.itemInf.props;
+                var prct4: Null<Float>;
                 prct4 = itemInfProps2.prct;
                 a.overrideBaseDamage(var613 * cast(itemInfProps2.prct, Float));
                 a.dmgType = DamageType.Electricity;
@@ -414,25 +414,11 @@ class LightningWhip extends tool.Cooldown.Weapon {
     }
 
     public function checkForQuadTreeElementsOnWay(startX: Float, startY: Float, endX: Float, endY: Float): Void {
-        var var17: Bool;
         var var89: Bool;
-        var a: tool.atk.AttackData;
-        var power2: Dynamic;
-        var var110: Float;
-        var typeof2: Type.ValueType;
-        var var55: String;
-        var var45: Array<Float>;
-        var var126: Float;
-        var var48: Float;
-        var var136: Float;
-        var var148: Float;
-        var var161: Float;
-        var var179: Float;
-        var var195: Float;
-        var var203: Float;
         if (this.owner._level != null) {
             var var11: Null<Int> = 5;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
+            var var17: Bool;
             if (null != null) {
                 var17 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
             } else {
@@ -465,11 +451,15 @@ class LightningWhip extends tool.Cooldown.Weapon {
         for (checkCase in casesOnWay) {
             for (entity in this.owner._level.listCurrentQuadElements) {
                 if (entity.cx == checkCase.x && entity.cy == checkCase.y) {
+                    var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
+                    var power2: Dynamic;
                     power2 = super.get_curSkillInf().power;
+                    var var110: Float;
                     if (power2 == null) {
                         var110 = 0.0;
                     } else {
+                        var typeof2: Type.ValueType;
                         typeof2 = Type.typeof(power2);
                         switch (typeof2) {
                             case TInt, TFloat:
@@ -481,6 +471,7 @@ class LightningWhip extends tool.Cooldown.Weapon {
                                     if (var42 != String) {
                                         var110 = 0.0;
                                     } else {
+                                        var var55: String;
                                         if (power2 == null) {
                                             var55 = null;
                                         } else {
@@ -489,18 +480,24 @@ class LightningWhip extends tool.Cooldown.Weapon {
                                         var110 = cast(Std.parseInt("0x" + var55.substr(1, 999)), Int);
                                     }
                                 } else {
+                                    var var45: Array<Float>;
                                     var45 = power2;
                                     if (var45.length == 1) {
                                         if (!false && !Cdb.NO_RANDOM) {
+                                            var var126: Float;
                                             var126 = var45[0];
+                                            var var48: Float;
                                             if (null == null) {
                                                 var48 = 0.9 + Math.random() * 0.20000000000000007;
                                             } else {
+                                                var var136: Float;
                                                 var136 = (null.seed * 16807.0) % 2147483647.0;
                                                 null.seed = var136;
                                                 var48 = 0.9 + ((Std.int(var136) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                             }
+                                            var var148: Float;
                                             var148 = var126 * var48;
+                                            var var161: Float;
                                             if (Type.typeof(var45[0]) == Type.ValueType.TInt) {
                                                 var161 = Std.int((var148 > 0.0 ? var148 + 0.5 : (var148 < 0.0 ? var148 - 0.5 : 0.0)));
                                             } else {
@@ -515,10 +512,13 @@ class LightningWhip extends tool.Cooldown.Weapon {
                                             var110 = (var45[0] + var45[1]) * 0.5;
                                         } else {
                                             if (null == null) {
+                                                var var179: Float;
                                                 var179 = var45[0];
                                                 var110 = var179 + Math.random() * (var45[1] - var179);
                                             } else {
+                                                var var195: Float;
                                                 var195 = var45[0];
+                                                var var203: Float;
                                                 var203 = (null.seed * 16807.0) % 2147483647.0;
                                                 null.seed = var203;
                                                 var110 = var195 + ((Std.int(var203) & 1073741823) : Int) % 10007 / 10007.0 * (var45[1] - var195);

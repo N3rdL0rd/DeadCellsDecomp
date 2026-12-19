@@ -74,17 +74,9 @@ class Pendulum extends en.Deco {
     }
 
     public function initChain(offset: Int = 0): Void {
-        var var47: Float;
-        var c: HSpriteBE;
-        var slib2: SpriteLib;
-        var sbChain2: HSpriteBatch;
-        var idChain2: String;
-        var var83: Null<Float>;
-        var var32: Null<Float>;
-        var hSpriteBE: HSpriteBE;
-        var pivot2: SpritePivot;
         this.offsetY = offset;
         this.ceilX = (this.cx + this.xr) * 24.0;
+        var var47: Float;
         if (this.forcedCeilY == null) {
             var47 = this._level.map.getCeilY(this.cx, this.cy, null, null) * 24;
         } else {
@@ -104,12 +96,18 @@ class Pendulum extends en.Deco {
         if (this.chains != null) {
             var max: Int = Std.int(this.distToCeil / this.heiTileChain);
             for (i in 0...max) {
+                var c: HSpriteBE;
                 c = this.chains[i];
                 if (c == null) {
+                    var slib2: SpriteLib;
                     slib2 = this._level.slib;
+                    var sbChain2: HSpriteBatch;
                     sbChain2 = this.sbChain;
+                    var idChain2: String;
                     idChain2 = this.idChain;
+                    var var83: Null<Float>;
                     var83 = 0.5;
+                    var var32: Null<Float>;
                     var32 = cast 1;
                     if (var32 == null) {
                         var32 = 0.0;
@@ -120,7 +118,9 @@ class Pendulum extends en.Deco {
                     if (sbChain2.tile.isDisposed() && slib2.pages.length == 1) {
                         sbChain2.tile.setTexture(slib2.pages[0].innerTex);
                     }
+                    var hSpriteBE: HSpriteBE;
                     hSpriteBE = new HSpriteBE(sbChain2, slib2, idChain2, 0);
+                    var pivot2: SpritePivot;
                     pivot2 = hSpriteBE.pivot;
                     pivot2.centerFactorX = cast(var83, Float);
                     pivot2.centerFactorY = cast(var32, Float);
@@ -138,7 +138,6 @@ class Pendulum extends en.Deco {
 
     public function initTingle(dir: Int, fromEntity: Bool): Void {
         var var12: Float;
-        var var48: Float;
         if (fromEntity) {
             var12 = 0.02 + Math.random() * 0.02;
         } else {
@@ -150,6 +149,7 @@ class Pendulum extends en.Deco {
         this.dAng += this.tingle * dir;
         this.frictAng = 0.9 + Math.random() * 0.07999999999999996;
         this.frictWeight = 0.01 + Math.random() * 0.01;
+        var var48: Float;
         if (fromEntity) {
             var48 = 8.0 + Math.random() * 4.0;
         } else {
@@ -162,18 +162,9 @@ class Pendulum extends en.Deco {
     }
 
     public override function postUpdate(): Void {
-        var var5: Float;
-        var var90: Int;
-        var var113: Float;
-        var var123: Float;
-        var var137: Float;
-        var var176: Int;
-        var n1: Float;
-        var var289: Float;
-        var c: HSpriteBE;
-        var n: HSpriteBE;
         super.postUpdate();
         var gameHero: en.Hero = this._level.game.hero;
+        var var5: Float;
         if (gameHero == null) {
             var5 = 99999.0;
         } else {
@@ -183,6 +174,7 @@ class Pendulum extends en.Deco {
         }
         if (var5 < 2.25 && !this.cd._hasSetF(830472192, 0.75 * this.cd.baseFps, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
+            var var90: Int;
             if (gameHero2 == null) {
                 var90 = this.dir;
             } else {
@@ -192,14 +184,18 @@ class Pendulum extends en.Deco {
         }
         if (!this.isTingling) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+                var var113: Float;
                 if (e == null) {
                     var113 = 99999.0;
                 } else {
+                    var var123: Float;
                     var123 = this.cx + this.xr - (e.cx + e.xr);
+                    var var137: Float;
                     var137 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     var113 = var123 * var123 + var137 * var137;
                 }
                 if (var113 < 2.25 && !this.cd._hasSetF(830472192, 0.75 * this.cd.baseFps, false)) {
+                    var var176: Int;
                     if (e == null) {
                         var176 = this.dir;
                     } else {
@@ -237,8 +233,11 @@ class Pendulum extends en.Deco {
         cont3.posChanged = true;
         cont3.rotation = this.ang - Math.PI * 0.5;
         var chainsLength: Int = this.chains.length;
+        var c: HSpriteBE;
         for (i in 0...chainsLength) {
+            var n1: Float;
             n1 = (i - this.chains.length * 0.5) / this.chains.length;
+            var var289: Float;
             var289 = Math.abs(n1);
             n1 = (var289 * 2.0 - 1.0) * -1.0;
             if (i == 0 || i == this.chains.length - 1) {
@@ -253,6 +252,7 @@ class Pendulum extends en.Deco {
         var chainsLength2: Int = this.chains.length;
         for (i in 0...chainsLength2) {
             c = this.chains[i];
+            var n: HSpriteBE;
             n = this.chains[i + 1];
             if (n == null) {
                 continue;
@@ -278,14 +278,6 @@ class Pendulum extends en.Deco {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var bytesAlignBuffer18: hl.Bytes;
         super.serialize(__ctx);
         var idChain2: String = this.idChain;
         if (idChain2 == null) {
@@ -301,23 +293,30 @@ class Pendulum extends en.Deco {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(idChain2, null);
             var var24: Int = ofString2.length + 1;
             if (var24 >= 0 && var24 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var24;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -626,6 +625,7 @@ class Pendulum extends en.Deco {
             if ((@:privateAccess out31.pos) & 3 == 0) {
                 (@:privateAccess out31.b).setF32((@:privateAccess out31.pos), forcedCeilY2);
             } else {
+                var bytesAlignBuffer18: hl.Bytes;
                 bytesAlignBuffer18 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer18.setF32(0, forcedCeilY2);
                 ((@:privateAccess out31.b)).blit((@:privateAccess out31.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -770,13 +770,13 @@ class Pendulum extends en.Deco {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: String;
         super.unserialize(__ctx);
         var var35: Int = __ctx.input.get(__ctx.inPos++);
         if (var35 == 128) {
             var35 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var8: String;
         if (var35 == 0) {
             var8 = null;
         } else {

@@ -138,7 +138,6 @@ class LightTip extends Process {
     }
 
     public override function onResize(): Void {
-        var uWidText2: Float;
         super.onResize();
         if (this.bmp != null) {
             var bmp2: h2d.Bitmap = this.bmp;
@@ -157,6 +156,7 @@ class LightTip extends Process {
         for (t in this.texts) {
             t.onResize();
             if (this.uWidText != null) {
+                var uWidText2: Float;
                 uWidText2 = cast(this.uWidText, Int);
                 t.maxWidthWanted = Std.int(this.get_pixelScale() * uWidText2);
                 t.onResize();
@@ -174,12 +174,6 @@ class LightTip extends Process {
     }
 
     public override function postUpdate(): Void {
-        var f4: h2d.Flow;
-        var alpha2: Float;
-        var var72: Float;
-        var f5: h2d.Flow;
-        var alpha3: Float;
-        var var86: Float;
         super.postUpdate();
         var s: Float = Main.ME.pixelScale;
         this.root.set_visible(this.visible && this.e.isOnScreen && (this.isPermanent || !ui.Console.ME.flags.exists(ui.Console.HIDE_UI)));
@@ -212,14 +206,20 @@ class LightTip extends Process {
         }
         if (!this.isPermanent) {
             if (this.visible && !this.cd.fastCheck.exists(8388608)) {
+                var f4: h2d.Flow;
                 f4 = this.f;
+                var alpha2: Float;
                 alpha2 = f4.alpha;
+                var var72: Float;
                 var72 = (1.0 - this.f.alpha) * 0.1;
                 f4.alpha = alpha2 + var72;
                 this.offY *= Math.pow(0.8, this.tmod);
             } else {
+                var f5: h2d.Flow;
                 f5 = this.f;
+                var alpha3: Float;
                 alpha3 = f5.alpha;
+                var var86: Float;
                 var86 = (0.0 - this.f.alpha) * 0.1;
                 f5.alpha = alpha3 + var86;
                 if (this.f.alpha <= 0.03) {

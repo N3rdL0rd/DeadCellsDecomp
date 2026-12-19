@@ -22,14 +22,6 @@ import libs.Cooldown;
 import libs.Cooldown.CdInst;
 class SpeedrunScoreLine extends h2d.Flow {
     public function new(parent: h2d.Object<Dynamic>, pop: Pkg_libs_Cooldown_SpeedrunPopUp, levelId: String, idx: Int, time: Float, lineHeight: Int) {
-        var var106: Int;
-        var var127: Int;
-        var var145: Int;
-        var var152: Int;
-        var var185: Int;
-        var var217: Int;
-        var var258: Int;
-        var var292: Int;
         super(parent);
         super.set_isVertical(false);
         super.set_horizontalAlign(h2d.FlowAlign.Left);
@@ -40,6 +32,7 @@ class SpeedrunScoreLine extends h2d.Flow {
         var bestLevelTime: Null<Float> = pr.Game.ME.user.userStats.speedrunData.getLevelBestTime(levelId);
         var levelTime: Null<Float> = pr.Game.ME.user.userStats.speedrunData.getLevelTime(levelId);
         super.set_minHeight(super.set_minHeight(lineHeight));
+        var var106: Int;
         if (idx % 2 == 0) {
             var106 = Cdb.getGUIColor("spp_lineEvenColor");
         } else {
@@ -52,6 +45,7 @@ class SpeedrunScoreLine extends h2d.Flow {
         super.set_backgroundTile(h2d.Tile.fromColor(var106, null, null, cast(v02, Float), null));
         super.set_paddingLeft(Std.int(pop.get_pixelScale() * 5.0));
         super.set_paddingRight(Std.int(pop.get_pixelScale() * 5.0));
+        var var127: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var127 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -60,12 +54,14 @@ class SpeedrunScoreLine extends h2d.Flow {
         var fl_leveltext: LineSection = new LineSection(this, Std.int(var127 * 0.23), null, h2d.FlowAlign.Left, null);
         var t: Text = new Text(fl_leveltext, null, null, 1.1, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
         t.set_text(Lang.t.get(lvl.name, null) + "\t\t");
+        var var145: Int;
         if (idx % 2 == 0) {
             var145 = Cdb.getGUIColor("shp_levelColorOdd");
         } else {
             var145 = Cdb.getGUIColor("shp_levelColorEven");
         }
         t.set_textColor(var145);
+        var var152: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var152 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -77,6 +73,7 @@ class SpeedrunScoreLine extends h2d.Flow {
         tBestLevelTime.set_textColor(Cdb.getGUIColor("shp_bestTimeTextColor"));
         fl_bestLevelTime.set_backgroundTile(h2d.Tile.fromColor(0, null, null, 0.2, null));
         tBestLevelTime.set_textAlign(h2d.Align.Left);
+        var var185: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var185 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -91,6 +88,7 @@ class SpeedrunScoreLine extends h2d.Flow {
         } else {
             tLevelTime.set_textColor(Cdb.getGUIColor("shp_badTimeTextColor"));
         }
+        var var217: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var217 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -109,6 +107,7 @@ class SpeedrunScoreLine extends h2d.Flow {
         } else {
             tTimeDelta.set_text("---");
         }
+        var var258: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var258 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -117,6 +116,7 @@ class SpeedrunScoreLine extends h2d.Flow {
         var fl_timeBestText: LineSection = new LineSection(this, Std.int(var258 * 0.12), Lang.sprTime(cast(pr.Game.ME.user.userStats.speedrunData.getAnchoredLevelBestTime(levelId), Float), true, false), h2d.FlowAlign.Middle, 1.1);
         fl_timeBestText.t.set_textColor(Cdb.getGUIColor("shp_bestTimeTextColor"));
         fl_timeBestText.set_backgroundTile(h2d.Tile.fromColor(0, null, null, 0.2, null));
+        var var292: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var292 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -190,27 +190,13 @@ class SpeedrunPopUp extends Process {
     public var lines: Array<Pkg_ui_SpeedrunPopUp_SpeedrunScoreLine>;
 
     public function new(onEnd: (Void -> Void)) {
-        var var18: hxd.res.Sound;
-        var var343: Int;
-        var var352: Int;
-        var fl_scoreLines2: h2d.Flow;
-        var tId: String;
-        var tT: Float;
-        var var387: Int;
-        var parentFlow: Pkg_ui_SpeedrunPopUp_SpeedrunScoreLine;
-        var var397: Int;
-        var maxWidth: Null<Int>;
-        var var519: String;
-        var var595: Int;
-        var var600: (Void -> Float);
-        var var139: ((Float) -> Void);
-        var var608: Int;
         this.lines = ([] : Array<Pkg_ui_SpeedrunPopUp_SpeedrunScoreLine>);
         this.onEndDone = false;
         this.lineWidth = 0.8;
         this.closing = false;
         super(Main.ME);
         this.onEnd = onEnd;
+        var var18: hxd.res.Sound;
         if (this.validSfx == null) {
             var18 = (cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound);
         } else {
@@ -346,6 +332,7 @@ class SpeedrunPopUp extends Process {
         if (pr.Game.ME != null && pr.Game.ME.user.userStats.speedrunData != null) {
             var idx: Int = 0;
             var mainLevels: Array<{ var id: String; var t: Float; }> = cast pr.Game.ME.data.gameTimePerLevel;
+            var var343: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                 var343 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -353,6 +340,7 @@ class SpeedrunPopUp extends Process {
             }
             var var345: Float = var343;
             var var348: Int = Std.int(var345 * (this.lineWidth * 1.02));
+            var var352: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var352 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -367,21 +355,28 @@ class SpeedrunPopUp extends Process {
             this.fl_scoreLines.set_isVertical(true);
             for (t in mainLevels) {
                 if (t.t > 0.0) {
+                    var fl_scoreLines2: h2d.Flow;
                     fl_scoreLines2 = this.fl_scoreLines;
+                    var tId: String;
                     tId = t.id;
+                    var tT: Float;
                     tT = t.t;
+                    var var387: Int;
                     if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
                         var387 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
                     } else {
                         var387 = hxd.Window.getInstance().get_height();
                     }
+                    var parentFlow: Pkg_ui_SpeedrunPopUp_SpeedrunScoreLine;
                     parentFlow = new Pkg_ui_SpeedrunPopUp_SpeedrunScoreLine(fl_scoreLines2, this, tId, idx, tT, Std.int(var387 * 0.075));
                     this.lines.push(parentFlow);
+                    var var397: Int;
                     if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                         var397 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
                     } else {
                         var397 = hxd.Window.getInstance().get_width();
                     }
+                    var maxWidth: Null<Int>;
                     maxWidth = parentFlow.set_maxWidth(Std.int(var397 * this.lineWidth));
                     parentFlow.set_minWidth(maxWidth);
                     idx++;
@@ -460,6 +455,7 @@ class SpeedrunPopUp extends Process {
         }
         var var514: Float = var40 * 0.12;
         var40 = Std.int(var514);
+        var var519: String;
         if (time != null && cast(time, Float) > 0.0) {
             var519 = Lang.sprTime(cast(time, Float), true, false);
         } else {
@@ -517,6 +513,7 @@ class SpeedrunPopUp extends Process {
         this.fb.getProperties(this.fControl).set_isAbsolute(true);
         this.onResize();
         var fb3: FlowBox = this.fb;
+        var var595: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var595 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -526,6 +523,7 @@ class SpeedrunPopUp extends Process {
         fb3.y += var595;
         var tw2: Tweenie = this.tw;
         var var137: (Void -> Dynamic) = () -> this.fb.y;
+        var var600: (Void -> Float);
         if (var137 == null) {
             var600 = null;
         } else {
@@ -536,8 +534,10 @@ class SpeedrunPopUp extends Process {
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
     };
+        var var139: ((Float) -> Void);
         var139 = var138;
         var fbY: Float = this.fb.y;
+        var var608: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var608 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -579,25 +579,19 @@ class SpeedrunPopUp extends Process {
     }
 
     public override function onResize(): Void {
-        var var39: Int;
-        var var44: Int;
-        var var60: Int;
-        var var69: Int;
-        var var78: Int;
-        var var92: Int;
-        var var105: Int;
-        var var116: Int;
         super.onResize();
         if (this.bg != null) {
             this.bg.clear();
             this.bg.beginFill(0);
             var bg2: h2d.Graphics = this.bg;
+            var var39: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                 var39 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
             } else {
                 var39 = hxd.Window.getInstance().get_width();
             }
             var var12: Float = var39;
+            var var44: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var44 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -611,6 +605,7 @@ class SpeedrunPopUp extends Process {
         this.bossCellCount.get_pixelScale = this.get_pixelScale;
         this.bossCellCount.onResize();
         var blackBG2: HSprite = this.blackBG;
+        var var60: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var60 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -619,6 +614,7 @@ class SpeedrunPopUp extends Process {
         blackBG2.posChanged = true;
         blackBG2.scaleX = var60;
         var blackBG3: HSprite = this.blackBG;
+        var var69: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var69 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -627,6 +623,7 @@ class SpeedrunPopUp extends Process {
         blackBG3.posChanged = true;
         blackBG3.scaleY = var69;
         var line2: HSprite = this.line;
+        var var78: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var78 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -641,6 +638,7 @@ class SpeedrunPopUp extends Process {
         this.title.onResize();
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
+        var var92: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var92 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -649,12 +647,14 @@ class SpeedrunPopUp extends Process {
         fb2.set_minWidth(fb3.set_maxWidth(Std.int(var92 * 0.45)));
         this.fb.reflow();
         var fb4: FlowBox = this.fb;
+        var var105: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var105 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
             var105 = hxd.Window.getInstance().get_width();
         }
         var var111: Float = var105 - this.fb.get_outerWidth() >> 1;
+        var var116: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var116 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -673,12 +673,6 @@ class SpeedrunPopUp extends Process {
     }
 
     public function close(): Void {
-        var var10: (Void -> Float);
-        var var12: ((Float) -> Void);
-        var var50: (Void -> Float);
-        var var52: ((Float) -> Void);
-        var var56: Int;
-        var var86: CdInst;
         if (this.mask != null) {
             var mask2: h2d.Mask = this.mask;
             if (mask2 != null && mask2.parent != null) {
@@ -698,16 +692,19 @@ class SpeedrunPopUp extends Process {
         this.controller = null;
         var tw2: Tweenie = this.tw;
         var var9: (Void -> Dynamic) = () -> this.blackBG.alpha;
+        var var10: (Void -> Float);
         if (var9 == null) {
             var10 = null;
         } else {
             var10 = () -> cast(var9(), Float);
         }
         var var11: ((Dynamic) -> Void) = (_setV) -> this.blackBG.alpha = cast(_setV, Float);
+        var var12: ((Float) -> Void);
         var12 = var11;
         var _tween: Tween = Tweenie.inlineL357(tw2, var10, var12, null, 0.0, 200.0);
         var tw3: Tweenie = this.tw;
         var var49: (Void -> Dynamic) = () -> this.fb.y;
+        var var50: (Void -> Float);
         if (var49 == null) {
             var50 = null;
         } else {
@@ -718,8 +715,10 @@ class SpeedrunPopUp extends Process {
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
     };
+        var var52: ((Float) -> Void);
         var52 = var51;
         var fbY: Float = this.fb.y;
+        var var56: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var56 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -751,6 +750,7 @@ class SpeedrunPopUp extends Process {
                 if (var69 <= 0.0) {
                     destroy2();
                 } else {
+                    var var86: CdInst;
                     var86 = cd2._getCdObject(268435456);
                     if (var86 == null) {
                         throw 'cannot bind onComplete(${268435456}): cooldown ${268435456} isn\'t running';
@@ -794,99 +794,25 @@ class SpeedrunPopUp extends Process {
     }
 
     public override function update(): Void {
-        var parent3: tool.Controller;
-        var var89: Int;
-        var var97: Bool;
-        var var101: Int;
-        var var20: Bool;
-        var var113: Int;
-        var var22: Bool;
-        var var123: Bool;
-        var parent4: tool.Controller;
-        var var169: Int;
-        var var179: Bool;
-        var var183: Int;
-        var var192: Bool;
-        var var196: Int;
-        var var31: Bool;
-        var var206: Bool;
-        var controller3: tool.Controller.ControllerAccess;
-        var var211: Int;
-        var cameraSticks: Array<Int>;
-        var rightDeadZone2: Null<Float>;
-        var parent5: tool.Controller;
-        var var232: Int;
-        var var241: Bool;
-        var var245: Int;
-        var var254: Bool;
-        var var258: Int;
-        var var41: Bool;
-        var var229: Float;
-        var parent2: tool.Controller;
-        var var297: Int;
-        var var307: Bool;
-        var var311: Int;
-        var var43: Bool;
-        var var323: Int;
-        var var45: Bool;
-        var var361: Float;
-        var parentGc: GamePad;
-        var var371: Float;
-        var var372: Float;
-        var var375: Int;
-        var var384: Float;
-        var var389: Float;
-        var var390: Float;
-        var var396: Bool;
-        var parent6: tool.Controller;
-        var var439: Int;
-        var var449: Bool;
-        var var453: Int;
-        var var463: Bool;
-        var var467: Int;
-        var var477: Bool;
-        var var478: Bool;
-        var controller4: tool.Controller.ControllerAccess;
-        var var486: Int;
-        var cameraSticks2: Array<Int>;
-        var rightDeadZone3: Null<Float>;
-        var parent7: tool.Controller;
-        var var510: Int;
-        var var520: Bool;
-        var var524: Int;
-        var var534: Bool;
-        var var538: Int;
-        var var548: Bool;
-        var var505: Float;
-        var parent8: tool.Controller;
-        var var580: Int;
-        var var590: Bool;
-        var var594: Int;
-        var var57: Bool;
-        var var607: Int;
-        var var58: Bool;
-        var var647: Float;
-        var parentGc2: GamePad;
-        var var658: Float;
-        var var659: Float;
-        var var667: Int;
-        var var677: Float;
-        var var682: Float;
-        var var685: Float;
-        var var691: Bool;
         super.update();
         if (this.controller != null) {
             var controller5: tool.Controller.ControllerAccess = this.controller;
+            var var123: Bool;
             if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
+                var parent3: tool.Controller;
                 parent3 = controller5.parent;
                 if (!parent3.padIsPressed(parent3.get_bindings().padA[14]) && !parent3.padIsPressed(parent3.get_bindings().padB[14]) && !parent3.padIsPressed(parent3.get_bindings().padC[14])) {
+                    var var89: Int;
                     var89 = parent3.get_bindings().primary[14];
+                    var var97: Bool;
                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var89 >= 0) {
                         var97 = hxd.Key.isPressed(var89);
                     } else {
                         var97 = false;
                     }
+                    var var20: Bool;
                     if (!var97) {
+                        var var101: Int;
                         var101 = parent3.get_bindings().secondary[14];
                         if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var101 >= 0) {
                             var20 = hxd.Key.isPressed(var101);
@@ -897,7 +823,9 @@ class SpeedrunPopUp extends Process {
                         var20 = true;
                     }
                     if (!var20) {
+                        var var113: Int;
                         var113 = parent3.get_bindings().third[14];
+                        var var22: Bool;
                         if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var113 >= 0) {
                             var22 = hxd.Key.isPressed(var113);
                         } else {
@@ -923,16 +851,22 @@ class SpeedrunPopUp extends Process {
                 return;
             }
             var controller2: tool.Controller.ControllerAccess = this.controller;
+            var var206: Bool;
             if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
+                var parent4: tool.Controller;
                 parent4 = controller2.parent;
                 if (!parent4.padIsDown(parent4.get_bindings().padA[27]) && !parent4.padIsDown(parent4.get_bindings().padB[27]) && !parent4.padIsDown(parent4.get_bindings().padC[27])) {
+                    var var169: Int;
                     var169 = parent4.get_bindings().primary[27];
+                    var var179: Bool;
                     if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var169 >= 0) {
                         var179 = hxd.Key.isDown(var169);
                     } else {
                         var179 = false;
                     }
+                    var var192: Bool;
                     if (!var179) {
+                        var var183: Int;
                         var183 = parent4.get_bindings().secondary[27];
                         if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var183 >= 0) {
                             var192 = hxd.Key.isDown(var183);
@@ -943,7 +877,9 @@ class SpeedrunPopUp extends Process {
                         var192 = true;
                     }
                     if (!var192) {
+                        var var196: Int;
                         var196 = parent4.get_bindings().third[27];
+                        var var31: Bool;
                         if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var196 >= 0) {
                             var31 = hxd.Key.isDown(var196);
                         } else {
@@ -959,20 +895,31 @@ class SpeedrunPopUp extends Process {
             } else {
                 var206 = false;
             }
+            var var396: Bool;
             if (!var206) {
+                var controller3: tool.Controller.ControllerAccess;
                 controller3 = this.controller;
+                var var211: Int;
                 var211 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks: Array<Int>;
                 cameraSticks = controller3.getCameraSticks(true);
+                var rightDeadZone2: Null<Float>;
                 rightDeadZone2 = controller3.rightDeadZone;
+                var var229: Float;
                 if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
+                    var parent5: tool.Controller;
                     parent5 = controller3.parent;
+                    var var232: Int;
                     var232 = parent5.get_bindings().primary[31];
+                    var var241: Bool;
                     if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var232 >= 0) {
                         var241 = hxd.Key.isDown(var232);
                     } else {
                         var241 = false;
                     }
+                    var var254: Bool;
                     if (!var241) {
+                        var var245: Int;
                         var245 = parent5.get_bindings().secondary[31];
                         if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var245 >= 0) {
                             var254 = hxd.Key.isDown(var245);
@@ -982,7 +929,9 @@ class SpeedrunPopUp extends Process {
                     } else {
                         var254 = true;
                     }
+                    var var41: Bool;
                     if (!var254) {
+                        var var258: Int;
                         var258 = parent5.get_bindings().third[31];
                         if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var258 >= 0) {
                             var41 = hxd.Key.isDown(var258);
@@ -995,14 +944,19 @@ class SpeedrunPopUp extends Process {
                     if (!(!var41 && !parent5.padIsDown(parent5.get_bindings().padA[31]) && !parent5.padIsDown(parent5.get_bindings().padB[31])) || parent5.padIsDown(parent5.get_bindings().padC[31])) {
                         var229 = -1.0 * var211;
                     } else {
+                        var parent2: tool.Controller;
                         parent2 = controller3.parent;
+                        var var297: Int;
                         var297 = parent2.get_bindings().primary[29];
+                        var var307: Bool;
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var297 >= 0) {
                             var307 = hxd.Key.isDown(var297);
                         } else {
                             var307 = false;
                         }
+                        var var43: Bool;
                         if (!var307) {
+                            var var311: Int;
                             var311 = parent2.get_bindings().secondary[29];
                             if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var311 >= 0) {
                                 var43 = hxd.Key.isDown(var311);
@@ -1012,7 +966,9 @@ class SpeedrunPopUp extends Process {
                         } else {
                             var43 = true;
                         }
+                        var var45: Bool;
                         if (!var43) {
+                            var var323: Int;
                             var323 = parent2.get_bindings().third[29];
                             if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var323 >= 0) {
                                 var45 = hxd.Key.isDown(var323);
@@ -1028,22 +984,30 @@ class SpeedrunPopUp extends Process {
                             if (controller3.parent.gc == null) {
                                 var229 = 0.0;
                             } else {
+                                var var361: Float;
                                 var361 = 0.0;
                                 for (var365 in cameraSticks) {
+                                    var parentGc: GamePad;
                                     parentGc = controller3.parent.gc;
+                                    var var371: Float;
                                     if (rightDeadZone2 == null) {
                                         var371 = -1.0;
                                     } else {
+                                        var var372: Float;
                                         var372 = cast(rightDeadZone2, Float);
                                         var371 = (var372 < 0.0 ? 0.0 : (var372 > 1.0 ? 1.0 : var372));
                                     }
+                                    var var390: Float;
                                     if (parentGc.device != null) {
+                                        var var375: Int;
                                         var375 = GamePad.MAPPING[var365];
+                                        var var384: Float;
                                         if (var375 > -1 && var375 < parentGc.device.values.length) {
                                             var384 = parentGc.device.values[var375];
                                         } else {
                                             var384 = 0.0;
                                         }
+                                        var var389: Float;
                                         if (var371 < 0.0) {
                                             var389 = parentGc.deadZone;
                                         } else {
@@ -1070,16 +1034,22 @@ class SpeedrunPopUp extends Process {
                 this.scroll(true);
             }
             var controller6: tool.Controller.ControllerAccess = this.controller;
+            var var478: Bool;
             if (!controller6.manualLock && !controller6.parent.isLocked && (controller6.parent.exclusiveId == null || controller6.parent.exclusiveId == controller6.id) && !(Sys.time() < controller6.parent.suspendTimer)) {
+                var parent6: tool.Controller;
                 parent6 = controller6.parent;
                 if (!parent6.padIsDown(parent6.get_bindings().padA[26]) && !parent6.padIsDown(parent6.get_bindings().padB[26]) && !parent6.padIsDown(parent6.get_bindings().padC[26])) {
+                    var var439: Int;
                     var439 = parent6.get_bindings().primary[26];
+                    var var449: Bool;
                     if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var439 >= 0) {
                         var449 = hxd.Key.isDown(var439);
                     } else {
                         var449 = false;
                     }
+                    var var463: Bool;
                     if (!var449) {
+                        var var453: Int;
                         var453 = parent6.get_bindings().secondary[26];
                         if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var453 >= 0) {
                             var463 = hxd.Key.isDown(var453);
@@ -1090,7 +1060,9 @@ class SpeedrunPopUp extends Process {
                         var463 = true;
                     }
                     if (!var463) {
+                        var var467: Int;
                         var467 = parent6.get_bindings().third[26];
+                        var var477: Bool;
                         if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var467 >= 0) {
                             var477 = hxd.Key.isDown(var467);
                         } else {
@@ -1106,20 +1078,31 @@ class SpeedrunPopUp extends Process {
             } else {
                 var478 = false;
             }
+            var var691: Bool;
             if (!var478) {
+                var controller4: tool.Controller.ControllerAccess;
                 controller4 = this.controller;
+                var var486: Int;
                 var486 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks2: Array<Int>;
                 cameraSticks2 = controller4.getCameraSticks(true);
+                var rightDeadZone3: Null<Float>;
                 rightDeadZone3 = controller4.rightDeadZone;
+                var var505: Float;
                 if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
+                    var parent7: tool.Controller;
                     parent7 = controller4.parent;
+                    var var510: Int;
                     var510 = parent7.get_bindings().primary[31];
+                    var var520: Bool;
                     if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var510 >= 0) {
                         var520 = hxd.Key.isDown(var510);
                     } else {
                         var520 = false;
                     }
+                    var var534: Bool;
                     if (!var520) {
+                        var var524: Int;
                         var524 = parent7.get_bindings().secondary[31];
                         if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var524 >= 0) {
                             var534 = hxd.Key.isDown(var524);
@@ -1129,7 +1112,9 @@ class SpeedrunPopUp extends Process {
                     } else {
                         var534 = true;
                     }
+                    var var548: Bool;
                     if (!var534) {
+                        var var538: Int;
                         var538 = parent7.get_bindings().third[31];
                         if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var538 >= 0) {
                             var548 = hxd.Key.isDown(var538);
@@ -1142,14 +1127,19 @@ class SpeedrunPopUp extends Process {
                     if (!(!var548 && !parent7.padIsDown(parent7.get_bindings().padA[31]) && !parent7.padIsDown(parent7.get_bindings().padB[31])) || parent7.padIsDown(parent7.get_bindings().padC[31])) {
                         var505 = -1.0 * var486;
                     } else {
+                        var parent8: tool.Controller;
                         parent8 = controller4.parent;
+                        var var580: Int;
                         var580 = parent8.get_bindings().primary[29];
+                        var var590: Bool;
                         if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var580 >= 0) {
                             var590 = hxd.Key.isDown(var580);
                         } else {
                             var590 = false;
                         }
+                        var var57: Bool;
                         if (!var590) {
+                            var var594: Int;
                             var594 = parent8.get_bindings().secondary[29];
                             if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var594 >= 0) {
                                 var57 = hxd.Key.isDown(var594);
@@ -1159,7 +1149,9 @@ class SpeedrunPopUp extends Process {
                         } else {
                             var57 = true;
                         }
+                        var var58: Bool;
                         if (!var57) {
+                            var var607: Int;
                             var607 = parent8.get_bindings().third[29];
                             if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var607 >= 0) {
                                 var58 = hxd.Key.isDown(var607);
@@ -1175,22 +1167,30 @@ class SpeedrunPopUp extends Process {
                             if (controller4.parent.gc == null) {
                                 var505 = 0.0;
                             } else {
+                                var var647: Float;
                                 var647 = 0.0;
                                 for (var651 in cameraSticks2) {
+                                    var parentGc2: GamePad;
                                     parentGc2 = controller4.parent.gc;
+                                    var var658: Float;
                                     if (rightDeadZone3 == null) {
                                         var658 = -1.0;
                                     } else {
+                                        var var659: Float;
                                         var659 = cast(rightDeadZone3, Float);
                                         var658 = (var659 < 0.0 ? 0.0 : (var659 > 1.0 ? 1.0 : var659));
                                     }
+                                    var var685: Float;
                                     if (parentGc2.device != null) {
+                                        var var667: Int;
                                         var667 = GamePad.MAPPING[var651];
+                                        var var677: Float;
                                         if (var667 > -1 && var667 < parentGc2.device.values.length) {
                                             var677 = parentGc2.device.values[var667];
                                         } else {
                                             var677 = 0.0;
                                         }
+                                        var var682: Float;
                                         if (var658 < 0.0) {
                                             var682 = parentGc2.deadZone;
                                         } else {

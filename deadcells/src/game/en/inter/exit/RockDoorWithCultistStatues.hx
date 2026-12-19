@@ -81,12 +81,11 @@ class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
     }
 
     public override function postUpdate(): Void {
-        var var7: Null<Int>;
-        var cd2: tool.Cooldown;
         super.postUpdate();
         if (this.isFirstUpdate) {
             this.isFirstUpdate = false;
             var userStory: tool.StoryManager = this._level.game.user.story;
+            var var7: Null<Int>;
             if (userStory.counters.exists("cliffUnlocked")) {
                 var7 = userStory.counters.get("cliffUnlocked");
             } else {
@@ -96,6 +95,7 @@ class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
                 this.openWithoutCine();
             } else {
                 this.locked = true;
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._setF(901775360, 99999.0 * this.cd.baseFps, false);
                 this.close();

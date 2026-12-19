@@ -30,44 +30,41 @@ class CandleLighthouse extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var10: LevelMap;
-        var var37: LevelMap;
-        var cx2: Int;
-        var var40: Int;
-        var yr2: Float;
-        var var14: LevelMap;
-        var groundYr: Float;
-        var var20: Bool;
-        var var67: LevelMap;
-        var var69: Int;
-        var var70: Int;
-        var spr2: HSprite;
-        var rotation2: Float;
-        var var89: Float;
         super.postUpdate();
         this._level.fx.candleFire((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 10.0);
         if (this.hasBeenActivated) {
+            var var20: Bool;
             if (this._level != null) {
+                var var10: LevelMap;
                 if (this._level == null) {
                     var10 = null;
                 } else {
                     var10 = this._level.map;
                 }
                 if (var10 != null) {
+                    var var37: LevelMap;
                     if (this._level == null) {
                         var37 = null;
                     } else {
                         var37 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var40: Int;
                     var40 = this.cy + 1;
+                    var var67: LevelMap;
+                    var var69: Int;
+                    var var70: Int;
                     if (cx2 < 0 || cx2 >= var37.wid || var40 < 0 || var40 >= var37.hei || var37.collisions[cx2 + var40 * var37.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var14: LevelMap;
                         if (this._level == null) {
                             var14 = null;
                         } else {
                             var14 = this._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var14.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
                             var20 = true;
@@ -106,9 +103,12 @@ class CandleLighthouse extends en.Interactive {
                 var20 = false;
             }
             if (!var20) {
+                var spr2: HSprite;
                 spr2 = this.spr;
                 spr2.posChanged = true;
+                var rotation2: Float;
                 rotation2 = spr2.rotation;
+                var var89: Float;
                 var89 = this.spr.rotation + 0.1;
                 spr2.rotation = rotation2 + var89;
             }

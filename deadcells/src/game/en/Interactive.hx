@@ -58,13 +58,6 @@ class Interactive extends Entity {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         hxbit.enumSer.Macros.Triggerability.doSerialize(__ctx, this.triggerability);
         var triggerId2: String = this.triggerId;
@@ -81,23 +74,30 @@ class Interactive extends Entity {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(triggerId2, null);
             var var19: Int = ofString2.length + 1;
             if (var19 >= 0 && var19 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var19;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -120,7 +120,6 @@ class Interactive extends Entity {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var9: String;
         super.unserialize(__ctx);
         var __e: Triggerability = hxbit.enumSer.Macros.Triggerability.doUnserialize(__ctx);
         this.triggerability = __e;
@@ -129,6 +128,7 @@ class Interactive extends Entity {
             var12 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var9: String;
         if (var12 == 0) {
             var9 = null;
         } else {

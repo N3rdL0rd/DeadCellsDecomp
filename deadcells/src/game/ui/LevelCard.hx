@@ -95,32 +95,17 @@ class LevelCard {
     }
 
     public function getLevelCardObject(width: Int, height: Int, scale: Float, locked: Bool, showTitle: Bool): h2d.Object<Dynamic> {
-        var var14: Int;
-        var var15: Int;
-        var var95: Float;
-        var var39: Null<Int>;
-        var var121: Null<Float>;
-        var var123: Null<Float>;
-        var nameBg: HSprite;
-        var nameBgPivot: SpritePivot;
-        var levelName: Text;
-        var var160: Float;
-        var levelNameScaleX: Float;
-        var var166: Float;
-        var var171: Float;
-        var var177: Float;
-        var var185: Float;
-        var var190: Float;
-        var var198: Float;
         var levelCard: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(null);
         var var9: Int = LevelCard.CARD_MAX_WIDTH;
         var var11: Int = LevelCard.CARD_MAX_HEIGHT;
         var levelLogoBitmapTile: h2d.Tile = this.levelLogoBitmap.tile;
+        var var14: Int;
         if (width < var9) {
             var14 = width;
         } else {
             var14 = var9;
         }
+        var var15: Int;
         if (height < var11) {
             var15 = height;
         } else {
@@ -166,6 +151,7 @@ class LevelCard {
             levelCard.addChild(bg);
             var logo: h2d.Bitmap = this.getLevelLogo();
             if (logo != null) {
+                var var95: Float;
                 var95 = 2.0 * scale;
                 logo.posChanged = true;
                 logo.scaleX = var95;
@@ -196,8 +182,11 @@ class LevelCard {
             this.levelLogoBitmap.set_filter(blueFilter);
         } else {
             if (showTitle) {
+                var var39: Null<Int>;
                 var39 = 0;
+                var var121: Null<Float>;
                 var121 = 0.5;
+                var var123: Null<Float>;
                 var123 = 0.5;
                 if (var123 == null) {
                     var123 = 0.0;
@@ -208,11 +197,13 @@ class LevelCard {
                 if (var39 == null) {
                     var39 = 0;
                 }
+                var nameBg: HSprite;
                 nameBg = new HSprite(Assets.ui, "worldMapFrameRamp", var39, null);
                 var zzParent2: h2d.Object<Dynamic> = null;
                 if (zzParent2 != null) {
                     zzParent2.addChild(nameBg);
                 }
+                var nameBgPivot: SpritePivot;
                 nameBgPivot = nameBg.pivot;
                 nameBgPivot.centerFactorX = cast(var121, Float);
                 nameBgPivot.centerFactorY = cast(var123, Float);
@@ -228,25 +219,34 @@ class LevelCard {
                 nameBg.posChanged = true;
                 nameBg.y = height * 0.5;
                 levelCard.addChild(nameBg);
+                var levelName: Text;
                 levelName = Assets.makeText(Lang.t.get(this.name, null), null, null, null);
                 levelName.set_textAlign(h2d.Align.MultilineCenter);
                 levelName.maxWidthWanted = width * 0.7;
                 levelName.onResize();
+                var var160: Float;
                 var160 = Std.int(levelName.get_textWidth() * levelName.scaleX);
                 if (width * 0.9 < var160) {
+                    var levelNameScaleX: Float;
                     levelNameScaleX = levelName.scaleX;
+                    var var166: Float;
                     var166 = levelName.get_textWidth() * levelName.scaleX;
+                    var var171: Float;
                     var171 = levelNameScaleX * (width * 0.9 / Std.int(var166));
                     levelName.posChanged = true;
                     levelName.scaleX = var171;
                     levelName.posChanged = true;
                     levelName.scaleY = var171;
                 }
+                var var177: Float;
                 var177 = levelName.get_textWidth() * levelName.scaleX;
+                var var185: Float;
                 var185 = width * 0.5 - Std.int(var177) * 0.5;
                 levelName.posChanged = true;
                 levelName.x = var185;
+                var var190: Float;
                 var190 = levelName.get_textHeight() * levelName.scaleY;
+                var var198: Float;
                 var198 = height * 0.75 - Std.int(var190) * 0.5;
                 levelName.posChanged = true;
                 levelName.y = var198;

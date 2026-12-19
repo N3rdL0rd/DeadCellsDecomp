@@ -16,8 +16,6 @@ class StiltVillage extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var var190: Null<Int>;
-        var zRoom: RoomNode;
         var createNode2: RoomNode = super.createNode(null, "SVEntrance", null, "start");
         var createNode3: RoomNode = super.createNode(null, "SVMidGate", null, "mid");
         createNode3.set_parent(createNode2);
@@ -66,6 +64,7 @@ class StiltVillage extends level.LevelStruct {
         super.createExit("T_Crypt", "SVInteriorExit", null, null).set_parent(n);
         this.addBuildingContent(r, 0, n, ZDoorContentClue.CExit);
         var userStory: tool.StoryManager = this.user.story;
+        var var190: Null<Int>;
         if (userStory.counters.exists("cliffUnlocked")) {
             var190 = userStory.counters.get("cliffUnlocked");
         } else {
@@ -83,6 +82,7 @@ class StiltVillage extends level.LevelStruct {
         this.addBuildingContent(this.rng.arraySplice((cast allZDoors : Array<Dynamic>)), 0, super.createNode("Shop", null, null, null), ZDoorContentClue.CShop);
         this.addBuildingContent(this.rng.arraySplice((cast allZDoors : Array<Dynamic>)), 0, super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Heals }), ZDoorContentClue.CShop);
         for (node in super.createCursedChestNodes(0.1)) {
+            var zRoom: RoomNode;
             zRoom = this.rng.arraySplice((cast allZDoors : Array<Dynamic>));
             if (zRoom != null) {
                 this.addBuildingContent(zRoom, 1, node, ZDoorContentClue.CCursed);
@@ -121,9 +121,6 @@ class StiltVillage extends level.LevelStruct {
     }
 
     public function addBuildingContent(bn: RoomNode, combatRooms: Int, content: RoomNode, clue: ZDoorContentClue): Void {
-        var goingUp: Bool;
-        var var21: Null<Int>;
-        var nChildren2: Array<RoomNode>;
         var contents: Array<RoomNode> = [content];
         var n: RoomNode = content;
         while (n.children.length > 0) {
@@ -132,6 +129,7 @@ class StiltVillage extends level.LevelStruct {
             n = var12;
             contents.push(n);
         }
+        var goingUp: Bool;
         if (bn.group != 27) {
             var rng2: Rand = this.rng;
             var var38: Float = (rng2.seed * 16807.0) % 2147483647.0;
@@ -145,6 +143,7 @@ class StiltVillage extends level.LevelStruct {
                 goingUp = false;
             }
         }
+        var var21: Null<Int>;
         if (goingUp) {
             var21 = 34;
         } else {
@@ -162,6 +161,7 @@ class StiltVillage extends level.LevelStruct {
         if (content != null) {
             content.set_parent(n);
             while (n.children.length > 0) {
+                var nChildren2: Array<RoomNode>;
                 nChildren2 = cast n.children;
                 n = n.children[0];
             }

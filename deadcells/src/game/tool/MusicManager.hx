@@ -12,19 +12,19 @@ class MusicManager {
     }
 
     public static function isMusicFolderDlcUnlock(musicFolder: String): Bool {
-        var packDlc: String;
-        var enumFromCdbId: tool.DLCId;
-        var var14: Bool;
-        var var24: Int;
-        var var25: Int;
         for (pack in (cast (cast (Data.musicPack.all)) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }>)) {
+            var var14: Bool;
             if (pack.folderName == musicFolder) {
+                var packDlc: String;
                 packDlc = pack.dlc;
                 if (packDlc != null) {
+                    var enumFromCdbId: tool.DLCId;
                     enumFromCdbId = tool.DLC.getEnumFromCdbId(packDlc);
                     var14 = tool.DLC.installMaskCacheDirty;
                     if (var14) {
+                        var var24: Int;
                         var24 = 0;
+                        var var25: Int;
                         var25 = 1;
                         for (var20 in Type.allEnums(tool.DLCId)) {
                             if (Api.isDlcInstalled(tool.DLC.getSteamId(var20))) {

@@ -36,11 +36,6 @@ class MultiFloorElevator extends en.inter.Elevator {
     public var elevatorButtons: Array<HSprite>;
 
     public function new(lvl: pr.Level, x: Int, y: Int, w: Int, h: Int, initAtTop: Bool) {
-        var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var get2: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
-        var var34: Bool;
-        var alreadyVisitBank: Bool;
         this.elevatorButtons = ([] : Array<HSprite>);
         this.buttonsLayer = Const.DP_ROOM_FRONT;
         this.gramophoneLayer = Const.DP_ROOM_MAIN;
@@ -53,11 +48,16 @@ class MultiFloorElevator extends en.inter.Elevator {
         this.focusUp = false;
         this.focusDown = false;
         this.focused = false;
+        var var34: Bool;
+        var alreadyVisitBank: Bool;
         if (pr.Game.ME.user != null && pr.Game.ME.user.userStats != null && pr.Game.ME.user.userStats.biomes != null) {
             var var90: Array<BiomeStat> = ([] : Array<BiomeStat>);
             for (var27 in pr.Game.ME.user.userStats.biomes) {
+                var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataLevel = Data.level;
+                var byId2: haxe.ds.StringMap<Dynamic>;
                 byId2 = dataLevel.byId;
+                var get2: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
                 get2 = dataLevel.byId.get(var27.id);
                 if (get2 != null && get2.biome == "Bank") {
                     var90.push(var27);
@@ -384,112 +384,30 @@ class MultiFloorElevator extends en.inter.Elevator {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var10: Bool;
-        var var14: Float;
-        var relativeTo2: Entity;
-        var var77: Float;
-        var relativeTo3: Entity;
-        var var19: Bool;
-        var var108: Float;
-        var relativeTo4: Entity;
-        var relativeTo5: Entity;
-        var var24: Bool;
-        var var165: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
-        var var49: Bool;
-        var var227: Float;
-        var relativeTo8: Entity;
-        var var253: Float;
-        var relativeTo9: Entity;
-        var var278: Bool;
-        var var280: Float;
-        var relativeTo10: Entity;
-        var relativeTo11: Entity;
-        var var333: Bool;
-        var var335: Float;
-        var relativeTo12: Entity;
-        var relativeTo13: Entity;
-        var var13: Float;
-        var relativeTo14: Entity;
-        var var407: Float;
-        var relativeTo15: Entity;
-        var relativeTo16: Entity;
-        var var449: Float;
-        var var459: Float;
-        var var486: Float;
-        var relativeTo17: Entity;
-        var var516: Float;
-        var relativeTo18: Entity;
-        var var544: Bool;
-        var var547: Float;
-        var relativeTo19: Entity;
-        var relativeTo20: Entity;
-        var var602: Bool;
-        var var605: Float;
-        var relativeTo21: Entity;
-        var relativeTo22: Entity;
-        var var707: Float;
-        var relativeTo23: Entity;
-        var var739: Float;
-        var relativeTo24: Entity;
-        var var770: Bool;
-        var var772: Float;
-        var relativeTo25: Entity;
-        var relativeTo26: Entity;
-        var var33: Bool;
-        var var832: Float;
-        var relativeTo27: Entity;
-        var relativeTo28: Entity;
-        var var894: Float;
-        var relativeTo29: Entity;
-        var var920: Float;
-        var relativeTo30: Entity;
-        var var945: Bool;
-        var var947: Float;
-        var relativeTo31: Entity;
-        var relativeTo32: Entity;
-        var var1000: Bool;
-        var var1002: Float;
-        var relativeTo33: Entity;
-        var relativeTo34: Entity;
-        var var1060: Float;
-        var relativeTo35: Entity;
-        var var1076: Float;
-        var relativeTo36: Entity;
-        var relativeTo37: Entity;
-        var var1118: Float;
-        var var1128: Float;
-        var var1158: Float;
-        var relativeTo38: Entity;
-        var var1188: Float;
-        var relativeTo39: Entity;
-        var var1216: Bool;
-        var var1219: Float;
-        var relativeTo40: Entity;
-        var relativeTo41: Entity;
-        var var1274: Bool;
-        var var1277: Float;
-        var relativeTo42: Entity;
-        var relativeTo43: Entity;
-        var var1340: Null<Float>;
         super.onActivate(by, lp);
         var previousFloor: Int = this.currentFloor;
         var downButtonArea2: tool.Area = this.downButtonArea;
+        var var10: Bool;
+        var var49: Bool;
         if (by.life > 0 && !by.destroyed) {
             var10 = by.useRectHitbox;
             if (var10) {
                 if (downButtonArea2.isCircle) {
+                    var var14: Float;
                     if (downButtonArea2.relativeTo == null) {
                         var14 = downButtonArea2.x;
                     } else {
+                        var relativeTo2: Entity;
                         relativeTo2 = downButtonArea2.relativeTo;
                         var14 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + downButtonArea2.x * downButtonArea2.relativeTo.dir;
                     }
+                    var var19: Bool;
                     if (var14 >= (by.cx + by.xr) * 24.0 - by.radius - downButtonArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        var var77: Float;
                         if (downButtonArea2.relativeTo == null) {
                             var77 = downButtonArea2.x;
                         } else {
+                            var relativeTo3: Entity;
                             relativeTo3 = downButtonArea2.relativeTo;
                             var77 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + downButtonArea2.x * downButtonArea2.relativeTo.dir;
                         }
@@ -497,14 +415,18 @@ class MultiFloorElevator extends en.inter.Elevator {
                     } else {
                         var19 = false;
                     }
+                    var var24: Bool;
                     if (var19) {
+                        var var108: Float;
                         if (downButtonArea2.relativeTo == null) {
                             var108 = downButtonArea2.y;
                         } else {
                             if (downButtonArea2.relativeTo.affects[0].length > 0) {
+                                var relativeTo4: Entity;
                                 relativeTo4 = downButtonArea2.relativeTo;
                                 var108 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - downButtonArea2.relativeTo.hei * 0.5 + downButtonArea2.y;
                             } else {
+                                var relativeTo5: Entity;
                                 relativeTo5 = downButtonArea2.relativeTo;
                                 var108 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + downButtonArea2.y;
                             }
@@ -514,13 +436,16 @@ class MultiFloorElevator extends en.inter.Elevator {
                         var24 = false;
                     }
                     if (var24) {
+                        var var165: Float;
                         if (downButtonArea2.relativeTo == null) {
                             var165 = downButtonArea2.y;
                         } else {
                             if (downButtonArea2.relativeTo.affects[0].length > 0) {
+                                var relativeTo6: Entity;
                                 relativeTo6 = downButtonArea2.relativeTo;
                                 var165 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - downButtonArea2.relativeTo.hei * 0.5 + downButtonArea2.y;
                             } else {
+                                var relativeTo7: Entity;
                                 relativeTo7 = downButtonArea2.relativeTo;
                                 var165 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + downButtonArea2.y;
                             }
@@ -530,16 +455,21 @@ class MultiFloorElevator extends en.inter.Elevator {
                         var49 = false;
                     }
                 } else {
+                    var var227: Float;
                     if (downButtonArea2.relativeTo == null) {
                         var227 = downButtonArea2.x;
                     } else {
+                        var relativeTo8: Entity;
                         relativeTo8 = downButtonArea2.relativeTo;
                         var227 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + downButtonArea2.x * downButtonArea2.relativeTo.dir;
                     }
+                    var var278: Bool;
                     if (var227 >= (by.cx + by.xr) * 24.0 - by.radius - downButtonArea2.widPx * 0.5) {
+                        var var253: Float;
                         if (downButtonArea2.relativeTo == null) {
                             var253 = downButtonArea2.x;
                         } else {
+                            var relativeTo9: Entity;
                             relativeTo9 = downButtonArea2.relativeTo;
                             var253 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + downButtonArea2.x * downButtonArea2.relativeTo.dir;
                         }
@@ -547,14 +477,18 @@ class MultiFloorElevator extends en.inter.Elevator {
                     } else {
                         var278 = false;
                     }
+                    var var333: Bool;
                     if (var278) {
+                        var var280: Float;
                         if (downButtonArea2.relativeTo == null) {
                             var280 = downButtonArea2.y;
                         } else {
                             if (downButtonArea2.relativeTo.affects[0].length > 0) {
+                                var relativeTo10: Entity;
                                 relativeTo10 = downButtonArea2.relativeTo;
                                 var280 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - downButtonArea2.relativeTo.hei * 0.5 + downButtonArea2.y;
                             } else {
+                                var relativeTo11: Entity;
                                 relativeTo11 = downButtonArea2.relativeTo;
                                 var280 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + downButtonArea2.y;
                             }
@@ -564,13 +498,16 @@ class MultiFloorElevator extends en.inter.Elevator {
                         var333 = false;
                     }
                     if (var333) {
+                        var var335: Float;
                         if (downButtonArea2.relativeTo == null) {
                             var335 = downButtonArea2.y;
                         } else {
                             if (downButtonArea2.relativeTo.affects[0].length > 0) {
+                                var relativeTo12: Entity;
                                 relativeTo12 = downButtonArea2.relativeTo;
                                 var335 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - downButtonArea2.relativeTo.hei * 0.5 + downButtonArea2.y;
                             } else {
+                                var relativeTo13: Entity;
                                 relativeTo13 = downButtonArea2.relativeTo;
                                 var335 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + downButtonArea2.y;
                             }
@@ -583,38 +520,50 @@ class MultiFloorElevator extends en.inter.Elevator {
             } else {
                 var10 = downButtonArea2.isCircle;
                 if (var10) {
+                    var var13: Float;
                     if (downButtonArea2.relativeTo == null) {
                         var13 = downButtonArea2.x;
                     } else {
+                        var relativeTo14: Entity;
                         relativeTo14 = downButtonArea2.relativeTo;
                         var13 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + downButtonArea2.x * downButtonArea2.relativeTo.dir;
                     }
+                    var var407: Float;
                     if (downButtonArea2.relativeTo == null) {
                         var407 = downButtonArea2.y;
                     } else {
                         if (downButtonArea2.relativeTo.affects[0].length > 0) {
+                            var relativeTo15: Entity;
                             relativeTo15 = downButtonArea2.relativeTo;
                             var407 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - downButtonArea2.relativeTo.hei * 0.5 + downButtonArea2.y;
                         } else {
+                            var relativeTo16: Entity;
                             relativeTo16 = downButtonArea2.relativeTo;
                             var407 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + downButtonArea2.y;
                         }
                     }
+                    var var449: Float;
                     var449 = (by.cx + by.xr) * 24.0;
+                    var var459: Float;
                     var459 = (by.cy + by.yr) * 24.0 - by.hei * 0.5;
                     var10 = (var13 - var449) * (var13 - var449) + (var407 - var459) * (var407 - var459) <= (downButtonArea2.widPx / 24.0 * 24.0 * 0.5 + by.radius) * (downButtonArea2.widPx / 24.0 * 24.0 * 0.5 + by.radius);
                     var49 = var10;
                 } else {
+                    var var486: Float;
                     if (downButtonArea2.relativeTo == null) {
                         var486 = downButtonArea2.x;
                     } else {
+                        var relativeTo17: Entity;
                         relativeTo17 = downButtonArea2.relativeTo;
                         var486 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + downButtonArea2.x * downButtonArea2.relativeTo.dir;
                     }
+                    var var544: Bool;
                     if ((by.cx + by.xr) * 24.0 >= var486 - downButtonArea2.widPx * 0.5 - by.radius * 0.75) {
+                        var var516: Float;
                         if (downButtonArea2.relativeTo == null) {
                             var516 = downButtonArea2.x;
                         } else {
+                            var relativeTo18: Entity;
                             relativeTo18 = downButtonArea2.relativeTo;
                             var516 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + downButtonArea2.x * downButtonArea2.relativeTo.dir;
                         }
@@ -622,14 +571,18 @@ class MultiFloorElevator extends en.inter.Elevator {
                     } else {
                         var544 = false;
                     }
+                    var var602: Bool;
                     if (var544) {
+                        var var547: Float;
                         if (downButtonArea2.relativeTo == null) {
                             var547 = downButtonArea2.y;
                         } else {
                             if (downButtonArea2.relativeTo.affects[0].length > 0) {
+                                var relativeTo19: Entity;
                                 relativeTo19 = downButtonArea2.relativeTo;
                                 var547 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - downButtonArea2.relativeTo.hei * 0.5 + downButtonArea2.y;
                             } else {
+                                var relativeTo20: Entity;
                                 relativeTo20 = downButtonArea2.relativeTo;
                                 var547 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + downButtonArea2.y;
                             }
@@ -639,13 +592,16 @@ class MultiFloorElevator extends en.inter.Elevator {
                         var602 = false;
                     }
                     if (var602) {
+                        var var605: Float;
                         if (downButtonArea2.relativeTo == null) {
                             var605 = downButtonArea2.y;
                         } else {
                             if (downButtonArea2.relativeTo.affects[0].length > 0) {
+                                var relativeTo21: Entity;
                                 relativeTo21 = downButtonArea2.relativeTo;
                                 var605 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - downButtonArea2.relativeTo.hei * 0.5 + downButtonArea2.y;
                             } else {
+                                var relativeTo22: Entity;
                                 relativeTo22 = downButtonArea2.relativeTo;
                                 var605 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + downButtonArea2.y;
                             }
@@ -683,16 +639,21 @@ class MultiFloorElevator extends en.inter.Elevator {
             if (by.life > 0 && !by.destroyed) {
                 if (by.useRectHitbox) {
                     if (upButtonArea2.isCircle) {
+                        var var707: Float;
                         if (upButtonArea2.relativeTo == null) {
                             var707 = upButtonArea2.x;
                         } else {
+                            var relativeTo23: Entity;
                             relativeTo23 = upButtonArea2.relativeTo;
                             var707 = (relativeTo23.cx + relativeTo23.xr) * 24.0 + upButtonArea2.x * upButtonArea2.relativeTo.dir;
                         }
+                        var var770: Bool;
                         if (var707 >= (by.cx + by.xr) * 24.0 - by.radius - upButtonArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            var var739: Float;
                             if (upButtonArea2.relativeTo == null) {
                                 var739 = upButtonArea2.x;
                             } else {
+                                var relativeTo24: Entity;
                                 relativeTo24 = upButtonArea2.relativeTo;
                                 var739 = (relativeTo24.cx + relativeTo24.xr) * 24.0 + upButtonArea2.x * upButtonArea2.relativeTo.dir;
                             }
@@ -700,14 +661,18 @@ class MultiFloorElevator extends en.inter.Elevator {
                         } else {
                             var770 = false;
                         }
+                        var var33: Bool;
                         if (var770) {
+                            var var772: Float;
                             if (upButtonArea2.relativeTo == null) {
                                 var772 = upButtonArea2.y;
                             } else {
                                 if (upButtonArea2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo25: Entity;
                                     relativeTo25 = upButtonArea2.relativeTo;
                                     var772 = (relativeTo25.cy + relativeTo25.yr) * 24.0 - upButtonArea2.relativeTo.hei * 0.5 + upButtonArea2.y;
                                 } else {
+                                    var relativeTo26: Entity;
                                     relativeTo26 = upButtonArea2.relativeTo;
                                     var772 = (relativeTo26.cy + relativeTo26.yr) * 24.0 - relativeTo26.hei * 0.5 + upButtonArea2.y;
                                 }
@@ -717,13 +682,16 @@ class MultiFloorElevator extends en.inter.Elevator {
                             var33 = false;
                         }
                         if (var33) {
+                            var var832: Float;
                             if (upButtonArea2.relativeTo == null) {
                                 var832 = upButtonArea2.y;
                             } else {
                                 if (upButtonArea2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo27: Entity;
                                     relativeTo27 = upButtonArea2.relativeTo;
                                     var832 = (relativeTo27.cy + relativeTo27.yr) * 24.0 - upButtonArea2.relativeTo.hei * 0.5 + upButtonArea2.y;
                                 } else {
+                                    var relativeTo28: Entity;
                                     relativeTo28 = upButtonArea2.relativeTo;
                                     var832 = (relativeTo28.cy + relativeTo28.yr) * 24.0 - relativeTo28.hei * 0.5 + upButtonArea2.y;
                                 }
@@ -733,16 +701,21 @@ class MultiFloorElevator extends en.inter.Elevator {
                             var10 = false;
                         }
                     } else {
+                        var var894: Float;
                         if (upButtonArea2.relativeTo == null) {
                             var894 = upButtonArea2.x;
                         } else {
+                            var relativeTo29: Entity;
                             relativeTo29 = upButtonArea2.relativeTo;
                             var894 = (relativeTo29.cx + relativeTo29.xr) * 24.0 + upButtonArea2.x * upButtonArea2.relativeTo.dir;
                         }
+                        var var945: Bool;
                         if (var894 >= (by.cx + by.xr) * 24.0 - by.radius - upButtonArea2.widPx * 0.5) {
+                            var var920: Float;
                             if (upButtonArea2.relativeTo == null) {
                                 var920 = upButtonArea2.x;
                             } else {
+                                var relativeTo30: Entity;
                                 relativeTo30 = upButtonArea2.relativeTo;
                                 var920 = (relativeTo30.cx + relativeTo30.xr) * 24.0 + upButtonArea2.x * upButtonArea2.relativeTo.dir;
                             }
@@ -750,14 +723,18 @@ class MultiFloorElevator extends en.inter.Elevator {
                         } else {
                             var945 = false;
                         }
+                        var var1000: Bool;
                         if (var945) {
+                            var var947: Float;
                             if (upButtonArea2.relativeTo == null) {
                                 var947 = upButtonArea2.y;
                             } else {
                                 if (upButtonArea2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo31: Entity;
                                     relativeTo31 = upButtonArea2.relativeTo;
                                     var947 = (relativeTo31.cy + relativeTo31.yr) * 24.0 - upButtonArea2.relativeTo.hei * 0.5 + upButtonArea2.y;
                                 } else {
+                                    var relativeTo32: Entity;
                                     relativeTo32 = upButtonArea2.relativeTo;
                                     var947 = (relativeTo32.cy + relativeTo32.yr) * 24.0 - relativeTo32.hei * 0.5 + upButtonArea2.y;
                                 }
@@ -767,13 +744,16 @@ class MultiFloorElevator extends en.inter.Elevator {
                             var1000 = false;
                         }
                         if (var1000) {
+                            var var1002: Float;
                             if (upButtonArea2.relativeTo == null) {
                                 var1002 = upButtonArea2.y;
                             } else {
                                 if (upButtonArea2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo33: Entity;
                                     relativeTo33 = upButtonArea2.relativeTo;
                                     var1002 = (relativeTo33.cy + relativeTo33.yr) * 24.0 - upButtonArea2.relativeTo.hei * 0.5 + upButtonArea2.y;
                                 } else {
+                                    var relativeTo34: Entity;
                                     relativeTo34 = upButtonArea2.relativeTo;
                                     var1002 = (relativeTo34.cy + relativeTo34.yr) * 24.0 - relativeTo34.hei * 0.5 + upButtonArea2.y;
                                 }
@@ -785,37 +765,49 @@ class MultiFloorElevator extends en.inter.Elevator {
                     }
                 } else {
                     if (upButtonArea2.isCircle) {
+                        var var1060: Float;
                         if (upButtonArea2.relativeTo == null) {
                             var1060 = upButtonArea2.x;
                         } else {
+                            var relativeTo35: Entity;
                             relativeTo35 = upButtonArea2.relativeTo;
                             var1060 = (relativeTo35.cx + relativeTo35.xr) * 24.0 + upButtonArea2.x * upButtonArea2.relativeTo.dir;
                         }
+                        var var1076: Float;
                         if (upButtonArea2.relativeTo == null) {
                             var1076 = upButtonArea2.y;
                         } else {
                             if (upButtonArea2.relativeTo.affects[0].length > 0) {
+                                var relativeTo36: Entity;
                                 relativeTo36 = upButtonArea2.relativeTo;
                                 var1076 = (relativeTo36.cy + relativeTo36.yr) * 24.0 - upButtonArea2.relativeTo.hei * 0.5 + upButtonArea2.y;
                             } else {
+                                var relativeTo37: Entity;
                                 relativeTo37 = upButtonArea2.relativeTo;
                                 var1076 = (relativeTo37.cy + relativeTo37.yr) * 24.0 - relativeTo37.hei * 0.5 + upButtonArea2.y;
                             }
                         }
+                        var var1118: Float;
                         var1118 = (by.cx + by.xr) * 24.0;
+                        var var1128: Float;
                         var1128 = (by.cy + by.yr) * 24.0 - by.hei * 0.5;
                         var10 = (var1060 - var1118) * (var1060 - var1118) + (var1076 - var1128) * (var1076 - var1128) <= (upButtonArea2.widPx / 24.0 * 24.0 * 0.5 + by.radius) * (upButtonArea2.widPx / 24.0 * 24.0 * 0.5 + by.radius);
                     } else {
+                        var var1158: Float;
                         if (upButtonArea2.relativeTo == null) {
                             var1158 = upButtonArea2.x;
                         } else {
+                            var relativeTo38: Entity;
                             relativeTo38 = upButtonArea2.relativeTo;
                             var1158 = (relativeTo38.cx + relativeTo38.xr) * 24.0 + upButtonArea2.x * upButtonArea2.relativeTo.dir;
                         }
+                        var var1216: Bool;
                         if ((by.cx + by.xr) * 24.0 >= var1158 - upButtonArea2.widPx * 0.5 - by.radius * 0.75) {
+                            var var1188: Float;
                             if (upButtonArea2.relativeTo == null) {
                                 var1188 = upButtonArea2.x;
                             } else {
+                                var relativeTo39: Entity;
                                 relativeTo39 = upButtonArea2.relativeTo;
                                 var1188 = (relativeTo39.cx + relativeTo39.xr) * 24.0 + upButtonArea2.x * upButtonArea2.relativeTo.dir;
                             }
@@ -823,14 +815,18 @@ class MultiFloorElevator extends en.inter.Elevator {
                         } else {
                             var1216 = false;
                         }
+                        var var1274: Bool;
                         if (var1216) {
+                            var var1219: Float;
                             if (upButtonArea2.relativeTo == null) {
                                 var1219 = upButtonArea2.y;
                             } else {
                                 if (upButtonArea2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo40: Entity;
                                     relativeTo40 = upButtonArea2.relativeTo;
                                     var1219 = (relativeTo40.cy + relativeTo40.yr) * 24.0 - upButtonArea2.relativeTo.hei * 0.5 + upButtonArea2.y;
                                 } else {
+                                    var relativeTo41: Entity;
                                     relativeTo41 = upButtonArea2.relativeTo;
                                     var1219 = (relativeTo41.cy + relativeTo41.yr) * 24.0 - relativeTo41.hei * 0.5 + upButtonArea2.y;
                                 }
@@ -840,13 +836,16 @@ class MultiFloorElevator extends en.inter.Elevator {
                             var1274 = false;
                         }
                         if (var1274) {
+                            var var1277: Float;
                             if (upButtonArea2.relativeTo == null) {
                                 var1277 = upButtonArea2.y;
                             } else {
                                 if (upButtonArea2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo42: Entity;
                                     relativeTo42 = upButtonArea2.relativeTo;
                                     var1277 = (relativeTo42.cy + relativeTo42.yr) * 24.0 - upButtonArea2.relativeTo.hei * 0.5 + upButtonArea2.y;
                                 } else {
+                                    var relativeTo43: Entity;
                                     relativeTo43 = upButtonArea2.relativeTo;
                                     var1277 = (relativeTo43.cy + relativeTo43.yr) * 24.0 - relativeTo43.hei * 0.5 + upButtonArea2.y;
                                 }
@@ -863,6 +862,7 @@ class MultiFloorElevator extends en.inter.Elevator {
             if (!var10) {
                 return;
             }
+            var var1340: Null<Float>;
             if (this.currentFloor + 1 < this.elevatorDoors.length) {
                 var1340 = 0.7;
                 if (var1340 == null) {
@@ -919,8 +919,6 @@ class MultiFloorElevator extends en.inter.Elevator {
     }
 
     public override function onDistantTrigger(trigger: en.Interactive, by: Entity): Void {
-        var var53: Int;
-        var playEventOn2: Event;
         super.onDistantTrigger(trigger, by);
         var floorId: Int = 0;
         while (floorId < this.elevatorDoors.length) {
@@ -932,6 +930,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         var callSameLevel: Bool = trigger.cy == this.elevatorDoors[this.currentFloor].cy;
         if (callSameLevel && (this.cy + this.yr) * 24.0 == this.ty) {
             var currentDoor: en.inter.door.ElevatorDoor = this.elevatorDoors[this.currentFloor];
+            var var53: Int;
             if (currentDoor == null) {
                 var53 = this.dir;
             } else {
@@ -944,6 +943,7 @@ class MultiFloorElevator extends en.inter.Elevator {
             this.moveDir = ((this.cy + this.yr) * 24.0 < this.ty ? 1 : -1);
             if ((this.cy + this.yr) * 24.0 != this.ty) {
                 this._level.lAudio.playEventAt(this.sfxElevatorStart, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+                var playEventOn2: Event;
                 playEventOn2 = this._level.lAudio.playEventOn(this.sfxElevatorLoop, this, null, null, null);
                 playEventOn2.fadeInTime = 1.5;
                 playEventOn2.holdWhile(this.isMoving, true, 0.0, null);
@@ -963,10 +963,10 @@ class MultiFloorElevator extends en.inter.Elevator {
     }
 
     public override function onArrival(aDir: Int): Void {
-        var var26: Int;
         super.onArrival(aDir);
         this.acceleration = 0.013;
         var currentDoor: en.inter.door.ElevatorDoor = this.elevatorDoors[this.currentFloor];
+        var var26: Int;
         if (currentDoor == null) {
             var26 = this.dir;
         } else {
@@ -990,11 +990,11 @@ class MultiFloorElevator extends en.inter.Elevator {
     }
 
     public function isInElevator(e: Entity): Bool {
-        var cx: Int;
-        var var20: Int;
         var var13: Int = this.cWid + 1;
         for (d in 0...var13) {
+            var cx: Int;
             cx = this.cx - Std.int(this.cWid * 0.5) + d;
+            var var20: Int;
             var20 = this.cy + 1;
             for (y in this.cy - 6...var20) {
                 if (e.cx == cx && e.cy == y) {
@@ -1073,105 +1073,10 @@ class MultiFloorElevator extends en.inter.Elevator {
     }
 
     public override function fixedUpdate(): Void {
-        var doorOpenReducer: Int;
-        var var135: Float;
-        var var138: Float;
-        var var159: Float;
-        var var163: Float;
-        var hero: en.Hero;
-        var downButtonArea2: tool.Area;
-        var var198: Float;
-        var relativeTo2: Entity;
-        var var229: Float;
-        var relativeTo3: Entity;
-        var var47: Bool;
-        var var261: Float;
-        var relativeTo4: Entity;
-        var relativeTo5: Entity;
-        var var48: Bool;
-        var var321: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
-        var var383: Float;
-        var relativeTo8: Entity;
-        var var409: Float;
-        var relativeTo9: Entity;
-        var var434: Bool;
-        var var436: Float;
-        var relativeTo10: Entity;
-        var relativeTo11: Entity;
-        var var489: Bool;
-        var var491: Float;
-        var relativeTo12: Entity;
-        var relativeTo13: Entity;
-        var var548: Float;
-        var relativeTo14: Entity;
-        var var564: Float;
-        var relativeTo15: Entity;
-        var relativeTo16: Entity;
-        var var606: Float;
-        var var616: Float;
-        var var645: Float;
-        var relativeTo17: Entity;
-        var var675: Float;
-        var relativeTo18: Entity;
-        var var703: Bool;
-        var var706: Float;
-        var relativeTo19: Entity;
-        var relativeTo20: Entity;
-        var var761: Bool;
-        var var764: Float;
-        var relativeTo21: Entity;
-        var relativeTo22: Entity;
-        var e: LightTip;
-        var upButtonArea2: tool.Area;
-        var var834: Float;
-        var relativeTo23: Entity;
-        var var866: Float;
-        var relativeTo24: Entity;
-        var var58: Bool;
-        var var898: Float;
-        var relativeTo25: Entity;
-        var relativeTo26: Entity;
-        var var59: Bool;
-        var var958: Float;
-        var relativeTo27: Entity;
-        var relativeTo28: Entity;
-        var var832: Bool;
-        var var1020: Float;
-        var relativeTo29: Entity;
-        var var1046: Float;
-        var relativeTo30: Entity;
-        var var1071: Bool;
-        var var1073: Float;
-        var relativeTo31: Entity;
-        var relativeTo32: Entity;
-        var var1126: Bool;
-        var var1128: Float;
-        var relativeTo33: Entity;
-        var relativeTo34: Entity;
-        var var1185: Float;
-        var relativeTo35: Entity;
-        var var1201: Float;
-        var relativeTo36: Entity;
-        var relativeTo37: Entity;
-        var var1243: Float;
-        var var1253: Float;
-        var var1282: Float;
-        var relativeTo38: Entity;
-        var var1312: Float;
-        var relativeTo39: Entity;
-        var var1340: Bool;
-        var var1343: Float;
-        var relativeTo40: Entity;
-        var relativeTo41: Entity;
-        var var1398: Bool;
-        var var1401: Float;
-        var relativeTo42: Entity;
-        var relativeTo43: Entity;
         super.fixedUpdate();
         var cx2: Float = this.cx;
         var cy2: Float = this.cy;
+        var hero: en.Hero;
         var heroCx: Float = this._level.game.hero.cx;
         var heroCy: Float = this._level.game.hero.cy;
         var dist: Float = Math.sqrt((cx2 - heroCx) * (cx2 - heroCx) + (cy2 - heroCy) * (cy2 - heroCy));
@@ -1188,18 +1093,21 @@ class MultiFloorElevator extends en.inter.Elevator {
             var a: Float = Math.log(11.0) / (maxDist - minDist);
             var b: Float = Math.log(1.1) - maxDist * a;
             var expRatio: Float = Math.exp(-a * dist + b) - 0.1;
+            var doorOpenReducer: Int;
             if ((this.cy + this.yr) * 24.0 == this.ty && !this.isInElevator(this._level.game.hero) && this.elevatorDoors.length > 0) {
                 doorOpenReducer = (this.elevatorDoors[this.currentFloor]._closed ? 3 : 1);
             } else {
                 doorOpenReducer = 1;
             }
             var options3: Options = Main.ME.options;
+            var var135: Float;
             if (options3.mute) {
                 var135 = 0.0;
             } else {
                 var135 = options3.musicVolume;
             }
             var var137: Audio = Audio.ME;
+            var var138: Float;
             if (expRatio < 0.0) {
                 var138 = 0.0;
             } else {
@@ -1213,12 +1121,14 @@ class MultiFloorElevator extends en.inter.Elevator {
             var var141: Audio = Audio.ME;
             var var156: Float = (1.0 - dist / ((this.cy + this.yr) * 24.0 != this.ty && !this.isInElevator(this._level.game.hero) ? 25 : 17)) / doorOpenReducer;
             var options2: Options = Main.ME.options;
+            var var159: Float;
             if (options2.mute) {
                 var159 = 0.0;
             } else {
                 var159 = options2.musicVolume;
             }
             var var161: Float = var159 / doorOpenReducer;
+            var var163: Float;
             if (var156 < 0.0) {
                 var163 = 0.0;
             } else {
@@ -1247,20 +1157,26 @@ class MultiFloorElevator extends en.inter.Elevator {
                 this.focusUp = false;
             } else {
                 hero = this._level.game.hero;
+                var downButtonArea2: tool.Area;
                 downButtonArea2 = this.downButtonArea;
                 if (hero.life > 0 && !hero.destroyed) {
                     if (hero.useRectHitbox) {
                         if (downButtonArea2.isCircle) {
+                            var var198: Float;
                             if (downButtonArea2.relativeTo == null) {
                                 var198 = downButtonArea2.x;
                             } else {
+                                var relativeTo2: Entity;
                                 relativeTo2 = downButtonArea2.relativeTo;
                                 var198 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + downButtonArea2.x * downButtonArea2.relativeTo.dir;
                             }
+                            var var47: Bool;
                             if (var198 >= (hero.cx + hero.xr) * 24.0 - hero.radius - downButtonArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                var var229: Float;
                                 if (downButtonArea2.relativeTo == null) {
                                     var229 = downButtonArea2.x;
                                 } else {
+                                    var relativeTo3: Entity;
                                     relativeTo3 = downButtonArea2.relativeTo;
                                     var229 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + downButtonArea2.x * downButtonArea2.relativeTo.dir;
                                 }
@@ -1268,14 +1184,18 @@ class MultiFloorElevator extends en.inter.Elevator {
                             } else {
                                 var47 = false;
                             }
+                            var var48: Bool;
                             if (var47) {
+                                var var261: Float;
                                 if (downButtonArea2.relativeTo == null) {
                                     var261 = downButtonArea2.y;
                                 } else {
                                     if (downButtonArea2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo4: Entity;
                                         relativeTo4 = downButtonArea2.relativeTo;
                                         var261 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - downButtonArea2.relativeTo.hei * 0.5 + downButtonArea2.y;
                                     } else {
+                                        var relativeTo5: Entity;
                                         relativeTo5 = downButtonArea2.relativeTo;
                                         var261 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + downButtonArea2.y;
                                     }
@@ -1285,13 +1205,16 @@ class MultiFloorElevator extends en.inter.Elevator {
                                 var48 = false;
                             }
                             if (var48) {
+                                var var321: Float;
                                 if (downButtonArea2.relativeTo == null) {
                                     var321 = downButtonArea2.y;
                                 } else {
                                     if (downButtonArea2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo6: Entity;
                                         relativeTo6 = downButtonArea2.relativeTo;
                                         var321 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - downButtonArea2.relativeTo.hei * 0.5 + downButtonArea2.y;
                                     } else {
+                                        var relativeTo7: Entity;
                                         relativeTo7 = downButtonArea2.relativeTo;
                                         var321 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + downButtonArea2.y;
                                     }
@@ -1301,16 +1224,21 @@ class MultiFloorElevator extends en.inter.Elevator {
                                 var14 = false;
                             }
                         } else {
+                            var var383: Float;
                             if (downButtonArea2.relativeTo == null) {
                                 var383 = downButtonArea2.x;
                             } else {
+                                var relativeTo8: Entity;
                                 relativeTo8 = downButtonArea2.relativeTo;
                                 var383 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + downButtonArea2.x * downButtonArea2.relativeTo.dir;
                             }
+                            var var434: Bool;
                             if (var383 >= (hero.cx + hero.xr) * 24.0 - hero.radius - downButtonArea2.widPx * 0.5) {
+                                var var409: Float;
                                 if (downButtonArea2.relativeTo == null) {
                                     var409 = downButtonArea2.x;
                                 } else {
+                                    var relativeTo9: Entity;
                                     relativeTo9 = downButtonArea2.relativeTo;
                                     var409 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + downButtonArea2.x * downButtonArea2.relativeTo.dir;
                                 }
@@ -1318,14 +1246,18 @@ class MultiFloorElevator extends en.inter.Elevator {
                             } else {
                                 var434 = false;
                             }
+                            var var489: Bool;
                             if (var434) {
+                                var var436: Float;
                                 if (downButtonArea2.relativeTo == null) {
                                     var436 = downButtonArea2.y;
                                 } else {
                                     if (downButtonArea2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo10: Entity;
                                         relativeTo10 = downButtonArea2.relativeTo;
                                         var436 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - downButtonArea2.relativeTo.hei * 0.5 + downButtonArea2.y;
                                     } else {
+                                        var relativeTo11: Entity;
                                         relativeTo11 = downButtonArea2.relativeTo;
                                         var436 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + downButtonArea2.y;
                                     }
@@ -1335,13 +1267,16 @@ class MultiFloorElevator extends en.inter.Elevator {
                                 var489 = false;
                             }
                             if (var489) {
+                                var var491: Float;
                                 if (downButtonArea2.relativeTo == null) {
                                     var491 = downButtonArea2.y;
                                 } else {
                                     if (downButtonArea2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo12: Entity;
                                         relativeTo12 = downButtonArea2.relativeTo;
                                         var491 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - downButtonArea2.relativeTo.hei * 0.5 + downButtonArea2.y;
                                     } else {
+                                        var relativeTo13: Entity;
                                         relativeTo13 = downButtonArea2.relativeTo;
                                         var491 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + downButtonArea2.y;
                                     }
@@ -1353,37 +1288,49 @@ class MultiFloorElevator extends en.inter.Elevator {
                         }
                     } else {
                         if (downButtonArea2.isCircle) {
+                            var var548: Float;
                             if (downButtonArea2.relativeTo == null) {
                                 var548 = downButtonArea2.x;
                             } else {
+                                var relativeTo14: Entity;
                                 relativeTo14 = downButtonArea2.relativeTo;
                                 var548 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + downButtonArea2.x * downButtonArea2.relativeTo.dir;
                             }
+                            var var564: Float;
                             if (downButtonArea2.relativeTo == null) {
                                 var564 = downButtonArea2.y;
                             } else {
                                 if (downButtonArea2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo15: Entity;
                                     relativeTo15 = downButtonArea2.relativeTo;
                                     var564 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - downButtonArea2.relativeTo.hei * 0.5 + downButtonArea2.y;
                                 } else {
+                                    var relativeTo16: Entity;
                                     relativeTo16 = downButtonArea2.relativeTo;
                                     var564 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + downButtonArea2.y;
                                 }
                             }
+                            var var606: Float;
                             var606 = (hero.cx + hero.xr) * 24.0;
+                            var var616: Float;
                             var616 = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5;
                             var14 = (var548 - var606) * (var548 - var606) + (var564 - var616) * (var564 - var616) <= (downButtonArea2.widPx / 24.0 * 24.0 * 0.5 + hero.radius) * (downButtonArea2.widPx / 24.0 * 24.0 * 0.5 + hero.radius);
                         } else {
+                            var var645: Float;
                             if (downButtonArea2.relativeTo == null) {
                                 var645 = downButtonArea2.x;
                             } else {
+                                var relativeTo17: Entity;
                                 relativeTo17 = downButtonArea2.relativeTo;
                                 var645 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + downButtonArea2.x * downButtonArea2.relativeTo.dir;
                             }
+                            var var703: Bool;
                             if ((hero.cx + hero.xr) * 24.0 >= var645 - downButtonArea2.widPx * 0.5 - hero.radius * 0.75) {
+                                var var675: Float;
                                 if (downButtonArea2.relativeTo == null) {
                                     var675 = downButtonArea2.x;
                                 } else {
+                                    var relativeTo18: Entity;
                                     relativeTo18 = downButtonArea2.relativeTo;
                                     var675 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + downButtonArea2.x * downButtonArea2.relativeTo.dir;
                                 }
@@ -1391,14 +1338,18 @@ class MultiFloorElevator extends en.inter.Elevator {
                             } else {
                                 var703 = false;
                             }
+                            var var761: Bool;
                             if (var703) {
+                                var var706: Float;
                                 if (downButtonArea2.relativeTo == null) {
                                     var706 = downButtonArea2.y;
                                 } else {
                                     if (downButtonArea2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo19: Entity;
                                         relativeTo19 = downButtonArea2.relativeTo;
                                         var706 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - downButtonArea2.relativeTo.hei * 0.5 + downButtonArea2.y;
                                     } else {
+                                        var relativeTo20: Entity;
                                         relativeTo20 = downButtonArea2.relativeTo;
                                         var706 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + downButtonArea2.y;
                                     }
@@ -1408,13 +1359,16 @@ class MultiFloorElevator extends en.inter.Elevator {
                                 var761 = false;
                             }
                             if (var761) {
+                                var var764: Float;
                                 if (downButtonArea2.relativeTo == null) {
                                     var764 = downButtonArea2.y;
                                 } else {
                                     if (downButtonArea2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo21: Entity;
                                         relativeTo21 = downButtonArea2.relativeTo;
                                         var764 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - downButtonArea2.relativeTo.hei * 0.5 + downButtonArea2.y;
                                     } else {
+                                        var relativeTo22: Entity;
                                         relativeTo22 = downButtonArea2.relativeTo;
                                         var764 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + downButtonArea2.y;
                                     }
@@ -1428,6 +1382,7 @@ class MultiFloorElevator extends en.inter.Elevator {
                 } else {
                     var14 = false;
                 }
+                var e: LightTip;
                 if (var14) {
                     if (!this.focusDown && this.currentFloor > 0) {
                         e = super.createLightTip(null);
@@ -1437,20 +1392,27 @@ class MultiFloorElevator extends en.inter.Elevator {
                     this.focusDown = true;
                     this.focusUp = false;
                 } else {
+                    var upButtonArea2: tool.Area;
                     upButtonArea2 = this.upButtonArea;
+                    var var832: Bool;
                     if (hero.life > 0 && !hero.destroyed) {
                         if (hero.useRectHitbox) {
                             if (upButtonArea2.isCircle) {
+                                var var834: Float;
                                 if (upButtonArea2.relativeTo == null) {
                                     var834 = upButtonArea2.x;
                                 } else {
+                                    var relativeTo23: Entity;
                                     relativeTo23 = upButtonArea2.relativeTo;
                                     var834 = (relativeTo23.cx + relativeTo23.xr) * 24.0 + upButtonArea2.x * upButtonArea2.relativeTo.dir;
                                 }
+                                var var58: Bool;
                                 if (var834 >= (hero.cx + hero.xr) * 24.0 - hero.radius - upButtonArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                    var var866: Float;
                                     if (upButtonArea2.relativeTo == null) {
                                         var866 = upButtonArea2.x;
                                     } else {
+                                        var relativeTo24: Entity;
                                         relativeTo24 = upButtonArea2.relativeTo;
                                         var866 = (relativeTo24.cx + relativeTo24.xr) * 24.0 + upButtonArea2.x * upButtonArea2.relativeTo.dir;
                                     }
@@ -1458,14 +1420,18 @@ class MultiFloorElevator extends en.inter.Elevator {
                                 } else {
                                     var58 = false;
                                 }
+                                var var59: Bool;
                                 if (var58) {
+                                    var var898: Float;
                                     if (upButtonArea2.relativeTo == null) {
                                         var898 = upButtonArea2.y;
                                     } else {
                                         if (upButtonArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo25: Entity;
                                             relativeTo25 = upButtonArea2.relativeTo;
                                             var898 = (relativeTo25.cy + relativeTo25.yr) * 24.0 - upButtonArea2.relativeTo.hei * 0.5 + upButtonArea2.y;
                                         } else {
+                                            var relativeTo26: Entity;
                                             relativeTo26 = upButtonArea2.relativeTo;
                                             var898 = (relativeTo26.cy + relativeTo26.yr) * 24.0 - relativeTo26.hei * 0.5 + upButtonArea2.y;
                                         }
@@ -1475,13 +1441,16 @@ class MultiFloorElevator extends en.inter.Elevator {
                                     var59 = false;
                                 }
                                 if (var59) {
+                                    var var958: Float;
                                     if (upButtonArea2.relativeTo == null) {
                                         var958 = upButtonArea2.y;
                                     } else {
                                         if (upButtonArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo27: Entity;
                                             relativeTo27 = upButtonArea2.relativeTo;
                                             var958 = (relativeTo27.cy + relativeTo27.yr) * 24.0 - upButtonArea2.relativeTo.hei * 0.5 + upButtonArea2.y;
                                         } else {
+                                            var relativeTo28: Entity;
                                             relativeTo28 = upButtonArea2.relativeTo;
                                             var958 = (relativeTo28.cy + relativeTo28.yr) * 24.0 - relativeTo28.hei * 0.5 + upButtonArea2.y;
                                         }
@@ -1491,16 +1460,21 @@ class MultiFloorElevator extends en.inter.Elevator {
                                     var832 = false;
                                 }
                             } else {
+                                var var1020: Float;
                                 if (upButtonArea2.relativeTo == null) {
                                     var1020 = upButtonArea2.x;
                                 } else {
+                                    var relativeTo29: Entity;
                                     relativeTo29 = upButtonArea2.relativeTo;
                                     var1020 = (relativeTo29.cx + relativeTo29.xr) * 24.0 + upButtonArea2.x * upButtonArea2.relativeTo.dir;
                                 }
+                                var var1071: Bool;
                                 if (var1020 >= (hero.cx + hero.xr) * 24.0 - hero.radius - upButtonArea2.widPx * 0.5) {
+                                    var var1046: Float;
                                     if (upButtonArea2.relativeTo == null) {
                                         var1046 = upButtonArea2.x;
                                     } else {
+                                        var relativeTo30: Entity;
                                         relativeTo30 = upButtonArea2.relativeTo;
                                         var1046 = (relativeTo30.cx + relativeTo30.xr) * 24.0 + upButtonArea2.x * upButtonArea2.relativeTo.dir;
                                     }
@@ -1508,14 +1482,18 @@ class MultiFloorElevator extends en.inter.Elevator {
                                 } else {
                                     var1071 = false;
                                 }
+                                var var1126: Bool;
                                 if (var1071) {
+                                    var var1073: Float;
                                     if (upButtonArea2.relativeTo == null) {
                                         var1073 = upButtonArea2.y;
                                     } else {
                                         if (upButtonArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo31: Entity;
                                             relativeTo31 = upButtonArea2.relativeTo;
                                             var1073 = (relativeTo31.cy + relativeTo31.yr) * 24.0 - upButtonArea2.relativeTo.hei * 0.5 + upButtonArea2.y;
                                         } else {
+                                            var relativeTo32: Entity;
                                             relativeTo32 = upButtonArea2.relativeTo;
                                             var1073 = (relativeTo32.cy + relativeTo32.yr) * 24.0 - relativeTo32.hei * 0.5 + upButtonArea2.y;
                                         }
@@ -1525,13 +1503,16 @@ class MultiFloorElevator extends en.inter.Elevator {
                                     var1126 = false;
                                 }
                                 if (var1126) {
+                                    var var1128: Float;
                                     if (upButtonArea2.relativeTo == null) {
                                         var1128 = upButtonArea2.y;
                                     } else {
                                         if (upButtonArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo33: Entity;
                                             relativeTo33 = upButtonArea2.relativeTo;
                                             var1128 = (relativeTo33.cy + relativeTo33.yr) * 24.0 - upButtonArea2.relativeTo.hei * 0.5 + upButtonArea2.y;
                                         } else {
+                                            var relativeTo34: Entity;
                                             relativeTo34 = upButtonArea2.relativeTo;
                                             var1128 = (relativeTo34.cy + relativeTo34.yr) * 24.0 - relativeTo34.hei * 0.5 + upButtonArea2.y;
                                         }
@@ -1543,37 +1524,49 @@ class MultiFloorElevator extends en.inter.Elevator {
                             }
                         } else {
                             if (upButtonArea2.isCircle) {
+                                var var1185: Float;
                                 if (upButtonArea2.relativeTo == null) {
                                     var1185 = upButtonArea2.x;
                                 } else {
+                                    var relativeTo35: Entity;
                                     relativeTo35 = upButtonArea2.relativeTo;
                                     var1185 = (relativeTo35.cx + relativeTo35.xr) * 24.0 + upButtonArea2.x * upButtonArea2.relativeTo.dir;
                                 }
+                                var var1201: Float;
                                 if (upButtonArea2.relativeTo == null) {
                                     var1201 = upButtonArea2.y;
                                 } else {
                                     if (upButtonArea2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo36: Entity;
                                         relativeTo36 = upButtonArea2.relativeTo;
                                         var1201 = (relativeTo36.cy + relativeTo36.yr) * 24.0 - upButtonArea2.relativeTo.hei * 0.5 + upButtonArea2.y;
                                     } else {
+                                        var relativeTo37: Entity;
                                         relativeTo37 = upButtonArea2.relativeTo;
                                         var1201 = (relativeTo37.cy + relativeTo37.yr) * 24.0 - relativeTo37.hei * 0.5 + upButtonArea2.y;
                                     }
                                 }
+                                var var1243: Float;
                                 var1243 = (hero.cx + hero.xr) * 24.0;
+                                var var1253: Float;
                                 var1253 = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5;
                                 var832 = (var1185 - var1243) * (var1185 - var1243) + (var1201 - var1253) * (var1201 - var1253) <= (upButtonArea2.widPx / 24.0 * 24.0 * 0.5 + hero.radius) * (upButtonArea2.widPx / 24.0 * 24.0 * 0.5 + hero.radius);
                             } else {
+                                var var1282: Float;
                                 if (upButtonArea2.relativeTo == null) {
                                     var1282 = upButtonArea2.x;
                                 } else {
+                                    var relativeTo38: Entity;
                                     relativeTo38 = upButtonArea2.relativeTo;
                                     var1282 = (relativeTo38.cx + relativeTo38.xr) * 24.0 + upButtonArea2.x * upButtonArea2.relativeTo.dir;
                                 }
+                                var var1340: Bool;
                                 if ((hero.cx + hero.xr) * 24.0 >= var1282 - upButtonArea2.widPx * 0.5 - hero.radius * 0.75) {
+                                    var var1312: Float;
                                     if (upButtonArea2.relativeTo == null) {
                                         var1312 = upButtonArea2.x;
                                     } else {
+                                        var relativeTo39: Entity;
                                         relativeTo39 = upButtonArea2.relativeTo;
                                         var1312 = (relativeTo39.cx + relativeTo39.xr) * 24.0 + upButtonArea2.x * upButtonArea2.relativeTo.dir;
                                     }
@@ -1581,14 +1574,18 @@ class MultiFloorElevator extends en.inter.Elevator {
                                 } else {
                                     var1340 = false;
                                 }
+                                var var1398: Bool;
                                 if (var1340) {
+                                    var var1343: Float;
                                     if (upButtonArea2.relativeTo == null) {
                                         var1343 = upButtonArea2.y;
                                     } else {
                                         if (upButtonArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo40: Entity;
                                             relativeTo40 = upButtonArea2.relativeTo;
                                             var1343 = (relativeTo40.cy + relativeTo40.yr) * 24.0 - upButtonArea2.relativeTo.hei * 0.5 + upButtonArea2.y;
                                         } else {
+                                            var relativeTo41: Entity;
                                             relativeTo41 = upButtonArea2.relativeTo;
                                             var1343 = (relativeTo41.cy + relativeTo41.yr) * 24.0 - relativeTo41.hei * 0.5 + upButtonArea2.y;
                                         }
@@ -1598,13 +1595,16 @@ class MultiFloorElevator extends en.inter.Elevator {
                                     var1398 = false;
                                 }
                                 if (var1398) {
+                                    var var1401: Float;
                                     if (upButtonArea2.relativeTo == null) {
                                         var1401 = upButtonArea2.y;
                                     } else {
                                         if (upButtonArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo42: Entity;
                                             relativeTo42 = upButtonArea2.relativeTo;
                                             var1401 = (relativeTo42.cy + relativeTo42.yr) * 24.0 - upButtonArea2.relativeTo.hei * 0.5 + upButtonArea2.y;
                                         } else {
+                                            var relativeTo43: Entity;
                                             relativeTo43 = upButtonArea2.relativeTo;
                                             var1401 = (relativeTo43.cy + relativeTo43.yr) * 24.0 - relativeTo43.hei * 0.5 + upButtonArea2.y;
                                         }
@@ -1647,31 +1647,23 @@ class MultiFloorElevator extends en.inter.Elevator {
     }
 
     public function initDoors(): Void {
-        var var35: Int;
-        var var14: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var44: Int;
-        var var49: Int;
-        var var51: LevelMap;
-        var cx3: Int;
-        var cy3: Int;
-        var var63: Int;
-        var var23: ((Dynamic, Dynamic) -> Int);
-        var dLight: tool.EntityLight;
-        var var79: Int;
         var var3: Array<en.inter.door.ElevatorDoor> = ([] : Array<en.inter.door.ElevatorDoor>);
         for (var13 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 12534) : Array<en.inter.door.ElevatorDoor>)) {
+            var var35: Int;
             if (var13._level == null) {
                 var35 = -1;
             } else {
+                var var14: LevelMap;
                 if (var13._level == null) {
                     var14 = null;
                 } else {
                     var14 = var13._level.map;
                 }
+                var cx2: Int;
                 cx2 = var13.cx;
+                var cy2: Int;
                 cy2 = var13.cy;
+                var var44: Int;
                 if (cx2 >= 0 && cx2 < var14.wid && cy2 >= 0 && cy2 < var14.hei) {
                     var44 = var14.cellToRoom[cx2 + cy2 * var14.wid];
                 } else {
@@ -1679,16 +1671,21 @@ class MultiFloorElevator extends en.inter.Elevator {
                 }
                 var35 = var44;
             }
+            var var49: Int;
             if (this._level == null) {
                 var49 = -1;
             } else {
+                var var51: LevelMap;
                 if (this._level == null) {
                     var51 = null;
                 } else {
                     var51 = this._level.map;
                 }
+                var cx3: Int;
                 cx3 = this.cx;
+                var cy3: Int;
                 cy3 = this.cy;
+                var var63: Int;
                 if (cx3 >= 0 && cx3 < var51.wid && cy3 >= 0 && cy3 < var51.hei) {
                     var63 = var51.cellToRoom[cx3 + cy3 * var51.wid];
                 } else {
@@ -1702,6 +1699,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         }
         this.elevatorDoors = var3;
         var elevatorDoors2: Array<en.inter.door.ElevatorDoor> = cast this.elevatorDoors;
+        var var23: ((Dynamic, Dynamic) -> Int);
         if (((a, b) -> b.cy - a.cy) == null) {
             var23 = null;
         } else {
@@ -1710,7 +1708,9 @@ class MultiFloorElevator extends en.inter.Elevator {
         elevatorDoors2.sort(var23);
         if (this.elevatorDoors != null && this.elevatorDoors.length != 0) {
             for (d in this.elevatorDoors) {
+                var dLight: tool.EntityLight;
                 dLight = d.light;
+                var var79: Int;
                 if (d == null) {
                     var79 = this.dir;
                 } else {

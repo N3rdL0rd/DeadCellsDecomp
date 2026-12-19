@@ -26,8 +26,8 @@ class BrBlueprint extends en.loot.Blueprint {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var7: User;
         super.onActivate(by, lp);
+        var var7: User;
         if (this._level == null) {
             var7 = null;
         } else {

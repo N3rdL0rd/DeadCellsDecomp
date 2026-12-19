@@ -60,13 +60,13 @@ class SpacerLine extends WindowElement {
     }
 
     public override function beforeReflow(): Void {
-        var var22: h2d.col.IPoint;
         super.beforeReflow();
         this.contentWrapper.set_minHeight(Std.int(this.uHei * super.get_pixelScale()));
         var line2: HSprite = this.line;
         var win2: Window = this.win;
         var var35: Int = Std.int(win2.uMaxWid * win2.get_pixelScale());
         var line3: HSprite = this.line;
+        var var22: h2d.col.IPoint;
         if (!line3.destroyed && line3.lib != null && line3.groupName != null && line3.frameData != null) {
             var frameData2: FrameData = line3.frameData;
             line3.rawTile.setPosition(frameData2.x, frameData2.y);

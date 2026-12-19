@@ -721,33 +721,32 @@ class Console extends h2d.Console {
     }
 
     public static function __anon_36588(n: Int, t: Float): Void {
-        var s: Float;
-        var name: String;
-        var var16: pr.Game;
-        var hero2: en.Hero;
-        var heroCd: tool.Cooldown;
-        var var30: Int;
-        var var32: pr.Game;
-        var hero3: en.Hero;
-        var heroCd2: tool.Cooldown;
-        var baseFps2: Float;
-        var var39: Float;
-        var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         for (i in 0...n) {
+            var s: Float;
             s = t + i * 0.1;
+            var name: String;
             name = "testCooldown" + i;
+            var var16: pr.Game;
             var16 = pr.Game.ME;
+            var hero2: en.Hero;
             hero2 = var16.hero;
+            var heroCd: tool.Cooldown;
             heroCd = var16.hero.cd;
+            var var30: Int;
             var30 = -1639972864 | (i & 2097151);
+            var var32: pr.Game;
             var32 = pr.Game.ME;
+            var hero3: en.Hero;
             hero3 = var32.hero;
+            var heroCd2: tool.Cooldown;
             heroCd2 = var32.hero.cd;
+            var baseFps2: Float;
             baseFps2 = heroCd2.baseFps;
+            var var39: Float;
             var39 = Math.ffloor(s * heroCd2.baseFps * 1000.0) / 1000.0;
+            var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
             fastCheck2 = heroCd.fastCheck;
+            var get2: tool.Cooldown.CdInst;
             get2 = heroCd.fastCheck.get(var30);
             if (get2 != null && var39 < get2.frames && false) {
                 continue;
@@ -762,6 +761,7 @@ class Console extends h2d.Console {
                 if (get2 != null) {
                     get2.frames = var39;
                 } else {
+                    var cdInst: tool.Cooldown.CdInst;
                     cdInst = new tool.Cooldown.CdInst(var30, var39);
                     heroCd.fastCheck.set(var30, cdInst);
                     heroCd.cdList.push(cdInst);
@@ -771,10 +771,10 @@ class Console extends h2d.Console {
     }
 
     public static function __anon_36589(n: String, s: Null<Float>, dur: Null<Int>): Void {
-        var speed: Null<Float>;
         if (pr.Game.ME == null) {
             return;
         }
+        var speed: Null<Float>;
         if (s == null) {
             speed = 1.0;
         } else {

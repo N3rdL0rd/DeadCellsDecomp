@@ -35,14 +35,13 @@ class HomingSoul extends en.Bullet {
     }
 
     public override function fixedUpdate(): Void {
-        var targetAng: Float;
-        var var13: Float;
         super.fixedUpdate();
         if (this.disabled || this.target == null || this.target.life <= 0) {
             return;
         }
         var curAng: Float = Math.atan2(this.dy + this.bdy, this.dx + this.bdx);
         var target2: Entity = this.target;
+        var targetAng: Float;
         if (target2 == null) {
             targetAng = 0.0;
         } else {
@@ -51,6 +50,7 @@ class HomingSoul extends en.Bullet {
         var diffAng: Float = this.normalizeAngle(targetAng - curAng);
         var var57: Float = -2.0 * Math.PI / 3.0;
         var var62: Float = 2.0 * Math.PI / 3.0;
+        var var13: Float;
         if (diffAng < var57) {
             var13 = var57;
         } else {

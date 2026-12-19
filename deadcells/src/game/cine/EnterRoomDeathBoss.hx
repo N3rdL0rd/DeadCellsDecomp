@@ -21,14 +21,6 @@ import ui.Text;
 
 class EnterRoomDeathBoss extends GameCinematic {
     public function new(hero: en.Hero) {
-        var var141: Int;
-        var var155: Int;
-        var var65: Room;
-        var var66: LevelMap;
-        var var174: Room;
-        var var176: LevelMap;
-        var var183: Room;
-        var var185: LevelMap;
         super();
         var game: pr.Game = pr.Game.ME;
         var boss: en.mob.boss.death.Death = (cast hero._level.boss : en.mob.boss.death.Death);
@@ -96,6 +88,7 @@ class EnterRoomDeathBoss extends GameCinematic {
             var name: String = langT.get(boss._infos.name, null);
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
+            var var141: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var141 = Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -104,6 +97,7 @@ class EnterRoomDeathBoss extends GameCinematic {
             var var149: Int = Std.int(var141 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
             nameBossTxt.posChanged = true;
             nameBossTxt.x = var149;
+            var var155: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var155 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -113,9 +107,11 @@ class EnterRoomDeathBoss extends GameCinematic {
             nameBossTxt.y = var155 * 0.18;
             nameBossTxt.alpha = 0.0;
             nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
+            var var65: Room;
             if (hero._level == null) {
                 var65 = null;
             } else {
+                var var66: LevelMap;
                 if (hero._level == null) {
                     var66 = null;
                 } else {
@@ -124,9 +120,11 @@ class EnterRoomDeathBoss extends GameCinematic {
                 var65 = var66.getRoomAt(hero.cx, hero.cy);
             }
             var m: Marker = var65.getMarker("BossSpot", null, false);
+            var var174: Room;
             if (hero._level == null) {
                 var174 = null;
             } else {
+                var var176: LevelMap;
                 if (hero._level == null) {
                     var176 = null;
                 } else {
@@ -135,9 +133,11 @@ class EnterRoomDeathBoss extends GameCinematic {
                 var174 = var176.getRoomAt(hero.cx, hero.cy);
             }
             var moveDestX: Int = var174.x + m.cx;
+            var var183: Room;
             if (hero._level == null) {
                 var183 = null;
             } else {
+                var var185: LevelMap;
                 if (hero._level == null) {
                     var185 = null;
                 } else {

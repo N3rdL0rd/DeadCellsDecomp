@@ -147,12 +147,6 @@ class LevelDisp extends Process {
     }
 
     public function loadRenderConf(forceBiome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<Dynamic>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<Dynamic>; @:optional var lightColors: Array<Dynamic>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; }): Void {
-        var var139: Null<Int>;
-        var smokeShader2: Foggy;
-        var var55: Float;
-        var var59: Float;
-        var var65: Float;
-        var var70: Float;
         var dat: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<Dynamic>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<Dynamic>; @:optional var lightColors: Array<Dynamic>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; } = (forceBiome != null ? forceBiome : this.lmap.biome);
         var ambientScale: Float = 1.0;
         if (dat.ambientScale != null) {
@@ -181,6 +175,7 @@ class LevelDisp extends Process {
         scrollerShadowColor.y = (var116 >> 8 & 255) / 255.0;
         scrollerShadowColor.z = (var116 & 255) / 255.0;
         scrollerShadowColor.w = (var116 >>> 24) / 255.0;
+        var var139: Null<Int>;
         if (dat.cloud == null) {
             var139 = 16777215;
         } else {
@@ -221,6 +216,7 @@ class LevelDisp extends Process {
         if (dat.smokeShader != null) {
             var sdat: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; } = dat.smokeShader;
             if (sdat.mode != null) {
+                var smokeShader2: Foggy;
                 smokeShader2 = this.smokeShader;
                 smokeShader2.constModified = true;
                 smokeShader2.mode__ = cast(sdat.mode, Int);
@@ -249,6 +245,7 @@ class LevelDisp extends Process {
         var var261: Float = smokeColor3.x * 0.33;
         var var264: Float = smokeColor3.y * 0.33;
         var var267: Float = smokeColor3.z * 0.33;
+        var var55: Float;
         if (w2 < 0.0) {
             var55 = 0.0;
         } else {
@@ -259,6 +256,7 @@ class LevelDisp extends Process {
             }
         }
         var var274: Int = Std.int(var55 * 255.0 + 0.499) << 24;
+        var var59: Float;
         if (var261 < 0.0) {
             var59 = 0.0;
         } else {
@@ -269,6 +267,7 @@ class LevelDisp extends Process {
             }
         }
         var var279: Int = var274 | Std.int(var59 * 255.0 + 0.499) << 16;
+        var var65: Float;
         if (var264 < 0.0) {
             var65 = 0.0;
         } else {
@@ -279,6 +278,7 @@ class LevelDisp extends Process {
             }
         }
         var var285: Int = var279 | Std.int(var65 * 255.0 + 0.499) << 8;
+        var var70: Float;
         if (var267 < 0.0) {
             var70 = 0.0;
         } else {
@@ -401,7 +401,6 @@ class LevelDisp extends Process {
     }
 
     public function clear(): Void {
-        var e: h2d.Object<Dynamic>;
         this.rendered = false;
         this.groupBackWalls.clear();
         this.groupBackWallProps.clear();
@@ -417,6 +416,7 @@ class LevelDisp extends Process {
         this.level.scroller.lightVisibility.clear();
         var sbAddPropsChildren: Array<h2d.Object<Dynamic>> = cast this.sbAddProps.children;
         var length2: Int = sbAddPropsChildren.length;
+        var e: h2d.Object<Dynamic>;
         for (var12 in 0...length2) {
             e = sbAddPropsChildren[var12];
             if (e != null && e.parent != null) {
@@ -449,8 +449,6 @@ class LevelDisp extends Process {
     }
 
     public function render(): Void {
-        var var27: Bool;
-        var var71: Int;
         if (this.rendered) {
             throw "Render called twice without a clear()";
         }
@@ -461,6 +459,7 @@ class LevelDisp extends Process {
         this.lmap.initDecoFlags();
         var var7: Null<Int> = 0;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lmap.infos.flagsProps;
+        var var27: Bool;
         if (var7 != null) {
             var27 = infosFlagsProps.genFlags & 1 << cast(var7, Int) != 0;
         } else {
@@ -507,6 +506,7 @@ class LevelDisp extends Process {
             if (z.gFlags & 64 == 0 && z.gFlags & 256 == 0) {
                 this.addJunk(z);
             }
+            var var71: Int;
             var71 = i;
             i++;
             if (var71 % 20 == 0) {
@@ -625,14 +625,6 @@ class LevelDisp extends Process {
     }
 
     public function generateParallax(inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }): Parallax {
-        var var27: h2d.Bitmap;
-        var bitmap: h2d.Bitmap;
-        var pVwid: Float;
-        var pBounds: h2d.col.Bounds;
-        var pVhei: Float;
-        var pBounds2: h2d.col.Bounds;
-        var var102: Null<Float>;
-        var var114: Null<Float>;
         var var37: h2d.BlendMode = cast null;
         var bounds: h2d.col.Bounds = this.getParallaxBounds(inf);
         var p: Parallax = this.createBoundedParallax(this.getDepthFromInfos(inf), bounds, inf.scrollX, inf.scrollY);
@@ -642,6 +634,8 @@ class LevelDisp extends Process {
         p.posChanged = true;
         p.y = (positionBounds.yMax - positionBounds.yMin) * inf.position.levelY + cast(inf.position.offsetY, Int);
         var tile: h2d.Tile = this.level.slib.getTileRandom(inf.tileName, inf.pivotX, inf.pivotY, this.rng.random, null);
+        var var27: h2d.Bitmap;
+        var bitmap: h2d.Bitmap;
         if (inf.scatter) {
             var scatterer: Scatterer = new Scatterer(p);
             var27 = new h2d.Bitmap(tile, scatterer);
@@ -653,17 +647,22 @@ class LevelDisp extends Process {
         }
         if (inf.scaling.type != 0) {
             if (inf.scaling.type == 1) {
+                var pVwid: Float;
                 pVwid = p.vwid;
+                var pBounds: h2d.col.Bounds;
                 pBounds = p.bounds;
                 var27.posChanged = true;
                 var27.scaleX = ((pBounds.xMax - pBounds.xMin - pVwid) * p.scrollX + pVwid) / tile.width;
+                var pVhei: Float;
                 pVhei = p.vhei;
+                var pBounds2: h2d.col.Bounds;
                 pBounds2 = p.bounds;
                 var27.posChanged = true;
                 var27.scaleY = ((pBounds2.yMax - pBounds2.yMin - pVhei) * p.scrollY + pVhei) / tile.height;
             }
             var27.posChanged = true;
             var scaleX2: Float = var27.scaleX;
+            var var102: Null<Float>;
             if (cast(inf.scaling.scaleX, Float) > 0.0) {
                 var102 = inf.scaling.scaleX;
             } else {
@@ -672,6 +671,7 @@ class LevelDisp extends Process {
             var27.scaleX = scaleX2 * cast(var102, Float);
             var27.posChanged = true;
             var scaleY2: Float = var27.scaleY;
+            var var114: Null<Float>;
             if (cast(inf.scaling.scaleY, Float) > 0.0) {
                 var114 = inf.scaling.scaleY;
             } else {
@@ -904,7 +904,6 @@ class LevelDisp extends Process {
     }
 
     public function renderParallax(infos: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, parallaxName: String): Void {
-        var var16: LibGroup;
         var inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; } = infos;
         if (infos == null && parallaxName != null) {
             for (p in this.parallaxInfo) {
@@ -919,6 +918,7 @@ class LevelDisp extends Process {
         }
         var levelSlib: SpriteLib = this.level.slib;
         var infTileName: String = inf.tileName;
+        var var16: LibGroup;
         if (infTileName == null) {
             var16 = levelSlib.currentGroup;
         } else {
@@ -941,12 +941,6 @@ class LevelDisp extends Process {
         var var15: Float;
         var var16: Float;
         var fromX: Null<Float>;
-        var toX: Null<Float>;
-        var density: Null<Float>;
-        var var52: Float;
-        var fillMinSpaceX: Int;
-        var fillMaxSpaceX: Int;
-        var fillScrollX: Null<Float>;
         if (inf.fill.fromX != null) {
             var pBounds: h2d.col.Bounds = p.bounds;
             var boundsXMin: Float = p.bounds.xMin;
@@ -960,6 +954,7 @@ class LevelDisp extends Process {
         } else {
             fromX = null;
         }
+        var toX: Null<Float>;
         if (inf.fill.toX != null) {
             var pBounds2: h2d.col.Bounds = p.bounds;
             var boundsXMin2: Float = p.bounds.xMin;
@@ -976,6 +971,7 @@ class LevelDisp extends Process {
         if (inf.fill.hfill == 1) {
             var fillDensityX: Float = cast(inf.fill.densityX, Float);
             var15 = 0.0;
+            var density: Null<Float>;
             if (var15 < fillDensityX) {
                 density = inf.fill.densityX;
             } else {
@@ -992,9 +988,13 @@ class LevelDisp extends Process {
         } else {
             if (inf.fill.hfill == 2) {
                 var16 = cast(inf.fill.offsetY, Float);
+                var var52: Float;
                 var52 = y + var16;
+                var fillMinSpaceX: Int;
                 fillMinSpaceX = cast(inf.fill.minSpaceX, Int);
+                var fillMaxSpaceX: Int;
                 fillMaxSpaceX = cast(inf.fill.maxSpaceX, Int);
+                var fillScrollX: Null<Float>;
                 fillScrollX = inf.fill.scrollX;
                 if (fillScrollX != null) {
                     var16 = cast(fillScrollX, Float);
@@ -1007,13 +1007,13 @@ class LevelDisp extends Process {
 
     public function parallaxVFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void)): Void {
         var fromY: Null<Float>;
-        var toY: Null<Float>;
         if (inf.fill.fromY != null) {
             var pBounds: h2d.col.Bounds = p.bounds;
             fromY = p.bounds.yMin + (pBounds.yMax - pBounds.yMin) * cast(inf.fill.fromY, Float);
         } else {
             fromY = null;
         }
+        var toY: Null<Float>;
         if (inf.fill.toY != null) {
             var pBounds2: h2d.col.Bounds = p.bounds;
             toY = p.bounds.yMin + (pBounds2.yMax - pBounds2.yMin) * cast(inf.fill.toY, Float);
@@ -1068,75 +1068,16 @@ class LevelDisp extends Process {
     }
 
     public function renderFrontCorners(): Void {
-        var var42: Int;
-        var lmap7: LevelMap;
-        var var10: Bool;
-        var lmap2: LevelMap;
-        var var72: Bool;
-        var lmap3: LevelMap;
-        var var18: Bool;
-        var lmap8: LevelMap;
-        var var102: Int;
-        var var21: Bool;
-        var lmap9: LevelMap;
-        var var111: Int;
-        var var145: Bool;
-        var var23: Bool;
-        var var163: Bool;
-        var var27: CornerType;
-        var type: CornerType;
-        var lmap10: LevelMap;
-        var var184: Bool;
-        var lmap4: LevelMap;
-        var var203: Bool;
-        var lmap11: LevelMap;
-        var var216: Int;
-        var var29: Bool;
-        var lmap12: LevelMap;
-        var var225: Int;
-        var var260: Bool;
-        var var30: Bool;
-        var var278: Bool;
-        var lmap13: LevelMap;
-        var var299: Bool;
-        var lmap5: LevelMap;
-        var var318: Bool;
-        var lmap14: LevelMap;
-        var var331: Int;
-        var var34: Bool;
-        var lmap15: LevelMap;
-        var var357: Bool;
-        var lmap6: LevelMap;
-        var var35: Bool;
-        var lmap16: LevelMap;
-        var var388: Int;
-        var var36: Bool;
-        var dx: Int;
-        var dy: Int;
-        var stonePF: Bool;
-        var wid: Int;
-        var valid: Bool;
-        var tx: Int;
-        var lmap17: LevelMap;
-        var lmap18: LevelMap;
-        var var441: Bool;
-        var lmap19: LevelMap;
-        var var443: Int;
-        var var495: Bool;
-        var var497: Bool;
-        var lmap20: LevelMap;
-        var var510: Int;
-        var lmap21: LevelMap;
-        var var531: Int;
         var hei: Int;
-        var ty: Int;
-        var lmap22: LevelMap;
-        var lmap23: LevelMap;
         var var40: Int = this.lmap.hei - 1;
         for (cy in 1...var40) {
+            var var42: Int;
+            var wid: Int;
             var42 = this.lmap.wid - 1;
             for (cx in 1...var42) {
+                var lmap7: LevelMap;
                 lmap7 = this.lmap;
+                var var10: Bool;
                 if (cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei) {
                     var10 = lmap7.collisions[cx + cy * lmap7.wid] & 225 == 1;
                 } else {
@@ -1145,13 +1086,17 @@ class LevelDisp extends Process {
                 if (var10) {
                     continue;
                 }
+                var lmap2: LevelMap;
                 lmap2 = this.lmap;
+                var var72: Bool;
                 if (cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
                     var72 = lmap2.collisions[cx - 1 + cy * lmap2.wid] & 225 == 1;
                 } else {
                     var72 = true;
                 }
+                var var18: Bool;
                 if (var72) {
+                    var lmap3: LevelMap;
                     lmap3 = this.lmap;
                     if (cx >= 0 && cx < lmap3.wid && cy - 1 >= 0 && cy - 1 < lmap3.hei) {
                         var18 = lmap3.collisions[cx + (cy - 1) * lmap3.wid] & 225 == 1;
@@ -1161,8 +1106,11 @@ class LevelDisp extends Process {
                 } else {
                     var18 = false;
                 }
+                var var21: Bool;
                 if (var18) {
+                    var lmap8: LevelMap;
                     lmap8 = this.lmap;
+                    var var102: Int;
                     if (cx >= 0 && cx < lmap8.wid && cy - 1 >= 0 && cy - 1 < lmap8.hei) {
                         var102 = lmap8.decoGrid[cx + (cy - 1) * lmap8.wid];
                     } else {
@@ -1172,11 +1120,16 @@ class LevelDisp extends Process {
                 } else {
                     var21 = false;
                 }
+                var var163: Bool;
                 if (var21) {
+                    var lmap9: LevelMap;
                     lmap9 = this.lmap;
+                    var var111: Int;
                     var111 = cy - 1;
+                    var var23: Bool;
                     if (cx >= 0 && cx < lmap9.wid && cy - 1 >= 0 && cy - 1 < lmap9.hei) {
                         if (lmap9.collisions[cx + var111 * lmap9.wid] & 8 != 0) {
+                            var var145: Bool;
                             if (cx >= 0 && cx < lmap9.wid && var111 + 1 >= 0 && var111 + 1 < lmap9.hei) {
                                 var145 = lmap9.collisions[cx + (var111 + 1) * lmap9.wid] & 1 != 0;
                             } else {
@@ -1201,17 +1154,23 @@ class LevelDisp extends Process {
                 } else {
                     var163 = false;
                 }
+                var var27: CornerType;
+                var type: CornerType;
                 if (var163) {
                     var27 = CornerType.TopLeft;
                     type = var27;
                 } else {
+                    var lmap10: LevelMap;
                     lmap10 = this.lmap;
+                    var var184: Bool;
                     if (cx + 1 >= 0 && cx + 1 < lmap10.wid && cy >= 0 && cy < lmap10.hei) {
                         var184 = lmap10.collisions[cx + 1 + cy * lmap10.wid] & 225 == 1;
                     } else {
                         var184 = true;
                     }
+                    var var203: Bool;
                     if (var184) {
+                        var lmap4: LevelMap;
                         lmap4 = this.lmap;
                         if (cx >= 0 && cx < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei) {
                             var203 = lmap4.collisions[cx + (cy - 1) * lmap4.wid] & 225 == 1;
@@ -1221,8 +1180,11 @@ class LevelDisp extends Process {
                     } else {
                         var203 = false;
                     }
+                    var var29: Bool;
                     if (var203) {
+                        var lmap11: LevelMap;
                         lmap11 = this.lmap;
+                        var var216: Int;
                         if (cx >= 0 && cx < lmap11.wid && cy - 1 >= 0 && cy - 1 < lmap11.hei) {
                             var216 = lmap11.decoGrid[cx + (cy - 1) * lmap11.wid];
                         } else {
@@ -1232,11 +1194,16 @@ class LevelDisp extends Process {
                     } else {
                         var29 = false;
                     }
+                    var var278: Bool;
                     if (var29) {
+                        var lmap12: LevelMap;
                         lmap12 = this.lmap;
+                        var var225: Int;
                         var225 = cy - 1;
+                        var var30: Bool;
                         if (cx >= 0 && cx < lmap12.wid && cy - 1 >= 0 && cy - 1 < lmap12.hei) {
                             if (lmap12.collisions[cx + var225 * lmap12.wid] & 8 != 0) {
+                                var var260: Bool;
                                 if (cx >= 0 && cx < lmap12.wid && var225 + 1 >= 0 && var225 + 1 < lmap12.hei) {
                                     var260 = lmap12.collisions[cx + (var225 + 1) * lmap12.wid] & 1 != 0;
                                 } else {
@@ -1261,13 +1228,17 @@ class LevelDisp extends Process {
                         var27 = CornerType.TopRight;
                         type = var27;
                     } else {
+                        var lmap13: LevelMap;
                         lmap13 = this.lmap;
+                        var var299: Bool;
                         if (cx - 1 >= 0 && cx - 1 < lmap13.wid && cy >= 0 && cy < lmap13.hei) {
                             var299 = lmap13.collisions[cx - 1 + cy * lmap13.wid] & 225 == 1;
                         } else {
                             var299 = true;
                         }
+                        var var318: Bool;
                         if (var299) {
+                            var lmap5: LevelMap;
                             lmap5 = this.lmap;
                             if (cx >= 0 && cx < lmap5.wid && cy + 1 >= 0 && cy + 1 < lmap5.hei) {
                                 var318 = lmap5.collisions[cx + (cy + 1) * lmap5.wid] & 225 == 1;
@@ -1277,8 +1248,11 @@ class LevelDisp extends Process {
                         } else {
                             var318 = false;
                         }
+                        var var34: Bool;
                         if (var318) {
+                            var lmap14: LevelMap;
                             lmap14 = this.lmap;
+                            var var331: Int;
                             if (cx >= 0 && cx < lmap14.wid && cy + 1 >= 0 && cy + 1 < lmap14.hei) {
                                 var331 = lmap14.decoGrid[cx + (cy + 1) * lmap14.wid];
                             } else {
@@ -1292,20 +1266,27 @@ class LevelDisp extends Process {
                             var27 = CornerType.BotLeft;
                             type = var27;
                         } else {
+                            var lmap15: LevelMap;
                             lmap15 = this.lmap;
+                            var var357: Bool;
                             if (cx + 1 >= 0 && cx + 1 < lmap15.wid && cy >= 0 && cy < lmap15.hei) {
                                 var357 = lmap15.collisions[cx + 1 + cy * lmap15.wid] & 225 == 1;
                             } else {
                                 var357 = true;
                             }
+                            var var35: Bool;
                             if (var357) {
+                                var lmap6: LevelMap;
                                 lmap6 = this.lmap;
                                 var35 = cx < 0 || cx >= lmap6.wid || cy + 1 < 0 || cy + 1 >= lmap6.hei || lmap6.collisions[cx + (cy + 1) * lmap6.wid] & 225 == 1;
                             } else {
                                 var35 = false;
                             }
+                            var var36: Bool;
                             if (var35) {
+                                var lmap16: LevelMap;
                                 lmap16 = this.lmap;
+                                var var388: Int;
                                 if (cx >= 0 && cx < lmap16.wid && cy + 1 >= 0 && cy + 1 < lmap16.hei) {
                                     var388 = lmap16.decoGrid[cx + (cy + 1) * lmap16.wid];
                                 } else {
@@ -1323,7 +1304,9 @@ class LevelDisp extends Process {
                         }
                     }
                 }
+                var dx: Int;
                 dx = 0;
+                var dy: Int;
                 dy = 0;
                 switch (var27) {
                     case TopLeft:
@@ -1339,25 +1322,35 @@ class LevelDisp extends Process {
                         dx = 1;
                         dy = -1;
                 }
+                var stonePF: Bool;
                 stonePF = false;
                 wid = 0;
+                var valid: Bool;
                 valid = true;
                 while (valid) {
                     if (wid >= 8) {
                         break;
                     }
                     wid++;
+                    var tx: Int;
                     tx = cx + wid * dx;
+                    var lmap17: LevelMap;
                     lmap17 = this.lmap;
+                    var var441: Bool;
                     if (!(tx < 0 || tx >= lmap17.wid || cy < 0 || cy >= lmap17.hei || lmap17.collisions[tx + cy * lmap17.wid] & 225 == 1)) {
+                        var lmap18: LevelMap;
                         lmap18 = this.lmap;
                         var441 = tx < 0 || tx >= lmap18.wid || cy - dy < 0 || cy - dy >= lmap18.hei || lmap18.collisions[tx + (cy - dy) * lmap18.wid] & 225 == 1;
                     } else {
                         var441 = false;
                     }
+                    var var497: Bool;
                     if (var441) {
+                        var lmap19: LevelMap;
                         lmap19 = this.lmap;
+                        var var443: Int;
                         var443 = cy - dy;
+                        var var495: Bool;
                         if (tx >= 0 && tx < lmap19.wid && cy - dy >= 0 && cy - dy < lmap19.hei) {
                             if (lmap19.collisions[tx + var443 * lmap19.wid] & 8 != 0) {
                                 if (tx < 0 || tx >= lmap19.wid || var443 + 1 < 0 || var443 + 1 >= lmap19.hei || lmap19.collisions[tx + (var443 + 1) * lmap19.wid] & 1 != 0) {
@@ -1376,7 +1369,9 @@ class LevelDisp extends Process {
                         var497 = false;
                     }
                     if (var497) {
+                        var lmap20: LevelMap;
                         lmap20 = this.lmap;
+                        var var510: Int;
                         if (tx >= 0 && tx < lmap20.wid && cy - dy >= 0 && cy - dy < lmap20.hei) {
                             var510 = lmap20.decoGrid[tx + (cy - dy) * lmap20.wid];
                         } else {
@@ -1387,7 +1382,9 @@ class LevelDisp extends Process {
                         valid = false;
                     }
                     if (!stonePF) {
+                        var lmap21: LevelMap;
                         lmap21 = this.lmap;
+                        var var531: Int;
                         if (tx >= 0 && tx < lmap21.wid && cy - 1 >= 0 && cy - 1 < lmap21.hei) {
                             var531 = lmap21.decoGrid[tx + (cy - 1) * lmap21.wid];
                         } else {
@@ -1405,9 +1402,12 @@ class LevelDisp extends Process {
                         break;
                     }
                     hei++;
+                    var ty: Int;
                     ty = cy + hei * dy;
+                    var lmap22: LevelMap;
                     lmap22 = this.lmap;
                     if (!(cx < 0 || cx >= lmap22.wid || ty < 0 || ty >= lmap22.hei || lmap22.collisions[cx + ty * lmap22.wid] & 225 == 1)) {
+                        var lmap23: LevelMap;
                         lmap23 = this.lmap;
                         valid = cx - dx < 0 || cx - dx >= lmap23.wid || ty < 0 || ty >= lmap23.hei || lmap23.collisions[cx - dx + ty * lmap23.wid] & 225 == 1;
                     } else {
@@ -1451,17 +1451,11 @@ class LevelDisp extends Process {
 
     public function decorateRoom(r: Room): Void {
         var m: Marker;
-        var var37: Int;
-        var var7: Int;
-        var var46: Int;
-        var var17: Int;
-        var mHeight: Int;
-        var var57: Int;
-        var var97: Int;
-        var rY: Int;
         var m: Marker = null;
+        var var7: Int;
         for (m_it in r.getMarkersOfType("DisableDecorator")) {
             m = m_it;
+            var var37: Int;
             var37 = r.x + m.cx;
             var7 = r.y;
             this.disableDecoratorAt(var37, r.y + m.cy, m.width, m.height, m.customId != null && m.customId.indexOf("noStamp", null) > -1);
@@ -1469,18 +1463,22 @@ class LevelDisp extends Process {
         var m: Marker = null;
         for (m_it in r.getMarkersOfType("Examinable")) {
             m = m_it;
+            var var46: Int;
             var46 = r.x + m.cx;
             var7 = r.y;
             var7 = r.y + m.cy;
             var7 -= 2;
+            var var17: Int;
             var17 = m.width;
             var17 = m.width + 6;
+            var mHeight: Int;
             mHeight = m.height;
             this.disableDecoratorAt(var46 - 3, var7, var17, m.height + 4);
         }
         var m: Marker = null;
         for (m_it in r.getMarkersOfType("BreakableGround")) {
             m = m_it;
+            var var57: Int;
             var57 = r.x + m.cx;
             var7 = r.y;
             this.disableDecoratorAt(var57, r.y + m.cy, m.width, m.height);
@@ -1496,7 +1494,9 @@ class LevelDisp extends Process {
         var m: Marker = null;
         for (m_it in r.getMarkersOfType("ZDoor")) {
             m = m_it;
+            var var97: Int;
             var97 = r.x + m.cx;
+            var rY: Int;
             rY = r.y;
             this.disableDecoratorAt(var97, r.y + m.cy, m.width, m.height);
         }
@@ -1516,14 +1516,14 @@ class LevelDisp extends Process {
     }
 
     public override function postUpdate(): Void {
-        var al: AnimatedLight;
-        var q1: Float;
-        var q2: Float;
         super.postUpdate();
         var animatedLightsLength: Int = this.animatedLights.length;
         for (i in 0...animatedLightsLength) {
+            var al: AnimatedLight;
             al = this.animatedLights[i];
+            var q1: Float;
             q1 = (Math.cos(this.ftime * 0.05 + i) + 1.0) * 0.5;
+            var q2: Float;
             q2 = Math.random();
             al.light.shader.intensity__ = al.intensity + q1 * 0.1 + q2 * 0.06 + 0.16;
         }
@@ -1538,21 +1538,21 @@ class LevelDisp extends Process {
     }
 
     public function updateLoreDecos(): Void {
-        var decoSprite: HSprite;
-        var levelViewport: Viewport;
-        var bounds: h2d.col.Bounds;
-        var var16: Bool;
-        var xMin2: Float;
-        var yMin2: Float;
         for (deco in this.customDecos) {
             if (deco.sprite != null) {
+                var decoSprite: HSprite;
                 decoSprite = deco.sprite;
+                var levelViewport: Viewport;
                 levelViewport = this.level.viewport;
+                var bounds: h2d.col.Bounds;
                 bounds = deco.sprite.getBounds(deco.sprite.parent, this.cullingBounds);
+                var var16: Bool;
                 if (bounds == null) {
                     var16 = false;
                 } else {
+                    var xMin2: Float;
                     xMin2 = bounds.xMin;
+                    var yMin2: Float;
                     yMin2 = bounds.yMin;
                     var16 = !(levelViewport.x + (levelViewport.wid >> 1) + (cast 100) < xMin2) && !(xMin2 + (bounds.xMax - bounds.xMin) < levelViewport.x - (levelViewport.wid >> 1) - (cast 100)) && !(levelViewport.y + (levelViewport.hei >> 1) + (cast 100) < yMin2) && !(yMin2 + (bounds.yMax - bounds.yMin) < levelViewport.y - (levelViewport.hei >> 1) - (cast 100));
                 }
@@ -1668,15 +1668,6 @@ class LevelDisp extends Process {
     }
 
     public function addPixelTile(group: StaticGeometryGroup, t: h2d.Tile, pixelPosX: Float, pixelPosY: Float, setFlags: Null<Int>, abortFlags: Null<Int>, requiredFlags: Null<Int>, onBounds: ((Int, Int, Int, Int, Float, Float, Float, Float) -> Void), offset: String = "", overBgFilter: Null<Bool> = false): h2d.Tile {
-        var lmap2: LevelMap;
-        var var75: Int;
-        var lmap3: LevelMap;
-        var var95: Int;
-        var lmap4: LevelMap;
-        var decoGrid2: Array<Int>;
-        var wid3: Int;
-        var var111: Int;
-        var wid2: Int;
         if (setFlags != null || abortFlags != null || requiredFlags != null || onBounds != null) {
             var pxmin: Float = pixelPosX + t.dx;
             var pymin: Float = pixelPosY + t.dy;
@@ -1701,7 +1692,9 @@ class LevelDisp extends Process {
             if (abortFlags != null) {
                 for (cy in ymin...ymax) {
                     for (cx in xmin...xmax) {
+                        var lmap2: LevelMap;
                         lmap2 = this.lmap;
+                        var var75: Int;
                         if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
                             var75 = lmap2.decoGrid[cx + cy * lmap2.wid];
                         } else {
@@ -1716,7 +1709,9 @@ class LevelDisp extends Process {
             if (requiredFlags != null) {
                 for (cy in ymin...ymax) {
                     for (cx in xmin...xmax) {
+                        var lmap3: LevelMap;
                         lmap3 = this.lmap;
+                        var var95: Int;
                         if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
                             var95 = lmap3.decoGrid[cx + cy * lmap3.wid];
                         } else {
@@ -1734,10 +1729,15 @@ class LevelDisp extends Process {
             if (setFlags != null) {
                 for (cy in ymin...ymax) {
                     for (cx in xmin...xmax) {
+                        var lmap4: LevelMap;
                         lmap4 = this.lmap;
+                        var decoGrid2: Array<Int>;
                         decoGrid2 = lmap4.decoGrid;
+                        var wid3: Int;
                         wid3 = lmap4.wid;
+                        var var111: Int;
                         var111 = cx + cy * lmap4.wid;
+                        var wid2: Int;
                         wid2 = lmap4.wid;
                         decoGrid2[var111] = lmap4.decoGrid[cx + cy * lmap4.wid] | cast(setFlags, Int);
                     }
@@ -1881,11 +1881,9 @@ class LevelDisp extends Process {
     }
 
     public function hfill(group: StaticGeometryGroup, deck: RandDeck, cx: Int, cy: Int, cwid: Int, density: Float = 1.0): Void {
-        var t: h2d.Tile;
-        var var19: h2d.Tile;
-        var lt: { var t: h2d.Tile; var w: Int; };
         var targetWid: Int = cwid * 24;
         var curWid: Int = 0;
+        var t: h2d.Tile;
         var tiles: Array<{ var t: h2d.Tile; var w: Int; }> = ([] : Array<{ var t: h2d.Tile; var w: Int; }>);
         while (true) {
             t = deck.peek();
@@ -1896,12 +1894,14 @@ class LevelDisp extends Process {
             var rng2: Rand = this.rng;
             var var35: Float = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var35;
+            var var19: h2d.Tile;
             if (density >= ((Std.int(var35) & 1073741823) : Int) % 10007 / 10007.0) {
                 var19 = deck.pop();
             } else {
                 var19 = null;
             }
             tiles.push({ t: var19, w: t.width });
+            var lt: { var t: h2d.Tile; var w: Int; };
             lt = tiles[tiles.length - 1];
             if (lt.t != null && lt.t != t) {
                 throw "nope";
@@ -1982,26 +1982,26 @@ class LevelDisp extends Process {
     }
 
     public function disableDecoratorAt(cx: Int, cy: Int, wid: Int = 1, hei: Int = 1, noStamp: Bool = false): Void {
-        var var14: Int;
-        var lmap2: LevelMap;
-        var wid2: Int;
-        var var16: Int;
-        var decoGrid2: Array<Int>;
-        var lmap3: LevelMap;
-        var var35: Int;
-        var decoGrid3: Array<Int>;
         var var11: Int = cy + hei;
         for (y in cy...var11) {
+            var var14: Int;
             var14 = cx + wid;
             for (x in cx...var14) {
+                var lmap2: LevelMap;
                 lmap2 = this.lmap;
+                var wid2: Int;
                 wid2 = lmap2.wid;
+                var var16: Int;
                 var16 = x + y * lmap2.wid;
+                var decoGrid2: Array<Int>;
                 decoGrid2 = lmap2.decoGrid;
                 decoGrid2[var16] = decoGrid2[var16] | 2;
                 if (noStamp) {
+                    var lmap3: LevelMap;
                     lmap3 = this.lmap;
+                    var var35: Int;
                     var35 = x + y * lmap3.wid;
+                    var decoGrid3: Array<Int>;
                     decoGrid3 = lmap3.decoGrid;
                     decoGrid3[var35] = decoGrid3[var35] | 8388608;
                 }
@@ -2080,130 +2080,10 @@ class LevelDisp extends Process {
     }
 
     public function applyLightConf(l: PointLight, kind: String, radius: Float = -1.0): Void {
-        var var17: Float;
-        var var39: String;
-        var var26: Array<Float>;
-        var var73: Float;
-        var var31: Float;
-        var var83: Float;
-        var var95: Float;
-        var var108: Float;
-        var var126: Float;
-        var var142: Float;
-        var var150: Float;
-        var var179: Float;
-        var var308: String;
-        var var191: Array<Float>;
-        var var204: Float;
-        var var213: Float;
-        var var218: Float;
-        var var231: Float;
-        var var247: Float;
-        var var265: Float;
-        var var281: Float;
-        var var289: Float;
-        var var322: Float;
-        var var451: String;
-        var var334: Array<Float>;
-        var var347: Float;
-        var var356: Float;
-        var var361: Float;
-        var var374: Float;
-        var var390: Float;
-        var var408: Float;
-        var var424: Float;
-        var var432: Float;
-        var var465: Float;
-        var var594: String;
-        var var477: Array<Float>;
-        var var490: Float;
-        var var499: Float;
-        var var504: Float;
-        var var517: Float;
-        var var533: Float;
-        var var551: Float;
-        var var567: Float;
-        var var575: Float;
-        var var607: Float;
-        var var733: String;
-        var var618: Array<Float>;
-        var var631: Float;
-        var var640: Float;
-        var var645: Float;
-        var var657: Float;
-        var var672: Float;
-        var var690: Float;
-        var var706: Float;
-        var var714: Float;
-        var animatedLights2: Array<AnimatedLight>;
-        var cIntensity: Dynamic;
-        var var769: Float;
-        var typeof7: Type.ValueType;
-        var var895: String;
-        var var780: Array<Float>;
-        var var793: Float;
-        var var802: Float;
-        var var807: Float;
-        var var819: Float;
-        var var834: Float;
-        var var852: Float;
-        var var868: Float;
-        var var876: Float;
-        var cDecayStart: Null<Float>;
-        var var909: Float;
-        var typeof8: Type.ValueType;
-        var var1038: String;
-        var var921: Array<Float>;
-        var var934: Float;
-        var var943: Float;
-        var var948: Float;
-        var var961: Float;
-        var var977: Float;
-        var var995: Float;
-        var var1011: Float;
-        var var1019: Float;
-        var cDecayPower: Null<Float>;
-        var var1053: Float;
-        var typeof9: Type.ValueType;
-        var var1182: String;
-        var var1065: Array<Float>;
-        var var1078: Float;
-        var var1087: Float;
-        var var1092: Float;
-        var var1105: Float;
-        var var1121: Float;
-        var var1139: Float;
-        var var1155: Float;
-        var var1163: Float;
-        var cRadius: Dynamic;
-        var var1197: Float;
-        var typeof10: Type.ValueType;
-        var var1326: String;
-        var var1209: Array<Float>;
-        var var1222: Float;
-        var var1231: Float;
-        var var1236: Float;
-        var var1249: Float;
-        var var1265: Float;
-        var var1283: Float;
-        var var1299: Float;
-        var var1307: Float;
-        var cDepth: Null<Float>;
-        var var1341: Float;
-        var typeof11: Type.ValueType;
-        var var1470: String;
-        var var1353: Array<Float>;
-        var var1366: Float;
-        var var1375: Float;
-        var var1380: Float;
-        var var1393: Float;
-        var var1409: Float;
-        var var1427: Float;
-        var var1443: Float;
-        var var1451: Float;
         var conf: { var animated: Bool; var color: Int; var decayPower: Dynamic; var decayStart: Dynamic; var depth: Dynamic; var disableWallShadows: Bool; var intensity: Dynamic; var name: String; var radius: Dynamic; } = Data.lightConf.byId.get(kind);
         l.setColor(conf.color);
         var confIntensity: Dynamic = conf.intensity;
+        var var17: Float;
         if (confIntensity == null) {
             var17 = 0.0;
         } else {
@@ -2218,6 +2098,7 @@ class LevelDisp extends Process {
                         if (var23 != String) {
                             var17 = 0.0;
                         } else {
+                            var var39: String;
                             if (confIntensity == null) {
                                 var39 = null;
                             } else {
@@ -2226,18 +2107,24 @@ class LevelDisp extends Process {
                             var17 = cast(Std.parseInt("0x" + var39.substr(1, 999)), Int);
                         }
                     } else {
+                        var var26: Array<Float>;
                         var26 = confIntensity;
                         if (var26.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var73: Float;
                                 var73 = var26[0];
+                                var var31: Float;
                                 if (null == null) {
                                     var31 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var83: Float;
                                     var83 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var83;
                                     var31 = 0.9 + ((Std.int(var83) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var95: Float;
                                 var95 = var73 * var31;
+                                var var108: Float;
                                 if (Type.typeof(var26[0]) == Type.ValueType.TInt) {
                                     var108 = Std.int((var95 > 0.0 ? var95 + 0.5 : (var95 < 0.0 ? var95 - 0.5 : 0.0)));
                                 } else {
@@ -2252,10 +2139,13 @@ class LevelDisp extends Process {
                                 var17 = (var26[0] + var26[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var126: Float;
                                     var126 = var26[0];
                                     var17 = var126 + Math.random() * (var26[1] - var126);
                                 } else {
+                                    var var142: Float;
                                     var142 = var26[0];
+                                    var var150: Float;
                                     var150 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var150;
                                     var17 = var142 + ((Std.int(var150) & 1073741823) : Int) % 10007 / 10007.0 * (var26[1] - var142);
@@ -2269,6 +2159,7 @@ class LevelDisp extends Process {
         }
         l.shader.intensity__ = var17;
         var confDecayStart: Dynamic = conf.decayStart;
+        var var179: Float;
         if (confDecayStart == null) {
             var179 = 0.0;
         } else {
@@ -2283,6 +2174,7 @@ class LevelDisp extends Process {
                         if (var187 != String) {
                             var179 = 0.0;
                         } else {
+                            var var308: String;
                             if (confDecayStart == null) {
                                 var308 = null;
                             } else {
@@ -2291,18 +2183,24 @@ class LevelDisp extends Process {
                             var179 = cast(Std.parseInt("0x" + var308.substr(1, 999)), Int);
                         }
                     } else {
+                        var var191: Array<Float>;
                         var191 = confDecayStart;
                         if (var191.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var204: Float;
                                 var204 = var191[0];
+                                var var213: Float;
                                 if (null == null) {
                                     var213 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var218: Float;
                                     var218 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var218;
                                     var213 = 0.9 + ((Std.int(var218) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var231: Float;
                                 var231 = var204 * var213;
+                                var var247: Float;
                                 if (Type.typeof(var191[0]) == Type.ValueType.TInt) {
                                     var247 = Std.int((var231 > 0.0 ? var231 + 0.5 : (var231 < 0.0 ? var231 - 0.5 : 0.0)));
                                 } else {
@@ -2317,10 +2215,13 @@ class LevelDisp extends Process {
                                 var179 = (var191[0] + var191[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var265: Float;
                                     var265 = var191[0];
                                     var179 = var265 + Math.random() * (var191[1] - var265);
                                 } else {
+                                    var var281: Float;
                                     var281 = var191[0];
+                                    var var289: Float;
                                     var289 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var289;
                                     var179 = var281 + ((Std.int(var289) & 1073741823) : Int) % 10007 / 10007.0 * (var191[1] - var281);
@@ -2334,6 +2235,7 @@ class LevelDisp extends Process {
         }
         l.shader.decayStart__ = var179;
         var confDecayPower: Dynamic = conf.decayPower;
+        var var322: Float;
         if (confDecayPower == null) {
             var322 = 0.0;
         } else {
@@ -2348,6 +2250,7 @@ class LevelDisp extends Process {
                         if (var330 != String) {
                             var322 = 0.0;
                         } else {
+                            var var451: String;
                             if (confDecayPower == null) {
                                 var451 = null;
                             } else {
@@ -2356,18 +2259,24 @@ class LevelDisp extends Process {
                             var322 = cast(Std.parseInt("0x" + var451.substr(1, 999)), Int);
                         }
                     } else {
+                        var var334: Array<Float>;
                         var334 = confDecayPower;
                         if (var334.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var347: Float;
                                 var347 = var334[0];
+                                var var356: Float;
                                 if (null == null) {
                                     var356 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var361: Float;
                                     var361 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var361;
                                     var356 = 0.9 + ((Std.int(var361) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var374: Float;
                                 var374 = var347 * var356;
+                                var var390: Float;
                                 if (Type.typeof(var334[0]) == Type.ValueType.TInt) {
                                     var390 = Std.int((var374 > 0.0 ? var374 + 0.5 : (var374 < 0.0 ? var374 - 0.5 : 0.0)));
                                 } else {
@@ -2382,10 +2291,13 @@ class LevelDisp extends Process {
                                 var322 = (var334[0] + var334[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var408: Float;
                                     var408 = var334[0];
                                     var322 = var408 + Math.random() * (var334[1] - var408);
                                 } else {
+                                    var var424: Float;
                                     var424 = var334[0];
+                                    var var432: Float;
                                     var432 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var432;
                                     var322 = var424 + ((Std.int(var432) & 1073741823) : Int) % 10007 / 10007.0 * (var334[1] - var424);
@@ -2399,6 +2311,7 @@ class LevelDisp extends Process {
         }
         l.shader.decayPower__ = var322;
         var confRadius: Dynamic = conf.radius;
+        var var465: Float;
         if (confRadius == null) {
             var465 = 0.0;
         } else {
@@ -2413,6 +2326,7 @@ class LevelDisp extends Process {
                         if (var473 != String) {
                             var465 = 0.0;
                         } else {
+                            var var594: String;
                             if (confRadius == null) {
                                 var594 = null;
                             } else {
@@ -2421,18 +2335,24 @@ class LevelDisp extends Process {
                             var465 = cast(Std.parseInt("0x" + var594.substr(1, 999)), Int);
                         }
                     } else {
+                        var var477: Array<Float>;
                         var477 = confRadius;
                         if (var477.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var490: Float;
                                 var490 = var477[0];
+                                var var499: Float;
                                 if (null == null) {
                                     var499 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var504: Float;
                                     var504 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var504;
                                     var499 = 0.9 + ((Std.int(var504) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var517: Float;
                                 var517 = var490 * var499;
+                                var var533: Float;
                                 if (Type.typeof(var477[0]) == Type.ValueType.TInt) {
                                     var533 = Std.int((var517 > 0.0 ? var517 + 0.5 : (var517 < 0.0 ? var517 - 0.5 : 0.0)));
                                 } else {
@@ -2447,10 +2367,13 @@ class LevelDisp extends Process {
                                 var465 = (var477[0] + var477[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var551: Float;
                                     var551 = var477[0];
                                     var465 = var551 + Math.random() * (var477[1] - var551);
                                 } else {
+                                    var var567: Float;
                                     var567 = var477[0];
+                                    var var575: Float;
                                     var575 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var575;
                                     var465 = var567 + ((Std.int(var575) & 1073741823) : Int) % 10007 / 10007.0 * (var477[1] - var567);
@@ -2464,6 +2387,7 @@ class LevelDisp extends Process {
         }
         l.set_range(var465);
         var confDepth: Dynamic = conf.depth;
+        var var607: Float;
         if (confDepth == null) {
             var607 = 0.0;
         } else {
@@ -2478,6 +2402,7 @@ class LevelDisp extends Process {
                         if (var614 != String) {
                             var607 = 0.0;
                         } else {
+                            var var733: String;
                             if (confDepth == null) {
                                 var733 = null;
                             } else {
@@ -2486,18 +2411,24 @@ class LevelDisp extends Process {
                             var607 = cast(Std.parseInt("0x" + var733.substr(1, 999)), Int);
                         }
                     } else {
+                        var var618: Array<Float>;
                         var618 = confDepth;
                         if (var618.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var631: Float;
                                 var631 = var618[0];
+                                var var640: Float;
                                 if (null == null) {
                                     var640 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var645: Float;
                                     var645 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var645;
                                     var640 = 0.9 + ((Std.int(var645) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var657: Float;
                                 var657 = var631 * var640;
+                                var var672: Float;
                                 if (Type.typeof(var618[0]) == Type.ValueType.TInt) {
                                     var672 = Std.int((var657 > 0.0 ? var657 + 0.5 : (var657 < 0.0 ? var657 - 0.5 : 0.0)));
                                 } else {
@@ -2512,10 +2443,13 @@ class LevelDisp extends Process {
                                 var607 = (var618[0] + var618[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var690: Float;
                                     var690 = var618[0];
                                     var607 = var690 + Math.random() * (var618[1] - var690);
                                 } else {
+                                    var var706: Float;
                                     var706 = var618[0];
+                                    var var714: Float;
                                     var714 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var714;
                                     var607 = var706 + ((Std.int(var714) & 1073741823) : Int) % 10007 / 10007.0 * (var618[1] - var706);
@@ -2533,6 +2467,7 @@ class LevelDisp extends Process {
         }
         for (al in this.animatedLights) {
             if (al.light == l) {
+                var animatedLights2: Array<AnimatedLight>;
                 animatedLights2 = cast this.animatedLights;
                 this.animatedLights.remove(al);
                 break;
@@ -2548,10 +2483,13 @@ class LevelDisp extends Process {
             var c: { var color: Int; @:optional var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; @:optional var intensity: Dynamic; @:optional var radius: Dynamic; } = confs[0];
             l.setColor(c.color);
             if (c.intensity != null) {
+                var cIntensity: Dynamic;
                 cIntensity = c.intensity;
+                var var769: Float;
                 if (cIntensity == null) {
                     var769 = 0.0;
                 } else {
+                    var typeof7: Type.ValueType;
                     typeof7 = Type.typeof(cIntensity);
                     switch (typeof7) {
                         case TInt, TFloat:
@@ -2563,6 +2501,7 @@ class LevelDisp extends Process {
                                 if (var776 != String) {
                                     var769 = 0.0;
                                 } else {
+                                    var var895: String;
                                     if (cIntensity == null) {
                                         var895 = null;
                                     } else {
@@ -2571,18 +2510,24 @@ class LevelDisp extends Process {
                                     var769 = cast(Std.parseInt("0x" + var895.substr(1, 999)), Int);
                                 }
                             } else {
+                                var var780: Array<Float>;
                                 var780 = cIntensity;
                                 if (var780.length == 1) {
                                     if (!false && !Cdb.NO_RANDOM) {
+                                        var var793: Float;
                                         var793 = var780[0];
+                                        var var802: Float;
                                         if (null == null) {
                                             var802 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
+                                            var var807: Float;
                                             var807 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var807;
                                             var802 = 0.9 + ((Std.int(var807) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
+                                        var var819: Float;
                                         var819 = var793 * var802;
+                                        var var834: Float;
                                         if (Type.typeof(var780[0]) == Type.ValueType.TInt) {
                                             var834 = Std.int((var819 > 0.0 ? var819 + 0.5 : (var819 < 0.0 ? var819 - 0.5 : 0.0)));
                                         } else {
@@ -2597,10 +2542,13 @@ class LevelDisp extends Process {
                                         var769 = (var780[0] + var780[1]) * 0.5;
                                     } else {
                                         if (null == null) {
+                                            var var852: Float;
                                             var852 = var780[0];
                                             var769 = var852 + Math.random() * (var780[1] - var852);
                                         } else {
+                                            var var868: Float;
                                             var868 = var780[0];
+                                            var var876: Float;
                                             var876 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var876;
                                             var769 = var868 + ((Std.int(var876) & 1073741823) : Int) % 10007 / 10007.0 * (var780[1] - var868);
@@ -2615,10 +2563,13 @@ class LevelDisp extends Process {
                 l.shader.intensity__ = var769;
             }
             if (c.decayStart != null) {
+                var cDecayStart: Null<Float>;
                 cDecayStart = c.decayStart;
+                var var909: Float;
                 if (cDecayStart == null) {
                     var909 = 0.0;
                 } else {
+                    var typeof8: Type.ValueType;
                     typeof8 = Type.typeof(cDecayStart);
                     switch (typeof8) {
                         case TInt, TFloat:
@@ -2630,6 +2581,7 @@ class LevelDisp extends Process {
                                 if (var917 != String) {
                                     var909 = 0.0;
                                 } else {
+                                    var var1038: String;
                                     if (cDecayStart == null) {
                                         var1038 = null;
                                     } else {
@@ -2638,18 +2590,24 @@ class LevelDisp extends Process {
                                     var909 = cast(Std.parseInt("0x" + var1038.substr(1, 999)), Int);
                                 }
                             } else {
+                                var var921: Array<Float>;
                                 var921 = cast cast cDecayStart;
                                 if (var921.length == 1) {
                                     if (!false && !Cdb.NO_RANDOM) {
+                                        var var934: Float;
                                         var934 = var921[0];
+                                        var var943: Float;
                                         if (null == null) {
                                             var943 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
+                                            var var948: Float;
                                             var948 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var948;
                                             var943 = 0.9 + ((Std.int(var948) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
+                                        var var961: Float;
                                         var961 = var934 * var943;
+                                        var var977: Float;
                                         if (Type.typeof(var921[0]) == Type.ValueType.TInt) {
                                             var977 = Std.int((var961 > 0.0 ? var961 + 0.5 : (var961 < 0.0 ? var961 - 0.5 : 0.0)));
                                         } else {
@@ -2664,10 +2622,13 @@ class LevelDisp extends Process {
                                         var909 = (var921[0] + var921[1]) * 0.5;
                                     } else {
                                         if (null == null) {
+                                            var var995: Float;
                                             var995 = var921[0];
                                             var909 = var995 + Math.random() * (var921[1] - var995);
                                         } else {
+                                            var var1011: Float;
                                             var1011 = var921[0];
+                                            var var1019: Float;
                                             var1019 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var1019;
                                             var909 = var1011 + ((Std.int(var1019) & 1073741823) : Int) % 10007 / 10007.0 * (var921[1] - var1011);
@@ -2682,10 +2643,13 @@ class LevelDisp extends Process {
                 l.shader.decayStart__ = var909;
             }
             if (c.decayPower != null) {
+                var cDecayPower: Null<Float>;
                 cDecayPower = c.decayPower;
+                var var1053: Float;
                 if (cDecayPower == null) {
                     var1053 = 0.0;
                 } else {
+                    var typeof9: Type.ValueType;
                     typeof9 = Type.typeof(cDecayPower);
                     switch (typeof9) {
                         case TInt, TFloat:
@@ -2697,6 +2661,7 @@ class LevelDisp extends Process {
                                 if (var1061 != String) {
                                     var1053 = 0.0;
                                 } else {
+                                    var var1182: String;
                                     if (cDecayPower == null) {
                                         var1182 = null;
                                     } else {
@@ -2705,18 +2670,24 @@ class LevelDisp extends Process {
                                     var1053 = cast(Std.parseInt("0x" + var1182.substr(1, 999)), Int);
                                 }
                             } else {
+                                var var1065: Array<Float>;
                                 var1065 = cast cast cDecayPower;
                                 if (var1065.length == 1) {
                                     if (!false && !Cdb.NO_RANDOM) {
+                                        var var1078: Float;
                                         var1078 = var1065[0];
+                                        var var1087: Float;
                                         if (null == null) {
                                             var1087 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
+                                            var var1092: Float;
                                             var1092 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var1092;
                                             var1087 = 0.9 + ((Std.int(var1092) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
+                                        var var1105: Float;
                                         var1105 = var1078 * var1087;
+                                        var var1121: Float;
                                         if (Type.typeof(var1065[0]) == Type.ValueType.TInt) {
                                             var1121 = Std.int((var1105 > 0.0 ? var1105 + 0.5 : (var1105 < 0.0 ? var1105 - 0.5 : 0.0)));
                                         } else {
@@ -2731,10 +2702,13 @@ class LevelDisp extends Process {
                                         var1053 = (var1065[0] + var1065[1]) * 0.5;
                                     } else {
                                         if (null == null) {
+                                            var var1139: Float;
                                             var1139 = var1065[0];
                                             var1053 = var1139 + Math.random() * (var1065[1] - var1139);
                                         } else {
+                                            var var1155: Float;
                                             var1155 = var1065[0];
+                                            var var1163: Float;
                                             var1163 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var1163;
                                             var1053 = var1155 + ((Std.int(var1163) & 1073741823) : Int) % 10007 / 10007.0 * (var1065[1] - var1155);
@@ -2749,10 +2723,13 @@ class LevelDisp extends Process {
                 l.shader.decayPower__ = var1053;
             }
             if (c.radius != null) {
+                var cRadius: Dynamic;
                 cRadius = c.radius;
+                var var1197: Float;
                 if (cRadius == null) {
                     var1197 = 0.0;
                 } else {
+                    var typeof10: Type.ValueType;
                     typeof10 = Type.typeof(cRadius);
                     switch (typeof10) {
                         case TInt, TFloat:
@@ -2764,6 +2741,7 @@ class LevelDisp extends Process {
                                 if (var1205 != String) {
                                     var1197 = 0.0;
                                 } else {
+                                    var var1326: String;
                                     if (cRadius == null) {
                                         var1326 = null;
                                     } else {
@@ -2772,18 +2750,24 @@ class LevelDisp extends Process {
                                     var1197 = cast(Std.parseInt("0x" + var1326.substr(1, 999)), Int);
                                 }
                             } else {
+                                var var1209: Array<Float>;
                                 var1209 = cRadius;
                                 if (var1209.length == 1) {
                                     if (!false && !Cdb.NO_RANDOM) {
+                                        var var1222: Float;
                                         var1222 = var1209[0];
+                                        var var1231: Float;
                                         if (null == null) {
                                             var1231 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
+                                            var var1236: Float;
                                             var1236 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var1236;
                                             var1231 = 0.9 + ((Std.int(var1236) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
+                                        var var1249: Float;
                                         var1249 = var1222 * var1231;
+                                        var var1265: Float;
                                         if (Type.typeof(var1209[0]) == Type.ValueType.TInt) {
                                             var1265 = Std.int((var1249 > 0.0 ? var1249 + 0.5 : (var1249 < 0.0 ? var1249 - 0.5 : 0.0)));
                                         } else {
@@ -2798,10 +2782,13 @@ class LevelDisp extends Process {
                                         var1197 = (var1209[0] + var1209[1]) * 0.5;
                                     } else {
                                         if (null == null) {
+                                            var var1283: Float;
                                             var1283 = var1209[0];
                                             var1197 = var1283 + Math.random() * (var1209[1] - var1283);
                                         } else {
+                                            var var1299: Float;
                                             var1299 = var1209[0];
+                                            var var1307: Float;
                                             var1307 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var1307;
                                             var1197 = var1299 + ((Std.int(var1307) & 1073741823) : Int) % 10007 / 10007.0 * (var1209[1] - var1299);
@@ -2816,10 +2803,13 @@ class LevelDisp extends Process {
                 l.set_range(var1197);
             }
             if (c.depth != null) {
+                var cDepth: Null<Float>;
                 cDepth = c.depth;
+                var var1341: Float;
                 if (cDepth == null) {
                     var1341 = 0.0;
                 } else {
+                    var typeof11: Type.ValueType;
                     typeof11 = Type.typeof(cDepth);
                     switch (typeof11) {
                         case TInt, TFloat:
@@ -2831,6 +2821,7 @@ class LevelDisp extends Process {
                                 if (var1349 != String) {
                                     var1341 = 0.0;
                                 } else {
+                                    var var1470: String;
                                     if (cDepth == null) {
                                         var1470 = null;
                                     } else {
@@ -2839,18 +2830,24 @@ class LevelDisp extends Process {
                                     var1341 = cast(Std.parseInt("0x" + var1470.substr(1, 999)), Int);
                                 }
                             } else {
+                                var var1353: Array<Float>;
                                 var1353 = cast cast cDepth;
                                 if (var1353.length == 1) {
                                     if (!false && !Cdb.NO_RANDOM) {
+                                        var var1366: Float;
                                         var1366 = var1353[0];
+                                        var var1375: Float;
                                         if (null == null) {
                                             var1375 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
+                                            var var1380: Float;
                                             var1380 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var1380;
                                             var1375 = 0.9 + ((Std.int(var1380) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
+                                        var var1393: Float;
                                         var1393 = var1366 * var1375;
+                                        var var1409: Float;
                                         if (Type.typeof(var1353[0]) == Type.ValueType.TInt) {
                                             var1409 = Std.int((var1393 > 0.0 ? var1393 + 0.5 : (var1393 < 0.0 ? var1393 - 0.5 : 0.0)));
                                         } else {
@@ -2865,10 +2862,13 @@ class LevelDisp extends Process {
                                         var1341 = (var1353[0] + var1353[1]) * 0.5;
                                     } else {
                                         if (null == null) {
+                                            var var1427: Float;
                                             var1427 = var1353[0];
                                             var1341 = var1427 + Math.random() * (var1353[1] - var1427);
                                         } else {
+                                            var var1443: Float;
                                             var1443 = var1353[0];
+                                            var var1451: Float;
                                             var1451 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var1451;
                                             var1341 = var1443 + ((Std.int(var1451) & 1073741823) : Int) % 10007 / 10007.0 * (var1353[1] - var1443);
@@ -2897,17 +2897,13 @@ class LevelDisp extends Process {
     }
 
     public function reloadRenderConf(): Void {
-        var obj1: h2d.Drawable;
-        var get2: String;
-        var l1: PointLight;
-        var get3: String;
-        var s1: Scatterer;
-        var get4: String;
         this.loadRenderConf(null);
         if (this.layerConfs != null) {
             var obj: { function hasNext(): Bool; function next(): h2d.Drawable; } = this.layerConfs.keys();
             while (obj.hasNext()) {
+                var obj1: h2d.Drawable;
                 obj1 = obj.next();
+                var get2: String;
                 get2 = this.layerConfs.get(obj1);
                 this.applyLayerConf(obj1, get2);
             }
@@ -2915,7 +2911,9 @@ class LevelDisp extends Process {
         if (this.lightConfs != null) {
             var l: { function hasNext(): Bool; function next(): PointLight; } = this.lightConfs.keys();
             while (l.hasNext()) {
+                var l1: PointLight;
                 l1 = l.next();
+                var get3: String;
                 get3 = this.lightConfs.get(l1);
                 this.applyLightConf(l1, get3);
             }
@@ -2923,7 +2921,9 @@ class LevelDisp extends Process {
         if (this.scatterConfs != null) {
             var s: { function hasNext(): Bool; function next(): Scatterer; } = this.scatterConfs.keys();
             while (s.hasNext()) {
+                var s1: Scatterer;
                 s1 = s.next();
+                var get4: String;
                 get4 = this.scatterConfs.get(s1);
                 this.applyScatterConf(s1, get4);
             }
@@ -2931,52 +2931,6 @@ class LevelDisp extends Process {
     }
 
     public function createLightWalls(): Void {
-        var py: Float;
-        var lmapWid: Int;
-        var lmap3: LevelMap;
-        var var28: Int;
-        var var126: Int;
-        var var36: Bool;
-        var lmap2: LevelMap;
-        var rng2: Rand;
-        var var40: Null<Bool>;
-        var var157: Float;
-        var var167: Float;
-        var var172: Float;
-        var var178: Int;
-        var rng3: Rand;
-        var var181: Null<Bool>;
-        var var187: Float;
-        var var194: Float;
-        var var199: Float;
-        var var35: Int;
-        var var204: Int;
-        var rng4: Rand;
-        var var220: Null<Bool>;
-        var var226: Float;
-        var var235: Float;
-        var var241: Float;
-        var var247: Int;
-        var rng5: Rand;
-        var var250: Null<Bool>;
-        var var256: Float;
-        var var264: Float;
-        var var269: Float;
-        var var54: Int;
-        var var273: Int;
-        var rng6: Rand;
-        var var289: Null<Bool>;
-        var var295: Float;
-        var var304: Float;
-        var var310: Float;
-        var var316: Int;
-        var rng7: Rand;
-        var var319: Null<Bool>;
-        var var325: Float;
-        var var333: Float;
-        var var338: Float;
-        var var64: Int;
-        var var342: Int;
         var vl: Visibility = this.level.scroller.lightVisibility;
         for (p in this.lmap.getCollisionPolygons()) {
             for (s in p.getEdges()) {
@@ -2987,16 +2941,22 @@ class LevelDisp extends Process {
         var mask: Int = -3;
         var lmapHei: Int = this.lmap.hei;
         for (cy in 0...lmapHei) {
+            var py: Float;
             py = (cy + this.oneWayLightWallOffset) * 24.0;
+            var lmapWid: Int;
             lmapWid = this.lmap.wid;
             for (cx in 0...lmapWid) {
+                var lmap3: LevelMap;
                 lmap3 = this.lmap;
+                var var28: Int;
+                var var36: Bool;
                 if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
                     var28 = cx + cy * lmap3.wid;
                     var28 = lmap3.collisions[var28];
                     var28 = var28 & 8;
                     if (var28 != 0) {
                         if (cx < 0 || cx >= lmap3.wid || cy + 1 < 0 || cy + 1 >= lmap3.hei || lmap3.collisions[cx + (cy + 1) * lmap3.wid] & 1 != 0) {
+                            var var126: Int;
                             var126 = cy - 1;
                             if (cx >= 0 && cx < lmap3.wid && var126 >= 0 && var126 < lmap3.hei) {
                                 var36 = lmap3.collisions[cx + var126 * lmap3.wid] & 512 != 0;
@@ -3015,6 +2975,7 @@ class LevelDisp extends Process {
                 if (!var36) {
                     continue;
                 }
+                var lmap2: LevelMap;
                 lmap2 = this.lmap;
                 if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
                     var28 = cx + cy * lmap2.wid;
@@ -3027,32 +2988,45 @@ class LevelDisp extends Process {
                 if (opaque) {
                     vl.addStaticWall(cx * 24, py, (cx + 1) * 24, py, mask);
                 } else {
+                    var rng2: Rand;
                     rng2 = this.rng;
+                    var var40: Null<Bool>;
                     var40 = true;
                     if (var40 == null) {
                         var40 = false;
                     }
+                    var var157: Float;
                     var157 = (rng2.seed * 16807.0) % 2147483647.0;
                     rng2.seed = var157;
+                    var var167: Float;
                     var167 = ((Std.int(var157) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
+                    var var178: Int;
                     if (cast(var40, Bool)) {
+                        var var172: Float;
                         var172 = (rng2.seed * 16807.0) % 2147483647.0;
                         rng2.seed = var172;
                         var178 = ((Std.int(var172) & 1073741823) : Int) % 2 * 2 - 1;
                     } else {
                         var178 = 1;
                     }
+                    var rng3: Rand;
                     rng3 = this.rng;
+                    var var181: Null<Bool>;
                     var181 = true;
                     if (var181 == null) {
                         var181 = false;
                     }
+                    var var187: Float;
                     var187 = (rng3.seed * 16807.0) % 2147483647.0;
                     rng3.seed = var187;
+                    var var194: Float;
                     var194 = ((Std.int(var187) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
+                    var var204: Int;
                     if (cast(var181, Bool)) {
+                        var var199: Float;
                         var199 = (rng3.seed * 16807.0) % 2147483647.0;
                         rng3.seed = var199;
+                        var var35: Int;
                         var35 = Std.int(var199);
                         var35 = var35 & 1073741823;
                         var35 = var35 % 2;
@@ -3063,32 +3037,45 @@ class LevelDisp extends Process {
                         var204 = 1;
                     }
                     vl.addStaticWall((cx + 0.0 + var167 * var178) * 24.0, py, (cx + 0.16666666666666666 + var194 * var204) * 24.0, py, mask);
+                    var rng4: Rand;
                     rng4 = this.rng;
+                    var var220: Null<Bool>;
                     var220 = true;
                     if (var220 == null) {
                         var220 = false;
                     }
+                    var var226: Float;
                     var226 = (rng4.seed * 16807.0) % 2147483647.0;
                     rng4.seed = var226;
+                    var var235: Float;
                     var235 = ((Std.int(var226) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
+                    var var247: Int;
                     if (cast(var220, Bool)) {
+                        var var241: Float;
                         var241 = (rng4.seed * 16807.0) % 2147483647.0;
                         rng4.seed = var241;
                         var247 = ((Std.int(var241) & 1073741823) : Int) % 2 * 2 - 1;
                     } else {
                         var247 = 1;
                     }
+                    var rng5: Rand;
                     rng5 = this.rng;
+                    var var250: Null<Bool>;
                     var250 = true;
                     if (var250 == null) {
                         var250 = false;
                     }
+                    var var256: Float;
                     var256 = (rng5.seed * 16807.0) % 2147483647.0;
                     rng5.seed = var256;
+                    var var264: Float;
                     var264 = ((Std.int(var256) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
+                    var var273: Int;
                     if (cast(var250, Bool)) {
+                        var var269: Float;
                         var269 = (rng5.seed * 16807.0) % 2147483647.0;
                         rng5.seed = var269;
+                        var var54: Int;
                         var54 = Std.int(var269);
                         var54 = var54 & 1073741823;
                         var54 = var54 % 2;
@@ -3099,32 +3086,45 @@ class LevelDisp extends Process {
                         var273 = 1;
                     }
                     vl.addStaticWall((cx + 0.3333333333333333 + var235 * var247) * 24.0, py, (cx + 0.5 + var264 * var273) * 24.0, py, mask);
+                    var rng6: Rand;
                     rng6 = this.rng;
+                    var var289: Null<Bool>;
                     var289 = true;
                     if (var289 == null) {
                         var289 = false;
                     }
+                    var var295: Float;
                     var295 = (rng6.seed * 16807.0) % 2147483647.0;
                     rng6.seed = var295;
+                    var var304: Float;
                     var304 = ((Std.int(var295) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
+                    var var316: Int;
                     if (cast(var289, Bool)) {
+                        var var310: Float;
                         var310 = (rng6.seed * 16807.0) % 2147483647.0;
                         rng6.seed = var310;
                         var316 = ((Std.int(var310) & 1073741823) : Int) % 2 * 2 - 1;
                     } else {
                         var316 = 1;
                     }
+                    var rng7: Rand;
                     rng7 = this.rng;
+                    var var319: Null<Bool>;
                     var319 = true;
                     if (var319 == null) {
                         var319 = false;
                     }
+                    var var325: Float;
                     var325 = (rng7.seed * 16807.0) % 2147483647.0;
                     rng7.seed = var325;
+                    var var333: Float;
                     var333 = ((Std.int(var325) & 1073741823) : Int) % 10007 / 10007.0 * 0.06666666666666667;
+                    var var342: Int;
                     if (cast(var319, Bool)) {
+                        var var338: Float;
                         var338 = (rng7.seed * 16807.0) % 2147483647.0;
                         rng7.seed = var338;
+                        var var64: Int;
                         var64 = Std.int(var338);
                         var64 = var64 & 1073741823;
                         var64 = var64 % 2;
@@ -3170,259 +3170,67 @@ class LevelDisp extends Process {
     }
 
     public function parseDecoZones(): Array<DecoZone> {
-        var cx: Int;
-        var lmap6: LevelMap;
-        var lmap7: LevelMap;
-        var wid6: Int;
-        var var72: Int;
-        var lmap2: LevelMap;
-        var wid7: Int;
-        var var87: Int;
-        var bgWall: Bool;
-        var lmap3: LevelMap;
-        var wid8: Int;
-        var var101: Int;
-        var inv: Bool;
-        var ymin: Int;
-        var xmin: Int;
-        var lmap4: LevelMap;
-        var wid2: Int;
-        var var120: Int;
-        var var25: Bool;
-        var lmap8: LevelMap;
-        var wid9: Int;
-        var var139: Int;
-        var var29: Bool;
-        var lmap9: LevelMap;
-        var wid10: Int;
-        var var156: Int;
-        var var163: Bool;
-        var valid: Bool;
-        var var171: Int;
-        var lmap10: LevelMap;
-        var wid3: Int;
-        var var181: Int;
-        var lmap5: LevelMap;
-        var wid4: Int;
-        var var198: Int;
-        var var204: Bool;
-        var lmap11: LevelMap;
-        var wid11: Int;
-        var var217: Int;
-        var var225: Bool;
-        var lmap12: LevelMap;
-        var wid12: Int;
-        var var238: Int;
-        var lmap13: LevelMap;
-        var wid13: Int;
-        var var257: Int;
-        var var263: Bool;
-        var lmap14: LevelMap;
-        var wid14: Int;
-        var var276: Int;
-        var z: DecoZone;
-        var lmap15: LevelMap;
-        var lmap16: LevelMap;
-        var var41: DecoFlag;
-        var zXmin: Int;
-        var zYmin: Int;
-        var zXmin2: Int;
-        var var300: Int;
-        var zYmin2: Int;
-        var var304: Int;
-        var wid5: Int;
-        var var309: Int;
-        var decoGrid2: Array<Int>;
-        var var312: Int;
-        var lmap17: LevelMap;
-        var var331: Int;
-        var lmap18: LevelMap;
-        var wid15: Int;
-        var flags: Int;
-        var lmap19: LevelMap;
-        var wid16: Int;
-        var var361: Int;
-        var var52: Null<Bool>;
-        var lmap20: LevelMap;
-        var wid17: Int;
-        var var376: Int;
-        var var384: Bool;
-        var decoZone: DecoZone;
-        var xmax2: Int;
-        var var397: Int;
-        var lmap21: LevelMap;
-        var wid18: Int;
-        var var412: Int;
-        var var419: Bool;
-        var ymin2: Int;
-        var ymax2: Int;
-        var lmap22: LevelMap;
-        var lmap23: LevelMap;
-        var var430: DecoFlag;
-        var xmin2: Int;
-        var ymin3: Int;
-        var xmin3: Int;
-        var var435: Int;
-        var ymin4: Int;
-        var var439: Int;
-        var wid19: Int;
-        var var448: Int;
-        var decoGrid3: Array<Int>;
-        var var451: Int;
-        var lmap24: LevelMap;
-        var wid20: Int;
-        var var475: Int;
-        var lmap25: LevelMap;
-        var wid21: Int;
-        var var492: Int;
-        var decoZone2: DecoZone;
-        var xmax3: Int;
-        var var514: Int;
-        var lmap26: LevelMap;
-        var wid22: Int;
-        var var529: Int;
-        var var536: Bool;
-        var ymin5: Int;
-        var ymax3: Int;
-        var lmap27: LevelMap;
-        var lmap28: LevelMap;
-        var var547: DecoFlag;
-        var xmin4: Int;
-        var ymin6: Int;
-        var xmin5: Int;
-        var var552: Int;
-        var ymin7: Int;
-        var var556: Int;
-        var wid23: Int;
-        var var565: Int;
-        var decoGrid4: Array<Int>;
-        var var568: Int;
-        var lmap29: LevelMap;
-        var var593: Int;
-        var lmap30: LevelMap;
-        var wid24: Int;
-        var var604: Int;
-        var lmap31: LevelMap;
-        var wid25: Int;
-        var var621: Int;
-        var var627: Null<Bool>;
-        var lmap32: LevelMap;
-        var wid26: Int;
-        var var638: Int;
-        var var647: Bool;
-        var decoZone3: DecoZone;
-        var xmax4: Int;
-        var lmap33: LevelMap;
-        var wid27: Int;
-        var var680: Bool;
-        var lmap34: LevelMap;
-        var wid28: Int;
-        var var693: Int;
-        var var700: Bool;
-        var var702: Int;
-        var lmap35: LevelMap;
-        var wid29: Int;
-        var var716: Int;
-        var var723: Bool;
-        var lmap36: LevelMap;
-        var lmap37: LevelMap;
-        var var727: DecoFlag;
-        var xmin6: Int;
-        var ymin8: Int;
-        var xmin7: Int;
-        var var732: Int;
-        var ymin9: Int;
-        var var736: Int;
-        var wid30: Int;
-        var var745: Int;
-        var decoGrid5: Array<Int>;
-        var var748: Int;
-        var lmap38: LevelMap;
-        var wid31: Int;
-        var var774: Int;
-        var lmap39: LevelMap;
-        var wid32: Int;
-        var var791: Int;
-        var decoZone4: DecoZone;
-        var xmax5: Int;
-        var lmap40: LevelMap;
-        var wid33: Int;
-        var var832: Bool;
-        var lmap41: LevelMap;
-        var wid34: Int;
-        var var845: Int;
-        var var852: Bool;
-        var var854: Int;
-        var lmap42: LevelMap;
-        var wid35: Int;
-        var var868: Int;
-        var var875: Bool;
-        var lmap43: LevelMap;
-        var lmap44: LevelMap;
-        var var879: DecoFlag;
-        var xmin8: Int;
-        var ymin10: Int;
-        var xmin9: Int;
-        var var884: Int;
-        var ymin11: Int;
-        var var888: Int;
-        var wid36: Int;
-        var var897: Int;
-        var decoGrid6: Array<Int>;
-        var var900: Int;
-        var lmap45: LevelMap;
-        var var933: DecoFlag;
-        var zXmin3: Int;
-        var zYmin3: Int;
-        var zXmin4: Int;
-        var var938: Int;
-        var zYmin4: Int;
-        var var942: Int;
-        var wid37: Int;
-        var var951: Int;
-        var decoGrid7: Array<Int>;
-        var var954: Int;
         var zones: Array<DecoZone> = ([] : Array<DecoZone>);
         var bgMask: Int = 24;
         var bgReq: Int = 8;
         var lmapHei: Int = this.lmap.hei;
+        var cx: Int;
+        var ymin: Int;
+        var xmin: Int;
+        var z: DecoZone;
         for (cy in 0...lmapHei) {
             cx = 0;
             while (true) {
+                var lmap6: LevelMap;
                 lmap6 = this.lmap;
                 if (cx >= this.lmap.wid - 1) {
                     break;
                 }
+                var lmap7: LevelMap;
                 lmap7 = this.lmap;
+                var var72: Int;
                 if (cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei) {
+                    var wid6: Int;
                     wid6 = lmap7.wid;
                     var72 = lmap7.decoGrid[cx + cy * lmap7.wid];
                 } else {
                     var72 = 0;
                 }
                 if (var72 & 180742 == 512) {
+                    var lmap2: LevelMap;
                     lmap2 = this.lmap;
+                    var var87: Int;
                     if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
+                        var wid7: Int;
                         wid7 = lmap2.wid;
                         var87 = lmap2.decoGrid[cx + cy * lmap2.wid];
                     } else {
                         var87 = 0;
                     }
+                    var bgWall: Bool;
                     bgWall = var87 & bgMask == bgReq;
+                    var lmap3: LevelMap;
                     lmap3 = this.lmap;
+                    var var101: Int;
                     if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
+                        var wid8: Int;
                         wid8 = lmap3.wid;
                         var101 = lmap3.decoGrid[cx + cy * lmap3.wid];
                     } else {
                         var101 = 0;
                     }
+                    var inv: Bool;
                     inv = var101 & 256 != 0;
                     ymin = cy;
                     xmin = cx;
                     while (true) {
+                        var var25: Bool;
                         if (cy + 1 - ymin < 5) {
+                            var lmap4: LevelMap;
                             lmap4 = this.lmap;
+                            var var120: Int;
                             if (cx >= 0 && cx < lmap4.wid && ymin - 1 >= 0 && ymin - 1 < lmap4.hei) {
+                                var wid2: Int;
                                 wid2 = lmap4.wid;
                                 var120 = lmap4.decoGrid[cx + (ymin - 1) * lmap4.wid];
                             } else {
@@ -3432,9 +3240,13 @@ class LevelDisp extends Process {
                         } else {
                             var25 = false;
                         }
+                        var var29: Bool;
                         if (var25) {
+                            var lmap8: LevelMap;
                             lmap8 = this.lmap;
+                            var var139: Int;
                             if (cx >= 0 && cx < lmap8.wid && ymin - 1 >= 0 && ymin - 1 < lmap8.hei) {
+                                var wid9: Int;
                                 wid9 = lmap8.wid;
                                 var139 = lmap8.decoGrid[cx + (ymin - 1) * lmap8.wid];
                             } else {
@@ -3444,9 +3256,13 @@ class LevelDisp extends Process {
                         } else {
                             var29 = false;
                         }
+                        var var163: Bool;
                         if (var29) {
+                            var lmap9: LevelMap;
                             lmap9 = this.lmap;
+                            var var156: Int;
                             if (cx >= 0 && cx < lmap9.wid && ymin - 1 >= 0 && ymin - 1 < lmap9.hei) {
+                                var wid10: Int;
                                 wid10 = lmap9.wid;
                                 var156 = lmap9.decoGrid[cx + (ymin - 1) * lmap9.wid];
                             } else {
@@ -3463,20 +3279,30 @@ class LevelDisp extends Process {
                     }
                     if (cy + 1 - ymin >= 5) {
                         while (true) {
+                            var valid: Bool;
                             valid = true;
+                            var var171: Int;
                             var171 = cy + 1;
                             for (y in ymin...var171) {
+                                var var225: Bool;
                                 if (y == cy) {
+                                    var lmap10: LevelMap;
                                     lmap10 = this.lmap;
+                                    var var181: Int;
                                     if (cx + 1 >= 0 && cx + 1 < lmap10.wid && y >= 0 && y < lmap10.hei) {
+                                        var wid3: Int;
                                         wid3 = lmap10.wid;
                                         var181 = lmap10.decoGrid[cx + 1 + y * lmap10.wid];
                                     } else {
                                         var181 = 0;
                                     }
+                                    var var204: Bool;
                                     if (var181 & 180806 == 512) {
+                                        var lmap5: LevelMap;
                                         lmap5 = this.lmap;
+                                        var var198: Int;
                                         if (cx + 1 >= 0 && cx + 1 < lmap5.wid && y >= 0 && y < lmap5.hei) {
+                                            var wid4: Int;
                                             wid4 = lmap5.wid;
                                             var198 = lmap5.decoGrid[cx + 1 + y * lmap5.wid];
                                         } else {
@@ -3487,8 +3313,11 @@ class LevelDisp extends Process {
                                         var204 = false;
                                     }
                                     if (var204) {
+                                        var lmap11: LevelMap;
                                         lmap11 = this.lmap;
+                                        var var217: Int;
                                         if (cx + 1 >= 0 && cx + 1 < lmap11.wid && y >= 0 && y < lmap11.hei) {
+                                            var wid11: Int;
                                             wid11 = lmap11.wid;
                                             var217 = lmap11.decoGrid[cx + 1 + y * lmap11.wid];
                                         } else {
@@ -3501,16 +3330,23 @@ class LevelDisp extends Process {
                                         valid = false;
                                     }
                                 } else {
+                                    var lmap12: LevelMap;
                                     lmap12 = this.lmap;
+                                    var var238: Int;
                                     if (cx + 1 >= 0 && cx + 1 < lmap12.wid && y >= 0 && y < lmap12.hei) {
+                                        var wid12: Int;
                                         wid12 = lmap12.wid;
                                         var238 = lmap12.decoGrid[cx + 1 + y * lmap12.wid];
                                     } else {
                                         var238 = 0;
                                     }
+                                    var var263: Bool;
                                     if (var238 & 180294 == 0) {
+                                        var lmap13: LevelMap;
                                         lmap13 = this.lmap;
+                                        var var257: Int;
                                         if (cx + 1 >= 0 && cx + 1 < lmap13.wid && y >= 0 && y < lmap13.hei) {
+                                            var wid13: Int;
                                             wid13 = lmap13.wid;
                                             var257 = lmap13.decoGrid[cx + 1 + y * lmap13.wid];
                                         } else {
@@ -3521,8 +3357,11 @@ class LevelDisp extends Process {
                                         var263 = false;
                                     }
                                     if (var263) {
+                                        var lmap14: LevelMap;
                                         lmap14 = this.lmap;
+                                        var var276: Int;
                                         if (cx + 1 >= 0 && cx + 1 < lmap14.wid && y >= 0 && y < lmap14.hei) {
+                                            var wid14: Int;
                                             wid14 = lmap14.wid;
                                             var276 = lmap14.decoGrid[cx + 1 + y * lmap14.wid];
                                         } else {
@@ -3552,21 +3391,34 @@ class LevelDisp extends Process {
                             z.ymax = cy + 1;
                             z.hasGround = true;
                             z.fullRect = true;
+                            var lmap15: LevelMap;
                             lmap15 = this.lmap;
                             z.init(this.lmap);
+                            var lmap16: LevelMap;
                             lmap16 = this.lmap;
+                            var var41: DecoFlag;
                             var41 = DecoFlag.Decorated;
+                            var zXmin: Int;
                             zXmin = z.xmin;
+                            var zYmin: Int;
                             zYmin = z.ymin;
+                            var zXmin2: Int;
                             zXmin2 = z.xmin;
+                            var var300: Int;
                             var300 = z.xmax - z.xmin;
+                            var zYmin2: Int;
                             zYmin2 = z.ymin;
+                            var var304: Int;
                             var304 = z.ymax - z.ymin;
                             for (var305 in 0...var304) {
                                 for (var42 in 0...var300) {
+                                    var wid5: Int;
                                     wid5 = lmap16.wid;
+                                    var var309: Int;
                                     var309 = zXmin + var42 + (zYmin + var305) * lmap16.wid;
+                                    var decoGrid2: Array<Int>;
                                     decoGrid2 = lmap16.decoGrid;
+                                    var var312: Int;
                                     var312 = Type.enumIndex(var41);
                                     decoGrid2[var309] = decoGrid2[var309] | 1 << var312;
                                 }
@@ -3587,28 +3439,41 @@ class LevelDisp extends Process {
             start = -1;
             bgWall1 = null;
             inv1 = null;
+            var lmap17: LevelMap;
             lmap17 = this.lmap;
+            var var331: Int;
             var331 = this.lmap.wid - 1;
             for (cx in 0...var331) {
+                var lmap18: LevelMap;
                 lmap18 = this.lmap;
+                var flags: Int;
                 if (cx >= 0 && cx < lmap18.wid && cy >= 0 && cy < lmap18.hei) {
+                    var wid15: Int;
                     wid15 = lmap18.wid;
                     flags = lmap18.decoGrid[cx + cy * lmap18.wid];
                 } else {
                     flags = 0;
                 }
                 if (flags & 180230 == 0 && flags & 8704 != 0) {
+                    var lmap19: LevelMap;
                     lmap19 = this.lmap;
+                    var var361: Int;
                     if (cx >= 0 && cx < lmap19.wid && cy >= 0 && cy < lmap19.hei) {
+                        var wid16: Int;
                         wid16 = lmap19.wid;
                         var361 = lmap19.decoGrid[cx + cy * lmap19.wid];
                     } else {
                         var361 = 0;
                     }
+                    var var52: Null<Bool>;
                     var52 = var361 & bgMask == bgReq;
+                    var var384: Bool;
                     if (bgWall1 == var52) {
+                        var lmap20: LevelMap;
                         lmap20 = this.lmap;
+                        var var376: Int;
                         if (cx >= 0 && cx < lmap20.wid && cy >= 0 && cy < lmap20.hei) {
+                            var wid17: Int;
                             wid17 = lmap20.wid;
                             var376 = lmap20.decoGrid[cx + cy * lmap20.wid];
                         } else {
@@ -3619,20 +3484,27 @@ class LevelDisp extends Process {
                         var384 = true;
                     }
                     if (var384 && start > -1) {
+                        var decoZone: DecoZone;
                         decoZone = new DecoZone(null, null, null, null);
                         decoZone.xmin = start;
                         decoZone.xmax = cx;
                         decoZone.hasGround = true;
                         decoZone.ymax = cy + 1;
                         decoZone.ymin = -1;
+                        var xmax2: Int;
                         xmax2 = decoZone.xmax;
                         for (var396 in decoZone.xmin...xmax2) {
+                            var var397: Int;
                             var397 = decoZone.ymax;
                             while (true) {
                                 var397--;
+                                var var419: Bool;
                                 if (var397 > 0) {
+                                    var lmap21: LevelMap;
                                     lmap21 = this.lmap;
+                                    var var412: Int;
                                     if (var396 >= 0 && var396 < lmap21.wid && var397 - 1 >= 0 && var397 - 1 < lmap21.hei) {
+                                        var wid18: Int;
                                         wid18 = lmap21.wid;
                                         var412 = lmap21.decoGrid[var396 + (var397 - 1) * lmap21.wid];
                                     } else {
@@ -3650,26 +3522,41 @@ class LevelDisp extends Process {
                                 decoZone.ymin = var397;
                             }
                         }
+                        var ymin2: Int;
                         ymin2 = decoZone.ymin;
                         if (decoZone.ymax - decoZone.ymin >= 5) {
+                            var ymax2: Int;
                             ymax2 = decoZone.ymax;
                             decoZone.ymin = decoZone.ymax - 5;
                         }
+                        var lmap22: LevelMap;
                         lmap22 = this.lmap;
                         decoZone.init(this.lmap);
+                        var lmap23: LevelMap;
                         lmap23 = this.lmap;
+                        var var430: DecoFlag;
                         var430 = DecoFlag.Decorated;
+                        var xmin2: Int;
                         xmin2 = decoZone.xmin;
+                        var ymin3: Int;
                         ymin3 = decoZone.ymin;
+                        var xmin3: Int;
                         xmin3 = decoZone.xmin;
+                        var var435: Int;
                         var435 = decoZone.xmax - decoZone.xmin;
+                        var ymin4: Int;
                         ymin4 = decoZone.ymin;
+                        var var439: Int;
                         var439 = decoZone.ymax - decoZone.ymin;
                         for (var440 in 0...var439) {
                             for (var443 in 0...var435) {
+                                var wid19: Int;
                                 wid19 = lmap23.wid;
+                                var var448: Int;
                                 var448 = xmin2 + var443 + (ymin3 + var440) * lmap23.wid;
+                                var decoGrid3: Array<Int>;
                                 decoGrid3 = lmap23.decoGrid;
+                                var var451: Int;
                                 var451 = Type.enumIndex(var430);
                                 decoGrid3[var448] = decoGrid3[var448] | 1 << var451;
                             }
@@ -3680,16 +3567,22 @@ class LevelDisp extends Process {
                     }
                     if (start < 0) {
                         start = cx;
+                        var lmap24: LevelMap;
                         lmap24 = this.lmap;
+                        var var475: Int;
                         if (cx >= 0 && cx < lmap24.wid && cy >= 0 && cy < lmap24.hei) {
+                            var wid20: Int;
                             wid20 = lmap24.wid;
                             var475 = lmap24.decoGrid[cx + cy * lmap24.wid];
                         } else {
                             var475 = 0;
                         }
                         bgWall1 = var475 & bgMask == bgReq;
+                        var lmap25: LevelMap;
                         lmap25 = this.lmap;
+                        var var492: Int;
                         if (cx >= 0 && cx < lmap25.wid && cy >= 0 && cy < lmap25.hei) {
+                            var wid21: Int;
                             wid21 = lmap25.wid;
                             var492 = lmap25.decoGrid[cx + cy * lmap25.wid];
                         } else {
@@ -3699,20 +3592,27 @@ class LevelDisp extends Process {
                     }
                 } else {
                     if (start > -1) {
+                        var decoZone2: DecoZone;
                         decoZone2 = new DecoZone(null, null, null, null);
                         decoZone2.xmin = start;
                         decoZone2.xmax = cx;
                         decoZone2.hasGround = true;
                         decoZone2.ymax = cy + 1;
                         decoZone2.ymin = -1;
+                        var xmax3: Int;
                         xmax3 = decoZone2.xmax;
                         for (var513 in decoZone2.xmin...xmax3) {
+                            var var514: Int;
                             var514 = decoZone2.ymax;
                             while (true) {
                                 var514--;
+                                var var536: Bool;
                                 if (var514 > 0) {
+                                    var lmap26: LevelMap;
                                     lmap26 = this.lmap;
+                                    var var529: Int;
                                     if (var513 >= 0 && var513 < lmap26.wid && var514 - 1 >= 0 && var514 - 1 < lmap26.hei) {
+                                        var wid22: Int;
                                         wid22 = lmap26.wid;
                                         var529 = lmap26.decoGrid[var513 + (var514 - 1) * lmap26.wid];
                                     } else {
@@ -3730,26 +3630,41 @@ class LevelDisp extends Process {
                                 decoZone2.ymin = var514;
                             }
                         }
+                        var ymin5: Int;
                         ymin5 = decoZone2.ymin;
                         if (decoZone2.ymax - decoZone2.ymin >= 5) {
+                            var ymax3: Int;
                             ymax3 = decoZone2.ymax;
                             decoZone2.ymin = decoZone2.ymax - 5;
                         }
+                        var lmap27: LevelMap;
                         lmap27 = this.lmap;
                         decoZone2.init(this.lmap);
+                        var lmap28: LevelMap;
                         lmap28 = this.lmap;
+                        var var547: DecoFlag;
                         var547 = DecoFlag.Decorated;
+                        var xmin4: Int;
                         xmin4 = decoZone2.xmin;
+                        var ymin6: Int;
                         ymin6 = decoZone2.ymin;
+                        var xmin5: Int;
                         xmin5 = decoZone2.xmin;
+                        var var552: Int;
                         var552 = decoZone2.xmax - decoZone2.xmin;
+                        var ymin7: Int;
                         ymin7 = decoZone2.ymin;
+                        var var556: Int;
                         var556 = decoZone2.ymax - decoZone2.ymin;
                         for (var557 in 0...var556) {
                             for (var560 in 0...var552) {
+                                var wid23: Int;
                                 wid23 = lmap28.wid;
+                                var var565: Int;
                                 var565 = xmin4 + var560 + (ymin6 + var557) * lmap28.wid;
+                                var decoGrid4: Array<Int>;
                                 decoGrid4 = lmap28.decoGrid;
+                                var var568: Int;
                                 var568 = Type.enumIndex(var547);
                                 decoGrid4[var565] = decoGrid4[var565] | 1 << var568;
                             }
@@ -3767,28 +3682,41 @@ class LevelDisp extends Process {
             start = -1;
             bgWall1 = null;
             inv1 = null;
+            var lmap29: LevelMap;
             lmap29 = this.lmap;
+            var var593: Int;
             var593 = this.lmap.wid - 1;
             for (cx in 0...var593) {
+                var lmap30: LevelMap;
                 lmap30 = this.lmap;
+                var var604: Int;
                 if (cx >= 0 && cx < lmap30.wid && cy >= 0 && cy < lmap30.hei) {
+                    var wid24: Int;
                     wid24 = lmap30.wid;
                     var604 = lmap30.decoGrid[cx + cy * lmap30.wid];
                 } else {
                     var604 = 0;
                 }
                 if (var604 & 4341766 == 4194304) {
+                    var lmap31: LevelMap;
                     lmap31 = this.lmap;
+                    var var621: Int;
                     if (cx >= 0 && cx < lmap31.wid && cy >= 0 && cy < lmap31.hei) {
+                        var wid25: Int;
                         wid25 = lmap31.wid;
                         var621 = lmap31.decoGrid[cx + cy * lmap31.wid];
                     } else {
                         var621 = 0;
                     }
+                    var var627: Null<Bool>;
                     var627 = var621 & bgMask == bgReq;
+                    var var647: Bool;
                     if (bgWall1 == var627) {
+                        var lmap32: LevelMap;
                         lmap32 = this.lmap;
+                        var var638: Int;
                         if (cx >= 0 && cx < lmap32.wid && cy >= 0 && cy < lmap32.hei) {
+                            var wid26: Int;
                             wid26 = lmap32.wid;
                             var638 = lmap32.decoGrid[cx + cy * lmap32.wid];
                         } else {
@@ -3799,6 +3727,7 @@ class LevelDisp extends Process {
                         var647 = true;
                     }
                     if (var647 && start > -1) {
+                        var decoZone3: DecoZone;
                         decoZone3 = new DecoZone(null, null, null, null);
                         decoZone3.xmin = start;
                         decoZone3.xmax = cx;
@@ -3807,18 +3736,26 @@ class LevelDisp extends Process {
                         decoZone3.ymax = 99999;
                         decoZone3.hasGround = false;
                         decoZone3.hasCeiling = true;
+                        var xmax4: Int;
                         xmax4 = decoZone3.xmax;
                         for (var660 in decoZone3.xmin...xmax4) {
+                            var lmap33: LevelMap;
                             lmap33 = this.lmap;
+                            var var680: Bool;
                             if (var660 >= 0 && var660 < lmap33.wid && cy - 1 >= 0 && cy - 1 < lmap33.hei) {
+                                var wid27: Int;
                                 wid27 = lmap33.wid;
                                 var680 = lmap33.collisions[var660 + (cy - 1) * lmap33.wid] & 225 == 1;
                             } else {
                                 var680 = true;
                             }
+                            var var700: Bool;
                             if (var680) {
+                                var lmap34: LevelMap;
                                 lmap34 = this.lmap;
+                                var var693: Int;
                                 if (var660 >= 0 && var660 < lmap34.wid && cy - 1 >= 0 && cy - 1 < lmap34.hei) {
+                                    var wid28: Int;
                                     wid28 = lmap34.wid;
                                     var693 = lmap34.decoGrid[var660 + (cy - 1) * lmap34.wid];
                                 } else {
@@ -3831,12 +3768,17 @@ class LevelDisp extends Process {
                             if (var700) {
                                 decoZone3.hasCeiling = false;
                             }
+                            var var702: Int;
                             var702 = decoZone3.ymin;
                             while (true) {
                                 var702++;
+                                var var723: Bool;
                                 if (var702 < this.lmap.hei) {
+                                    var lmap35: LevelMap;
                                     lmap35 = this.lmap;
+                                    var var716: Int;
                                     if (var660 >= 0 && var660 < lmap35.wid && var702 >= 0 && var702 < lmap35.hei) {
+                                        var wid29: Int;
                                         wid29 = lmap35.wid;
                                         var716 = lmap35.decoGrid[var660 + var702 * lmap35.wid];
                                     } else {
@@ -3854,21 +3796,34 @@ class LevelDisp extends Process {
                                 decoZone3.ymax = var702;
                             }
                         }
+                        var lmap36: LevelMap;
                         lmap36 = this.lmap;
                         decoZone3.init(this.lmap);
+                        var lmap37: LevelMap;
                         lmap37 = this.lmap;
+                        var var727: DecoFlag;
                         var727 = DecoFlag.Decorated;
+                        var xmin6: Int;
                         xmin6 = decoZone3.xmin;
+                        var ymin8: Int;
                         ymin8 = decoZone3.ymin;
+                        var xmin7: Int;
                         xmin7 = decoZone3.xmin;
+                        var var732: Int;
                         var732 = decoZone3.xmax - decoZone3.xmin;
+                        var ymin9: Int;
                         ymin9 = decoZone3.ymin;
+                        var var736: Int;
                         var736 = decoZone3.ymax - decoZone3.ymin;
                         for (var737 in 0...var736) {
                             for (var740 in 0...var732) {
+                                var wid30: Int;
                                 wid30 = lmap37.wid;
+                                var var745: Int;
                                 var745 = xmin6 + var740 + (ymin8 + var737) * lmap37.wid;
+                                var decoGrid5: Array<Int>;
                                 decoGrid5 = lmap37.decoGrid;
+                                var var748: Int;
                                 var748 = Type.enumIndex(var727);
                                 decoGrid5[var745] = decoGrid5[var745] | 1 << var748;
                             }
@@ -3879,16 +3834,22 @@ class LevelDisp extends Process {
                     }
                     if (start < 0) {
                         start = cx;
+                        var lmap38: LevelMap;
                         lmap38 = this.lmap;
+                        var var774: Int;
                         if (cx >= 0 && cx < lmap38.wid && cy >= 0 && cy < lmap38.hei) {
+                            var wid31: Int;
                             wid31 = lmap38.wid;
                             var774 = lmap38.decoGrid[cx + cy * lmap38.wid];
                         } else {
                             var774 = 0;
                         }
                         bgWall1 = var774 & bgMask == bgReq;
+                        var lmap39: LevelMap;
                         lmap39 = this.lmap;
+                        var var791: Int;
                         if (cx >= 0 && cx < lmap39.wid && cy >= 0 && cy < lmap39.hei) {
+                            var wid32: Int;
                             wid32 = lmap39.wid;
                             var791 = lmap39.decoGrid[cx + cy * lmap39.wid];
                         } else {
@@ -3898,6 +3859,7 @@ class LevelDisp extends Process {
                     }
                 } else {
                     if (start > -1) {
+                        var decoZone4: DecoZone;
                         decoZone4 = new DecoZone(null, null, null, null);
                         decoZone4.xmin = start;
                         decoZone4.xmax = cx;
@@ -3906,18 +3868,26 @@ class LevelDisp extends Process {
                         decoZone4.ymax = 99999;
                         decoZone4.hasGround = false;
                         decoZone4.hasCeiling = true;
+                        var xmax5: Int;
                         xmax5 = decoZone4.xmax;
                         for (var812 in decoZone4.xmin...xmax5) {
+                            var lmap40: LevelMap;
                             lmap40 = this.lmap;
+                            var var832: Bool;
                             if (var812 >= 0 && var812 < lmap40.wid && cy - 1 >= 0 && cy - 1 < lmap40.hei) {
+                                var wid33: Int;
                                 wid33 = lmap40.wid;
                                 var832 = lmap40.collisions[var812 + (cy - 1) * lmap40.wid] & 225 == 1;
                             } else {
                                 var832 = true;
                             }
+                            var var852: Bool;
                             if (var832) {
+                                var lmap41: LevelMap;
                                 lmap41 = this.lmap;
+                                var var845: Int;
                                 if (var812 >= 0 && var812 < lmap41.wid && cy - 1 >= 0 && cy - 1 < lmap41.hei) {
+                                    var wid34: Int;
                                     wid34 = lmap41.wid;
                                     var845 = lmap41.decoGrid[var812 + (cy - 1) * lmap41.wid];
                                 } else {
@@ -3930,12 +3900,17 @@ class LevelDisp extends Process {
                             if (var852) {
                                 decoZone4.hasCeiling = false;
                             }
+                            var var854: Int;
                             var854 = decoZone4.ymin;
                             while (true) {
                                 var854++;
+                                var var875: Bool;
                                 if (var854 < this.lmap.hei) {
+                                    var lmap42: LevelMap;
                                     lmap42 = this.lmap;
+                                    var var868: Int;
                                     if (var812 >= 0 && var812 < lmap42.wid && var854 >= 0 && var854 < lmap42.hei) {
+                                        var wid35: Int;
                                         wid35 = lmap42.wid;
                                         var868 = lmap42.decoGrid[var812 + var854 * lmap42.wid];
                                     } else {
@@ -3953,21 +3928,34 @@ class LevelDisp extends Process {
                                 decoZone4.ymax = var854;
                             }
                         }
+                        var lmap43: LevelMap;
                         lmap43 = this.lmap;
                         decoZone4.init(this.lmap);
+                        var lmap44: LevelMap;
                         lmap44 = this.lmap;
+                        var var879: DecoFlag;
                         var879 = DecoFlag.Decorated;
+                        var xmin8: Int;
                         xmin8 = decoZone4.xmin;
+                        var ymin10: Int;
                         ymin10 = decoZone4.ymin;
+                        var xmin9: Int;
                         xmin9 = decoZone4.xmin;
+                        var var884: Int;
                         var884 = decoZone4.xmax - decoZone4.xmin;
+                        var ymin11: Int;
                         ymin11 = decoZone4.ymin;
+                        var var888: Int;
                         var888 = decoZone4.ymax - decoZone4.ymin;
                         for (var889 in 0...var888) {
                             for (var892 in 0...var884) {
+                                var wid36: Int;
                                 wid36 = lmap44.wid;
+                                var var897: Int;
                                 var897 = xmin8 + var892 + (ymin10 + var889) * lmap44.wid;
+                                var decoGrid6: Array<Int>;
                                 decoGrid6 = lmap44.decoGrid;
+                                var var900: Int;
                                 var900 = Type.enumIndex(var879);
                                 decoGrid6[var897] = decoGrid6[var897] | 1 << var900;
                             }
@@ -3984,19 +3972,31 @@ class LevelDisp extends Process {
             zones = cast zones.concat(this.lmap.listDecoZones(64, 4));
             var freeWallZones: Array<DecoZone> = this.lmap.listDecoZones(8, 4, 147462);
             for (z in freeWallZones) {
+                var lmap45: LevelMap;
                 lmap45 = this.lmap;
+                var var933: DecoFlag;
                 var933 = DecoFlag.Decorated;
+                var zXmin3: Int;
                 zXmin3 = z.xmin;
+                var zYmin3: Int;
                 zYmin3 = z.ymin;
+                var zXmin4: Int;
                 zXmin4 = z.xmin;
+                var var938: Int;
                 var938 = z.xmax - z.xmin;
+                var zYmin4: Int;
                 zYmin4 = z.ymin;
+                var var942: Int;
                 var942 = z.ymax - z.ymin;
                 for (var943 in 0...var942) {
                     for (var946 in 0...var938) {
+                        var wid37: Int;
                         wid37 = lmap45.wid;
+                        var var951: Int;
                         var951 = zXmin3 + var946 + (zYmin3 + var943) * lmap45.wid;
+                        var decoGrid7: Array<Int>;
                         decoGrid7 = lmap45.decoGrid;
+                        var var954: Int;
                         var954 = Type.enumIndex(var933);
                         decoGrid7[var951] = decoGrid7[var951] | 1 << var954;
                     }
@@ -4008,7 +4008,6 @@ class LevelDisp extends Process {
     }
 
     public function spawnPirates(): Void {
-        var var20: Float;
         if (pr.Game.ME == null || pr.Game.ME.hero == null) {
             return;
         }
@@ -4036,6 +4035,7 @@ class LevelDisp extends Process {
         var spawnPirates2: (Void -> Void) = this.spawnPirates;
         var var90: Float = 8.0;
         var var19: Float = 7.0;
+        var var20: Float;
         if (null == null) {
             var20 = Math.random();
         } else {

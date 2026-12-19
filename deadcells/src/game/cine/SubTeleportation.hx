@@ -7,23 +7,19 @@ import tool.Cooldown.__ClosureCtx_6844;
 import tool.Cooldown.__ClosureCtx_6970;
 class SubTeleportation extends GameCinematic {
     public function new(hero: en.Hero, teleporter: Entity, t: tool.CPoint, targetIsTeleporter: Bool, onComplete: (Void -> Void), onEnd: (Void -> Void)) {
-        var xOff: Int;
-        var map2: LevelMap;
-        var var35: Int;
-        var tCy: Int;
-        var var48: Bool;
-        var map3: LevelMap;
-        var var54: Int;
-        var tCy2: Int;
-        var var103: Int;
         super();
         var c: Int = 16101164;
+        var xOff: Int;
         if (!targetIsTeleporter) {
             xOff = 0;
         } else {
+            var var48: Bool;
             if (teleporter.cx < t.cx) {
+                var map2: LevelMap;
                 map2 = hero._level.map;
+                var var35: Int;
                 var35 = t.cx + 1;
+                var tCy: Int;
                 tCy = t.cy;
                 var48 = !(var35 < 0 || var35 >= map2.wid || tCy < 0 || tCy >= map2.hei || map2.collisions[var35 + tCy * map2.wid] & 1 != 0);
             } else {
@@ -32,8 +28,11 @@ class SubTeleportation extends GameCinematic {
             if (var48) {
                 xOff = 1;
             } else {
+                var map3: LevelMap;
                 map3 = hero._level.map;
+                var var54: Int;
                 var54 = t.cx - 1;
+                var tCy2: Int;
                 tCy2 = t.cy;
                 xOff = (!(var54 < 0 || var54 >= map3.wid || tCy2 < 0 || tCy2 >= map3.hei || map3.collisions[var54 + tCy2 * map3.wid] & 1 != 0) ? -1 : 0);
             }
@@ -41,6 +40,7 @@ class SubTeleportation extends GameCinematic {
         var tang: Float = Math.atan2((t.cy + 0.5) * 24.0 - ((hero.cy + hero.yr) * 24.0 - hero.hei * 0.5), (t.cx + 0.5) * 24.0 - (hero.cx + hero.xr) * 24.0);
         if (hero.cy != teleporter.cy) {
             var teleporterCx: Int = teleporter.cx;
+            var var103: Int;
             if (hero == null) {
                 var103 = teleporter.dir;
             } else {

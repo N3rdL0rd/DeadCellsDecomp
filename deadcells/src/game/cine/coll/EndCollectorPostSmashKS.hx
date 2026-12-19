@@ -20,10 +20,6 @@ class EndCollectorPostSmashKS extends GameCinematic {
     public var exitDir: Int;
 
     public function new() {
-        var var10: Room;
-        var var13: LevelMap;
-        var var45: Room;
-        var var47: LevelMap;
         this.exitDir = 0;
         this.roomCenterX = 0.0;
         super();
@@ -32,9 +28,11 @@ class EndCollectorPostSmashKS extends GameCinematic {
         this.endMask.alpha = 0.0;
         pr.Game.ME.root.addChildAt(this.endMask, 999);
         var hero3: en.Hero = this.hero;
+        var var10: Room;
         if (hero3._level == null) {
             var10 = null;
         } else {
+            var var13: LevelMap;
             if (hero3._level == null) {
                 var13 = null;
             } else {
@@ -44,9 +42,11 @@ class EndCollectorPostSmashKS extends GameCinematic {
         }
         var x2: Int = var10.x;
         var hero2: en.Hero = this.hero;
+        var var45: Room;
         if (hero2._level == null) {
             var45 = null;
         } else {
+            var var47: LevelMap;
             if (hero2._level == null) {
                 var47 = null;
             } else {
@@ -231,19 +231,19 @@ class EndCollectorPostSmashKS extends GameCinematic {
     }
 
     public override function onResize(): Void {
-        var var19: Int;
-        var var24: Int;
         super.onResize();
         if (this.endMask != null) {
             this.endMask.clear();
             this.endMask.beginFill(0, 1.0);
             var endMask2: h2d.Graphics = this.endMask;
+            var var19: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var19 = Process.CUSTOM_STAGE_WIDTH;
             } else {
                 var19 = hxd.Window.getInstance().get_width();
             }
             var var13: Float = var19;
+            var var24: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var24 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -255,19 +255,18 @@ class EndCollectorPostSmashKS extends GameCinematic {
     }
 
     public override function update(): Void {
-        var var10: Bool;
-        var var40: Float;
-        var var13: CdInst;
-        var var59: CdInst;
-        var var71: Bool;
         super.update();
+        var var71: Bool;
         if (this.cd.fastCheck.exists(#if deadcells_windows 849346560 #else 847249408 #end)) {
             var cd2: Cooldown = this.cd;
             var var33: Float = (1.0 + Math.random() * 0.5) * this.cd.baseFps;
+            var var10: Bool;
             if (cd2.fastCheck.exists(851443712)) {
                 var10 = true;
             } else {
+                var var40: Float;
                 var40 = Math.ffloor(var33 * 1000.0) / 1000.0;
+                var var13: CdInst;
                 var13 = cd2._getCdObject(851443712);
                 if (var13 != null && var40 < var13.frames && false) {
                 } else {
@@ -290,6 +289,7 @@ class EndCollectorPostSmashKS extends GameCinematic {
                         if (var40 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
+                            var var59: CdInst;
                             var59 = cd2._getCdObject(851443712);
                             if (var59 == null) {
                                 throw 'cannot bind onComplete(${851443712}): cooldown ${851443712} isn\'t running';

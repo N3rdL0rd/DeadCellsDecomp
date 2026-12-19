@@ -428,8 +428,6 @@ class Cemetery extends BiomeDisp {
     }
 
     public function addSmallDoors(z: DecoZone): Void {
-        var doorX: Int;
-        var lightX: Int;
         var d: { var space: Int; var tile: String; } = this.rng.arrayPick((cast this.smallDoorTiles : Array<Dynamic>));
         var ndoors: Int = Std.int((z.xmax - z.xmin) / d.space);
         if (ndoors == 0) {
@@ -440,8 +438,10 @@ class Cemetery extends BiomeDisp {
         var floorY: Int = z.ymax * 24;
         var lightY: Int = floorY - 48;
         for (i in 0...ndoors) {
+            var doorX: Int;
             doorX = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
             if (i < ndoors - 1) {
+                var lightX: Int;
                 lightX = doorX + (Std.int(tile.width + margin) >> 1);
                 super.addTorch(lightX, lightY, null);
             }
@@ -583,12 +583,6 @@ class Cemetery extends BiomeDisp {
     }
 
     public function addCandleBones(z: DecoZone): Void {
-        var candleX: Int;
-        var sbAlcovesTorches2: HSpriteBatch;
-        var fx: HSpriteBE;
-        var fxPivot: SpritePivot;
-        var fxPivot2: SpritePivot;
-        var var124: AnimManager;
         var n: Int = Std.int((z.xmax - z.xmin) / 4.0);
         if (n == 0) {
             return;
@@ -598,14 +592,18 @@ class Cemetery extends BiomeDisp {
         var floorY: Int = z.ymax * 24;
         var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
         for (i in 0...n) {
+            var candleX: Int;
             candleX = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
             super.addPixelTile(this.groupMainProps, tile, candleX, floorY, 786432, null, null, null, null, null);
             if (fxLevelCandle != null) {
+                var sbAlcovesTorches2: HSpriteBatch;
                 sbAlcovesTorches2 = this.sbAlcovesTorches;
                 if (sbAlcovesTorches2.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
                     sbAlcovesTorches2.tile.setTexture(fxLevelCandle.pages[0].innerTex);
                 }
+                var fx: HSpriteBE;
                 fx = new HSpriteBE(sbAlcovesTorches2, fxLevelCandle, "fxCandleBones", 0);
+                var fxPivot: SpritePivot;
                 fxPivot = fx.pivot;
                 fxPivot.centerFactorX = 0.0;
                 fxPivot.centerFactorY = 0.0;
@@ -622,6 +620,7 @@ class Cemetery extends BiomeDisp {
                     }
                 }
                 fx._animManager.play("fxCandleBones", 99999, null);
+                var fxPivot2: SpritePivot;
                 fxPivot2 = fx.pivot;
                 fxPivot2.centerFactorX = 0.5;
                 fxPivot2.centerFactorY = 1.0;
@@ -639,6 +638,7 @@ class Cemetery extends BiomeDisp {
                         fx.onAnimManAlloc(fx._animManager);
                     }
                 }
+                var var124: AnimManager;
                 var124 = fx._animManager;
                 if (!var124.destroyed && var124.stack.length > 0) {
                     var124.stack[var124.stack.length - 1].speed = 0.25;
@@ -649,26 +649,24 @@ class Cemetery extends BiomeDisp {
     }
 
     public function renderBackground(): Void {
-        var var19: Int;
-        var lmap2: LevelMap;
-        var collisions2: Array<Int>;
-        var wid2: Int;
-        var var21: Int;
-        var c: Int;
-        var e1: h2d.Bitmap;
-        var var119: Int;
         this.cloudGroups = ([] : Array<ParallaxGroup>);
         var outPlats: Array<DecoPlatform> = this.lmap.listDecoPlatforms(6, 512, 10);
         var horizonY: Int = 0;
         var stack: Array<Int> = new Array<Int>();
         var lmapWid: Int = this.lmap.wid;
+        var var19: Int;
         for (cx in 0...lmapWid) {
             var19 = this.lmap.hei;
             for (cy in 1...var19) {
+                var lmap2: LevelMap;
                 lmap2 = this.lmap;
+                var collisions2: Array<Int>;
                 collisions2 = lmap2.collisions;
+                var wid2: Int;
                 wid2 = lmap2.wid;
+                var var21: Int;
                 var21 = cx + cy * wid2;
+                var c: Int;
                 if ((cx + cy * wid2 : UInt) >= (collisions2.length : UInt)) {
                     c = 0;
                 } else {
@@ -851,6 +849,7 @@ class Cemetery extends BiomeDisp {
             tiles.push(this.level.slib.getTile("bg/fog", var19, 0.0, 0.7, null));
         }
         p2.hfill(tiles, horizonY, null, null, null, this.rng.random, null);
+        var e1: h2d.Bitmap;
         if (this.lmap.infos.id == "Cemetery") {
             p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
             e1 = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode)), p);
@@ -879,6 +878,7 @@ class Cemetery extends BiomeDisp {
         super.applyLayerConf(p2, "BackgroundNear");
         var levelSlib10: SpriteLib = this.level.slib;
         botTiles = ([] : Array<h2d.Tile>);
+        var var119: Int;
         var var119: Int = 0;
         for (var119_it in (levelSlib10.groups.get("bg/bgNearA") : LibGroup).anim) {
             var119 = var119_it;
@@ -940,12 +940,12 @@ class Cemetery extends BiomeDisp {
     }
 
     public override function reloadRenderConf(): Void {
-        var cbColor: h3d.Vector;
-        var cloudColor2: h3d.Vector;
         super.reloadRenderConf();
         if (this.cloudGroups != null) {
             for (cb in this.cloudGroups) {
+                var cbColor: h3d.Vector;
                 cbColor = cb.color;
+                var cloudColor2: h3d.Vector;
                 cloudColor2 = this.cloudColor;
                 cbColor.x = cloudColor2.x;
                 cbColor.y = cloudColor2.y;
@@ -961,12 +961,12 @@ class Cemetery extends BiomeDisp {
     }
 
     public override function clear(): Void {
-        var e: h2d.Object<Dynamic>;
         super.clear();
         if (this.sbAlcovesTorches != null) {
             var sbAlcovesTorchesChildren: Array<h2d.Object<Dynamic>> = cast this.sbAlcovesTorches.children;
             var length2: Int = sbAlcovesTorchesChildren.length;
             for (var6 in 0...length2) {
+                var e: h2d.Object<Dynamic>;
                 e = sbAlcovesTorchesChildren[var6];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);

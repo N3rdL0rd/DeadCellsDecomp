@@ -106,19 +106,6 @@ class AnimatedPaw {
     }
 
     public function update(currentMobSpeed: Float): Void {
-        var ratio: Float;
-        var moveToX: Float;
-        var anchoredPoint4: tool.FPoint;
-        var var86: Float;
-        var moveToY: Float;
-        var anchoredPoint5: tool.FPoint;
-        var var94: Float;
-        var yStepOffset2: Float;
-        var offset: Float;
-        var var104: Int;
-        var anchoredPoint6: tool.FPoint;
-        var anchoredPoint7: tool.FPoint;
-        var cd2: tool.Cooldown;
         if (this.relativeToParent) {
             var parentMob2: en.Mob = this.parentMob;
             var offsetX: Float = (parentMob2.cx + parentMob2.xr) * 24.0 - this.lastParentPos.x;
@@ -142,22 +129,34 @@ class AnimatedPaw {
                 case 0, 2:
                 case 1:
                     if (this.cd.fastCheck.exists(945815552)) {
+                        var ratio: Float;
                         ratio = this.cd._getRatio(945815552);
+                        var moveToX: Float;
                         moveToX = this.moveTo.x;
+                        var anchoredPoint4: tool.FPoint;
                         anchoredPoint4 = this.anchoredPoint;
+                        var var86: Float;
                         var86 = (this.moveFrom.x - moveToX) * ratio;
                         anchoredPoint4.x = moveToX + var86;
+                        var moveToY: Float;
                         moveToY = this.moveTo.y;
+                        var anchoredPoint5: tool.FPoint;
                         anchoredPoint5 = this.anchoredPoint;
+                        var var94: Float;
                         var94 = (this.moveFrom.y - moveToY) * ratio;
                         anchoredPoint5.y = moveToY + var94;
+                        var offset: Float;
                         if (ratio > 0.5) {
+                            var yStepOffset2: Float;
                             yStepOffset2 = this.yStepOffset;
                             offset = yStepOffset2 + (0.0 - yStepOffset2) * (ratio * 2.0 - 1.0);
                         } else {
                             offset = this.yStepOffset * ratio;
                         }
+                        var var104: Int;
                         var104 = Type.enumIndex(this.mode);
+                        var anchoredPoint6: tool.FPoint;
+                        var anchoredPoint7: tool.FPoint;
                         switch (var104) {
                             case 0:
                                 anchoredPoint6 = this.anchoredPoint;
@@ -168,6 +167,7 @@ class AnimatedPaw {
                         }
                     } else {
                         this.state = en.mob.PawState.Fixed;
+                        var cd2: tool.Cooldown;
                         cd2 = this.cd;
                         cd2._setF(148897792, this.fixedCD / currentMobSpeed * this.cd.baseFps, false);
                     }

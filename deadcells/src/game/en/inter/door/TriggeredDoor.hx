@@ -19,12 +19,6 @@ class TriggeredDoor extends en.inter.Door {
     public var markerCustomId: String;
 
     public function new(lvl: pr.Level, x: Int, y: Int, customId: String, opened: Bool = false) {
-        var var15: Room;
-        var var16: LevelMap;
-        var var21: Null<Int>;
-        var var45: Room;
-        var var47: LevelMap;
-        var var63: User;
         super(lvl, x, y);
         this.markerCustomId = customId;
         this.hei = 96.0;
@@ -34,9 +28,11 @@ class TriggeredDoor extends en.inter.Door {
         this.autoClose = false;
         this.triggerability = Triggerability.Always;
         super.set_closed(!opened);
+        var var15: Room;
         if (this._level == null) {
             var15 = null;
         } else {
+            var var16: LevelMap;
             if (this._level == null) {
                 var16 = null;
             } else {
@@ -46,6 +42,7 @@ class TriggeredDoor extends en.inter.Door {
         }
         if (var15.rTemplate == "CemCavernExit") {
             var userStory: tool.StoryManager = this._level.game.user.story;
+            var var21: Null<Int>;
             if (userStory.counters.exists("cavernDoorOpened")) {
                 var21 = userStory.counters.get("cavernDoorOpened");
             } else {
@@ -55,9 +52,11 @@ class TriggeredDoor extends en.inter.Door {
                 super.set_closed(false);
             }
         }
+        var var45: Room;
         if (this._level == null) {
             var45 = null;
         } else {
+            var var47: LevelMap;
             if (this._level == null) {
                 var47 = null;
             } else {
@@ -69,6 +68,7 @@ class TriggeredDoor extends en.inter.Door {
             super.initLife(Std.int(cast 2), null);
             super.setAffectS(26, 99999.0);
             super.set_breakable(true);
+            var var63: User;
             if (this._level == null) {
                 var63 = null;
             } else {
@@ -83,9 +83,9 @@ class TriggeredDoor extends en.inter.Door {
     }
 
     public override function minimapTracking(): Void {
-        var var3: LevelMap;
         super.minimapTracking();
         if (this._closed) {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {
@@ -111,10 +111,6 @@ class TriggeredDoor extends en.inter.Door {
     }
 
     public override function onDie(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
         super.onDie();
         var face2: HSprite = this.face;
         if (null != null) {
@@ -129,6 +125,7 @@ class TriggeredDoor extends en.inter.Door {
                 face2.lib.addChild(face2);
             }
             if (face2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = face2.pivot;
                 pivot2.centerFactorX = face2.lib.defaultCenterX;
                 pivot2.centerFactorY = face2.lib.defaultCenterY;
@@ -142,6 +139,7 @@ class TriggeredDoor extends en.inter.Door {
         if (!face2.destroyed && face2.lib != null && face2.groupName != null) {
             var lib3: SpriteLib = face2.lib;
             var groupName2: String = face2.groupName;
+            var var16: LibGroup;
             if (groupName2 == null) {
                 var16 = lib3.currentGroup;
             } else {
@@ -150,11 +148,13 @@ class TriggeredDoor extends en.inter.Door {
             face2.group = var16;
             var lib2: SpriteLib = face2.lib;
             var groupName3: String = face2.groupName;
+            var var50: LibGroup;
             if (groupName3 == null) {
                 var50 = lib2.currentGroup;
             } else {
                 var50 = lib2.groups.get(groupName3);
             }
+            var var21: FrameData;
             if (var50 == null) {
                 var21 = null;
             } else {
@@ -186,36 +186,12 @@ class TriggeredDoor extends en.inter.Door {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var6: Room;
-        var var8: LevelMap;
-        var byCd: tool.Cooldown;
-        var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var24: Float;
-        var var70: Room;
-        var var72: LevelMap;
-        var var82: String;
-        var byCd3: tool.Cooldown;
-        var byCd4: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
-        var var97: Float;
-        var var135: Room;
-        var var137: LevelMap;
-        var var147: String;
-        var byCd5: tool.Cooldown;
-        var byCd6: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
-        var var162: Float;
-        var random2: Int;
-        var var205: String;
-        var byCd7: tool.Cooldown;
-        var byCd8: tool.Cooldown;
-        var get8: tool.Cooldown.CdInst;
-        var var232: Float;
         super.onActivate(by, lp);
+        var var6: Room;
         if (this._level == null) {
             var6 = null;
         } else {
+            var var8: LevelMap;
             if (this._level == null) {
                 var8 = null;
             } else {
@@ -228,9 +204,13 @@ class TriggeredDoor extends en.inter.Door {
             if (by.life > 0 && !by.destroyed) {
                 by.say(var34, null, null, null);
                 if (by.lastSay != null) {
+                    var byCd: tool.Cooldown;
                     byCd = by.cd;
+                    var byCd2: tool.Cooldown;
                     byCd2 = by.cd;
+                    var get2: tool.Cooldown.CdInst;
                     get2 = by.cd.fastCheck.get(226492416);
+                    var var24: Float;
                     if (get2 == null) {
                         var24 = 0.0;
                     } else {
@@ -242,9 +222,11 @@ class TriggeredDoor extends en.inter.Door {
                 }
             }
         } else {
+            var var70: Room;
             if (this._level == null) {
                 var70 = null;
             } else {
+                var var72: LevelMap;
                 if (this._level == null) {
                     var72 = null;
                 } else {
@@ -253,13 +235,18 @@ class TriggeredDoor extends en.inter.Door {
                 var70 = var72.getRoomAt(this.cx, this.cy);
             }
             if (var70.rTemplate == "PerkShop") {
+                var var82: String;
                 var82 = GetText.inlineL113(Lang.t, "Cette porte ne s'ouvrira pas tant que je n'aurai pas choisi des Mutations.", null);
                 if (by.life > 0 && !by.destroyed) {
                     by.say(var82, null, null, null);
                     if (by.lastSay != null) {
+                        var byCd3: tool.Cooldown;
                         byCd3 = by.cd;
+                        var byCd4: tool.Cooldown;
                         byCd4 = by.cd;
+                        var get4: tool.Cooldown.CdInst;
                         get4 = by.cd.fastCheck.get(226492416);
+                        var var97: Float;
                         if (get4 == null) {
                             var97 = 0.0;
                         } else {
@@ -271,9 +258,11 @@ class TriggeredDoor extends en.inter.Door {
                     }
                 }
             } else {
+                var var135: Room;
                 if (this._level == null) {
                     var135 = null;
                 } else {
+                    var var137: LevelMap;
                     if (this._level == null) {
                         var137 = null;
                     } else {
@@ -282,13 +271,18 @@ class TriggeredDoor extends en.inter.Door {
                     var135 = var137.getRoomAt(this.cx, this.cy);
                 }
                 if (var135.rTemplate == "BossRushUpChoice") {
+                    var var147: String;
                     var147 = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_TIER_DOOR_HINT", null);
                     if (by.life > 0 && !by.destroyed) {
                         by.say(var147, null, null, null);
                         if (by.lastSay != null) {
+                            var byCd5: tool.Cooldown;
                             byCd5 = by.cd;
+                            var byCd6: tool.Cooldown;
                             byCd6 = by.cd;
+                            var get6: tool.Cooldown.CdInst;
                             get6 = by.cd.fastCheck.get(226492416);
+                            var var162: Float;
                             if (get6 == null) {
                                 var162 = 0.0;
                             } else {
@@ -300,7 +294,9 @@ class TriggeredDoor extends en.inter.Door {
                         }
                     }
                 } else {
+                    var random2: Int;
                     random2 = Std.random(4);
+                    var var205: String;
                     var205 = switch (random2) {
                         case 1: GetText.inlineL113(Lang.t, "Je ne peux pas l'ouvrir d'ici.", null);
                         case 2: GetText.inlineL113(Lang.t, "Cette porte est bloquée...", null);
@@ -310,9 +306,13 @@ class TriggeredDoor extends en.inter.Door {
                     if (by.life > 0 && !by.destroyed) {
                         by.say(var205, null, null, null);
                         if (by.lastSay != null) {
+                            var byCd7: tool.Cooldown;
                             byCd7 = by.cd;
+                            var byCd8: tool.Cooldown;
                             byCd8 = by.cd;
+                            var get8: tool.Cooldown.CdInst;
                             get8 = by.cd.fastCheck.get(226492416);
+                            var var232: Float;
                             if (get8 == null) {
                                 var232 = 0.0;
                             } else {
@@ -329,7 +329,6 @@ class TriggeredDoor extends en.inter.Door {
     }
 
     public override function onDistantTrigger(trigger: en.Interactive, by: Entity): Void {
-        var e: Pointer;
         super.onDistantTrigger(trigger, by);
         if (this._closed) {
             var audioRecv = this._level.lAudio;
@@ -338,6 +337,7 @@ class TriggeredDoor extends en.inter.Door {
             var var55: Float = by.cx + by.xr - (this.cx + this.xr);
             var var68: Float = by.cy + by.yr - 0.020833333333333332 * by.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
             if (Math.sqrt(var55 * var55 + var68 * var68) >= 6.0 && !this.cd._hasSetF(-1780482048, 99999.0 * this.cd.baseFps, false)) {
+                var e: Pointer;
                 e = new Pointer(this, GetText.inlineL113(Lang.t, "Porte ouverte", null), 12.0, 7308211);
                 e.killOnReach = true;
             }
@@ -367,13 +367,6 @@ class TriggeredDoor extends en.inter.Door {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var markerCustomId2: String = this.markerCustomId;
         if (markerCustomId2 == null) {
@@ -389,23 +382,30 @@ class TriggeredDoor extends en.inter.Door {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(markerCustomId2, null);
             var var18: Int = ofString2.length + 1;
             if (var18 >= 0 && var18 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var18;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -426,13 +426,13 @@ class TriggeredDoor extends en.inter.Door {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: String;
         super.unserialize(__ctx);
         var var11: Int = __ctx.input.get(__ctx.inPos++);
         if (var11 == 128) {
             var11 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var8: String;
         if (var11 == 0) {
             var8 = null;
         } else {

@@ -35,42 +35,6 @@ class InternMerchant extends en.inter.Npc {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var20: Float;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
-        var var83: Float;
-        var cd6: tool.Cooldown;
-        var cd7: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
-        var var139: Float;
-        var cd8: tool.Cooldown;
-        var cd9: tool.Cooldown;
-        var get8: tool.Cooldown.CdInst;
-        var var195: Float;
-        var cd10: tool.Cooldown;
-        var cd11: tool.Cooldown;
-        var get10: tool.Cooldown.CdInst;
-        var var251: Float;
-        var cd12: tool.Cooldown;
-        var cd13: tool.Cooldown;
-        var get12: tool.Cooldown.CdInst;
-        var var307: Float;
-        var cd14: tool.Cooldown;
-        var cd15: tool.Cooldown;
-        var get14: tool.Cooldown.CdInst;
-        var var363: Float;
-        var cd16: tool.Cooldown;
-        var cd17: tool.Cooldown;
-        var get16: tool.Cooldown.CdInst;
-        var var419: Float;
-        var cd18: tool.Cooldown;
-        var cd19: tool.Cooldown;
-        var get18: tool.Cooldown.CdInst;
-        var var475: Float;
         super.onActivate(by, lp);
         var chatId2: Int = this.chatId;
         var var6: Int = chatId2;
@@ -81,9 +45,13 @@ class InternMerchant extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var68, null, null, null);
                     if (this.lastSay != null) {
+                        var cd4: tool.Cooldown;
                         cd4 = this.cd;
+                        var cd5: tool.Cooldown;
                         cd5 = this.cd;
+                        var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
+                        var var83: Float;
                         if (get4 == null) {
                             var83 = 0.0;
                         } else {
@@ -99,9 +67,13 @@ class InternMerchant extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var124, null, null, null);
                     if (this.lastSay != null) {
+                        var cd6: tool.Cooldown;
                         cd6 = this.cd;
+                        var cd7: tool.Cooldown;
                         cd7 = this.cd;
+                        var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
+                        var var139: Float;
                         if (get6 == null) {
                             var139 = 0.0;
                         } else {
@@ -117,9 +89,13 @@ class InternMerchant extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var180, null, null, null);
                     if (this.lastSay != null) {
+                        var cd8: tool.Cooldown;
                         cd8 = this.cd;
+                        var cd9: tool.Cooldown;
                         cd9 = this.cd;
+                        var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
+                        var var195: Float;
                         if (get8 == null) {
                             var195 = 0.0;
                         } else {
@@ -135,9 +111,13 @@ class InternMerchant extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var236, null, null, null);
                     if (this.lastSay != null) {
+                        var cd10: tool.Cooldown;
                         cd10 = this.cd;
+                        var cd11: tool.Cooldown;
                         cd11 = this.cd;
+                        var get10: tool.Cooldown.CdInst;
                         get10 = this.cd.fastCheck.get(226492416);
+                        var var251: Float;
                         if (get10 == null) {
                             var251 = 0.0;
                         } else {
@@ -153,9 +133,13 @@ class InternMerchant extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var292, null, null, null);
                     if (this.lastSay != null) {
+                        var cd12: tool.Cooldown;
                         cd12 = this.cd;
+                        var cd13: tool.Cooldown;
                         cd13 = this.cd;
+                        var get12: tool.Cooldown.CdInst;
                         get12 = this.cd.fastCheck.get(226492416);
+                        var var307: Float;
                         if (get12 == null) {
                             var307 = 0.0;
                         } else {
@@ -171,9 +155,13 @@ class InternMerchant extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var348, null, null, null);
                     if (this.lastSay != null) {
+                        var cd14: tool.Cooldown;
                         cd14 = this.cd;
+                        var cd15: tool.Cooldown;
                         cd15 = this.cd;
+                        var get14: tool.Cooldown.CdInst;
                         get14 = this.cd.fastCheck.get(226492416);
+                        var var363: Float;
                         if (get14 == null) {
                             var363 = 0.0;
                         } else {
@@ -189,9 +177,13 @@ class InternMerchant extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var404, null, null, null);
                     if (this.lastSay != null) {
+                        var cd16: tool.Cooldown;
                         cd16 = this.cd;
+                        var cd17: tool.Cooldown;
                         cd17 = this.cd;
+                        var get16: tool.Cooldown.CdInst;
                         get16 = this.cd.fastCheck.get(226492416);
+                        var var419: Float;
                         if (get16 == null) {
                             var419 = 0.0;
                         } else {
@@ -207,9 +199,13 @@ class InternMerchant extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var460, null, null, null);
                     if (this.lastSay != null) {
+                        var cd18: tool.Cooldown;
                         cd18 = this.cd;
+                        var cd19: tool.Cooldown;
                         cd19 = this.cd;
+                        var get18: tool.Cooldown.CdInst;
                         get18 = this.cd.fastCheck.get(226492416);
+                        var var475: Float;
                         if (get18 == null) {
                             var475 = 0.0;
                         } else {
@@ -225,9 +221,13 @@ class InternMerchant extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var28, null, null, null);
                     if (this.lastSay != null) {
+                        var cd2: tool.Cooldown;
                         cd2 = this.cd;
+                        var cd3: tool.Cooldown;
                         cd3 = this.cd;
+                        var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
+                        var var20: Float;
                         if (get2 == null) {
                             var20 = 0.0;
                         } else {
@@ -243,10 +243,10 @@ class InternMerchant extends en.inter.Npc {
     }
 
     public override function fixedUpdate(): Void {
-        var var16: Int;
         super.fixedUpdate();
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
+            var var16: Int;
             if (gameHero == null) {
                 var16 = this.dir;
             } else {

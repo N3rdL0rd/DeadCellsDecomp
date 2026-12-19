@@ -49,14 +49,13 @@ class MvWalk extends tool.AutoMove {
     }
 
     public override function getNextPoint(): tool.CPoint {
-        var var25: Int;
-        var var43: Int;
         if (this.path == null || this.path.length == 0) {
             return null;
         }
         var path2: tool.Path = this.path;
         var pt: tool.CPoint = path2.data[(path2.offset : Int) % (path2.data.length : Int)];
         if (pt.cy == this.parent.cy) {
+            var var25: Int;
             if (pt.cx == this.parent.cx) {
                 var25 = this.parent.cx;
             } else {
@@ -69,6 +68,7 @@ class MvWalk extends tool.AutoMove {
             return new tool.CPoint(var25, this.parent.cy);
         }
         var parentCx: Int = this.parent.cx;
+        var var43: Int;
         if (pt.cy == this.parent.cy) {
             var43 = this.parent.cy;
         } else {
@@ -82,11 +82,11 @@ class MvWalk extends tool.AutoMove {
     }
 
     public function basicCanGoto(cx: Int, cy: Int): Bool {
-        var pf: Platform;
         var var10: Bool;
         if (this.parent.get_pf() != null) {
             var var7: Float = this.parent.get_pf().walkY - cy;
             if (!(2.0 < (var7 < 0.0 ? -var7 : var7)) && cx >= this.parent.get_pf().left) {
+                var pf: Platform;
                 pf = this.parent.get_pf();
                 var10 = cx > pf.left + pf.wid - 1;
             } else {
@@ -106,45 +106,41 @@ class MvWalk extends tool.AutoMove {
     }
 
     public function hJump(dcx: Float, cHei: Float, spd: Float, canJumpOverGap: Bool): Bool {
-        var var10: LevelMap;
-        var var37: LevelMap;
-        var cx2: Int;
-        var var39: Int;
-        var yr2: Float;
-        var var16: LevelMap;
-        var groundYr: Float;
-        var var26: Bool;
-        var var62: LevelMap;
-        var var64: Int;
-        var var65: Int;
         var var80: Bool;
-        var var89: Float;
-        var pf: Platform;
-        var var97: Bool;
-        var pf2: Platform;
         if (this.parent.get_pf() != null) {
             var parent3: Entity = this.parent;
+            var var26: Bool;
             if (parent3._level != null) {
+                var var10: LevelMap;
                 if (parent3._level == null) {
                     var10 = null;
                 } else {
                     var10 = parent3._level.map;
                 }
                 if (var10 != null) {
+                    var var37: LevelMap;
                     if (parent3._level == null) {
                         var37 = null;
                     } else {
                         var37 = parent3._level.map;
                     }
+                    var cx2: Int;
                     cx2 = parent3.cx;
+                    var var39: Int;
                     var39 = parent3.cy + 1;
+                    var var62: LevelMap;
+                    var var64: Int;
+                    var var65: Int;
                     if (cx2 < 0 || cx2 >= var37.wid || var39 < 0 || var39 >= var37.hei || var37.collisions[cx2 + var39 * var37.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = parent3.yr;
+                        var var16: LevelMap;
                         if (parent3._level == null) {
                             var16 = null;
                         } else {
                             var16 = parent3._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var16.getGroundYr(parent3.cx, parent3.cy, parent3.xr, parent3.yr);
                         if (yr2 >= groundYr && parent3.dy == 0.0) {
                             var26 = true;
@@ -193,14 +189,18 @@ class MvWalk extends tool.AutoMove {
             var gapJumpDist: Int = this.getGapJumpDist(dcx);
             dcx = gapJumpDist;
         } else {
+            var var97: Bool;
             if (dcx > 0.0) {
+                var var89: Float;
                 var89 = this.parent.cx + dcx;
+                var pf: Platform;
                 pf = this.parent.get_pf();
                 var97 = var89 > pf.left + pf.wid - 1;
             } else {
                 var97 = false;
             }
             if (var97) {
+                var pf2: Platform;
                 pf2 = this.parent.get_pf();
                 dcx = pf2.left + pf2.wid - 1 - this.parent.cx - 0.5;
             }
@@ -226,42 +226,41 @@ class MvWalk extends tool.AutoMove {
     }
 
     public function hJumpWithoutChecks(dcx: Int, cHei: Float, spd: Float): Bool {
-        var var9: LevelMap;
-        var var36: LevelMap;
-        var cx2: Int;
-        var var38: Int;
-        var yr2: Float;
-        var var15: LevelMap;
-        var groundYr: Float;
-        var var25: Bool;
-        var var61: LevelMap;
-        var var63: Int;
-        var var64: Int;
         var var79: Bool;
-        var var118: Float;
         if (this.parent.get_pf() != null) {
             var parent3: Entity = this.parent;
+            var var25: Bool;
             if (parent3._level != null) {
+                var var9: LevelMap;
                 if (parent3._level == null) {
                     var9 = null;
                 } else {
                     var9 = parent3._level.map;
                 }
                 if (var9 != null) {
+                    var var36: LevelMap;
                     if (parent3._level == null) {
                         var36 = null;
                     } else {
                         var36 = parent3._level.map;
                     }
+                    var cx2: Int;
                     cx2 = parent3.cx;
+                    var var38: Int;
                     var38 = parent3.cy + 1;
+                    var var61: LevelMap;
+                    var var63: Int;
+                    var var64: Int;
                     if (cx2 < 0 || cx2 >= var36.wid || var38 < 0 || var38 >= var36.hei || var36.collisions[cx2 + var38 * var36.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = parent3.yr;
+                        var var15: LevelMap;
                         if (parent3._level == null) {
                             var15 = null;
                         } else {
                             var15 = parent3._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var15.getGroundYr(parent3.cx, parent3.cy, parent3.xr, parent3.yr);
                         if (yr2 >= groundYr && parent3.dy == 0.0) {
                             var25 = true;
@@ -323,6 +322,7 @@ class MvWalk extends tool.AutoMove {
         var30.tx = (this.parent.cx + 0.5 + dcx) * 24.0;
         var30.y = (parent2.cy + parent2.yr) * 24.0;
         var30.ratio = cast 0;
+        var var118: Float;
         if (dcx < 0) {
             var118 = -dcx;
         } else {
@@ -335,41 +335,41 @@ class MvWalk extends tool.AutoMove {
     }
 
     public function hJumpTo(targetX: Float, cHei: Float, spd: Float): Bool {
-        var var9: LevelMap;
-        var var39: LevelMap;
-        var cx2: Int;
-        var var41: Int;
-        var yr2: Float;
-        var var15: LevelMap;
-        var groundYr: Float;
-        var var25: Bool;
-        var var64: LevelMap;
-        var var66: Int;
-        var var67: Int;
         var var82: Bool;
         if (this.parent.get_pf() != null) {
             var parent4: Entity = this.parent;
+            var var25: Bool;
             if (parent4._level != null) {
+                var var9: LevelMap;
                 if (parent4._level == null) {
                     var9 = null;
                 } else {
                     var9 = parent4._level.map;
                 }
                 if (var9 != null) {
+                    var var39: LevelMap;
                     if (parent4._level == null) {
                         var39 = null;
                     } else {
                         var39 = parent4._level.map;
                     }
+                    var cx2: Int;
                     cx2 = parent4.cx;
+                    var var41: Int;
                     var41 = parent4.cy + 1;
+                    var var64: LevelMap;
+                    var var66: Int;
+                    var var67: Int;
                     if (cx2 < 0 || cx2 >= var39.wid || var41 < 0 || var41 >= var39.hei || var39.collisions[cx2 + var41 * var39.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = parent4.yr;
+                        var var15: LevelMap;
                         if (parent4._level == null) {
                             var15 = null;
                         } else {
                             var15 = parent4._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var15.getGroundYr(parent4.cx, parent4.cy, parent4.xr, parent4.yr);
                         if (yr2 >= groundYr && parent4.dy == 0.0) {
                             var25 = true;
@@ -433,10 +433,6 @@ class MvWalk extends tool.AutoMove {
     }
 
     public function getGapJumpDist(maxDistCase: Float): Int {
-        var var21: Bool;
-        var var24: Bool;
-        var map6: LevelMap;
-        var var122: Int;
         var dir: Int = (maxDistCase > 0.0 ? 1 : (maxDistCase < 0.0 ? -1 : 0));
         var x: Int = this.parent.cx + dir;
         var gapFound: Bool = false;
@@ -448,6 +444,7 @@ class MvWalk extends tool.AutoMove {
             }
             var map2: LevelMap = this.parent._level.map;
             var parentCy: Int = this.parent.cy;
+            var var21: Bool;
             if (!(x < 0 || x >= map2.wid || parentCy < 0 || parentCy >= map2.hei || map2.collisions[x + parentCy * map2.wid] & 1 != 0)) {
                 var map3: LevelMap = this.parent._level.map;
                 var var51: Int = this.parent.cy - 1;
@@ -463,6 +460,7 @@ class MvWalk extends tool.AutoMove {
             if (!(x < 0 || x >= map5.wid || var73 < 0 || var73 >= map5.hei || map5.collisions[x + var73 * map5.wid] & 1 != 0)) {
                 gapFound = true;
             }
+            var var24: Bool;
             if (gapFound) {
                 var map4: LevelMap = this.parent._level.map;
                 var var97: Int = this.parent.cy + 1;
@@ -473,7 +471,9 @@ class MvWalk extends tool.AutoMove {
             if (var24) {
                 return x - this.parent.cx;
             }
+            var map6: LevelMap;
             map6 = this.parent._level.map;
+            var var122: Int;
             var122 = this.parent.cy + 1;
             if (x < 0 || x >= map6.wid || var122 < 0 || var122 >= map6.hei || map6.collisions[x + var122 * map6.wid] & 1 != 0) {
                 best = x - this.parent.cx;
@@ -484,7 +484,6 @@ class MvWalk extends tool.AutoMove {
     }
 
     public override function goto(tx: Int, ty: Int): Bool {
-        var var75: tool.CPoint;
         var map2: LevelMap = this.parent._level.map;
         var parentCx: Int = this.parent.cx;
         var parentCy: Int = this.parent.cy;
@@ -511,6 +510,7 @@ class MvWalk extends tool.AutoMove {
             var20.cy = ty;
         }
         var path4: tool.Path = this.path;
+        var var75: tool.CPoint;
         if (path4.length > 0) {
             var75 = path4.data[((path4.length - 1 + path4.offset) : Int) % (path4.data.length : Int)];
         } else {
@@ -520,7 +520,6 @@ class MvWalk extends tool.AutoMove {
     }
 
     public override function canGoto(tx: Int, ty: Int): Bool {
-        var var20: tool.CPoint;
         var map2: LevelMap = this.parent._level.map;
         var parentCx: Int = this.parent.cx;
         var parentCy: Int = this.parent.cy;
@@ -534,6 +533,7 @@ class MvWalk extends tool.AutoMove {
             return false;
         }
         var mvWalkTmpPath: tool.Path = tool.mv.MvWalk.tmpPath;
+        var var20: tool.CPoint;
         if (mvWalkTmpPath.length > 0) {
             var20 = mvWalkTmpPath.data[((mvWalkTmpPath.length - 1 + mvWalkTmpPath.offset) : Int) % (mvWalkTmpPath.data.length : Int)];
         } else {
@@ -572,40 +572,39 @@ class MvWalk extends tool.AutoMove {
     }
 
     public function canWalk(): Bool {
-        var var4: LevelMap;
-        var var33: LevelMap;
-        var cx2: Int;
-        var var35: Int;
-        var yr2: Float;
-        var var10: LevelMap;
-        var groundYr: Float;
-        var var20: Bool;
-        var var58: LevelMap;
-        var var60: Int;
-        var var61: Int;
-        var var26: tool.CPoint;
         var parent2: Entity = this.parent;
+        var var20: Bool;
         if (parent2._level != null) {
+            var var4: LevelMap;
             if (parent2._level == null) {
                 var4 = null;
             } else {
                 var4 = parent2._level.map;
             }
             if (var4 != null) {
+                var var33: LevelMap;
                 if (parent2._level == null) {
                     var33 = null;
                 } else {
                     var33 = parent2._level.map;
                 }
+                var cx2: Int;
                 cx2 = parent2.cx;
+                var var35: Int;
                 var35 = parent2.cy + 1;
+                var var58: LevelMap;
+                var var60: Int;
+                var var61: Int;
                 if (cx2 < 0 || cx2 >= var33.wid || var35 < 0 || var35 >= var33.hei || var33.collisions[cx2 + var35 * var33.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = parent2.yr;
+                    var var10: LevelMap;
                     if (parent2._level == null) {
                         var10 = null;
                     } else {
                         var10 = parent2._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var10.getGroundYr(parent2.cx, parent2.cy, parent2.xr, parent2.yr);
                     if (yr2 >= groundYr && parent2.dy == 0.0) {
                         var20 = true;
@@ -643,6 +642,7 @@ class MvWalk extends tool.AutoMove {
         } else {
             var20 = false;
         }
+        var var26: tool.CPoint;
         if (var20) {
             var path2: tool.Path = this.path;
             var26 = path2.data[(path2.offset : Int) % (path2.data.length : Int)];
@@ -657,37 +657,29 @@ class MvWalk extends tool.AutoMove {
     }
 
     public override function update(): Void {
-        var tx: Float;
-        var var51: Float;
-        var var57: Float;
-        var var62: Float;
-        var ty: Float;
-        var parent2: Entity;
-        var parent3: Entity;
-        var var25: tool.CPoint;
-        var path2: tool.Path;
-        var data3: Array<tool.CPoint>;
-        var data4: Array<tool.CPoint>;
-        var var105: Int;
-        var offset3: Int;
-        var var112: Int;
-        var data5: Array<tool.CPoint>;
         if (this.curJump != null && this.parent.isUnconscious()) {
             this.cancelJump();
         }
         if (this.curJump != null) {
+            var tx: Float;
             var curJump2: { var fx: Float; var hei: Float; var ratio: Float; var spd: Float; var tx: Float; var y: Float; } = this.curJump;
             curJump2.ratio += this.getJumpSpeed();
             if (this.curJump.ratio > 1.0) {
                 this.cancelJump();
             } else {
                 tx = this.curJump.fx + this.curJump.ratio * (this.curJump.tx - this.curJump.fx);
+                var var51: Float;
                 var51 = this.curJump.ratio * 2.0 - 1.0;
+                var var57: Float;
                 var57 = this.curJump.ratio * 2.0 - 1.0;
+                var var62: Float;
                 var62 = this.curJump.ratio * 2.0 - 1.0;
+                var ty: Float;
                 ty = this.curJump.y - this.curJump.hei * (1.0 - (var51 < 0.0 ? -var51 : var51) * ((var57 < 0.0 ? -var57 : var57) * (var62 < 0.0 ? -var62 : var62)));
+                var parent2: Entity;
                 parent2 = this.parent;
                 this.parent.dx = (tx - (parent2.cx + parent2.xr) * 24.0) / 24.0;
+                var parent3: Entity;
                 parent3 = this.parent;
                 this.parent.dy = (ty - (parent3.cy + parent3.yr) * 24.0) / 24.0;
             }
@@ -698,21 +690,29 @@ class MvWalk extends tool.AutoMove {
             var offset2: Int = path3.offset;
             var var19: Int = i + path3.offset;
             var data2: Array<tool.CPoint> = cast path3.data;
+            var var25: tool.CPoint;
             var25 = path3.data[var19 % (path3.data.length : Int)];
             if (var25.cx == this.parent.cx && var25.cy == this.parent.cy) {
                 var j: Int = 0;
                 var var102: Int = i + 1;
                 while (j < var102) {
                     j++;
+                    var path2: tool.Path;
                     path2 = this.path;
+                    var data3: Array<tool.CPoint>;
                     data3 = cast path2.data;
+                    var data4: Array<tool.CPoint>;
                     data4 = cast path2.data;
+                    var var105: Int;
                     var105 = (path2.offset : Int) % (path2.data.length : Int);
                     if (!((var105 : UInt) >= (data3.length : UInt))) {
                         data3[var105];
                     }
+                    var offset3: Int;
                     offset3 = path2.offset;
+                    var var112: Int;
                     var112 = path2.offset + 1;
+                    var data5: Array<tool.CPoint>;
                     data5 = cast path2.data;
                     path2.offset = var112 % (path2.data.length : Int);
                     path2.length--;
@@ -753,16 +753,6 @@ class MvWalk extends tool.AutoMove {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var pos5: Int;
-        var pos6: Int;
-        var bytesAlignBuffer: hl.Bytes;
-        var pos7: Int;
-        var bytesAlignBuffer2: hl.Bytes;
-        var bytesAlignBuffer3: hl.Bytes;
-        var bytesAlignBuffer4: hl.Bytes;
-        var bytesAlignBuffer5: hl.Bytes;
-        var bytesAlignBuffer6: hl.Bytes;
-        var bytesAlignBuffer7: hl.Bytes;
         super.serialize(__ctx);
         __ctx.addKnownRef(this.path);
         var pathFinderWeights2: haxe.ds.EnumValueMap<Dynamic,Float> = this.pathFinderWeights;
@@ -809,18 +799,22 @@ class MvWalk extends tool.AutoMove {
                 hxbit.enumSer.Macros.LinkType.doSerialize(__ctx, var69);
                 var get2 = cast(pathFinderWeights2.get(var69), Float);
                 var out6: haxe.io.BytesBuffer = __ctx.out;
+                var pos5: Int;
                 pos5 = (@:privateAccess out6.pos);
                 if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
                     (@:privateAccess out6.__expand(0));
                 }
+                var pos6: Int;
                 pos6 = (@:privateAccess out6.pos);
                 if ((@:privateAccess out6.pos) & 3 == 0) {
                     (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), get2);
                 } else {
+                    var bytesAlignBuffer: hl.Bytes;
                     bytesAlignBuffer = (@:privateAccess haxe.io.Bytes.alignBuffer);
                     bytesAlignBuffer.setF32(0, get2);
                     ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                 }
+                var pos7: Int;
                 pos7 = (@:privateAccess out6.pos);
                 @:privateAccess out6.pos += 4;
             }
@@ -876,6 +870,7 @@ class MvWalk extends tool.AutoMove {
             if ((@:privateAccess out12.pos) & 3 == 0) {
                 (@:privateAccess out12.b).setF32((@:privateAccess out12.pos), vFx);
             } else {
+                var bytesAlignBuffer2: hl.Bytes;
                 bytesAlignBuffer2 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer2.setF32(0, vFx);
                 ((@:privateAccess out12.b)).blit((@:privateAccess out12.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -889,6 +884,7 @@ class MvWalk extends tool.AutoMove {
             if ((@:privateAccess out13.pos) & 3 == 0) {
                 (@:privateAccess out13.b).setF32((@:privateAccess out13.pos), vHei);
             } else {
+                var bytesAlignBuffer3: hl.Bytes;
                 bytesAlignBuffer3 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer3.setF32(0, vHei);
                 ((@:privateAccess out13.b)).blit((@:privateAccess out13.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -902,6 +898,7 @@ class MvWalk extends tool.AutoMove {
             if ((@:privateAccess out14.pos) & 3 == 0) {
                 (@:privateAccess out14.b).setF32((@:privateAccess out14.pos), vRatio);
             } else {
+                var bytesAlignBuffer4: hl.Bytes;
                 bytesAlignBuffer4 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer4.setF32(0, vRatio);
                 ((@:privateAccess out14.b)).blit((@:privateAccess out14.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -915,6 +912,7 @@ class MvWalk extends tool.AutoMove {
             if ((@:privateAccess out15.pos) & 3 == 0) {
                 (@:privateAccess out15.b).setF32((@:privateAccess out15.pos), vSpd);
             } else {
+                var bytesAlignBuffer5: hl.Bytes;
                 bytesAlignBuffer5 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer5.setF32(0, vSpd);
                 ((@:privateAccess out15.b)).blit((@:privateAccess out15.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -928,6 +926,7 @@ class MvWalk extends tool.AutoMove {
             if ((@:privateAccess out16.pos) & 3 == 0) {
                 (@:privateAccess out16.b).setF32((@:privateAccess out16.pos), vTx);
             } else {
+                var bytesAlignBuffer6: hl.Bytes;
                 bytesAlignBuffer6 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer6.setF32(0, vTx);
                 ((@:privateAccess out16.b)).blit((@:privateAccess out16.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -941,6 +940,7 @@ class MvWalk extends tool.AutoMove {
             if ((@:privateAccess out17.pos) & 3 == 0) {
                 (@:privateAccess out17.b).setF32((@:privateAccess out17.pos), vY);
             } else {
+                var bytesAlignBuffer7: hl.Bytes;
                 bytesAlignBuffer7 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer7.setF32(0, vY);
                 ((@:privateAccess out17.b)).blit((@:privateAccess out17.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -972,9 +972,6 @@ class MvWalk extends tool.AutoMove {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var12: haxe.ds.EnumValueMap<Dynamic,Float>;
-        var k0: LinkType;
-        var v0: Float;
         super.unserialize(__ctx);
         this.path = (cast __ctx.getRef(tool.Path, tool.Path.__clid) : tool.Path);
                 var var25: Int = __ctx.input.get(__ctx.inPos++);
@@ -983,6 +980,7 @@ class MvWalk extends tool.AutoMove {
             __ctx.inPos += 4;
         }
         var var32: Int = var25;
+        var var12: haxe.ds.EnumValueMap<Dynamic,Float>;
         if (var25 == 0) {
             var12 = null;
         } else {
@@ -992,7 +990,9 @@ class MvWalk extends tool.AutoMove {
                 if (var32 <= 0) {
                     break;
                 }
+                var k0: LinkType;
                 k0 = hxbit.enumSer.Macros.LinkType.doUnserialize(__ctx);
+                var v0: Float;
                 v0 = __ctx.input.getFloat(__ctx.inPos);
                 __ctx.inPos += 4;
                 var12.set(k0, v0);

@@ -17,8 +17,6 @@ class Banker extends en.inter.Npc {
     public var dropKeyOnCine: Bool;
 
     public function new(lvl: pr.Level, r: Room) {
-        var var37: Float;
-        var var16: Bool;
         this.dropKeyOnCine = false;
         this.onHoliday = false;
         this.doorSpeechId = 0;
@@ -28,7 +26,9 @@ class Banker extends en.inter.Npc {
         var rnd: Rand = new Rand(pr.Game.ME.data.gameSeed);
         this.bankVisitCount = pr.Game.ME.getBiomeVisitCount("Bank");
         if (this.bankVisitCount != null && cast(this.bankVisitCount, Int) > 0) {
+            var var16: Bool;
             if (this.bankVisitCount != 1) {
+                var var37: Float;
                 var37 = (rnd.seed * 16807.0) % 2147483647.0;
                 rnd.seed = var37;
                 var16 = ((Std.int(var37) & 1073741823) : Int) % 10007 / 10007.0 < 0.15;
@@ -77,8 +77,8 @@ class Banker extends en.inter.Npc {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var6: User;
         super.onActivate(by, lp);
+        var var6: User;
         if (this._level == null) {
             var6 = null;
         } else {
@@ -105,10 +105,6 @@ class Banker extends en.inter.Npc {
     }
 
     public function onHeroActivateDoor(): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var18: Float;
         var doorSpeechId2: Int = this.doorSpeechId;
         switch (doorSpeechId2) {
             case 0:
@@ -122,9 +118,13 @@ class Banker extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var25, null, null, null);
                     if (this.lastSay != null) {
+                        var cd2: tool.Cooldown;
                         cd2 = this.cd;
+                        var cd3: tool.Cooldown;
                         cd3 = this.cd;
+                        var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
+                        var var18: Float;
                         if (get2 == null) {
                             var18 = 0.0;
                         } else {
@@ -141,39 +141,26 @@ class Banker extends en.inter.Npc {
     }
 
     public override function onGreet(h: en.Hero): Void {
-        var var44: String;
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var21: Float;
-        var var85: String;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
-        var var100: Float;
-        var var141: String;
-        var cd6: tool.Cooldown;
-        var cd7: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
-        var var156: Float;
-        var var197: String;
-        var cd8: tool.Cooldown;
-        var cd9: tool.Cooldown;
-        var get8: tool.Cooldown.CdInst;
-        var var212: Float;
-        var key: en.inter.ItemDrop;
         if (!this._level.game.hasCinematic() && cast(this.bankVisitCount, Int) >= 2 && this.bankVisitCount != null) {
             super.onGreet(h);
             var random2: Int = Std.random(3);
+            var var44: String;
+            var var85: String;
+            var var141: String;
+            var var197: String;
             switch (random2) {
                 case 0:
                     var85 = GetText.inlineL113(Lang.t, "U28_BANKER_GREET_1", null);
                     if (this.life > 0 && !this.destroyed) {
                         super.say(var85, null, null, null);
                         if (this.lastSay != null) {
+                            var cd4: tool.Cooldown;
                             cd4 = this.cd;
+                            var cd5: tool.Cooldown;
                             cd5 = this.cd;
+                            var get4: tool.Cooldown.CdInst;
                             get4 = this.cd.fastCheck.get(226492416);
+                            var var100: Float;
                             if (get4 == null) {
                                 var100 = 0.0;
                             } else {
@@ -189,9 +176,13 @@ class Banker extends en.inter.Npc {
                     if (this.life > 0 && !this.destroyed) {
                         super.say(var141, null, null, null);
                         if (this.lastSay != null) {
+                            var cd6: tool.Cooldown;
                             cd6 = this.cd;
+                            var cd7: tool.Cooldown;
                             cd7 = this.cd;
+                            var get6: tool.Cooldown.CdInst;
                             get6 = this.cd.fastCheck.get(226492416);
+                            var var156: Float;
                             if (get6 == null) {
                                 var156 = 0.0;
                             } else {
@@ -207,9 +198,13 @@ class Banker extends en.inter.Npc {
                     if (this.life > 0 && !this.destroyed) {
                         super.say(var197, null, null, null);
                         if (this.lastSay != null) {
+                            var cd8: tool.Cooldown;
                             cd8 = this.cd;
+                            var cd9: tool.Cooldown;
                             cd9 = this.cd;
+                            var get8: tool.Cooldown.CdInst;
                             get8 = this.cd.fastCheck.get(226492416);
+                            var var212: Float;
                             if (get8 == null) {
                                 var212 = 0.0;
                             } else {
@@ -225,9 +220,13 @@ class Banker extends en.inter.Npc {
                     if (this.life > 0 && !this.destroyed) {
                         super.say(var44, null, null, null);
                         if (this.lastSay != null) {
+                            var cd2: tool.Cooldown;
                             cd2 = this.cd;
+                            var cd3: tool.Cooldown;
                             cd3 = this.cd;
+                            var get2: tool.Cooldown.CdInst;
                             get2 = this.cd.fastCheck.get(226492416);
+                            var var21: Float;
                             if (get2 == null) {
                                 var21 = 0.0;
                             } else {
@@ -241,6 +240,7 @@ class Banker extends en.inter.Npc {
                     return;
             }
             if (!this.dropKeyOnCine) {
+                var key: en.inter.ItemDrop;
                 key = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("BankFloor1Keycard", null), true, false);
                 key.init();
                 key.dx = 0.56;
@@ -262,13 +262,6 @@ class Banker extends en.inter.Npc {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out11: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out12: haxe.io.BytesBuffer;
-        var b10: hl.Bytes;
-        var pos10: Int;
-        var out13: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var speechId2: Int = this.speechId;
         if (speechId2 >= 0 && speechId2 < 128) {
@@ -351,23 +344,30 @@ class Banker extends en.inter.Npc {
             b8[pos8] = 1;
             var bankVisitCount2: Int = cast(this.bankVisitCount, Int);
             if (bankVisitCount2 >= 0 && bankVisitCount2 < 128) {
+                var out11: haxe.io.BytesBuffer;
                 out11 = __ctx.out;
                 if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                     (@:privateAccess out11.__expand(0));
                 }
+                var b9: hl.Bytes;
                 b9 = (@:privateAccess out11.b);
+                var pos9: Int;
                 pos9 = (@:privateAccess out11.pos);
                 @:privateAccess out11.pos = pos9 + 1;
                 b9[pos9] = bankVisitCount2;
             } else {
+                var out12: haxe.io.BytesBuffer;
                 out12 = __ctx.out;
                 if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
                     (@:privateAccess out12.__expand(0));
                 }
+                var b10: hl.Bytes;
                 b10 = (@:privateAccess out12.b);
+                var pos10: Int;
                 pos10 = (@:privateAccess out12.pos);
                 @:privateAccess out12.pos = pos10 + 1;
                 b10[pos10] = 128;
+                var out13: haxe.io.BytesBuffer;
                 out13 = __ctx.out;
                 if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
                     (@:privateAccess out13.__expand(0));

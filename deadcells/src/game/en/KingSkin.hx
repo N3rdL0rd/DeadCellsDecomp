@@ -31,21 +31,6 @@ class KingSkin extends Entity {
     }
 
     public override function initGfx(): Void {
-        var anim2: AnimManager;
-        var var35: Array<String>;
-        var var309: Null<Float>;
-        var anim3: AnimManager;
-        var var339: Array<String>;
-        var var341: Null<Float>;
-        var anim4: AnimManager;
-        var var374: Array<String>;
-        var var376: Null<Float>;
-        var anim5: AnimManager;
-        var var409: Array<String>;
-        var var411: Null<Float>;
-        var anim6: AnimManager;
-        var var487: Array<String>;
-        var var490: Null<Float>;
         super.initGfx();
         var skin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; } = null;
         for (s in (cast (cast (Data.skin.all)) : Array<{ var colorMap: String; var consoleCmdId: String; var glowData: Array<Dynamic>; var group: Int; var head: Bool; var incompatibleHeads: Array<Dynamic>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<Dynamic>; }>)) {
@@ -58,6 +43,7 @@ class KingSkin extends Entity {
         var spriteLib: SpriteLib = Assets.getHeroLib(skin);
         var normalTexture: h3d.mat.Texture = spriteLib.getNormalMapFromGroup(defaultAnimGroup);
         super.initSprite(spriteLib, defaultAnimGroup, 0.5, 0.5, Const.DP_ROOM_MAIN_HERO, true, null, normalTexture);
+        var var35: Array<String>;
         this.spr.get_anim().registerStateAnim("rollEnd", 14, 0.6, function(): Bool {
         var var2: LevelMap;
         var var35: LevelMap;
@@ -589,8 +575,10 @@ class KingSkin extends Entity {
         this.spr.get_anim().registerTransition("idle", "castA", "idleCastA", 1.5, null, null);
         this.spr.get_anim().registerTransition("castA", "idle", "castAIdle", 1.5, null, null);
         for (id in this.runAnims) {
+            var anim2: AnimManager;
             anim2 = this.spr.get_anim();
             var35 = ["idle", id];
+            var var309: Null<Float>;
             var309 = 1.5;
             if (var309 == null) {
                 var309 = 1.0;
@@ -601,8 +589,11 @@ class KingSkin extends Entity {
                     anim2.registerTransition(var314, var319, "castAIdle", var309, false, null);
                 }
             }
+            var anim3: AnimManager;
             anim3 = this.spr.get_anim();
+            var var339: Array<String>;
             var339 = ["idle", id];
+            var var341: Null<Float>;
             var341 = 1.5;
             if (var341 == null) {
                 var341 = 1.0;
@@ -613,8 +604,11 @@ class KingSkin extends Entity {
                     anim3.registerTransition(var347, var353, "rise", var341, false, null);
                 }
             }
+            var anim4: AnimManager;
             anim4 = this.spr.get_anim();
+            var var374: Array<String>;
             var374 = ["idle", id];
+            var var376: Null<Float>;
             var376 = 1.5;
             if (var376 == null) {
                 var376 = 1.0;
@@ -625,8 +619,11 @@ class KingSkin extends Entity {
                     anim4.registerTransition(var382, var388, "rise", var376, false, null);
                 }
             }
+            var anim5: AnimManager;
             anim5 = this.spr.get_anim();
+            var var409: Array<String>;
             var409 = ["idle", id];
+            var var411: Null<Float>;
             var411 = 1.25;
             if (var411 == null) {
                 var411 = 1.0;
@@ -643,8 +640,11 @@ class KingSkin extends Entity {
             this.spr.get_anim().registerTransition("idle", id, "idleRun", null, null, null);
             this.spr.get_anim().registerTransition("runIdle", id, "idleRun", null, null, null);
             this.spr.get_anim().registerTransition("rollEnd", id, "rollRun", 0.75, null, null);
+            var anim6: AnimManager;
             anim6 = this.spr.get_anim();
+            var var487: Array<String>;
             var487 = ["idle", id];
+            var var490: Null<Float>;
             var490 = cast 2;
             if (var490 == null) {
                 var490 = 1.0;
@@ -691,8 +691,8 @@ class KingSkin extends Entity {
     }
 
     public function isPlayingRunAnim(): Bool {
-        var anim: AnimManager;
         for (id in this.runAnims) {
+            var anim: AnimManager;
             anim = this.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group == id) {

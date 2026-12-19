@@ -18,12 +18,6 @@ class PopDamage extends Process {
     public var startIGY: Float;
 
     public function new(e: Entity, ad: tool.atk.AttackData, dmgIdx: Int, big: Bool = false, customFont: { var chars: String; var font: String; }) {
-        var var1110: Int;
-        var var106: (Void -> Float);
-        var var43: ((Float) -> Void);
-        var _tween: Tween;
-        var var119: (Void -> Float);
-        var var121: ((Float) -> Void);
         super(e._level);
         PopDamage.popDamageCount++;
         this.level = e._level;
@@ -34,6 +28,7 @@ class PopDamage extends Process {
         this.startIGY = this.tracked.get_headY();
         this.flow = new h2d.Flow(this.root);
         var var11: Int = Type.enumIndex(ad.dmgType);
+        var var1110: Int;
         switch (var11) {
             case 0, 1, 4:
                 var col: Int = (Std.is(e, en.Hero) ? 16711680 : 13490656);
@@ -80,15 +75,18 @@ class PopDamage extends Process {
         flow3.y = var36;
         this.doMovement(e, ad);
         var tMul: Float = (Std.is(e, en.Hero) ? 2.0 : (e.cd.fastCheck.exists(356515840) ? 0.6 : 1.0));
+        var _tween: Tween;
         if (Std.is(e, en.Hero)) {
             var tw2: Tweenie = this.tw;
             var var41: (Void -> Dynamic) = () -> this.flow.alpha;
+            var var106: (Void -> Float);
             if (var41 == null) {
                 var106 = null;
             } else {
                 var106 = () -> cast(var41(), Float);
             }
             var var42: ((Dynamic) -> Void) = (_setV) -> this.flow.alpha = cast(_setV, Float);
+            var var43: ((Float) -> Void);
             var43 = var42;
             _tween = Tweenie.inlineL357(tw2, var106, var43, cast 1, 0.0, tMul * 600.0);
             _tween.delayMs(tMul * (!(1.33 < ad.dmgBonusMul) && !(0.0 < ad.dmgScaledAdd) ? 600 : 1000));
@@ -96,12 +94,14 @@ class PopDamage extends Process {
         } else {
             var tw3: Tweenie = this.tw;
             var var118: (Void -> Dynamic) = () -> this.flow.alpha;
+            var var119: (Void -> Float);
             if (var118 == null) {
                 var119 = null;
             } else {
                 var119 = () -> cast(var118(), Float);
             }
             var var120: ((Dynamic) -> Void) = (_setV) -> this.flow.alpha = cast(_setV, Float);
+            var var121: ((Float) -> Void);
             var121 = var120;
             _tween = Tweenie.inlineL357(tw3, var119, var121, cast 1, 0.0, tMul * 450.0);
             _tween.delayMs(tMul * (!(1.33 < ad.dmgBonusMul) && !(0.0 < ad.dmgScaledAdd) ? 350 : 700));
@@ -120,18 +120,13 @@ class PopDamage extends Process {
     }
 
     public function doMovement(e: Entity, ad: tool.atk.AttackData): Void {
-        var var39: (Void -> Float);
-        var var19: ((Float) -> Void);
-        var var49: (Void -> Float);
-        var var51: ((Float) -> Void);
-        var var74: (Void -> Float);
-        var var76: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var9: Int = ad.dirSourceToTarget() * Std.int(this.get_pixelScale() * 45.0);
         var random2: Int = Std.random(5);
         var var34: Int = Std.random(2) * 2 - 1;
         var var38: Float = this.get_pixelScale() * random2 * var34;
         var var17: (Void -> Dynamic) = () -> this.flow.x;
+        var var39: (Void -> Float);
         if (var17 == null) {
             var39 = null;
         } else {
@@ -142,6 +137,7 @@ class PopDamage extends Process {
         arg0Flow.posChanged = true;
         arg0Flow.x = cast(_setV, Float);
     };
+        var var19: ((Float) -> Void);
         var19 = var18;
         var var40: Int = Std.int(var38);
         var var21: TType = TType.TEaseOut;
@@ -149,6 +145,7 @@ class PopDamage extends Process {
         var tw4: Tweenie = this.tw;
         var var47: Float = this.get_pixelScale() * 5.0;
         var var48: (Void -> Dynamic) = () -> this.flow.y;
+        var var49: (Void -> Float);
         if (var48 == null) {
             var49 = null;
         } else {
@@ -159,6 +156,7 @@ class PopDamage extends Process {
         arg0Flow.posChanged = true;
         arg0Flow.y = cast(_setV, Float);
     };
+        var var51: ((Float) -> Void);
         var51 = var50;
         var var53: Int = Std.int(var47);
         var var56: TType = TType.TEaseOut;
@@ -166,6 +164,7 @@ class PopDamage extends Process {
         _tween.chainMs(this.flow.y - Std.int(this.get_pixelScale() * 4.0), null, cast 200);
         var tw3: Tweenie = this.tw;
         var var73: (Void -> Dynamic) = () -> this.flow.scaleY;
+        var var74: (Void -> Float);
         if (var73 == null) {
             var74 = null;
         } else {
@@ -176,6 +175,7 @@ class PopDamage extends Process {
         arg0Flow.posChanged = true;
         arg0Flow.scaleY = cast(_setV, Float);
     };
+        var var76: ((Float) -> Void);
         var76 = var75;
         _tween = tw3.create_(var74, var76, cast 1, 1.5, TType.TLinear, cast 50);
         _tween.chainMs(1.0, null, cast 100);

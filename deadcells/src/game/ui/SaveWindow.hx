@@ -18,17 +18,6 @@ class SaveWindow extends h2d.Layers {
     public var hei: Int;
 
     public function new(save: SaveChoice, wid: Int, hei: Int, si: { @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; }) {
-        var var125: CdInst;
-        var var277: String;
-        var var74: String;
-        var var324: String;
-        var var81: h2d.col.IPoint;
-        var tEmpty: Text;
-        var text: String;
-        var strDate: String;
-        var var628: h2d.col.IPoint;
-        var bmp1: Icon;
-        var var774: h2d.col.IPoint;
         super(null);
         this.si = si;
         this.wid = wid;
@@ -70,6 +59,7 @@ class SaveWindow extends h2d.Layers {
         return;
     };
                 } else {
+                    var var125: CdInst;
                     var125 = saveCd._getCdObject(var7);
                     if (var125 == null) {
                         throw 'cannot bind onComplete($var7): cooldown $var7 isn\'t running';
@@ -205,17 +195,20 @@ class SaveWindow extends h2d.Layers {
             logo.posChanged = true;
             logo.y = hei;
         }
+        var var277: String;
         if (isCurSlot) {
             var277 = GetText.inlineL113(Lang.t, "0::index:: (actif)", { _index: si.index + 1 });
         } else {
             var277 = GetText.inlineL113(Lang.t, "0::index::", { _index: si.index + 1 });
         }
         var tSlot: Text = Assets.makeText(var277, null, true, this);
+        var text: String;
         if (si != null && si.header != null && si.header.buildDate == tool.Save.DEBUG_MAGIC_BUILD_DATE) {
             var tSlotText: String = tSlot.text;
             var untranslated2: String = Lang.t.untranslated(" - ");
             var langT: GetText = Lang.t;
             var siVersionNumber: Null<Float> = si.versionNumber;
+            var var74: String;
             if (siVersionNumber == null) {
                 var74 = null;
             } else {
@@ -228,6 +221,7 @@ class SaveWindow extends h2d.Layers {
             var untranslated3: String = Lang.t.untranslated(" - ");
             var langT2: GetText = Lang.t;
             var siVersionNumber2: Null<Float> = si.versionNumber;
+            var var324: String;
             if (siVersionNumber2 == null) {
                 var324 = null;
             } else {
@@ -253,6 +247,7 @@ class SaveWindow extends h2d.Layers {
             line.smooth = zzSmooth3;
         }
         var var62: Int = wid - pixel(6.0);
+        var var81: h2d.col.IPoint;
         if (!line.destroyed && line.lib != null && line.groupName != null && line.frameData != null) {
             var lineFrameData: FrameData = line.frameData;
             line.rawTile.setPosition(lineFrameData.x, lineFrameData.y);
@@ -298,6 +293,7 @@ class SaveWindow extends h2d.Layers {
         line.x = var405;
         line.posChanged = true;
         line.y = var414;
+        var tEmpty: Text;
         if (!si.exists) {
             tEmpty = Assets.makeText(GetText.inlineL113(Lang.t, "Vide", null), null, true, this);
             tEmpty.maxWidthWanted = wid;
@@ -328,6 +324,7 @@ class SaveWindow extends h2d.Layers {
             tEmpty.y = var468;
             return;
         }
+        var strDate: String;
         if (si.usable && si.user != null) {
             if (si.lastChange == null) {
                 strDate = Lang.t.untranslated("");
@@ -415,6 +412,7 @@ class SaveWindow extends h2d.Layers {
         }
         line = hSprite;
         var76 = wid - pixel(6.0);
+        var var628: h2d.col.IPoint;
         if (!line.destroyed && line.lib != null && line.groupName != null && line.frameData != null) {
             var frameData2: FrameData = hSprite.frameData;
             hSprite.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -466,6 +464,7 @@ class SaveWindow extends h2d.Layers {
         fMetaKey.set_horizontalSpacing(pixel(5.0));
         fMetaKey.set_minHeight(pixel(24.0));
         for (i in si.user.itemMeta.getAllMetaKeys()) {
+            var bmp1: Icon;
             bmp1 = Icon.createItemIcon(i, fMetaKey);
             bmp1.posChanged = true;
             bmp1.scaleX = pixelScale;
@@ -491,6 +490,7 @@ class SaveWindow extends h2d.Layers {
             line.smooth = zzSmooth5;
         }
         var var754: Int = wid - pixel(6.0);
+        var var774: h2d.col.IPoint;
         if (!line.destroyed && line.lib != null && line.groupName != null && line.frameData != null) {
             var lineFrameData2: FrameData = line.frameData;
             line.rawTile.setPosition(lineFrameData2.x, lineFrameData2.y);

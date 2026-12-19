@@ -44,20 +44,10 @@ class VaniaTorch extends Entity {
     }
 
     public override function initGfx(): Void {
-        var var5: Float;
-        var frameData2: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var34: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var var198: h2d.col.IPoint;
-        var var332: h2d.col.IPoint;
         super.initGfx();
         super.initSprite(Assets.common, "torch", 0.5, 1.0, Const.DP_ROOM_WALLS, null, null, null);
         var bd: BiomeDisp = (cast this._level.lDisp : BiomeDisp);
+        var var5: Float;
         if (bd.useTorchEmitter) {
             var fx: Fx = this._level.fx;
             var emitter: Emitter = new Emitter("torch", 60);
@@ -100,13 +90,19 @@ class VaniaTorch extends Entity {
             var5 = (this.cx + this.xr) * 24.0;
             var var72: Float = this.cy + this.yr;
             var spr2: HSprite = this.spr;
+            var var34: h2d.col.IPoint;
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
+                var frameData2: FrameData;
                 frameData2 = spr2.frameData;
                 spr2.rawTile.setPosition(frameData2.x, frameData2.y);
                 spr2.rawTile.setSize(frameData2.wid, frameData2.hei);
+                var realX2: Float;
                 realX2 = frameData2.realX;
+                var realY2: Float;
                 realY2 = frameData2.realY;
+                var realWid2: Float;
                 realWid2 = frameData2.realWid;
+                var realHei2: Float;
                 realHei2 = frameData2.realHei;
                 var34 = new h2d.col.IPoint();
                 if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
@@ -119,7 +115,9 @@ class VaniaTorch extends Entity {
                     }
                 }
             } else {
+                var rawTileWidth: Float;
                 rawTileWidth = spr2.rawTile.width;
+                var rawTileHeight: Float;
                 rawTileHeight = spr2.rawTile.height;
                 var34 = new h2d.col.IPoint();
                 if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
@@ -162,6 +160,7 @@ class VaniaTorch extends Entity {
         var5 = (this.cx + this.xr) * 24.0;
         var var175: Float = this.cy + this.yr;
         var spr3: HSprite = this.spr;
+        var var198: h2d.col.IPoint;
         if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
             var frameData3: FrameData = spr3.frameData;
             spr3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -230,6 +229,7 @@ class VaniaTorch extends Entity {
         var5 = (this.cx + this.xr) * 24.0;
         var var309: Float = this.cy + this.yr;
         var spr4: HSprite = this.spr;
+        var var332: h2d.col.IPoint;
         if (!spr4.destroyed && spr4.lib != null && spr4.groupName != null && spr4.frameData != null) {
             var frameData4: FrameData = spr4.frameData;
             spr4.rawTile.setPosition(frameData4.x, frameData4.y);

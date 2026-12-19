@@ -21,8 +21,6 @@ class GreenhouseMapBuilder extends MapBuilder {
     }
 
     public override function fillRoomData(rn: RoomNode, rd: Room, dat: LevelMap, inRoomCells: Array<Bool>, drooms: Array<Room>): Void {
-        var var170: Int;
-        var var172: Int;
         var var39: ColType = cast null;
         var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId2: haxe.ds.StringMap<Dynamic>;
@@ -105,7 +103,9 @@ class GreenhouseMapBuilder extends MapBuilder {
             lnk = lnk_it;
             if (lnk != rn.parentLink && rn.childrenLinks.indexOf(lnk, null) < 0 && !this.shouldKeepUnusedLink(rd, rn, lnk, cast drooms)) {
                 for (p in (cast lnk.cells : Array<tool.CPoint>)) {
+                    var var170: Int;
                     var170 = rn.x + p.cx;
+                    var var172: Int;
                     var172 = rn.y + p.cy;
                     var39 = ColType.Plain;
                     dat.setCell(var170, var172, var39);
@@ -206,12 +206,6 @@ class GreenhouseMapBuilder extends MapBuilder {
     }
 
     public function shouldKeepUnusedLink(room: Room, roomNode: RoomNode, link: RoomTemplateLink, allRooms: Array<Dynamic>): Bool {
-        var ox: Int;
-        var oy: Int;
-        var oxmax: Int;
-        var oymax: Int;
-        var var36: Int;
-        var var85: Bool;
         var var8: Bool = false;
         var correctNeighbor: Bool;
         var linkDir: LinkDirection;
@@ -222,11 +216,17 @@ class GreenhouseMapBuilder extends MapBuilder {
         }
         for (otherRoomNode in this.roomNodes) {
             if (roomNode != otherRoomNode && roomNode.parent != otherRoomNode && roomNode != otherRoomNode.parent && (otherRoomNode.group == 75 || otherRoomNode.group == 76)) {
+                var ox: Int;
                 ox = otherRoomNode.x;
+                var oy: Int;
                 oy = otherRoomNode.y;
+                var oxmax: Int;
                 oxmax = ox + otherRoomNode.template.wid;
+                var oymax: Int;
                 oymax = oy + otherRoomNode.template.hei;
+                var var36: Int;
                 var36 = Type.enumIndex(link.dir);
+                var var85: Bool;
                 switch (var36) {
                     case 0:
                         correctNeighbor = room.x == ox && room.y + 1 == oymax;

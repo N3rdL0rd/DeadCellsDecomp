@@ -29,20 +29,20 @@ class DookuMagmaBall extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var var18: (Void -> Float);
-        var var20: ((Float) -> Void);
         super.initGfx();
         super.initSprite(Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku), "dookuMiniFireBall", 0.5, 0.5, null, true, null, null);
         this.spr.get_anim().play("dookuMiniFireBall", null, null).loop(null);
         this.sprScaleX = this.sprScaleY = 1.0;
         var tw2: Tweenie = this.tw;
         var var17: (Void -> Dynamic) = () -> this.spr.alpha;
+        var var18: (Void -> Float);
         if (var17 == null) {
             var18 = null;
         } else {
             var18 = () -> cast(var17(), Float);
         }
         var var19: ((Dynamic) -> Void) = (_setV) -> this.spr.alpha = cast(_setV, Float);
+        var var20: ((Float) -> Void);
         var20 = var19;
         var _tween: Tween = Tweenie.inlineL357(tw2, var18, var20, cast 0, 1.0, 250.0);
         this.alphaTween = _tween;
@@ -168,9 +168,9 @@ class DookuMagmaBall extends en.Bullet {
     }
 
     public override dynamic function onCountered(): Void {
-        var var6: Int;
         var gameHero: en.Hero = this._level.game.hero;
         var gameHero2: en.Hero = this._level.game.hero;
+        var var6: Int;
         if (gameHero2 == null) {
             var6 = this.dir;
         } else {

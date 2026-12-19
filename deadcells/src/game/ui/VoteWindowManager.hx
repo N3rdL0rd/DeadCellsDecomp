@@ -207,7 +207,6 @@ class VoteWindowManager extends Process {
     }
 
     public override function onResize(): Void {
-        var var44: Float;
         super.onResize();
         var game: pr.Game = pr.Game.ME;
         if (game == null || game.destroyed || this.destroyed) {
@@ -215,6 +214,7 @@ class VoteWindowManager extends Process {
         }
         var alreadyInBossCombat: Bool = game.curLevel != null && game.hud != null && game.curLevel.alreadyInBossCombat();
         var tw2: Tweenie = this.tw;
+        var var44: Float;
         if (alreadyInBossCombat) {
             var hudBossLifebar: Pkg_libs_Cooldown_LifeBar = game.hud.bossLifebar;
             var oldStateOuterHei: Float = hudBossLifebar.oldState.outerHei;

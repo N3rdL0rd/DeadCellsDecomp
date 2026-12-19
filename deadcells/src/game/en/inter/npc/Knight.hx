@@ -60,17 +60,17 @@ class Knight extends en.inter.Npc {
     }
 
     public override function onFocus(): Void {
-        var var12: User;
-        var e1: en.inter.ItemDrop;
         if (this.gotKilled()) {
             var e: LightTip = super.createLightTip(null);
             e.addActivate(GetText.inlineL113(Lang.t, "Examiner", null), null, null);
+            var var12: User;
             if (this._level == null) {
                 var12 = null;
             } else {
                 var12 = this._level.game.user;
             }
             if (!var12.itemMeta.hasPermanentItem("TrainingUnlock") && this.progress >= 4 && !this.hasDroppedKey) {
+                var e1: en.inter.ItemDrop;
                 e1 = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("TrainingUnlock", null), true, false);
                 e1.init();
                 e1.dx = this.dir * 0.15;
@@ -83,29 +83,23 @@ class Knight extends en.inter.Npc {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var h2: en.Hero;
-        var var39: String;
-        var cd5: tool.Cooldown;
-        var cd4: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
-        var var21: Float;
-        var var80: String;
-        var cd6: tool.Cooldown;
-        var cd7: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
-        var var95: Float;
-        var var35: User;
         super.onActivate(by, lp);
+        var h2: en.Hero;
         if (this.cd.fastCheck.exists(878706688)) {
             if (this.gotKilled()) {
                 h2 = this.h;
+                var var39: String;
                 var39 = GetText.inlineL113(Lang.t, "Elle est morte.", null);
                 if (h2.life > 0 && !h2.destroyed) {
                     h2.say(var39, null, null, null);
                     if (h2.lastSay != null) {
+                        var cd5: tool.Cooldown;
                         cd5 = h2.cd;
+                        var cd4: tool.Cooldown;
                         cd4 = h2.cd;
+                        var get4: tool.Cooldown.CdInst;
                         get4 = h2.cd.fastCheck.get(226492416);
+                        var var21: Float;
                         if (get4 == null) {
                             var21 = 0.0;
                         } else {
@@ -117,13 +111,18 @@ class Knight extends en.inter.Npc {
                     }
                 }
             } else {
+                var var80: String;
                 var80 = GetText.inlineL113(Lang.t, "Vous avez mieux à faire...", null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var80, null, null, null);
                     if (this.lastSay != null) {
+                        var cd6: tool.Cooldown;
                         cd6 = this.cd;
+                        var cd7: tool.Cooldown;
                         cd7 = this.cd;
+                        var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
+                        var var95: Float;
                         if (get6 == null) {
                             var95 = 0.0;
                         } else {
@@ -152,6 +151,7 @@ class Knight extends en.inter.Npc {
     };
         this.setHeadFlip(false);
         var progress2: Int = this.progress;
+        var var35: User;
         switch (progress2) {
             case 0:
                 var gc: GameCinematic = new GameCinematic();
@@ -508,10 +508,10 @@ class Knight extends en.inter.Npc {
     }
 
     public function dropLoot(): Void {
-        var var17: User;
         if (this.cd._hasSetF(889192448, 99999.0 * this.cd.baseFps, false)) {
             return;
         }
+        var var17: User;
         if (this._level == null) {
             var17 = null;
         } else {

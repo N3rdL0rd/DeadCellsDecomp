@@ -29,27 +29,26 @@ class SnakeSwordWeapon extends tool.weap.dual.SnakeSwordBase {
     }
 
     public override function onExecute(): Bool {
-        var var37: Float;
-        var var41: Float;
-        var var43: Int;
-        var pf: Platform;
-        var var50: Float;
-        var var21: tool.Area;
         var owner2: en.Hero = this.owner;
         var var25: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
         if (owner2.life > 0 && !owner2.destroyed) {
             var var27: Int = (var25 > 0.0 ? 1 : -1);
             var var35: Float = 0.5 + (owner2.dx + owner2.bdx + (var25 < 0.0 ? -var25 : var25)) * 5.0;
+            var var37: Float;
             if (owner2.get_pf() == null) {
                 var37 = 0.0;
             } else {
+                var var41: Float;
                 var41 = owner2.cx + owner2.xr;
+                var var43: Int;
                 if (var27 == -1) {
                     var43 = owner2.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = owner2.get_pf();
                     var43 = pf.left + pf.wid - 1 + 1;
                 }
+                var var50: Float;
                 var50 = var41 - var43;
                 var37 = (var50 < 0.0 ? -var50 : var50);
             }
@@ -60,6 +59,7 @@ class SnakeSwordWeapon extends tool.weap.dual.SnakeSwordBase {
         var owner3: en.Hero = this.owner;
         var var60: Float = (owner3.cx + owner3.xr) * 24.0;
         var ownerDir: Float = this.owner.dir;
+        var var21: tool.Area;
         if (this.areas != null) {
             var21 = this.areas[super.get_cycle()];
         } else {
@@ -103,27 +103,26 @@ class SnakeSwordWeaponAlt extends tool.weap.dual.SnakeSwordBase {
     }
 
     public override function onExecute(): Bool {
-        var var37: Float;
-        var var41: Float;
-        var var43: Int;
-        var pf: Platform;
-        var var50: Float;
-        var var21: tool.Area;
         var owner2: en.Hero = this.owner;
         var var25: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
         if (owner2.life > 0 && !owner2.destroyed) {
             var var27: Int = (var25 > 0.0 ? 1 : -1);
             var var35: Float = 0.5 + (owner2.dx + owner2.bdx + (var25 < 0.0 ? -var25 : var25)) * 5.0;
+            var var37: Float;
             if (owner2.get_pf() == null) {
                 var37 = 0.0;
             } else {
+                var var41: Float;
                 var41 = owner2.cx + owner2.xr;
+                var var43: Int;
                 if (var27 == -1) {
                     var43 = owner2.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = owner2.get_pf();
                     var43 = pf.left + pf.wid - 1 + 1;
                 }
+                var var50: Float;
                 var50 = var41 - var43;
                 var37 = (var50 < 0.0 ? -var50 : var50);
             }
@@ -134,6 +133,7 @@ class SnakeSwordWeaponAlt extends tool.weap.dual.SnakeSwordBase {
         var owner3: en.Hero = this.owner;
         var var60: Float = (owner3.cx + owner3.xr) * 24.0;
         var ownerDir: Float = this.owner.dir;
+        var var21: tool.Area;
         if (this.areas != null) {
             var21 = this.areas[super.get_cycle()];
         } else {
@@ -181,16 +181,13 @@ class SnakeSwordSwap extends tool.Cooldown.Weapon {
     }
 
     public function getOtherWeapon(): tool.Cooldown.Weapon {
-        var var11: String;
-        var var10: String;
-        var wInfosItem: String;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         var wp: tool.Cooldown.Weapon = null;
         var item3: tool.InventItem = this.item;
+        var var11: String;
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item3.kind;
+            var var10: String;
             switch (kind2) {
                 case Weapon(var9):
                     var11 = var9;
@@ -238,6 +235,7 @@ class SnakeSwordSwap extends tool.Cooldown.Weapon {
         for (weapon_it in this.owner.weaponsManager.mainWeapons) {
             weapon = weapon_it;
             if (weapon != null) {
+                var wInfosItem: String;
                 wInfosItem = weapon.wInfos.item;
                 var11 = searchWp;
                 if (wInfosItem == searchWp) {
@@ -249,7 +247,9 @@ class SnakeSwordSwap extends tool.Cooldown.Weapon {
         if (wp == null) {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem2 = Data.item;
+                var kind3: tool.InventItemKind;
                 kind3 = item4.kind;
                 switch (kind3) {
                     case Weapon(enumParam75):
@@ -306,12 +306,10 @@ class SnakeSwordSwap extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var anyHit: Bool;
-        var e: tool.Team.TeamIterator;
-        var var31: tool.Team;
-        var e1: Entity;
         super.onExecute();
         super.playReleaseSfx(null, null, false, null, null);
+        var anyHit: Bool;
+        var e: tool.Team.TeamIterator;
         if (this.nextIsAttack) {
             anyHit = false;
             this.owner._level.viewport.shakeS(0.45, 0.7, 0.3);
@@ -320,6 +318,7 @@ class SnakeSwordSwap extends tool.Cooldown.Weapon {
             if (owner2._team == null) {
                 e = null;
             } else {
+                var var31: tool.Team;
                 var31 = owner2._team;
                 e = var31.opponentsIterator.reset(var31);
             }
@@ -328,6 +327,7 @@ class SnakeSwordSwap extends tool.Cooldown.Weapon {
             return false;
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);

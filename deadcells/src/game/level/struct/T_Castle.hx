@@ -13,10 +13,6 @@ class T_Castle extends Transition {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var var56: Null<Int>;
-        var var64: Null<Int>;
-        var var68: Bool;
-        var var79: Null<Int>;
         var createNode2: RoomNode = super.createNode(null, "EntranceDown", null, "start");
         var createNode3: RoomNode = super.createNode("Collector", null, null, null);
         createNode3.set_parent(createNode2);
@@ -29,13 +25,16 @@ class T_Castle extends Transition {
             exitNode.set_parent(createNode5);
         }
         var userStory: tool.StoryManager = this.user.story;
+        var var56: Null<Int>;
         if (userStory.counters.exists("metHotK")) {
             var56 = userStory.counters.get("metHotK");
         } else {
             var56 = 0;
         }
+        var var68: Bool;
         if (var56 != 1) {
             var userStory2: tool.StoryManager = this.user.story;
+            var var64: Null<Int>;
             if (userStory2.counters.exists("kingKilled")) {
                 var64 = userStory2.counters.get("kingKilled");
             } else {
@@ -47,6 +46,7 @@ class T_Castle extends Transition {
         }
         var metHotk: Bool = var68 || this.user.userStats.getReachedBiomeCount("Throne") > 0;
         var userStory3: tool.StoryManager = this.user.story;
+        var var79: Null<Int>;
         if (userStory3.counters.exists("killedDookuBeast")) {
             var79 = userStory3.counters.get("killedDookuBeast");
         } else {

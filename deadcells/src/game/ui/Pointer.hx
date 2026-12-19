@@ -120,12 +120,12 @@ class Pointer extends Process {
     }
 
     public function getPlayerEntity(): Entity {
-        var var38: en.Homunculus;
         var length2: Int = (pr.Level.inlineL41(this.e._level.entitiesByClass, 17969) : Array<Dynamic>).length;
         if (length2 > 0) {
             return (pr.Level.inlineL41(this.e._level.entitiesByClass, 17969) : Array<Dynamic>)[0];
         }
         var length3: Int = (pr.Level.inlineL41(this.e._level.entitiesByClass, 17969) : Array<Dynamic>).length;
+        var var38: en.Homunculus;
         if (length3 > 0) {
             var38 = (pr.Level.inlineL41(this.e._level.entitiesByClass, 17969) : Array<Dynamic>)[0];
         } else {
@@ -135,38 +135,14 @@ class Pointer extends Process {
     }
 
     public override function update(): Void {
+        super.update();
+        var from: Entity = this.getPlayerEntity();
         var fx: Float;
         var fy: Float;
         var tx: Float;
         var ty: Float;
         var a: Float;
-        var e3: Entity;
-        var var73: Float;
-        var var74: Float;
-        var var80: Float;
-        var var93: Float;
         var var23: Bool;
-        var spd: Float;
-        var var105: Float;
-        var var107: Float;
-        var var117: Float;
-        var var130: Float;
-        var var35: Bool;
-        var e5: Entity;
-        var e2: Entity;
-        var e6: Entity;
-        var e7: Entity;
-        var e8: Entity;
-        var e9: Entity;
-        var var378: Float;
-        var var380: Float;
-        var var390: Float;
-        var var405: Float;
-        var var50: Bool;
-        var root4: h2d.Layers;
-        var arrow6: HSprite;
-        super.update();
-        var from: Entity = this.getPlayerEntity();
         if (from != null && !from.destroyed && this.e != null && !this.e.destroyed) {
             fx = from.get_globalSprX();
             fy = from.get_globalSprY() - from.hei * 0.5 * this.e._level.scroller.scaleY;
@@ -175,14 +151,19 @@ class Pointer extends Process {
             a = Math.atan2(ty - fy, tx - fx);
             if (!this.forceOnIt) {
                 if (!this.killOnReach) {
+                    var e3: Entity;
                     e3 = this.e;
+                    var var73: Float;
                     if (e3 == null) {
                         var73 = 99999.0;
                     } else {
+                        var var74: Float;
                         if (e3 == null) {
                             var74 = 99999.0;
                         } else {
+                            var var80: Float;
                             var80 = from.cx + from.xr - (e3.cx + e3.xr);
+                            var var93: Float;
                             var93 = from.cy + from.yr - 0.020833333333333332 * from.hei - (e3.cy + e3.yr - 0.020833333333333332 * e3.hei);
                             var74 = var80 * var80 + var93 * var93;
                         }
@@ -199,17 +180,22 @@ class Pointer extends Process {
             this.destroyed = true;
             return;
         }
+        var spd: Float;
         if (var23) {
             var var101: Float = 0.2 * this.tmod;
             spd = (var101 < 0.8 ? var101 : 0.8);
             var e4: Entity = this.e;
+            var var105: Float;
             if (e4 == null) {
                 var105 = 99999.0;
             } else {
+                var var107: Float;
                 if (e4 == null) {
                     var107 = 99999.0;
                 } else {
+                    var var117: Float;
                     var117 = from.cx + from.xr - (e4.cx + e4.xr);
+                    var var130: Float;
                     var130 = from.cy + from.yr - 0.020833333333333332 * from.hei - (e4.cy + e4.yr - 0.020833333333333332 * e4.hei);
                     var107 = var117 * var117 + var130 * var130;
                 }
@@ -267,6 +253,7 @@ class Pointer extends Process {
         }
         var cd2: Cooldown = this.cd;
         var var253: Float = 0.06 * this.cd.baseFps;
+        var var35: Bool;
         if (cd2.fastCheck.exists(188743680)) {
             var35 = true;
         } else {
@@ -275,30 +262,41 @@ class Pointer extends Process {
         }
         if (!var35) {
             if (Std.is(this.e, en.Loot)) {
+                var e5: Entity;
                 e5 = this.e;
+                var e2: Entity;
                 e2 = this.e;
                 pr.Game.ME.curLevel.fx.pointerArea((e5.cx + e5.xr) * 24.0 + this.areaOffsetX, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + this.areaOffsetY, 48.0, 7434167);
             } else {
                 if (Std.is(this.e, en.Mob)) {
+                    var e6: Entity;
                     e6 = this.e;
+                    var e7: Entity;
                     e7 = this.e;
                     pr.Game.ME.curLevel.fx.pointerArea((e6.cx + e6.xr) * 24.0 + this.areaOffsetX, (e7.cy + e7.yr) * 24.0 - e7.hei * 0.5 + this.areaOffsetY, 60.0, 12134183);
                 } else {
+                    var e8: Entity;
                     e8 = this.e;
+                    var e9: Entity;
                     e9 = this.e;
                     pr.Game.ME.curLevel.fx.pointerArea((e8.cx + e8.xr) * 24.0 + this.areaOffsetX, (e9.cy + e9.yr) * 24.0 - e9.hei * 0.5 + this.areaOffsetY, 72.0, 1486334);
                 }
             }
         }
+        var var50: Bool;
         if (this.killOnReach) {
             var e10: Entity = this.e;
+            var var378: Float;
             if (e10 == null) {
                 var378 = 99999.0;
             } else {
+                var var380: Float;
                 if (e10 == null) {
                     var380 = 99999.0;
                 } else {
+                    var var390: Float;
                     var390 = from.cx + from.xr - (e10.cx + e10.xr);
+                    var var405: Float;
                     var405 = from.cy + from.yr - 0.020833333333333332 * from.hei - (e10.cy + e10.yr - 0.020833333333333332 * e10.hei);
                     var380 = var390 * var390 + var405 * var405;
                 }
@@ -319,8 +317,10 @@ class Pointer extends Process {
             root3.alpha = alpha2 + var423;
             if (this.timer <= 0.0) {
                 this.timer = 0.0;
+                var root4: h2d.Layers;
                 root4 = this.root;
                 root4.alpha -= 0.05;
+                var arrow6: HSprite;
                 arrow6 = this.arrow;
                 arrow6.alpha -= 0.05;
                 if (this.arrow.alpha <= 0.0) {

@@ -19,14 +19,14 @@ class DookuArena extends level.LevelStruct {
     }
 
     public override function finalize(): Void {
-        var var25: Null<Int>;
-        var var28: Bool;
         super.finalize();
         if (pr.Game.ME != null && pr.Game.ME.isBossRush()) {
             return;
         }
+        var var28: Bool;
         if (this.user != null && cast(this.user.story.getNpcProgress(NpcId.AlucardNpc), Int) >= 4) {
             var userStory: tool.StoryManager = this.user.story;
+            var var25: Null<Int>;
             if (userStory.counters.exists("killedDookuBeast")) {
                 var25 = userStory.counters.get("killedDookuBeast");
             } else {

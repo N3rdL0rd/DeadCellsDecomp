@@ -52,56 +52,22 @@ class DeathArena extends BiomeDisp {
     }
 
     public override function renderFrontWalls(): Void {
-        var lmapWid: Int;
-        var var10: Int;
-        var lmap10: LevelMap;
-        var var95: Bool;
-        var var74: LevelMap;
-        var lmap11: LevelMap;
-        var lmap12: LevelMap;
-        var lmap2: LevelMap;
-        var lmap3: LevelMap;
-        var var154: Int;
-        var var39: Bool;
-        var lc: Bool;
-        var lmap13: LevelMap;
-        var lmap4: LevelMap;
-        var var227: Int;
-        var var280: Bool;
-        var rc: Bool;
-        var lmap14: LevelMap;
-        var var292: Int;
-        var isLadder: Bool;
-        var lmap5: LevelMap;
-        var var46: Bool;
-        var lmap6: LevelMap;
-        var var361: Int;
-        var t: String;
-        var lmap7: LevelMap;
-        var var379: Int;
-        var var47: Bool;
-        var lmap15: LevelMap;
-        var lmap8: LevelMap;
-        var lmap16: LevelMap;
-        var lmap17: LevelMap;
-        var var48: Bool;
-        var lmap18: LevelMap;
-        var lmap9: LevelMap;
-        var var54: Bool;
-        var lmap19: LevelMap;
-        var var548: Int;
-        var var55: Bool;
         var i: Int = 0;
         var lmapHei: Int = this.lmap.hei;
         for (cy in 0...lmapHei) {
+            var lmapWid: Int;
             lmapWid = this.lmap.wid;
             for (cx in 0...lmapWid) {
+                var var10: Int;
                 var10 = i;
                 i++;
                 if (var10 % 30 == 0) {
                     Boot.tryRender();
                 }
+                var lmap10: LevelMap;
                 lmap10 = this.lmap;
+                var var95: Bool;
+                var var74: LevelMap;
                 if (cx >= 0 && cx < lmap10.wid && cy >= 0 && cy < lmap10.hei) {
                     if (lmap10.collisions[cx + cy * lmap10.wid] & 32 != 0 && this.lmap.hasMarker("VineLadderUp", cx, this.lmap.getGroundY(cx, cy))) {
                         var95 = true;
@@ -116,20 +82,27 @@ class DeathArena extends BiomeDisp {
                 if (var95) {
                     super.addTile(this.groupFrontWalls, "vineTopOff", cx, cy, 0.5, cast 0, 0.5, null, null, null, null, null, null, null);
                 }
+                var lmap11: LevelMap;
                 lmap11 = this.lmap;
                 if (!(cx < 0 || cx >= lmap11.wid || cy < 0 || cy >= lmap11.hei || lmap11.collisions[cx + cy * lmap11.wid] & 225 == 1)) {
                     continue;
                 }
+                var lmap12: LevelMap;
                 lmap12 = this.lmap;
                 if (cx >= 0 && cx < lmap12.wid && cy >= 0 && cy < lmap12.hei) {
                     if (lmap12.collisions[cx + cy * lmap12.wid] & 64 != 0) {
                         continue;
                     }
                 }
+                var lmap2: LevelMap;
                 lmap2 = this.lmap;
+                var lc: Bool;
                 if (cx - 1 < 0 || cx - 1 >= lmap2.wid || cy < 0 || cy >= lmap2.hei || lmap2.collisions[cx - 1 + cy * lmap2.wid] & 225 == 1) {
+                    var lmap3: LevelMap;
                     lmap3 = this.lmap;
+                    var var154: Int;
                     var154 = cx - 1;
+                    var var39: Bool;
                     if (cx - 1 >= 0 && cx - 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
                         if (lmap3.collisions[var154 + cy * lmap3.wid] & 8 != 0) {
                             if (var154 < 0 || var154 >= lmap3.wid || cy + 1 < 0 || cy + 1 >= lmap3.hei || lmap3.collisions[var154 + (cy + 1) * lmap3.wid] & 1 != 0) {
@@ -147,10 +120,15 @@ class DeathArena extends BiomeDisp {
                 } else {
                     lc = false;
                 }
+                var lmap13: LevelMap;
                 lmap13 = this.lmap;
+                var rc: Bool;
                 if (cx + 1 < 0 || cx + 1 >= lmap13.wid || cy < 0 || cy >= lmap13.hei || lmap13.collisions[cx + 1 + cy * lmap13.wid] & 225 == 1) {
+                    var lmap4: LevelMap;
                     lmap4 = this.lmap;
+                    var var227: Int;
                     var227 = cx + 1;
+                    var var280: Bool;
                     if (cx + 1 >= 0 && cx + 1 < lmap4.wid && cy >= 0 && cy < lmap4.hei) {
                         if (lmap4.collisions[var227 + cy * lmap4.wid] & 8 != 0) {
                             if (var227 < 0 || var227 >= lmap4.wid || cy + 1 < 0 || cy + 1 >= lmap4.hei || lmap4.collisions[var227 + (cy + 1) * lmap4.wid] & 1 != 0) {
@@ -168,14 +146,19 @@ class DeathArena extends BiomeDisp {
                 } else {
                     rc = false;
                 }
+                var lmap14: LevelMap;
                 lmap14 = this.lmap;
+                var var292: Int;
                 if (cx >= 0 && cx < lmap14.wid && cy >= 0 && cy < lmap14.hei) {
                     var292 = lmap14.decoGrid[cx + cy * lmap14.wid];
                 } else {
                     var292 = 0;
                 }
+                var isLadder: Bool;
                 isLadder = var292 & 16384 != 0;
+                var lmap5: LevelMap;
                 lmap5 = this.lmap;
+                var var46: Bool;
                 if (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei) {
                     if (lmap5.collisions[cx + cy * lmap5.wid] & 8 != 0) {
                         if (cx < 0 || cx >= lmap5.wid || cy + 1 < 0 || cy + 1 >= lmap5.hei || lmap5.collisions[cx + (cy + 1) * lmap5.wid] & 1 != 0) {
@@ -190,19 +173,25 @@ class DeathArena extends BiomeDisp {
                     var46 = false;
                 }
                 if (!var46 && !isLadder) {
+                    var lmap6: LevelMap;
                     lmap6 = this.lmap;
+                    var var361: Int;
                     if (cx >= 0 && cx < lmap6.wid && cy >= 0 && cy < lmap6.hei) {
                         var361 = lmap6.decoGrid[cx + cy * lmap6.wid];
                     } else {
                         var361 = 0;
                     }
                     if (var361 & 16777216 == 0) {
+                        var t: String;
                         t = "dirt";
                         if (!lc || !rc) {
                             t = "stoneWall";
                         }
+                        var var47: Bool;
                         if (this.useStonePlatform) {
+                            var lmap7: LevelMap;
                             lmap7 = this.lmap;
+                            var var379: Int;
                             if (cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei) {
                                 var379 = lmap7.decoGrid[cx + cy * lmap7.wid];
                             } else {
@@ -213,10 +202,12 @@ class DeathArena extends BiomeDisp {
                             var47 = false;
                         }
                         if (var47) {
+                            var lmap15: LevelMap;
                             lmap15 = this.lmap;
                             if (!(cx - 1 < 0 || cx - 1 >= lmap15.wid || cy < 0 || cy >= lmap15.hei || lmap15.collisions[cx - 1 + cy * lmap15.wid] & 225 == 1)) {
                                 t = "stonePlatformRight";
                             } else {
+                                var lmap8: LevelMap;
                                 lmap8 = this.lmap;
                                 if (!(cx + 1 < 0 || cx + 1 >= lmap8.wid || cy < 0 || cy >= lmap8.hei || lmap8.collisions[cx + 1 + cy * lmap8.wid] & 225 == 1)) {
                                     t = "stonePlatformLeft";
@@ -226,8 +217,11 @@ class DeathArena extends BiomeDisp {
                             }
                         }
                         super.addTile(this.groupFrontWalls, t, cx, cy, 0.5, cast 0, 0.5, null, null, null, null, null, null, null);
+                        var lmap16: LevelMap;
                         lmap16 = this.lmap;
+                        var var48: Bool;
                         if (cx < 0 || cx >= lmap16.wid || cy - 1 < 0 || cy - 1 >= lmap16.hei || lmap16.collisions[cx + (cy - 1) * lmap16.wid] & 225 == 1) {
+                            var lmap17: LevelMap;
                             lmap17 = this.lmap;
                             var48 = cx >= 0 && cx < lmap17.wid && cy - 1 >= 0 && cy - 1 < lmap17.hei && lmap17.collisions[cx + (cy - 1) * lmap17.wid] & 64 != 0;
                         } else {
@@ -244,16 +238,22 @@ class DeathArena extends BiomeDisp {
                             }
                             super.addTile(this.groupFrontWalls, t, cx, cy - 1, null, null, null, null, null, null, null, null, null, null);
                         }
+                        var lmap18: LevelMap;
                         lmap18 = this.lmap;
+                        var var54: Bool;
                         if (cx < 0 || cx >= lmap18.wid || cy + 1 < 0 || cy + 1 >= lmap18.hei || lmap18.collisions[cx + (cy + 1) * lmap18.wid] & 225 == 1) {
+                            var lmap9: LevelMap;
                             lmap9 = this.lmap;
                             var54 = cx >= 0 && cx < lmap9.wid && cy + 1 >= 0 && cy + 1 < lmap9.hei && lmap9.collisions[cx + (cy + 1) * lmap9.wid] & 64 != 0;
                         } else {
                             var54 = true;
                         }
+                        var var55: Bool;
                         if (var54) {
                             if (this.useStonePlatform) {
+                                var lmap19: LevelMap;
                                 lmap19 = this.lmap;
+                                var var548: Int;
                                 if (cx >= 0 && cx < lmap19.wid && cy >= 0 && cy < lmap19.hei) {
                                     var548 = lmap19.decoGrid[cx + cy * lmap19.wid];
                                 } else {
@@ -496,93 +496,78 @@ class DeathArena extends BiomeDisp {
     }
 
     public override function postUpdate(): Void {
-        var parallax_: Parallax;
-        var parallax_Bounds: h2d.col.Bounds;
-        var xMin2: Float;
-        var var64: Float;
-        var parallax_Vwid: Float;
-        var var66: Float;
-        var parallax_View: Viewport;
-        var var68: Float;
-        var parallax_Vwid2: Float;
-        var x0: Float;
-        var x1: Float;
-        var parallax_Bounds2: h2d.col.Bounds;
-        var yMin2: Float;
-        var var74: Float;
-        var parallax_Vhei: Float;
-        var var76: Float;
-        var parallax_View2: Viewport;
-        var var79: Float;
-        var parallax_Vhei2: Float;
-        var y0: Float;
-        var y1: Float;
-        var parallax_ScrollX: Float;
-        var posX: Int;
-        var parallax_ScrollY: Float;
-        var posY: Int;
-        var infPosition: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; };
-        var offsetX2: Null<Int>;
-        var infPosition2: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; };
-        var offsetY2: Null<Int>;
-        var var37: Bool;
-        var var170: (Void -> Void);
-        var var177: (Void -> Void);
-        var var27: HSprite;
-        var play4: AnimManager;
-        var var236: (Void -> Bool);
-        var var237: (Void -> Void);
-        var var239: CdInst;
-        var var57: Bool;
-        var var343: (Void -> Void);
-        var var352: (Void -> Void);
-        var var384: HSprite;
-        var play6: AnimManager;
-        var var412: (Void -> Bool);
-        var var413: (Void -> Void);
-        var var416: CdInst;
         super.postUpdate();
         this.skyAnimation.update(this.tmod / 60.0);
         var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
+        var yMin2: Float;
         for (pfx in this.parallaxFx) {
+            var parallax_: Parallax;
             parallax_ = pfx.parallax;
+            var parallax_Bounds: h2d.col.Bounds;
             parallax_Bounds = parallax_.bounds;
+            var xMin2: Float;
             xMin2 = parallax_Bounds.xMin;
+            var var64: Float;
             var64 = parallax_.x / (parallax_Bounds.xMax - parallax_Bounds.xMin);
+            var parallax_Vwid: Float;
             parallax_Vwid = parallax_.vwid;
+            var var66: Float;
             var66 = var64 * parallax_.vwid;
+            var parallax_View: Viewport;
             parallax_View = parallax_.view;
+            var var68: Float;
             var68 = var66 + parallax_.view.x;
+            var parallax_Vwid2: Float;
             parallax_Vwid2 = parallax_.vwid;
+            var x0: Float;
             x0 = var68 - parallax_.vwid * 0.5;
+            var x1: Float;
             x1 = parallax_.x;
+            var parallax_Bounds2: h2d.col.Bounds;
             parallax_Bounds2 = parallax_.bounds;
             yMin2 = parallax_Bounds2.yMin;
+            var var74: Float;
             var74 = parallax_.y / (parallax_Bounds2.yMax - parallax_Bounds2.yMin);
+            var parallax_Vhei: Float;
             parallax_Vhei = parallax_.vhei;
+            var var76: Float;
             var76 = var74 * parallax_.vhei;
+            var parallax_View2: Viewport;
             parallax_View2 = parallax_.view;
+            var var79: Float;
             var79 = var76 + parallax_.view.y;
+            var parallax_Vhei2: Float;
             parallax_Vhei2 = parallax_.vhei;
+            var y0: Float;
             y0 = var79 - parallax_.vhei * 0.5;
+            var y1: Float;
             y1 = parallax_.y;
+            var parallax_ScrollX: Float;
             parallax_ScrollX = parallax_.scrollX;
+            var posX: Int;
             posX = Math.round((x1 - x0) * parallax_.scrollX + x0);
+            var parallax_ScrollY: Float;
             parallax_ScrollY = parallax_.scrollY;
+            var posY: Int;
             posY = Math.round((y1 - y0) * parallax_.scrollY + y0);
             for (spr in (cast pfx.sprites : Array<HSprite>)) {
                 spr.posChanged = true;
+                var infPosition: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; };
                 infPosition = pfx.inf.position;
+                var offsetX2: Null<Int>;
                 offsetX2 = infPosition.offsetX;
                 spr.x = posX + cast(infPosition.offsetX, Int);
                 spr.posChanged = true;
+                var infPosition2: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; };
                 infPosition2 = pfx.inf.position;
+                var offsetY2: Null<Int>;
                 offsetY2 = infPosition2.offsetY;
                 spr.y = posY + cast(infPosition2.offsetY, Int);
             }
         }
         var cd2: Cooldown = this.cd;
         var var106: Float = rnd(4.0, 6.0) * this.cd.baseFps;
+        var var37: Bool;
         if (cd2.fastCheck.exists(394264576)) {
             var37 = true;
         } else {
@@ -597,6 +582,7 @@ class DeathArena extends BiomeDisp {
                 play3.stack[play3.stack.length - 1].speed = cast(this.fogFx.inf.props.prct, Float);
             }
             var var52: (Void -> Bool) = () -> fogFxSpr1.set_visible(false);
+            var var170: (Void -> Void);
             var170 = var52;
             play3.onEnd(var170);
             var cd3: Cooldown = this.cd;
@@ -613,6 +599,7 @@ class DeathArena extends BiomeDisp {
         yMin2 = var20;
         return play2.onEnd(yMin2);
     };
+            var var177: (Void -> Void);
             var177 = var55;
             var var182: Float = Math.ffloor(var176 * 1000.0) / 1000.0;
             var var185: CdInst = cd3._getCdObject(398458880);
@@ -634,16 +621,21 @@ class DeathArena extends BiomeDisp {
                 }
                 if (var177 != null) {
                     if (var182 <= 0.0) {
+                        var var27: HSprite;
                         var27 = this.fogFx.sprites[1];
                         var27.set_visible(true);
+                        var play4: AnimManager;
                         play4 = var27.get_anim().play("fx_fog2", null, null);
                         if (!play4.destroyed && play4.stack.length > 0) {
                             play4.stack[play4.stack.length - 1].speed = cast(this.fogFx.inf.props.prct, Float);
                         }
+                        var var236: (Void -> Bool);
                         var236 = () -> var27.set_visible(false);
+                        var var237: (Void -> Void);
                         var237 = var236;
                         play4.onEnd(var237);
                     } else {
+                        var var239: CdInst;
                         var239 = cd3._getCdObject(398458880);
                         if (var239 == null) {
                             throw 'cannot bind onComplete(${398458880}): cooldown ${398458880} isn\'t running';
@@ -655,6 +647,7 @@ class DeathArena extends BiomeDisp {
         }
         var cd5: Cooldown = this.cd;
         var var262: Float = rnd(1.0, 1.5) * this.cd.baseFps;
+        var var57: Bool;
         if (cd5.fastCheck.exists(402653184)) {
             var57 = true;
         } else {
@@ -669,6 +662,7 @@ class DeathArena extends BiomeDisp {
                 play5.stack[play5.stack.length - 1].speed = cast(this.spectreFx.inf.props.prct, Float);
             }
             var var342: (Void -> Bool) = () -> var26.set_visible(false);
+            var var343: (Void -> Void);
             var343 = var342;
             play5.onEnd(var343);
             var cd4: Cooldown = this.cd;
@@ -685,6 +679,7 @@ class DeathArena extends BiomeDisp {
         yMin2 = var20;
         return play2.onEnd(yMin2);
     };
+            var var352: (Void -> Void);
             var352 = var351;
             var var357: Float = Math.ffloor(var350 * 1000.0) / 1000.0;
             var var360: CdInst = cd4._getCdObject(406847488);
@@ -706,16 +701,21 @@ class DeathArena extends BiomeDisp {
                 }
                 if (var352 != null) {
                     if (var357 <= 0.0) {
+                        var var384: HSprite;
                         var384 = this.spectreFx.sprites[1];
                         var384.set_visible(true);
+                        var play6: AnimManager;
                         play6 = var384.get_anim().play("fx_spectre2", null, null);
                         if (!play6.destroyed && play6.stack.length > 0) {
                             play6.stack[play6.stack.length - 1].speed = cast(this.spectreFx.inf.props.prct, Float);
                         }
+                        var var412: (Void -> Bool);
                         var412 = () -> var384.set_visible(false);
+                        var var413: (Void -> Void);
                         var413 = var412;
                         play6.onEnd(var413);
                     } else {
+                        var var416: CdInst;
                         var416 = cd4._getCdObject(406847488);
                         if (var416 == null) {
                             throw 'cannot bind onComplete(${406847488}): cooldown ${406847488} isn\'t running';

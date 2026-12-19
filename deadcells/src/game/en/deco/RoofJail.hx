@@ -68,19 +68,18 @@ class RoofJail extends en.deco.Pendulum {
     }
 
     public override function postUpdate(): Void {
-        var var5: Float;
-        var var24: Float;
-        var var30: Float;
-        var var43: Float;
-        var var78: Int;
         var gameHero: en.Hero = this._level.game.hero;
+        var var5: Float;
         if (gameHero == null) {
             var5 = 99999.0;
         } else {
+            var var24: Float;
             if (gameHero == null) {
                 var24 = 99999.0;
             } else {
+                var var30: Float;
                 var30 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var var43: Float;
                 var43 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
                 var24 = var30 * var30 + var43 * var43;
             }
@@ -88,6 +87,7 @@ class RoofJail extends en.deco.Pendulum {
         }
         if (var5 < 2.5 && !this.cd._hasSetF(830472192, 0.75 * this.cd.baseFps, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
+            var var78: Int;
             if (gameHero2 == null) {
                 var78 = this.dir;
             } else {

@@ -18,7 +18,6 @@ class CollectorBomb extends en.Grenade {
     public var explosionRadius: Float;
 
     public function new(c: en.mob.boss.Collector, x: Int, y: Int) {
-        var var13: LevelMap;
         super(c, null);
         this.collector = c;
         this.color = 16733440;
@@ -26,6 +25,7 @@ class CollectorBomb extends en.Grenade {
         this.triggerOnGround = true;
         this.triggerOnTouchOpponent = false;
         super.setPosCase(x, y, null, null);
+        var var13: LevelMap;
         if (this._level == null) {
             var13 = null;
         } else {
@@ -1009,10 +1009,6 @@ class CollectorBomb extends en.Grenade {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var17: LibGroup;
-        var var59: LibGroup;
-        var var22: FrameData;
         super.initGfx();
         var spr2: HSprite = this.spr;
         if (null != null) {
@@ -1027,6 +1023,7 @@ class CollectorBomb extends en.Grenade {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -1040,6 +1037,7 @@ class CollectorBomb extends en.Grenade {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var17: LibGroup;
             if (groupName2 == null) {
                 var17 = lib3.currentGroup;
             } else {
@@ -1048,11 +1046,13 @@ class CollectorBomb extends en.Grenade {
             spr2.group = var17;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var59: LibGroup;
             if (groupName3 == null) {
                 var59 = lib2.currentGroup;
             } else {
                 var59 = lib2.groups.get(groupName3);
             }
+            var var22: FrameData;
             if (var59 == null) {
                 var22 = null;
             } else {
@@ -1120,14 +1120,10 @@ class CollectorBomb extends en.Grenade {
     }
 
     public override function postUpdate(): Void {
-        var var4: Float;
-        var var31: Float;
-        var fx2: Fx;
-        var var68: Float;
-        var var22: LevelMap;
         super.postUpdate();
         var glow2: HSprite = this.glow;
         glow2.posChanged = true;
+        var var4: Float;
         if (this.spr != null) {
             var4 = this.spr.x;
         } else {
@@ -1135,6 +1131,7 @@ class CollectorBomb extends en.Grenade {
         }
         glow2.x = var4;
         glow2.posChanged = true;
+        var var31: Float;
         if (this.spr != null) {
             var31 = this.spr.y;
         } else {
@@ -1145,8 +1142,11 @@ class CollectorBomb extends en.Grenade {
         this.glow.alpha = var40;
         if (!this.cd._hasSetF(1619001344, 0.2 * this.cd.baseFps, false)) {
             if (this.target == null) {
+                var fx2: Fx;
                 fx2 = this._level.fx;
+                var var68: Float;
                 var68 = this.cx + this.xr;
+                var var22: LevelMap;
                 if (this._level == null) {
                     var22 = null;
                 } else {

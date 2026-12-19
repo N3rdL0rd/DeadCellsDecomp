@@ -119,8 +119,6 @@ class BossPart extends en.deco.Pendulum {
     }
 
     public override function initTingle(dir: Int, fromHero: Bool): Void {
-        var var26: Float;
-        var var61: Float;
         super.initTingle(dir, fromHero);
         if (en.deco.BossPart.tingleSounds == null) {
             en.deco.BossPart.tingleSounds = [(cast hxd.Res.get_loader().loadCache("sfx/env/chain_bottle1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_bottle2.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_bottle3.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_bottle4.wav", hxd.res.Sound) : hxd.res.Sound)];
@@ -128,11 +126,13 @@ class BossPart extends en.deco.Pendulum {
         if (fromHero) {
             var lAudio2: LevelAudio = this._level.lAudio;
             var var52: hxd.res.Sound = en.deco.BossPart.tingleSounds[Std.random(en.deco.BossPart.tingleSounds.length)];
+            var var26: Float;
             if (this.spr != null) {
                 var26 = this.spr.x;
             } else {
                 var26 = (this.cx + this.xr) * 24.0;
             }
+            var var61: Float;
             if (this.spr != null) {
                 var61 = this.spr.y;
             } else {

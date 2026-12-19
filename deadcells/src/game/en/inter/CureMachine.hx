@@ -333,24 +333,11 @@ class CureMachine extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var4: Float;
-        var var23: Float;
-        var var32: Float;
-        var var47: Float;
-        var var61: Float;
-        var var77: Float;
-        var var91: Float;
-        var var107: Float;
-        var var121: Float;
-        var var130: Float;
-        var var140: Float;
-        var var149: Float;
-        var var159: Float;
-        var var175: Float;
         super.cancelVelocities();
         super.fixedUpdate();
         var back2: HSprite = this.back;
         back2.posChanged = true;
+        var var4: Float;
         if (this.spr != null) {
             var4 = this.spr.x;
         } else {
@@ -358,6 +345,7 @@ class CureMachine extends en.Interactive {
         }
         back2.x = var4;
         back2.posChanged = true;
+        var var23: Float;
         if (this.spr != null) {
             var23 = this.spr.y;
         } else {
@@ -366,6 +354,7 @@ class CureMachine extends en.Interactive {
         back2.y = var23;
         var cellsContainer2: h2d.Mask = this.cellsContainer;
         cellsContainer2.posChanged = true;
+        var var32: Float;
         if (this.spr != null) {
             var32 = this.spr.x;
         } else {
@@ -373,6 +362,7 @@ class CureMachine extends en.Interactive {
         }
         cellsContainer2.x = var32 + 144.0 - (this.wid >> 1);
         cellsContainer2.posChanged = true;
+        var var47: Float;
         if (this.spr != null) {
             var47 = this.spr.y;
         } else {
@@ -381,6 +371,7 @@ class CureMachine extends en.Interactive {
         cellsContainer2.y = var47 + 34.0 - this.hei;
         var potion2: HSprite = this.potion;
         potion2.posChanged = true;
+        var var61: Float;
         if (this.spr != null) {
             var61 = this.spr.x;
         } else {
@@ -388,6 +379,7 @@ class CureMachine extends en.Interactive {
         }
         potion2.x = var61 + 28.0 - (this.wid >> 1);
         potion2.posChanged = true;
+        var var77: Float;
         if (this.spr != null) {
             var77 = this.spr.y;
         } else {
@@ -396,6 +388,7 @@ class CureMachine extends en.Interactive {
         potion2.y = var77 + 435.0 - this.hei;
         var smallTankFill2: HSprite = this.smallTankFill;
         smallTankFill2.posChanged = true;
+        var var91: Float;
         if (this.spr != null) {
             var91 = this.spr.x;
         } else {
@@ -403,6 +396,7 @@ class CureMachine extends en.Interactive {
         }
         smallTankFill2.x = var91 + 29.0 - (this.wid >> 1);
         smallTankFill2.posChanged = true;
+        var var107: Float;
         if (this.spr != null) {
             var107 = this.spr.y;
         } else {
@@ -411,6 +405,7 @@ class CureMachine extends en.Interactive {
         smallTankFill2.y = var107 + 367.0 - this.hei;
         var frontSmallBlue2: HSprite = this.frontSmallBlue;
         frontSmallBlue2.posChanged = true;
+        var var121: Float;
         if (this.spr != null) {
             var121 = this.spr.x;
         } else {
@@ -418,6 +413,7 @@ class CureMachine extends en.Interactive {
         }
         frontSmallBlue2.x = var121;
         frontSmallBlue2.posChanged = true;
+        var var130: Float;
         if (this.spr != null) {
             var130 = this.spr.y;
         } else {
@@ -426,6 +422,7 @@ class CureMachine extends en.Interactive {
         frontSmallBlue2.y = var130;
         var frontBlue2: HSprite = this.frontBlue;
         frontBlue2.posChanged = true;
+        var var140: Float;
         if (this.spr != null) {
             var140 = this.spr.x;
         } else {
@@ -433,6 +430,7 @@ class CureMachine extends en.Interactive {
         }
         frontBlue2.x = var140;
         frontBlue2.posChanged = true;
+        var var149: Float;
         if (this.spr != null) {
             var149 = this.spr.y;
         } else {
@@ -441,6 +439,7 @@ class CureMachine extends en.Interactive {
         frontBlue2.y = var149;
         var hole2: HSprite = this.hole;
         hole2.posChanged = true;
+        var var159: Float;
         if (this.spr != null) {
             var159 = this.spr.x;
         } else {
@@ -448,6 +447,7 @@ class CureMachine extends en.Interactive {
         }
         hole2.x = var159 + 85.0 - (this.wid >> 1);
         hole2.posChanged = true;
+        var var175: Float;
         if (this.spr != null) {
             var175 = this.spr.y;
         } else {
@@ -464,31 +464,31 @@ class CureMachine extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var cScale: Float;
-        var var85: Float;
-        var cC: UpgradeCell;
-        var var97: Float;
-        var cC2: UpgradeCell;
-        var var109: Float;
-        var cC3: UpgradeCell;
         super.postUpdate();
         if (!this.cd._hasSetF(541065216, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.runeTubeCureMachine(this.cellsContainer.x, this.cellsContainer.y, this.cellsContainer.width, this.cellsContainer.height, Math.random());
         }
         for (c in this.cells) {
+            var cScale: Float;
             cScale = c.scale;
+            var var85: Float;
             var85 = Math.sin(Std.int(this._level.ftime) / c.speedX);
             c.c.cellScale = cScale + var85 * 0.1;
+            var cC: UpgradeCell;
             cC = c.c;
+            var var97: Float;
             var97 = Math.cos(Std.int(this._level.ftime) / c.speedX) * c.rangeX;
             cC.posChanged = true;
             cC.x = 56.0 + var97 * 24.0 * 3.5;
             if (this.state == en.inter.CMState.EmptyBigTank) {
+                var cC2: UpgradeCell;
                 cC2 = c.c;
+                var var109: Float;
                 var109 = cC2.y + super.get_tmod() * 2.0;
                 cC2.posChanged = true;
                 cC2.y = var109;
                 if (this.cellsContainer.height + 24 < c.c.y) {
+                    var cC3: UpgradeCell;
                     cC3 = c.c;
                     if (cC3 != null && cC3.parent != null) {
                         cC3.parent.removeChild(cC3);

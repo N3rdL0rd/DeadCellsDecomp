@@ -51,16 +51,16 @@ class RandList {
     }
 
     public function addArray(arr: Array<Dynamic>, proba: Null<Int> = 1): Void {
-        var e: Dynamic;
-        var n: Int;
-        var length3: Int;
         var length2: Int = arr.length;
         for (i in 0...length2) {
+            var e: Dynamic;
             e = arr[i];
             if (this.contains(e)) {
                 continue;
             }
+            var n: Int;
             n = 1;
+            var length3: Int;
             length3 = arr.length;
             for (j in i + 1...length3) {
                 if (arr[j] == e) {
@@ -112,7 +112,6 @@ class RandList {
     }
 
     public function filteredDraw(filter: ((Dynamic) -> Bool), rndFunc: ((Int) -> Int)): Dynamic {
-        var n: Int;
         var var3: Array<{ var proba: Int; var value: Dynamic; }> = ([] : Array<{ var proba: Int; var value: Dynamic; }>);
         for (var10 in this.drawList) {
             if (filter(var10.value)) {
@@ -126,6 +125,7 @@ class RandList {
             e = e_it;
             total += e.proba;
         }
+        var n: Int;
         if (rndFunc == null) {
             n = this.defaultRandom(total);
         } else {

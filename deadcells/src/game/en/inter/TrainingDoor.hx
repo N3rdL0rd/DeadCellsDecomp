@@ -181,10 +181,10 @@ class TrainingDoor extends en.Interactive {
     }
 
     public override function onFocus(): Void {
-        var var12: User;
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         e.addActivate(GetText.inlineL113(Lang.t, "Ouvrir", null), null, null);
+        var var12: User;
         if (this._level == null) {
             var12 = null;
         } else {
@@ -247,13 +247,10 @@ class TrainingDoor extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var4: Float;
-        var var27: Float;
-        var var41: Float;
-        var var52: Float;
         super.postUpdate();
         var hsFront2: HSprite = this.hsFront;
         hsFront2.posChanged = true;
+        var var4: Float;
         if (this.spr != null) {
             var4 = this.spr.x;
         } else {
@@ -261,6 +258,7 @@ class TrainingDoor extends en.Interactive {
         }
         hsFront2.x = var4;
         hsFront2.posChanged = true;
+        var var27: Float;
         if (this.spr != null) {
             var27 = this.spr.y;
         } else {
@@ -272,6 +270,7 @@ class TrainingDoor extends en.Interactive {
         hsFront3.scaleX = this.dir;
         var hsDoor2: HSprite = this.hsDoor;
         hsDoor2.posChanged = true;
+        var var41: Float;
         if (this.spr != null) {
             var41 = this.spr.x;
         } else {
@@ -279,6 +278,7 @@ class TrainingDoor extends en.Interactive {
         }
         hsDoor2.x = var41 + 27.0;
         hsDoor2.posChanged = true;
+        var var52: Float;
         if (this.spr != null) {
             var52 = this.spr.y;
         } else {

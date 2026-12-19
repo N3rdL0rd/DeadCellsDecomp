@@ -370,8 +370,6 @@ class ItemAltar extends en.Interactive {
     }
 
     public function drawLink(a: en.inter.ItemAltar, b: en.inter.ItemAltar): Void {
-        var var38: LevelMap;
-        var var139: Bool;
         a.linked = true;
         b.linked = true;
         var var5: Null<Int> = 0;
@@ -440,6 +438,7 @@ class ItemAltar extends en.Interactive {
         aLinkGlow2.posChanged = true;
         var var126: Float = (a.cy + a.yr) * 24.0 - a.hei * 0.5 + ((b.cy + b.yr) * 24.0 - b.hei * 0.5);
         aLinkGlow2.y = aLink2.y = var126 * 0.5 - 6.0;
+        var var38: LevelMap;
         if (this._level == null) {
             var38 = null;
         } else {
@@ -447,6 +446,7 @@ class ItemAltar extends en.Interactive {
         }
         var var40: Null<Int> = 3;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var38.infos.flagsProps;
+        var var139: Bool;
         if (null != null) {
             var139 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {
@@ -477,32 +477,27 @@ class ItemAltar extends en.Interactive {
 
     public function getHighestSellValue(): Int {
         var highest: Int;
-        var var28: Int;
-        var var14: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var37: Int;
-        var var42: Int;
-        var var44: LevelMap;
-        var isCx: Int;
-        var isCy: Int;
-        var var56: Int;
         if (this.item.canBeSold(null)) {
             highest = this.item.getSellValue(null);
         } else {
             highest = 0;
         }
         for (is in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56468) : Array<en.inter.ItemAltar>)) {
+            var var28: Int;
             if (this._level == null) {
                 var28 = -1;
             } else {
+                var var14: LevelMap;
                 if (this._level == null) {
                     var14 = null;
                 } else {
                     var14 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var cy2: Int;
                 cy2 = this.cy;
+                var var37: Int;
                 if (cx2 >= 0 && cx2 < var14.wid && cy2 >= 0 && cy2 < var14.hei) {
                     var37 = var14.cellToRoom[cx2 + cy2 * var14.wid];
                 } else {
@@ -510,16 +505,21 @@ class ItemAltar extends en.Interactive {
                 }
                 var28 = var37;
             }
+            var var42: Int;
             if (is._level == null) {
                 var42 = -1;
             } else {
+                var var44: LevelMap;
                 if (is._level == null) {
                     var44 = null;
                 } else {
                     var44 = is._level.map;
                 }
+                var isCx: Int;
                 isCx = is.cx;
+                var isCy: Int;
                 isCy = is.cy;
+                var var56: Int;
                 if (isCx >= 0 && isCx < var44.wid && isCy >= 0 && isCy < var44.hei) {
                     var56 = var44.cellToRoom[isCx + isCy * var44.wid];
                 } else {
@@ -535,13 +535,13 @@ class ItemAltar extends en.Interactive {
     }
 
     public override function onFocus(): Void {
-        var var8: Null<Int>;
         super.onFocus();
         if (this.isEnabled) {
             var e: Tooltip = super.createLargeTip(null);
             e.set_uMaxWid(200.0);
             e.clampInScreen = true;
             var item2: tool.InventItem = this.item;
+            var var8: Null<Int>;
             if (this.item.canBeSold(null) && !this._level.game.isScoring()) {
                 var8 = this.getHighestSellValue();
             } else {
@@ -558,103 +558,39 @@ class ItemAltar extends en.Interactive {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var var4: LevelMap;
-        var var72: LevelMap;
-        var byCx: Int;
-        var var74: Int;
-        var byYr: Float;
-        var var9: LevelMap;
-        var groundYr: Float;
         var var19: Bool;
-        var var98: LevelMap;
-        var var100: Int;
-        var var101: Int;
-        var var117: LevelMap;
-        var var138: Bool;
-        var var23: Null<Int>;
-        var var24: Entity;
-        var var28: Bool;
-        var var141: LevelMap;
-        var cx3: Int;
-        var cy3: Int;
-        var var216: LevelMap;
-        var var21: LevelMap;
-        var var44: Bool;
-        var var302: LevelMap;
-        var var304: Int;
-        var var307: Int;
-        var var47: Bool;
-        var var48: SpotFlags;
-        var var312: Int;
-        var var318: LevelMap;
-        var var42: LevelMap;
-        var var50: Bool;
-        var var409: LevelMap;
-        var var411: Int;
-        var var414: Int;
-        var var51: Bool;
-        var var419: SpotFlags;
-        var var423: Int;
-        var var428: Bool;
-        var var438: Int;
-        var var439: Int;
-        var var58: Int;
-        var var451: LevelMap;
-        var wid2: Int;
-        var var470: Bool;
-        var wid3: Int;
-        var var484: LevelMap;
-        var var64: Bool;
-        var var538: LevelMap;
-        var var540: Int;
-        var wid4: Int;
-        var var543: Int;
-        var var66: Bool;
-        var var548: SpotFlags;
-        var var552: Int;
-        var var558: Int;
-        var var564: Int;
-        var var567: LevelMap;
-        var wid5: Int;
-        var var589: Bool;
-        var wid6: Int;
-        var var603: LevelMap;
-        var var658: Bool;
-        var var660: LevelMap;
-        var var662: Int;
-        var wid7: Int;
-        var var665: Int;
-        var var668: Bool;
-        var var671: SpotFlags;
-        var var675: Int;
-        var var681: Int;
-        var var67: ((Int, Int) -> Bool);
-        var var693: Int;
-        var var695: Int;
-        var var720: Int;
-        var var730: Int;
         if (super.canBeActivated(by) && this.isEnabled) {
             if (by._level != null) {
+                var var4: LevelMap;
                 if (by._level == null) {
                     var4 = null;
                 } else {
                     var4 = by._level.map;
                 }
                 if (var4 != null) {
+                    var var72: LevelMap;
                     if (by._level == null) {
                         var72 = null;
                     } else {
                         var72 = by._level.map;
                     }
+                    var byCx: Int;
                     byCx = by.cx;
+                    var var74: Int;
                     var74 = by.cy + 1;
+                    var var98: LevelMap;
+                    var var100: Int;
+                    var var101: Int;
                     if (byCx < 0 || byCx >= var72.wid || var74 < 0 || var74 >= var72.hei || var72.collisions[byCx + var74 * var72.wid] & 1 != 0) {
+                        var byYr: Float;
                         byYr = by.yr;
+                        var var9: LevelMap;
                         if (by._level == null) {
                             var9 = null;
                         } else {
                             var9 = by._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var9.getGroundYr(by.cx, by.cy, by.xr, by.yr);
                         if (byYr >= groundYr && by.dy == 0.0) {
                             var19 = true;
@@ -695,6 +631,7 @@ class ItemAltar extends en.Interactive {
         } else {
             var19 = false;
         }
+        var var117: LevelMap;
         if (var19) {
             if (this._level == null) {
                 var117 = null;
@@ -706,6 +643,10 @@ class ItemAltar extends en.Interactive {
         }
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
+        var var138: Bool;
+        var var23: Null<Int>;
+        var var24: Entity;
+        var var28: Bool;
         if (!(cx2 < 0 || cx2 >= var117.wid || cy2 < 0 || cy2 >= var117.hei || var117.collisions[cx2 + cy2 * var117.wid] & 1 != 0)) {
             var138 = false;
             var23 = null;
@@ -713,12 +654,15 @@ class ItemAltar extends en.Interactive {
             if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
                 var28 = false;
             } else {
+                var var141: LevelMap;
                 if (by._level == null) {
                     var141 = null;
                 } else {
                     var141 = by._level.map;
                 }
+                var cx3: Int;
                 cx3 = this.cx;
+                var cy3: Int;
                 cy3 = this.cy;
                 var28 = cx3 < 0 || cx3 >= var141.wid || cy3 < 0 || cy3 >= var141.hei || var141.collisions[cx3 + cy3 * var141.wid] & 1 != 0;
             }
@@ -740,11 +684,14 @@ class ItemAltar extends en.Interactive {
             var var36: Int = var193;
             var var37: Int = var202;
             var var38: Int = var213;
+            var var216: LevelMap;
             if (by._level == null) {
                 var216 = null;
             } else {
                 var216 = by._level.map;
             }
+            var var21: LevelMap;
+            var var44: Bool;
             if (var182 >= 0 && var182 < var216.wid && var193 >= 0 && var193 < var216.hei) {
                 if (var182 < 0 || var182 >= var216.wid || var193 < 0 || var193 >= var216.hei || var216.collisions[var182 + var193 * var216.wid] & 1 != 0 && var216.collisions[var182 + var193 * var216.wid] & 4 == 0) {
                     if (var138) {
@@ -796,19 +743,25 @@ class ItemAltar extends en.Interactive {
                     var44 = false;
                 }
             }
+            var var47: Bool;
             if (!var44) {
+                var var302: LevelMap;
                 if (by._level == null) {
                     var302 = null;
                 } else {
                     var302 = by._level.map;
                 }
+                var var304: Int;
                 var304 = cast(var23, Int);
+                var var307: Int;
                 var307 = var182 + var193 * var302.wid;
                 if (var307 >= var302.fastSpots.length) {
                     var47 = false;
                 } else {
+                    var var48: SpotFlags;
                     var48 = var302.fastSpots[var307];
                     if (var48 != null) {
+                        var var312: Int;
                         if (var304 > 31) {
                             var312 = var48.high;
                         } else {
@@ -822,12 +775,16 @@ class ItemAltar extends en.Interactive {
             } else {
                 var47 = true;
             }
+            var var428: Bool;
             if (var47) {
+                var var318: LevelMap;
                 if (by._level == null) {
                     var318 = null;
                 } else {
                     var318 = by._level.map;
                 }
+                var var42: LevelMap;
+                var var50: Bool;
                 if (var202 >= 0 && var202 < var318.wid && var213 >= 0 && var213 < var318.hei) {
                     if (var202 < 0 || var202 >= var318.wid || var213 < 0 || var213 >= var318.hei || var318.collisions[var202 + var213 * var318.wid] & 1 != 0 && var318.collisions[var202 + var213 * var318.wid] & 4 == 0) {
                         if (var138) {
@@ -879,19 +836,25 @@ class ItemAltar extends en.Interactive {
                         var50 = false;
                     }
                 }
+                var var51: Bool;
                 if (!var50) {
+                    var var409: LevelMap;
                     if (by._level == null) {
                         var409 = null;
                     } else {
                         var409 = by._level.map;
                     }
+                    var var411: Int;
                     var411 = cast(var23, Int);
+                    var var414: Int;
                     var414 = var202 + var213 * var409.wid;
                     if (var414 >= var409.fastSpots.length) {
                         var51 = false;
                     } else {
+                        var var419: SpotFlags;
                         var419 = var409.fastSpots[var414];
                         if (var419 != null) {
+                            var var423: Int;
                             if (var411 > 31) {
                                 var423 = var419.high;
                             } else {
@@ -924,9 +887,11 @@ class ItemAltar extends en.Interactive {
                 var38 = var202;
             }
             if (var37 < var214) {
+                var var438: Int;
                 var438 = var214;
                 var214 = var37;
                 var37 = var438;
+                var var439: Int;
                 var439 = var36;
                 var36 = var38;
                 var38 = var439;
@@ -939,21 +904,28 @@ class ItemAltar extends en.Interactive {
             var var56: Int = (var36 < var38 ? 1 : -1);
             var var448: Bool = true;
             if (var437) {
+                var var58: Int;
                 var58 = var37 + 1;
                 for (var449 in var214...var58) {
+                    var var451: LevelMap;
                     if (var24._level == null) {
                         var451 = null;
                     } else {
                         var451 = var24._level.map;
                     }
+                    var var484: LevelMap;
+                    var var64: Bool;
                     if (var55 >= 0 && var55 < var451.wid && var449 >= 0 && var449 < var451.hei) {
+                        var var470: Bool;
                         if (var55 >= 0 && var55 < var451.wid && var449 >= 0 && var449 < var451.hei) {
+                            var wid2: Int;
                             wid2 = var451.wid;
                             var470 = var451.collisions[var55 + var449 * var451.wid] & 1 != 0;
                         } else {
                             var470 = true;
                         }
                         if (var470) {
+                            var wid3: Int;
                             wid3 = var451.wid;
                             if (var451.collisions[var55 + var449 * var451.wid] & 4 == 0) {
                                 if (var138) {
@@ -1008,20 +980,27 @@ class ItemAltar extends en.Interactive {
                             var64 = false;
                         }
                     }
+                    var var66: Bool;
                     if (!var64) {
+                        var var538: LevelMap;
                         if (var24._level == null) {
                             var538 = null;
                         } else {
                             var538 = var24._level.map;
                         }
+                        var var540: Int;
                         var540 = cast(var23, Int);
+                        var wid4: Int;
                         wid4 = var538.wid;
+                        var var543: Int;
                         var543 = var55 + var449 * var538.wid;
                         if (var543 >= var538.fastSpots.length) {
                             var66 = false;
                         } else {
+                            var var548: SpotFlags;
                             var548 = var538.fastSpots[var543];
                             if (var548 != null) {
+                                var var552: Int;
                                 if (var540 > 31) {
                                     var552 = var548.high;
                                 } else {
@@ -1039,6 +1018,7 @@ class ItemAltar extends en.Interactive {
                         var448 = false;
                         break;
                     }
+                    var var558: Int;
                     var558 = var447 - var443;
                     var447 = var558;
                     if (var558 < 0) {
@@ -1047,21 +1027,28 @@ class ItemAltar extends en.Interactive {
                     }
                 }
             } else {
+                var var564: Int;
                 var564 = var37 + 1;
                 for (var565 in var214...var564) {
+                    var var567: LevelMap;
                     if (var24._level == null) {
                         var567 = null;
                     } else {
                         var567 = var24._level.map;
                     }
+                    var var603: LevelMap;
+                    var var658: Bool;
                     if (var565 >= 0 && var565 < var567.wid && var55 >= 0 && var55 < var567.hei) {
+                        var var589: Bool;
                         if (var565 >= 0 && var565 < var567.wid && var55 >= 0 && var55 < var567.hei) {
+                            var wid5: Int;
                             wid5 = var567.wid;
                             var589 = var567.collisions[var565 + var55 * var567.wid] & 1 != 0;
                         } else {
                             var589 = true;
                         }
                         if (var589) {
+                            var wid6: Int;
                             wid6 = var567.wid;
                             if (var567.collisions[var565 + var55 * var567.wid] & 4 == 0) {
                                 if (var138) {
@@ -1116,20 +1103,27 @@ class ItemAltar extends en.Interactive {
                             var658 = false;
                         }
                     }
+                    var var668: Bool;
                     if (!var658) {
+                        var var660: LevelMap;
                         if (var24._level == null) {
                             var660 = null;
                         } else {
                             var660 = var24._level.map;
                         }
+                        var var662: Int;
                         var662 = cast(var23, Int);
+                        var wid7: Int;
                         wid7 = var660.wid;
+                        var var665: Int;
                         var665 = var565 + var55 * var660.wid;
                         if (var665 >= var660.fastSpots.length) {
                             var668 = false;
                         } else {
+                            var var671: SpotFlags;
                             var671 = var660.fastSpots[var665];
                             if (var671 != null) {
+                                var var675: Int;
                                 if (var662 > 31) {
                                     var675 = var671.high;
                                 } else {
@@ -1147,6 +1141,7 @@ class ItemAltar extends en.Interactive {
                         var448 = false;
                         break;
                     }
+                    var var681: Int;
                     var681 = var447 - var443;
                     var447 = var681;
                     if (var681 < 0) {
@@ -1161,11 +1156,14 @@ class ItemAltar extends en.Interactive {
         var var686: Int = var193;
         var var687: Int = var202;
         var var688: Int = var213;
+        var var67: ((Int, Int) -> Bool);
         if (var138) {
             var67 = by.isPositionEmptyWithoutOneWay;
         } else {
             var67 = by.isPositionEmpty;
         }
+        var var693: Int;
+        var var695: Int;
         if (var67(var182, var193) && var67(var202, var213)) {
             var var692: Int = var213 - var193;
             var693 = var202 - var182;
@@ -1203,6 +1201,7 @@ class ItemAltar extends en.Interactive {
                     var713 = false;
                     break;
                 }
+                var var720: Int;
                 var720 = var710 - var706;
                 var710 = var720;
                 if (var720 < 0) {
@@ -1217,6 +1216,7 @@ class ItemAltar extends en.Interactive {
                     var713 = false;
                     break;
                 }
+                var var730: Int;
                 var730 = var710 - var706;
                 var710 = var730;
                 if (var730 < 0) {
@@ -1240,13 +1240,6 @@ class ItemAltar extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var _createMoney: ((Int) -> Void);
-        var v: Int;
-        var stacks: Int;
-        var var62: Float;
-        var stack: Int;
-        var var34: Int;
-        var var69: Int;
         super.onActivate(by, lp);
         if (!this.isEnabled) {
             return;
@@ -1257,6 +1250,7 @@ class ItemAltar extends en.Interactive {
                 var loader1: hxd.res.Loader = hxd.Res.get_loader();
                 audioRecv1.playEvent((cast loader1.loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
                 this._level.fx.itemSold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+                var _createMoney: ((Int) -> Void);
                 _createMoney = (this_) -> {
         var e: en.Loot = en.Loot.create(LootType.MoneyGem(this_), this._level, this.cx, this.cy);
         e.allocateTo(by);
@@ -1264,18 +1258,24 @@ class ItemAltar extends en.Interactive {
         e.dy = -(0.2 + Math.random() * 0.39999999999999997);
         return;
     };
+                var v: Int;
                 v = this.getHighestSellValue();
                 super.popText(Lang.t.get("+::n:: {iconCoin@img}", { _n: v }), 16760576);
+                var stacks: Int;
                 stacks = (v < 6 ? v : 6);
+                var var62: Float;
                 var62 = v / stacks;
+                var stack: Int;
                 stack = Const.getIdealMobTier(Std.int((var62 > 0.0 ? var62 + 0.5 : (var62 < 0.0 ? var62 - 0.5 : 0.0))));
                 while (v > 0) {
+                    var var34: Int;
                     if (v < stack) {
                         var34 = v;
                     } else {
                         var34 = stack;
                     }
                     _createMoney(var34);
+                    var var69: Int;
                     var69 = v - stack;
                     v = var69;
                     if (var69 <= 0) {
@@ -1303,24 +1303,6 @@ class ItemAltar extends en.Interactive {
     }
 
     public function disable(isPicked: Bool): Void {
-        var frameData2: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var23: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var var186: Int;
-        var var65: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var195: Int;
-        var var200: Int;
-        var var202: LevelMap;
-        var isCx: Int;
-        var isCy: Int;
-        var var214: Int;
         if (!this.isEnabled) {
             return;
         }
@@ -1336,13 +1318,19 @@ class ItemAltar extends en.Interactive {
             var linkX: Float = this.link.x;
             var linkY: Float = this.link.y;
             var link2: HSprite = this.link;
+            var var23: h2d.col.IPoint;
             if (!link2.destroyed && link2.lib != null && link2.groupName != null && link2.frameData != null) {
+                var frameData2: FrameData;
                 frameData2 = link2.frameData;
                 link2.rawTile.setPosition(frameData2.x, frameData2.y);
                 link2.rawTile.setSize(frameData2.wid, frameData2.hei);
+                var realX2: Float;
                 realX2 = frameData2.realX;
+                var realY2: Float;
                 realY2 = frameData2.realY;
+                var realWid2: Float;
                 realWid2 = frameData2.realWid;
+                var realHei2: Float;
                 realHei2 = frameData2.realHei;
                 var23 = new h2d.col.IPoint();
                 if (!link2.pivot.isUndefined && !link2.pivot.usingFactor) {
@@ -1355,7 +1343,9 @@ class ItemAltar extends en.Interactive {
                     }
                 }
             } else {
+                var rawTileWidth: Float;
                 rawTileWidth = link2.rawTile.width;
+                var rawTileHeight: Float;
                 rawTileHeight = link2.rawTile.height;
                 var23 = new h2d.col.IPoint();
                 if (!link2.pivot.isUndefined && !link2.pivot.usingFactor) {
@@ -1420,16 +1410,21 @@ class ItemAltar extends en.Interactive {
                 this._level.fx.itemAltarPicked(super.get_headX(), super.get_headY(), this.item, 33023);
             }
             for (is in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56468) : Array<en.inter.ItemAltar>)) {
+                var var186: Int;
                 if (this._level == null) {
                     var186 = -1;
                 } else {
+                    var var65: LevelMap;
                     if (this._level == null) {
                         var65 = null;
                     } else {
                         var65 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var cy2: Int;
                     cy2 = this.cy;
+                    var var195: Int;
                     if (cx2 >= 0 && cx2 < var65.wid && cy2 >= 0 && cy2 < var65.hei) {
                         var195 = var65.cellToRoom[cx2 + cy2 * var65.wid];
                     } else {
@@ -1437,16 +1432,21 @@ class ItemAltar extends en.Interactive {
                     }
                     var186 = var195;
                 }
+                var var200: Int;
                 if (is._level == null) {
                     var200 = -1;
                 } else {
+                    var var202: LevelMap;
                     if (is._level == null) {
                         var202 = null;
                     } else {
                         var202 = is._level.map;
                     }
+                    var isCx: Int;
                     isCx = is.cx;
+                    var isCy: Int;
                     isCy = is.cy;
+                    var var214: Int;
                     if (isCx >= 0 && isCx < var202.wid && isCy >= 0 && isCy < var202.hei) {
                         var214 = var202.cellToRoom[isCx + isCy * var202.wid];
                     } else {
@@ -1463,32 +1463,25 @@ class ItemAltar extends en.Interactive {
     }
 
     public override function preUpdate(): Void {
-        var var32: Int;
-        var var16: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var41: Int;
-        var var46: Int;
-        var var48: LevelMap;
-        var cx3: Int;
-        var cy3: Int;
-        var var60: Int;
-        var var25: ((Dynamic, Dynamic) -> Int);
-        var var79: Int;
         super.preUpdate();
         if (!this.linked) {
             var var4: Array<en.inter.ItemAltar> = ([] : Array<en.inter.ItemAltar>);
             for (var14 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56468) : Array<en.inter.ItemAltar>)) {
+                var var32: Int;
                 if (this._level == null) {
                     var32 = -1;
                 } else {
+                    var var16: LevelMap;
                     if (this._level == null) {
                         var16 = null;
                     } else {
                         var16 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var cy2: Int;
                     cy2 = this.cy;
+                    var var41: Int;
                     if (cx2 >= 0 && cx2 < var16.wid && cy2 >= 0 && cy2 < var16.hei) {
                         var41 = var16.cellToRoom[cx2 + cy2 * var16.wid];
                     } else {
@@ -1496,16 +1489,21 @@ class ItemAltar extends en.Interactive {
                     }
                     var32 = var41;
                 }
+                var var46: Int;
                 if (var14._level == null) {
                     var46 = -1;
                 } else {
+                    var var48: LevelMap;
                     if (var14._level == null) {
                         var48 = null;
                     } else {
                         var48 = var14._level.map;
                     }
+                    var cx3: Int;
                     cx3 = var14.cx;
+                    var cy3: Int;
                     cy3 = var14.cy;
+                    var var60: Int;
                     if (cx3 >= 0 && cx3 < var48.wid && cy3 >= 0 && cy3 < var48.hei) {
                         var60 = var48.cellToRoom[cx3 + cy3 * var48.wid];
                     } else {
@@ -1518,6 +1516,8 @@ class ItemAltar extends en.Interactive {
                 }
             }
             var all: Array<en.inter.ItemAltar> = var4;
+            var var25: ((Dynamic, Dynamic) -> Int);
+            var var79: Int;
             if (all.length == 1) {
                 if (var4[0] == this) {
                     this.linked = true;
@@ -1549,12 +1549,12 @@ class ItemAltar extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var2: Bool;
-        var var10: User;
         super.fixedUpdate();
+        var var2: Bool;
         if (this._level.game.data.cgData != null && this._level.game.data.cgData.numRecycling >= 0) {
             var2 = this._level.game.data.cgData.numRecycling > 0;
         } else {
+            var var10: User;
             if (this._level == null) {
                 var10 = null;
             } else {

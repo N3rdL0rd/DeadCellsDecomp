@@ -10,12 +10,12 @@ class MedusaHead extends tool.Cooldown.Weapon {
     public var spawnedBullet: MedusaHeadBullet;
 
     public function new(owner: en.Hero, i: tool.InventItem) {
-        var var11: String;
         super(owner, i);
         var item2: tool.InventItem = this.item;
         if (item2._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item2.kind;
+            var var11: String;
             switch (kind2) {
                 case Weapon(enumParam29):
                     var11 = enumParam29;
@@ -54,10 +54,10 @@ class MedusaHead extends tool.Cooldown.Weapon {
     }
 
     public override function get_shootX(): Float {
-        var var10: LevelMap;
         var owner2: en.Hero = this.owner;
         var curX: Float = (owner2.cx + owner2.xr) * 24.0 + cast(this.itemInf.props.offsetX, Float) * this.owner.dir;
         var owner4: en.Hero = this.owner;
+        var var10: LevelMap;
         if (owner4._level == null) {
             var10 = null;
         } else {
@@ -83,7 +83,6 @@ class MedusaHead extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var cdInst: tool.Cooldown.CdInst;
         super.onExecute();
         var atkRoll: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atkRoll.onHit = (this_, b) -> {
@@ -123,6 +122,7 @@ class MedusaHead extends tool.Cooldown.Weapon {
                 if (get2 != null) {
                     get2.frames = var69;
                 } else {
+                    var cdInst: tool.Cooldown.CdInst;
                     cdInst = new tool.Cooldown.CdInst(1340080128, var69);
                     cd2.fastCheck.set(1340080128, cdInst);
                     cd2.cdList.push(cdInst);

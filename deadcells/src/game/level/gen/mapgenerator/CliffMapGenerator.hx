@@ -14,32 +14,32 @@ class CliffMapGenerator extends MapGenerator {
     }
 
     public override function setTemplatesScore(validTemplates: Array<Dynamic>, context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }): Void {
-        var xMin2: Int;
-        var vtplCx: Int;
-        var vxMin: Int;
-        var xMax2: Int;
-        var var31: Int;
-        var vxMax: Int;
-        var width: Int;
         if (!cast(context.childRoom.genData.isCliffPath, Bool)) {
             super.setTemplatesScore(cast validTemplates, context);
         } else {
             Lib.shuffleArray((cast validTemplates : Array<Dynamic>), this.rnd.random);
             for (vtpl in validTemplates) {
+                var xMin2: Int;
                 xMin2 = this.xMin;
+                var vtplCx: Int;
                 vtplCx = vtpl.cx;
+                var vxMin: Int;
                 if (xMin2 < vtplCx) {
                     vxMin = xMin2;
                 } else {
                     vxMin = vtplCx;
                 }
+                var xMax2: Int;
                 xMax2 = this.xMax;
+                var var31: Int;
                 var31 = vtpl.cx + vtpl.tpl.wid;
+                var vxMax: Int;
                 if (var31 < xMax2) {
                     vxMax = xMax2;
                 } else {
                     vxMax = var31;
                 }
+                var width: Int;
                 width = (vxMax - vxMin > 90 ? vxMax - vxMin : 90);
                 if (context.childRoom.parentLinkConstraint == LinkConstraint.LeftOnly) {
                     vtpl.score += width * 10;

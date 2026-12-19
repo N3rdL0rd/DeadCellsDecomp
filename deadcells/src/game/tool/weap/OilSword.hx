@@ -10,7 +10,6 @@ class OilSword extends tool.Cooldown.Weapon {
     }
 
     public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
-        var var18: Null<Int>;
         if (!this.disableSounds && !this.customSoundManagement) {
             super.playReleaseSfx(null, null);
         }
@@ -19,6 +18,7 @@ class OilSword extends tool.Cooldown.Weapon {
             var owner2: en.Hero = this.owner;
             var curSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = super.get_curSkillInf();
             var castSpeed: Float = super.get_curSkill().getCastSpeed();
+            var var18: Null<Int>;
             if (this.owner.cd.fastCheck.exists(1329594368 | (this.item.permanentId & 2097151))) {
                 var18 = super.get_curSkillInf().props.color;
             } else {
@@ -29,13 +29,6 @@ class OilSword extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var49: Float;
-        var var53: Float;
-        var var55: Int;
-        var pf: Platform;
-        var var62: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
         var owner2: en.Hero = this.owner;
@@ -43,16 +36,21 @@ class OilSword extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var var39: Int = (var36 > 0.0 ? 1 : -1);
             var var47: Float = 0.5 + (owner2.dx + owner2.bdx + (var36 < 0.0 ? -var36 : var36)) * 5.0;
+            var var49: Float;
             if (owner2.get_pf() == null) {
                 var49 = 0.0;
             } else {
+                var var53: Float;
                 var53 = owner2.cx + owner2.xr;
+                var var55: Int;
                 if (var39 == -1) {
                     var55 = owner2.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = owner2.get_pf();
                     var55 = pf.left + pf.wid - 1 + 1;
                 }
+                var var62: Float;
                 var62 = var53 - var55;
                 var49 = (var62 < 0.0 ? -var62 : var62);
             }
@@ -64,6 +62,7 @@ class OilSword extends tool.Cooldown.Weapon {
         this.owner.addTickAreaAffectInFront(94, null, cast(super.get_curSkillInf().props.duration, Float), 0.0);
         var anyHit: Bool = false;
         var owner3: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner3._team == null) {
             e = null;
         } else {
@@ -71,6 +70,7 @@ class OilSword extends tool.Cooldown.Weapon {
             e = var90.opponentsIterator.reset(var90);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
@@ -81,8 +81,6 @@ class OilSword extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var ownerCd: tool.Cooldown;
-        var var88: Int;
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, this.owner.cd.fastCheck.exists(1329594368 | (this.item.permanentId & 2097151)));
@@ -95,7 +93,9 @@ class OilSword extends tool.Cooldown.Weapon {
                 this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/weapon/hit_fire.wav", hxd.res.Sound) : hxd.res.Sound), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
             }
             if (e.affects[88].length > 0) {
+                var ownerCd: tool.Cooldown;
                 ownerCd = this.owner.cd;
+                var var88: Int;
                 var88 = 1329594368 | (this.item.permanentId & 2097151);
                 ownerCd._setF(var88, cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps, false);
                 super.setCritFeedback(this.itemInf.props.duration);

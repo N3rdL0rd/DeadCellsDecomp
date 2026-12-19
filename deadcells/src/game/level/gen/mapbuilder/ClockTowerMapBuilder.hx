@@ -13,8 +13,6 @@ class ClockTowerMapBuilder extends MapBuilder {
     }
 
     public override function removeCollisionOutOfRooms(dat: LevelMap, drooms: Array<Room>, inRoomCells: Array<Bool>, hasError: Bool): Void {
-        var var33: Int;
-        var var40: Int;
         super.removeCollisionOutOfRooms(dat, drooms, inRoomCells, hasError);
         var enter: RoomNode = null;
         var exit: RoomNode = null;
@@ -29,6 +27,7 @@ class ClockTowerMapBuilder extends MapBuilder {
         if (enter != null && exit != null) {
             var datHei: Int = dat.hei;
             for (cy in enter.y + enter.template.hei...datHei) {
+                var var33: Int;
                 var33 = enter.x + enter.template.wid;
                 for (cx in enter.x...var33) {
                     dat.setCell(cx, cy, ColType.Plain);
@@ -36,6 +35,7 @@ class ClockTowerMapBuilder extends MapBuilder {
             }
             var exitY: Int = exit.y;
             for (cy in 0...exitY) {
+                var var40: Int;
                 var40 = exit.x + exit.template.wid;
                 for (cx in exit.x...var40) {
                     dat.setCell(cx, cy, ColType.Plain);

@@ -31,8 +31,6 @@ class ImpAltar extends en.Interactive {
     }
 
     public function activateLight(): Void {
-        var var29: Float;
-        var var36: Float;
         var loreAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
         var spr2: h2d.Object<Dynamic> = this.spr;
         var lightSpr: HSprite = new HSprite(loreAtlas, "RoR_impAltar_light", 0, null);
@@ -53,6 +51,7 @@ class ImpAltar extends en.Interactive {
         lightSprPivot2.usingFactor = true;
         lightSprPivot2.isUndefined = false;
         lightSpr.posChanged = true;
+        var var29: Float;
         if (this.spr != null) {
             var29 = this.spr.x;
         } else {
@@ -60,6 +59,7 @@ class ImpAltar extends en.Interactive {
         }
         lightSpr.x = var29;
         lightSpr.posChanged = true;
+        var var36: Float;
         if (this.spr != null) {
             var36 = this.spr.y;
         } else {
@@ -82,61 +82,50 @@ class ImpAltar extends en.Interactive {
     }
 
     public function getSpawnPosition(m: en.mob.Imp): { var x: Int; var y: Int; } {
-        var item2: h2d.col.IPoint;
-        var var17: LevelMap;
-        var x2: Int;
-        var var55: Int;
-        var var21: LevelMap;
-        var x3: Int;
-        var y2: Int;
-        var var87: Bool;
-        var var89: LevelMap;
-        var x4: Int;
-        var var94: Int;
-        var var28: Bool;
-        var var111: Bool;
-        var item3: h2d.col.IPoint;
-        var gameHero: en.Hero;
-        var var137: Float;
-        var var143: Float;
-        var var147: Float;
-        var var150: Float;
-        var var153: tool.DecisionHelper.DecisionElement;
-        var item4: h2d.col.IPoint;
-        var var182: LevelMap;
-        var var186: tool.DecisionHelper.DecisionElement;
-        var var221: tool.DecisionHelper.DecisionElement;
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(m.cx, m.cy, 3) : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var45 in 0...dhElementsCount) {
+            var var111: Bool;
             if (!dh.all[var45].out) {
+                var item2: h2d.col.IPoint;
                 item2 = dh.all[var45].item;
+                var var17: LevelMap;
                 if (this._level == null) {
                     var17 = null;
                 } else {
                     var17 = this._level.map;
                 }
+                var x2: Int;
                 x2 = item2.x;
+                var var55: Int;
                 var55 = item2.y - 1;
+                var var87: Bool;
                 if (!(x2 < 0 || x2 >= var17.wid || var55 < 0 || var55 >= var17.hei || var17.collisions[x2 + var55 * var17.wid] & 1 != 0)) {
+                    var var21: LevelMap;
                     if (this._level == null) {
                         var21 = null;
                     } else {
                         var21 = this._level.map;
                     }
+                    var x3: Int;
                     x3 = item2.x;
+                    var y2: Int;
                     y2 = item2.y;
                     var87 = !(x3 < 0 || x3 >= var21.wid || y2 < 0 || y2 >= var21.hei || var21.collisions[x3 + y2 * var21.wid] & 1 != 0);
                 } else {
                     var87 = false;
                 }
+                var var28: Bool;
                 if (var87) {
+                    var var89: LevelMap;
                     if (this._level == null) {
                         var89 = null;
                     } else {
                         var89 = this._level.map;
                     }
+                    var x4: Int;
                     x4 = item2.x;
+                    var var94: Int;
                     var94 = item2.y + 1;
                     var28 = x4 < 0 || x4 >= var89.wid || var94 < 0 || var94 >= var89.hei || var89.collisions[x4 + var94 * var89.wid] & 1 != 0;
                 } else {
@@ -153,12 +142,19 @@ class ImpAltar extends en.Interactive {
         var dhElementsCount2: Int = dh.elementsCount;
         for (var121 in 0...dhElementsCount2) {
             if (!dh.all[var121].out) {
+                var item3: h2d.col.IPoint;
                 item3 = dh.all[var121].item;
+                var gameHero: en.Hero;
                 gameHero = this._level.game.hero;
+                var var137: Float;
                 var137 = gameHero.cx + gameHero.xr;
+                var var143: Float;
                 var143 = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
+                var var147: Float;
                 var147 = item3.x + 0.5;
+                var var150: Float;
                 var150 = item3.y + 0.5;
+                var var153: tool.DecisionHelper.DecisionElement;
                 var153 = dh.all[var121];
                 var153.score += Math.sqrt((var137 - var147) * (var137 - var147) + (var143 - var150) * (var143 - var150)) * 5.0;
             }
@@ -166,12 +162,15 @@ class ImpAltar extends en.Interactive {
         var dhElementsCount3: Int = dh.elementsCount;
         for (var167 in 0...dhElementsCount3) {
             if (!dh.all[var167].out) {
+                var item4: h2d.col.IPoint;
                 item4 = dh.all[var167].item;
+                var var182: LevelMap;
                 if (this._level == null) {
                     var182 = null;
                 } else {
                     var182 = this._level.map;
                 }
+                var var186: tool.DecisionHelper.DecisionElement;
                 var186 = dh.all[var167];
                 var186.score += (var182.platformGrid[item4.x + (item4.y + 1) * var182.wid] != m.get_pf() ? 10.0 : 0.0);
             }
@@ -180,6 +179,7 @@ class ImpAltar extends en.Interactive {
         for (var205 in 0...dhElementsCount4) {
             if (!dh.all[var205].out) {
                 dh.all[var205].item;
+                var var221: tool.DecisionHelper.DecisionElement;
                 var221 = dh.all[var205];
                 var221.score += 10.0 + Math.random() * 20.0;
             }

@@ -29,10 +29,6 @@ class ToolTipBossRune extends Pkg_ui_Process {
     public var iconRight: ControlIcon;
 
     public function new(sbr: en.inter.SwitchBossRune) {
-        var var26: (Void -> Float);
-        var var28: ((Float) -> Void);
-        var var73: (Void -> Float);
-        var var75: ((Float) -> Void);
         super(sbr._level);
         this.sbr = sbr;
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_CTX_UI);
@@ -43,18 +39,21 @@ class ToolTipBossRune extends Pkg_ui_Process {
         this.onResize();
         var tw2: Tweenie = this.tw;
         var var25: (Void -> Dynamic) = () -> this.root.alpha;
+        var var26: (Void -> Float);
         if (var25 == null) {
             var26 = null;
         } else {
             var26 = () -> cast(var25(), Float);
         }
         var var27: ((Dynamic) -> Void) = (_setV) -> this.root.alpha = cast(_setV, Float);
+        var var28: ((Float) -> Void);
         var28 = var27;
         var _tween: Tween = tw2.create_(var26, var28, cast 0, 1.0, null, 150.0);
         var tw3: Tweenie = this.tw;
         var fbY: Float = this.fb.y;
         var var71: Float = this.get_pixelScale() * 20.0;
         var var72: (Void -> Dynamic) = () -> this.fb.y;
+        var var73: (Void -> Float);
         if (var72 == null) {
             var73 = null;
         } else {
@@ -65,6 +64,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
     };
+        var var75: ((Float) -> Void);
         var75 = var74;
         _tween = Tweenie.inlineL357(tw3, var73, var75, fbY + Std.int(var71), this.fb.y, 150.0);
     }
@@ -98,37 +98,10 @@ class ToolTipBossRune extends Pkg_ui_Process {
     }
 
     public function updateDetails(add: Null<Bool>): Void {
-        var oldFb2: FlowBox;
-        var sbrTw: Tweenie;
-        var var10: (Void -> Dynamic);
-        var var11: (Void -> Float);
-        var var12: ((Dynamic) -> Void);
-        var var13: ((Float) -> Void);
-        var var15: Float;
-        var var16: Int;
         var _tween: Tween;
-        var oldFb3: FlowBox;
-        var get7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var sub7: h2d.Tile;
-        var var545: String;
-        var flow8: h2d.Flow;
-        var bitmap8: h2d.Bitmap;
-        var makeText9: Text;
-        var pixelScale9: Float;
-        var get8: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var sub8: h2d.Tile;
-        var var605: String;
-        var flow9: h2d.Flow;
-        var bitmap9: h2d.Bitmap;
-        var makeText10: Text;
-        var pixelScale10: Float;
-        var var877: Int;
-        var var907: Int;
-        var var918: (Void -> Float);
-        var var920: ((Float) -> Void);
-        var var927: Int;
         if (this.fb != null) {
             if (this.oldFb != null) {
+                var oldFb2: FlowBox;
                 oldFb2 = this.oldFb;
                 if (oldFb2 != null && oldFb2.parent != null) {
                     oldFb2.parent.removeChild(oldFb2);
@@ -136,20 +109,27 @@ class ToolTipBossRune extends Pkg_ui_Process {
             }
             this.oldFb = this.fb;
             if (add != null) {
+                var sbrTw: Tweenie;
                 sbrTw = this.sbr.tw;
+                var var10: (Void -> Dynamic);
                 var10 = () -> this.oldFb.x;
+                var var11: (Void -> Float);
                 if (var10 == null) {
                     var11 = null;
                 } else {
                     var11 = () -> cast(var10(), Float);
                 }
+                var var12: ((Dynamic) -> Void);
                 var12 = function(_setV: Dynamic) {
         var arg0OldFb: FlowBox = this.oldFb;
         arg0OldFb.posChanged = true;
         arg0OldFb.x = cast(_setV, Float);
     };
+                var var13: ((Float) -> Void);
                 var13 = var12;
+                var var15: Float;
                 var15 = this.oldFb.x;
+                var var16: Int;
                 var16 = Process.CUSTOM_STAGE_WIDTH;
                 if (var16 > 0) {
                     var16 = Process.CUSTOM_STAGE_WIDTH;
@@ -161,6 +141,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 _tween = Tweenie.inlineL357(sbrTw, var11, var13, null, var15, 200.0);
                 _tween.onEnd = this.oldFb.remove;
             } else {
+                var oldFb3: FlowBox;
                 oldFb3 = this.oldFb;
                 if (oldFb3 != null && oldFb3.parent != null) {
                     oldFb3.parent.removeChild(oldFb3);
@@ -350,16 +331,23 @@ class ToolTipBossRune extends Pkg_ui_Process {
             var prctPP: Float = user.br_getForgeCappedRatio(2) * 100.0;
             var prctS: Float = user.br_getForgeCappedRatio(3) * 100.0;
             if (prctS > 0.0) {
+                var get7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
                 get7 = Data.truelle.byId.get("Forge");
+                var sub7: h2d.Tile;
                 sub7 = Assets.truelleIcons.sub(get7.tile.x * get7.tile.size, get7.tile.y * get7.tile.size, get7.tile.size, get7.tile.size);
+                var var545: String;
                 var545 = GetText.inlineL113(Lang.t, "Améliore la Forge Légendaire :\n{::rang1::%@PE} maximum pour le rang {\"::name1::\"@PE}\n{::rang2::%@PE} maximum pour le rang {\"::name2::\"@PE}\n{::rang3::%@PE} maximum pour le rang {\"::name3::\"@PE}", { _rang1: prctP, _name1: Lang.getRawItemUpgradeSuffix(1, false), _rang2: prctPP, _name2: Lang.getRawItemUpgradeSuffix(2, false), _rang3: prctS, _name3: Lang.getRawItemUpgradeSuffix(3, false) });
+                var flow8: h2d.Flow;
                 flow8 = new h2d.Flow(null);
                 flow8.set_verticalAlign(h2d.FlowAlign.Middle);
                 flow8.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
+                var bitmap8: h2d.Bitmap;
                 bitmap8 = new h2d.Bitmap(sub7, flow8);
+                var makeText9: Text;
                 makeText9 = Assets.makeText(var545, 16777215, false, flow8);
                 makeText9.maxWidthWanted = Std.int(this.get_pixelScale() * 150.0);
                 makeText9.onResize();
+                var pixelScale9: Float;
                 pixelScale9 = this.get_pixelScale();
                 bitmap8.posChanged = true;
                 bitmap8.scaleX = pixelScale9;
@@ -367,16 +355,23 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 bitmap8.scaleY = pixelScale9;
                 flowDetail.addChild(flow8);
             } else {
+                var get8: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
                 get8 = Data.truelle.byId.get("Forge");
+                var sub8: h2d.Tile;
                 sub8 = Assets.truelleIcons.sub(get8.tile.x * get8.tile.size, get8.tile.y * get8.tile.size, get8.tile.size, get8.tile.size);
+                var var605: String;
                 var605 = GetText.inlineL113(Lang.t, "Améliore la Forge Légendaire :\n{::rang1::%@PE} maximum pour le rang {\"::name1::\"@PE}\n{::rang2::%@PE} maximum pour le rang {\"::name2::\"@PE}", { _rang1: prctP, _name1: Lang.getRawItemUpgradeSuffix(1, false), _rang2: prctPP, _name2: Lang.getRawItemUpgradeSuffix(2, false) });
+                var flow9: h2d.Flow;
                 flow9 = new h2d.Flow(null);
                 flow9.set_verticalAlign(h2d.FlowAlign.Middle);
                 flow9.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
+                var bitmap9: h2d.Bitmap;
                 bitmap9 = new h2d.Bitmap(sub8, flow9);
+                var makeText10: Text;
                 makeText10 = Assets.makeText(var605, 16777215, false, flow9);
                 makeText10.maxWidthWanted = Std.int(this.get_pixelScale() * 150.0);
                 makeText10.onResize();
+                var pixelScale10: Float;
                 pixelScale10 = this.get_pixelScale();
                 bitmap9.posChanged = true;
                 bitmap9.scaleX = pixelScale10;
@@ -467,6 +462,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
         }
         this.fb.reflow();
         var fb3: FlowBox = this.fb;
+        var var877: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var877 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -484,6 +480,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
         if (add != null) {
             var fb5: FlowBox = this.fb;
             var x2: Float = fb5.x;
+            var var907: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var907 = Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -493,6 +490,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
             fb5.x = x2 - var907 * (cast(add, Bool) ? 1 : -1);
             var sbrTw2: Tweenie = this.sbr.tw;
             var var917: (Void -> Dynamic) = () -> this.fb.x;
+            var var918: (Void -> Float);
             if (var917 == null) {
                 var918 = null;
             } else {
@@ -503,8 +501,10 @@ class ToolTipBossRune extends Pkg_ui_Process {
         arg0Fb.posChanged = true;
         arg0Fb.x = cast(_setV, Float);
     };
+            var var920: ((Float) -> Void);
             var920 = var919;
             var fbX: Float = this.fb.x;
+            var var927: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var927 = Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -579,9 +579,6 @@ class SwitchBossRune extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var41: User;
-        var cRoot: h2d.Layers;
-        var cRoot2: h2d.Layers;
         super.initGfx();
         this.tweensBack = ([] : Array<Tween>);
         this.dataCells = ([] : Array<{ var baseScale: Float; var speedY: Float; var varY: Float; }>);
@@ -633,6 +630,7 @@ class SwitchBossRune extends en.Interactive {
         this.mask = hSprite;
         super.setNormal(this.mask, this._level.norm, 0.76, "MainBackWalls");
         this._level.scroller.addChildAt(this.mask, Const.DP_ROOM_BACK_FX);
+        var var41: User;
         if (this._level == null) {
             var41 = null;
         } else {
@@ -642,10 +640,12 @@ class SwitchBossRune extends en.Interactive {
         i = 0;
         for (c in this.cells) {
             if (i < max) {
+                var cRoot: h2d.Layers;
                 cRoot = c.root;
                 cRoot.posChanged = true;
                 cRoot.x = -(i * (c.wid + this.offSetX)) - (c.wid >> 1) + (max * (c.wid : Int) + (max > 0 ? max - 1 : 0) * this.offSetX) * 0.5;
             } else {
+                var cRoot2: h2d.Layers;
                 cRoot2 = c.root;
                 cRoot2.posChanged = true;
                 cRoot2.x = this.backX;
@@ -679,8 +679,6 @@ class SwitchBossRune extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var15: (Void -> Float);
-        var var17: ((Float) -> Void);
         super.onActivate(by, lp);
         if (this.isLocked) {
             return;
@@ -692,12 +690,14 @@ class SwitchBossRune extends en.Interactive {
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var14: (Void -> Dynamic) = () -> viewport2.zoom;
+        var var15: (Void -> Float);
         if (var14 == null) {
             var15 = null;
         } else {
             var15 = () -> cast(var14(), Float);
         }
         var var16: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
+        var var17: ((Float) -> Void);
         var17 = var16;
         tw2.create_(var15, var17, null, 1.25, null, 200.0).update(viewport2.updateSizes);
         this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 100.0);
@@ -710,37 +710,18 @@ class SwitchBossRune extends en.Interactive {
     }
 
     public function close(): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        var var30: User;
-        var var32: Null<Int>;
-        var var69: User;
-        var mapId: String;
-        var heroCx: Int;
-        var var41: Room;
-        var var98: LevelMap;
-        var var102: Int;
-        var heroCy: Int;
-        var var108: Room;
-        var var110: LevelMap;
-        var lt: cine.LevelTransition;
-        var heroCx2: Int;
-        var var121: Room;
-        var var123: LevelMap;
-        var var128: Int;
-        var heroCy2: Int;
-        var var134: Room;
-        var var136: LevelMap;
         this.isActivated = false;
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         var var7: (Void -> Dynamic) = () -> viewport2.zoom;
+        var var8: (Void -> Float);
         if (var7 == null) {
             var8 = null;
         } else {
             var8 = () -> cast(var7(), Float);
         }
         var var9: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
+        var var10: ((Float) -> Void);
         var10 = var9;
         tw2.create_(var8, var10, null, 1.0, null, 500.0).update(viewport2.updateSizes);
         this._level.viewport.closeFocus();
@@ -752,6 +733,7 @@ class SwitchBossRune extends en.Interactive {
             this.controller.dispose();
         }
         var previousBossRuneActivated2: Int = this.previousBossRuneActivated;
+        var var30: User;
         if (this._level == null) {
             var30 = null;
         } else {
@@ -760,12 +742,14 @@ class SwitchBossRune extends en.Interactive {
         var br_numActivated2: Int = var30.br_numActivated();
         if (previousBossRuneActivated2 != br_numActivated2) {
             var userStory: tool.StoryManager = this._level.game.user.story;
+            var var32: Null<Int>;
             if (userStory.counters.exists("1BCPopUp")) {
                 var32 = userStory.counters.get("1BCPopUp");
             } else {
                 var32 = 0;
             }
             if (var32 == 1) {
+                var var69: User;
                 if (this._level == null) {
                     var69 = null;
                 } else {
@@ -775,12 +759,17 @@ class SwitchBossRune extends en.Interactive {
                     this._level.game.user.story.counters.set("1BCPopUp", 0);
                 }
             }
+            var lt: cine.LevelTransition;
             if (this._level.game.user.activeMods != null && this._level.game.user.activeMods.length > 0) {
+                var mapId: String;
                 mapId = this._level.map.id;
+                var heroCx: Int;
                 heroCx = this._level.game.hero.cx;
+                var var41: Room;
                 if (this._level == null) {
                     var41 = null;
                 } else {
+                    var var98: LevelMap;
                     if (this._level == null) {
                         var98 = null;
                     } else {
@@ -788,11 +777,15 @@ class SwitchBossRune extends en.Interactive {
                     }
                     var41 = var98.getRoomAt(this.cx, this.cy);
                 }
+                var var102: Int;
                 var102 = heroCx - var41.x;
+                var heroCy: Int;
                 heroCy = this._level.game.hero.cy;
+                var var108: Room;
                 if (this._level == null) {
                     var108 = null;
                 } else {
+                    var var110: LevelMap;
                     if (this._level == null) {
                         var110 = null;
                     } else {
@@ -802,10 +795,13 @@ class SwitchBossRune extends en.Interactive {
                 }
                 lt = cine.LevelTransition.reloadAfterBossRuneModif(mapId, var102, heroCy - var108.y);
             } else {
+                var heroCx2: Int;
                 heroCx2 = this._level.game.hero.cx;
+                var var121: Room;
                 if (this._level == null) {
                     var121 = null;
                 } else {
+                    var var123: LevelMap;
                     if (this._level == null) {
                         var123 = null;
                     } else {
@@ -813,11 +809,15 @@ class SwitchBossRune extends en.Interactive {
                     }
                     var121 = var123.getRoomAt(this.cx, this.cy);
                 }
+                var var128: Int;
                 var128 = heroCx2 - var121.x;
+                var heroCy2: Int;
                 heroCy2 = this._level.game.hero.cy;
+                var var134: Room;
                 if (this._level == null) {
                     var134 = null;
                 } else {
+                    var var136: LevelMap;
                     if (this._level == null) {
                         var136 = null;
                     } else {
@@ -850,30 +850,6 @@ class SwitchBossRune extends en.Interactive {
 
     public function updateCells(add: Bool): Void {
         var var5: User;
-        var duration: Int;
-        var cTw: Tweenie;
-        var var21: (Void -> Dynamic);
-        var var22: (Void -> Float);
-        var var23: ((Dynamic) -> Void);
-        var var24: ((Float) -> Void);
-        var _tween: Tween;
-        var t: Tween;
-        var data: { var baseScale: Float; var speedY: Float; var varY: Float; };
-        var cTw2: Tweenie;
-        var var68: (Void -> Dynamic);
-        var var69: (Void -> Float);
-        var var70: ((Dynamic) -> Void);
-        var var71: ((Float) -> Void);
-        var cTw3: Tweenie;
-        var var83: (Void -> Dynamic);
-        var var84: (Void -> Float);
-        var var85: ((Dynamic) -> Void);
-        var var86: ((Float) -> Void);
-        var cTw4: Tweenie;
-        var var118: (Void -> Dynamic);
-        var var119: (Void -> Float);
-        var var120: ((Dynamic) -> Void);
-        var var121: ((Float) -> Void);
         if (this._level == null) {
             var5 = null;
         } else {
@@ -882,45 +858,64 @@ class SwitchBossRune extends en.Interactive {
         var max: Int = var5.br_numActivated();
         var i: Int = 0;
         for (c in this.cells) {
+            var _tween: Tween;
+            var t: Tween;
             if (i < max) {
+                var duration: Int;
                 duration = 1;
                 c.root.set_visible(true);
+                var cTw: Tweenie;
                 cTw = c.tw;
+                var var21: (Void -> Dynamic);
                 var21 = () -> c.root.x;
+                var var22: (Void -> Float);
                 if (var21 == null) {
                     var22 = null;
                 } else {
                     var22 = () -> cast(var21(), Float);
                 }
+                var var23: ((Dynamic) -> Void);
                 var23 = function(_setV: Dynamic) {
         var cRoot: h2d.Layers = c.root;
         cRoot.posChanged = true;
         cRoot.x = cast(_setV, Float);
     };
+                var var24: ((Float) -> Void);
                 var24 = var23;
                 _tween = cTw.create_(var22, var24, null, -(i * (c.wid + this.offSetX)) - (c.wid >> 1) + (max * (c.wid : Int) + (max > 0 ? max - 1 : 0) * this.offSetX) * 0.5, TType.TBurnIn, (duration * 1000 : Float));
                 t = _tween;
                 if (add && i == max - 1) {
                     _tween.onUpdate = () -> this._level.fx.spoutCellBoss(this.cellsContainer.x + c.root.x, this.cellsContainer.y + c.root.y, c.wid >> 1, -1);
+                    var data: { var baseScale: Float; var speedY: Float; var varY: Float; };
                     data = this.dataCells[i];
+                    var cTw2: Tweenie;
                     cTw2 = c.tw;
+                    var var68: (Void -> Dynamic);
                     var68 = () -> data.speedY;
+                    var var69: (Void -> Float);
                     if (var68 == null) {
                         var69 = null;
                     } else {
                         var69 = () -> cast(var68(), Float);
                     }
+                    var var70: ((Dynamic) -> Void);
                     var70 = (_setV) -> data.speedY = cast(_setV, Float);
+                    var var71: ((Float) -> Void);
                     var71 = var70;
                     _tween = cTw2.create_(var69, var71, cast 6, 10.0, TType.TBurnIn, (duration * 1000 : Float));
+                    var cTw3: Tweenie;
                     cTw3 = c.tw;
+                    var var83: (Void -> Dynamic);
                     var83 = () -> data.varY;
+                    var var84: (Void -> Float);
                     if (var83 == null) {
                         var84 = null;
                     } else {
                         var84 = () -> cast(var83(), Float);
                     }
+                    var var85: ((Dynamic) -> Void);
                     var85 = (_setV) -> data.varY = cast(_setV, Float);
+                    var var86: ((Float) -> Void);
                     var86 = var85;
                     _tween = Tweenie.inlineL357(cTw3, var84, var86, cast 5, 1.0, (duration * 1000 : Float));
                 }
@@ -933,18 +928,23 @@ class SwitchBossRune extends en.Interactive {
                         }
                     }
                 }
+                var cTw4: Tweenie;
                 cTw4 = c.tw;
+                var var118: (Void -> Dynamic);
                 var118 = () -> c.root.x;
+                var var119: (Void -> Float);
                 if (var118 == null) {
                     var119 = null;
                 } else {
                     var119 = () -> cast(var118(), Float);
                 }
+                var var120: ((Dynamic) -> Void);
                 var120 = function(_setV: Dynamic) {
         var cRoot: h2d.Layers = c.root;
         cRoot.posChanged = true;
         cRoot.x = cast(_setV, Float);
     };
+                var var121: ((Float) -> Void);
                 var121 = var120;
                 _tween = cTw4.create_(var119, var121, null, this.backX, TType.TBurnOut, 200.0);
                 t = _tween;
@@ -960,21 +960,18 @@ class SwitchBossRune extends en.Interactive {
     }
 
     public function updateLight(): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
-        var var11: User;
-        var var23: (Void -> Float);
-        var var25: ((Float) -> Void);
-        var var28: User;
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.lightOn.globalAlpha;
+        var var5: (Void -> Float);
         if (var4 == null) {
             var5 = null;
         } else {
             var5 = () -> cast(var4(), Float);
         }
         var var6: ((Dynamic) -> Void) = (_setV) -> this.lightOn.globalAlpha = cast(_setV, Float);
+        var var7: ((Float) -> Void);
         var7 = var6;
+        var var11: User;
         if (this._level == null) {
             var11 = null;
         } else {
@@ -984,13 +981,16 @@ class SwitchBossRune extends en.Interactive {
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, var9, 300.0);
         var tw3: Tweenie = this.tw;
         var var22: (Void -> Dynamic) = () -> this.lightOff.globalAlpha;
+        var var23: (Void -> Float);
         if (var22 == null) {
             var23 = null;
         } else {
             var23 = () -> cast(var22(), Float);
         }
         var var24: ((Dynamic) -> Void) = (_setV) -> this.lightOff.globalAlpha = cast(_setV, Float);
+        var var25: ((Float) -> Void);
         var25 = var24;
+        var var28: User;
         if (this._level == null) {
             var28 = null;
         } else {
@@ -1008,221 +1008,6 @@ class SwitchBossRune extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var parent3: tool.Controller;
-        var var25: Int;
-        var var99: Bool;
-        var var103: Int;
-        var var30: Bool;
-        var var115: Int;
-        var var32: Bool;
-        var var91: Float;
-        var parent2: tool.Controller;
-        var var154: Int;
-        var var164: Bool;
-        var var168: Int;
-        var var35: Bool;
-        var var180: Int;
-        var var37: Bool;
-        var var218: Float;
-        var parent4: tool.Controller;
-        var parentGc: GamePad;
-        var var228: Float;
-        var var229: Float;
-        var var232: Int;
-        var device2: hxd.Pad;
-        var var241: Float;
-        var var246: Float;
-        var var247: Float;
-        var controller3: tool.Controller.ControllerAccess;
-        var parent5: tool.Controller;
-        var var293: Int;
-        var var303: Bool;
-        var var307: Int;
-        var var317: Bool;
-        var var321: Int;
-        var var331: Bool;
-        var var332: Bool;
-        var var352: Bool;
-        var controller5: tool.Controller.ControllerAccess;
-        var parent6: tool.Controller;
-        var var396: Int;
-        var var406: Bool;
-        var var410: Int;
-        var var420: Bool;
-        var var424: Int;
-        var var434: Bool;
-        var var435: Bool;
-        var var51: User;
-        var br_numActivated2: Int;
-        var var444: User;
-        var br_numGot2: Int;
-        var var451: User;
-        var var459: tool.Controller.ControllerAccess;
-        var var464: Int;
-        var var466: Array<Int>;
-        var var469: Null<Float>;
-        var var483: tool.Controller;
-        var var486: Int;
-        var var496: Bool;
-        var var500: Int;
-        var var510: Bool;
-        var var514: Int;
-        var var524: Bool;
-        var var482: Float;
-        var var552: tool.Controller;
-        var var556: Int;
-        var var566: Bool;
-        var var570: Int;
-        var var63: Bool;
-        var var582: Int;
-        var var65: Bool;
-        var var622: Float;
-        var var630: tool.Controller;
-        var var631: GamePad;
-        var var633: Float;
-        var var634: Float;
-        var var640: Array<Int>;
-        var var641: Int;
-        var var651: Float;
-        var var656: Float;
-        var var658: Float;
-        var var50: tool.Controller.ControllerAccess;
-        var var676: tool.Controller;
-        var var704: Int;
-        var var714: Bool;
-        var var718: Int;
-        var var728: Bool;
-        var var732: Int;
-        var var742: Bool;
-        var var743: Bool;
-        var var763: Bool;
-        var var766: tool.Controller.ControllerAccess;
-        var var779: tool.Controller;
-        var var807: Int;
-        var var817: Bool;
-        var var821: Int;
-        var var831: Bool;
-        var var835: Int;
-        var var845: Bool;
-        var var846: Bool;
-        var var853: User;
-        var var856: Int;
-        var var868: User;
-        var device3: hxd.Pad;
-        var parent7: tool.Controller;
-        var var905: Int;
-        var var915: Bool;
-        var var919: Int;
-        var var929: Bool;
-        var var933: Int;
-        var var943: Bool;
-        var var900: Float;
-        var parent8: tool.Controller;
-        var var975: Int;
-        var var985: Bool;
-        var var989: Int;
-        var var999: Bool;
-        var var1003: Int;
-        var var1013: Bool;
-        var var1044: Float;
-        var parent9: tool.Controller;
-        var parentGc2: GamePad;
-        var var1055: Float;
-        var var1056: Float;
-        var var1064: Int;
-        var device4: hxd.Pad;
-        var var1075: Float;
-        var var1080: Float;
-        var var1083: Float;
-        var controller7: tool.Controller.ControllerAccess;
-        var var1094: Int;
-        var movementSticks3: Array<Int>;
-        var leftDeadZone4: Null<Float>;
-        var parent10: tool.Controller;
-        var var1116: Int;
-        var var1126: Bool;
-        var var1130: Int;
-        var var1140: Bool;
-        var var1144: Int;
-        var var1154: Bool;
-        var var1112: Float;
-        var parent11: tool.Controller;
-        var var1186: Int;
-        var var1196: Bool;
-        var var1200: Int;
-        var var1209: Bool;
-        var var1213: Int;
-        var var1223: Bool;
-        var var1254: Float;
-        var parent12: tool.Controller;
-        var parentGc3: GamePad;
-        var var1265: Float;
-        var var1266: Float;
-        var var1273: Int;
-        var device5: hxd.Pad;
-        var var1283: Float;
-        var var1288: Float;
-        var var1290: Float;
-        var var1296: Bool;
-        var controller8: tool.Controller.ControllerAccess;
-        var parent13: tool.Controller;
-        var var1338: Int;
-        var var1348: Bool;
-        var var1352: Int;
-        var var1362: Bool;
-        var var1366: Int;
-        var var1376: Bool;
-        var var1377: Bool;
-        var var1397: Bool;
-        var var1400: Bool;
-        var controller9: tool.Controller.ControllerAccess;
-        var parent14: tool.Controller;
-        var var1443: Int;
-        var var1453: Bool;
-        var var1457: Int;
-        var var1467: Bool;
-        var var1471: Int;
-        var var1481: Bool;
-        var var1482: Bool;
-        var var1502: Bool;
-        var var1505: Bool;
-        var controller10: tool.Controller.ControllerAccess;
-        var parent15: tool.Controller;
-        var var1548: Int;
-        var var1558: Bool;
-        var var1562: Int;
-        var var1572: Bool;
-        var var1576: Int;
-        var var76: Bool;
-        var var1586: Bool;
-        var var1591: Bool;
-        var controller11: tool.Controller.ControllerAccess;
-        var parent16: tool.Controller;
-        var var1634: Int;
-        var var1644: Bool;
-        var var1648: Int;
-        var var1658: Bool;
-        var var1662: Int;
-        var var77: Bool;
-        var var1672: Bool;
-        var var1677: Bool;
-        var parent17: tool.Controller;
-        var var1721: Int;
-        var var1731: Bool;
-        var var1735: Int;
-        var var1745: Bool;
-        var var1749: Int;
-        var var78: Bool;
-        var var1759: Bool;
-        var controller4: tool.Controller.ControllerAccess;
-        var parent18: tool.Controller;
-        var var1803: Int;
-        var var1813: Bool;
-        var var1817: Int;
-        var var1827: Bool;
-        var var1831: Int;
-        var var79: Bool;
-        var var1841: Bool;
         super.fixedUpdate();
         if (this.summary != null) {
             this.summary.update();
@@ -1232,15 +1017,21 @@ class SwitchBossRune extends en.Interactive {
             var var83: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = controller2.getMovementSticks(null);
             var leftDeadZone2: Null<Float> = controller2.leftDeadZone;
+            var var91: Float;
             if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
+                var parent3: tool.Controller;
                 parent3 = controller2.parent;
+                var var25: Int;
                 var25 = parent3.get_bindings().primary[11];
+                var var99: Bool;
                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var25 >= 0) {
                     var99 = hxd.Key.isDown(var25);
                 } else {
                     var99 = false;
                 }
+                var var30: Bool;
                 if (!var99) {
+                    var var103: Int;
                     var103 = parent3.get_bindings().secondary[11];
                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var103 >= 0) {
                         var30 = hxd.Key.isDown(var103);
@@ -1250,7 +1041,9 @@ class SwitchBossRune extends en.Interactive {
                 } else {
                     var30 = true;
                 }
+                var var32: Bool;
                 if (!var30) {
+                    var var115: Int;
                     var115 = parent3.get_bindings().third[11];
                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var115 >= 0) {
                         var32 = hxd.Key.isDown(var115);
@@ -1263,14 +1056,19 @@ class SwitchBossRune extends en.Interactive {
                 if (!(!var32 && !parent3.padIsDown(parent3.get_bindings().padA[11]) && !parent3.padIsDown(parent3.get_bindings().padB[11])) || parent3.padIsDown(parent3.get_bindings().padC[11])) {
                     var91 = -1.0 * var83;
                 } else {
+                    var parent2: tool.Controller;
                     parent2 = controller2.parent;
+                    var var154: Int;
                     var154 = parent2.get_bindings().primary[13];
+                    var var164: Bool;
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var154 >= 0) {
                         var164 = hxd.Key.isDown(var154);
                     } else {
                         var164 = false;
                     }
+                    var var35: Bool;
                     if (!var164) {
+                        var var168: Int;
                         var168 = parent2.get_bindings().secondary[13];
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var168 >= 0) {
                             var35 = hxd.Key.isDown(var168);
@@ -1280,7 +1078,9 @@ class SwitchBossRune extends en.Interactive {
                     } else {
                         var35 = true;
                     }
+                    var var37: Bool;
                     if (!var35) {
+                        var var180: Int;
                         var180 = parent2.get_bindings().third[13];
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var180 >= 0) {
                             var37 = hxd.Key.isDown(var180);
@@ -1296,24 +1096,34 @@ class SwitchBossRune extends en.Interactive {
                         if (controller2.parent.gc == null) {
                             var91 = 0.0;
                         } else {
+                            var var218: Float;
                             var218 = 0.0;
                             for (var222 in movementSticks) {
+                                var parent4: tool.Controller;
                                 parent4 = controller2.parent;
+                                var parentGc: GamePad;
                                 parentGc = controller2.parent.gc;
+                                var var228: Float;
                                 if (leftDeadZone2 == null) {
                                     var228 = -1.0;
                                 } else {
+                                    var var229: Float;
                                     var229 = cast(leftDeadZone2, Float);
                                     var228 = (var229 < 0.0 ? 0.0 : (var229 > 1.0 ? 1.0 : var229));
                                 }
+                                var var247: Float;
                                 if (parentGc.device != null) {
+                                    var var232: Int;
                                     var232 = GamePad.MAPPING[var222];
+                                    var var241: Float;
                                     if (var232 > -1 && var232 < parentGc.device.values.length) {
+                                        var device2: hxd.Pad;
                                         device2 = parentGc.device;
                                         var241 = parentGc.device.values[var232];
                                     } else {
                                         var241 = 0.0;
                                     }
+                                    var var246: Float;
                                     if (var228 < 0.0) {
                                         var246 = parentGc.deadZone;
                                     } else {
@@ -1332,18 +1142,26 @@ class SwitchBossRune extends en.Interactive {
             } else {
                 var91 = 0.0;
             }
+            var var352: Bool;
             if (!(var91 >= 0.9)) {
+                var controller3: tool.Controller.ControllerAccess;
                 controller3 = this.controller;
                 if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
+                    var parent5: tool.Controller;
                     parent5 = controller3.parent;
+                    var var332: Bool;
                     if (!parent5.padIsDown(parent5.get_bindings().padA[13]) && !parent5.padIsDown(parent5.get_bindings().padB[13]) && !parent5.padIsDown(parent5.get_bindings().padC[13])) {
+                        var var293: Int;
                         var293 = parent5.get_bindings().primary[13];
+                        var var303: Bool;
                         if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var293 >= 0) {
                             var303 = hxd.Key.isDown(var293);
                         } else {
                             var303 = false;
                         }
+                        var var317: Bool;
                         if (!var303) {
+                            var var307: Int;
                             var307 = parent5.get_bindings().secondary[13];
                             if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var307 >= 0) {
                                 var317 = hxd.Key.isDown(var307);
@@ -1354,7 +1172,9 @@ class SwitchBossRune extends en.Interactive {
                             var317 = true;
                         }
                         if (!var317) {
+                            var var321: Int;
                             var321 = parent5.get_bindings().third[13];
+                            var var331: Bool;
                             if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var321 >= 0) {
                                 var331 = hxd.Key.isDown(var321);
                             } else {
@@ -1374,18 +1194,25 @@ class SwitchBossRune extends en.Interactive {
             } else {
                 var352 = true;
             }
+            var var435: Bool;
             if (!var352) {
+                var controller5: tool.Controller.ControllerAccess;
                 controller5 = this.controller;
                 if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
+                    var parent6: tool.Controller;
                     parent6 = controller5.parent;
                     if (!parent6.padIsDown(parent6.get_bindings().padA[23]) && !parent6.padIsDown(parent6.get_bindings().padB[23]) && !parent6.padIsDown(parent6.get_bindings().padC[23])) {
+                        var var396: Int;
                         var396 = parent6.get_bindings().primary[23];
+                        var var406: Bool;
                         if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var396 >= 0) {
                             var406 = hxd.Key.isDown(var396);
                         } else {
                             var406 = false;
                         }
+                        var var420: Bool;
                         if (!var406) {
+                            var var410: Int;
                             var410 = parent6.get_bindings().secondary[23];
                             if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var410 >= 0) {
                                 var420 = hxd.Key.isDown(var410);
@@ -1396,7 +1223,9 @@ class SwitchBossRune extends en.Interactive {
                             var420 = true;
                         }
                         if (!var420) {
+                            var var424: Int;
                             var424 = parent6.get_bindings().third[23];
+                            var var434: Bool;
                             if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var424 >= 0) {
                                 var434 = hxd.Key.isDown(var424);
                             } else {
@@ -1415,23 +1244,79 @@ class SwitchBossRune extends en.Interactive {
             } else {
                 var435 = true;
             }
+            var var459: tool.Controller.ControllerAccess;
+            var var464: Int;
+            var var466: Array<Int>;
+            var var469: Null<Float>;
+            var var483: tool.Controller;
+            var var486: Int;
+            var var496: Bool;
+            var var500: Int;
+            var var510: Bool;
+            var var514: Int;
+            var var524: Bool;
+            var var482: Float;
+            var var552: tool.Controller;
+            var var556: Int;
+            var var566: Bool;
+            var var570: Int;
+            var var63: Bool;
+            var var582: Int;
+            var var65: Bool;
+            var var622: Float;
+            var var630: tool.Controller;
+            var var631: GamePad;
+            var var633: Float;
+            var var634: Float;
+            var var640: Array<Int>;
+            var var641: Int;
+            var var651: Float;
+            var var656: Float;
+            var var658: Float;
+            var var50: tool.Controller.ControllerAccess;
+            var var676: tool.Controller;
+            var var704: Int;
+            var var714: Bool;
+            var var718: Int;
+            var var728: Bool;
+            var var732: Int;
+            var var742: Bool;
+            var var743: Bool;
+            var var763: Bool;
+            var var766: tool.Controller.ControllerAccess;
+            var var779: tool.Controller;
+            var var807: Int;
+            var var817: Bool;
+            var var821: Int;
+            var var831: Bool;
+            var var835: Int;
+            var var845: Bool;
+            var var846: Bool;
+            var var853: User;
+            var var856: Int;
+            var var868: User;
             if (var435 && !this.needToDropStick) {
+                var var51: User;
                 if (this._level == null) {
                     var51 = null;
                 } else {
                     var51 = this._level.game.user;
                 }
+                var br_numActivated2: Int;
                 br_numActivated2 = var51.br_numActivated();
+                var var444: User;
                 if (this._level == null) {
                     var444 = null;
                 } else {
                     var444 = this._level.game.user;
                 }
+                var br_numGot2: Int;
                 br_numGot2 = var444.br_numGot();
                 if (br_numActivated2 < br_numGot2) {
                     var audioRecv2 = Audio.ME;
                     var loader2: hxd.res.Loader = hxd.Res.get_loader();
                     audioRecv2.playUIEvent((cast loader2.loadCache("sfx/inter/bosscells_select.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
+                    var var451: User;
                     if (this._level == null) {
                         var451 = null;
                     } else {
@@ -1739,6 +1624,7 @@ class SwitchBossRune extends en.Interactive {
                                         var640 = GamePad.MAPPING;
                                         var641 = var640[var626];
                                         if (var641 > -1 && var641 < var631.device.values.length) {
+                                            var device3: hxd.Pad;
                                             device3 = var631.device;
                                             var651 = var631.device.values[var641];
                                         } else {
@@ -1874,15 +1760,21 @@ class SwitchBossRune extends en.Interactive {
             var var882: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks2: Array<Int> = controller6.getMovementSticks(null);
             var leftDeadZone3: Null<Float> = controller6.leftDeadZone;
+            var var900: Float;
             if (!controller6.manualLock && !controller6.parent.isLocked && (controller6.parent.exclusiveId == null || controller6.parent.exclusiveId == controller6.id) && !(Sys.time() < controller6.parent.suspendTimer)) {
+                var parent7: tool.Controller;
                 parent7 = controller6.parent;
+                var var905: Int;
                 var905 = parent7.get_bindings().primary[11];
+                var var915: Bool;
                 if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var905 >= 0) {
                     var915 = hxd.Key.isDown(var905);
                 } else {
                     var915 = false;
                 }
+                var var929: Bool;
                 if (!var915) {
+                    var var919: Int;
                     var919 = parent7.get_bindings().secondary[11];
                     if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var919 >= 0) {
                         var929 = hxd.Key.isDown(var919);
@@ -1892,7 +1784,9 @@ class SwitchBossRune extends en.Interactive {
                 } else {
                     var929 = true;
                 }
+                var var943: Bool;
                 if (!var929) {
+                    var var933: Int;
                     var933 = parent7.get_bindings().third[11];
                     if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var933 >= 0) {
                         var943 = hxd.Key.isDown(var933);
@@ -1905,14 +1799,19 @@ class SwitchBossRune extends en.Interactive {
                 if (!(!var943 && !parent7.padIsDown(parent7.get_bindings().padA[11]) && !parent7.padIsDown(parent7.get_bindings().padB[11])) || parent7.padIsDown(parent7.get_bindings().padC[11])) {
                     var900 = -1.0 * var882;
                 } else {
+                    var parent8: tool.Controller;
                     parent8 = controller6.parent;
+                    var var975: Int;
                     var975 = parent8.get_bindings().primary[13];
+                    var var985: Bool;
                     if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var975 >= 0) {
                         var985 = hxd.Key.isDown(var975);
                     } else {
                         var985 = false;
                     }
+                    var var999: Bool;
                     if (!var985) {
+                        var var989: Int;
                         var989 = parent8.get_bindings().secondary[13];
                         if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var989 >= 0) {
                             var999 = hxd.Key.isDown(var989);
@@ -1922,7 +1821,9 @@ class SwitchBossRune extends en.Interactive {
                     } else {
                         var999 = true;
                     }
+                    var var1013: Bool;
                     if (!var999) {
+                        var var1003: Int;
                         var1003 = parent8.get_bindings().third[13];
                         if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1003 >= 0) {
                             var1013 = hxd.Key.isDown(var1003);
@@ -1938,24 +1839,34 @@ class SwitchBossRune extends en.Interactive {
                         if (controller6.parent.gc == null) {
                             var900 = 0.0;
                         } else {
+                            var var1044: Float;
                             var1044 = 0.0;
                             for (var1048 in movementSticks2) {
+                                var parent9: tool.Controller;
                                 parent9 = controller6.parent;
+                                var parentGc2: GamePad;
                                 parentGc2 = controller6.parent.gc;
+                                var var1055: Float;
                                 if (leftDeadZone3 == null) {
                                     var1055 = -1.0;
                                 } else {
+                                    var var1056: Float;
                                     var1056 = cast(leftDeadZone3, Float);
                                     var1055 = (var1056 < 0.0 ? 0.0 : (var1056 > 1.0 ? 1.0 : var1056));
                                 }
+                                var var1083: Float;
                                 if (parentGc2.device != null) {
+                                    var var1064: Int;
                                     var1064 = GamePad.MAPPING[var1048];
+                                    var var1075: Float;
                                     if (var1064 > -1 && var1064 < parentGc2.device.values.length) {
+                                        var device4: hxd.Pad;
                                         device4 = parentGc2.device;
                                         var1075 = parentGc2.device.values[var1064];
                                     } else {
                                         var1075 = 0.0;
                                     }
+                                    var var1080: Float;
                                     if (var1055 < 0.0) {
                                         var1080 = parentGc2.deadZone;
                                     } else {
@@ -1974,20 +1885,31 @@ class SwitchBossRune extends en.Interactive {
             } else {
                 var900 = 0.0;
             }
+            var var1296: Bool;
             if (var900 <= 0.9) {
+                var controller7: tool.Controller.ControllerAccess;
                 controller7 = this.controller;
+                var var1094: Int;
                 var1094 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks3: Array<Int>;
                 movementSticks3 = controller7.getMovementSticks(null);
+                var leftDeadZone4: Null<Float>;
                 leftDeadZone4 = controller7.leftDeadZone;
+                var var1112: Float;
                 if (!controller7.manualLock && !controller7.parent.isLocked && (controller7.parent.exclusiveId == null || controller7.parent.exclusiveId == controller7.id) && !(Sys.time() < controller7.parent.suspendTimer)) {
+                    var parent10: tool.Controller;
                     parent10 = controller7.parent;
+                    var var1116: Int;
                     var1116 = parent10.get_bindings().primary[11];
+                    var var1126: Bool;
                     if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1116 >= 0) {
                         var1126 = hxd.Key.isDown(var1116);
                     } else {
                         var1126 = false;
                     }
+                    var var1140: Bool;
                     if (!var1126) {
+                        var var1130: Int;
                         var1130 = parent10.get_bindings().secondary[11];
                         if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1130 >= 0) {
                             var1140 = hxd.Key.isDown(var1130);
@@ -1997,7 +1919,9 @@ class SwitchBossRune extends en.Interactive {
                     } else {
                         var1140 = true;
                     }
+                    var var1154: Bool;
                     if (!var1140) {
+                        var var1144: Int;
                         var1144 = parent10.get_bindings().third[11];
                         if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1144 >= 0) {
                             var1154 = hxd.Key.isDown(var1144);
@@ -2010,14 +1934,19 @@ class SwitchBossRune extends en.Interactive {
                     if (!(!var1154 && !parent10.padIsDown(parent10.get_bindings().padA[11]) && !parent10.padIsDown(parent10.get_bindings().padB[11])) || parent10.padIsDown(parent10.get_bindings().padC[11])) {
                         var1112 = -1.0 * var1094;
                     } else {
+                        var parent11: tool.Controller;
                         parent11 = controller7.parent;
+                        var var1186: Int;
                         var1186 = parent11.get_bindings().primary[13];
+                        var var1196: Bool;
                         if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1186 >= 0) {
                             var1196 = hxd.Key.isDown(var1186);
                         } else {
                             var1196 = false;
                         }
+                        var var1209: Bool;
                         if (!var1196) {
+                            var var1200: Int;
                             var1200 = parent11.get_bindings().secondary[13];
                             if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1200 >= 0) {
                                 var1209 = hxd.Key.isDown(var1200);
@@ -2027,7 +1956,9 @@ class SwitchBossRune extends en.Interactive {
                         } else {
                             var1209 = true;
                         }
+                        var var1223: Bool;
                         if (!var1209) {
+                            var var1213: Int;
                             var1213 = parent11.get_bindings().third[13];
                             if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1213 >= 0) {
                                 var1223 = hxd.Key.isDown(var1213);
@@ -2043,24 +1974,34 @@ class SwitchBossRune extends en.Interactive {
                             if (controller7.parent.gc == null) {
                                 var1112 = 0.0;
                             } else {
+                                var var1254: Float;
                                 var1254 = 0.0;
                                 for (var1258 in movementSticks3) {
+                                    var parent12: tool.Controller;
                                     parent12 = controller7.parent;
+                                    var parentGc3: GamePad;
                                     parentGc3 = controller7.parent.gc;
+                                    var var1265: Float;
                                     if (leftDeadZone4 == null) {
                                         var1265 = -1.0;
                                     } else {
+                                        var var1266: Float;
                                         var1266 = cast(leftDeadZone4, Float);
                                         var1265 = (var1266 < 0.0 ? 0.0 : (var1266 > 1.0 ? 1.0 : var1266));
                                     }
+                                    var var1290: Float;
                                     if (parentGc3.device != null) {
+                                        var var1273: Int;
                                         var1273 = GamePad.MAPPING[var1258];
+                                        var var1283: Float;
                                         if (var1273 > -1 && var1273 < parentGc3.device.values.length) {
+                                            var device5: hxd.Pad;
                                             device5 = parentGc3.device;
                                             var1283 = parentGc3.device.values[var1273];
                                         } else {
                                             var1283 = 0.0;
                                         }
+                                        var var1288: Float;
                                         if (var1265 < 0.0) {
                                             var1288 = parentGc3.deadZone;
                                         } else {
@@ -2083,18 +2024,27 @@ class SwitchBossRune extends en.Interactive {
             } else {
                 var1296 = false;
             }
+            var var1400: Bool;
             if (var1296) {
+                var controller8: tool.Controller.ControllerAccess;
                 controller8 = this.controller;
+                var var1397: Bool;
                 if (!controller8.manualLock && !controller8.parent.isLocked && (controller8.parent.exclusiveId == null || controller8.parent.exclusiveId == controller8.id) && !(Sys.time() < controller8.parent.suspendTimer)) {
+                    var parent13: tool.Controller;
                     parent13 = controller8.parent;
+                    var var1377: Bool;
                     if (!parent13.padIsDown(parent13.get_bindings().padA[11]) && !parent13.padIsDown(parent13.get_bindings().padB[11]) && !parent13.padIsDown(parent13.get_bindings().padC[11])) {
+                        var var1338: Int;
                         var1338 = parent13.get_bindings().primary[11];
+                        var var1348: Bool;
                         if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1338 >= 0) {
                             var1348 = hxd.Key.isDown(var1338);
                         } else {
                             var1348 = false;
                         }
+                        var var1362: Bool;
                         if (!var1348) {
+                            var var1352: Int;
                             var1352 = parent13.get_bindings().secondary[11];
                             if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1352 >= 0) {
                                 var1362 = hxd.Key.isDown(var1352);
@@ -2105,7 +2055,9 @@ class SwitchBossRune extends en.Interactive {
                             var1362 = true;
                         }
                         if (!var1362) {
+                            var var1366: Int;
                             var1366 = parent13.get_bindings().third[11];
+                            var var1376: Bool;
                             if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1366 >= 0) {
                                 var1376 = hxd.Key.isDown(var1366);
                             } else {
@@ -2126,18 +2078,27 @@ class SwitchBossRune extends en.Interactive {
             } else {
                 var1400 = false;
             }
+            var var1505: Bool;
             if (var1400) {
+                var controller9: tool.Controller.ControllerAccess;
                 controller9 = this.controller;
+                var var1502: Bool;
                 if (!controller9.manualLock && !controller9.parent.isLocked && (controller9.parent.exclusiveId == null || controller9.parent.exclusiveId == controller9.id) && !(Sys.time() < controller9.parent.suspendTimer)) {
+                    var parent14: tool.Controller;
                     parent14 = controller9.parent;
+                    var var1482: Bool;
                     if (!parent14.padIsDown(parent14.get_bindings().padA[13]) && !parent14.padIsDown(parent14.get_bindings().padB[13]) && !parent14.padIsDown(parent14.get_bindings().padC[13])) {
+                        var var1443: Int;
                         var1443 = parent14.get_bindings().primary[13];
+                        var var1453: Bool;
                         if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1443 >= 0) {
                             var1453 = hxd.Key.isDown(var1443);
                         } else {
                             var1453 = false;
                         }
+                        var var1467: Bool;
                         if (!var1453) {
+                            var var1457: Int;
                             var1457 = parent14.get_bindings().secondary[13];
                             if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1457 >= 0) {
                                 var1467 = hxd.Key.isDown(var1457);
@@ -2148,7 +2109,9 @@ class SwitchBossRune extends en.Interactive {
                             var1467 = true;
                         }
                         if (!var1467) {
+                            var var1471: Int;
                             var1471 = parent14.get_bindings().third[13];
+                            var var1481: Bool;
                             if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1471 >= 0) {
                                 var1481 = hxd.Key.isDown(var1471);
                             } else {
@@ -2169,18 +2132,26 @@ class SwitchBossRune extends en.Interactive {
             } else {
                 var1505 = false;
             }
+            var var1591: Bool;
             if (var1505) {
+                var controller10: tool.Controller.ControllerAccess;
                 controller10 = this.controller;
+                var var1586: Bool;
                 if (!controller10.manualLock && !controller10.parent.isLocked && (controller10.parent.exclusiveId == null || controller10.parent.exclusiveId == controller10.id) && !(Sys.time() < controller10.parent.suspendTimer)) {
+                    var parent15: tool.Controller;
                     parent15 = controller10.parent;
                     if (!parent15.padIsDown(parent15.get_bindings().padA[23]) && !parent15.padIsDown(parent15.get_bindings().padB[23]) && !parent15.padIsDown(parent15.get_bindings().padC[23])) {
+                        var var1548: Int;
                         var1548 = parent15.get_bindings().primary[23];
+                        var var1558: Bool;
                         if (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1548 >= 0) {
                             var1558 = hxd.Key.isDown(var1548);
                         } else {
                             var1558 = false;
                         }
+                        var var1572: Bool;
                         if (!var1558) {
+                            var var1562: Int;
                             var1562 = parent15.get_bindings().secondary[23];
                             if (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1562 >= 0) {
                                 var1572 = hxd.Key.isDown(var1562);
@@ -2191,7 +2162,9 @@ class SwitchBossRune extends en.Interactive {
                             var1572 = true;
                         }
                         if (!var1572) {
+                            var var1576: Int;
                             var1576 = parent15.get_bindings().third[23];
+                            var var76: Bool;
                             if (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1576 >= 0) {
                                 var76 = hxd.Key.isDown(var1576);
                             } else {
@@ -2211,18 +2184,26 @@ class SwitchBossRune extends en.Interactive {
             } else {
                 var1591 = false;
             }
+            var var1677: Bool;
             if (var1591) {
+                var controller11: tool.Controller.ControllerAccess;
                 controller11 = this.controller;
+                var var1672: Bool;
                 if (!controller11.manualLock && !controller11.parent.isLocked && (controller11.parent.exclusiveId == null || controller11.parent.exclusiveId == controller11.id) && !(Sys.time() < controller11.parent.suspendTimer)) {
+                    var parent16: tool.Controller;
                     parent16 = controller11.parent;
                     if (!parent16.padIsDown(parent16.get_bindings().padA[22]) && !parent16.padIsDown(parent16.get_bindings().padB[22]) && !parent16.padIsDown(parent16.get_bindings().padC[22])) {
+                        var var1634: Int;
                         var1634 = parent16.get_bindings().primary[22];
+                        var var1644: Bool;
                         if (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1634 >= 0) {
                             var1644 = hxd.Key.isDown(var1634);
                         } else {
                             var1644 = false;
                         }
+                        var var1658: Bool;
                         if (!var1644) {
+                            var var1648: Int;
                             var1648 = parent16.get_bindings().secondary[22];
                             if (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1648 >= 0) {
                                 var1658 = hxd.Key.isDown(var1648);
@@ -2233,7 +2214,9 @@ class SwitchBossRune extends en.Interactive {
                             var1658 = true;
                         }
                         if (!var1658) {
+                            var var1662: Int;
                             var1662 = parent16.get_bindings().third[22];
+                            var var77: Bool;
                             if (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1662 >= 0) {
                                 var77 = hxd.Key.isDown(var1662);
                             } else {
@@ -2257,16 +2240,22 @@ class SwitchBossRune extends en.Interactive {
                 this.needToDropStick = false;
             }
             var controller12: tool.Controller.ControllerAccess = this.controller;
+            var var1759: Bool;
             if (!controller12.manualLock && !controller12.parent.isLocked && (controller12.parent.exclusiveId == null || controller12.parent.exclusiveId == controller12.id) && !(Sys.time() < controller12.parent.suspendTimer)) {
+                var parent17: tool.Controller;
                 parent17 = controller12.parent;
                 if (!parent17.padIsDown(parent17.get_bindings().padA[14]) && !parent17.padIsDown(parent17.get_bindings().padB[14]) && !parent17.padIsDown(parent17.get_bindings().padC[14])) {
+                    var var1721: Int;
                     var1721 = parent17.get_bindings().primary[14];
+                    var var1731: Bool;
                     if (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1721 >= 0) {
                         var1731 = hxd.Key.isDown(var1721);
                     } else {
                         var1731 = false;
                     }
+                    var var1745: Bool;
                     if (!var1731) {
+                        var var1735: Int;
                         var1735 = parent17.get_bindings().secondary[14];
                         if (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1735 >= 0) {
                             var1745 = hxd.Key.isDown(var1735);
@@ -2277,7 +2266,9 @@ class SwitchBossRune extends en.Interactive {
                         var1745 = true;
                     }
                     if (!var1745) {
+                        var var1749: Int;
                         var1749 = parent17.get_bindings().third[14];
+                        var var78: Bool;
                         if (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1749 >= 0) {
                             var78 = hxd.Key.isDown(var1749);
                         } else {
@@ -2296,17 +2287,24 @@ class SwitchBossRune extends en.Interactive {
             if (var1759) {
                 this.close();
             } else {
+                var controller4: tool.Controller.ControllerAccess;
                 controller4 = this.controller;
+                var var1841: Bool;
                 if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
+                    var parent18: tool.Controller;
                     parent18 = controller4.parent;
                     if (!parent18.padIsDown(parent18.get_bindings().padA[16]) && !parent18.padIsDown(parent18.get_bindings().padB[16]) && !parent18.padIsDown(parent18.get_bindings().padC[16])) {
+                        var var1803: Int;
                         var1803 = parent18.get_bindings().primary[16];
+                        var var1813: Bool;
                         if (parent18.mode & tool.Controller.ENABLE_KEY != 0 && var1803 >= 0) {
                             var1813 = hxd.Key.isDown(var1803);
                         } else {
                             var1813 = false;
                         }
+                        var var1827: Bool;
                         if (!var1813) {
+                            var var1817: Int;
                             var1817 = parent18.get_bindings().secondary[16];
                             if (parent18.mode & tool.Controller.ENABLE_KEY != 0 && var1817 >= 0) {
                                 var1827 = hxd.Key.isDown(var1817);
@@ -2317,7 +2315,9 @@ class SwitchBossRune extends en.Interactive {
                             var1827 = true;
                         }
                         if (!var1827) {
+                            var var1831: Int;
                             var1831 = parent18.get_bindings().third[16];
+                            var var79: Bool;
                             if (parent18.mode & tool.Controller.ENABLE_KEY != 0 && var1831 >= 0) {
                                 var79 = hxd.Key.isDown(var1831);
                             } else {
@@ -2345,22 +2345,8 @@ class SwitchBossRune extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var59: Bool;
-        var var14: (Void -> Float);
-        var var16: ((Float) -> Void);
-        var var79: Float;
-        var var88: Float;
-        var var99: Float;
-        var var108: Float;
-        var cRoot: h2d.Layers;
-        var varY2: Float;
-        var var135: Float;
-        var cRoot2: h2d.Layers;
-        var baseScale2: Float;
-        var var159: Float;
-        var var162: Float;
-        var var49: User;
         super.postUpdate();
+        var var59: Bool;
         if (this.summary != null && this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
             var59 = !(gameHero.focused != null && this == gameHero.focused);
@@ -2371,12 +2357,14 @@ class SwitchBossRune extends en.Interactive {
             var summary2: SummaryBossRuneEffect = this.summary;
             var parentProcessTw: Tweenie = summary2.parentProcess.tw;
             var var13: (Void -> Dynamic) = () -> summary2.alpha;
+            var var14: (Void -> Float);
             if (var13 == null) {
                 var14 = null;
             } else {
                 var14 = () -> cast(var13(), Float);
             }
             var var15: ((Dynamic) -> Void) = (var1) -> summary2.alpha = cast(var1, Float);
+            var var16: ((Float) -> Void);
             var16 = var15;
             parentProcessTw.create_(var14, var16, null, 0.0, null, 200.0).onEnd = summary2.destroy;
             this.summary = null;
@@ -2393,6 +2381,7 @@ class SwitchBossRune extends en.Interactive {
         }
         var mask2: HSprite = this.mask;
         mask2.posChanged = true;
+        var var79: Float;
         if (this.spr != null) {
             var79 = this.spr.x;
         } else {
@@ -2400,6 +2389,7 @@ class SwitchBossRune extends en.Interactive {
         }
         mask2.x = var79;
         mask2.posChanged = true;
+        var var88: Float;
         if (this.spr != null) {
             var88 = this.spr.y;
         } else {
@@ -2408,6 +2398,7 @@ class SwitchBossRune extends en.Interactive {
         mask2.y = var88 - 65.0;
         var cellsContainer2: h2d.Object<Dynamic> = this.cellsContainer;
         cellsContainer2.posChanged = true;
+        var var99: Float;
         if (this.spr != null) {
             var99 = this.spr.x;
         } else {
@@ -2415,6 +2406,7 @@ class SwitchBossRune extends en.Interactive {
         }
         cellsContainer2.x = var99;
         cellsContainer2.posChanged = true;
+        var var108: Float;
         if (this.spr != null) {
             var108 = this.spr.y;
         } else {
@@ -2423,14 +2415,21 @@ class SwitchBossRune extends en.Interactive {
         cellsContainer2.y = var108 - 66.0;
         var i: Int = 0;
         for (c in this.cells) {
+            var cRoot: h2d.Layers;
             cRoot = c.root;
+            var varY2: Float;
             varY2 = this.dataCells[i].varY;
+            var var135: Float;
             var135 = Math.cos((c.ftime % 376.8 + i * 20) / this.dataCells[i].speedY);
             cRoot.posChanged = true;
             cRoot.y = varY2 * var135;
+            var cRoot2: h2d.Layers;
             cRoot2 = c.root;
+            var baseScale2: Float;
             baseScale2 = this.dataCells[i].baseScale;
+            var var159: Float;
             var159 = Math.sin((c.ftime % 376.8 + i * 20) / this.dataCells[i].speedY);
+            var var162: Float;
             var162 = baseScale2 + var159 * 0.05;
             cRoot2.posChanged = true;
             cRoot2.scaleX = var162;
@@ -2442,6 +2441,7 @@ class SwitchBossRune extends en.Interactive {
             var fx2: Fx = this._level.fx;
             var var196: Float = this.cx + this.xr;
             var var204: Float = this.cy + this.yr;
+            var var49: User;
             if (this._level == null) {
                 var49 = null;
             } else {

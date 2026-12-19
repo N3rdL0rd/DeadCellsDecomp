@@ -2643,17 +2643,12 @@ class Comboter extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var5: Int;
-        var var3: Bool;
-        var var31: Float;
-        var var33: Float;
-        var var40: Float;
-        var var53: Float;
-        var var16: Bool;
         super.behaviourAi();
+        var var3: Bool;
         if (this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
             var dir2: Int = this.dir;
+            var var5: Int;
             if (aTarget2 == null) {
                 var5 = this.dir;
             } else {
@@ -2663,15 +2658,20 @@ class Comboter extends en.Mob {
         } else {
             var3 = false;
         }
+        var var16: Bool;
         if (var3 && super.get_pf() == this.aTarget.get_pf()) {
             var aTarget3: Entity = this.aTarget;
+            var var31: Float;
             if (aTarget3 == null) {
                 var31 = 99999.0;
             } else {
+                var var33: Float;
                 if (aTarget3 == null) {
                     var33 = 99999.0;
                 } else {
+                    var var40: Float;
                     var40 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                    var var53: Float;
                     var53 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
                     var33 = var40 * var40 + var53 * var53;
                 }
@@ -2711,13 +2711,13 @@ class Comboter extends en.Mob {
 
     public static function __anon_27715(arg0: __ClosureCtx_12729, maxDist: Entity): Bool {
         var var3: Float;
-        var var20: Float;
-        var var36: Float;
         if (maxDist.get_pf() != null) {
             if (maxDist == null) {
                 var3 = 99999.0;
             } else {
+                var var20: Float;
                 var20 = (switch (arg0) { case __ClosureCtx_12729.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12729.Ctx(__param, _): __param; }).xr - (maxDist.cx + maxDist.xr);
+                var var36: Float;
                 var36 = (switch (arg0) { case __ClosureCtx_12729.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12729.Ctx(__param, _): __param; }).yr - 0.020833333333333332 * (switch (arg0) { case __ClosureCtx_12729.Ctx(__param, _): __param; }).hei - (maxDist.cy + maxDist.yr - 0.020833333333333332 * maxDist.hei);
                 var3 = var20 * var20 + var36 * var36;
             }

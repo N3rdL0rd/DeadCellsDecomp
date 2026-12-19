@@ -68,11 +68,11 @@ class JsonDynamic implements spine.support.utils.JsonValue {
     }
 
     public function getString(key: String, defaultValue: String): String {
-        var var5: String;
         if (!Reflect.hasField(this.data, key)) {
             return defaultValue;
         }
         var field2: Dynamic = Reflect.field(this.data, key);
+        var var5: String;
         if (field2 == null) {
             var5 = null;
         } else {
@@ -82,9 +82,6 @@ class JsonDynamic implements spine.support.utils.JsonValue {
     }
 
     public function getFloat(key: Dynamic, defaultValue: Float = 0.0): Float {
-        var var11: String;
-        var data3: Dynamic;
-        var var18: String;
         if (Std.is(key, Int)) {
             if (Std.is(this.data, hl.types.ArrayBase)) {
                 return cast(this.data[cast(key, Int)], Float);
@@ -92,12 +89,15 @@ class JsonDynamic implements spine.support.utils.JsonValue {
             return defaultValue;
         }
         var data2: Dynamic = this.data;
+        var var11: String;
         if (key == null) {
             var11 = null;
         } else {
             var11 = Std.string(key);
         }
         var hasField2: Bool = Reflect.hasField(data2, var11);
+        var data3: Dynamic;
+        var var18: String;
         if (hasField2) {
             data3 = this.data;
             if (key == null) {
@@ -126,8 +126,8 @@ class JsonDynamic implements spine.support.utils.JsonValue {
     }
 
     public function asString(): String {
-        var var2: String;
         var data2: Dynamic = this.data;
+        var var2: String;
         if (data2 == null) {
             var2 = null;
         } else {
@@ -236,11 +236,11 @@ class JsonChild implements spine.support.utils.JsonValue {
     }
 
     public function getString(key: String, defaultValue: String): String {
-        var var7: String;
         if (!Reflect.hasField(this.data[this.index], key)) {
             return defaultValue;
         }
         var field2: Dynamic = Reflect.field(this.data[this.index], key);
+        var var7: String;
         if (field2 == null) {
             var7 = null;
         } else {
@@ -250,9 +250,6 @@ class JsonChild implements spine.support.utils.JsonValue {
     }
 
     public function getFloat(key: Dynamic, defaultValue: Float = 0.0): Float {
-        var var11: String;
-        var dataDyn: Dynamic;
-        var var27: String;
         if (Std.is(key, Int)) {
             if (Std.is(this.data[this.index], hl.types.ArrayBase)) {
                 return cast(this.data[this.index][cast(key, Int)], Float);
@@ -260,12 +257,15 @@ class JsonChild implements spine.support.utils.JsonValue {
             return 0.0;
         }
         var dyn: Dynamic = this.data[this.index];
+        var var11: String;
         if (key == null) {
             var11 = null;
         } else {
             var11 = Std.string(key);
         }
         var hasField2: Bool = Reflect.hasField(dyn, var11);
+        var dataDyn: Dynamic;
+        var var27: String;
         if (hasField2) {
             dataDyn = this.data[this.index];
             if (key == null) {
@@ -294,8 +294,8 @@ class JsonChild implements spine.support.utils.JsonValue {
     }
 
     public function asString(): String {
-        var var4: String;
         var dyn: Dynamic = this.data[this.index];
+        var var4: String;
         if (dyn == null) {
             var4 = null;
         } else {

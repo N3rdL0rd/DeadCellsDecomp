@@ -11,9 +11,6 @@ class Slot {
     public var attachmentVertices: Array<Float>;
 
     public function new(data: spine.SlotData, bone: spine.Bone) {
-        var var30: spine.support.graphics.Color;
-        var attachmentVertices2: Array<Float>;
-        var attachmentVertices3: Array<Float>;
         this.attachmentVertices = cast hl.types.ArrayBase.allocF64(new hl.Bytes(0), 0);
         this.attachmentTime = 0.0;
         this.darkColor = null;
@@ -26,6 +23,7 @@ class Slot {
         }
         this.data = data;
         this.bone = bone;
+        var var30: spine.support.graphics.Color;
         if (data.darkColor == null) {
             var30 = null;
         } else {
@@ -50,6 +48,7 @@ class Slot {
             if (this.attachment != null) {
                 this.attachment = null;
                 this.attachmentTime = this.bone.skeleton.time;
+                var attachmentVertices2: Array<Float>;
                 attachmentVertices2 = this.attachmentVertices;
                 (cast attachmentVertices2.splice(0, attachmentVertices2.length) : Array<Float>);
             }
@@ -59,6 +58,7 @@ class Slot {
             if (this.attachment != attachment2) {
                 this.attachment = attachment2;
                 this.attachmentTime = this.bone.skeleton.time;
+                var attachmentVertices3: Array<Float>;
                 attachmentVertices3 = this.attachmentVertices;
                 (cast attachmentVertices3.splice(0, attachmentVertices3.length) : Array<Float>);
             }

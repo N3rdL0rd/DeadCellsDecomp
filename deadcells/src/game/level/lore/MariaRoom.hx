@@ -28,8 +28,6 @@ class MariaRoom extends LoreManager {
     }
 
     public override function onCustomEvent(id: String, e: en.inter.Examinable): Void {
-        var e1: en.inter.ItemDrop;
-        var catEntityCd: tool.Cooldown;
         super.onCustomEvent(id, e);
         var h: en.Hero = pr.Game.ME.hero;
         if (id == "unlockCat") {
@@ -42,6 +40,7 @@ class MariaRoom extends LoreManager {
             }
             var activeItem: tool.InventItem = h.inventory.getActiveOn(0);
             if (activeItem != null) {
+                var e1: en.inter.ItemDrop;
                 e1 = new en.inter.ItemDrop(this.level, h.cx, h.cy, activeItem, false, false);
                 e1.init();
                 e1.dx = this.hero.dir * 0.2;
@@ -55,6 +54,7 @@ class MariaRoom extends LoreManager {
             this.level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/inter/pick_active.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             h.activeSkillsManager.onActiveSkill(0, 0.0);
             for (catEntity in (cast pr.Level.inlineL41(this.level.entitiesByClass, 39194) : Array<en.mob.S_Cat>)) {
+                var catEntityCd: tool.Cooldown;
                 catEntityCd = catEntity.cd;
                 catEntityCd._setF(490733568, 0.5 * catEntity.cd.baseFps, false);
                 catEntity.mariaCineEnd();

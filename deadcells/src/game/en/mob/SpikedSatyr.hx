@@ -258,12 +258,12 @@ class SpikedSatyr extends en.Mob {
     }
 
     public function turnBackAt(e: Entity): Void {
-        var var23: Int;
         for (s in this.oldSkills) {
             if (s.chargeF > 0.0) {
                 return;
             }
         }
+        var var23: Int;
         if (e == null) {
             var23 = this.dir;
         } else {
@@ -425,14 +425,12 @@ class SpikedSatyr extends en.Mob {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var var73: Int;
-        var var12: Bool;
-        var var154: Int;
-        var var38: Bool;
         super.applyAttackResult(a);
+        var var12: Bool;
         if (!a.hasAnyTag([13, 18, 7, 12, 30]) && (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29))) {
             var aSource: Entity = a.source;
             var dir2: Int = this.dir;
+            var var73: Int;
             if (aSource == null) {
                 var73 = this.dir;
             } else {
@@ -462,9 +460,11 @@ class SpikedSatyr extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(2113929216, this.cd.baseFps, false);
         }
+        var var38: Bool;
         if (a.source != null && (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29))) {
             var aSource2: Entity = a.source;
             var dir3: Int = this.dir;
+            var var154: Int;
             if (aSource2 == null) {
                 var154 = this.dir;
             } else {
@@ -484,92 +484,41 @@ class SpikedSatyr extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var7: LevelMap;
-        var var46: LevelMap;
-        var cx2: Int;
-        var var49: Int;
-        var yr2: Float;
-        var var11: LevelMap;
-        var groundYr: Float;
-        var var21: Bool;
-        var var73: LevelMap;
-        var var75: Int;
-        var var76: Int;
-        var aTarget3: Entity;
-        var var95: Float;
-        var var96: Float;
-        var var103: Float;
-        var var116: Float;
-        var aTarget4: Entity;
-        var var130: Float;
-        var var132: Float;
-        var var142: Float;
-        var var156: Float;
-        var var37: Bool;
-        var aTarget5: Entity;
-        var dir2: Int;
-        var var164: Int;
-        var var38: Bool;
-        var aTarget6: Entity;
-        var var178: Int;
-        var var193: Float;
-        var var197: Float;
-        var var201: Int;
-        var pf: Platform;
-        var var210: Float;
-        var aTarget2: Entity;
-        var var214: Int;
-        var var229: Float;
-        var var233: Float;
-        var var236: Int;
-        var pf2: Platform;
-        var var245: Float;
-        var var39: Bool;
-        var aTarget7: Entity;
-        var var251: Int;
-        var var266: Float;
-        var var270: Float;
-        var var274: Int;
-        var pf3: Platform;
-        var var283: Float;
-        var var301: Float;
-        var aTarget8: Entity;
-        var var307: Int;
-        var var322: Float;
-        var var326: Float;
-        var var329: Int;
-        var pf4: Platform;
-        var var338: Float;
-        var move2: tool.AutoMove;
-        var pf5: Platform;
-        var aTarget9: Entity;
-        var var354: Int;
-        var var368: Int;
-        var pf6: Platform;
         if (this.cd.fastCheck.exists(2113929216)) {
             return;
         }
+        var var21: Bool;
         if (this._level != null) {
+            var var7: LevelMap;
             if (this._level == null) {
                 var7 = null;
             } else {
                 var7 = this._level.map;
             }
             if (var7 != null) {
+                var var46: LevelMap;
                 if (this._level == null) {
                     var46 = null;
                 } else {
                     var46 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var49: Int;
                 var49 = this.cy + 1;
+                var var73: LevelMap;
+                var var75: Int;
+                var var76: Int;
                 if (cx2 < 0 || cx2 >= var46.wid || var49 < 0 || var49 >= var46.hei || var46.collisions[cx2 + var49 * var46.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var11: LevelMap;
                     if (this._level == null) {
                         var11 = null;
                     } else {
                         var11 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var11.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var21 = true;
@@ -614,14 +563,19 @@ class SpikedSatyr extends en.Mob {
             super.behaviour_platformPatrol();
         } else {
             if (this.aTarget.get_pf() == super.get_pf()) {
+                var aTarget3: Entity;
                 aTarget3 = this.aTarget;
+                var var95: Float;
                 if (aTarget3 == null) {
                     var95 = 99999.0;
                 } else {
+                    var var96: Float;
                     if (aTarget3 == null) {
                         var96 = 99999.0;
                     } else {
+                        var var103: Float;
                         var103 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                        var var116: Float;
                         var116 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
                         var96 = var103 * var103 + var116 * var116;
                     }
@@ -630,15 +584,21 @@ class SpikedSatyr extends en.Mob {
                 if (var95 <= 6.0) {
                     super.lookAtDelayed(this.aTarget);
                     this.move.stop();
+                    var var37: Bool;
                     if (!this.cd.fastCheck.exists(2113929216) && !super.hasSkillCharging()) {
+                        var aTarget4: Entity;
                         aTarget4 = this.aTarget;
+                        var var130: Float;
                         if (aTarget4 == null) {
                             var130 = 99999.0;
                         } else {
+                            var var132: Float;
                             if (aTarget4 == null) {
                                 var132 = 99999.0;
                             } else {
+                                var var142: Float;
                                 var142 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                                var var156: Float;
                                 var156 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
                                 var132 = var142 * var142 + var156 * var156;
                             }
@@ -648,9 +608,13 @@ class SpikedSatyr extends en.Mob {
                     } else {
                         var37 = false;
                     }
+                    var var38: Bool;
                     if (var37) {
+                        var aTarget5: Entity;
                         aTarget5 = this.aTarget;
+                        var dir2: Int;
                         dir2 = this.dir;
+                        var var164: Int;
                         if (aTarget5 == null) {
                             var164 = this.dir;
                         } else {
@@ -661,42 +625,57 @@ class SpikedSatyr extends en.Mob {
                         var38 = false;
                     }
                     if (var38) {
+                        var aTarget6: Entity;
                         aTarget6 = this.aTarget;
+                        var var178: Int;
                         if (aTarget6 == null) {
                             var178 = this.dir;
                         } else {
                             var178 = ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                         }
+                        var var193: Float;
                         if (super.get_pf() == null) {
                             var193 = 0.0;
                         } else {
+                            var var197: Float;
                             var197 = this.cx + this.xr;
+                            var var201: Int;
                             if (-var178 == -1) {
                                 var201 = super.get_pf().left;
                             } else {
+                                var pf: Platform;
                                 pf = super.get_pf();
                                 var201 = pf.left + pf.wid - 1 + 1;
                             }
+                            var var210: Float;
                             var210 = var197 - var201;
                             var193 = (var210 < 0.0 ? -var210 : var210);
                         }
+                        var var39: Bool;
                         if (var193 <= 2.0) {
+                            var aTarget2: Entity;
                             aTarget2 = this.aTarget;
+                            var var214: Int;
                             if (aTarget2 == null) {
                                 var214 = this.dir;
                             } else {
                                 var214 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                             }
+                            var var229: Float;
                             if (super.get_pf() == null) {
                                 var229 = 0.0;
                             } else {
+                                var var233: Float;
                                 var233 = this.cx + this.xr;
+                                var var236: Int;
                                 if (var214 == -1) {
                                     var236 = super.get_pf().left;
                                 } else {
+                                    var pf2: Platform;
                                     pf2 = super.get_pf();
                                     var236 = pf2.left + pf2.wid - 1 + 1;
                                 }
+                                var var245: Float;
                                 var245 = var233 - var236;
                                 var229 = (var245 < 0.0 ? -var245 : var245);
                             }
@@ -707,22 +686,29 @@ class SpikedSatyr extends en.Mob {
                         if (var39) {
                             super.getOldSkill("jumpOver").prepare(null);
                         } else {
+                            var aTarget7: Entity;
                             aTarget7 = this.aTarget;
+                            var var251: Int;
                             if (aTarget7 == null) {
                                 var251 = this.dir;
                             } else {
                                 var251 = ((aTarget7.cx + aTarget7.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                             }
+                            var var266: Float;
                             if (super.get_pf() == null) {
                                 var266 = 0.0;
                             } else {
+                                var var270: Float;
                                 var270 = this.cx + this.xr;
+                                var var274: Int;
                                 if (-var251 == -1) {
                                     var274 = super.get_pf().left;
                                 } else {
+                                    var pf3: Platform;
                                     pf3 = super.get_pf();
                                     var274 = pf3.left + pf3.wid - 1 + 1;
                                 }
+                                var var283: Float;
                                 var283 = var270 - var274;
                                 var266 = (var283 < 0.0 ? -var283 : var283);
                             }
@@ -735,26 +721,34 @@ class SpikedSatyr extends en.Mob {
                     this.move.goto(this.aTarget.cx, this.aTarget.cy);
                 }
             } else {
+                var var301: Float;
                 var301 = this.cx - this.aTarget.cx;
                 if ((var301 < 0.0 ? -var301 : var301) <= 4.0) {
                     this.move.stop();
                 } else {
+                    var aTarget8: Entity;
                     aTarget8 = this.aTarget;
+                    var var307: Int;
                     if (aTarget8 == null) {
                         var307 = this.dir;
                     } else {
                         var307 = ((aTarget8.cx + aTarget8.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                     }
+                    var var322: Float;
                     if (super.get_pf() == null) {
                         var322 = 0.0;
                     } else {
+                        var var326: Float;
                         var326 = this.cx + this.xr;
+                        var var329: Int;
                         if (var307 == -1) {
                             var329 = super.get_pf().left;
                         } else {
+                            var pf4: Platform;
                             pf4 = super.get_pf();
                             var329 = pf4.left + pf4.wid - 1 + 1;
                         }
+                        var var338: Float;
                         var338 = var326 - var329;
                         var322 = (var338 < 0.0 ? -var338 : var338);
                     }
@@ -762,19 +756,25 @@ class SpikedSatyr extends en.Mob {
                         super.lookAtDelayed(this.aTarget);
                         super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
                     } else {
+                        var move2: tool.AutoMove;
                         move2 = this.move;
+                        var pf5: Platform;
                         pf5 = super.get_pf();
+                        var aTarget9: Entity;
                         aTarget9 = this.aTarget;
+                        var var354: Int;
                         if (aTarget9 == null) {
                             var354 = this.dir;
                         } else {
                             var354 = ((aTarget9.cx + aTarget9.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                         }
+                        var var368: Int;
                         if (var354 == -1) {
                             var368 = pf5.left;
                         } else {
                             var368 = pf5.left + pf5.wid - 1;
                         }
+                        var pf6: Platform;
                         pf6 = super.get_pf();
                         move2.goto(var368, pf6.walkY);
                     }
@@ -784,13 +784,11 @@ class SpikedSatyr extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var6: AnimManager;
-        var var41: Bool;
-        var var73: Float;
-        var var83: Float;
         super.postUpdate();
+        var var41: Bool;
         if (this.spr != null && this.nrmShader != null) {
             var anim: AnimManager = this.spr.get_anim();
+            var var6: AnimManager;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group != "idleChill") {
                     var6 = this.spr.get_anim();
@@ -827,6 +825,7 @@ class SpikedSatyr extends en.Mob {
             spin3.scaleX *= -this.dir;
             var spin4: HSprite = this.spin;
             spin4.posChanged = true;
+            var var73: Float;
             if (this.spr != null) {
                 var73 = this.spr.x;
             } else {
@@ -835,6 +834,7 @@ class SpikedSatyr extends en.Mob {
             spin4.x = var73;
             var spin5: HSprite = this.spin;
             spin5.posChanged = true;
+            var var83: Float;
             if (this.spr != null) {
                 var83 = this.spr.y;
             } else {
@@ -853,78 +853,43 @@ class SpikedSatyr extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var8: LevelMap;
-        var var69: LevelMap;
-        var cx2: Int;
-        var var72: Int;
-        var yr2: Float;
-        var var12: LevelMap;
-        var groundYr: Float;
-        var var22: Bool;
-        var var96: LevelMap;
-        var var98: Int;
-        var var99: Int;
-        var dir2: Int;
-        var var126: Float;
-        var var130: Float;
-        var var133: Int;
-        var pf: Platform;
-        var var141: Float;
-        var var29: Bool;
-        var pf2: Platform;
-        var lMap2: LevelMap;
-        var var150: Int;
-        var walkY2: Int;
-        var lMap3: LevelMap;
-        var var172: Int;
-        var var175: Int;
-        var var192: Bool;
-        var lMap4: LevelMap;
-        var var200: Int;
-        var walkY3: Int;
-        var lMap5: LevelMap;
-        var var226: Int;
-        var var229: Int;
-        var d: Float;
-        var cd2: tool.Cooldown;
-        var e: tool.Team.TeamIterator;
-        var var283: tool.Team;
-        var e1: Entity;
-        var var289: Float;
-        var var295: Float;
-        var var305: Float;
-        var var311: Float;
-        var var319: Float;
-        var var330: Bool;
-        var a: tool.atk.AttackData;
-        var var351: Int;
-        var var370: Int;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(595591168) && (super.moveBlocked() || super.isUnconscious())) {
             this.stopRoll(false, null);
         }
         if (this.cd.fastCheck.exists(595591168)) {
+            var var22: Bool;
             if (this._level != null) {
+                var var8: LevelMap;
                 if (this._level == null) {
                     var8 = null;
                 } else {
                     var8 = this._level.map;
                 }
                 if (var8 != null) {
+                    var var69: LevelMap;
                     if (this._level == null) {
                         var69 = null;
                     } else {
                         var69 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var72: Int;
                     var72 = this.cy + 1;
+                    var var96: LevelMap;
+                    var var98: Int;
+                    var var99: Int;
                     if (cx2 < 0 || cx2 >= var69.wid || var72 < 0 || var72 >= var69.hei || var69.collisions[cx2 + var72 * var69.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var12: LevelMap;
                         if (this._level == null) {
                             var12 = null;
                         } else {
                             var12 = this._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var12.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
                             var22 = true;
@@ -965,18 +930,25 @@ class SpikedSatyr extends en.Mob {
             if (var22 || this.cd.fastCheck.exists(39845888)) {
                 this.dx += this.dir * 0.3;
             }
+            var var29: Bool;
             if (super.get_pf() != null) {
+                var dir2: Int;
                 dir2 = this.dir;
+                var var126: Float;
                 if (super.get_pf() == null) {
                     var126 = 0.0;
                 } else {
+                    var var130: Float;
                     var130 = this.cx + this.xr;
+                    var var133: Int;
                     if (dir2 == -1) {
                         var133 = super.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = super.get_pf();
                         var133 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var141: Float;
                     var141 = var130 - var133;
                     var126 = (var141 < 0.0 ? -var141 : var141);
                 }
@@ -984,27 +956,41 @@ class SpikedSatyr extends en.Mob {
             } else {
                 var29 = false;
             }
+            var var192: Bool;
             if (var29) {
+                var pf2: Platform;
                 pf2 = super.get_pf();
                 if (this.dir == -1) {
+                    var lMap2: LevelMap;
                     lMap2 = pf2.lMap;
+                    var var150: Int;
                     var150 = pf2.left - 1;
+                    var walkY2: Int;
                     walkY2 = pf2.walkY;
                     if (!(var150 < 0 || var150 >= lMap2.wid || walkY2 < 0 || walkY2 >= lMap2.hei || lMap2.collisions[var150 + walkY2 * lMap2.wid] & 1 != 0)) {
+                        var lMap3: LevelMap;
                         lMap3 = pf2.lMap;
+                        var var172: Int;
                         var172 = pf2.left - 1;
+                        var var175: Int;
                         var175 = pf2.walkY + 1;
                         var192 = !(var172 < 0 || var172 >= lMap3.wid || var175 < 0 || var175 >= lMap3.hei || lMap3.collisions[var172 + var175 * lMap3.wid] & 1 != 0);
                     } else {
                         var192 = false;
                     }
                 } else {
+                    var lMap4: LevelMap;
                     lMap4 = pf2.lMap;
+                    var var200: Int;
                     var200 = pf2.left + pf2.wid - 1 + 1;
+                    var walkY3: Int;
                     walkY3 = pf2.walkY;
                     if (!(var200 < 0 || var200 >= lMap4.wid || walkY3 < 0 || walkY3 >= lMap4.hei || lMap4.collisions[var200 + walkY3 * lMap4.wid] & 1 != 0)) {
+                        var lMap5: LevelMap;
                         lMap5 = pf2.lMap;
+                        var var226: Int;
                         var226 = pf2.left + pf2.wid - 1 + 1;
+                        var var229: Int;
                         var229 = pf2.walkY + 1;
                         var192 = !(var226 < 0 || var226 >= lMap5.wid || var229 < 0 || var229 >= lMap5.hei || lMap5.collisions[var226 + var229 * lMap5.wid] & 1 != 0);
                     } else {
@@ -1015,30 +1001,41 @@ class SpikedSatyr extends en.Mob {
                 var192 = false;
             }
             if (var192) {
+                var d: Float;
                 d = 0.8;
                 this.stopRoll(true, null);
                 super.lockAiS(d);
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._setF(555745280, d * this.cd.baseFps, false);
             }
         }
         if (this.cd.fastCheck.exists(595591168)) {
             if (this.affects[23].length <= 0) {
+                var e: tool.Team.TeamIterator;
                 if (this._team == null) {
                     e = null;
                 } else {
+                    var var283: tool.Team;
                     var283 = this._team;
                     e = var283.opponentsIterator.reset(var283);
                 }
                 while (e.hasNext()) {
+                    var e1: Entity;
                     e1 = e.next();
+                    var var330: Bool;
                     if (e1.canBeHitBy(this)) {
+                        var var289: Float;
                         if (e1 == null) {
                             var289 = 99999.0;
                         } else {
+                            var var295: Float;
                             var295 = (this.cx + this.xr) * 24.0;
+                            var var305: Float;
                             var305 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                            var var311: Float;
                             var311 = (e1.cx + e1.xr) * 24.0;
+                            var var319: Float;
                             var319 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
                             var289 = Math.sqrt((var295 - var311) * (var295 - var311) + (var305 - var319) * (var305 - var319));
                         }
@@ -1047,9 +1044,11 @@ class SpikedSatyr extends en.Mob {
                         var330 = false;
                     }
                     if (var330 && !this.cd.fastCheck.exists(421527552 | (e1.__uid & 2097151))) {
+                        var a: tool.atk.AttackData;
                         a = tool.atk.AttackUtils.createFromMob(this, super.getOldSkillInfos("roll").power, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
                         tool.atk.AttackUtils.hit(a, e1);
                         if (a.isSuccess()) {
+                            var var351: Int;
                             if (e1 == null) {
                                 var351 = this.dir;
                             } else {
@@ -1058,6 +1057,7 @@ class SpikedSatyr extends en.Mob {
                             e1.bump(var351 * 0.3, 0.0, null);
                         }
                         if (a.hitResult != HitResult.Miss && !Std.is(e1, en.PerfectDodgeCollision)) {
+                            var var370: Int;
                             if (e1 == null) {
                                 var370 = this.dir;
                             } else {
@@ -1084,23 +1084,21 @@ class SpikedSatyr extends en.Mob {
     }
 
     public static function __anon_28766(inf: __ClosureCtx_14132, sfxRelease: Float): Void {
-        var gameHero2: en.Hero;
-        var var58: Float;
-        var var66: Int;
-        var gameHero: en.Hero;
-        var var85: Int;
-        var var36: LevelMap;
         ui.Console.ME.flags.exists("aggTel");
         (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).setPosCase((switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).btTarget.cx, (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).btTarget.cy, null, null);
         var game2: pr.Game = (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; })._level.game;
         if (game2.hero != null) {
             var heroLife: Int = (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; })._level.game.hero.life;
             if (heroLife > 0) {
+                var gameHero2: en.Hero;
                 gameHero2 = (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; })._level.game.hero;
+                var var58: Float;
                 var58 = (gameHero2.cx + gameHero2.xr) * 24.0;
+                var var66: Int;
                 if (((switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).btTarget.cx + 0.5) * 24.0 < var58) {
                     var66 = 1;
                 } else {
+                    var gameHero: en.Hero;
                     gameHero = (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; })._level.game.hero;
                     if ((gameHero.cx + gameHero.xr) * 24.0 < ((switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).btTarget.cx + 0.5) * 24.0) {
                         var66 = -1;
@@ -1108,6 +1106,7 @@ class SpikedSatyr extends en.Mob {
                         var66 = (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).dir;
                     }
                 }
+                var var85: Int;
                 var85 = (var66 >= 0 ? 1 : -1);
                 if ((switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).onDirChange != null && (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).dir != var85) {
                     (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).onDirChange(var85);
@@ -1119,6 +1118,7 @@ class SpikedSatyr extends en.Mob {
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).cd;
         var cd3: tool.Cooldown = (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).cd;
         cd2._setF(65011712, (switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; }).getAiLockS() * 0.8 * cd3.baseFps, false);
+        var var36: LevelMap;
         if ((switch (inf) { case __ClosureCtx_14132.Ctx(_, _, __param): __param; })._level == null) {
             var36 = null;
         } else {
@@ -1169,12 +1169,12 @@ class SpikedSatyr extends en.Mob {
     }
 
     public static function __anon_28773(arg0: __ClosureCtx_14142, s: Float): Void {
-        var var26: Float;
         if ((switch (arg0) { case __ClosureCtx_14142.Ctx(__param, _): __param; }).moveBlocked()) {
             (switch (arg0) { case __ClosureCtx_14142.Ctx(_, __param): __param; }).interrupt();
             return;
         }
         var chargeF2: Float = (switch (arg0) { case __ClosureCtx_14142.Ctx(_, __param): __param; }).chargeF;
+        var var26: Float;
         if (chargeF2 > 0.0) {
             var26 = (switch (arg0) { case __ClosureCtx_14142.Ctx(_, __param): __param; }).framesToSec((switch (arg0) { case __ClosureCtx_14142.Ctx(_, __param): __param; }).chargeF);
         } else {

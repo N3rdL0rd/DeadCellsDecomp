@@ -105,13 +105,13 @@ class DLC {
 
     public static function dlcIsPressHidden(dlc: String): Bool {
         var var2: Bool;
-        var var4: Int;
-        var var5: Int;
         if (dlc != null) {
             var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc);
             var2 = tool.DLC.installMaskCacheDirty;
             if (var2) {
+                var var4: Int;
                 var4 = 0;
+                var var5: Int;
                 var5 = 1;
                 for (var12 in Type.allEnums(tool.DLCId)) {
                     if (Api.isDlcInstalled(tool.DLC.getSteamId(var12))) {
@@ -145,9 +145,9 @@ class DLC {
     }
 
     public static function cdbIsPressHidden(inf: Dynamic): Bool {
-        var var3: String;
         if (inf != null && (inf : Dynamic).dlc != null) {
             var infDlc: Dynamic = (inf : Dynamic).dlc;
+            var var3: String;
             if (infDlc == null) {
                 var3 = null;
             } else {

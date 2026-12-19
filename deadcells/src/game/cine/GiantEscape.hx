@@ -20,12 +20,6 @@ class GiantEscape extends GameCinematic {
     public var rng: Rand;
 
     public function new(h: en.Hero) {
-        var var23: Room;
-        var var25: LevelMap;
-        var var56: Room;
-        var var58: LevelMap;
-        var var69: Room;
-        var var71: LevelMap;
         super();
         this.hero = h;
         this.rng = new Rand(0);
@@ -52,9 +46,11 @@ class GiantEscape extends GameCinematic {
         }
         this.head = hSprite;
         var hero4: en.Hero = this.hero;
+        var var23: Room;
         if (hero4._level == null) {
             var23 = null;
         } else {
+            var var25: LevelMap;
             if (hero4._level == null) {
                 var25 = null;
             } else {
@@ -65,9 +61,11 @@ class GiantEscape extends GameCinematic {
         var m: Marker = var23.getMarker("CustomSpot", "diveZone");
         var diveZone3: h2d.col.Bounds = this.diveZone;
         var hero2: en.Hero = this.hero;
+        var var56: Room;
         if (hero2._level == null) {
             var56 = null;
         } else {
+            var var58: LevelMap;
             if (hero2._level == null) {
                 var58 = null;
             } else {
@@ -77,9 +75,11 @@ class GiantEscape extends GameCinematic {
         }
         var var67: Float = (var56.x + m.cx) * 24;
         var hero3: en.Hero = this.hero;
+        var var69: Room;
         if (hero3._level == null) {
             var69 = null;
         } else {
+            var var71: LevelMap;
             if (hero3._level == null) {
                 var71 = null;
             } else {
@@ -156,12 +156,9 @@ class GiantEscape extends GameCinematic {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var var56: CdInst;
-        var var85: Null<Int>;
-        var var103: Null<Int>;
         var cd2: Cooldown = this.cd;
         var var34: Float = 0.06 * this.cd.baseFps;
+        var var9: Bool;
         if (cd2.fastCheck.exists(566231040)) {
             var9 = true;
         } else {
@@ -188,6 +185,7 @@ class GiantEscape extends GameCinematic {
                     if (var37 <= 0.0) {
                         (null : () -> Dynamic)();
                     } else {
+                        var var56: CdInst;
                         var56 = cd2._getCdObject(566231040);
                         if (var56 == null) {
                             throw 'cannot bind onComplete(${566231040}): cooldown ${566231040} isn\'t running';
@@ -204,12 +202,14 @@ class GiantEscape extends GameCinematic {
             var var72: Float = this.head.x - wid * 0.5;
             var var75: Float = this.diveZone.yMax + 8.0;
             var var76: Float = wid;
+            var var85: Null<Int>;
             if (this.hero._level.map != null && this.hero._level.map.biome != null && this.hero._level.map.biome.lavaBg != null) {
                 var85 = this.hero._level.map.biome.lavaSurface;
             } else {
                 var85 = 16567075;
             }
             var var90: Int = cast(var85, Int);
+            var var103: Null<Int>;
             if (this.hero._level.map != null && this.hero._level.map.biome != null && this.hero._level.map.biome.lavaBg != null) {
                 var103 = this.hero._level.map.biome.lavaBg;
             } else {

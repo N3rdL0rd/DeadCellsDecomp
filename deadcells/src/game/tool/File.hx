@@ -78,7 +78,6 @@ class File {
     }
 
     public static function purgeOldBackups(): Void {
-        var var19: ((Dynamic, Dynamic) -> Int);
         var var8: String = null;
         if (!sys.FileSystem.exists(tool.File.PATH)) {
             return;
@@ -91,6 +90,7 @@ class File {
                 backupFiles.push(var26);
             }
         }
+        var var19: ((Dynamic, Dynamic) -> Int);
         if (((a, b) -> (a < b ? -1 : 1)) == null) {
             var19 = null;
         } else {
@@ -259,12 +259,12 @@ class File {
 
     public static function __anon_6724(var0: ((String, String) -> Int), var1: Dynamic, var2: Dynamic): Int {
         var var3: String;
-        var var4: String;
         if (var1 == null) {
             var3 = null;
         } else {
             var3 = Std.string(var1);
         }
+        var var4: String;
         if (var2 == null) {
             var4 = null;
         } else {

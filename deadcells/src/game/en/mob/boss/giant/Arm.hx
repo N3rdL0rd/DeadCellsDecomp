@@ -30,9 +30,6 @@ class Arm {
     public var impulseDir: Int;
 
     public function new(giant: en.mob.boss.Giant, hand: en.mob.boss.giant.HandBase) {
-        var var81: h2d.col.IPoint;
-        var var307: h2d.col.IPoint;
-        var var408: h2d.col.IPoint;
         this.giant = giant;
         this.hand = hand;
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 15554833, outer: 15026451 }];
@@ -178,6 +175,7 @@ class Arm {
         this.upperMaskShader = new h3d.shader.AlphaMap(t);
         var upperMaskShaderUvScale__: h3d.Vector = this.upperMaskShader.uvScale__;
         var upper2: HSprite = this.upper;
+        var var81: h2d.col.IPoint;
         if (!upper2.destroyed && upper2.lib != null && upper2.groupName != null && upper2.frameData != null) {
             var frameData2: FrameData = upper2.frameData;
             upper2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -219,6 +217,7 @@ class Arm {
         this.lowerMaskShader = new h3d.shader.AlphaMap(t);
         var lowerMaskShaderUvScale__: h3d.Vector = this.lowerMaskShader.uvScale__;
         var lower2: HSprite = this.lower;
+        var var307: h2d.col.IPoint;
         if (!lower2.destroyed && lower2.lib != null && lower2.groupName != null && lower2.frameData != null) {
             var frameData3: FrameData = lower2.frameData;
             lower2.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -260,6 +259,7 @@ class Arm {
         this.braceletMaskShader = new h3d.shader.AlphaMap(t);
         var braceletMaskShaderUvScale__: h3d.Vector = this.braceletMaskShader.uvScale__;
         var bracelet2: HSprite = this.bracelet;
+        var var408: h2d.col.IPoint;
         if (!bracelet2.destroyed && bracelet2.lib != null && bracelet2.groupName != null && bracelet2.frameData != null) {
             var frameData4: FrameData = bracelet2.frameData;
             bracelet2.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -333,13 +333,6 @@ class Arm {
     }
 
     public function postUpdate(dt: Float): Void {
-        var var13: String;
-        var sprX: Float;
-        var var110: Int;
-        var playRatio: Float;
-        var upperQX: Float;
-        var var147: Float;
-        var upperA: Float;
         this.time += dt;
         var upperMaskShaderUvDelta__: h3d.Vector = this.upperMaskShader.uvDelta__;
         upperMaskShaderUvDelta__.x = 0.0;
@@ -375,6 +368,7 @@ class Arm {
         var handX: Float = hand2.spr.x + (hand2.right ? -11 : 11);
         if (hand2.spr.get_anim() != null) {
             var anim: AnimManager = hand2.spr.get_anim();
+            var var13: String;
             if (!anim.destroyed && anim.stack.length > 0) {
                 var13 = anim.stack[0].group;
             } else {
@@ -382,8 +376,11 @@ class Arm {
             }
             if (var13 != "leftHandClosed" && var13 != "rightHandClosed") {
                 if (var13 == "leftOpenToClose" || var13 == "rightOpenToClose") {
+                    var sprX: Float;
                     sprX = hand2.spr.x;
+                    var var110: Int;
                     var110 = (hand2.right ? 30 : -30);
+                    var playRatio: Float;
                     playRatio = hand2.spr.get_anim().getPlayRatio();
                     handX = sprX + var110 * playRatio;
                 }
@@ -398,6 +395,7 @@ class Arm {
         }
         var leftWid: Float = this.hand.getArmAttachPoint().x - this.giant.combatZoneCXMin * 24;
         var rightWid: Float = this.giant.combatZoneCWid * 24 - leftWid;
+        var upperQX: Float;
         if (handX < this.hand.getArmAttachPoint().x) {
             upperQX = (handX - this.hand.getArmAttachPoint().x) / leftWid;
         } else {
@@ -405,6 +403,7 @@ class Arm {
         }
         var var143: Float = (handX < this.hand.getArmAttachPoint().x ? -1.0 : 0.0);
         var var146: Float = (handX < this.hand.getArmAttachPoint().x ? 0.0 : 1.0);
+        var var147: Float;
         if (upperQX < var143) {
             var147 = var143;
         } else {
@@ -415,6 +414,7 @@ class Arm {
             }
         }
         upperQX = var147;
+        var upperA: Float;
         if (upperQX < 0.0) {
             var angleLeft2: Float = this.angleLeft;
             upperA = (this.angleMid - angleLeft2) * (upperQX + 1.0) + angleLeft2;

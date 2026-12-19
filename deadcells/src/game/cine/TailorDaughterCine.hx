@@ -8,18 +8,17 @@ class TailorDaughterCine extends GameCinematic {
     public var hero: en.Hero;
 
     public function new(h: en.Hero, daughter: en.inter.npc.TailorDaughter) {
-        var var19: Room;
-        var var20: LevelMap;
-        var var21: Room;
-        var var49: LevelMap;
         super();
         var story: tool.StoryManager = pr.Game.ME.user.story;
         this.hero = h;
         var tailor: en.inter.npc.Tailor = (pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 21542) : Array<en.inter.npc.Tailor>)[0];
+        var var21: Room;
         for (fe in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 8781) : Array<en.FocusEntity>)) {
+            var var19: Room;
             if (fe._level == null) {
                 var19 = null;
             } else {
+                var var20: LevelMap;
                 if (fe._level == null) {
                     var20 = null;
                 } else {
@@ -30,6 +29,7 @@ class TailorDaughterCine extends GameCinematic {
             if (tailor._level == null) {
                 var21 = null;
             } else {
+                var var49: LevelMap;
                 if (tailor._level == null) {
                     var49 = null;
                 } else {

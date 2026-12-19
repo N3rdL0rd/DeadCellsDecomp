@@ -49,8 +49,6 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     }
 
     public function setAction(act: Int): Void {
-        var var11: tool.Controller.BindingProfiles;
-        var var33: Null<Int>;
         var var19: Null<Int> = null;
         var var21: tool.MainKey;
         var var15: tool.Controller.BindingProfiles;
@@ -72,6 +70,7 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         this.act = act;
         var controller2: tool.Controller = Boot.ME.controller;
         if (controller2.mainMode == tool.MainMode.MM_Gamepad) {
+            var var11: tool.Controller.BindingProfiles;
             if (null == null) {
                 var11 = controller2.get_bindings();
             } else {
@@ -82,6 +81,7 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                 }
             }
             var var2: Int = var11.padA[act];
+            var var33: Null<Int>;
             if (var2 < 0) {
                 var33 = null;
             } else {

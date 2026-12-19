@@ -27,9 +27,6 @@ class Crow extends Critter {
     }
 
     public override function init(): Void {
-        var var96: CdInst;
-        var var146: CdInst;
-        var var198: CdInst;
         super.init();
         this.fleeDist2 = 5.0 + Math.random() * 3.0;
         var fleeDist22: Float = this.fleeDist2;
@@ -65,6 +62,7 @@ class Crow extends Critter {
                 if (var78 <= 0.0) {
                     (null : () -> Dynamic)();
                 } else {
+                    var var96: CdInst;
                     var96 = cd2._getCdObject(331350016);
                     if (var96 == null) {
                         throw 'cannot bind onComplete(${331350016}): cooldown ${331350016} isn\'t running';
@@ -97,6 +95,7 @@ class Crow extends Critter {
                 if (var122 <= 0.0) {
                     (null : () -> Dynamic)();
                 } else {
+                    var var146: CdInst;
                     var146 = cd3._getCdObject(335544320);
                     if (var146 == null) {
                         throw 'cannot bind onComplete(${335544320}): cooldown ${335544320} isn\'t running';
@@ -129,6 +128,7 @@ class Crow extends Critter {
                 if (var174 <= 0.0) {
                     (null : () -> Dynamic)();
                 } else {
+                    var var198: CdInst;
                     var198 = cd4._getCdObject(339738624);
                     if (var198 == null) {
                         throw 'cannot bind onComplete(${339738624}): cooldown ${339738624} isn\'t running';
@@ -215,8 +215,8 @@ class Crow extends Critter {
     }
 
     public override function onStepY(): Void {
-        var var9: Bool;
         super.onStepY();
+        var var9: Bool;
         if (this.dy >= 0.0 && this.yr >= 1.0) {
             var levelMap: LevelMap = this.level.map;
             var cx2: Int = this.cx;
@@ -268,11 +268,10 @@ class Crow extends Critter {
     }
 
     public function flee(d: Int): Void {
-        var var5: Int;
-        var var103: CdInst;
         if (this.fleeing || this.fixed) {
             return;
         }
+        var var5: Int;
         if (d > 0) {
             var5 = 1;
         } else {
@@ -322,6 +321,7 @@ class Crow extends Critter {
                     if (var82 <= 0.0) {
                         (null : () -> Dynamic)();
                     } else {
+                        var var103: CdInst;
                         var103 = levelCd._getCdObject(352321536);
                         if (var103 == null) {
                             throw 'cannot bind onComplete(${352321536}): cooldown ${352321536} isn\'t running';
@@ -341,79 +341,6 @@ class Crow extends Critter {
     }
 
     public override function fixedUpdate(): Void {
-        var pf2: Platform;
-        var cx2: Int;
-        var var346: Int;
-        var var25: Bool;
-        var var356: Int;
-        var var358: Int;
-        var cd9: Cooldown;
-        var var374: Float;
-        var var377: CdInst;
-        var var398: CdInst;
-        var cd10: Cooldown;
-        var var432: Float;
-        var var435: CdInst;
-        var var456: CdInst;
-        var var474: Int;
-        var var476: Int;
-        var levelMap: LevelMap;
-        var cx3: Int;
-        var var485: Int;
-        var var29: Bool;
-        var var501: Bool;
-        var cd11: Cooldown;
-        var var539: Float;
-        var var542: CdInst;
-        var var563: CdInst;
-        var levelMap2: LevelMap;
-        var cx4: Int;
-        var var586: Int;
-        var var603: Bool;
-        var cd12: Cooldown;
-        var var626: Float;
-        var var629: CdInst;
-        var var650: CdInst;
-        var cd2: Cooldown;
-        var var72: Float;
-        var var13: CdInst;
-        var var91: CdInst;
-        var cd3: Cooldown;
-        var cd4: Cooldown;
-        var var106: CdInst;
-        var var107: Float;
-        var var123: Float;
-        var var126: CdInst;
-        var var146: CdInst;
-        var cd5: Cooldown;
-        var var184: Float;
-        var var187: CdInst;
-        var var208: CdInst;
-        var cd6: Cooldown;
-        var var240: Float;
-        var var243: CdInst;
-        var var264: CdInst;
-        var cd7: Cooldown;
-        var cd8: Cooldown;
-        var var284: CdInst;
-        var var285: Float;
-        var var302: Float;
-        var var305: CdInst;
-        var var326: CdInst;
-        var levelMap3: LevelMap;
-        var cx5: Int;
-        var var673: Int;
-        var var690: Bool;
-        var cd13: Cooldown;
-        var var714: Float;
-        var var717: CdInst;
-        var var738: CdInst;
-        var var763: Float;
-        var var771: Float;
-        var var775: Float;
-        var var783: Float;
-        var var808: Int;
-        var sndSpacePosition: h3d.Vector;
         super.fixedUpdate();
         if (this.fleeing) {
             var s: Float = 0.4 * this.spd * this.fleeSpd;
@@ -423,9 +350,13 @@ class Crow extends Critter {
             this.fleeSpd = (var51 > 1.0 ? 1.0 : var51);
         } else {
             if (!this.fixed && !this.cd.fastCheck.exists(331350016)) {
+                var var25: Bool;
                 if (this.pf != null) {
+                    var pf2: Platform;
                     pf2 = this.pf;
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var346: Int;
                     if (this.dir == -1) {
                         var346 = cx2 - pf2.left;
                     } else {
@@ -437,7 +368,9 @@ class Crow extends Critter {
                 }
                 if (var25) {
                     this.jumps = 0;
+                    var var356: Int;
                     var356 = this.dir * -1;
+                    var var358: Int;
                     if (var356 > 0) {
                         var358 = 1;
                     } else {
@@ -448,8 +381,11 @@ class Crow extends Critter {
                         }
                     }
                     this.dir = var358;
+                    var cd9: Cooldown;
                     cd9 = this.cd;
+                    var var374: Float;
                     var374 = Math.ffloor((3.0 + Math.random() * 5.0) * this.cd.baseFps * 1000.0) / 1000.0;
+                    var var377: CdInst;
                     var377 = cd9._getCdObject(335544320);
                     if (var377 != null && var374 < var377.frames && false) {
                     } else {
@@ -472,6 +408,7 @@ class Crow extends Critter {
                             if (var374 <= 0.0) {
                                 (null : () -> Dynamic)();
                             } else {
+                                var var398: CdInst;
                                 var398 = cd9._getCdObject(335544320);
                                 if (var398 == null) {
                                     throw 'cannot bind onComplete(${335544320}): cooldown ${335544320} isn\'t running';
@@ -482,8 +419,11 @@ class Crow extends Critter {
                     }
                 }
                 if (!this.cd.fastCheck.exists(335544320)) {
+                    var cd10: Cooldown;
                     cd10 = this.cd;
+                    var var432: Float;
                     var432 = Math.ffloor((3.0 + Math.random() * 5.0) * this.cd.baseFps * 1000.0) / 1000.0;
+                    var var435: CdInst;
                     var435 = cd10._getCdObject(335544320);
                     if (var435 != null && var432 < var435.frames && false) {
                     } else {
@@ -506,6 +446,7 @@ class Crow extends Critter {
                             if (var432 <= 0.0) {
                                 (null : () -> Dynamic)();
                             } else {
+                                var var456: CdInst;
                                 var456 = cd10._getCdObject(335544320);
                                 if (var456 == null) {
                                     throw 'cannot bind onComplete(${335544320}): cooldown ${335544320} isn\'t running';
@@ -514,7 +455,9 @@ class Crow extends Critter {
                             }
                         }
                     }
+                    var var474: Int;
                     var474 = this.dir * -1;
+                    var var476: Int;
                     if (var474 > 0) {
                         var476 = 1;
                     } else {
@@ -526,10 +469,15 @@ class Crow extends Critter {
                     }
                     this.dir = var476;
                 }
+                var var501: Bool;
                 if (this.jumps > 0) {
+                    var var29: Bool;
                     if (this.yr == 1.0) {
+                        var levelMap: LevelMap;
                         levelMap = this.level.map;
+                        var cx3: Int;
                         cx3 = this.cx;
+                        var var485: Int;
                         var485 = this.cy + 1;
                         var29 = cx3 < 0 || cx3 >= levelMap.wid || var485 < 0 || var485 >= levelMap.hei || levelMap.collisions[cx3 + var485 * levelMap.wid] & 1 != 0;
                     } else {
@@ -543,8 +491,11 @@ class Crow extends Critter {
                     this.jumps--;
                     this.dx = (0.1 + Math.random() * 0.1) * this.dir * this.spd;
                     this.dy = -(0.1 + Math.random() * 0.06);
+                    var cd11: Cooldown;
                     cd11 = this.cd;
+                    var var539: Float;
                     var539 = Math.ffloor((0.3 + Math.random() * 0.3) * this.cd.baseFps * 1000.0) / 1000.0;
+                    var var542: CdInst;
                     var542 = cd11._getCdObject(369098752);
                     if (var542 != null && var539 < var542.frames && false) {
                     } else {
@@ -567,6 +518,7 @@ class Crow extends Critter {
                             if (var539 <= 0.0) {
                                 (null : () -> Dynamic)();
                             } else {
+                                var var563: CdInst;
                                 var563 = cd11._getCdObject(369098752);
                                 if (var563 == null) {
                                     throw 'cannot bind onComplete(${369098752}): cooldown ${369098752} isn\'t running';
@@ -576,9 +528,13 @@ class Crow extends Critter {
                         }
                     }
                 }
+                var var603: Bool;
                 if (this.yr == 1.0) {
+                    var levelMap2: LevelMap;
                     levelMap2 = this.level.map;
+                    var cx4: Int;
                     cx4 = this.cx;
+                    var var586: Int;
                     var586 = this.cy + 1;
                     var603 = cx4 < 0 || cx4 >= levelMap2.wid || var586 < 0 || var586 >= levelMap2.hei || levelMap2.collisions[cx4 + var586 * levelMap2.wid] & 1 != 0;
                 } else {
@@ -586,8 +542,11 @@ class Crow extends Critter {
                 }
                 if (var603 && this.dy == 0.0 && this.jumps <= 0) {
                     this.jumps = 1 + Std.random(4);
+                    var cd12: Cooldown;
                     cd12 = this.cd;
+                    var var626: Float;
                     var626 = Math.ffloor((1.0 + Math.random() * 2.0) * this.cd.baseFps * 1000.0) / 1000.0;
+                    var var629: CdInst;
                     var629 = cd12._getCdObject(331350016);
                     if (var629 != null && var626 < var629.frames && false) {
                     } else {
@@ -610,6 +569,7 @@ class Crow extends Critter {
                             if (var626 <= 0.0) {
                                 (null : () -> Dynamic)();
                             } else {
+                                var var650: CdInst;
                                 var650 = cd12._getCdObject(331350016);
                                 if (var650 == null) {
                                     throw 'cannot bind onComplete(${331350016}): cooldown ${331350016} isn\'t running';
@@ -621,8 +581,11 @@ class Crow extends Critter {
                 }
             } else {
                 if (!this.cd.fastCheck.exists(360710144)) {
+                    var cd2: Cooldown;
                     cd2 = this.cd;
+                    var var72: Float;
                     var72 = Math.ffloor((0.3 + Math.random() * 0.3) * this.cd.baseFps * 1000.0) / 1000.0;
+                    var var13: CdInst;
                     var13 = cd2._getCdObject(348127232);
                     if (var13 != null && var72 < var13.frames && false) {
                     } else {
@@ -645,6 +608,7 @@ class Crow extends Critter {
                             if (var72 <= 0.0) {
                                 (null : () -> Dynamic)();
                             } else {
+                                var var91: CdInst;
                                 var91 = cd2._getCdObject(348127232);
                                 if (var91 == null) {
                                     throw 'cannot bind onComplete(${348127232}): cooldown ${348127232} isn\'t running';
@@ -653,15 +617,21 @@ class Crow extends Critter {
                             }
                         }
                     }
+                    var cd3: Cooldown;
                     cd3 = this.cd;
+                    var cd4: Cooldown;
                     cd4 = this.cd;
+                    var var106: CdInst;
                     var106 = this.cd._getCdObject(348127232);
+                    var var107: Float;
                     if (var106 == null) {
                         var107 = 0.0;
                     } else {
                         var107 = var106.frames;
                     }
+                    var var123: Float;
                     var123 = Math.ffloor((var107 / this.cd.baseFps + (0.5 + Math.random() * 2.0)) * cd4.baseFps * 1000.0) / 1000.0;
+                    var var126: CdInst;
                     var126 = cd3._getCdObject(360710144);
                     if (var126 != null && var123 < var126.frames && false) {
                     } else {
@@ -684,6 +654,7 @@ class Crow extends Critter {
                             if (var123 <= 0.0) {
                                 (null : () -> Dynamic)();
                             } else {
+                                var var146: CdInst;
                                 var146 = cd3._getCdObject(360710144);
                                 if (var146 == null) {
                                     throw 'cannot bind onComplete(${360710144}): cooldown ${360710144} isn\'t running';
@@ -694,8 +665,11 @@ class Crow extends Critter {
                     }
                 }
                 if (!this.cd.fastCheck.exists(348127232) && !this.cd.fastCheck.exists(364904448)) {
+                    var cd5: Cooldown;
                     cd5 = this.cd;
+                    var var184: Float;
                     var184 = Math.ffloor((0.15 + Math.random() * 0.25) * this.cd.baseFps * 1000.0) / 1000.0;
+                    var var187: CdInst;
                     var187 = cd5._getCdObject(343932928);
                     if (var187 != null && var184 < var187.frames && false) {
                     } else {
@@ -718,6 +692,7 @@ class Crow extends Critter {
                             if (var184 <= 0.0) {
                                 (null : () -> Dynamic)();
                             } else {
+                                var var208: CdInst;
                                 var208 = cd5._getCdObject(343932928);
                                 if (var208 == null) {
                                     throw 'cannot bind onComplete(${343932928}): cooldown ${343932928} isn\'t running';
@@ -727,8 +702,11 @@ class Crow extends Critter {
                         }
                     }
                     if (Std.random(100) < 15) {
+                        var cd6: Cooldown;
                         cd6 = this.cd;
+                        var var240: Float;
                         var240 = Math.ffloor((3.0 + Math.random() * 3.0) * this.cd.baseFps * 1000.0) / 1000.0;
+                        var var243: CdInst;
                         var243 = cd6._getCdObject(364904448);
                         if (var243 != null && var240 < var243.frames && false) {
                         } else {
@@ -751,6 +729,7 @@ class Crow extends Critter {
                                 if (var240 <= 0.0) {
                                     (null : () -> Dynamic)();
                                 } else {
+                                    var var264: CdInst;
                                     var264 = cd6._getCdObject(364904448);
                                     if (var264 == null) {
                                         throw 'cannot bind onComplete(${364904448}): cooldown ${364904448} isn\'t running';
@@ -760,15 +739,21 @@ class Crow extends Critter {
                             }
                         }
                     } else {
+                        var cd7: Cooldown;
                         cd7 = this.cd;
+                        var cd8: Cooldown;
                         cd8 = this.cd;
+                        var var284: CdInst;
                         var284 = this.cd._getCdObject(343932928);
+                        var var285: Float;
                         if (var284 == null) {
                             var285 = 0.0;
                         } else {
                             var285 = var284.frames;
                         }
+                        var var302: Float;
                         var302 = Math.ffloor((var285 / this.cd.baseFps + (0.2 + Math.random() * 1.8)) * cd8.baseFps * 1000.0) / 1000.0;
+                        var var305: CdInst;
                         var305 = cd7._getCdObject(364904448);
                         if (var305 != null && var302 < var305.frames && false) {
                         } else {
@@ -791,6 +776,7 @@ class Crow extends Critter {
                                 if (var302 <= 0.0) {
                                     (null : () -> Dynamic)();
                                 } else {
+                                    var var326: CdInst;
                                     var326 = cd7._getCdObject(364904448);
                                     if (var326 == null) {
                                         throw 'cannot bind onComplete(${364904448}): cooldown ${364904448} isn\'t running';
@@ -802,9 +788,13 @@ class Crow extends Critter {
                     }
                 }
             }
+            var var690: Bool;
             if (this.yr == 1.0) {
+                var levelMap3: LevelMap;
                 levelMap3 = this.level.map;
+                var cx5: Int;
                 cx5 = this.cx;
+                var var673: Int;
                 var673 = this.cy + 1;
                 var690 = cx5 < 0 || cx5 >= levelMap3.wid || var673 < 0 || var673 >= levelMap3.hei || levelMap3.collisions[cx5 + var673 * levelMap3.wid] & 1 != 0;
             } else {
@@ -816,8 +806,11 @@ class Crow extends Critter {
                 this.dy += 0.04;
             }
             if (!this.cd.fastCheck.exists(339738624)) {
+                var cd13: Cooldown;
                 cd13 = this.cd;
+                var var714: Float;
                 var714 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
+                var var717: CdInst;
                 var717 = cd13._getCdObject(339738624);
                 if (var717 != null && var714 < var717.frames && false) {
                 } else {
@@ -840,6 +833,7 @@ class Crow extends Critter {
                         if (var714 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
+                            var var738: CdInst;
                             var738 = cd13._getCdObject(339738624);
                             if (var738 == null) {
                                 throw 'cannot bind onComplete(${339738624}): cooldown ${339738624} isn\'t running';
@@ -849,11 +843,16 @@ class Crow extends Critter {
                     }
                 }
                 for (e in this.level.teamHero.members) {
+                    var var763: Float;
                     var763 = this.cx + this.xr;
+                    var var771: Float;
                     var771 = this.cy + this.yr - this.radius / 24.0;
+                    var var775: Float;
                     var775 = e.cx + e.xr;
+                    var var783: Float;
                     var783 = e.cy + e.yr - 0.5 * e.hei / 24.0;
                     if (this.fleeDist2 >= (var763 - var775) * (var763 - var775) + (var771 - var783) * (var771 - var783) && e.canBeDetected()) {
+                        var var808: Int;
                         if (Std.random(100) < 70) {
                             var808 = -((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? 1 : -1);
                         } else {
@@ -865,6 +864,7 @@ class Crow extends Critter {
                 }
             }
             if (this.sndSpace != null) {
+                var sndSpacePosition: h3d.Vector;
                 sndSpacePosition = this.sndSpace.position;
                 sndSpacePosition.x = (this.cx + this.xr) * 24.0 / 24.0;
                 sndSpacePosition.y = ((this.cy + this.yr) * 24.0 - this.radius) / 24.0;

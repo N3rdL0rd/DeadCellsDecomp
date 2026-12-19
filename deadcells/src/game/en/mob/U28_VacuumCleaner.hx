@@ -72,7 +72,6 @@ class U28_VacuumCleaner extends en.Mob {
     }
 
     public override function initGfx(): Void {
-        var var159: Null<Float>;
         if (this.spr == null) {
             super.initGfx();
         }
@@ -272,6 +271,7 @@ class U28_VacuumCleaner extends en.Mob {
     });
         var var152: Bool = this.state == en.mob.VacuumState.Medium || this.state == en.mob.VacuumState.OofSize;
         var anim: AnimManager = this.spr.get_anim();
+        var var159: Null<Float>;
         if (var152) {
             var159 = cast 1;
         } else {
@@ -1272,53 +1272,51 @@ class U28_VacuumCleaner extends en.Mob {
     }
 
     public function addSpikes(tcx: Int, tcy: Int, width: Float = 1.0): Void {
-        var spawnPosX: Float;
-        var spawnPosY: Int;
-        var var20: LevelMap;
-        var var58: Int;
-        var var22: Bool;
-        var fxGoldGorger2: SpriteLib;
-        var var37: ((Int) -> Int);
-        var var24: Int;
-        var var38: Null<Int>;
-        var e: HSprite;
-        var ePivot: SpritePivot;
-        var ePivot2: SpritePivot;
-        var s: Float;
         var n: Int = Std.int((5 + Std.random(2)) * width);
         var radius: Float = 24.0 * width;
         var spawnRangeRadius: Float = radius / 2.0;
         var spawnRange: Float = radius / n;
         for (i in 0...n) {
+            var spawnPosX: Float;
             spawnPosX = tcx * 24 + (-spawnRangeRadius + spawnRange * i);
+            var spawnPosY: Int;
             spawnPosY = tcy * 24;
+            var var20: LevelMap;
             if (this._level == null) {
                 var20 = null;
             } else {
                 var20 = this._level.map;
             }
+            var var58: Int;
             var58 = Std.int(spawnPosX / 24.0);
+            var var22: Bool;
             if (var58 >= 0 && var58 < var20.wid && tcy >= 0 && tcy < var20.hei) {
                 var22 = var20.collisions[var58 + tcy * var20.wid] & 1 != 0;
             } else {
                 var22 = true;
             }
             if (var22 && this.fxGoldGorger != null) {
+                var fxGoldGorger2: SpriteLib;
                 fxGoldGorger2 = this.fxGoldGorger;
                 if (0 < 0 || !fxGoldGorger2.groups.exists("goldGorgerOrgue") || (fxGoldGorger2.groups.get("goldGorgerOrgue") : LibGroup).frames.length <= 0) {
                     throw "Unknown group " + "goldGorgerOrgue";
                 }
+                var var37: ((Int) -> Int);
                 var37 = (null == null ? Std.random : null);
+                var var24: Int;
                 var24 = (fxGoldGorger2.groups.get("goldGorgerOrgue") : LibGroup).frames.length;
                 var24 = var37(var24);
+                var var38: Null<Int>;
                 var38 = var24;
                 if (var38 == null) {
                     var38 = 0;
                 }
+                var e: HSprite;
                 e = new HSprite(fxGoldGorger2, "goldGorgerOrgue", var38, null);
                 if (null != null) {
                     null.addChild(e);
                 }
+                var ePivot: SpritePivot;
                 ePivot = e.pivot;
                 ePivot.centerFactorX = 0.0;
                 ePivot.centerFactorY = 0.0;
@@ -1327,6 +1325,7 @@ class U28_VacuumCleaner extends en.Mob {
                 if (null != null) {
                     e.smooth = null;
                 }
+                var ePivot2: SpritePivot;
                 ePivot2 = e.pivot;
                 ePivot2.centerFactorX = 0.5;
                 ePivot2.centerFactorY = 0.95;
@@ -1337,6 +1336,7 @@ class U28_VacuumCleaner extends en.Mob {
                 e.x = spawnPosX;
                 e.posChanged = true;
                 e.y = spawnPosY;
+                var s: Float;
                 s = 0.9 + Math.random() * 0.4999999999999999;
                 e.posChanged = true;
                 e.scaleX = s;
@@ -1402,9 +1402,9 @@ class U28_VacuumCleaner extends en.Mob {
     }
 
     public function endEvolve(): Void {
-        var sprE: HSprite;
         if (this.spriteClones != null) {
             for (spr in this.spriteClones) {
+                var sprE: HSprite;
                 sprE = spr.e;
                 if (sprE != null && sprE.parent != null) {
                     sprE.parent.removeChild(sprE);
@@ -1587,90 +1587,6 @@ class U28_VacuumCleaner extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var cx3: Float;
-        var var21: Float;
-        var aTargetCx2: Float;
-        var aTargetCy2: Float;
-        var var26: Bool;
-        var var35: Bool;
-        var cx4: Float;
-        var aTargetCx3: Float;
-        var aTargetCy3: Float;
-        var oldSkill: OldSkill;
-        var var168: Bool;
-        var oldSkill2: OldSkill;
-        var var178: Bool;
-        var cx5: Float;
-        var aTargetCx4: Float;
-        var aTargetCy4: Float;
-        var var43: Bool;
-        var aTarget2: Entity;
-        var var44: LevelMap;
-        var var202: LevelMap;
-        var cx6: Int;
-        var var205: Int;
-        var yr2: Float;
-        var var48: LevelMap;
-        var var54: Bool;
-        var var232: LevelMap;
-        var var234: Int;
-        var var235: Int;
-        var infRadius: Float;
-        var pts: Array<h2d.col.IPoint>;
-        var var263: LevelMap;
-        var x2: Int;
-        var y2: Int;
-        var var285: LevelMap;
-        var x3: Int;
-        var var290: Int;
-        var var63: Bool;
-        var var307: LevelMap;
-        var var314: Int;
-        var var65: Bool;
-        var var66: SpotFlags;
-        var var321: Int;
-        var var326: Bool;
-        var var329: LevelMap;
-        var var56: LevelMap;
-        var var355: Bool;
-        var var356: Bool;
-        var h: tool.DecisionHelper;
-        var hElementsCount: Int;
-        var var369: tool.DecisionHelper.DecisionElement;
-        var score2: Float;
-        var item2: h2d.col.IPoint;
-        var aTarget3: Entity;
-        var var383: Float;
-        var var390: Float;
-        var var394: Float;
-        var var397: Float;
-        var var406: Float;
-        var hElementsCount2: Int;
-        var item3: h2d.col.IPoint;
-        var var432: Float;
-        var var435: tool.DecisionHelper.DecisionElement;
-        var hElementsCount3: Int;
-        var var458: tool.DecisionHelper.DecisionElement;
-        var score3: Float;
-        var item4: h2d.col.IPoint;
-        var pf: Platform;
-        var x4: Int;
-        var hElementsCount4: Int;
-        var var493: tool.DecisionHelper.DecisionElement;
-        var score4: Float;
-        var item5: h2d.col.IPoint;
-        var pf2: Platform;
-        var x5: Int;
-        var y3: Int;
-        var var518: Bool;
-        var best: h2d.col.IPoint;
-        var pf3: Platform;
-        var bestX: Int;
-        var cx7: Float;
-        var cy3: Float;
-        var aTargetCx5: Float;
-        var aTargetCy5: Float;
-        var var557: Bool;
         super.behaviourAi();
         if (super.get_pf() == null || this.cd.fastCheck.exists(471859200)) {
             return;
@@ -1691,11 +1607,16 @@ class U28_VacuumCleaner extends en.Mob {
                 super.setAttackTarget(null);
                 return;
             }
+            var var21: Float;
+            var var26: Bool;
             if (this.state != en.mob.VacuumState.Medium && this.state != en.mob.VacuumState.OofSize || !this.nextIsTeleport) {
                 if (this.state == en.mob.VacuumState.OofSize) {
+                    var cx3: Float;
                     cx3 = this.cx;
                     var21 = this.cy;
+                    var aTargetCx2: Float;
                     aTargetCx2 = this.aTarget.cx;
+                    var aTargetCy2: Float;
                     aTargetCy2 = this.aTarget.cy;
                     var26 = Math.sqrt((cx3 - aTargetCx2) * (cx3 - aTargetCx2) + (var21 - aTargetCy2) * (var21 - aTargetCy2)) > this.groundSpikeRange * 1.1;
                 } else {
@@ -1704,14 +1625,18 @@ class U28_VacuumCleaner extends en.Mob {
             } else {
                 var26 = true;
             }
+            var var35: Bool;
             if (!var26) {
                 if (this.state != en.mob.VacuumState.Medium && (this.state != en.mob.VacuumState.Small || !this._level.game.user.br_hasAggressiveMobs())) {
                     var35 = false;
                 } else {
                     if (this.aTarget.get_pf() == super.get_pf()) {
+                        var cx4: Float;
                         cx4 = this.cx;
                         var21 = this.cy;
+                        var aTargetCx3: Float;
                         aTargetCx3 = this.aTarget.cx;
+                        var aTargetCy3: Float;
                         aTargetCy3 = this.aTarget.cy;
                         var35 = Math.sqrt((cx4 - aTargetCx3) * (cx4 - aTargetCx3) + (var21 - aTargetCy3) * (var21 - aTargetCy3)) > this.groundSpikeRange / 2.0;
                     } else {
@@ -1721,7 +1646,9 @@ class U28_VacuumCleaner extends en.Mob {
             } else {
                 var35 = true;
             }
+            var var168: Bool;
             if (var35 && super.canTeleportNow()) {
+                var oldSkill: OldSkill;
                 oldSkill = super.getOldSkill("teleport");
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "teleport";
@@ -1730,7 +1657,9 @@ class U28_VacuumCleaner extends en.Mob {
             } else {
                 var168 = false;
             }
+            var var178: Bool;
             if (var168) {
+                var oldSkill2: OldSkill;
                 oldSkill2 = super.getOldSkill("teleport");
                 if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "teleport";
@@ -1739,33 +1668,48 @@ class U28_VacuumCleaner extends en.Mob {
             } else {
                 var178 = false;
             }
+            var var43: Bool;
             if (var178) {
+                var cx5: Float;
                 cx5 = this.cx;
                 var21 = this.cy;
+                var aTargetCx4: Float;
                 aTargetCx4 = this.aTarget.cx;
+                var aTargetCy4: Float;
                 aTargetCy4 = this.aTarget.cy;
                 var43 = Math.sqrt((cx5 - aTargetCx4) * (cx5 - aTargetCx4) + (var21 - aTargetCy4) * (var21 - aTargetCy4)) < inf.radius;
             } else {
                 var43 = false;
             }
+            var var54: Bool;
             if (var43) {
+                var aTarget2: Entity;
                 aTarget2 = this.aTarget;
                 if (aTarget2._level != null) {
+                    var var44: LevelMap;
                     if (aTarget2._level == null) {
                         var44 = null;
                     } else {
                         var44 = aTarget2._level.map;
                     }
                     if (var44 != null) {
+                        var var202: LevelMap;
                         if (aTarget2._level == null) {
                             var202 = null;
                         } else {
                             var202 = aTarget2._level.map;
                         }
+                        var cx6: Int;
                         cx6 = aTarget2.cx;
+                        var var205: Int;
                         var205 = aTarget2.cy + 1;
+                        var var232: LevelMap;
+                        var var234: Int;
+                        var var235: Int;
                         if (cx6 < 0 || cx6 >= var202.wid || var205 < 0 || var205 >= var202.hei || var202.collisions[cx6 + var205 * var202.wid] & 1 != 0) {
+                            var yr2: Float;
                             yr2 = aTarget2.yr;
+                            var var48: LevelMap;
                             if (aTarget2._level == null) {
                                 var48 = null;
                             } else {
@@ -1812,40 +1756,55 @@ class U28_VacuumCleaner extends en.Mob {
                 var54 = false;
             }
             if (var54 && this.aTarget.get_pf() != null) {
+                var infRadius: Float;
                 infRadius = inf.radius;
+                var pts: Array<h2d.col.IPoint>;
                 pts = ([] : Array<h2d.col.IPoint>);
                 for (var62 in Bresenham.getDisc(this.cx, this.cy, Std.int(infRadius))) {
+                    var var263: LevelMap;
                     if (this._level == null) {
                         var263 = null;
                     } else {
                         var263 = this._level.map;
                     }
+                    var x2: Int;
                     x2 = var62.x;
+                    var y2: Int;
                     y2 = var62.y;
+                    var var63: Bool;
                     if (!(x2 < 0 || x2 >= var263.wid || y2 < 0 || y2 >= var263.hei || var263.collisions[x2 + y2 * var263.wid] & 1 != 0)) {
+                        var var285: LevelMap;
                         if (this._level == null) {
                             var285 = null;
                         } else {
                             var285 = this._level.map;
                         }
+                        var x3: Int;
                         x3 = var62.x;
+                        var var290: Int;
                         var290 = var62.y + 1;
                         var63 = x3 < 0 || x3 >= var285.wid || var290 < 0 || var290 >= var285.hei || var285.collisions[x3 + var290 * var285.wid] & 1 != 0;
                     } else {
                         var63 = false;
                     }
+                    var var326: Bool;
                     if (var63) {
+                        var var307: LevelMap;
                         if (this._level == null) {
                             var307 = null;
                         } else {
                             var307 = this._level.map;
                         }
+                        var var314: Int;
                         var314 = var62.x + var62.y * var307.wid;
+                        var var65: Bool;
                         if (var314 >= var307.fastSpots.length) {
                             var65 = false;
                         } else {
+                            var var66: SpotFlags;
                             var66 = var307.fastSpots[var314];
                             if (var66 != null) {
+                                var var321: Int;
                                 if (31 < 17) {
                                     var321 = var66.high;
                                 } else {
@@ -1860,13 +1819,17 @@ class U28_VacuumCleaner extends en.Mob {
                     } else {
                         var326 = false;
                     }
+                    var var356: Bool;
                     if (var326) {
+                        var var329: LevelMap;
                         if (this._level == null) {
                             var329 = null;
                         } else {
                             var329 = this._level.map;
                         }
+                        var var355: Bool;
                         if (var329.platformGrid[var62.x + var62.y * var329.wid] != null) {
+                            var var56: LevelMap;
                             if (this._level == null) {
                                 var56 = null;
                             } else {
@@ -1884,51 +1847,80 @@ class U28_VacuumCleaner extends en.Mob {
                         pts.push(var62);
                     }
                 }
+                var h: tool.DecisionHelper;
                 h = new tool.DecisionHelper((cast pts : Array<Dynamic>));
+                var hElementsCount: Int;
                 hElementsCount = h.elementsCount;
                 for (var361 in 0...hElementsCount) {
                     if (!h.all[var361].out) {
+                        var var369: tool.DecisionHelper.DecisionElement;
                         var369 = h.all[var361];
+                        var score2: Float;
                         score2 = var369.score;
+                        var item2: h2d.col.IPoint;
                         item2 = h.all[var361].item;
+                        var aTarget3: Entity;
                         aTarget3 = this.aTarget;
+                        var var383: Float;
                         var383 = aTarget3.cx + aTarget3.xr;
+                        var var390: Float;
                         var390 = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei;
+                        var var394: Float;
                         var394 = item2.x + 0.5;
+                        var var397: Float;
                         var397 = item2.y + 0.5;
+                        var var406: Float;
                         var406 = 1.0 - Math.sqrt((var383 - var394) * (var383 - var394) + (var390 - var397) * (var390 - var397)) / 10.0;
                         var369.score = score2 + 10.0 * (var406 < 0.0 ? 0.0 : var406);
                     }
                 }
+                var hElementsCount2: Int;
                 hElementsCount2 = h.elementsCount;
                 for (var414 in 0...hElementsCount2) {
                     if (!h.all[var414].out) {
+                        var item3: h2d.col.IPoint;
                         item3 = h.all[var414].item;
+                        var var432: Float;
                         var432 = item3.x - this.aTarget.cx;
+                        var var435: tool.DecisionHelper.DecisionElement;
                         var435 = h.all[var414];
                         var435.score += ((var432 < 0.0 ? -var432 : var432) == 1.0 && item3.y == this.aTarget.cy ? 8.0 : 0.0);
                     }
                 }
+                var hElementsCount3: Int;
                 hElementsCount3 = h.elementsCount;
                 for (var449 in 0...hElementsCount3) {
                     if (!h.all[var449].out) {
+                        var var458: tool.DecisionHelper.DecisionElement;
                         var458 = h.all[var449];
+                        var score3: Float;
                         score3 = var458.score;
+                        var item4: h2d.col.IPoint;
                         item4 = h.all[var449].item;
+                        var pf: Platform;
                         pf = super.get_pf();
+                        var x4: Int;
                         x4 = item4.x;
                         var458.score = score3 + (x4 >= pf.left && pf.left + pf.wid - 1 >= x4 && item4.y >= pf.walkY && pf.collY >= item4.y ? 0.0 : 5.0);
                     }
                 }
+                var hElementsCount4: Int;
                 hElementsCount4 = h.elementsCount;
                 for (var484 in 0...hElementsCount4) {
                     if (!h.all[var484].out) {
+                        var var493: tool.DecisionHelper.DecisionElement;
                         var493 = h.all[var484];
+                        var score4: Float;
                         score4 = var493.score;
+                        var item5: h2d.col.IPoint;
                         item5 = h.all[var484].item;
+                        var var518: Bool;
                         if (this.aTarget.get_pf() != null) {
+                            var pf2: Platform;
                             pf2 = this.aTarget.get_pf();
+                            var x5: Int;
                             x5 = item5.x;
+                            var y3: Int;
                             y3 = item5.y;
                             var518 = x5 >= pf2.left && pf2.left + pf2.wid - 1 >= x5 && y3 >= pf2.walkY && pf2.collY >= y3;
                         } else {
@@ -1937,14 +1929,22 @@ class U28_VacuumCleaner extends en.Mob {
                         var493.score = score4 + (var518 ? 20.0 : 0.0);
                     }
                 }
+                var best: h2d.col.IPoint;
                 best = h.getBest();
                 if (best != null) {
+                    var pf3: Platform;
                     pf3 = super.get_pf();
+                    var bestX: Int;
                     bestX = best.x;
+                    var var557: Bool;
                     if (bestX >= pf3.left && pf3.left + pf3.wid - 1 >= bestX && best.y >= pf3.walkY && pf3.collY >= best.y && super.sightCheckCase(best.x, best.y, false, null)) {
+                        var cx7: Float;
                         cx7 = this.cx;
+                        var cy3: Float;
                         cy3 = this.cy;
+                        var aTargetCx5: Float;
                         aTargetCx5 = this.aTarget.cx;
+                        var aTargetCy5: Float;
                         aTargetCy5 = this.aTarget.cy;
                         var557 = Math.sqrt((cx7 - aTargetCx5) * (cx7 - aTargetCx5) + (cy3 - aTargetCy5) * (cy3 - aTargetCy5)) < this.groundSpikeRange * 1.1;
                     } else {
@@ -1964,65 +1964,16 @@ class U28_VacuumCleaner extends en.Mob {
     }
 
     public function walkToTarget(): Void {
-        var var6: Int;
-        var var48: Float;
         var var9: Float;
-        var aTarget4: Entity;
-        var var53: Float;
         var var13: Float;
-        var var72: Float;
-        var aTarget2: Entity;
-        var move2: tool.AutoMove;
-        var aTargetCx: Int;
-        var var79: Int;
-        var pf2: Platform;
-        var pf3: Platform;
-        var lMap2: LevelMap;
-        var var98: Int;
-        var walkY2: Int;
-        var lMap3: LevelMap;
-        var var115: Int;
-        var var118: Int;
-        var var133: Bool;
-        var var136: Int;
-        var left2: Int;
-        var var142: LevelMap;
-        var var145: LevelMap;
-        var cx2: Int;
-        var var150: Int;
-        var yr2: Float;
-        var var31: LevelMap;
-        var var36: Bool;
-        var var179: LevelMap;
-        var var181: Int;
-        var var182: Int;
-        var pf4: Platform;
-        var lMap4: LevelMap;
-        var var208: Int;
-        var walkY3: Int;
-        var lMap5: LevelMap;
-        var var234: Int;
-        var var237: Int;
-        var var254: Bool;
-        var var257: Int;
-        var pf: Platform;
-        var var42: Bool;
-        var var267: LevelMap;
-        var var270: LevelMap;
-        var cx3: Int;
-        var var275: Int;
-        var yr3: Float;
-        var var38: LevelMap;
-        var var43: Bool;
-        var var308: LevelMap;
-        var var310: Int;
-        var var311: Int;
         if (super.get_pf() == this.aTarget.get_pf()) {
             var aTarget3: Entity = this.aTarget;
             var dir2: Int = this.dir;
+            var var6: Int;
             if (aTarget3 == null) {
                 var6 = this.dir;
             } else {
+                var var48: Float;
                 var48 = this.cx + this.xr;
                 var9 = (aTarget3.cx + aTarget3.xr) * 24.0;
                 var6 = (var9 < var48 * 24.0 ? -1 : 1);
@@ -2030,7 +1981,9 @@ class U28_VacuumCleaner extends en.Mob {
             if (dir2 != var6) {
                 super.lookAtDelayed(this.aTarget);
             } else {
+                var aTarget4: Entity;
                 aTarget4 = this.aTarget;
+                var var53: Float;
                 if (aTarget4 == null) {
                     var53 = 99999.0;
                 } else {
@@ -2038,20 +1991,26 @@ class U28_VacuumCleaner extends en.Mob {
                         var9 = 99999.0;
                     } else {
                         var13 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                        var var72: Float;
                         var72 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
                         var9 = var13 * var13 + var72 * var72;
                     }
                     var53 = Math.sqrt(var9);
                 }
                 if (var53 > 2.0) {
+                    var aTarget2: Entity;
                     aTarget2 = this.aTarget;
+                    var move2: tool.AutoMove;
                     move2 = this.move;
+                    var aTargetCx: Int;
                     aTargetCx = this.aTarget.cx;
+                    var var79: Int;
                     if (aTarget2 == null) {
                         var79 = this.dir;
                     } else {
                         var79 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                     }
+                    var pf2: Platform;
                     pf2 = super.get_pf();
                     move2.goto(aTargetCx - var79 * 2, pf2.walkY);
                 } else {
@@ -2060,38 +2019,58 @@ class U28_VacuumCleaner extends en.Mob {
             }
         } else {
             if (this.state == en.mob.VacuumState.Medium || this.state == en.mob.VacuumState.OofSize) {
+                var pf3: Platform;
                 pf3 = super.get_pf();
+                var lMap2: LevelMap;
                 lMap2 = pf3.lMap;
+                var var98: Int;
                 var98 = pf3.left - 1;
+                var walkY2: Int;
                 walkY2 = pf3.walkY;
+                var var133: Bool;
                 if (!(var98 < 0 || var98 >= lMap2.wid || walkY2 < 0 || walkY2 >= lMap2.hei || lMap2.collisions[var98 + walkY2 * lMap2.wid] & 1 != 0)) {
+                    var lMap3: LevelMap;
                     lMap3 = pf3.lMap;
+                    var var115: Int;
                     var115 = pf3.left - 1;
+                    var var118: Int;
                     var118 = pf3.walkY + 1;
                     var133 = !(var115 < 0 || var115 >= lMap3.wid || var118 < 0 || var118 >= lMap3.hei || lMap3.collisions[var115 + var118 * lMap3.wid] & 1 != 0);
                 } else {
                     var133 = false;
                 }
+                var var36: Bool;
                 if (var133) {
+                    var var136: Int;
                     var136 = this.cx - 6;
+                    var left2: Int;
                     left2 = super.get_pf().left;
                     if (left2 + this.pfEndMinDist >= var136) {
                         if (this._level != null) {
+                            var var142: LevelMap;
                             if (this._level == null) {
                                 var142 = null;
                             } else {
                                 var142 = this._level.map;
                             }
                             if (var142 != null) {
+                                var var145: LevelMap;
                                 if (this._level == null) {
                                     var145 = null;
                                 } else {
                                     var145 = this._level.map;
                                 }
+                                var cx2: Int;
                                 cx2 = this.cx;
+                                var var150: Int;
                                 var150 = this.cy + 1;
+                                var var179: LevelMap;
+                                var var181: Int;
+                                var var182: Int;
                                 if (cx2 < 0 || cx2 >= var145.wid || var150 < 0 || var150 >= var145.hei || var145.collisions[cx2 + var150 * var145.wid] & 1 != 0) {
+                                    var yr2: Float;
                                     yr2 = this.yr;
+                                    var var31: LevelMap;
                                     if (this._level == null) {
                                         var31 = null;
                                     } else {
@@ -2143,42 +2122,63 @@ class U28_VacuumCleaner extends en.Mob {
                 if (var36 && super.setDirDelayed(-1)) {
                     this.move.stop();
                 } else {
+                    var pf4: Platform;
                     pf4 = super.get_pf();
+                    var lMap4: LevelMap;
                     lMap4 = pf4.lMap;
+                    var var208: Int;
                     var208 = pf4.left + pf4.wid - 1 + 1;
+                    var walkY3: Int;
                     walkY3 = pf4.walkY;
+                    var var254: Bool;
                     if (!(var208 < 0 || var208 >= lMap4.wid || walkY3 < 0 || walkY3 >= lMap4.hei || lMap4.collisions[var208 + walkY3 * lMap4.wid] & 1 != 0)) {
+                        var lMap5: LevelMap;
                         lMap5 = pf4.lMap;
+                        var var234: Int;
                         var234 = pf4.left + pf4.wid - 1 + 1;
+                        var var237: Int;
                         var237 = pf4.walkY + 1;
                         var254 = !(var234 < 0 || var234 >= lMap5.wid || var237 < 0 || var237 >= lMap5.hei || lMap5.collisions[var234 + var237 * lMap5.wid] & 1 != 0);
                     } else {
                         var254 = false;
                     }
+                    var var42: Bool;
                     if (var254) {
+                        var var257: Int;
                         var257 = this.cx + 6;
+                        var pf: Platform;
                         pf = super.get_pf();
                         var42 = var257 >= pf.left + pf.wid - 1 - this.pfEndMinDist;
                     } else {
                         var42 = false;
                     }
+                    var var43: Bool;
                     if (var42) {
                         if (this._level != null) {
+                            var var267: LevelMap;
                             if (this._level == null) {
                                 var267 = null;
                             } else {
                                 var267 = this._level.map;
                             }
                             if (var267 != null) {
+                                var var270: LevelMap;
                                 if (this._level == null) {
                                     var270 = null;
                                 } else {
                                     var270 = this._level.map;
                                 }
+                                var cx3: Int;
                                 cx3 = this.cx;
+                                var var275: Int;
                                 var275 = this.cy + 1;
+                                var var308: LevelMap;
+                                var var310: Int;
+                                var var311: Int;
                                 if (cx3 < 0 || cx3 >= var270.wid || var275 < 0 || var275 >= var270.hei || var270.collisions[cx3 + var275 * var270.wid] & 1 != 0) {
+                                    var yr3: Float;
                                     yr3 = this.yr;
+                                    var var38: LevelMap;
                                     if (this._level == null) {
                                         var38 = null;
                                     } else {
@@ -2235,9 +2235,9 @@ class U28_VacuumCleaner extends en.Mob {
     }
 
     public override function dispose(): Void {
-        var eE: HSprite;
         super.dispose();
         for (e in this.spikes) {
+            var eE: HSprite;
             eE = e.e;
             if (eE != null && eE.parent != null) {
                 eE.parent.removeChild(eE);
@@ -2251,25 +2251,6 @@ class U28_VacuumCleaner extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var eE: HSprite;
-        var scaleX2: Float;
-        var var39: Float;
-        var eE2: HSprite;
-        var scaleY2: Float;
-        var var49: Float;
-        var eE3: HSprite;
-        var scaleX3: Float;
-        var var63: Float;
-        var eE4: HSprite;
-        var scaleY3: Float;
-        var var75: Float;
-        var eE5: HSprite;
-        var scaleX4: Float;
-        var var87: Float;
-        var eE6: HSprite;
-        var scaleY4: Float;
-        var var97: Float;
-        var eE7: HSprite;
         super.postUpdate();
         if (this.state == en.mob.VacuumState.Small) {
             var spr2: HSprite = this.spr;
@@ -2280,40 +2261,59 @@ class U28_VacuumCleaner extends en.Mob {
             e.e.set_visible(e.t >= 0.0);
             e.t += 0.01 * super.get_tmod();
             if (e.t < 0.4) {
+                var eE: HSprite;
                 eE = e.e;
                 eE.posChanged = true;
+                var scaleX2: Float;
                 scaleX2 = eE.scaleX;
+                var var39: Float;
                 var39 = (e.s - e.e.scaleX) * 0.15;
                 eE.scaleX = scaleX2 + var39;
+                var eE2: HSprite;
                 eE2 = e.e;
                 eE2.posChanged = true;
+                var scaleY2: Float;
                 scaleY2 = eE2.scaleY;
+                var var49: Float;
                 var49 = (e.s - e.e.scaleY) * 0.15;
                 eE2.scaleY = scaleY2 + var49;
             } else {
                 if (e.t >= 0.7 && e.t < 1.0) {
+                    var eE3: HSprite;
                     eE3 = e.e;
                     eE3.posChanged = true;
+                    var scaleX3: Float;
                     scaleX3 = eE3.scaleX;
+                    var var63: Float;
                     var63 = e.s * 1.5 - e.e.scaleX;
                     eE3.scaleX = scaleX3 + var63 * 0.1;
+                    var eE4: HSprite;
                     eE4 = e.e;
                     eE4.posChanged = true;
+                    var scaleY3: Float;
                     scaleY3 = eE4.scaleY;
+                    var var75: Float;
                     var75 = e.s * 1.5 - e.e.scaleY;
                     eE4.scaleY = scaleY3 + var75 * 0.1;
                 } else {
+                    var eE5: HSprite;
                     eE5 = e.e;
                     eE5.posChanged = true;
+                    var scaleX4: Float;
                     scaleX4 = eE5.scaleX;
+                    var var87: Float;
                     var87 = (0.0 - e.e.scaleX) * 0.25;
                     eE5.scaleX = scaleX4 + var87;
+                    var eE6: HSprite;
                     eE6 = e.e;
                     eE6.posChanged = true;
+                    var scaleY4: Float;
                     scaleY4 = eE6.scaleY;
+                    var var97: Float;
                     var97 = (0.0 - e.e.scaleY) * 0.25;
                     eE6.scaleY = scaleY4 + var97;
                     if (e.e.scaleY <= 0.05) {
+                        var eE7: HSprite;
                         eE7 = e.e;
                         if (eE7 != null && eE7.parent != null) {
                             eE7.parent.removeChild(eE7);

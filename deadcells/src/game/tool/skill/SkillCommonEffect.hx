@@ -62,11 +62,6 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
     }
 
     public function triggerCautiousBump(e: Entity): Void {
-        var var36: Float;
-        var var40: Float;
-        var var42: Int;
-        var pf: Platform;
-        var var49: Float;
         if (this.cautiousBumpX == 0.0 && this.cautiousBumpY == 0.0) {
             return;
         }
@@ -75,14 +70,19 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
         if (e.life > 0 && !e.destroyed) {
             var var27: Int = (var24 > 0.0 ? 1 : -1);
             var var34: Float = 0.5 + (e.dx + e.bdx + (var24 < 0.0 ? -var24 : var24)) * 5.0;
+            var var36: Float;
             if (!(e.get_pf() == null)) {
+                var var40: Float;
                 var40 = e.cx + e.xr;
+                var var42: Int;
                 if (var27 == -1) {
                     var42 = e.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = e.get_pf();
                     var42 = pf.left + pf.wid - 1 + 1;
                 }
+                var var49: Float;
                 var49 = var40 - var42;
                 var36 = (var49 < 0.0 ? -var49 : var49);
             } else {
@@ -102,9 +102,9 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
     }
 
     public function getEntitiesFromTarget(target: { var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }): Array<Entity> {
-        var entity: Entity;
         var entities: Array<Entity> = ([] : Array<Entity>);
         var targetId: String = target.id;
+        var entity: Entity;
         switch (targetId) {
             case "ClosestEnemy":
                 entities.push(this.getClosestOpponent());
@@ -139,12 +139,10 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
     }
 
     public function getClosestOpponent(): Entity {
-        var opponent: tool.Team.TeamIterator;
-        var opponent1: Entity;
-        var dist: Float;
         var closestOpponent: Entity = null;
         var closestDist: Float = 99999.0;
         var skillOwner: Entity = this.skill.owner;
+        var opponent: tool.Team.TeamIterator;
         if (skillOwner._team == null) {
             opponent = null;
         } else {
@@ -152,8 +150,10 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
             opponent = var20.opponentsIterator.reset(var20);
         }
         while (opponent.hasNext()) {
+            var opponent1: Entity;
             opponent1 = opponent.next();
             var skillOwner2: Entity = this.skill.owner;
+            var dist: Float;
             if (opponent1 == null) {
                 dist = 99999.0;
             } else {

@@ -39,10 +39,6 @@ class StatsPanel extends Process {
     public var selection: HSprite;
 
     public function new() {
-        var var345: Int;
-        var var107: (Void -> Float);
-        var var109: ((Float) -> Void);
-        var var357: Int;
         super(Main.ME);
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_MENU);
         pr.Game.ME.hud.hide(null);
@@ -644,6 +640,7 @@ class StatsPanel extends Process {
         this.onResize();
         var fb3: FlowBox = this.fb;
         var y2: Float = fb3.y;
+        var var345: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var345 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -654,6 +651,7 @@ class StatsPanel extends Process {
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
         var var106: (Void -> Dynamic) = () -> this.fb.y;
+        var var107: (Void -> Float);
         if (var106 == null) {
             var107 = null;
         } else {
@@ -664,8 +662,10 @@ class StatsPanel extends Process {
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
     };
+        var var109: ((Float) -> Void);
         var109 = var108;
         var fbY: Float = this.fb.y;
+        var var357: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var357 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -689,49 +689,42 @@ class StatsPanel extends Process {
     }
 
     public function showMetaUpgrade(): Void {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var item: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
-        var item3: h2d.Tile;
-        var langT: GetText;
-        var itemName: String;
-        var get2: String;
-        var langT2: GetText;
-        var itemGameplayDesc: String;
-        var get3: String;
-        var flow: h2d.Flow;
-        var bitmap: h2d.Bitmap;
-        var pixelScale: Float;
-        var flow2: h2d.Flow;
-        var var9: Int;
-        var var90: Float;
-        var tile2: h2d.Tile;
-        var tileWidth: Float;
-        var scaleX2: Float;
-        var makeText2: Text;
-        var makeText3: Text;
-        var var10: Int;
         var b: Bool = false;
+        var item: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
+        var var9: Int;
         for (meta in pr.Game.ME.user.itemMeta.getAllMetaKeys()) {
+            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
+            var byId2: haxe.ds.StringMap<Dynamic>;
             byId2 = dataItem.byId;
             item = dataItem.byId.get(meta);
+            var item3: h2d.Tile;
             item3 = Assets.getItem(meta);
+            var langT: GetText;
             langT = Lang.t;
+            var itemName: String;
             itemName = item.name;
+            var get2: String;
             get2 = langT.get(item.name, null);
+            var langT2: GetText;
             langT2 = Lang.t;
+            var itemGameplayDesc: String;
             itemGameplayDesc = item.gameplayDesc;
+            var get3: String;
             get3 = langT2.get(item.gameplayDesc, null);
+            var flow: h2d.Flow;
             flow = new h2d.Flow(this.fContent);
             flow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
             flow.set_verticalAlign(h2d.FlowAlign.Top);
+            var bitmap: h2d.Bitmap;
             bitmap = new h2d.Bitmap(item3, flow);
+            var pixelScale: Float;
             pixelScale = this.get_pixelScale();
             bitmap.posChanged = true;
             bitmap.scaleX = pixelScale;
             bitmap.posChanged = true;
             bitmap.scaleY = pixelScale;
+            var flow2: h2d.Flow;
             flow2 = new h2d.Flow(flow);
             var9 = Std.int(this.get_pixelScale() * 3.0);
             var9 = -var9;
@@ -741,14 +734,20 @@ class StatsPanel extends Process {
             var9 = cast(this.fContent.maxWidth, Int);
             var9 -= this.fContent.paddingLeft;
             var9 -= this.fContent.paddingRight;
+            var var90: Float;
             var90 = var9;
+            var tile2: h2d.Tile;
             tile2 = bitmap.tile;
+            var tileWidth: Float;
             tileWidth = bitmap.tile.width;
+            var scaleX2: Float;
             scaleX2 = bitmap.scaleX;
             var9 = Std.int(var90 - tileWidth * bitmap.scaleX - flow.horizontalSpacing);
+            var makeText2: Text;
             makeText2 = Assets.makeText(get2, null, true, flow2);
             makeText2.maxWidthWanted = var9;
             makeText2.onResize();
+            var makeText3: Text;
             makeText3 = Assets.makeText(get3, Text.COLORS.get("ST"), false, flow2);
             makeText3.maxWidthWanted = var9;
             makeText3.onResize();
@@ -913,6 +912,7 @@ class StatsPanel extends Process {
         line2.alpha = cast(v03, Float);
         line2.set_visible(b);
         b = false;
+        var var10: Int;
         if (pr.Game.ME.user.itemMeta.hasUnlockedItem("RandomCC")) {
             item = Data.item.byId.get("RandomCC");
             var item7: h2d.Tile = Assets.getItem(item.id);
@@ -1080,23 +1080,6 @@ class StatsPanel extends Process {
     }
 
     public function showWeapons(): Void {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var get2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
-        var fromItem2: tool.InventItem;
-        var flow3: h2d.Flow;
-        var skill: Skill;
-        var flow4: h2d.Flow;
-        var var213: Int;
-        var var216: Float;
-        var pixelScale2: (Void -> Float);
-        var var220: Int;
-        var horizontalSpacing2: Int;
-        var var57: Float;
-        var var223: Int;
-        var makeText4: Text;
-        var makeText5: Text;
-        var makeText6: Text;
         var var60: String = GetText.inlineL113(Lang.t, "Schémas d'armes rapportés au Collecteur", null);
         var userStatsWeaponBlueprintBring: Dynamic = pr.Game.ME.user.userStats.weaponBlueprintBring;
         var flow: h2d.Flow = new h2d.Flow(this.fContent);
@@ -1162,35 +1145,52 @@ class StatsPanel extends Process {
         }
         hSprite.alpha = cast(v04, Float);
         for (i in pr.Game.ME.user.itemMeta.getAllUnlockedWeapons()) {
+            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
+            var byId2: haxe.ds.StringMap<Dynamic>;
             byId2 = dataItem.byId;
+            var get2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
             get2 = dataItem.byId.get(i);
+            var fromItem2: tool.InventItem;
             fromItem2 = tool.InventItem.fromItem(i, null);
+            var flow3: h2d.Flow;
             flow3 = new h2d.Flow(this.fContent);
             flow3.set_paddingLeft(Std.int(this.get_pixelScale() * 2.0));
             flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
             flow3.set_verticalAlign(h2d.FlowAlign.Top);
+            var skill: Skill;
             skill = new Skill(null, flow3, false);
             skill.disableAmmo = true;
             skill.useItem(fromItem2);
+            var flow4: h2d.Flow;
             flow4 = new h2d.Flow(flow3);
             flow4.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
             flow4.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
             flow4.set_isVertical(true);
+            var var213: Int;
             var213 = (cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight;
+            var var216: Float;
             var216 = Skill.ICONBG_SIZE + (skill.mainBg == null ? 0 : 2);
+            var pixelScale2: (Void -> Float);
             pixelScale2 = skill.get_pixelScale;
+            var var220: Int;
             var220 = var213 - Std.int(skill.get_pixelScale() * var216);
+            var horizontalSpacing2: Int;
             horizontalSpacing2 = flow3.horizontalSpacing;
+            var var57: Float;
             var57 = var220 - flow3.horizontalSpacing;
+            var var223: Int;
             var223 = Std.int(var57);
+            var makeText4: Text;
             makeText4 = Assets.makeText(fromItem2.getOnlyName(), null, true, flow4);
             makeText4.maxWidthWanted = var223;
             makeText4.onResize();
+            var makeText5: Text;
             makeText5 = Assets.makeText(fromItem2.getGameplayDesc(null), null, false, flow4);
             makeText5.maxWidthWanted = var223;
             makeText5.onResize();
             if (get2.ambiantDesc != null) {
+                var makeText6: Text;
                 makeText6 = Assets.makeText(Lang.t.get(get2.ambiantDesc, null), Text.COLORS.get("ST"), false, flow4);
                 makeText6.maxWidthWanted = var223;
                 makeText6.onResize();
@@ -1199,23 +1199,6 @@ class StatsPanel extends Process {
     }
 
     public function showSkills(): Void {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var get2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
-        var fromItem2: tool.InventItem;
-        var flow3: h2d.Flow;
-        var skill: Skill;
-        var flow4: h2d.Flow;
-        var var213: Int;
-        var var216: Float;
-        var pixelScale2: (Void -> Float);
-        var var220: Int;
-        var horizontalSpacing2: Int;
-        var var57: Float;
-        var var223: Int;
-        var makeText4: Text;
-        var makeText5: Text;
-        var makeText6: Text;
         var var60: String = GetText.inlineL113(Lang.t, "Schémas de compétences rapportés au Collecteur", null);
         var userStatsActiveBlueprintBring: Dynamic = pr.Game.ME.user.userStats.activeBlueprintBring;
         var flow: h2d.Flow = new h2d.Flow(this.fContent);
@@ -1281,35 +1264,52 @@ class StatsPanel extends Process {
         }
         hSprite.alpha = cast(v04, Float);
         for (i in pr.Game.ME.user.itemMeta.getAllUnlockedSkills()) {
+            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
+            var byId2: haxe.ds.StringMap<Dynamic>;
             byId2 = dataItem.byId;
+            var get2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
             get2 = dataItem.byId.get(i);
+            var fromItem2: tool.InventItem;
             fromItem2 = tool.InventItem.fromItem(i, null);
+            var flow3: h2d.Flow;
             flow3 = new h2d.Flow(this.fContent);
             flow3.set_paddingLeft(Std.int(this.get_pixelScale() * 2.0));
             flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
             flow3.set_verticalAlign(h2d.FlowAlign.Top);
+            var skill: Skill;
             skill = new Skill(null, flow3, false);
             skill.disableAmmo = true;
             skill.useItem(fromItem2);
+            var flow4: h2d.Flow;
             flow4 = new h2d.Flow(flow3);
             flow4.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
             flow4.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
             flow4.set_isVertical(true);
+            var var213: Int;
             var213 = (cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight;
+            var var216: Float;
             var216 = Skill.ICONBG_SIZE + (skill.mainBg == null ? 0 : 2);
+            var pixelScale2: (Void -> Float);
             pixelScale2 = skill.get_pixelScale;
+            var var220: Int;
             var220 = var213 - Std.int(skill.get_pixelScale() * var216);
+            var horizontalSpacing2: Int;
             horizontalSpacing2 = flow3.horizontalSpacing;
+            var var57: Float;
             var57 = var220 - flow3.horizontalSpacing;
+            var var223: Int;
             var223 = Std.int(var57);
+            var makeText4: Text;
             makeText4 = Assets.makeText(fromItem2.getOnlyName(), null, true, flow4);
             makeText4.maxWidthWanted = var223;
             makeText4.onResize();
+            var makeText5: Text;
             makeText5 = Assets.makeText(fromItem2.getGameplayDesc(null), null, false, flow4);
             makeText5.maxWidthWanted = var223;
             makeText5.onResize();
             if (get2.ambiantDesc != null) {
+                var makeText6: Text;
                 makeText6 = Assets.makeText(Lang.t.get(get2.ambiantDesc, null), Text.COLORS.get("ST"), false, flow4);
                 makeText6.maxWidthWanted = var223;
                 makeText6.onResize();
@@ -1318,21 +1318,6 @@ class StatsPanel extends Process {
     }
 
     public function showPerks(): Void {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var get2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
-        var fromItem2: tool.InventItem;
-        var flow3: h2d.Flow;
-        var skill: Skill;
-        var flow4: h2d.Flow;
-        var var218: Int;
-        var var219: Int;
-        var var54: Int;
-        var var57: Float;
-        var var228: Int;
-        var makeText4: Text;
-        var makeText5: Text;
-        var makeText6: Text;
         var var60: String = GetText.inlineL113(Lang.t, "Schémas de mutations rapportés au Collecteur", null);
         var userStatsPerksBlueprintBring: Dynamic = pr.Game.ME.user.userStats.perksBlueprintBring;
         var flow: h2d.Flow = new h2d.Flow(this.fContent);
@@ -1398,34 +1383,49 @@ class StatsPanel extends Process {
         }
         hSprite.alpha = cast(v04, Float);
         for (i in pr.Game.ME.user.itemMeta.getAllUnlockedPerks()) {
+            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
+            var byId2: haxe.ds.StringMap<Dynamic>;
             byId2 = dataItem.byId;
             if ((cast dataItem.byId.get(i) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).droppable) {
+                var get2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
                 get2 = Data.item.byId.get(i);
+                var fromItem2: tool.InventItem;
                 fromItem2 = tool.InventItem.fromItem(i, null);
+                var flow3: h2d.Flow;
                 flow3 = new h2d.Flow(this.fContent);
                 flow3.set_paddingLeft(Std.int(this.get_pixelScale() * 2.0));
                 flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
                 flow3.set_verticalAlign(h2d.FlowAlign.Top);
+                var skill: Skill;
                 skill = new Skill(null, flow3, false);
                 skill.disableAmmo = true;
                 skill.useItem(fromItem2);
+                var flow4: h2d.Flow;
                 flow4 = new h2d.Flow(flow3);
                 flow4.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
                 flow4.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
                 flow4.set_isVertical(true);
+                var var218: Int;
                 var218 = (cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight;
+                var var219: Int;
                 var219 = Skill.ICONBG_SIZE;
+                var var54: Int;
                 var54 = (skill.mainBg == null ? 0 : 2);
+                var var57: Float;
                 var57 = var218 - Std.int(skill.get_pixelScale() * (var219 + var54)) - flow3.horizontalSpacing;
+                var var228: Int;
                 var228 = Std.int(var57);
+                var makeText4: Text;
                 makeText4 = Assets.makeText(fromItem2.getOnlyName(), null, true, flow4);
                 makeText4.maxWidthWanted = var228;
                 makeText4.onResize();
+                var makeText5: Text;
                 makeText5 = Assets.makeText(fromItem2.getGameplayDesc(null), null, false, flow4);
                 makeText5.maxWidthWanted = var228;
                 makeText5.onResize();
                 if (get2.ambiantDesc != null) {
+                    var makeText6: Text;
                     makeText6 = Assets.makeText(Lang.t.get(get2.ambiantDesc, null), Text.COLORS.get("ST"), false, flow4);
                     makeText6.maxWidthWanted = var228;
                     makeText6.onResize();
@@ -1435,9 +1435,6 @@ class StatsPanel extends Process {
     }
 
     public function showGeneral(): Void {
-        var var82: Float;
-        var n: Float;
-        var var33: Int;
         var var48: String = GetText.inlineL113(Lang.t, "Nombre total de parties", null);
         var userStatsRuns: Dynamic = pr.Game.ME.user.userStats.runs;
         var flow: h2d.Flow = new h2d.Flow(this.fContent);
@@ -1465,12 +1462,14 @@ class StatsPanel extends Process {
         Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsRuns) + "@PE}"), null, true, flow);
         var userStatsRuns2: Int = pr.Game.ME.user.userStats.runs;
         var14 = 0;
+        var var82: Float;
         if (userStatsRuns2 == var14) {
             var82 = 0.0;
         } else {
             var82 = pr.Game.ME.user.userStats.runsCompleted / pr.Game.ME.user.userStats.runs;
         }
         var var96: Float = var82 * 100.0;
+        var n: Float;
         if (0 >= 2) {
             var14 = Std.int((var96 > 0.0 ? var96 + 0.5 : (var96 < 0.0 ? var96 - 0.5 : 0.0)));
             var var101: Float = var14;
@@ -1492,6 +1491,7 @@ class StatsPanel extends Process {
         var var129: Dynamic = var126 + "%)";
         var flow2: h2d.Flow = new h2d.Flow(this.fContent);
         var14 = this.fContent.children.length;
+        var var33: Int;
         if (var14 > 1) {
             var v03: Null<Float> = (cast Data.gui.byId.get("st_counterReducing") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v03 == null) {
@@ -1766,35 +1766,6 @@ class StatsPanel extends Process {
     }
 
     public function showExploration(): Void {
-        var n: Float;
-        var var41: Null<Int>;
-        var var42: Int;
-        var var251: Float;
-        var var252: Float;
-        var var253: Float;
-        var var338: Null<Int>;
-        var var347: Float;
-        var var348: Float;
-        var var349: Float;
-        var npkS: Float;
-        var var478: Null<Int>;
-        var var49: Int;
-        var var487: Float;
-        var var488: Float;
-        var var489: Float;
-        var npkF: Float;
-        var var509: Null<Int>;
-        var var518: Float;
-        var var519: Float;
-        var var520: Float;
-        var var716: Null<Int>;
-        var var725: Float;
-        var var726: Float;
-        var var727: Float;
-        var var747: Null<Int>;
-        var var757: Float;
-        var var758: Float;
-        var var759: Float;
         var var56: String = GetText.inlineL113(Lang.t, "Coffres normaux ouverts", null);
         var userStatsNormalChestOpened: Dynamic = pr.Game.ME.user.userStats.normalChestOpened;
         var flow: h2d.Flow = new h2d.Flow(this.fContent);
@@ -1891,6 +1862,8 @@ class StatsPanel extends Process {
         var userStatsChallengeSucceded: Int = pr.Game.ME.user.userStats.challengeSucceded;
         var39 = pr.Game.ME.user.userStats.challengeFailed;
         var challengeDone: Int = userStatsChallengeSucceded + var39;
+        var n: Float;
+        var var42: Int;
         if (challengeDone == 0) {
             n = 0.0;
         } else {
@@ -1901,6 +1874,7 @@ class StatsPanel extends Process {
             var var243: Null<Int> = var39;
             if (var243 == null) {
                 var39 = 2;
+                var var41: Null<Int>;
                 var41 = var39;
                 var243 = var41;
             }
@@ -1909,8 +1883,11 @@ class StatsPanel extends Process {
             if (var42 >= var39) {
                 n = Std.int((var242 > 0.0 ? var242 + 0.5 : (var242 < 0.0 ? var242 - 0.5 : 0.0)));
             } else {
+                var var251: Float;
                 var251 = var39;
+                var var252: Float;
                 var252 = Math.pow(10.0, var251);
+                var var253: Float;
                 var253 = var242 * var252;
                 n = Std.int((var242 * var252 > 0.0 ? var253 + 0.5 : (var253 < 0.0 ? var253 - 0.5 : 0.0))) / var252;
             }
@@ -1955,6 +1932,7 @@ class StatsPanel extends Process {
             var var337: Null<Int> = var39;
             if (var337 == null) {
                 var39 = 2;
+                var var338: Null<Int>;
                 var338 = var39;
                 var337 = var338;
             }
@@ -1963,8 +1941,11 @@ class StatsPanel extends Process {
             if (var42 >= var39) {
                 n = Std.int((var336 > 0.0 ? var336 + 0.5 : (var336 < 0.0 ? var336 - 0.5 : 0.0)));
             } else {
+                var var347: Float;
                 var347 = var39;
+                var var348: Float;
                 var348 = Math.pow(10.0, var347);
+                var var349: Float;
                 var349 = var336 * var348;
                 n = Std.int((var336 * var348 > 0.0 ? var349 + 0.5 : (var349 < 0.0 ? var349 - 0.5 : 0.0))) / var348;
             }
@@ -2032,6 +2013,8 @@ class StatsPanel extends Process {
         var userStatsTimedDoorChallSucceeded: Int = pr.Game.ME.user.userStats.timedDoorChallSucceeded;
         var42 = pr.Game.ME.user.userStats.timedDoorChallFailed;
         var npk: Int = userStatsTimedDoorChallSucceeded + var42;
+        var npkS: Float;
+        var var49: Int;
         if (npk == 0) {
             npkS = 0.0;
         } else {
@@ -2042,6 +2025,7 @@ class StatsPanel extends Process {
             var var477: Null<Int> = var42;
             if (var477 == null) {
                 var42 = 2;
+                var var478: Null<Int>;
                 var478 = var42;
                 var477 = var478;
             }
@@ -2050,12 +2034,16 @@ class StatsPanel extends Process {
             if (var49 >= var42) {
                 npkS = Std.int((var476 > 0.0 ? var476 + 0.5 : (var476 < 0.0 ? var476 - 0.5 : 0.0)));
             } else {
+                var var487: Float;
                 var487 = var42;
+                var var488: Float;
                 var488 = Math.pow(10.0, var487);
+                var var489: Float;
                 var489 = var476 * var488;
                 npkS = Std.int((var476 * var488 > 0.0 ? var489 + 0.5 : (var489 < 0.0 ? var489 - 0.5 : 0.0))) / var488;
             }
         }
+        var npkF: Float;
         if (npk == 0) {
             npkF = 0.0;
         } else {
@@ -2066,6 +2054,7 @@ class StatsPanel extends Process {
             var var508: Null<Int> = var42;
             if (var508 == null) {
                 var42 = 2;
+                var var509: Null<Int>;
                 var509 = var42;
                 var508 = var509;
             }
@@ -2074,8 +2063,11 @@ class StatsPanel extends Process {
             if (var49 >= var42) {
                 npkF = Std.int((var507 > 0.0 ? var507 + 0.5 : (var507 < 0.0 ? var507 - 0.5 : 0.0)));
             } else {
+                var var518: Float;
                 var518 = var42;
+                var var519: Float;
                 var519 = Math.pow(10.0, var518);
+                var var520: Float;
                 var520 = var507 * var519;
                 npkF = Std.int((var507 * var519 > 0.0 ? var520 + 0.5 : (var520 < 0.0 ? var520 - 0.5 : 0.0))) / var519;
             }
@@ -2183,6 +2175,7 @@ class StatsPanel extends Process {
             var var715: Null<Int> = var49;
             if (var715 == null) {
                 var49 = 2;
+                var var716: Null<Int>;
                 var716 = var49;
                 var715 = var716;
             }
@@ -2190,8 +2183,11 @@ class StatsPanel extends Process {
             if (var49 <= 0) {
                 npkS = Std.int((var714 > 0.0 ? var714 + 0.5 : (var714 < 0.0 ? var714 - 0.5 : 0.0)));
             } else {
+                var var725: Float;
                 var725 = var49;
+                var var726: Float;
                 var726 = Math.pow(10.0, var725);
+                var var727: Float;
                 var727 = var714 * var726;
                 npkS = Std.int((var714 * var726 > 0.0 ? var727 + 0.5 : (var727 < 0.0 ? var727 - 0.5 : 0.0))) / var726;
             }
@@ -2206,6 +2202,7 @@ class StatsPanel extends Process {
             var var746: Null<Int> = var49;
             if (var746 == null) {
                 var49 = 2;
+                var var747: Null<Int>;
                 var747 = var49;
                 var746 = var747;
             }
@@ -2213,8 +2210,11 @@ class StatsPanel extends Process {
             if (var49 <= 0) {
                 npkF = Std.int((var745 > 0.0 ? var745 + 0.5 : (var745 < 0.0 ? var745 - 0.5 : 0.0)));
             } else {
+                var var757: Float;
                 var757 = var49;
+                var var758: Float;
                 var758 = Math.pow(10.0, var757);
+                var var759: Float;
                 var759 = var745 * var758;
                 npkF = Std.int((var745 * var758 > 0.0 ? var759 + 0.5 : (var759 < 0.0 ? var759 - 0.5 : 0.0))) / var758;
             }
@@ -2282,49 +2282,49 @@ class StatsPanel extends Process {
     }
 
     public function showBiomes(): Void {
-        var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var l: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
-        var langT: GetText;
-        var dataLevel2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId3: haxe.ds.StringMap<Dynamic>;
-        var get2: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
-        var name2: String;
-        var get3: String;
-        var bReached: Dynamic;
-        var flow: h2d.Flow;
-        var v02: Null<Float>;
-        var var59: Int;
-        var makeText2: Text;
-        var var68: Int;
-        var properties: h2d.Flow.FlowProperties;
-        var var70: Null<Int>;
         for (b in pr.Game.ME.user.userStats.biomes) {
+            var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataLevel = Data.level;
+            var byId2: haxe.ds.StringMap<Dynamic>;
             byId2 = dataLevel.byId;
+            var l: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
             l = dataLevel.byId.get(b.id);
             if (l == null || l.group != 0) {
                 continue;
             }
+            var langT: GetText;
             langT = Lang.t;
+            var dataLevel2: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataLevel2 = Data.level;
+            var byId3: haxe.ds.StringMap<Dynamic>;
             byId3 = dataLevel2.byId;
+            var get2: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
             get2 = dataLevel2.byId.get(b.id);
+            var name2: String;
             name2 = get2.name;
+            var get3: String;
             get3 = langT.get(get2.name, null);
+            var bReached: Dynamic;
             bReached = b.reached;
+            var flow: h2d.Flow;
             flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
+                var v02: Null<Float>;
                 v02 = (cast Data.gui.byId.get("st_counterReducing") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + "st_counterReducing";
                 }
+                var var59: Int;
                 var59 = Std.int(this.get_pixelScale() * cast(v02, Float));
                 this.fContent.getProperties(flow).paddingTop = -var59;
             }
+            var makeText2: Text;
             makeText2 = Assets.makeText(get3, null, true, flow);
+            var var68: Int;
             var68 = Std.int(cast(this.fContent.minWidth, Int) * 0.75);
+            var properties: h2d.Flow.FlowProperties;
             properties = flow.getProperties(makeText2);
+            var var70: Null<Int>;
             var70 = var68;
             properties.minWidth = var70;
             makeText2.maxWidthWanted = cast(var70, Int);
@@ -2334,9 +2334,6 @@ class StatsPanel extends Process {
     }
 
     public function showMonster(): Void {
-        var msId: String;
-        var msKilled: Int;
-        var msKilledBy: Int;
         var var44: HSprite = cast null;
         var hSprite: HSprite = cast null;
         var pivot2: SpritePivot = cast null;
@@ -2415,8 +2412,11 @@ class StatsPanel extends Process {
             if (m.active) {
                 for (ms in pr.Game.ME.user.userStats.monsters) {
                     if (ms.id == m.id && !cast(m.props.hideInStatPanel, Bool) && !tool.DLC.mobIsPressHidden(m.id)) {
+                        var msId: String;
                         msId = ms.id;
+                        var msKilled: Int;
                         msKilled = ms.killed;
+                        var msKilledBy: Int;
                         msKilledBy = ms.killedBy;
                         var44 = null;
                         try {
@@ -2512,36 +2512,12 @@ class StatsPanel extends Process {
     }
 
     public function showDeath(): Void {
-        var var15: Int;
-        var killedBy2: Int;
-        var var162: Float;
-        var var40: Int;
-        var var174: MonsterStat;
-        var var177: Int;
-        var prct: Float;
-        var killedBy3: Int;
-        var var274: Float;
-        var var49: Int;
-        var killedBy4: Int;
-        var killedBy5: Int;
-        var var401: Float;
-        var var57: Int;
-        var killedBy6: Int;
-        var killedBy7: Int;
-        var var529: Float;
-        var var66: Int;
-        var var549: MonsterStat;
-        var var552: Int;
-        var killedBy8: Int;
-        var killedBy9: Int;
-        var var772: Float;
-        var killedBy10: Int;
-        var var797: Int;
         var var89: String = GetText.inlineL113(Lang.t, "Morts", null);
         var userUserStats: UserStats = pr.Game.ME.user.userStats;
         var var98: Int = 0 + userUserStats.deathByTrapCL + userUserStats.deathByTrap + userUserStats.deathByFatalFall + userUserStats.deathByInfection + userUserStats.deathBySuicide;
         var var99: Int = 0;
         var monsters2: Array<MonsterStat> = cast userUserStats.monsters;
+        var var15: Int;
         while (true) {
             var15 = monsters2.length;
             if (var99 >= var15) {
@@ -2597,11 +2573,14 @@ class StatsPanel extends Process {
         var var153: Int = var152 + var15;
         var var154: Int = var153;
         for (var158 in userUserStats3.monsters) {
+            var killedBy2: Int;
             killedBy2 = var158.killedBy;
             var15 = var154 + var158.killedBy;
             var154 = var15;
         }
         var15 = 0;
+        var var162: Float;
+        var var40: Int;
         if (var154 == var15) {
             var162 = 0.0;
         } else {
@@ -2619,9 +2598,11 @@ class StatsPanel extends Process {
                 if (var15 >= var40) {
                     break;
                 }
+                var var174: MonsterStat;
                 var174 = monsters3[var15];
                 var15++;
                 var40 = var174.killedBy;
+                var var177: Int;
                 var177 = var172 + var40;
                 var172 = var177;
             }
@@ -2633,6 +2614,7 @@ class StatsPanel extends Process {
             var182 = 2;
         }
         var var184: Int = cast(var182, Int);
+        var prct: Float;
         if (var184 <= 0) {
             var15 = Std.int((var180 > 0.0 ? var180 + 0.5 : (var180 < 0.0 ? var180 - 0.5 : 0.0)));
             var var189: Float = var15;
@@ -2688,11 +2670,14 @@ class StatsPanel extends Process {
         var var266: Int = var265 + var40;
         var15 = var266;
         for (var270 in userUserStats4.monsters) {
+            var killedBy3: Int;
             killedBy3 = var270.killedBy;
             var40 = var15 + var270.killedBy;
             var15 = var40;
         }
         var40 = 0;
+        var var274: Float;
+        var var49: Int;
         if (var15 == var40) {
             var274 = 0.0;
         } else {
@@ -2711,6 +2696,7 @@ class StatsPanel extends Process {
             var var287: Int = var286 + var49;
             var40 = var287;
             for (var291 in userUserStats5.monsters) {
+                var killedBy4: Int;
                 killedBy4 = var291.killedBy;
                 var49 = var40 + var291.killedBy;
                 var40 = var49;
@@ -2779,11 +2765,14 @@ class StatsPanel extends Process {
         var var392: Int = var391 + var49;
         var40 = var392;
         for (var397 in userUserStats6.monsters) {
+            var killedBy5: Int;
             killedBy5 = var397.killedBy;
             var49 = var40 + var397.killedBy;
             var40 = var49;
         }
         var49 = 0;
+        var var401: Float;
+        var var57: Int;
         if (var40 == var49) {
             var401 = 0.0;
         } else {
@@ -2802,6 +2791,7 @@ class StatsPanel extends Process {
             var var414: Int = var413 + var57;
             var49 = var414;
             for (var418 in userUserStats7.monsters) {
+                var killedBy6: Int;
                 killedBy6 = var418.killedBy;
                 var57 = var49 + var418.killedBy;
                 var49 = var57;
@@ -2870,11 +2860,14 @@ class StatsPanel extends Process {
         var var520: Int = var519 + var57;
         var49 = var520;
         for (var525 in userUserStats8.monsters) {
+            var killedBy7: Int;
             killedBy7 = var525.killedBy;
             var57 = var49 + var525.killedBy;
             var49 = var57;
         }
         var57 = 0;
+        var var529: Float;
+        var var66: Int;
         if (var49 == var57) {
             var529 = 0.0;
         } else {
@@ -2890,9 +2883,11 @@ class StatsPanel extends Process {
                 if (var547 >= var66) {
                     break;
                 }
+                var var549: MonsterStat;
                 var549 = monsters4[var547];
                 var547++;
                 var66 = var549.killedBy;
+                var var552: Int;
                 var552 = var57 + var66;
                 var57 = var552;
             }
@@ -2960,6 +2955,7 @@ class StatsPanel extends Process {
         var var656: Int = var655 + var66;
         var var657: Int = var656;
         for (var661 in userUserStats10.monsters) {
+            var killedBy8: Int;
             killedBy8 = var661.killedBy;
             var66 = var657 + var661.killedBy;
             var657 = var66;
@@ -3026,11 +3022,13 @@ class StatsPanel extends Process {
         var var764: Int = var763 + var75;
         var66 = var764;
         for (var768 in userUserStats11.monsters) {
+            var killedBy9: Int;
             killedBy9 = var768.killedBy;
             var75 = var66 + var768.killedBy;
             var66 = var75;
         }
         var75 = 0;
+        var var772: Float;
         if (var66 == var75) {
             var772 = 0.0;
         } else {
@@ -3040,7 +3038,9 @@ class StatsPanel extends Process {
             var var781: Int = var75 + userUserStats12.deathByTrapCL;
             var75 = var781 + userUserStats12.deathByTrap + userUserStats12.deathByFatalFall + userUserStats12.deathByInfection + userUserStats12.deathBySuicide;
             for (var793 in userUserStats12.monsters) {
+                var killedBy10: Int;
                 killedBy10 = var793.killedBy;
+                var var797: Int;
                 var797 = var75 + var793.killedBy;
                 var75 = var797;
             }
@@ -3142,374 +3142,12 @@ class StatsPanel extends Process {
     }
 
     public function showAchievements(): Void {
-        var var11: h2d.Tile;
-        var var587: String;
-        var var596: String;
-        var var624: h2d.Tile;
-        var var688: String;
-        var var699: String;
-        var var729: h2d.Tile;
-        var var793: String;
-        var var804: String;
-        var var834: h2d.Tile;
-        var var898: String;
-        var var909: String;
-        var var939: h2d.Tile;
-        var var1003: String;
-        var var1014: String;
-        var var1044: h2d.Tile;
-        var var1108: String;
-        var var1119: String;
-        var var1149: h2d.Tile;
-        var var1213: String;
-        var var1224: String;
-        var var1254: h2d.Tile;
-        var var1318: String;
-        var var1329: String;
-        var var1359: h2d.Tile;
-        var var1423: String;
-        var var1434: String;
-        var var1464: h2d.Tile;
-        var var1528: String;
-        var var1539: String;
-        var var1569: h2d.Tile;
-        var var1633: String;
-        var var1644: String;
-        var var1674: h2d.Tile;
-        var var1738: String;
-        var var1749: String;
-        var var1779: h2d.Tile;
-        var var1843: String;
-        var var1854: String;
-        var var1884: h2d.Tile;
-        var var1948: String;
-        var var1959: String;
-        var var1989: h2d.Tile;
-        var var2053: String;
-        var var2064: String;
-        var var2094: h2d.Tile;
-        var var2158: String;
-        var var2169: String;
-        var var2199: h2d.Tile;
-        var var2263: String;
-        var var2274: String;
-        var var2304: h2d.Tile;
-        var var2368: String;
-        var var2379: String;
-        var var2409: h2d.Tile;
-        var var2473: String;
-        var var2484: String;
-        var var2514: h2d.Tile;
-        var var2578: String;
-        var var2589: String;
-        var var2619: h2d.Tile;
-        var var2683: String;
-        var var2694: String;
-        var var2724: h2d.Tile;
-        var var2788: String;
-        var var2799: String;
-        var var2829: h2d.Tile;
-        var var2893: String;
-        var var2904: String;
-        var var2934: h2d.Tile;
-        var var2998: String;
-        var var3009: String;
-        var var3039: h2d.Tile;
-        var var3103: String;
-        var var3114: String;
-        var var3144: h2d.Tile;
-        var var3208: String;
-        var var3219: String;
-        var var3249: h2d.Tile;
-        var var3312: String;
-        var var3322: String;
-        var var3352: h2d.Tile;
-        var var3415: String;
-        var var3425: String;
-        var var3455: h2d.Tile;
-        var var3519: String;
-        var var3530: String;
-        var var3560: h2d.Tile;
-        var var3624: String;
-        var var3635: String;
-        var var3665: h2d.Tile;
-        var var3729: String;
-        var var3740: String;
-        var var3770: h2d.Tile;
-        var var3834: String;
-        var var3845: String;
-        var var3875: h2d.Tile;
-        var var3939: String;
-        var var3950: String;
-        var var3980: h2d.Tile;
-        var var4043: String;
-        var var4053: String;
-        var var4083: h2d.Tile;
-        var var4147: String;
-        var var4158: String;
-        var var4188: h2d.Tile;
-        var var4252: String;
-        var var4263: String;
-        var var4293: h2d.Tile;
-        var var4357: String;
-        var var4368: String;
-        var var4398: h2d.Tile;
-        var var4462: String;
-        var var4473: String;
-        var var4503: h2d.Tile;
-        var var4566: String;
-        var var4576: String;
-        var var4606: h2d.Tile;
-        var var4669: String;
-        var var4679: String;
-        var var4709: h2d.Tile;
-        var var4772: String;
-        var var4782: String;
-        var var4812: h2d.Tile;
-        var var4875: String;
-        var var4885: String;
-        var var4915: h2d.Tile;
-        var var4978: String;
-        var var4988: String;
-        var var5018: h2d.Tile;
-        var var5081: String;
-        var var5091: String;
-        var var5121: h2d.Tile;
-        var var5185: String;
-        var var5196: String;
-        var var5226: h2d.Tile;
-        var var5289: String;
-        var var5299: String;
-        var var5329: h2d.Tile;
-        var var5393: String;
-        var var5404: String;
-        var var5458: h2d.Tile;
-        var var5522: String;
-        var var5533: String;
-        var var5563: h2d.Tile;
-        var var5627: String;
-        var var5638: String;
-        var var5668: h2d.Tile;
-        var var5732: String;
-        var var5743: String;
-        var var5773: h2d.Tile;
-        var var5837: String;
-        var var5848: String;
-        var var5878: h2d.Tile;
-        var var5942: String;
-        var var5953: String;
-        var var6014: h2d.Tile;
-        var var6078: String;
-        var var6089: String;
-        var var6119: h2d.Tile;
-        var var6182: String;
-        var var6192: String;
-        var var6222: h2d.Tile;
-        var var6285: String;
-        var var6295: String;
-        var var6325: h2d.Tile;
-        var var6388: String;
-        var var6398: String;
-        var var6428: h2d.Tile;
-        var var6492: String;
-        var var6503: String;
-        var var6533: h2d.Tile;
-        var var6597: String;
-        var var6608: String;
-        var var6638: h2d.Tile;
-        var var6701: String;
-        var var6711: String;
-        var var6741: h2d.Tile;
-        var var6805: String;
-        var var6816: String;
-        var var6846: h2d.Tile;
-        var var6909: String;
-        var var6919: String;
-        var var6949: h2d.Tile;
-        var var7013: String;
-        var var7024: String;
-        var var7054: h2d.Tile;
-        var var7117: String;
-        var var7127: String;
-        var var7157: h2d.Tile;
-        var var7221: String;
-        var var7232: String;
-        var var7262: h2d.Tile;
-        var var7325: String;
-        var var7335: String;
-        var var7365: h2d.Tile;
-        var var7429: String;
-        var var7440: String;
-        var var7470: h2d.Tile;
-        var var7533: String;
-        var var7543: String;
-        var var7573: h2d.Tile;
-        var var7636: String;
-        var var7646: String;
-        var var7676: h2d.Tile;
-        var var7739: String;
-        var var7749: String;
-        var var7779: h2d.Tile;
-        var var7843: String;
-        var var7854: String;
-        var var7884: h2d.Tile;
-        var var7947: String;
-        var var7957: String;
-        var var7987: h2d.Tile;
-        var var8050: String;
-        var var8060: String;
-        var var8090: h2d.Tile;
-        var var8153: String;
-        var var8163: String;
-        var var8193: h2d.Tile;
-        var var8256: String;
-        var var8266: String;
-        var var8296: h2d.Tile;
-        var var8360: String;
-        var var8371: String;
-        var var8401: h2d.Tile;
-        var var8464: String;
-        var var8474: String;
-        var var8504: h2d.Tile;
-        var var8568: String;
-        var var8579: String;
-        var var8640: h2d.Tile;
-        var var8704: String;
-        var var8715: String;
-        var var8745: h2d.Tile;
-        var var8809: String;
-        var var8820: String;
-        var var8850: h2d.Tile;
-        var var8913: String;
-        var var8923: String;
-        var var8953: h2d.Tile;
-        var var9016: String;
-        var var9026: String;
-        var var9056: h2d.Tile;
-        var var9120: String;
-        var var9131: String;
-        var var9161: h2d.Tile;
-        var var9225: String;
-        var var9236: String;
-        var var9266: h2d.Tile;
-        var var9330: String;
-        var var9341: String;
-        var var9371: h2d.Tile;
-        var var9434: String;
-        var var9444: String;
-        var var9474: h2d.Tile;
-        var var9537: String;
-        var var9547: String;
-        var var9577: h2d.Tile;
-        var var9640: String;
-        var var9650: String;
-        var var9680: h2d.Tile;
-        var var9743: String;
-        var var9753: String;
-        var var9783: h2d.Tile;
-        var var9846: String;
-        var var9856: String;
-        var var9917: h2d.Tile;
-        var var9980: String;
-        var var9990: String;
-        var var10020: h2d.Tile;
-        var var10083: String;
-        var var10093: String;
-        var var10123: h2d.Tile;
-        var var10186: String;
-        var var10196: String;
-        var var10226: h2d.Tile;
-        var var10289: String;
-        var var10299: String;
-        var var10360: h2d.Tile;
-        var var10424: String;
-        var var10435: String;
-        var var10465: h2d.Tile;
-        var var10528: String;
-        var var10538: String;
-        var var10568: h2d.Tile;
-        var var10632: String;
-        var var10643: String;
-        var var10673: h2d.Tile;
-        var var10736: String;
-        var var10746: String;
-        var var10776: h2d.Tile;
-        var var10839: String;
-        var var10849: String;
-        var var10879: h2d.Tile;
-        var var10942: String;
-        var var10952: String;
-        var var10982: h2d.Tile;
-        var var11046: String;
-        var var11057: String;
-        var var11087: h2d.Tile;
-        var var11151: String;
-        var var11162: String;
-        var var11192: h2d.Tile;
-        var var11255: String;
-        var var11265: String;
-        var var11295: h2d.Tile;
-        var var11358: String;
-        var var11368: String;
-        var var11398: h2d.Tile;
-        var var11462: String;
-        var var11473: String;
-        var var11503: h2d.Tile;
-        var var11566: String;
-        var var11576: String;
-        var var11606: h2d.Tile;
-        var var11670: String;
-        var var11681: String;
-        var var11711: h2d.Tile;
-        var var11775: String;
-        var var11786: String;
-        var var11816: h2d.Tile;
-        var var11880: String;
-        var var11891: String;
-        var var11921: h2d.Tile;
-        var var11984: String;
-        var var11994: String;
-        var var12024: h2d.Tile;
-        var var12088: String;
-        var var12099: String;
-        var var12129: h2d.Tile;
-        var var12193: String;
-        var var12204: String;
-        var var12234: h2d.Tile;
-        var var12298: String;
-        var var12309: String;
-        var var12339: h2d.Tile;
-        var var12402: String;
-        var var12412: String;
-        var var12442: h2d.Tile;
-        var var12506: String;
-        var var12517: String;
-        var var12547: h2d.Tile;
-        var var12611: String;
-        var var12622: String;
-        var var12652: h2d.Tile;
-        var var12716: String;
-        var var12727: String;
-        var var12757: h2d.Tile;
-        var var12821: String;
-        var var12832: String;
-        var var12862: h2d.Tile;
-        var var12926: String;
-        var var12937: String;
-        var var12967: h2d.Tile;
-        var var13031: String;
-        var var13042: String;
-        var var13072: h2d.Tile;
-        var var13136: String;
-        var var13147: String;
-        var var13177: h2d.Tile;
-        var var13252: String;
-        var var13263: String;
         var var1: EAchievement = EAchievement.BIOME_REACHED_COURTYARD;
         var hasAchievement2: Bool = Achievements.hasAchievement(var1);
         var flow: h2d.Flow = new h2d.Flow(this.fContent);
         flow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var11: h2d.Tile;
         switch (var1) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var11 = Assets.achievements.getTile((hasAchievement2 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement2 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -3535,6 +3173,7 @@ class StatsPanel extends Process {
         flow2.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow2.set_isVertical(true);
         var27 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap.tile.width * bitmap.scaleX - flow.horizontalSpacing);
+        var var587: String;
         if (!hasAchievement2 && false) {
             var587 = Lang.t.get("???", null);
         } else {
@@ -3543,6 +3182,7 @@ class StatsPanel extends Process {
         var makeText2: Text = Assets.makeText(var587, null, true, flow2);
         makeText2.maxWidthWanted = var27;
         makeText2.onResize();
+        var var596: String;
         if (!hasAchievement2 && false) {
             var596 = Lang.t.get("???", null);
         } else {
@@ -3559,6 +3199,7 @@ class StatsPanel extends Process {
         var flow3: h2d.Flow = new h2d.Flow(this.fContent);
         flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow3.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var624: h2d.Tile;
         switch (var605) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var624 = Assets.achievements.getTile((hasAchievement3 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement3 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -3584,6 +3225,7 @@ class StatsPanel extends Process {
         flow4.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow4.set_isVertical(true);
         var42 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap2.tile.width * bitmap2.scaleX - flow3.horizontalSpacing);
+        var var688: String;
         if (!hasAchievement3 && false) {
             var688 = Lang.t.get("???", null);
         } else {
@@ -3592,6 +3234,7 @@ class StatsPanel extends Process {
         var makeText4: Text = Assets.makeText(var688, null, true, flow4);
         makeText4.maxWidthWanted = var42;
         makeText4.onResize();
+        var var699: String;
         if (!hasAchievement3 && false) {
             var699 = Lang.t.get("???", null);
         } else {
@@ -3608,6 +3251,7 @@ class StatsPanel extends Process {
         var flow5: h2d.Flow = new h2d.Flow(this.fContent);
         flow5.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow5.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var729: h2d.Tile;
         switch (var710) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var729 = Assets.achievements.getTile((hasAchievement4 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement4 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -3633,6 +3277,7 @@ class StatsPanel extends Process {
         flow6.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow6.set_isVertical(true);
         var46 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap3.tile.width * bitmap3.scaleX - flow5.horizontalSpacing);
+        var var793: String;
         if (!hasAchievement4 && false) {
             var793 = Lang.t.get("???", null);
         } else {
@@ -3641,6 +3286,7 @@ class StatsPanel extends Process {
         var makeText6: Text = Assets.makeText(var793, null, true, flow6);
         makeText6.maxWidthWanted = var46;
         makeText6.onResize();
+        var var804: String;
         if (!hasAchievement4 && false) {
             var804 = Lang.t.get("???", null);
         } else {
@@ -3657,6 +3303,7 @@ class StatsPanel extends Process {
         var flow7: h2d.Flow = new h2d.Flow(this.fContent);
         flow7.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow7.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var834: h2d.Tile;
         switch (var815) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var834 = Assets.achievements.getTile((hasAchievement5 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement5 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -3682,6 +3329,7 @@ class StatsPanel extends Process {
         flow8.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow8.set_isVertical(true);
         var50 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap4.tile.width * bitmap4.scaleX - flow7.horizontalSpacing);
+        var var898: String;
         if (!hasAchievement5 && false) {
             var898 = Lang.t.get("???", null);
         } else {
@@ -3690,6 +3338,7 @@ class StatsPanel extends Process {
         var makeText8: Text = Assets.makeText(var898, null, true, flow8);
         makeText8.maxWidthWanted = var50;
         makeText8.onResize();
+        var var909: String;
         if (!hasAchievement5 && false) {
             var909 = Lang.t.get("???", null);
         } else {
@@ -3706,6 +3355,7 @@ class StatsPanel extends Process {
         var flow9: h2d.Flow = new h2d.Flow(this.fContent);
         flow9.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow9.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var939: h2d.Tile;
         switch (var920) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var939 = Assets.achievements.getTile((hasAchievement6 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement6 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -3731,6 +3381,7 @@ class StatsPanel extends Process {
         flow10.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow10.set_isVertical(true);
         var54 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap5.tile.width * bitmap5.scaleX - flow9.horizontalSpacing);
+        var var1003: String;
         if (!hasAchievement6 && false) {
             var1003 = Lang.t.get("???", null);
         } else {
@@ -3739,6 +3390,7 @@ class StatsPanel extends Process {
         var makeText10: Text = Assets.makeText(var1003, null, true, flow10);
         makeText10.maxWidthWanted = var54;
         makeText10.onResize();
+        var var1014: String;
         if (!hasAchievement6 && false) {
             var1014 = Lang.t.get("???", null);
         } else {
@@ -3755,6 +3407,7 @@ class StatsPanel extends Process {
         var flow11: h2d.Flow = new h2d.Flow(this.fContent);
         flow11.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow11.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var1044: h2d.Tile;
         switch (var1025) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var1044 = Assets.achievements.getTile((hasAchievement7 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement7 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -3780,6 +3433,7 @@ class StatsPanel extends Process {
         flow12.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow12.set_isVertical(true);
         var58 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap6.tile.width * bitmap6.scaleX - flow11.horizontalSpacing);
+        var var1108: String;
         if (!hasAchievement7 && false) {
             var1108 = Lang.t.get("???", null);
         } else {
@@ -3788,6 +3442,7 @@ class StatsPanel extends Process {
         var makeText12: Text = Assets.makeText(var1108, null, true, flow12);
         makeText12.maxWidthWanted = var58;
         makeText12.onResize();
+        var var1119: String;
         if (!hasAchievement7 && false) {
             var1119 = Lang.t.get("???", null);
         } else {
@@ -3804,6 +3459,7 @@ class StatsPanel extends Process {
         var flow13: h2d.Flow = new h2d.Flow(this.fContent);
         flow13.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow13.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var1149: h2d.Tile;
         switch (var1130) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var1149 = Assets.achievements.getTile((hasAchievement8 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement8 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -3829,6 +3485,7 @@ class StatsPanel extends Process {
         flow14.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow14.set_isVertical(true);
         var62 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap7.tile.width * bitmap7.scaleX - flow13.horizontalSpacing);
+        var var1213: String;
         if (!hasAchievement8 && false) {
             var1213 = Lang.t.get("???", null);
         } else {
@@ -3837,6 +3494,7 @@ class StatsPanel extends Process {
         var makeText14: Text = Assets.makeText(var1213, null, true, flow14);
         makeText14.maxWidthWanted = var62;
         makeText14.onResize();
+        var var1224: String;
         if (!hasAchievement8 && false) {
             var1224 = Lang.t.get("???", null);
         } else {
@@ -3853,6 +3511,7 @@ class StatsPanel extends Process {
         var flow15: h2d.Flow = new h2d.Flow(this.fContent);
         flow15.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow15.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var1254: h2d.Tile;
         switch (var1235) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var1254 = Assets.achievements.getTile((hasAchievement9 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement9 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -3878,6 +3537,7 @@ class StatsPanel extends Process {
         flow16.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow16.set_isVertical(true);
         var66 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap8.tile.width * bitmap8.scaleX - flow15.horizontalSpacing);
+        var var1318: String;
         if (!hasAchievement9 && false) {
             var1318 = Lang.t.get("???", null);
         } else {
@@ -3886,6 +3546,7 @@ class StatsPanel extends Process {
         var makeText16: Text = Assets.makeText(var1318, null, true, flow16);
         makeText16.maxWidthWanted = var66;
         makeText16.onResize();
+        var var1329: String;
         if (!hasAchievement9 && false) {
             var1329 = Lang.t.get("???", null);
         } else {
@@ -3902,6 +3563,7 @@ class StatsPanel extends Process {
         var flow17: h2d.Flow = new h2d.Flow(this.fContent);
         flow17.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow17.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var1359: h2d.Tile;
         switch (var1340) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var1359 = Assets.achievements.getTile((hasAchievement10 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement10 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -3927,6 +3589,7 @@ class StatsPanel extends Process {
         flow18.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow18.set_isVertical(true);
         var70 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap9.tile.width * bitmap9.scaleX - flow17.horizontalSpacing);
+        var var1423: String;
         if (!hasAchievement10 && false) {
             var1423 = Lang.t.get("???", null);
         } else {
@@ -3935,6 +3598,7 @@ class StatsPanel extends Process {
         var makeText18: Text = Assets.makeText(var1423, null, true, flow18);
         makeText18.maxWidthWanted = var70;
         makeText18.onResize();
+        var var1434: String;
         if (!hasAchievement10 && false) {
             var1434 = Lang.t.get("???", null);
         } else {
@@ -3951,6 +3615,7 @@ class StatsPanel extends Process {
         var flow19: h2d.Flow = new h2d.Flow(this.fContent);
         flow19.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow19.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var1464: h2d.Tile;
         switch (var1445) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var1464 = Assets.achievements.getTile((hasAchievement11 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement11 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -3976,6 +3641,7 @@ class StatsPanel extends Process {
         flow20.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow20.set_isVertical(true);
         var74 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap10.tile.width * bitmap10.scaleX - flow19.horizontalSpacing);
+        var var1528: String;
         if (!hasAchievement11 && false) {
             var1528 = Lang.t.get("???", null);
         } else {
@@ -3984,6 +3650,7 @@ class StatsPanel extends Process {
         var makeText20: Text = Assets.makeText(var1528, null, true, flow20);
         makeText20.maxWidthWanted = var74;
         makeText20.onResize();
+        var var1539: String;
         if (!hasAchievement11 && false) {
             var1539 = Lang.t.get("???", null);
         } else {
@@ -4000,6 +3667,7 @@ class StatsPanel extends Process {
         var flow21: h2d.Flow = new h2d.Flow(this.fContent);
         flow21.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow21.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var1569: h2d.Tile;
         switch (var1550) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var1569 = Assets.achievements.getTile((hasAchievement12 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement12 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4025,6 +3693,7 @@ class StatsPanel extends Process {
         flow22.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow22.set_isVertical(true);
         var78 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap11.tile.width * bitmap11.scaleX - flow21.horizontalSpacing);
+        var var1633: String;
         if (!hasAchievement12 && false) {
             var1633 = Lang.t.get("???", null);
         } else {
@@ -4033,6 +3702,7 @@ class StatsPanel extends Process {
         var makeText22: Text = Assets.makeText(var1633, null, true, flow22);
         makeText22.maxWidthWanted = var78;
         makeText22.onResize();
+        var var1644: String;
         if (!hasAchievement12 && false) {
             var1644 = Lang.t.get("???", null);
         } else {
@@ -4049,6 +3719,7 @@ class StatsPanel extends Process {
         var flow23: h2d.Flow = new h2d.Flow(this.fContent);
         flow23.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow23.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var1674: h2d.Tile;
         switch (var1655) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var1674 = Assets.achievements.getTile((hasAchievement13 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement13 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4074,6 +3745,7 @@ class StatsPanel extends Process {
         flow24.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow24.set_isVertical(true);
         var82 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap12.tile.width * bitmap12.scaleX - flow23.horizontalSpacing);
+        var var1738: String;
         if (!hasAchievement13 && false) {
             var1738 = Lang.t.get("???", null);
         } else {
@@ -4082,6 +3754,7 @@ class StatsPanel extends Process {
         var makeText24: Text = Assets.makeText(var1738, null, true, flow24);
         makeText24.maxWidthWanted = var82;
         makeText24.onResize();
+        var var1749: String;
         if (!hasAchievement13 && false) {
             var1749 = Lang.t.get("???", null);
         } else {
@@ -4098,6 +3771,7 @@ class StatsPanel extends Process {
         var flow25: h2d.Flow = new h2d.Flow(this.fContent);
         flow25.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow25.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var1779: h2d.Tile;
         switch (var1760) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var1779 = Assets.achievements.getTile((hasAchievement14 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement14 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4123,6 +3797,7 @@ class StatsPanel extends Process {
         flow26.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow26.set_isVertical(true);
         var86 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap13.tile.width * bitmap13.scaleX - flow25.horizontalSpacing);
+        var var1843: String;
         if (!hasAchievement14 && false) {
             var1843 = Lang.t.get("???", null);
         } else {
@@ -4131,6 +3806,7 @@ class StatsPanel extends Process {
         var makeText26: Text = Assets.makeText(var1843, null, true, flow26);
         makeText26.maxWidthWanted = var86;
         makeText26.onResize();
+        var var1854: String;
         if (!hasAchievement14 && false) {
             var1854 = Lang.t.get("???", null);
         } else {
@@ -4147,6 +3823,7 @@ class StatsPanel extends Process {
         var flow27: h2d.Flow = new h2d.Flow(this.fContent);
         flow27.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow27.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var1884: h2d.Tile;
         switch (var1865) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var1884 = Assets.achievements.getTile((hasAchievement15 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement15 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4172,6 +3849,7 @@ class StatsPanel extends Process {
         flow28.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow28.set_isVertical(true);
         var90 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap14.tile.width * bitmap14.scaleX - flow27.horizontalSpacing);
+        var var1948: String;
         if (!hasAchievement15 && false) {
             var1948 = Lang.t.get("???", null);
         } else {
@@ -4180,6 +3858,7 @@ class StatsPanel extends Process {
         var makeText28: Text = Assets.makeText(var1948, null, true, flow28);
         makeText28.maxWidthWanted = var90;
         makeText28.onResize();
+        var var1959: String;
         if (!hasAchievement15 && false) {
             var1959 = Lang.t.get("???", null);
         } else {
@@ -4196,6 +3875,7 @@ class StatsPanel extends Process {
         var flow29: h2d.Flow = new h2d.Flow(this.fContent);
         flow29.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow29.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var1989: h2d.Tile;
         switch (var1970) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var1989 = Assets.achievements.getTile((hasAchievement16 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement16 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4221,6 +3901,7 @@ class StatsPanel extends Process {
         flow30.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow30.set_isVertical(true);
         var94 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap15.tile.width * bitmap15.scaleX - flow29.horizontalSpacing);
+        var var2053: String;
         if (!hasAchievement16 && false) {
             var2053 = Lang.t.get("???", null);
         } else {
@@ -4229,6 +3910,7 @@ class StatsPanel extends Process {
         var makeText30: Text = Assets.makeText(var2053, null, true, flow30);
         makeText30.maxWidthWanted = var94;
         makeText30.onResize();
+        var var2064: String;
         if (!hasAchievement16 && false) {
             var2064 = Lang.t.get("???", null);
         } else {
@@ -4245,6 +3927,7 @@ class StatsPanel extends Process {
         var flow31: h2d.Flow = new h2d.Flow(this.fContent);
         flow31.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow31.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var2094: h2d.Tile;
         switch (var2075) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var2094 = Assets.achievements.getTile((hasAchievement17 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement17 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4270,6 +3953,7 @@ class StatsPanel extends Process {
         flow32.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow32.set_isVertical(true);
         var98 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap16.tile.width * bitmap16.scaleX - flow31.horizontalSpacing);
+        var var2158: String;
         if (!hasAchievement17 && false) {
             var2158 = Lang.t.get("???", null);
         } else {
@@ -4278,6 +3962,7 @@ class StatsPanel extends Process {
         var makeText32: Text = Assets.makeText(var2158, null, true, flow32);
         makeText32.maxWidthWanted = var98;
         makeText32.onResize();
+        var var2169: String;
         if (!hasAchievement17 && false) {
             var2169 = Lang.t.get("???", null);
         } else {
@@ -4294,6 +3979,7 @@ class StatsPanel extends Process {
         var flow33: h2d.Flow = new h2d.Flow(this.fContent);
         flow33.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow33.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var2199: h2d.Tile;
         switch (var2180) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var2199 = Assets.achievements.getTile((hasAchievement18 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement18 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4319,6 +4005,7 @@ class StatsPanel extends Process {
         flow34.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow34.set_isVertical(true);
         var102 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap17.tile.width * bitmap17.scaleX - flow33.horizontalSpacing);
+        var var2263: String;
         if (!hasAchievement18 && false) {
             var2263 = Lang.t.get("???", null);
         } else {
@@ -4327,6 +4014,7 @@ class StatsPanel extends Process {
         var makeText34: Text = Assets.makeText(var2263, null, true, flow34);
         makeText34.maxWidthWanted = var102;
         makeText34.onResize();
+        var var2274: String;
         if (!hasAchievement18 && false) {
             var2274 = Lang.t.get("???", null);
         } else {
@@ -4343,6 +4031,7 @@ class StatsPanel extends Process {
         var flow35: h2d.Flow = new h2d.Flow(this.fContent);
         flow35.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow35.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var2304: h2d.Tile;
         switch (var2285) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var2304 = Assets.achievements.getTile((hasAchievement19 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement19 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4368,6 +4057,7 @@ class StatsPanel extends Process {
         flow36.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow36.set_isVertical(true);
         var106 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap18.tile.width * bitmap18.scaleX - flow35.horizontalSpacing);
+        var var2368: String;
         if (!hasAchievement19 && false) {
             var2368 = Lang.t.get("???", null);
         } else {
@@ -4376,6 +4066,7 @@ class StatsPanel extends Process {
         var makeText36: Text = Assets.makeText(var2368, null, true, flow36);
         makeText36.maxWidthWanted = var106;
         makeText36.onResize();
+        var var2379: String;
         if (!hasAchievement19 && false) {
             var2379 = Lang.t.get("???", null);
         } else {
@@ -4392,6 +4083,7 @@ class StatsPanel extends Process {
         var flow37: h2d.Flow = new h2d.Flow(this.fContent);
         flow37.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow37.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var2409: h2d.Tile;
         switch (var2390) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var2409 = Assets.achievements.getTile((hasAchievement20 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement20 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4417,6 +4109,7 @@ class StatsPanel extends Process {
         flow38.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow38.set_isVertical(true);
         var110 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap19.tile.width * bitmap19.scaleX - flow37.horizontalSpacing);
+        var var2473: String;
         if (!hasAchievement20 && false) {
             var2473 = Lang.t.get("???", null);
         } else {
@@ -4425,6 +4118,7 @@ class StatsPanel extends Process {
         var makeText38: Text = Assets.makeText(var2473, null, true, flow38);
         makeText38.maxWidthWanted = var110;
         makeText38.onResize();
+        var var2484: String;
         if (!hasAchievement20 && false) {
             var2484 = Lang.t.get("???", null);
         } else {
@@ -4441,6 +4135,7 @@ class StatsPanel extends Process {
         var flow39: h2d.Flow = new h2d.Flow(this.fContent);
         flow39.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow39.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var2514: h2d.Tile;
         switch (var2495) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var2514 = Assets.achievements.getTile((hasAchievement21 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement21 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4466,6 +4161,7 @@ class StatsPanel extends Process {
         flow40.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow40.set_isVertical(true);
         var114 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap20.tile.width * bitmap20.scaleX - flow39.horizontalSpacing);
+        var var2578: String;
         if (!hasAchievement21 && false) {
             var2578 = Lang.t.get("???", null);
         } else {
@@ -4474,6 +4170,7 @@ class StatsPanel extends Process {
         var makeText40: Text = Assets.makeText(var2578, null, true, flow40);
         makeText40.maxWidthWanted = var114;
         makeText40.onResize();
+        var var2589: String;
         if (!hasAchievement21 && false) {
             var2589 = Lang.t.get("???", null);
         } else {
@@ -4490,6 +4187,7 @@ class StatsPanel extends Process {
         var flow41: h2d.Flow = new h2d.Flow(this.fContent);
         flow41.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow41.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var2619: h2d.Tile;
         switch (var2600) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var2619 = Assets.achievements.getTile((hasAchievement22 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement22 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4515,6 +4213,7 @@ class StatsPanel extends Process {
         flow42.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow42.set_isVertical(true);
         var118 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap21.tile.width * bitmap21.scaleX - flow41.horizontalSpacing);
+        var var2683: String;
         if (!hasAchievement22 && false) {
             var2683 = Lang.t.get("???", null);
         } else {
@@ -4523,6 +4222,7 @@ class StatsPanel extends Process {
         var makeText42: Text = Assets.makeText(var2683, null, true, flow42);
         makeText42.maxWidthWanted = var118;
         makeText42.onResize();
+        var var2694: String;
         if (!hasAchievement22 && false) {
             var2694 = Lang.t.get("???", null);
         } else {
@@ -4539,6 +4239,7 @@ class StatsPanel extends Process {
         var flow43: h2d.Flow = new h2d.Flow(this.fContent);
         flow43.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow43.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var2724: h2d.Tile;
         switch (var2705) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var2724 = Assets.achievements.getTile((hasAchievement23 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement23 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4564,6 +4265,7 @@ class StatsPanel extends Process {
         flow44.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow44.set_isVertical(true);
         var122 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap22.tile.width * bitmap22.scaleX - flow43.horizontalSpacing);
+        var var2788: String;
         if (!hasAchievement23 && false) {
             var2788 = Lang.t.get("???", null);
         } else {
@@ -4572,6 +4274,7 @@ class StatsPanel extends Process {
         var makeText44: Text = Assets.makeText(var2788, null, true, flow44);
         makeText44.maxWidthWanted = var122;
         makeText44.onResize();
+        var var2799: String;
         if (!hasAchievement23 && false) {
             var2799 = Lang.t.get("???", null);
         } else {
@@ -4588,6 +4291,7 @@ class StatsPanel extends Process {
         var flow45: h2d.Flow = new h2d.Flow(this.fContent);
         flow45.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow45.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var2829: h2d.Tile;
         switch (var2810) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var2829 = Assets.achievements.getTile((hasAchievement24 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement24 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4613,6 +4317,7 @@ class StatsPanel extends Process {
         flow46.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow46.set_isVertical(true);
         var126 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap23.tile.width * bitmap23.scaleX - flow45.horizontalSpacing);
+        var var2893: String;
         if (!hasAchievement24 && false) {
             var2893 = Lang.t.get("???", null);
         } else {
@@ -4621,6 +4326,7 @@ class StatsPanel extends Process {
         var makeText46: Text = Assets.makeText(var2893, null, true, flow46);
         makeText46.maxWidthWanted = var126;
         makeText46.onResize();
+        var var2904: String;
         if (!hasAchievement24 && false) {
             var2904 = Lang.t.get("???", null);
         } else {
@@ -4637,6 +4343,7 @@ class StatsPanel extends Process {
         var flow47: h2d.Flow = new h2d.Flow(this.fContent);
         flow47.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow47.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var2934: h2d.Tile;
         switch (var2915) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var2934 = Assets.achievements.getTile((hasAchievement25 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement25 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4662,6 +4369,7 @@ class StatsPanel extends Process {
         flow48.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow48.set_isVertical(true);
         var130 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap24.tile.width * bitmap24.scaleX - flow47.horizontalSpacing);
+        var var2998: String;
         if (!hasAchievement25 && false) {
             var2998 = Lang.t.get("???", null);
         } else {
@@ -4670,6 +4378,7 @@ class StatsPanel extends Process {
         var makeText48: Text = Assets.makeText(var2998, null, true, flow48);
         makeText48.maxWidthWanted = var130;
         makeText48.onResize();
+        var var3009: String;
         if (!hasAchievement25 && false) {
             var3009 = Lang.t.get("???", null);
         } else {
@@ -4686,6 +4395,7 @@ class StatsPanel extends Process {
         var flow49: h2d.Flow = new h2d.Flow(this.fContent);
         flow49.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow49.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var3039: h2d.Tile;
         switch (var3020) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var3039 = Assets.achievements.getTile((hasAchievement26 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement26 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4711,6 +4421,7 @@ class StatsPanel extends Process {
         flow50.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow50.set_isVertical(true);
         var134 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap25.tile.width * bitmap25.scaleX - flow49.horizontalSpacing);
+        var var3103: String;
         if (!hasAchievement26 && false) {
             var3103 = Lang.t.get("???", null);
         } else {
@@ -4719,6 +4430,7 @@ class StatsPanel extends Process {
         var makeText50: Text = Assets.makeText(var3103, null, true, flow50);
         makeText50.maxWidthWanted = var134;
         makeText50.onResize();
+        var var3114: String;
         if (!hasAchievement26 && false) {
             var3114 = Lang.t.get("???", null);
         } else {
@@ -4735,6 +4447,7 @@ class StatsPanel extends Process {
         var flow51: h2d.Flow = new h2d.Flow(this.fContent);
         flow51.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow51.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var3144: h2d.Tile;
         switch (var3125) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var3144 = Assets.achievements.getTile((hasAchievement27 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement27 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4760,6 +4473,7 @@ class StatsPanel extends Process {
         flow52.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow52.set_isVertical(true);
         var138 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap26.tile.width * bitmap26.scaleX - flow51.horizontalSpacing);
+        var var3208: String;
         if (!hasAchievement27 && false) {
             var3208 = Lang.t.get("???", null);
         } else {
@@ -4768,6 +4482,7 @@ class StatsPanel extends Process {
         var makeText52: Text = Assets.makeText(var3208, null, true, flow52);
         makeText52.maxWidthWanted = var138;
         makeText52.onResize();
+        var var3219: String;
         if (!hasAchievement27 && false) {
             var3219 = Lang.t.get("???", null);
         } else {
@@ -4784,6 +4499,7 @@ class StatsPanel extends Process {
         var flow53: h2d.Flow = new h2d.Flow(this.fContent);
         flow53.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow53.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var3249: h2d.Tile;
         switch (var3230) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var3249 = Assets.achievements.getTile((hasAchievement28 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement28 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4809,6 +4525,7 @@ class StatsPanel extends Process {
         flow54.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow54.set_isVertical(true);
         var142 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap27.tile.width * bitmap27.scaleX - flow53.horizontalSpacing);
+        var var3312: String;
         if (!hasAchievement28) {
             var3312 = Lang.t.get("???", null);
         } else {
@@ -4817,6 +4534,7 @@ class StatsPanel extends Process {
         var makeText54: Text = Assets.makeText(var3312, null, true, flow54);
         makeText54.maxWidthWanted = var142;
         makeText54.onResize();
+        var var3322: String;
         if (!hasAchievement28) {
             var3322 = Lang.t.get("???", null);
         } else {
@@ -4833,6 +4551,7 @@ class StatsPanel extends Process {
         var flow55: h2d.Flow = new h2d.Flow(this.fContent);
         flow55.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow55.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var3352: h2d.Tile;
         switch (var3333) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var3352 = Assets.achievements.getTile((hasAchievement29 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement29 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4858,6 +4577,7 @@ class StatsPanel extends Process {
         flow56.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow56.set_isVertical(true);
         var146 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap28.tile.width * bitmap28.scaleX - flow55.horizontalSpacing);
+        var var3415: String;
         if (!hasAchievement29) {
             var3415 = Lang.t.get("???", null);
         } else {
@@ -4866,6 +4586,7 @@ class StatsPanel extends Process {
         var makeText56: Text = Assets.makeText(var3415, null, true, flow56);
         makeText56.maxWidthWanted = var146;
         makeText56.onResize();
+        var var3425: String;
         if (!hasAchievement29) {
             var3425 = Lang.t.get("???", null);
         } else {
@@ -4882,6 +4603,7 @@ class StatsPanel extends Process {
         var flow57: h2d.Flow = new h2d.Flow(this.fContent);
         flow57.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow57.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var3455: h2d.Tile;
         switch (var3436) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var3455 = Assets.achievements.getTile((hasAchievement30 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement30 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4907,6 +4629,7 @@ class StatsPanel extends Process {
         flow58.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow58.set_isVertical(true);
         var150 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap29.tile.width * bitmap29.scaleX - flow57.horizontalSpacing);
+        var var3519: String;
         if (!hasAchievement30 && false) {
             var3519 = Lang.t.get("???", null);
         } else {
@@ -4915,6 +4638,7 @@ class StatsPanel extends Process {
         var makeText58: Text = Assets.makeText(var3519, null, true, flow58);
         makeText58.maxWidthWanted = var150;
         makeText58.onResize();
+        var var3530: String;
         if (!hasAchievement30 && false) {
             var3530 = Lang.t.get("???", null);
         } else {
@@ -4931,6 +4655,7 @@ class StatsPanel extends Process {
         var flow59: h2d.Flow = new h2d.Flow(this.fContent);
         flow59.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow59.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var3560: h2d.Tile;
         switch (var3541) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var3560 = Assets.achievements.getTile((hasAchievement31 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement31 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -4956,6 +4681,7 @@ class StatsPanel extends Process {
         flow60.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow60.set_isVertical(true);
         var154 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap30.tile.width * bitmap30.scaleX - flow59.horizontalSpacing);
+        var var3624: String;
         if (!hasAchievement31 && false) {
             var3624 = Lang.t.get("???", null);
         } else {
@@ -4964,6 +4690,7 @@ class StatsPanel extends Process {
         var makeText60: Text = Assets.makeText(var3624, null, true, flow60);
         makeText60.maxWidthWanted = var154;
         makeText60.onResize();
+        var var3635: String;
         if (!hasAchievement31 && false) {
             var3635 = Lang.t.get("???", null);
         } else {
@@ -4980,6 +4707,7 @@ class StatsPanel extends Process {
         var flow61: h2d.Flow = new h2d.Flow(this.fContent);
         flow61.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow61.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var3665: h2d.Tile;
         switch (var3646) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var3665 = Assets.achievements.getTile((hasAchievement32 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement32 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5005,6 +4733,7 @@ class StatsPanel extends Process {
         flow62.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow62.set_isVertical(true);
         var158 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap31.tile.width * bitmap31.scaleX - flow61.horizontalSpacing);
+        var var3729: String;
         if (!hasAchievement32 && false) {
             var3729 = Lang.t.get("???", null);
         } else {
@@ -5013,6 +4742,7 @@ class StatsPanel extends Process {
         var makeText62: Text = Assets.makeText(var3729, null, true, flow62);
         makeText62.maxWidthWanted = var158;
         makeText62.onResize();
+        var var3740: String;
         if (!hasAchievement32 && false) {
             var3740 = Lang.t.get("???", null);
         } else {
@@ -5029,6 +4759,7 @@ class StatsPanel extends Process {
         var flow63: h2d.Flow = new h2d.Flow(this.fContent);
         flow63.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow63.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var3770: h2d.Tile;
         switch (var3751) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var3770 = Assets.achievements.getTile((hasAchievement33 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement33 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5054,6 +4785,7 @@ class StatsPanel extends Process {
         flow64.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow64.set_isVertical(true);
         var162 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap32.tile.width * bitmap32.scaleX - flow63.horizontalSpacing);
+        var var3834: String;
         if (!hasAchievement33 && false) {
             var3834 = Lang.t.get("???", null);
         } else {
@@ -5062,6 +4794,7 @@ class StatsPanel extends Process {
         var makeText64: Text = Assets.makeText(var3834, null, true, flow64);
         makeText64.maxWidthWanted = var162;
         makeText64.onResize();
+        var var3845: String;
         if (!hasAchievement33 && false) {
             var3845 = Lang.t.get("???", null);
         } else {
@@ -5078,6 +4811,7 @@ class StatsPanel extends Process {
         var flow65: h2d.Flow = new h2d.Flow(this.fContent);
         flow65.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow65.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var3875: h2d.Tile;
         switch (var3856) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var3875 = Assets.achievements.getTile((hasAchievement34 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement34 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5103,6 +4837,7 @@ class StatsPanel extends Process {
         flow66.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow66.set_isVertical(true);
         var166 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap33.tile.width * bitmap33.scaleX - flow65.horizontalSpacing);
+        var var3939: String;
         if (!hasAchievement34 && false) {
             var3939 = Lang.t.get("???", null);
         } else {
@@ -5111,6 +4846,7 @@ class StatsPanel extends Process {
         var makeText66: Text = Assets.makeText(var3939, null, true, flow66);
         makeText66.maxWidthWanted = var166;
         makeText66.onResize();
+        var var3950: String;
         if (!hasAchievement34 && false) {
             var3950 = Lang.t.get("???", null);
         } else {
@@ -5127,6 +4863,7 @@ class StatsPanel extends Process {
         var flow67: h2d.Flow = new h2d.Flow(this.fContent);
         flow67.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow67.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var3980: h2d.Tile;
         switch (var3961) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var3980 = Assets.achievements.getTile((hasAchievement35 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement35 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5152,6 +4889,7 @@ class StatsPanel extends Process {
         flow68.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow68.set_isVertical(true);
         var170 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap34.tile.width * bitmap34.scaleX - flow67.horizontalSpacing);
+        var var4043: String;
         if (!hasAchievement35) {
             var4043 = Lang.t.get("???", null);
         } else {
@@ -5160,6 +4898,7 @@ class StatsPanel extends Process {
         var makeText68: Text = Assets.makeText(var4043, null, true, flow68);
         makeText68.maxWidthWanted = var170;
         makeText68.onResize();
+        var var4053: String;
         if (!hasAchievement35) {
             var4053 = Lang.t.get("???", null);
         } else {
@@ -5176,6 +4915,7 @@ class StatsPanel extends Process {
         var flow69: h2d.Flow = new h2d.Flow(this.fContent);
         flow69.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow69.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var4083: h2d.Tile;
         switch (var4064) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var4083 = Assets.achievements.getTile((hasAchievement36 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement36 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5201,6 +4941,7 @@ class StatsPanel extends Process {
         flow70.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow70.set_isVertical(true);
         var174 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap35.tile.width * bitmap35.scaleX - flow69.horizontalSpacing);
+        var var4147: String;
         if (!hasAchievement36 && false) {
             var4147 = Lang.t.get("???", null);
         } else {
@@ -5209,6 +4950,7 @@ class StatsPanel extends Process {
         var makeText70: Text = Assets.makeText(var4147, null, true, flow70);
         makeText70.maxWidthWanted = var174;
         makeText70.onResize();
+        var var4158: String;
         if (!hasAchievement36 && false) {
             var4158 = Lang.t.get("???", null);
         } else {
@@ -5225,6 +4967,7 @@ class StatsPanel extends Process {
         var flow71: h2d.Flow = new h2d.Flow(this.fContent);
         flow71.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow71.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var4188: h2d.Tile;
         switch (var4169) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var4188 = Assets.achievements.getTile((hasAchievement37 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement37 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5250,6 +4993,7 @@ class StatsPanel extends Process {
         flow72.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow72.set_isVertical(true);
         var178 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap36.tile.width * bitmap36.scaleX - flow71.horizontalSpacing);
+        var var4252: String;
         if (!hasAchievement37 && false) {
             var4252 = Lang.t.get("???", null);
         } else {
@@ -5258,6 +5002,7 @@ class StatsPanel extends Process {
         var makeText72: Text = Assets.makeText(var4252, null, true, flow72);
         makeText72.maxWidthWanted = var178;
         makeText72.onResize();
+        var var4263: String;
         if (!hasAchievement37 && false) {
             var4263 = Lang.t.get("???", null);
         } else {
@@ -5274,6 +5019,7 @@ class StatsPanel extends Process {
         var flow73: h2d.Flow = new h2d.Flow(this.fContent);
         flow73.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow73.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var4293: h2d.Tile;
         switch (var4274) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var4293 = Assets.achievements.getTile((hasAchievement38 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement38 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5299,6 +5045,7 @@ class StatsPanel extends Process {
         flow74.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow74.set_isVertical(true);
         var182 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap37.tile.width * bitmap37.scaleX - flow73.horizontalSpacing);
+        var var4357: String;
         if (!hasAchievement38 && false) {
             var4357 = Lang.t.get("???", null);
         } else {
@@ -5307,6 +5054,7 @@ class StatsPanel extends Process {
         var makeText74: Text = Assets.makeText(var4357, null, true, flow74);
         makeText74.maxWidthWanted = var182;
         makeText74.onResize();
+        var var4368: String;
         if (!hasAchievement38 && false) {
             var4368 = Lang.t.get("???", null);
         } else {
@@ -5323,6 +5071,7 @@ class StatsPanel extends Process {
         var flow75: h2d.Flow = new h2d.Flow(this.fContent);
         flow75.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow75.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var4398: h2d.Tile;
         switch (var4379) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var4398 = Assets.achievements.getTile((hasAchievement39 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement39 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5348,6 +5097,7 @@ class StatsPanel extends Process {
         flow76.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow76.set_isVertical(true);
         var186 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap38.tile.width * bitmap38.scaleX - flow75.horizontalSpacing);
+        var var4462: String;
         if (!hasAchievement39 && false) {
             var4462 = Lang.t.get("???", null);
         } else {
@@ -5356,6 +5106,7 @@ class StatsPanel extends Process {
         var makeText76: Text = Assets.makeText(var4462, null, true, flow76);
         makeText76.maxWidthWanted = var186;
         makeText76.onResize();
+        var var4473: String;
         if (!hasAchievement39 && false) {
             var4473 = Lang.t.get("???", null);
         } else {
@@ -5372,6 +5123,7 @@ class StatsPanel extends Process {
         var flow77: h2d.Flow = new h2d.Flow(this.fContent);
         flow77.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow77.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var4503: h2d.Tile;
         switch (var4484) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var4503 = Assets.achievements.getTile((hasAchievement40 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement40 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5397,6 +5149,7 @@ class StatsPanel extends Process {
         flow78.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow78.set_isVertical(true);
         var190 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap39.tile.width * bitmap39.scaleX - flow77.horizontalSpacing);
+        var var4566: String;
         if (!hasAchievement40) {
             var4566 = Lang.t.get("???", null);
         } else {
@@ -5405,6 +5158,7 @@ class StatsPanel extends Process {
         var makeText78: Text = Assets.makeText(var4566, null, true, flow78);
         makeText78.maxWidthWanted = var190;
         makeText78.onResize();
+        var var4576: String;
         if (!hasAchievement40) {
             var4576 = Lang.t.get("???", null);
         } else {
@@ -5421,6 +5175,7 @@ class StatsPanel extends Process {
         var flow79: h2d.Flow = new h2d.Flow(this.fContent);
         flow79.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow79.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var4606: h2d.Tile;
         switch (var4587) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var4606 = Assets.achievements.getTile((hasAchievement41 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement41 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5446,6 +5201,7 @@ class StatsPanel extends Process {
         flow80.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow80.set_isVertical(true);
         var194 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap40.tile.width * bitmap40.scaleX - flow79.horizontalSpacing);
+        var var4669: String;
         if (!hasAchievement41) {
             var4669 = Lang.t.get("???", null);
         } else {
@@ -5454,6 +5210,7 @@ class StatsPanel extends Process {
         var makeText80: Text = Assets.makeText(var4669, null, true, flow80);
         makeText80.maxWidthWanted = var194;
         makeText80.onResize();
+        var var4679: String;
         if (!hasAchievement41) {
             var4679 = Lang.t.get("???", null);
         } else {
@@ -5470,6 +5227,7 @@ class StatsPanel extends Process {
         var flow81: h2d.Flow = new h2d.Flow(this.fContent);
         flow81.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow81.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var4709: h2d.Tile;
         switch (var4690) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var4709 = Assets.achievements.getTile((hasAchievement42 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement42 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5495,6 +5253,7 @@ class StatsPanel extends Process {
         flow82.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow82.set_isVertical(true);
         var198 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap41.tile.width * bitmap41.scaleX - flow81.horizontalSpacing);
+        var var4772: String;
         if (!hasAchievement42) {
             var4772 = Lang.t.get("???", null);
         } else {
@@ -5503,6 +5262,7 @@ class StatsPanel extends Process {
         var makeText82: Text = Assets.makeText(var4772, null, true, flow82);
         makeText82.maxWidthWanted = var198;
         makeText82.onResize();
+        var var4782: String;
         if (!hasAchievement42) {
             var4782 = Lang.t.get("???", null);
         } else {
@@ -5519,6 +5279,7 @@ class StatsPanel extends Process {
         var flow83: h2d.Flow = new h2d.Flow(this.fContent);
         flow83.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow83.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var4812: h2d.Tile;
         switch (var4793) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var4812 = Assets.achievements.getTile((hasAchievement43 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement43 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5544,6 +5305,7 @@ class StatsPanel extends Process {
         flow84.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow84.set_isVertical(true);
         var202 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap42.tile.width * bitmap42.scaleX - flow83.horizontalSpacing);
+        var var4875: String;
         if (!hasAchievement43) {
             var4875 = Lang.t.get("???", null);
         } else {
@@ -5552,6 +5314,7 @@ class StatsPanel extends Process {
         var makeText84: Text = Assets.makeText(var4875, null, true, flow84);
         makeText84.maxWidthWanted = var202;
         makeText84.onResize();
+        var var4885: String;
         if (!hasAchievement43) {
             var4885 = Lang.t.get("???", null);
         } else {
@@ -5568,6 +5331,7 @@ class StatsPanel extends Process {
         var flow85: h2d.Flow = new h2d.Flow(this.fContent);
         flow85.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow85.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var4915: h2d.Tile;
         switch (var4896) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var4915 = Assets.achievements.getTile((hasAchievement44 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement44 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5593,6 +5357,7 @@ class StatsPanel extends Process {
         flow86.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow86.set_isVertical(true);
         var206 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap43.tile.width * bitmap43.scaleX - flow85.horizontalSpacing);
+        var var4978: String;
         if (!hasAchievement44) {
             var4978 = Lang.t.get("???", null);
         } else {
@@ -5601,6 +5366,7 @@ class StatsPanel extends Process {
         var makeText86: Text = Assets.makeText(var4978, null, true, flow86);
         makeText86.maxWidthWanted = var206;
         makeText86.onResize();
+        var var4988: String;
         if (!hasAchievement44) {
             var4988 = Lang.t.get("???", null);
         } else {
@@ -5617,6 +5383,7 @@ class StatsPanel extends Process {
         var flow87: h2d.Flow = new h2d.Flow(this.fContent);
         flow87.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow87.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var5018: h2d.Tile;
         switch (var4999) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var5018 = Assets.achievements.getTile((hasAchievement45 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement45 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5642,6 +5409,7 @@ class StatsPanel extends Process {
         flow88.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow88.set_isVertical(true);
         var210 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap44.tile.width * bitmap44.scaleX - flow87.horizontalSpacing);
+        var var5081: String;
         if (!hasAchievement45) {
             var5081 = Lang.t.get("???", null);
         } else {
@@ -5650,6 +5418,7 @@ class StatsPanel extends Process {
         var makeText88: Text = Assets.makeText(var5081, null, true, flow88);
         makeText88.maxWidthWanted = var210;
         makeText88.onResize();
+        var var5091: String;
         if (!hasAchievement45) {
             var5091 = Lang.t.get("???", null);
         } else {
@@ -5666,6 +5435,7 @@ class StatsPanel extends Process {
         var flow89: h2d.Flow = new h2d.Flow(this.fContent);
         flow89.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow89.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var5121: h2d.Tile;
         switch (var5102) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var5121 = Assets.achievements.getTile((hasAchievement46 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement46 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5691,6 +5461,7 @@ class StatsPanel extends Process {
         flow90.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow90.set_isVertical(true);
         var214 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap45.tile.width * bitmap45.scaleX - flow89.horizontalSpacing);
+        var var5185: String;
         if (!hasAchievement46 && false) {
             var5185 = Lang.t.get("???", null);
         } else {
@@ -5699,6 +5470,7 @@ class StatsPanel extends Process {
         var makeText90: Text = Assets.makeText(var5185, null, true, flow90);
         makeText90.maxWidthWanted = var214;
         makeText90.onResize();
+        var var5196: String;
         if (!hasAchievement46 && false) {
             var5196 = Lang.t.get("???", null);
         } else {
@@ -5715,6 +5487,7 @@ class StatsPanel extends Process {
         var flow91: h2d.Flow = new h2d.Flow(this.fContent);
         flow91.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow91.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var5226: h2d.Tile;
         switch (var5207) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var5226 = Assets.achievements.getTile((hasAchievement47 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement47 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5740,6 +5513,7 @@ class StatsPanel extends Process {
         flow92.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow92.set_isVertical(true);
         var218 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap46.tile.width * bitmap46.scaleX - flow91.horizontalSpacing);
+        var var5289: String;
         if (!hasAchievement47) {
             var5289 = Lang.t.get("???", null);
         } else {
@@ -5748,6 +5522,7 @@ class StatsPanel extends Process {
         var makeText92: Text = Assets.makeText(var5289, null, true, flow92);
         makeText92.maxWidthWanted = var218;
         makeText92.onResize();
+        var var5299: String;
         if (!hasAchievement47) {
             var5299 = Lang.t.get("???", null);
         } else {
@@ -5764,6 +5539,7 @@ class StatsPanel extends Process {
         var flow93: h2d.Flow = new h2d.Flow(this.fContent);
         flow93.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow93.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var5329: h2d.Tile;
         switch (var5310) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var5329 = Assets.achievements.getTile((hasAchievement48 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement48 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5789,6 +5565,7 @@ class StatsPanel extends Process {
         flow94.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow94.set_isVertical(true);
         var222 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap47.tile.width * bitmap47.scaleX - flow93.horizontalSpacing);
+        var var5393: String;
         if (!hasAchievement48 && false) {
             var5393 = Lang.t.get("???", null);
         } else {
@@ -5797,6 +5574,7 @@ class StatsPanel extends Process {
         var makeText94: Text = Assets.makeText(var5393, null, true, flow94);
         makeText94.maxWidthWanted = var222;
         makeText94.onResize();
+        var var5404: String;
         if (!hasAchievement48 && false) {
             var5404 = Lang.t.get("???", null);
         } else {
@@ -5837,6 +5615,7 @@ class StatsPanel extends Process {
         var flow95: h2d.Flow = new h2d.Flow(this.fContent);
         flow95.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow95.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var5458: h2d.Tile;
         switch (var5439) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var5458 = Assets.achievements.getTile((hasAchievement49 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement49 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5862,6 +5641,7 @@ class StatsPanel extends Process {
         flow96.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow96.set_isVertical(true);
         var234 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap48.tile.width * bitmap48.scaleX - flow95.horizontalSpacing);
+        var var5522: String;
         if (!hasAchievement49 && false) {
             var5522 = Lang.t.get("???", null);
         } else {
@@ -5870,6 +5650,7 @@ class StatsPanel extends Process {
         var makeText96: Text = Assets.makeText(var5522, null, true, flow96);
         makeText96.maxWidthWanted = var234;
         makeText96.onResize();
+        var var5533: String;
         if (!hasAchievement49 && false) {
             var5533 = Lang.t.get("???", null);
         } else {
@@ -5886,6 +5667,7 @@ class StatsPanel extends Process {
         var flow97: h2d.Flow = new h2d.Flow(this.fContent);
         flow97.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow97.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var5563: h2d.Tile;
         switch (var5544) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var5563 = Assets.achievements.getTile((hasAchievement50 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement50 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5911,6 +5693,7 @@ class StatsPanel extends Process {
         flow98.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow98.set_isVertical(true);
         var238 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap49.tile.width * bitmap49.scaleX - flow97.horizontalSpacing);
+        var var5627: String;
         if (!hasAchievement50 && false) {
             var5627 = Lang.t.get("???", null);
         } else {
@@ -5919,6 +5702,7 @@ class StatsPanel extends Process {
         var makeText98: Text = Assets.makeText(var5627, null, true, flow98);
         makeText98.maxWidthWanted = var238;
         makeText98.onResize();
+        var var5638: String;
         if (!hasAchievement50 && false) {
             var5638 = Lang.t.get("???", null);
         } else {
@@ -5935,6 +5719,7 @@ class StatsPanel extends Process {
         var flow99: h2d.Flow = new h2d.Flow(this.fContent);
         flow99.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow99.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var5668: h2d.Tile;
         switch (var5649) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var5668 = Assets.achievements.getTile((hasAchievement51 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement51 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -5960,6 +5745,7 @@ class StatsPanel extends Process {
         flow100.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow100.set_isVertical(true);
         var242 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap50.tile.width * bitmap50.scaleX - flow99.horizontalSpacing);
+        var var5732: String;
         if (!hasAchievement51 && false) {
             var5732 = Lang.t.get("???", null);
         } else {
@@ -5968,6 +5754,7 @@ class StatsPanel extends Process {
         var makeText100: Text = Assets.makeText(var5732, null, true, flow100);
         makeText100.maxWidthWanted = var242;
         makeText100.onResize();
+        var var5743: String;
         if (!hasAchievement51 && false) {
             var5743 = Lang.t.get("???", null);
         } else {
@@ -5984,6 +5771,7 @@ class StatsPanel extends Process {
         var flow101: h2d.Flow = new h2d.Flow(this.fContent);
         flow101.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow101.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var5773: h2d.Tile;
         switch (var5754) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var5773 = Assets.achievements.getTile((hasAchievement52 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement52 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6009,6 +5797,7 @@ class StatsPanel extends Process {
         flow102.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow102.set_isVertical(true);
         var246 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap51.tile.width * bitmap51.scaleX - flow101.horizontalSpacing);
+        var var5837: String;
         if (!hasAchievement52 && false) {
             var5837 = Lang.t.get("???", null);
         } else {
@@ -6017,6 +5806,7 @@ class StatsPanel extends Process {
         var makeText102: Text = Assets.makeText(var5837, null, true, flow102);
         makeText102.maxWidthWanted = var246;
         makeText102.onResize();
+        var var5848: String;
         if (!hasAchievement52 && false) {
             var5848 = Lang.t.get("???", null);
         } else {
@@ -6033,6 +5823,7 @@ class StatsPanel extends Process {
         var flow103: h2d.Flow = new h2d.Flow(this.fContent);
         flow103.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow103.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var5878: h2d.Tile;
         switch (var5859) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var5878 = Assets.achievements.getTile((hasAchievement53 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement53 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6058,6 +5849,7 @@ class StatsPanel extends Process {
         flow104.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow104.set_isVertical(true);
         var250 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap52.tile.width * bitmap52.scaleX - flow103.horizontalSpacing);
+        var var5942: String;
         if (!hasAchievement53 && false) {
             var5942 = Lang.t.get("???", null);
         } else {
@@ -6066,6 +5858,7 @@ class StatsPanel extends Process {
         var makeText104: Text = Assets.makeText(var5942, null, true, flow104);
         makeText104.maxWidthWanted = var250;
         makeText104.onResize();
+        var var5953: String;
         if (!hasAchievement53 && false) {
             var5953 = Lang.t.get("???", null);
         } else {
@@ -6106,6 +5899,7 @@ class StatsPanel extends Process {
         var flow105: h2d.Flow = new h2d.Flow(this.fContent);
         flow105.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow105.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var6014: h2d.Tile;
         switch (var5995) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var6014 = Assets.achievements.getTile((hasAchievement54 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement54 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6131,6 +5925,7 @@ class StatsPanel extends Process {
         flow106.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow106.set_isVertical(true);
         var255 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap53.tile.width * bitmap53.scaleX - flow105.horizontalSpacing);
+        var var6078: String;
         if (!hasAchievement54 && false) {
             var6078 = Lang.t.get("???", null);
         } else {
@@ -6139,6 +5934,7 @@ class StatsPanel extends Process {
         var makeText106: Text = Assets.makeText(var6078, null, true, flow106);
         makeText106.maxWidthWanted = var255;
         makeText106.onResize();
+        var var6089: String;
         if (!hasAchievement54 && false) {
             var6089 = Lang.t.get("???", null);
         } else {
@@ -6155,6 +5951,7 @@ class StatsPanel extends Process {
         var flow107: h2d.Flow = new h2d.Flow(this.fContent);
         flow107.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow107.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var6119: h2d.Tile;
         switch (var6100) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var6119 = Assets.achievements.getTile((hasAchievement55 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement55 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6180,6 +5977,7 @@ class StatsPanel extends Process {
         flow108.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow108.set_isVertical(true);
         var259 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap54.tile.width * bitmap54.scaleX - flow107.horizontalSpacing);
+        var var6182: String;
         if (!hasAchievement55) {
             var6182 = Lang.t.get("???", null);
         } else {
@@ -6188,6 +5986,7 @@ class StatsPanel extends Process {
         var makeText108: Text = Assets.makeText(var6182, null, true, flow108);
         makeText108.maxWidthWanted = var259;
         makeText108.onResize();
+        var var6192: String;
         if (!hasAchievement55) {
             var6192 = Lang.t.get("???", null);
         } else {
@@ -6204,6 +6003,7 @@ class StatsPanel extends Process {
         var flow109: h2d.Flow = new h2d.Flow(this.fContent);
         flow109.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow109.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var6222: h2d.Tile;
         switch (var6203) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var6222 = Assets.achievements.getTile((hasAchievement56 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement56 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6229,6 +6029,7 @@ class StatsPanel extends Process {
         flow110.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow110.set_isVertical(true);
         var263 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap55.tile.width * bitmap55.scaleX - flow109.horizontalSpacing);
+        var var6285: String;
         if (!hasAchievement56) {
             var6285 = Lang.t.get("???", null);
         } else {
@@ -6237,6 +6038,7 @@ class StatsPanel extends Process {
         var makeText110: Text = Assets.makeText(var6285, null, true, flow110);
         makeText110.maxWidthWanted = var263;
         makeText110.onResize();
+        var var6295: String;
         if (!hasAchievement56) {
             var6295 = Lang.t.get("???", null);
         } else {
@@ -6253,6 +6055,7 @@ class StatsPanel extends Process {
         var flow111: h2d.Flow = new h2d.Flow(this.fContent);
         flow111.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow111.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var6325: h2d.Tile;
         switch (var6306) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var6325 = Assets.achievements.getTile((hasAchievement57 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement57 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6278,6 +6081,7 @@ class StatsPanel extends Process {
         flow112.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow112.set_isVertical(true);
         var267 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap56.tile.width * bitmap56.scaleX - flow111.horizontalSpacing);
+        var var6388: String;
         if (!hasAchievement57) {
             var6388 = Lang.t.get("???", null);
         } else {
@@ -6286,6 +6090,7 @@ class StatsPanel extends Process {
         var makeText112: Text = Assets.makeText(var6388, null, true, flow112);
         makeText112.maxWidthWanted = var267;
         makeText112.onResize();
+        var var6398: String;
         if (!hasAchievement57) {
             var6398 = Lang.t.get("???", null);
         } else {
@@ -6302,6 +6107,7 @@ class StatsPanel extends Process {
         var flow113: h2d.Flow = new h2d.Flow(this.fContent);
         flow113.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow113.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var6428: h2d.Tile;
         switch (var6409) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var6428 = Assets.achievements.getTile((hasAchievement58 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement58 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6327,6 +6133,7 @@ class StatsPanel extends Process {
         flow114.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow114.set_isVertical(true);
         var271 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap57.tile.width * bitmap57.scaleX - flow113.horizontalSpacing);
+        var var6492: String;
         if (!hasAchievement58 && false) {
             var6492 = Lang.t.get("???", null);
         } else {
@@ -6335,6 +6142,7 @@ class StatsPanel extends Process {
         var makeText114: Text = Assets.makeText(var6492, null, true, flow114);
         makeText114.maxWidthWanted = var271;
         makeText114.onResize();
+        var var6503: String;
         if (!hasAchievement58 && false) {
             var6503 = Lang.t.get("???", null);
         } else {
@@ -6351,6 +6159,7 @@ class StatsPanel extends Process {
         var flow115: h2d.Flow = new h2d.Flow(this.fContent);
         flow115.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow115.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var6533: h2d.Tile;
         switch (var6514) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var6533 = Assets.achievements.getTile((hasAchievement59 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement59 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6376,6 +6185,7 @@ class StatsPanel extends Process {
         flow116.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow116.set_isVertical(true);
         var275 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap58.tile.width * bitmap58.scaleX - flow115.horizontalSpacing);
+        var var6597: String;
         if (!hasAchievement59 && false) {
             var6597 = Lang.t.get("???", null);
         } else {
@@ -6384,6 +6194,7 @@ class StatsPanel extends Process {
         var makeText116: Text = Assets.makeText(var6597, null, true, flow116);
         makeText116.maxWidthWanted = var275;
         makeText116.onResize();
+        var var6608: String;
         if (!hasAchievement59 && false) {
             var6608 = Lang.t.get("???", null);
         } else {
@@ -6400,6 +6211,7 @@ class StatsPanel extends Process {
         var flow117: h2d.Flow = new h2d.Flow(this.fContent);
         flow117.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow117.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var6638: h2d.Tile;
         switch (var6619) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var6638 = Assets.achievements.getTile((hasAchievement60 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement60 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6425,6 +6237,7 @@ class StatsPanel extends Process {
         flow118.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow118.set_isVertical(true);
         var279 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap59.tile.width * bitmap59.scaleX - flow117.horizontalSpacing);
+        var var6701: String;
         if (!hasAchievement60) {
             var6701 = Lang.t.get("???", null);
         } else {
@@ -6433,6 +6246,7 @@ class StatsPanel extends Process {
         var makeText118: Text = Assets.makeText(var6701, null, true, flow118);
         makeText118.maxWidthWanted = var279;
         makeText118.onResize();
+        var var6711: String;
         if (!hasAchievement60) {
             var6711 = Lang.t.get("???", null);
         } else {
@@ -6449,6 +6263,7 @@ class StatsPanel extends Process {
         var flow119: h2d.Flow = new h2d.Flow(this.fContent);
         flow119.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow119.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var6741: h2d.Tile;
         switch (var6722) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var6741 = Assets.achievements.getTile((hasAchievement61 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement61 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6474,6 +6289,7 @@ class StatsPanel extends Process {
         flow120.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow120.set_isVertical(true);
         var283 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap60.tile.width * bitmap60.scaleX - flow119.horizontalSpacing);
+        var var6805: String;
         if (!hasAchievement61 && false) {
             var6805 = Lang.t.get("???", null);
         } else {
@@ -6482,6 +6298,7 @@ class StatsPanel extends Process {
         var makeText120: Text = Assets.makeText(var6805, null, true, flow120);
         makeText120.maxWidthWanted = var283;
         makeText120.onResize();
+        var var6816: String;
         if (!hasAchievement61 && false) {
             var6816 = Lang.t.get("???", null);
         } else {
@@ -6498,6 +6315,7 @@ class StatsPanel extends Process {
         var flow121: h2d.Flow = new h2d.Flow(this.fContent);
         flow121.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow121.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var6846: h2d.Tile;
         switch (var6827) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var6846 = Assets.achievements.getTile((hasAchievement62 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement62 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6523,6 +6341,7 @@ class StatsPanel extends Process {
         flow122.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow122.set_isVertical(true);
         var287 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap61.tile.width * bitmap61.scaleX - flow121.horizontalSpacing);
+        var var6909: String;
         if (!hasAchievement62) {
             var6909 = Lang.t.get("???", null);
         } else {
@@ -6531,6 +6350,7 @@ class StatsPanel extends Process {
         var makeText122: Text = Assets.makeText(var6909, null, true, flow122);
         makeText122.maxWidthWanted = var287;
         makeText122.onResize();
+        var var6919: String;
         if (!hasAchievement62) {
             var6919 = Lang.t.get("???", null);
         } else {
@@ -6547,6 +6367,7 @@ class StatsPanel extends Process {
         var flow123: h2d.Flow = new h2d.Flow(this.fContent);
         flow123.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow123.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var6949: h2d.Tile;
         switch (var6930) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var6949 = Assets.achievements.getTile((hasAchievement63 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement63 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6572,6 +6393,7 @@ class StatsPanel extends Process {
         flow124.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow124.set_isVertical(true);
         var291 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap62.tile.width * bitmap62.scaleX - flow123.horizontalSpacing);
+        var var7013: String;
         if (!hasAchievement63 && false) {
             var7013 = Lang.t.get("???", null);
         } else {
@@ -6580,6 +6402,7 @@ class StatsPanel extends Process {
         var makeText124: Text = Assets.makeText(var7013, null, true, flow124);
         makeText124.maxWidthWanted = var291;
         makeText124.onResize();
+        var var7024: String;
         if (!hasAchievement63 && false) {
             var7024 = Lang.t.get("???", null);
         } else {
@@ -6596,6 +6419,7 @@ class StatsPanel extends Process {
         var flow125: h2d.Flow = new h2d.Flow(this.fContent);
         flow125.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow125.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var7054: h2d.Tile;
         switch (var7035) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var7054 = Assets.achievements.getTile((hasAchievement64 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement64 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6621,6 +6445,7 @@ class StatsPanel extends Process {
         flow126.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow126.set_isVertical(true);
         var295 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap63.tile.width * bitmap63.scaleX - flow125.horizontalSpacing);
+        var var7117: String;
         if (!hasAchievement64) {
             var7117 = Lang.t.get("???", null);
         } else {
@@ -6629,6 +6454,7 @@ class StatsPanel extends Process {
         var makeText126: Text = Assets.makeText(var7117, null, true, flow126);
         makeText126.maxWidthWanted = var295;
         makeText126.onResize();
+        var var7127: String;
         if (!hasAchievement64) {
             var7127 = Lang.t.get("???", null);
         } else {
@@ -6645,6 +6471,7 @@ class StatsPanel extends Process {
         var flow127: h2d.Flow = new h2d.Flow(this.fContent);
         flow127.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow127.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var7157: h2d.Tile;
         switch (var7138) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var7157 = Assets.achievements.getTile((hasAchievement65 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement65 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6670,6 +6497,7 @@ class StatsPanel extends Process {
         flow128.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow128.set_isVertical(true);
         var299 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap64.tile.width * bitmap64.scaleX - flow127.horizontalSpacing);
+        var var7221: String;
         if (!hasAchievement65 && false) {
             var7221 = Lang.t.get("???", null);
         } else {
@@ -6678,6 +6506,7 @@ class StatsPanel extends Process {
         var makeText128: Text = Assets.makeText(var7221, null, true, flow128);
         makeText128.maxWidthWanted = var299;
         makeText128.onResize();
+        var var7232: String;
         if (!hasAchievement65 && false) {
             var7232 = Lang.t.get("???", null);
         } else {
@@ -6694,6 +6523,7 @@ class StatsPanel extends Process {
         var flow129: h2d.Flow = new h2d.Flow(this.fContent);
         flow129.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow129.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var7262: h2d.Tile;
         switch (var7243) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var7262 = Assets.achievements.getTile((hasAchievement66 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement66 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6719,6 +6549,7 @@ class StatsPanel extends Process {
         flow130.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow130.set_isVertical(true);
         var303 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap65.tile.width * bitmap65.scaleX - flow129.horizontalSpacing);
+        var var7325: String;
         if (!hasAchievement66) {
             var7325 = Lang.t.get("???", null);
         } else {
@@ -6727,6 +6558,7 @@ class StatsPanel extends Process {
         var makeText130: Text = Assets.makeText(var7325, null, true, flow130);
         makeText130.maxWidthWanted = var303;
         makeText130.onResize();
+        var var7335: String;
         if (!hasAchievement66) {
             var7335 = Lang.t.get("???", null);
         } else {
@@ -6743,6 +6575,7 @@ class StatsPanel extends Process {
         var flow131: h2d.Flow = new h2d.Flow(this.fContent);
         flow131.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow131.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var7365: h2d.Tile;
         switch (var7346) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var7365 = Assets.achievements.getTile((hasAchievement67 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement67 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6768,6 +6601,7 @@ class StatsPanel extends Process {
         flow132.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow132.set_isVertical(true);
         var307 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap66.tile.width * bitmap66.scaleX - flow131.horizontalSpacing);
+        var var7429: String;
         if (!hasAchievement67 && false) {
             var7429 = Lang.t.get("???", null);
         } else {
@@ -6776,6 +6610,7 @@ class StatsPanel extends Process {
         var makeText132: Text = Assets.makeText(var7429, null, true, flow132);
         makeText132.maxWidthWanted = var307;
         makeText132.onResize();
+        var var7440: String;
         if (!hasAchievement67 && false) {
             var7440 = Lang.t.get("???", null);
         } else {
@@ -6792,6 +6627,7 @@ class StatsPanel extends Process {
         var flow133: h2d.Flow = new h2d.Flow(this.fContent);
         flow133.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow133.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var7470: h2d.Tile;
         switch (var7451) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var7470 = Assets.achievements.getTile((hasAchievement68 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement68 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6817,6 +6653,7 @@ class StatsPanel extends Process {
         flow134.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow134.set_isVertical(true);
         var311 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap67.tile.width * bitmap67.scaleX - flow133.horizontalSpacing);
+        var var7533: String;
         if (!hasAchievement68) {
             var7533 = Lang.t.get("???", null);
         } else {
@@ -6825,6 +6662,7 @@ class StatsPanel extends Process {
         var makeText134: Text = Assets.makeText(var7533, null, true, flow134);
         makeText134.maxWidthWanted = var311;
         makeText134.onResize();
+        var var7543: String;
         if (!hasAchievement68) {
             var7543 = Lang.t.get("???", null);
         } else {
@@ -6841,6 +6679,7 @@ class StatsPanel extends Process {
         var flow135: h2d.Flow = new h2d.Flow(this.fContent);
         flow135.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow135.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var7573: h2d.Tile;
         switch (var7554) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var7573 = Assets.achievements.getTile((hasAchievement69 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement69 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6866,6 +6705,7 @@ class StatsPanel extends Process {
         flow136.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow136.set_isVertical(true);
         var315 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap68.tile.width * bitmap68.scaleX - flow135.horizontalSpacing);
+        var var7636: String;
         if (!hasAchievement69) {
             var7636 = Lang.t.get("???", null);
         } else {
@@ -6874,6 +6714,7 @@ class StatsPanel extends Process {
         var makeText136: Text = Assets.makeText(var7636, null, true, flow136);
         makeText136.maxWidthWanted = var315;
         makeText136.onResize();
+        var var7646: String;
         if (!hasAchievement69) {
             var7646 = Lang.t.get("???", null);
         } else {
@@ -6890,6 +6731,7 @@ class StatsPanel extends Process {
         var flow137: h2d.Flow = new h2d.Flow(this.fContent);
         flow137.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow137.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var7676: h2d.Tile;
         switch (var7657) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var7676 = Assets.achievements.getTile((hasAchievement70 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement70 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6915,6 +6757,7 @@ class StatsPanel extends Process {
         flow138.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow138.set_isVertical(true);
         var319 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap69.tile.width * bitmap69.scaleX - flow137.horizontalSpacing);
+        var var7739: String;
         if (!hasAchievement70) {
             var7739 = Lang.t.get("???", null);
         } else {
@@ -6923,6 +6766,7 @@ class StatsPanel extends Process {
         var makeText138: Text = Assets.makeText(var7739, null, true, flow138);
         makeText138.maxWidthWanted = var319;
         makeText138.onResize();
+        var var7749: String;
         if (!hasAchievement70) {
             var7749 = Lang.t.get("???", null);
         } else {
@@ -6939,6 +6783,7 @@ class StatsPanel extends Process {
         var flow139: h2d.Flow = new h2d.Flow(this.fContent);
         flow139.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow139.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var7779: h2d.Tile;
         switch (var7760) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var7779 = Assets.achievements.getTile((hasAchievement71 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement71 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -6964,6 +6809,7 @@ class StatsPanel extends Process {
         flow140.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow140.set_isVertical(true);
         var323 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap70.tile.width * bitmap70.scaleX - flow139.horizontalSpacing);
+        var var7843: String;
         if (!hasAchievement71 && false) {
             var7843 = Lang.t.get("???", null);
         } else {
@@ -6972,6 +6818,7 @@ class StatsPanel extends Process {
         var makeText140: Text = Assets.makeText(var7843, null, true, flow140);
         makeText140.maxWidthWanted = var323;
         makeText140.onResize();
+        var var7854: String;
         if (!hasAchievement71 && false) {
             var7854 = Lang.t.get("???", null);
         } else {
@@ -6988,6 +6835,7 @@ class StatsPanel extends Process {
         var flow141: h2d.Flow = new h2d.Flow(this.fContent);
         flow141.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow141.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var7884: h2d.Tile;
         switch (var7865) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var7884 = Assets.achievements.getTile((hasAchievement72 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement72 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7013,6 +6861,7 @@ class StatsPanel extends Process {
         flow142.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow142.set_isVertical(true);
         var327 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap71.tile.width * bitmap71.scaleX - flow141.horizontalSpacing);
+        var var7947: String;
         if (!hasAchievement72) {
             var7947 = Lang.t.get("???", null);
         } else {
@@ -7021,6 +6870,7 @@ class StatsPanel extends Process {
         var makeText142: Text = Assets.makeText(var7947, null, true, flow142);
         makeText142.maxWidthWanted = var327;
         makeText142.onResize();
+        var var7957: String;
         if (!hasAchievement72) {
             var7957 = Lang.t.get("???", null);
         } else {
@@ -7037,6 +6887,7 @@ class StatsPanel extends Process {
         var flow143: h2d.Flow = new h2d.Flow(this.fContent);
         flow143.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow143.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var7987: h2d.Tile;
         switch (var7968) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var7987 = Assets.achievements.getTile((hasAchievement73 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement73 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7062,6 +6913,7 @@ class StatsPanel extends Process {
         flow144.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow144.set_isVertical(true);
         var331 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap72.tile.width * bitmap72.scaleX - flow143.horizontalSpacing);
+        var var8050: String;
         if (!hasAchievement73) {
             var8050 = Lang.t.get("???", null);
         } else {
@@ -7070,6 +6922,7 @@ class StatsPanel extends Process {
         var makeText144: Text = Assets.makeText(var8050, null, true, flow144);
         makeText144.maxWidthWanted = var331;
         makeText144.onResize();
+        var var8060: String;
         if (!hasAchievement73) {
             var8060 = Lang.t.get("???", null);
         } else {
@@ -7086,6 +6939,7 @@ class StatsPanel extends Process {
         var flow145: h2d.Flow = new h2d.Flow(this.fContent);
         flow145.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow145.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var8090: h2d.Tile;
         switch (var8071) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var8090 = Assets.achievements.getTile((hasAchievement74 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement74 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7111,6 +6965,7 @@ class StatsPanel extends Process {
         flow146.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow146.set_isVertical(true);
         var335 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap73.tile.width * bitmap73.scaleX - flow145.horizontalSpacing);
+        var var8153: String;
         if (!hasAchievement74) {
             var8153 = Lang.t.get("???", null);
         } else {
@@ -7119,6 +6974,7 @@ class StatsPanel extends Process {
         var makeText146: Text = Assets.makeText(var8153, null, true, flow146);
         makeText146.maxWidthWanted = var335;
         makeText146.onResize();
+        var var8163: String;
         if (!hasAchievement74) {
             var8163 = Lang.t.get("???", null);
         } else {
@@ -7135,6 +6991,7 @@ class StatsPanel extends Process {
         var flow147: h2d.Flow = new h2d.Flow(this.fContent);
         flow147.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow147.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var8193: h2d.Tile;
         switch (var8174) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var8193 = Assets.achievements.getTile((hasAchievement75 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement75 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7160,6 +7017,7 @@ class StatsPanel extends Process {
         flow148.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow148.set_isVertical(true);
         var339 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap74.tile.width * bitmap74.scaleX - flow147.horizontalSpacing);
+        var var8256: String;
         if (!hasAchievement75) {
             var8256 = Lang.t.get("???", null);
         } else {
@@ -7168,6 +7026,7 @@ class StatsPanel extends Process {
         var makeText148: Text = Assets.makeText(var8256, null, true, flow148);
         makeText148.maxWidthWanted = var339;
         makeText148.onResize();
+        var var8266: String;
         if (!hasAchievement75) {
             var8266 = Lang.t.get("???", null);
         } else {
@@ -7184,6 +7043,7 @@ class StatsPanel extends Process {
         var flow149: h2d.Flow = new h2d.Flow(this.fContent);
         flow149.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow149.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var8296: h2d.Tile;
         switch (var8277) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var8296 = Assets.achievements.getTile((hasAchievement76 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement76 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7209,6 +7069,7 @@ class StatsPanel extends Process {
         flow150.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow150.set_isVertical(true);
         var343 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap75.tile.width * bitmap75.scaleX - flow149.horizontalSpacing);
+        var var8360: String;
         if (!hasAchievement76 && false) {
             var8360 = Lang.t.get("???", null);
         } else {
@@ -7217,6 +7078,7 @@ class StatsPanel extends Process {
         var makeText150: Text = Assets.makeText(var8360, null, true, flow150);
         makeText150.maxWidthWanted = var343;
         makeText150.onResize();
+        var var8371: String;
         if (!hasAchievement76 && false) {
             var8371 = Lang.t.get("???", null);
         } else {
@@ -7233,6 +7095,7 @@ class StatsPanel extends Process {
         var flow151: h2d.Flow = new h2d.Flow(this.fContent);
         flow151.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow151.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var8401: h2d.Tile;
         switch (var8382) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var8401 = Assets.achievements.getTile((hasAchievement77 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement77 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7258,6 +7121,7 @@ class StatsPanel extends Process {
         flow152.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow152.set_isVertical(true);
         var347 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap76.tile.width * bitmap76.scaleX - flow151.horizontalSpacing);
+        var var8464: String;
         if (!hasAchievement77) {
             var8464 = Lang.t.get("???", null);
         } else {
@@ -7266,6 +7130,7 @@ class StatsPanel extends Process {
         var makeText152: Text = Assets.makeText(var8464, null, true, flow152);
         makeText152.maxWidthWanted = var347;
         makeText152.onResize();
+        var var8474: String;
         if (!hasAchievement77) {
             var8474 = Lang.t.get("???", null);
         } else {
@@ -7282,6 +7147,7 @@ class StatsPanel extends Process {
         var flow153: h2d.Flow = new h2d.Flow(this.fContent);
         flow153.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow153.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var8504: h2d.Tile;
         switch (var8485) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var8504 = Assets.achievements.getTile((hasAchievement78 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement78 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7307,6 +7173,7 @@ class StatsPanel extends Process {
         flow154.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow154.set_isVertical(true);
         var351 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap77.tile.width * bitmap77.scaleX - flow153.horizontalSpacing);
+        var var8568: String;
         if (!hasAchievement78 && false) {
             var8568 = Lang.t.get("???", null);
         } else {
@@ -7315,6 +7182,7 @@ class StatsPanel extends Process {
         var makeText154: Text = Assets.makeText(var8568, null, true, flow154);
         makeText154.maxWidthWanted = var351;
         makeText154.onResize();
+        var var8579: String;
         if (!hasAchievement78 && false) {
             var8579 = Lang.t.get("???", null);
         } else {
@@ -7355,6 +7223,7 @@ class StatsPanel extends Process {
         var flow155: h2d.Flow = new h2d.Flow(this.fContent);
         flow155.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow155.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var8640: h2d.Tile;
         switch (var8621) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var8640 = Assets.achievements.getTile((hasAchievement79 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement79 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7380,6 +7249,7 @@ class StatsPanel extends Process {
         flow156.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow156.set_isVertical(true);
         var356 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap78.tile.width * bitmap78.scaleX - flow155.horizontalSpacing);
+        var var8704: String;
         if (!hasAchievement79 && false) {
             var8704 = Lang.t.get("???", null);
         } else {
@@ -7388,6 +7258,7 @@ class StatsPanel extends Process {
         var makeText156: Text = Assets.makeText(var8704, null, true, flow156);
         makeText156.maxWidthWanted = var356;
         makeText156.onResize();
+        var var8715: String;
         if (!hasAchievement79 && false) {
             var8715 = Lang.t.get("???", null);
         } else {
@@ -7404,6 +7275,7 @@ class StatsPanel extends Process {
         var flow157: h2d.Flow = new h2d.Flow(this.fContent);
         flow157.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow157.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var8745: h2d.Tile;
         switch (var8726) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var8745 = Assets.achievements.getTile((hasAchievement80 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement80 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7429,6 +7301,7 @@ class StatsPanel extends Process {
         flow158.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow158.set_isVertical(true);
         var360 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap79.tile.width * bitmap79.scaleX - flow157.horizontalSpacing);
+        var var8809: String;
         if (!hasAchievement80 && false) {
             var8809 = Lang.t.get("???", null);
         } else {
@@ -7437,6 +7310,7 @@ class StatsPanel extends Process {
         var makeText158: Text = Assets.makeText(var8809, null, true, flow158);
         makeText158.maxWidthWanted = var360;
         makeText158.onResize();
+        var var8820: String;
         if (!hasAchievement80 && false) {
             var8820 = Lang.t.get("???", null);
         } else {
@@ -7453,6 +7327,7 @@ class StatsPanel extends Process {
         var flow159: h2d.Flow = new h2d.Flow(this.fContent);
         flow159.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow159.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var8850: h2d.Tile;
         switch (var8831) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var8850 = Assets.achievements.getTile((hasAchievement81 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement81 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7478,6 +7353,7 @@ class StatsPanel extends Process {
         flow160.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow160.set_isVertical(true);
         var364 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap80.tile.width * bitmap80.scaleX - flow159.horizontalSpacing);
+        var var8913: String;
         if (!hasAchievement81) {
             var8913 = Lang.t.get("???", null);
         } else {
@@ -7486,6 +7362,7 @@ class StatsPanel extends Process {
         var makeText160: Text = Assets.makeText(var8913, null, true, flow160);
         makeText160.maxWidthWanted = var364;
         makeText160.onResize();
+        var var8923: String;
         if (!hasAchievement81) {
             var8923 = Lang.t.get("???", null);
         } else {
@@ -7502,6 +7379,7 @@ class StatsPanel extends Process {
         var flow161: h2d.Flow = new h2d.Flow(this.fContent);
         flow161.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow161.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var8953: h2d.Tile;
         switch (var8934) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var8953 = Assets.achievements.getTile((hasAchievement82 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement82 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7527,6 +7405,7 @@ class StatsPanel extends Process {
         flow162.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow162.set_isVertical(true);
         var368 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap81.tile.width * bitmap81.scaleX - flow161.horizontalSpacing);
+        var var9016: String;
         if (!hasAchievement82) {
             var9016 = Lang.t.get("???", null);
         } else {
@@ -7535,6 +7414,7 @@ class StatsPanel extends Process {
         var makeText162: Text = Assets.makeText(var9016, null, true, flow162);
         makeText162.maxWidthWanted = var368;
         makeText162.onResize();
+        var var9026: String;
         if (!hasAchievement82) {
             var9026 = Lang.t.get("???", null);
         } else {
@@ -7551,6 +7431,7 @@ class StatsPanel extends Process {
         var flow163: h2d.Flow = new h2d.Flow(this.fContent);
         flow163.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow163.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var9056: h2d.Tile;
         switch (var9037) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var9056 = Assets.achievements.getTile((hasAchievement83 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement83 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7576,6 +7457,7 @@ class StatsPanel extends Process {
         flow164.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow164.set_isVertical(true);
         var372 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap82.tile.width * bitmap82.scaleX - flow163.horizontalSpacing);
+        var var9120: String;
         if (!hasAchievement83 && false) {
             var9120 = Lang.t.get("???", null);
         } else {
@@ -7584,6 +7466,7 @@ class StatsPanel extends Process {
         var makeText164: Text = Assets.makeText(var9120, null, true, flow164);
         makeText164.maxWidthWanted = var372;
         makeText164.onResize();
+        var var9131: String;
         if (!hasAchievement83 && false) {
             var9131 = Lang.t.get("???", null);
         } else {
@@ -7600,6 +7483,7 @@ class StatsPanel extends Process {
         var flow165: h2d.Flow = new h2d.Flow(this.fContent);
         flow165.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow165.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var9161: h2d.Tile;
         switch (var9142) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var9161 = Assets.achievements.getTile((hasAchievement84 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement84 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7625,6 +7509,7 @@ class StatsPanel extends Process {
         flow166.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow166.set_isVertical(true);
         var376 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap83.tile.width * bitmap83.scaleX - flow165.horizontalSpacing);
+        var var9225: String;
         if (!hasAchievement84 && false) {
             var9225 = Lang.t.get("???", null);
         } else {
@@ -7633,6 +7518,7 @@ class StatsPanel extends Process {
         var makeText166: Text = Assets.makeText(var9225, null, true, flow166);
         makeText166.maxWidthWanted = var376;
         makeText166.onResize();
+        var var9236: String;
         if (!hasAchievement84 && false) {
             var9236 = Lang.t.get("???", null);
         } else {
@@ -7649,6 +7535,7 @@ class StatsPanel extends Process {
         var flow167: h2d.Flow = new h2d.Flow(this.fContent);
         flow167.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow167.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var9266: h2d.Tile;
         switch (var9247) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var9266 = Assets.achievements.getTile((hasAchievement85 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement85 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7674,6 +7561,7 @@ class StatsPanel extends Process {
         flow168.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow168.set_isVertical(true);
         var380 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap84.tile.width * bitmap84.scaleX - flow167.horizontalSpacing);
+        var var9330: String;
         if (!hasAchievement85 && false) {
             var9330 = Lang.t.get("???", null);
         } else {
@@ -7682,6 +7570,7 @@ class StatsPanel extends Process {
         var makeText168: Text = Assets.makeText(var9330, null, true, flow168);
         makeText168.maxWidthWanted = var380;
         makeText168.onResize();
+        var var9341: String;
         if (!hasAchievement85 && false) {
             var9341 = Lang.t.get("???", null);
         } else {
@@ -7698,6 +7587,7 @@ class StatsPanel extends Process {
         var flow169: h2d.Flow = new h2d.Flow(this.fContent);
         flow169.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow169.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var9371: h2d.Tile;
         switch (var9352) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var9371 = Assets.achievements.getTile((hasAchievement86 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement86 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7723,6 +7613,7 @@ class StatsPanel extends Process {
         flow170.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow170.set_isVertical(true);
         var384 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap85.tile.width * bitmap85.scaleX - flow169.horizontalSpacing);
+        var var9434: String;
         if (!hasAchievement86) {
             var9434 = Lang.t.get("???", null);
         } else {
@@ -7731,6 +7622,7 @@ class StatsPanel extends Process {
         var makeText170: Text = Assets.makeText(var9434, null, true, flow170);
         makeText170.maxWidthWanted = var384;
         makeText170.onResize();
+        var var9444: String;
         if (!hasAchievement86) {
             var9444 = Lang.t.get("???", null);
         } else {
@@ -7747,6 +7639,7 @@ class StatsPanel extends Process {
         var flow171: h2d.Flow = new h2d.Flow(this.fContent);
         flow171.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow171.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var9474: h2d.Tile;
         switch (var9455) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var9474 = Assets.achievements.getTile((hasAchievement87 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement87 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7772,6 +7665,7 @@ class StatsPanel extends Process {
         flow172.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow172.set_isVertical(true);
         var388 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap86.tile.width * bitmap86.scaleX - flow171.horizontalSpacing);
+        var var9537: String;
         if (!hasAchievement87) {
             var9537 = Lang.t.get("???", null);
         } else {
@@ -7780,6 +7674,7 @@ class StatsPanel extends Process {
         var makeText172: Text = Assets.makeText(var9537, null, true, flow172);
         makeText172.maxWidthWanted = var388;
         makeText172.onResize();
+        var var9547: String;
         if (!hasAchievement87) {
             var9547 = Lang.t.get("???", null);
         } else {
@@ -7796,6 +7691,7 @@ class StatsPanel extends Process {
         var flow173: h2d.Flow = new h2d.Flow(this.fContent);
         flow173.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow173.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var9577: h2d.Tile;
         switch (var9558) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var9577 = Assets.achievements.getTile((hasAchievement88 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement88 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7821,6 +7717,7 @@ class StatsPanel extends Process {
         flow174.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow174.set_isVertical(true);
         var392 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap87.tile.width * bitmap87.scaleX - flow173.horizontalSpacing);
+        var var9640: String;
         if (!hasAchievement88) {
             var9640 = Lang.t.get("???", null);
         } else {
@@ -7829,6 +7726,7 @@ class StatsPanel extends Process {
         var makeText174: Text = Assets.makeText(var9640, null, true, flow174);
         makeText174.maxWidthWanted = var392;
         makeText174.onResize();
+        var var9650: String;
         if (!hasAchievement88) {
             var9650 = Lang.t.get("???", null);
         } else {
@@ -7845,6 +7743,7 @@ class StatsPanel extends Process {
         var flow175: h2d.Flow = new h2d.Flow(this.fContent);
         flow175.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow175.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var9680: h2d.Tile;
         switch (var9661) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var9680 = Assets.achievements.getTile((hasAchievement89 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement89 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7870,6 +7769,7 @@ class StatsPanel extends Process {
         flow176.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow176.set_isVertical(true);
         var396 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap88.tile.width * bitmap88.scaleX - flow175.horizontalSpacing);
+        var var9743: String;
         if (!hasAchievement89) {
             var9743 = Lang.t.get("???", null);
         } else {
@@ -7878,6 +7778,7 @@ class StatsPanel extends Process {
         var makeText176: Text = Assets.makeText(var9743, null, true, flow176);
         makeText176.maxWidthWanted = var396;
         makeText176.onResize();
+        var var9753: String;
         if (!hasAchievement89) {
             var9753 = Lang.t.get("???", null);
         } else {
@@ -7894,6 +7795,7 @@ class StatsPanel extends Process {
         var flow177: h2d.Flow = new h2d.Flow(this.fContent);
         flow177.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow177.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var9783: h2d.Tile;
         switch (var9764) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var9783 = Assets.achievements.getTile((hasAchievement90 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement90 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7919,6 +7821,7 @@ class StatsPanel extends Process {
         flow178.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow178.set_isVertical(true);
         var400 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap89.tile.width * bitmap89.scaleX - flow177.horizontalSpacing);
+        var var9846: String;
         if (!hasAchievement90) {
             var9846 = Lang.t.get("???", null);
         } else {
@@ -7927,6 +7830,7 @@ class StatsPanel extends Process {
         var makeText178: Text = Assets.makeText(var9846, null, true, flow178);
         makeText178.maxWidthWanted = var400;
         makeText178.onResize();
+        var var9856: String;
         if (!hasAchievement90) {
             var9856 = Lang.t.get("???", null);
         } else {
@@ -7967,6 +7871,7 @@ class StatsPanel extends Process {
         var flow179: h2d.Flow = new h2d.Flow(this.fContent);
         flow179.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow179.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var9917: h2d.Tile;
         switch (var9898) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var9917 = Assets.achievements.getTile((hasAchievement91 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement91 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -7992,6 +7897,7 @@ class StatsPanel extends Process {
         flow180.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow180.set_isVertical(true);
         var405 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap90.tile.width * bitmap90.scaleX - flow179.horizontalSpacing);
+        var var9980: String;
         if (!hasAchievement91) {
             var9980 = Lang.t.get("???", null);
         } else {
@@ -8000,6 +7906,7 @@ class StatsPanel extends Process {
         var makeText180: Text = Assets.makeText(var9980, null, true, flow180);
         makeText180.maxWidthWanted = var405;
         makeText180.onResize();
+        var var9990: String;
         if (!hasAchievement91) {
             var9990 = Lang.t.get("???", null);
         } else {
@@ -8016,6 +7923,7 @@ class StatsPanel extends Process {
         var flow181: h2d.Flow = new h2d.Flow(this.fContent);
         flow181.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow181.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var10020: h2d.Tile;
         switch (var10001) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var10020 = Assets.achievements.getTile((hasAchievement92 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement92 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8041,6 +7949,7 @@ class StatsPanel extends Process {
         flow182.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow182.set_isVertical(true);
         var409 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap91.tile.width * bitmap91.scaleX - flow181.horizontalSpacing);
+        var var10083: String;
         if (!hasAchievement92) {
             var10083 = Lang.t.get("???", null);
         } else {
@@ -8049,6 +7958,7 @@ class StatsPanel extends Process {
         var makeText182: Text = Assets.makeText(var10083, null, true, flow182);
         makeText182.maxWidthWanted = var409;
         makeText182.onResize();
+        var var10093: String;
         if (!hasAchievement92) {
             var10093 = Lang.t.get("???", null);
         } else {
@@ -8065,6 +7975,7 @@ class StatsPanel extends Process {
         var flow183: h2d.Flow = new h2d.Flow(this.fContent);
         flow183.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow183.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var10123: h2d.Tile;
         switch (var10104) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var10123 = Assets.achievements.getTile((hasAchievement93 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement93 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8090,6 +8001,7 @@ class StatsPanel extends Process {
         flow184.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow184.set_isVertical(true);
         var413 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap92.tile.width * bitmap92.scaleX - flow183.horizontalSpacing);
+        var var10186: String;
         if (!hasAchievement93) {
             var10186 = Lang.t.get("???", null);
         } else {
@@ -8098,6 +8010,7 @@ class StatsPanel extends Process {
         var makeText184: Text = Assets.makeText(var10186, null, true, flow184);
         makeText184.maxWidthWanted = var413;
         makeText184.onResize();
+        var var10196: String;
         if (!hasAchievement93) {
             var10196 = Lang.t.get("???", null);
         } else {
@@ -8114,6 +8027,7 @@ class StatsPanel extends Process {
         var flow185: h2d.Flow = new h2d.Flow(this.fContent);
         flow185.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow185.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var10226: h2d.Tile;
         switch (var10207) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var10226 = Assets.achievements.getTile((hasAchievement94 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement94 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8139,6 +8053,7 @@ class StatsPanel extends Process {
         flow186.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow186.set_isVertical(true);
         var417 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap93.tile.width * bitmap93.scaleX - flow185.horizontalSpacing);
+        var var10289: String;
         if (!hasAchievement94) {
             var10289 = Lang.t.get("???", null);
         } else {
@@ -8147,6 +8062,7 @@ class StatsPanel extends Process {
         var makeText186: Text = Assets.makeText(var10289, null, true, flow186);
         makeText186.maxWidthWanted = var417;
         makeText186.onResize();
+        var var10299: String;
         if (!hasAchievement94) {
             var10299 = Lang.t.get("???", null);
         } else {
@@ -8187,6 +8103,7 @@ class StatsPanel extends Process {
         var flow187: h2d.Flow = new h2d.Flow(this.fContent);
         flow187.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow187.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var10360: h2d.Tile;
         switch (var10341) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var10360 = Assets.achievements.getTile((hasAchievement95 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement95 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8212,6 +8129,7 @@ class StatsPanel extends Process {
         flow188.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow188.set_isVertical(true);
         var422 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap94.tile.width * bitmap94.scaleX - flow187.horizontalSpacing);
+        var var10424: String;
         if (!hasAchievement95 && false) {
             var10424 = Lang.t.get("???", null);
         } else {
@@ -8220,6 +8138,7 @@ class StatsPanel extends Process {
         var makeText188: Text = Assets.makeText(var10424, null, true, flow188);
         makeText188.maxWidthWanted = var422;
         makeText188.onResize();
+        var var10435: String;
         if (!hasAchievement95 && false) {
             var10435 = Lang.t.get("???", null);
         } else {
@@ -8236,6 +8155,7 @@ class StatsPanel extends Process {
         var flow189: h2d.Flow = new h2d.Flow(this.fContent);
         flow189.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow189.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var10465: h2d.Tile;
         switch (var10446) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var10465 = Assets.achievements.getTile((hasAchievement96 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement96 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8261,6 +8181,7 @@ class StatsPanel extends Process {
         flow190.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow190.set_isVertical(true);
         var426 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap95.tile.width * bitmap95.scaleX - flow189.horizontalSpacing);
+        var var10528: String;
         if (!hasAchievement96) {
             var10528 = Lang.t.get("???", null);
         } else {
@@ -8269,6 +8190,7 @@ class StatsPanel extends Process {
         var makeText190: Text = Assets.makeText(var10528, null, true, flow190);
         makeText190.maxWidthWanted = var426;
         makeText190.onResize();
+        var var10538: String;
         if (!hasAchievement96) {
             var10538 = Lang.t.get("???", null);
         } else {
@@ -8285,6 +8207,7 @@ class StatsPanel extends Process {
         var flow191: h2d.Flow = new h2d.Flow(this.fContent);
         flow191.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow191.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var10568: h2d.Tile;
         switch (var10549) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var10568 = Assets.achievements.getTile((hasAchievement97 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement97 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8310,6 +8233,7 @@ class StatsPanel extends Process {
         flow192.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow192.set_isVertical(true);
         var430 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap96.tile.width * bitmap96.scaleX - flow191.horizontalSpacing);
+        var var10632: String;
         if (!hasAchievement97 && false) {
             var10632 = Lang.t.get("???", null);
         } else {
@@ -8318,6 +8242,7 @@ class StatsPanel extends Process {
         var makeText192: Text = Assets.makeText(var10632, null, true, flow192);
         makeText192.maxWidthWanted = var430;
         makeText192.onResize();
+        var var10643: String;
         if (!hasAchievement97 && false) {
             var10643 = Lang.t.get("???", null);
         } else {
@@ -8334,6 +8259,7 @@ class StatsPanel extends Process {
         var flow193: h2d.Flow = new h2d.Flow(this.fContent);
         flow193.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow193.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var10673: h2d.Tile;
         switch (var10654) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var10673 = Assets.achievements.getTile((hasAchievement98 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement98 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8359,6 +8285,7 @@ class StatsPanel extends Process {
         flow194.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow194.set_isVertical(true);
         var434 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap97.tile.width * bitmap97.scaleX - flow193.horizontalSpacing);
+        var var10736: String;
         if (!hasAchievement98) {
             var10736 = Lang.t.get("???", null);
         } else {
@@ -8367,6 +8294,7 @@ class StatsPanel extends Process {
         var makeText194: Text = Assets.makeText(var10736, null, true, flow194);
         makeText194.maxWidthWanted = var434;
         makeText194.onResize();
+        var var10746: String;
         if (!hasAchievement98) {
             var10746 = Lang.t.get("???", null);
         } else {
@@ -8383,6 +8311,7 @@ class StatsPanel extends Process {
         var flow195: h2d.Flow = new h2d.Flow(this.fContent);
         flow195.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow195.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var10776: h2d.Tile;
         switch (var10757) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var10776 = Assets.achievements.getTile((hasAchievement99 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement99 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8408,6 +8337,7 @@ class StatsPanel extends Process {
         flow196.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow196.set_isVertical(true);
         var438 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap98.tile.width * bitmap98.scaleX - flow195.horizontalSpacing);
+        var var10839: String;
         if (!hasAchievement99) {
             var10839 = Lang.t.get("???", null);
         } else {
@@ -8416,6 +8346,7 @@ class StatsPanel extends Process {
         var makeText196: Text = Assets.makeText(var10839, null, true, flow196);
         makeText196.maxWidthWanted = var438;
         makeText196.onResize();
+        var var10849: String;
         if (!hasAchievement99) {
             var10849 = Lang.t.get("???", null);
         } else {
@@ -8432,6 +8363,7 @@ class StatsPanel extends Process {
         var flow197: h2d.Flow = new h2d.Flow(this.fContent);
         flow197.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow197.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var10879: h2d.Tile;
         switch (var10860) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var10879 = Assets.achievements.getTile((hasAchievement100 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement100 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8457,6 +8389,7 @@ class StatsPanel extends Process {
         flow198.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow198.set_isVertical(true);
         var442 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap99.tile.width * bitmap99.scaleX - flow197.horizontalSpacing);
+        var var10942: String;
         if (!hasAchievement100) {
             var10942 = Lang.t.get("???", null);
         } else {
@@ -8465,6 +8398,7 @@ class StatsPanel extends Process {
         var makeText198: Text = Assets.makeText(var10942, null, true, flow198);
         makeText198.maxWidthWanted = var442;
         makeText198.onResize();
+        var var10952: String;
         if (!hasAchievement100) {
             var10952 = Lang.t.get("???", null);
         } else {
@@ -8481,6 +8415,7 @@ class StatsPanel extends Process {
         var flow199: h2d.Flow = new h2d.Flow(this.fContent);
         flow199.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow199.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var10982: h2d.Tile;
         switch (var10963) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var10982 = Assets.achievements.getTile((hasAchievement101 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement101 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8506,6 +8441,7 @@ class StatsPanel extends Process {
         flow200.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow200.set_isVertical(true);
         var446 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap100.tile.width * bitmap100.scaleX - flow199.horizontalSpacing);
+        var var11046: String;
         if (!hasAchievement101 && false) {
             var11046 = Lang.t.get("???", null);
         } else {
@@ -8514,6 +8450,7 @@ class StatsPanel extends Process {
         var makeText200: Text = Assets.makeText(var11046, null, true, flow200);
         makeText200.maxWidthWanted = var446;
         makeText200.onResize();
+        var var11057: String;
         if (!hasAchievement101 && false) {
             var11057 = Lang.t.get("???", null);
         } else {
@@ -8530,6 +8467,7 @@ class StatsPanel extends Process {
         var flow201: h2d.Flow = new h2d.Flow(this.fContent);
         flow201.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow201.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var11087: h2d.Tile;
         switch (var11068) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var11087 = Assets.achievements.getTile((hasAchievement102 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement102 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8555,6 +8493,7 @@ class StatsPanel extends Process {
         flow202.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow202.set_isVertical(true);
         var450 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap101.tile.width * bitmap101.scaleX - flow201.horizontalSpacing);
+        var var11151: String;
         if (!hasAchievement102 && false) {
             var11151 = Lang.t.get("???", null);
         } else {
@@ -8563,6 +8502,7 @@ class StatsPanel extends Process {
         var makeText202: Text = Assets.makeText(var11151, null, true, flow202);
         makeText202.maxWidthWanted = var450;
         makeText202.onResize();
+        var var11162: String;
         if (!hasAchievement102 && false) {
             var11162 = Lang.t.get("???", null);
         } else {
@@ -8579,6 +8519,7 @@ class StatsPanel extends Process {
         var flow203: h2d.Flow = new h2d.Flow(this.fContent);
         flow203.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow203.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var11192: h2d.Tile;
         switch (var11173) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var11192 = Assets.achievements.getTile((hasAchievement103 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement103 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8604,6 +8545,7 @@ class StatsPanel extends Process {
         flow204.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow204.set_isVertical(true);
         var454 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap102.tile.width * bitmap102.scaleX - flow203.horizontalSpacing);
+        var var11255: String;
         if (!hasAchievement103) {
             var11255 = Lang.t.get("???", null);
         } else {
@@ -8612,6 +8554,7 @@ class StatsPanel extends Process {
         var makeText204: Text = Assets.makeText(var11255, null, true, flow204);
         makeText204.maxWidthWanted = var454;
         makeText204.onResize();
+        var var11265: String;
         if (!hasAchievement103) {
             var11265 = Lang.t.get("???", null);
         } else {
@@ -8628,6 +8571,7 @@ class StatsPanel extends Process {
         var flow205: h2d.Flow = new h2d.Flow(this.fContent);
         flow205.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow205.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var11295: h2d.Tile;
         switch (var11276) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var11295 = Assets.achievements.getTile((hasAchievement104 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement104 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8653,6 +8597,7 @@ class StatsPanel extends Process {
         flow206.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow206.set_isVertical(true);
         var458 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap103.tile.width * bitmap103.scaleX - flow205.horizontalSpacing);
+        var var11358: String;
         if (!hasAchievement104) {
             var11358 = Lang.t.get("???", null);
         } else {
@@ -8661,6 +8606,7 @@ class StatsPanel extends Process {
         var makeText206: Text = Assets.makeText(var11358, null, true, flow206);
         makeText206.maxWidthWanted = var458;
         makeText206.onResize();
+        var var11368: String;
         if (!hasAchievement104) {
             var11368 = Lang.t.get("???", null);
         } else {
@@ -8677,6 +8623,7 @@ class StatsPanel extends Process {
         var flow207: h2d.Flow = new h2d.Flow(this.fContent);
         flow207.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow207.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var11398: h2d.Tile;
         switch (var11379) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var11398 = Assets.achievements.getTile((hasAchievement105 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement105 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8702,6 +8649,7 @@ class StatsPanel extends Process {
         flow208.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow208.set_isVertical(true);
         var462 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap104.tile.width * bitmap104.scaleX - flow207.horizontalSpacing);
+        var var11462: String;
         if (!hasAchievement105 && false) {
             var11462 = Lang.t.get("???", null);
         } else {
@@ -8710,6 +8658,7 @@ class StatsPanel extends Process {
         var makeText208: Text = Assets.makeText(var11462, null, true, flow208);
         makeText208.maxWidthWanted = var462;
         makeText208.onResize();
+        var var11473: String;
         if (!hasAchievement105 && false) {
             var11473 = Lang.t.get("???", null);
         } else {
@@ -8726,6 +8675,7 @@ class StatsPanel extends Process {
         var flow209: h2d.Flow = new h2d.Flow(this.fContent);
         flow209.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow209.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var11503: h2d.Tile;
         switch (var11484) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var11503 = Assets.achievements.getTile((hasAchievement106 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement106 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8751,6 +8701,7 @@ class StatsPanel extends Process {
         flow210.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow210.set_isVertical(true);
         var466 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap105.tile.width * bitmap105.scaleX - flow209.horizontalSpacing);
+        var var11566: String;
         if (!hasAchievement106) {
             var11566 = Lang.t.get("???", null);
         } else {
@@ -8759,6 +8710,7 @@ class StatsPanel extends Process {
         var makeText210: Text = Assets.makeText(var11566, null, true, flow210);
         makeText210.maxWidthWanted = var466;
         makeText210.onResize();
+        var var11576: String;
         if (!hasAchievement106) {
             var11576 = Lang.t.get("???", null);
         } else {
@@ -8775,6 +8727,7 @@ class StatsPanel extends Process {
         var flow211: h2d.Flow = new h2d.Flow(this.fContent);
         flow211.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow211.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var11606: h2d.Tile;
         switch (var11587) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var11606 = Assets.achievements.getTile((hasAchievement107 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement107 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8800,6 +8753,7 @@ class StatsPanel extends Process {
         flow212.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow212.set_isVertical(true);
         var470 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap106.tile.width * bitmap106.scaleX - flow211.horizontalSpacing);
+        var var11670: String;
         if (!hasAchievement107 && false) {
             var11670 = Lang.t.get("???", null);
         } else {
@@ -8808,6 +8762,7 @@ class StatsPanel extends Process {
         var makeText212: Text = Assets.makeText(var11670, null, true, flow212);
         makeText212.maxWidthWanted = var470;
         makeText212.onResize();
+        var var11681: String;
         if (!hasAchievement107 && false) {
             var11681 = Lang.t.get("???", null);
         } else {
@@ -8824,6 +8779,7 @@ class StatsPanel extends Process {
         var flow213: h2d.Flow = new h2d.Flow(this.fContent);
         flow213.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow213.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var11711: h2d.Tile;
         switch (var11692) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var11711 = Assets.achievements.getTile((hasAchievement108 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement108 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8849,6 +8805,7 @@ class StatsPanel extends Process {
         flow214.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow214.set_isVertical(true);
         var474 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap107.tile.width * bitmap107.scaleX - flow213.horizontalSpacing);
+        var var11775: String;
         if (!hasAchievement108 && false) {
             var11775 = Lang.t.get("???", null);
         } else {
@@ -8857,6 +8814,7 @@ class StatsPanel extends Process {
         var makeText214: Text = Assets.makeText(var11775, null, true, flow214);
         makeText214.maxWidthWanted = var474;
         makeText214.onResize();
+        var var11786: String;
         if (!hasAchievement108 && false) {
             var11786 = Lang.t.get("???", null);
         } else {
@@ -8873,6 +8831,7 @@ class StatsPanel extends Process {
         var flow215: h2d.Flow = new h2d.Flow(this.fContent);
         flow215.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow215.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var11816: h2d.Tile;
         switch (var11797) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var11816 = Assets.achievements.getTile((hasAchievement109 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement109 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8898,6 +8857,7 @@ class StatsPanel extends Process {
         flow216.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow216.set_isVertical(true);
         var478 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap108.tile.width * bitmap108.scaleX - flow215.horizontalSpacing);
+        var var11880: String;
         if (!hasAchievement109 && false) {
             var11880 = Lang.t.get("???", null);
         } else {
@@ -8906,6 +8866,7 @@ class StatsPanel extends Process {
         var makeText216: Text = Assets.makeText(var11880, null, true, flow216);
         makeText216.maxWidthWanted = var478;
         makeText216.onResize();
+        var var11891: String;
         if (!hasAchievement109 && false) {
             var11891 = Lang.t.get("???", null);
         } else {
@@ -8922,6 +8883,7 @@ class StatsPanel extends Process {
         var flow217: h2d.Flow = new h2d.Flow(this.fContent);
         flow217.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow217.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var11921: h2d.Tile;
         switch (var11902) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var11921 = Assets.achievements.getTile((hasAchievement110 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement110 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8947,6 +8909,7 @@ class StatsPanel extends Process {
         flow218.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow218.set_isVertical(true);
         var482 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap109.tile.width * bitmap109.scaleX - flow217.horizontalSpacing);
+        var var11984: String;
         if (!hasAchievement110) {
             var11984 = Lang.t.get("???", null);
         } else {
@@ -8955,6 +8918,7 @@ class StatsPanel extends Process {
         var makeText218: Text = Assets.makeText(var11984, null, true, flow218);
         makeText218.maxWidthWanted = var482;
         makeText218.onResize();
+        var var11994: String;
         if (!hasAchievement110) {
             var11994 = Lang.t.get("???", null);
         } else {
@@ -8971,6 +8935,7 @@ class StatsPanel extends Process {
         var flow219: h2d.Flow = new h2d.Flow(this.fContent);
         flow219.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow219.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var12024: h2d.Tile;
         switch (var12005) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var12024 = Assets.achievements.getTile((hasAchievement111 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement111 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -8996,6 +8961,7 @@ class StatsPanel extends Process {
         flow220.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow220.set_isVertical(true);
         var486 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap110.tile.width * bitmap110.scaleX - flow219.horizontalSpacing);
+        var var12088: String;
         if (!hasAchievement111 && false) {
             var12088 = Lang.t.get("???", null);
         } else {
@@ -9004,6 +8970,7 @@ class StatsPanel extends Process {
         var makeText220: Text = Assets.makeText(var12088, null, true, flow220);
         makeText220.maxWidthWanted = var486;
         makeText220.onResize();
+        var var12099: String;
         if (!hasAchievement111 && false) {
             var12099 = Lang.t.get("???", null);
         } else {
@@ -9020,6 +8987,7 @@ class StatsPanel extends Process {
         var flow221: h2d.Flow = new h2d.Flow(this.fContent);
         flow221.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow221.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var12129: h2d.Tile;
         switch (var12110) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var12129 = Assets.achievements.getTile((hasAchievement112 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement112 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -9045,6 +9013,7 @@ class StatsPanel extends Process {
         flow222.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow222.set_isVertical(true);
         var490 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap111.tile.width * bitmap111.scaleX - flow221.horizontalSpacing);
+        var var12193: String;
         if (!hasAchievement112 && false) {
             var12193 = Lang.t.get("???", null);
         } else {
@@ -9053,6 +9022,7 @@ class StatsPanel extends Process {
         var makeText222: Text = Assets.makeText(var12193, null, true, flow222);
         makeText222.maxWidthWanted = var490;
         makeText222.onResize();
+        var var12204: String;
         if (!hasAchievement112 && false) {
             var12204 = Lang.t.get("???", null);
         } else {
@@ -9069,6 +9039,7 @@ class StatsPanel extends Process {
         var flow223: h2d.Flow = new h2d.Flow(this.fContent);
         flow223.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow223.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var12234: h2d.Tile;
         switch (var12215) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var12234 = Assets.achievements.getTile((hasAchievement113 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement113 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -9094,6 +9065,7 @@ class StatsPanel extends Process {
         flow224.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow224.set_isVertical(true);
         var494 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap112.tile.width * bitmap112.scaleX - flow223.horizontalSpacing);
+        var var12298: String;
         if (!hasAchievement113 && false) {
             var12298 = Lang.t.get("???", null);
         } else {
@@ -9102,6 +9074,7 @@ class StatsPanel extends Process {
         var makeText224: Text = Assets.makeText(var12298, null, true, flow224);
         makeText224.maxWidthWanted = var494;
         makeText224.onResize();
+        var var12309: String;
         if (!hasAchievement113 && false) {
             var12309 = Lang.t.get("???", null);
         } else {
@@ -9118,6 +9091,7 @@ class StatsPanel extends Process {
         var flow225: h2d.Flow = new h2d.Flow(this.fContent);
         flow225.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow225.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var12339: h2d.Tile;
         switch (var12320) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var12339 = Assets.achievements.getTile((hasAchievement114 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement114 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -9143,6 +9117,7 @@ class StatsPanel extends Process {
         flow226.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow226.set_isVertical(true);
         var498 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap113.tile.width * bitmap113.scaleX - flow225.horizontalSpacing);
+        var var12402: String;
         if (!hasAchievement114) {
             var12402 = Lang.t.get("???", null);
         } else {
@@ -9151,6 +9126,7 @@ class StatsPanel extends Process {
         var makeText226: Text = Assets.makeText(var12402, null, true, flow226);
         makeText226.maxWidthWanted = var498;
         makeText226.onResize();
+        var var12412: String;
         if (!hasAchievement114) {
             var12412 = Lang.t.get("???", null);
         } else {
@@ -9167,6 +9143,7 @@ class StatsPanel extends Process {
         var flow227: h2d.Flow = new h2d.Flow(this.fContent);
         flow227.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow227.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var12442: h2d.Tile;
         switch (var12423) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var12442 = Assets.achievements.getTile((hasAchievement115 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement115 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -9192,6 +9169,7 @@ class StatsPanel extends Process {
         flow228.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow228.set_isVertical(true);
         var502 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap114.tile.width * bitmap114.scaleX - flow227.horizontalSpacing);
+        var var12506: String;
         if (!hasAchievement115 && false) {
             var12506 = Lang.t.get("???", null);
         } else {
@@ -9200,6 +9178,7 @@ class StatsPanel extends Process {
         var makeText228: Text = Assets.makeText(var12506, null, true, flow228);
         makeText228.maxWidthWanted = var502;
         makeText228.onResize();
+        var var12517: String;
         if (!hasAchievement115 && false) {
             var12517 = Lang.t.get("???", null);
         } else {
@@ -9216,6 +9195,7 @@ class StatsPanel extends Process {
         var flow229: h2d.Flow = new h2d.Flow(this.fContent);
         flow229.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow229.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var12547: h2d.Tile;
         switch (var12528) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var12547 = Assets.achievements.getTile((hasAchievement116 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement116 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -9241,6 +9221,7 @@ class StatsPanel extends Process {
         flow230.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow230.set_isVertical(true);
         var506 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap115.tile.width * bitmap115.scaleX - flow229.horizontalSpacing);
+        var var12611: String;
         if (!hasAchievement116 && false) {
             var12611 = Lang.t.get("???", null);
         } else {
@@ -9249,6 +9230,7 @@ class StatsPanel extends Process {
         var makeText230: Text = Assets.makeText(var12611, null, true, flow230);
         makeText230.maxWidthWanted = var506;
         makeText230.onResize();
+        var var12622: String;
         if (!hasAchievement116 && false) {
             var12622 = Lang.t.get("???", null);
         } else {
@@ -9265,6 +9247,7 @@ class StatsPanel extends Process {
         var flow231: h2d.Flow = new h2d.Flow(this.fContent);
         flow231.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow231.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var12652: h2d.Tile;
         switch (var12633) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var12652 = Assets.achievements.getTile((hasAchievement117 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement117 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -9290,6 +9273,7 @@ class StatsPanel extends Process {
         flow232.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow232.set_isVertical(true);
         var510 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap116.tile.width * bitmap116.scaleX - flow231.horizontalSpacing);
+        var var12716: String;
         if (!hasAchievement117 && false) {
             var12716 = Lang.t.get("???", null);
         } else {
@@ -9298,6 +9282,7 @@ class StatsPanel extends Process {
         var makeText232: Text = Assets.makeText(var12716, null, true, flow232);
         makeText232.maxWidthWanted = var510;
         makeText232.onResize();
+        var var12727: String;
         if (!hasAchievement117 && false) {
             var12727 = Lang.t.get("???", null);
         } else {
@@ -9314,6 +9299,7 @@ class StatsPanel extends Process {
         var flow233: h2d.Flow = new h2d.Flow(this.fContent);
         flow233.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow233.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var12757: h2d.Tile;
         switch (var12738) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var12757 = Assets.achievements.getTile((hasAchievement118 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement118 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -9339,6 +9325,7 @@ class StatsPanel extends Process {
         flow234.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow234.set_isVertical(true);
         var514 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap117.tile.width * bitmap117.scaleX - flow233.horizontalSpacing);
+        var var12821: String;
         if (!hasAchievement118 && false) {
             var12821 = Lang.t.get("???", null);
         } else {
@@ -9347,6 +9334,7 @@ class StatsPanel extends Process {
         var makeText234: Text = Assets.makeText(var12821, null, true, flow234);
         makeText234.maxWidthWanted = var514;
         makeText234.onResize();
+        var var12832: String;
         if (!hasAchievement118 && false) {
             var12832 = Lang.t.get("???", null);
         } else {
@@ -9363,6 +9351,7 @@ class StatsPanel extends Process {
         var flow235: h2d.Flow = new h2d.Flow(this.fContent);
         flow235.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow235.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var12862: h2d.Tile;
         switch (var12843) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var12862 = Assets.achievements.getTile((hasAchievement119 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement119 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -9388,6 +9377,7 @@ class StatsPanel extends Process {
         flow236.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow236.set_isVertical(true);
         var518 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap118.tile.width * bitmap118.scaleX - flow235.horizontalSpacing);
+        var var12926: String;
         if (!hasAchievement119 && false) {
             var12926 = Lang.t.get("???", null);
         } else {
@@ -9396,6 +9386,7 @@ class StatsPanel extends Process {
         var makeText236: Text = Assets.makeText(var12926, null, true, flow236);
         makeText236.maxWidthWanted = var518;
         makeText236.onResize();
+        var var12937: String;
         if (!hasAchievement119 && false) {
             var12937 = Lang.t.get("???", null);
         } else {
@@ -9412,6 +9403,7 @@ class StatsPanel extends Process {
         var flow237: h2d.Flow = new h2d.Flow(this.fContent);
         flow237.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow237.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var12967: h2d.Tile;
         switch (var12948) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var12967 = Assets.achievements.getTile((hasAchievement120 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement120 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -9437,6 +9429,7 @@ class StatsPanel extends Process {
         flow238.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow238.set_isVertical(true);
         var522 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap119.tile.width * bitmap119.scaleX - flow237.horizontalSpacing);
+        var var13031: String;
         if (!hasAchievement120 && false) {
             var13031 = Lang.t.get("???", null);
         } else {
@@ -9445,6 +9438,7 @@ class StatsPanel extends Process {
         var makeText238: Text = Assets.makeText(var13031, null, true, flow238);
         makeText238.maxWidthWanted = var522;
         makeText238.onResize();
+        var var13042: String;
         if (!hasAchievement120 && false) {
             var13042 = Lang.t.get("???", null);
         } else {
@@ -9461,6 +9455,7 @@ class StatsPanel extends Process {
         var flow239: h2d.Flow = new h2d.Flow(this.fContent);
         flow239.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow239.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var13072: h2d.Tile;
         switch (var13053) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var13072 = Assets.achievements.getTile((hasAchievement121 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement121 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -9486,6 +9481,7 @@ class StatsPanel extends Process {
         flow240.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow240.set_isVertical(true);
         var526 = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap120.tile.width * bitmap120.scaleX - flow239.horizontalSpacing);
+        var var13136: String;
         if (!hasAchievement121 && false) {
             var13136 = Lang.t.get("???", null);
         } else {
@@ -9494,6 +9490,7 @@ class StatsPanel extends Process {
         var makeText240: Text = Assets.makeText(var13136, null, true, flow240);
         makeText240.maxWidthWanted = var526;
         makeText240.onResize();
+        var var13147: String;
         if (!hasAchievement121 && false) {
             var13147 = Lang.t.get("???", null);
         } else {
@@ -9510,6 +9507,7 @@ class StatsPanel extends Process {
         var flow241: h2d.Flow = new h2d.Flow(this.fContent);
         flow241.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
         flow241.set_verticalAlign(h2d.FlowAlign.Middle);
+        var var13177: h2d.Tile;
         switch (var13158) {
             case FEAT_ENDGAME_BOSSRUNE_1:
                 var13177 = Assets.achievements.getTile((hasAchievement122 ? "FEAT_ENDGAME_BOSSRUNE" : "FEAT_ENDGAME_BOSSRUNE_1Off"), (hasAchievement122 ? 1 : 0), (null : libs.heaps.slib.TileFlipMode));
@@ -9533,6 +9531,7 @@ class StatsPanel extends Process {
         flow242.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         flow242.set_isVertical(true);
         var var13246: Int = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap121.tile.width * bitmap121.scaleX - flow241.horizontalSpacing);
+        var var13252: String;
         if (!hasAchievement122 && false) {
             var13252 = Lang.t.get("???", null);
         } else {
@@ -9541,6 +9540,7 @@ class StatsPanel extends Process {
         var makeText242: Text = Assets.makeText(var13252, null, true, flow242);
         makeText242.maxWidthWanted = var13246;
         makeText242.onResize();
+        var var13263: String;
         if (!hasAchievement122 && false) {
             var13263 = Lang.t.get("???", null);
         } else {
@@ -9596,118 +9596,6 @@ class StatsPanel extends Process {
     }
 
     public function moveRightPanel(down: Bool): Void {
-        var parent3: tool.Controller;
-        var var102: Int;
-        var var109: Bool;
-        var var113: Int;
-        var var39: Bool;
-        var var125: Int;
-        var var41: Bool;
-        var var100: Float;
-        var parent2: tool.Controller;
-        var var165: Int;
-        var var175: Bool;
-        var var179: Int;
-        var var43: Bool;
-        var var191: Int;
-        var var45: Bool;
-        var var229: Float;
-        var parent4: tool.Controller;
-        var parentGc: GamePad;
-        var var240: Float;
-        var var241: Float;
-        var var245: Int;
-        var device2: hxd.Pad;
-        var var254: Float;
-        var var259: Float;
-        var var260: Float;
-        var controller3: tool.Controller.ControllerAccess;
-        var var270: Int;
-        var cameraSticks2: Array<Int>;
-        var rightDeadZone3: Null<Float>;
-        var parent5: tool.Controller;
-        var var292: Int;
-        var var302: Bool;
-        var var306: Int;
-        var var316: Bool;
-        var var320: Int;
-        var var330: Bool;
-        var var288: Float;
-        var parent6: tool.Controller;
-        var var362: Int;
-        var var372: Bool;
-        var var376: Int;
-        var var385: Bool;
-        var var389: Int;
-        var var399: Bool;
-        var var430: Float;
-        var parent7: tool.Controller;
-        var parentGc2: GamePad;
-        var var441: Float;
-        var var442: Float;
-        var var449: Int;
-        var device3: hxd.Pad;
-        var var459: Float;
-        var var464: Float;
-        var var466: Float;
-        var var474: Float;
-        var parent8: tool.Controller;
-        var var516: Int;
-        var var526: Bool;
-        var var530: Int;
-        var var540: Bool;
-        var var544: Int;
-        var var554: Bool;
-        var var511: Float;
-        var parent9: tool.Controller;
-        var var586: Int;
-        var var596: Bool;
-        var var600: Int;
-        var var610: Bool;
-        var var614: Int;
-        var var624: Bool;
-        var var655: Float;
-        var parent10: tool.Controller;
-        var parentGc3: GamePad;
-        var var666: Float;
-        var var667: Float;
-        var var675: Int;
-        var device4: hxd.Pad;
-        var var686: Float;
-        var var691: Float;
-        var var694: Float;
-        var controller5: tool.Controller.ControllerAccess;
-        var var705: Int;
-        var cameraSticks4: Array<Int>;
-        var rightDeadZone5: Null<Float>;
-        var parent11: tool.Controller;
-        var var729: Int;
-        var var739: Bool;
-        var var743: Int;
-        var var753: Bool;
-        var var757: Int;
-        var var767: Bool;
-        var var724: Float;
-        var parent12: tool.Controller;
-        var var799: Int;
-        var var809: Bool;
-        var var813: Int;
-        var var823: Bool;
-        var var827: Int;
-        var var837: Bool;
-        var var868: Float;
-        var parent13: tool.Controller;
-        var parentGc4: GamePad;
-        var var879: Float;
-        var var880: Float;
-        var var888: Int;
-        var device5: hxd.Pad;
-        var var899: Float;
-        var var904: Float;
-        var var907: Float;
-        var var914: Float;
-        var var972: (Void -> Float);
-        var var65: ((Float) -> Void);
         if (this.fContent.get_outerHeight() < this.contentMask.height) {
             return;
         }
@@ -9725,15 +9613,21 @@ class StatsPanel extends Process {
             var var87: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks: Array<Int> = controller2.getCameraSticks(true);
             var rightDeadZone2: Null<Float> = controller2.rightDeadZone;
+            var var100: Float;
             if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
+                var parent3: tool.Controller;
                 parent3 = controller2.parent;
+                var var102: Int;
                 var102 = parent3.get_bindings().primary[31];
+                var var109: Bool;
                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var102 >= 0) {
                     var109 = hxd.Key.isDown(var102);
                 } else {
                     var109 = false;
                 }
+                var var39: Bool;
                 if (!var109) {
+                    var var113: Int;
                     var113 = parent3.get_bindings().secondary[31];
                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var113 >= 0) {
                         var39 = hxd.Key.isDown(var113);
@@ -9743,7 +9637,9 @@ class StatsPanel extends Process {
                 } else {
                     var39 = true;
                 }
+                var var41: Bool;
                 if (!var39) {
+                    var var125: Int;
                     var125 = parent3.get_bindings().third[31];
                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var125 >= 0) {
                         var41 = hxd.Key.isDown(var125);
@@ -9756,14 +9652,19 @@ class StatsPanel extends Process {
                 if (!(!var41 && !parent3.padIsDown(parent3.get_bindings().padA[31]) && !parent3.padIsDown(parent3.get_bindings().padB[31])) || parent3.padIsDown(parent3.get_bindings().padC[31])) {
                     var100 = -1.0 * var87;
                 } else {
+                    var parent2: tool.Controller;
                     parent2 = controller2.parent;
+                    var var165: Int;
                     var165 = parent2.get_bindings().primary[29];
+                    var var175: Bool;
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var165 >= 0) {
                         var175 = hxd.Key.isDown(var165);
                     } else {
                         var175 = false;
                     }
+                    var var43: Bool;
                     if (!var175) {
+                        var var179: Int;
                         var179 = parent2.get_bindings().secondary[29];
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var179 >= 0) {
                             var43 = hxd.Key.isDown(var179);
@@ -9773,7 +9674,9 @@ class StatsPanel extends Process {
                     } else {
                         var43 = true;
                     }
+                    var var45: Bool;
                     if (!var43) {
+                        var var191: Int;
                         var191 = parent2.get_bindings().third[29];
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var191 >= 0) {
                             var45 = hxd.Key.isDown(var191);
@@ -9789,24 +9692,34 @@ class StatsPanel extends Process {
                         if (controller2.parent.gc == null) {
                             var100 = 0.0;
                         } else {
+                            var var229: Float;
                             var229 = 0.0;
                             for (var233 in cameraSticks) {
+                                var parent4: tool.Controller;
                                 parent4 = controller2.parent;
+                                var parentGc: GamePad;
                                 parentGc = controller2.parent.gc;
+                                var var240: Float;
                                 if (rightDeadZone2 == null) {
                                     var240 = -1.0;
                                 } else {
+                                    var var241: Float;
                                     var241 = cast(rightDeadZone2, Float);
                                     var240 = (var241 < 0.0 ? 0.0 : (var241 > 1.0 ? 1.0 : var241));
                                 }
+                                var var260: Float;
                                 if (parentGc.device != null) {
+                                    var var245: Int;
                                     var245 = GamePad.MAPPING[var233];
+                                    var var254: Float;
                                     if (var245 > -1 && var245 < parentGc.device.values.length) {
+                                        var device2: hxd.Pad;
                                         device2 = parentGc.device;
                                         var254 = parentGc.device.values[var245];
                                     } else {
                                         var254 = 0.0;
                                     }
+                                    var var259: Float;
                                     if (var240 < 0.0) {
                                         var259 = parentGc.deadZone;
                                     } else {
@@ -9825,20 +9738,31 @@ class StatsPanel extends Process {
             } else {
                 var100 = 0.0;
             }
+            var var474: Float;
             if (var100 != 0.0) {
+                var controller3: tool.Controller.ControllerAccess;
                 controller3 = this.controller;
+                var var270: Int;
                 var270 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks2: Array<Int>;
                 cameraSticks2 = controller3.getCameraSticks(true);
+                var rightDeadZone3: Null<Float>;
                 rightDeadZone3 = controller3.rightDeadZone;
+                var var288: Float;
                 if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
+                    var parent5: tool.Controller;
                     parent5 = controller3.parent;
+                    var var292: Int;
                     var292 = parent5.get_bindings().primary[31];
+                    var var302: Bool;
                     if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var292 >= 0) {
                         var302 = hxd.Key.isDown(var292);
                     } else {
                         var302 = false;
                     }
+                    var var316: Bool;
                     if (!var302) {
+                        var var306: Int;
                         var306 = parent5.get_bindings().secondary[31];
                         if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var306 >= 0) {
                             var316 = hxd.Key.isDown(var306);
@@ -9848,7 +9772,9 @@ class StatsPanel extends Process {
                     } else {
                         var316 = true;
                     }
+                    var var330: Bool;
                     if (!var316) {
+                        var var320: Int;
                         var320 = parent5.get_bindings().third[31];
                         if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var320 >= 0) {
                             var330 = hxd.Key.isDown(var320);
@@ -9861,14 +9787,19 @@ class StatsPanel extends Process {
                     if (!(!var330 && !parent5.padIsDown(parent5.get_bindings().padA[31]) && !parent5.padIsDown(parent5.get_bindings().padB[31])) || parent5.padIsDown(parent5.get_bindings().padC[31])) {
                         var288 = -1.0 * var270;
                     } else {
+                        var parent6: tool.Controller;
                         parent6 = controller3.parent;
+                        var var362: Int;
                         var362 = parent6.get_bindings().primary[29];
+                        var var372: Bool;
                         if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var362 >= 0) {
                             var372 = hxd.Key.isDown(var362);
                         } else {
                             var372 = false;
                         }
+                        var var385: Bool;
                         if (!var372) {
+                            var var376: Int;
                             var376 = parent6.get_bindings().secondary[29];
                             if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var376 >= 0) {
                                 var385 = hxd.Key.isDown(var376);
@@ -9878,7 +9809,9 @@ class StatsPanel extends Process {
                         } else {
                             var385 = true;
                         }
+                        var var399: Bool;
                         if (!var385) {
+                            var var389: Int;
                             var389 = parent6.get_bindings().third[29];
                             if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var389 >= 0) {
                                 var399 = hxd.Key.isDown(var389);
@@ -9894,24 +9827,34 @@ class StatsPanel extends Process {
                             if (controller3.parent.gc == null) {
                                 var288 = 0.0;
                             } else {
+                                var var430: Float;
                                 var430 = 0.0;
                                 for (var434 in cameraSticks2) {
+                                    var parent7: tool.Controller;
                                     parent7 = controller3.parent;
+                                    var parentGc2: GamePad;
                                     parentGc2 = controller3.parent.gc;
+                                    var var441: Float;
                                     if (rightDeadZone3 == null) {
                                         var441 = -1.0;
                                     } else {
+                                        var var442: Float;
                                         var442 = cast(rightDeadZone3, Float);
                                         var441 = (var442 < 0.0 ? 0.0 : (var442 > 1.0 ? 1.0 : var442));
                                     }
+                                    var var466: Float;
                                     if (parentGc2.device != null) {
+                                        var var449: Int;
                                         var449 = GamePad.MAPPING[var434];
+                                        var var459: Float;
                                         if (var449 > -1 && var449 < parentGc2.device.values.length) {
+                                            var device3: hxd.Pad;
                                             device3 = parentGc2.device;
                                             var459 = parentGc2.device.values[var449];
                                         } else {
                                             var459 = 0.0;
                                         }
+                                        var var464: Float;
                                         if (var441 < 0.0) {
                                             var464 = parentGc2.deadZone;
                                         } else {
@@ -9944,15 +9887,21 @@ class StatsPanel extends Process {
             var var492: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks3: Array<Int> = controller4.getCameraSticks(true);
             var rightDeadZone4: Null<Float> = controller4.rightDeadZone;
+            var var511: Float;
             if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
+                var parent8: tool.Controller;
                 parent8 = controller4.parent;
+                var var516: Int;
                 var516 = parent8.get_bindings().primary[31];
+                var var526: Bool;
                 if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var516 >= 0) {
                     var526 = hxd.Key.isDown(var516);
                 } else {
                     var526 = false;
                 }
+                var var540: Bool;
                 if (!var526) {
+                    var var530: Int;
                     var530 = parent8.get_bindings().secondary[31];
                     if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var530 >= 0) {
                         var540 = hxd.Key.isDown(var530);
@@ -9962,7 +9911,9 @@ class StatsPanel extends Process {
                 } else {
                     var540 = true;
                 }
+                var var554: Bool;
                 if (!var540) {
+                    var var544: Int;
                     var544 = parent8.get_bindings().third[31];
                     if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var544 >= 0) {
                         var554 = hxd.Key.isDown(var544);
@@ -9975,14 +9926,19 @@ class StatsPanel extends Process {
                 if (!(!var554 && !parent8.padIsDown(parent8.get_bindings().padA[31]) && !parent8.padIsDown(parent8.get_bindings().padB[31])) || parent8.padIsDown(parent8.get_bindings().padC[31])) {
                     var511 = -1.0 * var492;
                 } else {
+                    var parent9: tool.Controller;
                     parent9 = controller4.parent;
+                    var var586: Int;
                     var586 = parent9.get_bindings().primary[29];
+                    var var596: Bool;
                     if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var586 >= 0) {
                         var596 = hxd.Key.isDown(var586);
                     } else {
                         var596 = false;
                     }
+                    var var610: Bool;
                     if (!var596) {
+                        var var600: Int;
                         var600 = parent9.get_bindings().secondary[29];
                         if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var600 >= 0) {
                             var610 = hxd.Key.isDown(var600);
@@ -9992,7 +9948,9 @@ class StatsPanel extends Process {
                     } else {
                         var610 = true;
                     }
+                    var var624: Bool;
                     if (!var610) {
+                        var var614: Int;
                         var614 = parent9.get_bindings().third[29];
                         if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var614 >= 0) {
                             var624 = hxd.Key.isDown(var614);
@@ -10008,24 +9966,34 @@ class StatsPanel extends Process {
                         if (controller4.parent.gc == null) {
                             var511 = 0.0;
                         } else {
+                            var var655: Float;
                             var655 = 0.0;
                             for (var659 in cameraSticks3) {
+                                var parent10: tool.Controller;
                                 parent10 = controller4.parent;
+                                var parentGc3: GamePad;
                                 parentGc3 = controller4.parent.gc;
+                                var var666: Float;
                                 if (rightDeadZone4 == null) {
                                     var666 = -1.0;
                                 } else {
+                                    var var667: Float;
                                     var667 = cast(rightDeadZone4, Float);
                                     var666 = (var667 < 0.0 ? 0.0 : (var667 > 1.0 ? 1.0 : var667));
                                 }
+                                var var694: Float;
                                 if (parentGc3.device != null) {
+                                    var var675: Int;
                                     var675 = GamePad.MAPPING[var659];
+                                    var var686: Float;
                                     if (var675 > -1 && var675 < parentGc3.device.values.length) {
+                                        var device4: hxd.Pad;
                                         device4 = parentGc3.device;
                                         var686 = parentGc3.device.values[var675];
                                     } else {
                                         var686 = 0.0;
                                     }
+                                    var var691: Float;
                                     if (var666 < 0.0) {
                                         var691 = parentGc3.deadZone;
                                     } else {
@@ -10044,20 +10012,31 @@ class StatsPanel extends Process {
             } else {
                 var511 = 0.0;
             }
+            var var914: Float;
             if (var511 != 0.0) {
+                var controller5: tool.Controller.ControllerAccess;
                 controller5 = this.controller;
+                var var705: Int;
                 var705 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks4: Array<Int>;
                 cameraSticks4 = controller5.getCameraSticks(true);
+                var rightDeadZone5: Null<Float>;
                 rightDeadZone5 = controller5.rightDeadZone;
+                var var724: Float;
                 if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
+                    var parent11: tool.Controller;
                     parent11 = controller5.parent;
+                    var var729: Int;
                     var729 = parent11.get_bindings().primary[31];
+                    var var739: Bool;
                     if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var729 >= 0) {
                         var739 = hxd.Key.isDown(var729);
                     } else {
                         var739 = false;
                     }
+                    var var753: Bool;
                     if (!var739) {
+                        var var743: Int;
                         var743 = parent11.get_bindings().secondary[31];
                         if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var743 >= 0) {
                             var753 = hxd.Key.isDown(var743);
@@ -10067,7 +10046,9 @@ class StatsPanel extends Process {
                     } else {
                         var753 = true;
                     }
+                    var var767: Bool;
                     if (!var753) {
+                        var var757: Int;
                         var757 = parent11.get_bindings().third[31];
                         if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var757 >= 0) {
                             var767 = hxd.Key.isDown(var757);
@@ -10080,14 +10061,19 @@ class StatsPanel extends Process {
                     if (!(!var767 && !parent11.padIsDown(parent11.get_bindings().padA[31]) && !parent11.padIsDown(parent11.get_bindings().padB[31])) || parent11.padIsDown(parent11.get_bindings().padC[31])) {
                         var724 = -1.0 * var705;
                     } else {
+                        var parent12: tool.Controller;
                         parent12 = controller5.parent;
+                        var var799: Int;
                         var799 = parent12.get_bindings().primary[29];
+                        var var809: Bool;
                         if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var799 >= 0) {
                             var809 = hxd.Key.isDown(var799);
                         } else {
                             var809 = false;
                         }
+                        var var823: Bool;
                         if (!var809) {
+                            var var813: Int;
                             var813 = parent12.get_bindings().secondary[29];
                             if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var813 >= 0) {
                                 var823 = hxd.Key.isDown(var813);
@@ -10097,7 +10083,9 @@ class StatsPanel extends Process {
                         } else {
                             var823 = true;
                         }
+                        var var837: Bool;
                         if (!var823) {
+                            var var827: Int;
                             var827 = parent12.get_bindings().third[29];
                             if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var827 >= 0) {
                                 var837 = hxd.Key.isDown(var827);
@@ -10113,24 +10101,34 @@ class StatsPanel extends Process {
                             if (controller5.parent.gc == null) {
                                 var724 = 0.0;
                             } else {
+                                var var868: Float;
                                 var868 = 0.0;
                                 for (var872 in cameraSticks4) {
+                                    var parent13: tool.Controller;
                                     parent13 = controller5.parent;
+                                    var parentGc4: GamePad;
                                     parentGc4 = controller5.parent.gc;
+                                    var var879: Float;
                                     if (rightDeadZone5 == null) {
                                         var879 = -1.0;
                                     } else {
+                                        var var880: Float;
                                         var880 = cast(rightDeadZone5, Float);
                                         var879 = (var880 < 0.0 ? 0.0 : (var880 > 1.0 ? 1.0 : var880));
                                     }
+                                    var var907: Float;
                                     if (parentGc4.device != null) {
+                                        var var888: Int;
                                         var888 = GamePad.MAPPING[var872];
+                                        var var899: Float;
                                         if (var888 > -1 && var888 < parentGc4.device.values.length) {
+                                            var device5: hxd.Pad;
                                             device5 = parentGc4.device;
                                             var899 = parentGc4.device.values[var888];
                                         } else {
                                             var899 = 0.0;
                                         }
+                                        var var904: Float;
                                         if (var879 < 0.0) {
                                             var904 = parentGc4.deadZone;
                                         } else {
@@ -10180,6 +10178,7 @@ class StatsPanel extends Process {
         var hei2: Int = boxScroller3.hei;
         var var971: Float = boxScroller3.padV * boxScroller3.get_pixelScale();
         var var63: (Void -> Dynamic) = () -> this.sliderScroller.y;
+        var var972: (Void -> Float);
         if (var63 == null) {
             var972 = null;
         } else {
@@ -10190,13 +10189,12 @@ class StatsPanel extends Process {
         arg0SliderScroller.posChanged = true;
         arg0SliderScroller.y = cast(_setV, Float);
     };
+        var var65: ((Float) -> Void);
         var65 = var64;
         var _tween: Tween = Tweenie.inlineL357(tw2, var972, var65, null, boxScrollerY2 + (hei2 + Std.int(var971) * 2) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height)), 200.0);
     }
 
     public override function onResize(): Void {
-        var var25: h2d.col.IPoint;
-        var var142: Int;
         super.onResize();
         this.fStats.reflow();
         var var6: Int = Std.int(this.get_pixelScale() * 5.0);
@@ -10207,6 +10205,7 @@ class StatsPanel extends Process {
         var var51: Float = this.get_pixelScale() * 12.0;
         var var52: Int = cast(fStatsMinWidth, Int) - Std.int(var51);
         var line3: HSprite = this.line;
+        var var25: h2d.col.IPoint;
         if (!line3.destroyed && line3.lib != null && line3.groupName != null && line3.frameData != null) {
             var frameData2: FrameData = line3.frameData;
             line3.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -10250,6 +10249,7 @@ class StatsPanel extends Process {
         this.fb.reflow();
         this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         var fb2: FlowBox = this.fb;
+        var var142: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var142 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -10313,183 +10313,29 @@ class StatsPanel extends Process {
     }
 
     public override function update(): Void {
-        var controller5: tool.Controller.ControllerAccess;
-        var parent3: tool.Controller;
-        var var127: Int;
-        var var135: Bool;
-        var var139: Int;
-        var var21: Bool;
-        var var151: Int;
-        var var23: Bool;
-        var var161: Bool;
-        var var181: Bool;
-        var var186: Bool;
-        var controller6: tool.Controller.ControllerAccess;
-        var parent4: tool.Controller;
-        var var228: Int;
-        var var238: Bool;
-        var var242: Int;
-        var var252: Bool;
-        var var256: Int;
-        var var26: Bool;
-        var var266: Bool;
-        var cd2: Cooldown;
-        var cd3: Cooldown;
-        var controller7: tool.Controller.ControllerAccess;
-        var parent5: tool.Controller;
-        var var428: Int;
-        var var438: Bool;
-        var var442: Int;
-        var var452: Bool;
-        var var456: Int;
-        var var466: Bool;
-        var var467: Bool;
-        var var487: Bool;
-        var var494: Bool;
-        var controller8: tool.Controller.ControllerAccess;
-        var parent6: tool.Controller;
-        var var536: Int;
-        var var546: Bool;
-        var var550: Int;
-        var var560: Bool;
-        var var564: Int;
-        var var36: Bool;
-        var var574: Bool;
-        var cd4: Cooldown;
-        var cd5: Cooldown;
-        var parent7: tool.Controller;
-        var var743: Int;
-        var var753: Bool;
-        var var757: Int;
-        var var767: Bool;
-        var var771: Int;
-        var var781: Bool;
-        var var782: Bool;
-        var var802: Bool;
-        var controller2: tool.Controller.ControllerAccess;
-        var parent8: tool.Controller;
-        var var844: Int;
-        var var854: Bool;
-        var var858: Int;
-        var var867: Bool;
-        var var871: Int;
-        var var39: Bool;
-        var var881: Bool;
-        var var901: Bool;
-        var var904: Bool;
-        var cd6: Cooldown;
-        var cdList2: Array<CdInst>;
-        var k2: Int;
-        var parent9: tool.Controller;
-        var var962: Int;
-        var var972: Bool;
-        var var976: Int;
-        var var986: Bool;
-        var var990: Int;
-        var var42: Bool;
-        var var1000: Bool;
-        var controller3: tool.Controller.ControllerAccess;
-        var var1005: Int;
-        var cameraSticks: Array<Int>;
-        var rightDeadZone2: Null<Float>;
-        var parent10: tool.Controller;
-        var var1025: Int;
-        var var1034: Bool;
-        var var1038: Int;
-        var var1047: Bool;
-        var var1051: Int;
-        var var53: Bool;
-        var var1022: Float;
-        var parent2: tool.Controller;
-        var var1091: Int;
-        var var1101: Bool;
-        var var1105: Int;
-        var var54: Bool;
-        var var1117: Int;
-        var var56: Bool;
-        var var1155: Float;
-        var parent11: tool.Controller;
-        var parentGc: GamePad;
-        var var1165: Float;
-        var var1166: Float;
-        var var1169: Int;
-        var device2: hxd.Pad;
-        var var1178: Float;
-        var var1183: Float;
-        var var1184: Float;
-        var var1190: Bool;
-        var parent12: tool.Controller;
-        var var1233: Int;
-        var var1243: Bool;
-        var var1247: Int;
-        var var1257: Bool;
-        var var1261: Int;
-        var var1271: Bool;
-        var var1272: Bool;
-        var controller4: tool.Controller.ControllerAccess;
-        var var1280: Int;
-        var cameraSticks2: Array<Int>;
-        var rightDeadZone3: Null<Float>;
-        var parent13: tool.Controller;
-        var var1304: Int;
-        var var1314: Bool;
-        var var1318: Int;
-        var var1328: Bool;
-        var var1332: Int;
-        var var1342: Bool;
-        var var1299: Float;
-        var parent14: tool.Controller;
-        var var1374: Int;
-        var var1384: Bool;
-        var var1388: Int;
-        var var70: Bool;
-        var var1401: Int;
-        var var71: Bool;
-        var var1441: Float;
-        var parent15: tool.Controller;
-        var parentGc2: GamePad;
-        var var1452: Float;
-        var var1453: Float;
-        var var1461: Int;
-        var device3: hxd.Pad;
-        var var1471: Float;
-        var var1476: Float;
-        var var1479: Float;
-        var var1485: Bool;
-        var parent16: tool.Controller;
-        var var1528: Int;
-        var var1538: Bool;
-        var var1542: Int;
-        var var1552: Bool;
-        var var1556: Int;
-        var var1566: Bool;
-        var var1567: Bool;
-        var tw2: Tweenie;
-        var var82: (Void -> Dynamic);
-        var var83: (Void -> Float);
-        var var84: ((Dynamic) -> Void);
-        var var85: ((Float) -> Void);
-        var tw3: Tweenie;
-        var var1579: (Void -> Dynamic);
-        var var1580: (Void -> Float);
-        var var1581: ((Dynamic) -> Void);
-        var var1582: ((Float) -> Void);
-        var fbY: Float;
-        var var1588: Int;
         super.update();
         if (this.controller != null) {
+            var var186: Bool;
             if (this.curStatId < this.stats.length - 1) {
+                var controller5: tool.Controller.ControllerAccess;
                 controller5 = this.controller;
+                var var181: Bool;
                 if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
+                    var parent3: tool.Controller;
                     parent3 = controller5.parent;
+                    var var161: Bool;
                     if (!parent3.padIsDown(parent3.get_bindings().padA[12]) && !parent3.padIsDown(parent3.get_bindings().padB[12]) && !parent3.padIsDown(parent3.get_bindings().padC[12])) {
+                        var var127: Int;
                         var127 = parent3.get_bindings().primary[12];
+                        var var135: Bool;
                         if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var127 >= 0) {
                             var135 = hxd.Key.isDown(var127);
                         } else {
                             var135 = false;
                         }
+                        var var21: Bool;
                         if (!var135) {
+                            var var139: Int;
                             var139 = parent3.get_bindings().secondary[12];
                             if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var139 >= 0) {
                                 var21 = hxd.Key.isDown(var139);
@@ -10500,7 +10346,9 @@ class StatsPanel extends Process {
                             var21 = true;
                         }
                         if (!var21) {
+                            var var151: Int;
                             var151 = parent3.get_bindings().third[12];
+                            var var23: Bool;
                             if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var151 >= 0) {
                                 var23 = hxd.Key.isDown(var151);
                             } else {
@@ -10519,17 +10367,24 @@ class StatsPanel extends Process {
                 }
                 var186 = var181 && !this.cd.fastCheck.exists(54525952);
             } else {
+                var controller6: tool.Controller.ControllerAccess;
                 controller6 = this.controller;
                 if (!controller6.manualLock && !controller6.parent.isLocked && (controller6.parent.exclusiveId == null || controller6.parent.exclusiveId == controller6.id) && !(Sys.time() < controller6.parent.suspendTimer)) {
+                    var parent4: tool.Controller;
                     parent4 = controller6.parent;
+                    var var266: Bool;
                     if (!parent4.padIsPressed(parent4.get_bindings().padA[12]) && !parent4.padIsPressed(parent4.get_bindings().padB[12]) && !parent4.padIsPressed(parent4.get_bindings().padC[12])) {
+                        var var228: Int;
                         var228 = parent4.get_bindings().primary[12];
+                        var var238: Bool;
                         if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var228 >= 0) {
                             var238 = hxd.Key.isPressed(var228);
                         } else {
                             var238 = false;
                         }
+                        var var252: Bool;
                         if (!var238) {
+                            var var242: Int;
                             var242 = parent4.get_bindings().secondary[12];
                             if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var242 >= 0) {
                                 var252 = hxd.Key.isPressed(var242);
@@ -10540,7 +10395,9 @@ class StatsPanel extends Process {
                             var252 = true;
                         }
                         if (!var252) {
+                            var var256: Int;
                             var256 = parent4.get_bindings().third[12];
+                            var var26: Bool;
                             if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var256 >= 0) {
                                 var26 = hxd.Key.isPressed(var256);
                             } else {
@@ -10560,23 +10417,34 @@ class StatsPanel extends Process {
             }
             if (var186) {
                 this.select(this.curStatId + 1);
+                var cd2: Cooldown;
                 cd2 = this.cd;
                 cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                var cd3: Cooldown;
                 cd3 = this.cd;
                 cd3._setCd(218103808, 0.3 * this.cd.baseFps, null);
             }
+            var var494: Bool;
             if (this.curStatId > 0) {
+                var controller7: tool.Controller.ControllerAccess;
                 controller7 = this.controller;
+                var var487: Bool;
                 if (!controller7.manualLock && !controller7.parent.isLocked && (controller7.parent.exclusiveId == null || controller7.parent.exclusiveId == controller7.id) && !(Sys.time() < controller7.parent.suspendTimer)) {
+                    var parent5: tool.Controller;
                     parent5 = controller7.parent;
+                    var var467: Bool;
                     if (!parent5.padIsDown(parent5.get_bindings().padA[10]) && !parent5.padIsDown(parent5.get_bindings().padB[10]) && !parent5.padIsDown(parent5.get_bindings().padC[10])) {
+                        var var428: Int;
                         var428 = parent5.get_bindings().primary[10];
+                        var var438: Bool;
                         if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var428 >= 0) {
                             var438 = hxd.Key.isDown(var428);
                         } else {
                             var438 = false;
                         }
+                        var var452: Bool;
                         if (!var438) {
+                            var var442: Int;
                             var442 = parent5.get_bindings().secondary[10];
                             if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var442 >= 0) {
                                 var452 = hxd.Key.isDown(var442);
@@ -10587,7 +10455,9 @@ class StatsPanel extends Process {
                             var452 = true;
                         }
                         if (!var452) {
+                            var var456: Int;
                             var456 = parent5.get_bindings().third[10];
+                            var var466: Bool;
                             if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var456 >= 0) {
                                 var466 = hxd.Key.isDown(var456);
                             } else {
@@ -10606,17 +10476,24 @@ class StatsPanel extends Process {
                 }
                 var494 = var487 && !this.cd.fastCheck.exists(54525952);
             } else {
+                var controller8: tool.Controller.ControllerAccess;
                 controller8 = this.controller;
                 if (!controller8.manualLock && !controller8.parent.isLocked && (controller8.parent.exclusiveId == null || controller8.parent.exclusiveId == controller8.id) && !(Sys.time() < controller8.parent.suspendTimer)) {
+                    var parent6: tool.Controller;
                     parent6 = controller8.parent;
+                    var var574: Bool;
                     if (!parent6.padIsPressed(parent6.get_bindings().padA[10]) && !parent6.padIsPressed(parent6.get_bindings().padB[10]) && !parent6.padIsPressed(parent6.get_bindings().padC[10])) {
+                        var var536: Int;
                         var536 = parent6.get_bindings().primary[10];
+                        var var546: Bool;
                         if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var536 >= 0) {
                             var546 = hxd.Key.isPressed(var536);
                         } else {
                             var546 = false;
                         }
+                        var var560: Bool;
                         if (!var546) {
+                            var var550: Int;
                             var550 = parent6.get_bindings().secondary[10];
                             if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var550 >= 0) {
                                 var560 = hxd.Key.isPressed(var550);
@@ -10627,7 +10504,9 @@ class StatsPanel extends Process {
                             var560 = true;
                         }
                         if (!var560) {
+                            var var564: Int;
                             var564 = parent6.get_bindings().third[10];
+                            var var36: Bool;
                             if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var564 >= 0) {
                                 var36 = hxd.Key.isPressed(var564);
                             } else {
@@ -10647,22 +10526,31 @@ class StatsPanel extends Process {
             }
             if (var494) {
                 this.select(this.curStatId - 1);
+                var cd4: Cooldown;
                 cd4 = this.cd;
                 cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                var cd5: Cooldown;
                 cd5 = this.cd;
                 cd5._setCd(218103808, 0.3 * this.cd.baseFps, null);
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
+            var var802: Bool;
             if (!controller9.manualLock && !controller9.parent.isLocked && (controller9.parent.exclusiveId == null || controller9.parent.exclusiveId == controller9.id) && !(Sys.time() < controller9.parent.suspendTimer)) {
+                var parent7: tool.Controller;
                 parent7 = controller9.parent;
+                var var782: Bool;
                 if (!parent7.padIsDown(parent7.get_bindings().padA[12]) && !parent7.padIsDown(parent7.get_bindings().padB[12]) && !parent7.padIsDown(parent7.get_bindings().padC[12])) {
+                    var var743: Int;
                     var743 = parent7.get_bindings().primary[12];
+                    var var753: Bool;
                     if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var743 >= 0) {
                         var753 = hxd.Key.isDown(var743);
                     } else {
                         var753 = false;
                     }
+                    var var767: Bool;
                     if (!var753) {
+                        var var757: Int;
                         var757 = parent7.get_bindings().secondary[12];
                         if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var757 >= 0) {
                             var767 = hxd.Key.isDown(var757);
@@ -10673,7 +10561,9 @@ class StatsPanel extends Process {
                         var767 = true;
                     }
                     if (!var767) {
+                        var var771: Int;
                         var771 = parent7.get_bindings().third[12];
+                        var var781: Bool;
                         if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var771 >= 0) {
                             var781 = hxd.Key.isDown(var771);
                         } else {
@@ -10690,18 +10580,27 @@ class StatsPanel extends Process {
             } else {
                 var802 = false;
             }
+            var var904: Bool;
             if (!var802) {
+                var controller2: tool.Controller.ControllerAccess;
                 controller2 = this.controller;
+                var var901: Bool;
                 if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
+                    var parent8: tool.Controller;
                     parent8 = controller2.parent;
+                    var var881: Bool;
                     if (!parent8.padIsDown(parent8.get_bindings().padA[10]) && !parent8.padIsDown(parent8.get_bindings().padB[10]) && !parent8.padIsDown(parent8.get_bindings().padC[10])) {
+                        var var844: Int;
                         var844 = parent8.get_bindings().primary[10];
+                        var var854: Bool;
                         if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var844 >= 0) {
                             var854 = hxd.Key.isDown(var844);
                         } else {
                             var854 = false;
                         }
+                        var var867: Bool;
                         if (!var854) {
+                            var var858: Int;
                             var858 = parent8.get_bindings().secondary[10];
                             if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var858 >= 0) {
                                 var867 = hxd.Key.isDown(var858);
@@ -10712,7 +10611,9 @@ class StatsPanel extends Process {
                             var867 = true;
                         }
                         if (!var867) {
+                            var var871: Int;
                             var871 = parent8.get_bindings().third[10];
+                            var var39: Bool;
                             if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var871 >= 0) {
                                 var39 = hxd.Key.isDown(var871);
                             } else {
@@ -10734,13 +10635,16 @@ class StatsPanel extends Process {
                 var904 = false;
             }
             if (var904) {
+                var cd6: Cooldown;
                 cd6 = this.cd;
                 for (var911 in cd6.cdList) {
                     if (var911.k == 218103808) {
+                        var cdList2: Array<CdInst>;
                         cdList2 = cast cd6.cdList;
                         cd6.cdList.remove(var911);
                         var911.frames = 0.0;
                         var911.cb = null;
+                        var k2: Int;
                         k2 = var911.k;
                         cd6.fastCheck.remove(var911.k);
                         break;
@@ -10748,16 +10652,22 @@ class StatsPanel extends Process {
                 }
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
+            var var1000: Bool;
             if (!controller10.manualLock && !controller10.parent.isLocked && (controller10.parent.exclusiveId == null || controller10.parent.exclusiveId == controller10.id) && !(Sys.time() < controller10.parent.suspendTimer)) {
+                var parent9: tool.Controller;
                 parent9 = controller10.parent;
                 if (!parent9.padIsDown(parent9.get_bindings().padA[27]) && !parent9.padIsDown(parent9.get_bindings().padB[27]) && !parent9.padIsDown(parent9.get_bindings().padC[27])) {
+                    var var962: Int;
                     var962 = parent9.get_bindings().primary[27];
+                    var var972: Bool;
                     if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var962 >= 0) {
                         var972 = hxd.Key.isDown(var962);
                     } else {
                         var972 = false;
                     }
+                    var var986: Bool;
                     if (!var972) {
+                        var var976: Int;
                         var976 = parent9.get_bindings().secondary[27];
                         if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var976 >= 0) {
                             var986 = hxd.Key.isDown(var976);
@@ -10768,7 +10678,9 @@ class StatsPanel extends Process {
                         var986 = true;
                     }
                     if (!var986) {
+                        var var990: Int;
                         var990 = parent9.get_bindings().third[27];
+                        var var42: Bool;
                         if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var990 >= 0) {
                             var42 = hxd.Key.isDown(var990);
                         } else {
@@ -10784,20 +10696,31 @@ class StatsPanel extends Process {
             } else {
                 var1000 = false;
             }
+            var var1190: Bool;
             if (!var1000) {
+                var controller3: tool.Controller.ControllerAccess;
                 controller3 = this.controller;
+                var var1005: Int;
                 var1005 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks: Array<Int>;
                 cameraSticks = controller3.getCameraSticks(true);
+                var rightDeadZone2: Null<Float>;
                 rightDeadZone2 = controller3.rightDeadZone;
+                var var1022: Float;
                 if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
+                    var parent10: tool.Controller;
                     parent10 = controller3.parent;
+                    var var1025: Int;
                     var1025 = parent10.get_bindings().primary[31];
+                    var var1034: Bool;
                     if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1025 >= 0) {
                         var1034 = hxd.Key.isDown(var1025);
                     } else {
                         var1034 = false;
                     }
+                    var var1047: Bool;
                     if (!var1034) {
+                        var var1038: Int;
                         var1038 = parent10.get_bindings().secondary[31];
                         if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1038 >= 0) {
                             var1047 = hxd.Key.isDown(var1038);
@@ -10807,7 +10730,9 @@ class StatsPanel extends Process {
                     } else {
                         var1047 = true;
                     }
+                    var var53: Bool;
                     if (!var1047) {
+                        var var1051: Int;
                         var1051 = parent10.get_bindings().third[31];
                         if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1051 >= 0) {
                             var53 = hxd.Key.isDown(var1051);
@@ -10820,14 +10745,19 @@ class StatsPanel extends Process {
                     if (!(!var53 && !parent10.padIsDown(parent10.get_bindings().padA[31]) && !parent10.padIsDown(parent10.get_bindings().padB[31])) || parent10.padIsDown(parent10.get_bindings().padC[31])) {
                         var1022 = -1.0 * var1005;
                     } else {
+                        var parent2: tool.Controller;
                         parent2 = controller3.parent;
+                        var var1091: Int;
                         var1091 = parent2.get_bindings().primary[29];
+                        var var1101: Bool;
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1091 >= 0) {
                             var1101 = hxd.Key.isDown(var1091);
                         } else {
                             var1101 = false;
                         }
+                        var var54: Bool;
                         if (!var1101) {
+                            var var1105: Int;
                             var1105 = parent2.get_bindings().secondary[29];
                             if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1105 >= 0) {
                                 var54 = hxd.Key.isDown(var1105);
@@ -10837,7 +10767,9 @@ class StatsPanel extends Process {
                         } else {
                             var54 = true;
                         }
+                        var var56: Bool;
                         if (!var54) {
+                            var var1117: Int;
                             var1117 = parent2.get_bindings().third[29];
                             if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1117 >= 0) {
                                 var56 = hxd.Key.isDown(var1117);
@@ -10853,24 +10785,34 @@ class StatsPanel extends Process {
                             if (controller3.parent.gc == null) {
                                 var1022 = 0.0;
                             } else {
+                                var var1155: Float;
                                 var1155 = 0.0;
                                 for (var1159 in cameraSticks) {
+                                    var parent11: tool.Controller;
                                     parent11 = controller3.parent;
+                                    var parentGc: GamePad;
                                     parentGc = controller3.parent.gc;
+                                    var var1165: Float;
                                     if (rightDeadZone2 == null) {
                                         var1165 = -1.0;
                                     } else {
+                                        var var1166: Float;
                                         var1166 = cast(rightDeadZone2, Float);
                                         var1165 = (var1166 < 0.0 ? 0.0 : (var1166 > 1.0 ? 1.0 : var1166));
                                     }
+                                    var var1184: Float;
                                     if (parentGc.device != null) {
+                                        var var1169: Int;
                                         var1169 = GamePad.MAPPING[var1159];
+                                        var var1178: Float;
                                         if (var1169 > -1 && var1169 < parentGc.device.values.length) {
+                                            var device2: hxd.Pad;
                                             device2 = parentGc.device;
                                             var1178 = parentGc.device.values[var1169];
                                         } else {
                                             var1178 = 0.0;
                                         }
+                                        var var1183: Float;
                                         if (var1165 < 0.0) {
                                             var1183 = parentGc.deadZone;
                                         } else {
@@ -10897,16 +10839,22 @@ class StatsPanel extends Process {
                 this.moveRightPanel(true);
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
+            var var1272: Bool;
             if (!controller11.manualLock && !controller11.parent.isLocked && (controller11.parent.exclusiveId == null || controller11.parent.exclusiveId == controller11.id) && !(Sys.time() < controller11.parent.suspendTimer)) {
+                var parent12: tool.Controller;
                 parent12 = controller11.parent;
                 if (!parent12.padIsDown(parent12.get_bindings().padA[26]) && !parent12.padIsDown(parent12.get_bindings().padB[26]) && !parent12.padIsDown(parent12.get_bindings().padC[26])) {
+                    var var1233: Int;
                     var1233 = parent12.get_bindings().primary[26];
+                    var var1243: Bool;
                     if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1233 >= 0) {
                         var1243 = hxd.Key.isDown(var1233);
                     } else {
                         var1243 = false;
                     }
+                    var var1257: Bool;
                     if (!var1243) {
+                        var var1247: Int;
                         var1247 = parent12.get_bindings().secondary[26];
                         if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1247 >= 0) {
                             var1257 = hxd.Key.isDown(var1247);
@@ -10917,7 +10865,9 @@ class StatsPanel extends Process {
                         var1257 = true;
                     }
                     if (!var1257) {
+                        var var1261: Int;
                         var1261 = parent12.get_bindings().third[26];
+                        var var1271: Bool;
                         if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1261 >= 0) {
                             var1271 = hxd.Key.isDown(var1261);
                         } else {
@@ -10933,20 +10883,31 @@ class StatsPanel extends Process {
             } else {
                 var1272 = false;
             }
+            var var1485: Bool;
             if (!var1272) {
+                var controller4: tool.Controller.ControllerAccess;
                 controller4 = this.controller;
+                var var1280: Int;
                 var1280 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks2: Array<Int>;
                 cameraSticks2 = controller4.getCameraSticks(true);
+                var rightDeadZone3: Null<Float>;
                 rightDeadZone3 = controller4.rightDeadZone;
+                var var1299: Float;
                 if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
+                    var parent13: tool.Controller;
                     parent13 = controller4.parent;
+                    var var1304: Int;
                     var1304 = parent13.get_bindings().primary[31];
+                    var var1314: Bool;
                     if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1304 >= 0) {
                         var1314 = hxd.Key.isDown(var1304);
                     } else {
                         var1314 = false;
                     }
+                    var var1328: Bool;
                     if (!var1314) {
+                        var var1318: Int;
                         var1318 = parent13.get_bindings().secondary[31];
                         if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1318 >= 0) {
                             var1328 = hxd.Key.isDown(var1318);
@@ -10956,7 +10917,9 @@ class StatsPanel extends Process {
                     } else {
                         var1328 = true;
                     }
+                    var var1342: Bool;
                     if (!var1328) {
+                        var var1332: Int;
                         var1332 = parent13.get_bindings().third[31];
                         if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1332 >= 0) {
                             var1342 = hxd.Key.isDown(var1332);
@@ -10969,14 +10932,19 @@ class StatsPanel extends Process {
                     if (!(!var1342 && !parent13.padIsDown(parent13.get_bindings().padA[31]) && !parent13.padIsDown(parent13.get_bindings().padB[31])) || parent13.padIsDown(parent13.get_bindings().padC[31])) {
                         var1299 = -1.0 * var1280;
                     } else {
+                        var parent14: tool.Controller;
                         parent14 = controller4.parent;
+                        var var1374: Int;
                         var1374 = parent14.get_bindings().primary[29];
+                        var var1384: Bool;
                         if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1374 >= 0) {
                             var1384 = hxd.Key.isDown(var1374);
                         } else {
                             var1384 = false;
                         }
+                        var var70: Bool;
                         if (!var1384) {
+                            var var1388: Int;
                             var1388 = parent14.get_bindings().secondary[29];
                             if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1388 >= 0) {
                                 var70 = hxd.Key.isDown(var1388);
@@ -10986,7 +10954,9 @@ class StatsPanel extends Process {
                         } else {
                             var70 = true;
                         }
+                        var var71: Bool;
                         if (!var70) {
+                            var var1401: Int;
                             var1401 = parent14.get_bindings().third[29];
                             if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1401 >= 0) {
                                 var71 = hxd.Key.isDown(var1401);
@@ -11002,24 +10972,34 @@ class StatsPanel extends Process {
                             if (controller4.parent.gc == null) {
                                 var1299 = 0.0;
                             } else {
+                                var var1441: Float;
                                 var1441 = 0.0;
                                 for (var1445 in cameraSticks2) {
+                                    var parent15: tool.Controller;
                                     parent15 = controller4.parent;
+                                    var parentGc2: GamePad;
                                     parentGc2 = controller4.parent.gc;
+                                    var var1452: Float;
                                     if (rightDeadZone3 == null) {
                                         var1452 = -1.0;
                                     } else {
+                                        var var1453: Float;
                                         var1453 = cast(rightDeadZone3, Float);
                                         var1452 = (var1453 < 0.0 ? 0.0 : (var1453 > 1.0 ? 1.0 : var1453));
                                     }
+                                    var var1479: Float;
                                     if (parentGc2.device != null) {
+                                        var var1461: Int;
                                         var1461 = GamePad.MAPPING[var1445];
+                                        var var1471: Float;
                                         if (var1461 > -1 && var1461 < parentGc2.device.values.length) {
+                                            var device3: hxd.Pad;
                                             device3 = parentGc2.device;
                                             var1471 = parentGc2.device.values[var1461];
                                         } else {
                                             var1471 = 0.0;
                                         }
+                                        var var1476: Float;
                                         if (var1452 < 0.0) {
                                             var1476 = parentGc2.deadZone;
                                         } else {
@@ -11046,16 +11026,22 @@ class StatsPanel extends Process {
                 this.moveRightPanel(false);
             }
             var controller12: tool.Controller.ControllerAccess = this.controller;
+            var var1567: Bool;
             if (!controller12.manualLock && !controller12.parent.isLocked && (controller12.parent.exclusiveId == null || controller12.parent.exclusiveId == controller12.id) && !(Sys.time() < controller12.parent.suspendTimer)) {
+                var parent16: tool.Controller;
                 parent16 = controller12.parent;
                 if (!parent16.padIsPressed(parent16.get_bindings().padA[16]) && !parent16.padIsPressed(parent16.get_bindings().padB[16]) && !parent16.padIsPressed(parent16.get_bindings().padC[16])) {
+                    var var1528: Int;
                     var1528 = parent16.get_bindings().primary[16];
+                    var var1538: Bool;
                     if (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1528 >= 0) {
                         var1538 = hxd.Key.isPressed(var1528);
                     } else {
                         var1538 = false;
                     }
+                    var var1552: Bool;
                     if (!var1538) {
+                        var var1542: Int;
                         var1542 = parent16.get_bindings().secondary[16];
                         if (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1542 >= 0) {
                             var1552 = hxd.Key.isPressed(var1542);
@@ -11066,7 +11052,9 @@ class StatsPanel extends Process {
                         var1552 = true;
                     }
                     if (!var1552) {
+                        var var1556: Int;
                         var1556 = parent16.get_bindings().third[16];
+                        var var1566: Bool;
                         if (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var1556 >= 0) {
                             var1566 = hxd.Key.isPressed(var1556);
                         } else {
@@ -11084,30 +11072,42 @@ class StatsPanel extends Process {
             }
             if (var1567) {
                 Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), cast 1);
+                var tw2: Tweenie;
                 tw2 = this.tw;
+                var var82: (Void -> Dynamic);
                 var82 = () -> this.fControlLabel.alpha;
+                var var83: (Void -> Float);
                 if (var82 == null) {
                     var83 = null;
                 } else {
                     var83 = () -> cast(var82(), Float);
                 }
+                var var84: ((Dynamic) -> Void);
                 var84 = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
+                var var85: ((Float) -> Void);
                 var85 = var84;
                 tw2.create_(var83, var85, null, 0.0, null, 100.0);
+                var tw3: Tweenie;
                 tw3 = this.tw;
+                var var1579: (Void -> Dynamic);
                 var1579 = () -> this.fb.y;
+                var var1580: (Void -> Float);
                 if (var1579 == null) {
                     var1580 = null;
                 } else {
                     var1580 = () -> cast(var1579(), Float);
                 }
+                var var1581: ((Dynamic) -> Void);
                 var1581 = function(var1: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(var1, Float);
     };
+                var var1582: ((Float) -> Void);
                 var1582 = var1581;
+                var fbY: Float;
                 fbY = this.fb.y;
+                var var1588: Int;
                 if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
                     var1588 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
                 } else {

@@ -36,10 +36,6 @@ class Saying extends Process {
 
     public function new(e: Entity, str: String, bgCol: Null<Int>, sfxDeck: RandDeck, onSfxPlay: (Void -> Void), offsetX: Null<Int>, offsetY: Null<Int>) {
         var var8: Int;
-        var get3: Int;
-        var var124: Bool;
-        var var204: Int;
-        var var207: Int;
         if (bgCol == null) {
             var8 = 2237002;
             var var3: Null<Int> = var8;
@@ -85,6 +81,7 @@ class Saying extends Process {
             this.tf.set_textColor(get2);
         } else {
             if (Std.is(e, en.inter.npc.Collector)) {
+                var get3: Int;
                 get3 = cast(Text.COLORS.get("CO"), Int);
                 this.tf.set_textColor(get3);
             }
@@ -109,6 +106,7 @@ class Saying extends Process {
             if (!match2) {
                 break;
             }
+            var var124: Bool;
             var124 = Text.REG_TAG.matched(2) == "img";
             stringBuf.add(Text.REG_TAG.matchedLeft());
             stringBuf2.add(Text.REG_TAG.matchedLeft());
@@ -135,12 +133,14 @@ class Saying extends Process {
         }
         this.chars = var55;
         this.onResize();
+        var var204: Int;
         if (offsetX == null) {
             var204 = (2 + Std.random(7)) * (Std.random(2) * 2 - 1);
         } else {
             var204 = cast(offsetX, Int);
         }
         this.ox = var204;
+        var var207: Int;
         if (offsetY == null) {
             var207 = -Std.random(9);
         } else {
@@ -190,12 +190,11 @@ class Saying extends Process {
     }
 
     public override function postUpdate(): Void {
-        var var40: Float;
-        var var93: Int;
         super.postUpdate();
         var s: Float = this.e._level.scroller.scaleX;
         var root2: h2d.Layers = this.root;
         var var27: Float = this.e.get_globalUiX() - this.tWid * 0.5;
+        var var40: Float;
         if (this.box.visible) {
             var box2: UIBox = this.box;
             var40 = (box2.wid + Std.int(box2.padH * box2.get_pixelScale()) * 2) * 0.3 * -this.e.dir;
@@ -216,6 +215,7 @@ class Saying extends Process {
         root3.y = var85;
         while (true) {
             var rootY: Float = this.root.y;
+            var var93: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var93 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -256,28 +256,8 @@ class Saying extends Process {
     }
 
     public override function update(): Void {
-        var var56: Bool;
-        var var72: Int;
-        var last: Int;
-        var var97: Float;
-        var t: String;
-        var substring2: String;
-        var var111: String;
-        var substring3: String;
-        var substring4: String;
-        var var121: String;
-        var substring5: String;
-        var var125: String;
-        var var127: String;
-        var var129: String;
-        var var131: String;
-        var substring6: String;
-        var c: Null<Int>;
-        var cd2: Cooldown;
-        var cd3: Cooldown;
-        var cd4: Cooldown;
-        var cd5: Cooldown;
         super.update();
+        var var56: Bool;
         if (pr.Game.ME != null && !pr.Game.ME.destroyed) {
             var e2: Entity = this.e;
             var56 = !(e2.life > 0 && !e2.destroyed);
@@ -295,6 +275,7 @@ class Saying extends Process {
             var punct: Null<Int> = null;
             while (i < this.chars.length) {
                 punct = this.chars[i];
+                var var72: Int;
                 var72 = this.chars[i];
                 if (var72 != 33 && var72 != 65281) {
                     if (var72 != 46) {
@@ -320,47 +301,66 @@ class Saying extends Process {
             }
             var accu: Float = this.tmod * speed;
             while (accu > 0.0) {
+                var last: Int;
                 last = Std.int(this.charId);
+                var var97: Float;
                 var97 = this.charId + (accu > 1.0 ? 1.0 : accu);
                 this.charId = var97;
                 if (Std.int(var97) != last) {
+                    var t: String;
                     t = this.cleanedText.substr(0, Std.int(this.charId) + 1);
                     for (tag in this.tags) {
                         if (this.charId >= tag.from) {
                             if (tag.to == null) {
+                                var substring2: String;
                                 substring2 = t.substring(0, tag.from);
+                                var var111: String;
                                 var111 = substring2 + tag.id;
+                                var substring3: String;
                                 substring3 = t.substring(tag.from, null);
                                 t = var111 + substring3;
                             } else {
+                                var substring4: String;
                                 substring4 = t.substring(0, tag.from);
+                                var var121: String;
                                 var121 = substring4 + "{";
+                                var substring5: String;
                                 substring5 = t.substring(tag.from, tag.to);
+                                var var125: String;
                                 var125 = var121 + substring5;
+                                var var127: String;
                                 var127 = var125 + "@";
+                                var var129: String;
                                 var129 = var127 + tag.id;
+                                var var131: String;
                                 var131 = var129 + "}";
+                                var substring6: String;
                                 substring6 = t.substring(cast(tag.to, Int), null);
                                 t = var131 + substring6;
                             }
                         }
                     }
                     this.tf.set_text(t);
+                    var c: Null<Int>;
                     c = this.chars[Std.int(this.charId)];
                     if (c == 33 || c == 65281) {
                         this.shake = 0.5;
+                        var cd2: Cooldown;
                         cd2 = this.cd;
                         cd2._setCd(859832320, 0.5 * this.cd.baseFps, null);
                     }
                     if (c == 46 || c == 65294) {
+                        var cd3: Cooldown;
                         cd3 = this.cd;
                         cd3._setCd(859832320, (this.chars[Std.int(this.charId) + 1] == 46 || this.chars[Std.int(this.charId) + 1] == 65294 ? 0.2 : 0.3) * this.cd.baseFps, null);
                     }
                     if (c == 8230) {
+                        var cd4: Cooldown;
                         cd4 = this.cd;
                         cd4._setCd(859832320, 0.4 * this.cd.baseFps, null);
                     }
                     if (c == 44 || c == 65292) {
+                        var cd5: Cooldown;
                         cd5 = this.cd;
                         cd5._setCd(859832320, 0.2 * this.cd.baseFps, null);
                     }

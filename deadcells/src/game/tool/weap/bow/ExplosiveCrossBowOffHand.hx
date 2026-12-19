@@ -8,15 +8,6 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var54: Float;
-        var var58: Float;
-        var var60: Int;
-        var pf: Platform;
-        var var67: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var e1Cd: tool.Cooldown;
-        var var106: Float;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
         var owner2: en.Hero = this.owner;
@@ -24,16 +15,21 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var var44: Int = (var41 > 0.0 ? 1 : -1);
             var var52: Float = 0.5 + (owner2.dx + owner2.bdx + (var41 < 0.0 ? -var41 : var41)) * 5.0;
+            var var54: Float;
             if (owner2.get_pf() == null) {
                 var54 = 0.0;
             } else {
+                var var58: Float;
                 var58 = owner2.cx + owner2.xr;
+                var var60: Int;
                 if (var44 == -1) {
                     var60 = owner2.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = owner2.get_pf();
                     var60 = pf.left + pf.wid - 1 + 1;
                 }
+                var var67: Float;
                 var67 = var58 - var60;
                 var54 = (var67 < 0.0 ? -var67 : var67);
             }
@@ -43,6 +39,7 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner3: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner3._team == null) {
             e = null;
         } else {
@@ -50,14 +47,17 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
             e = var72.opponentsIterator.reset(var72);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 atk.addTag(2);
                 tool.atk.AttackUtils.hit(atk, e1);
                 if (atk.isSuccess()) {
+                    var e1Cd: tool.Cooldown;
                     e1Cd = e1.cd;
                     e1Cd._setF(1528823808, 0.1 * e1.cd.baseFps, false);
+                    var var106: Float;
                     var106 = this.owner.dir * cast(super.get_curSkillInf().props.bump, Float);
                     e1.bump(var106, -0.15, null);
                     anyHit = true;
@@ -69,12 +69,6 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
     }
 
     public function explode(cx: Int, cy: Int): Void {
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var var37: Bool;
-        var var124: Float;
-        var var135: Float;
-        var var145: Float;
         if (this.destroyed || super.get_curSkill() == null) {
             return;
         }
@@ -84,6 +78,7 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
         this.owner._level.fx.deflagration(px, py, 24.0 * cast(super.get_curSkillInf().props.range, Float), 16701503, 9717936);
         this.owner._level.viewport.shakeS(0.6, 0.2, 0.5);
         var owner2: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner2._team == null) {
             e = null;
         } else {
@@ -91,7 +86,9 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
             e = var64.opponentsIterator.reset(var64);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
+            var var37: Bool;
             if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this.owner)) {
                 var var75: Float = e1.cx + e1.xr;
                 var var83: Float = e1.cy + e1.yr - 0.020833333333333332 * e1.hei;
@@ -106,11 +103,14 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
                 a.addTag(14);
                 tool.atk.AttackUtils.hit(a, e1);
                 if (Std.is(e1, en.Mob)) {
+                    var var124: Float;
                     var124 = (px < (e1.cx + e1.xr) * 24.0 ? 1 : -1) * (0.4 + Math.random() * 0.19999999999999996) * cast(super.get_curSkillInf().props.bump, Float);
+                    var var135: Float;
                     var135 = -(0.1 + Math.random() * 0.1) * cast(super.get_curSkillInf().props.bump, Float);
                     e1.bump(var124, var135, null);
                 }
                 if (a.isSuccess()) {
+                    var var145: Float;
                     var145 = cast(super.get_curSkillInf().props.duration, Float) * e1.getDiminishingFactor(26, 1, 3, null);
                     e1.setAffectS(8, var145);
                 }

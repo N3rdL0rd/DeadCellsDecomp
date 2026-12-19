@@ -63,41 +63,6 @@ class TopClockTower extends BiomeDisp {
     }
 
     public override function decorateRoom(r: Room): Void {
-        var ceil: Int;
-        var startX: Int;
-        var lmap3: LevelMap;
-        var lmap2: LevelMap;
-        var var107: Int;
-        var var109: Int;
-        var var28: Bool;
-        var var163: Bool;
-        var endX: Int;
-        var lmap4: LevelMap;
-        var lmap5: LevelMap;
-        var var192: Int;
-        var var194: Int;
-        var var251: Bool;
-        var var253: Bool;
-        var offsetX: Int;
-        var ids: Array<String>;
-        var id: String;
-        var levelSlib: SpriteLib;
-        var sbLevelPropsFront2: HSpriteBatch;
-        var hbe: HSpriteBE;
-        var hbePivot: SpritePivot;
-        var hbePivot2: SpritePivot;
-        var rng2: Rand;
-        var var316: Int;
-        var seed2: Float;
-        var var320: Float;
-        var var330: Int;
-        var rng3: Rand;
-        var var338: Int;
-        var seed3: Float;
-        var var343: Float;
-        var var353: Int;
-        var rng4: Rand;
-        var var366: Float;
         super.decorateRoom(r);
         if (r.rType == "Boss") {
             this.bossRoom = r;
@@ -107,14 +72,22 @@ class TopClockTower extends BiomeDisp {
             super.createHoles(r, false);
             var s_src = [-10, 10];
             for (s in s_src) {
+                var ceil: Int;
                 ceil = this.lmap.getCeilY(this.bossRoom.x + this.clockX, this.bossRoom.y + this.clockY, null, null);
+                var startX: Int;
                 startX = this.bossRoom.x + this.clockX + s;
                 while (true) {
+                    var lmap3: LevelMap;
                     lmap3 = this.lmap;
+                    var var163: Bool;
                     if (!(startX - 1 < 0 || startX - 1 >= lmap3.wid || ceil < 0 || ceil >= lmap3.hei || lmap3.collisions[startX - 1 + ceil * lmap3.wid] & 1 != 0)) {
+                        var lmap2: LevelMap;
                         lmap2 = this.lmap;
+                        var var107: Int;
                         var107 = startX - 1;
+                        var var109: Int;
                         var109 = ceil - 1;
+                        var var28: Bool;
                         if (var107 >= 0 && var107 < lmap2.wid && ceil - 1 >= 0 && ceil - 1 < lmap2.hei) {
                             if (var107 >= 0 && var107 < lmap2.wid && var109 >= 0 && var109 < lmap2.hei) {
                                 if (lmap2.collisions[var107 + var109 * lmap2.wid] & 8 != 0) {
@@ -141,13 +114,20 @@ class TopClockTower extends BiomeDisp {
                     }
                     startX--;
                 }
+                var endX: Int;
                 endX = this.bossRoom.x + this.clockX + s;
                 while (true) {
+                    var lmap4: LevelMap;
                     lmap4 = this.lmap;
+                    var var253: Bool;
                     if (!(endX + 1 < 0 || endX + 1 >= lmap4.wid || ceil < 0 || ceil >= lmap4.hei || lmap4.collisions[endX + 1 + ceil * lmap4.wid] & 1 != 0)) {
+                        var lmap5: LevelMap;
                         lmap5 = this.lmap;
+                        var var192: Int;
                         var192 = endX + 1;
+                        var var194: Int;
                         var194 = ceil - 1;
+                        var var251: Bool;
                         if (var192 >= 0 && var192 < lmap5.wid && ceil - 1 >= 0 && ceil - 1 < lmap5.hei) {
                             if (var192 >= 0 && var192 < lmap5.wid && var194 >= 0 && var194 < lmap5.hei) {
                                 if (lmap5.collisions[var192 + var194 * lmap5.wid] & 8 != 0) {
@@ -175,7 +155,9 @@ class TopClockTower extends BiomeDisp {
                     endX++;
                 }
                 while (endX >= startX) {
+                    var offsetX: Int;
                     offsetX = endX - startX;
+                    var ids: Array<String>;
                     ids = ["engrenageSmall"];
                     if (offsetX >= 2) {
                         ids.push("engrenageMedium");
@@ -183,13 +165,18 @@ class TopClockTower extends BiomeDisp {
                     if (offsetX >= 3) {
                         ids.push("engrenageBig");
                     }
+                    var id: String;
                     id = this.rng.arrayPick((cast ids : Array<Dynamic>));
+                    var levelSlib: SpriteLib;
                     levelSlib = this.level.slib;
+                    var sbLevelPropsFront2: HSpriteBatch;
                     sbLevelPropsFront2 = this.sbLevelPropsFront;
                     if (sbLevelPropsFront2.tile.isDisposed() && levelSlib.pages.length == 1) {
                         sbLevelPropsFront2.tile.setTexture(levelSlib.pages[0].innerTex);
                     }
+                    var hbe: HSpriteBE;
                     hbe = new HSpriteBE(sbLevelPropsFront2, levelSlib, id, 0);
+                    var hbePivot: SpritePivot;
                     hbePivot = hbe.pivot;
                     hbePivot.centerFactorX = 0.0;
                     hbePivot.centerFactorY = 0.0;
@@ -206,12 +193,23 @@ class TopClockTower extends BiomeDisp {
                         }
                     }
                     hbe._animManager.genSpeed = 0.25;
+                    var hbePivot2: SpritePivot;
                     hbePivot2 = hbe.pivot;
                     hbePivot2.centerFactorX = 0.5;
                     hbePivot2.centerFactorY = 0.5;
                     hbePivot2.usingFactor = true;
                     hbePivot2.isUndefined = false;
                     hbe.updateTile();
+                    var rng2: Rand;
+                    var var316: Int;
+                    var seed2: Float;
+                    var var320: Float;
+                    var var330: Int;
+                    var rng3: Rand;
+                    var var338: Int;
+                    var seed3: Float;
+                    var var343: Float;
+                    var var353: Int;
                     switch (id) {
                         case "engrenageBig":
                             startX += 2;
@@ -239,7 +237,9 @@ class TopClockTower extends BiomeDisp {
                             startX++;
                     }
                     hbe.y = ceil * 24;
+                    var rng4: Rand;
                     rng4 = this.rng;
+                    var var366: Float;
                     var366 = (rng4.seed * 16807.0) % 2147483647.0;
                     rng4.seed = var366;
                     this.gears.push(cast { hbe: hbe, delay: ((Std.int(var366) & 1073741823) : Int) % 10007 / 10007.0 });
@@ -390,25 +390,18 @@ class TopClockTower extends BiomeDisp {
     }
 
     public override function renderBackWalls(): Void {
-        var ang: Float;
-        var var85: Null<Int>;
-        var var27: Null<Float>;
-        var var28: Null<Float>;
-        var rune: HSprite;
-        var runePivot: SpritePivot;
-        var var40: Int;
-        var var102: Float;
-        var var107: Float;
-        var mcx: Int;
-        var mcy: Int;
-        var var262: Int;
         super.renderBackWalls();
         super.addPixelTile(this.groupBackWalls, this.level.slib.getTileRandom("hugeClock", 0.5, 0.5, null, null), (this.bossRoom.x + this.clockX) * 24, (this.bossRoom.y + this.clockY) * 24, null, null, null, null, null, null);
+        var ang: Float;
         this.runes = ([] : Array<{ var ang: Float; var hs: HSprite; }>);
+        var var40: Int;
         for (i in 0...12) {
             ang = 0.5233333333333333 * i;
+            var var85: Null<Int>;
             var85 = i;
+            var var27: Null<Float>;
             var27 = 0.5;
+            var var28: Null<Float>;
             var28 = 0.5;
             if (var28 == null) {
                 var28 = 0.0;
@@ -419,10 +412,12 @@ class TopClockTower extends BiomeDisp {
             if (var85 == null) {
                 var85 = 0;
             }
+            var rune: HSprite;
             rune = new HSprite(this.level.slib, "clockRune", var85, null);
             if (null != null) {
                 null.addChild(rune);
             }
+            var runePivot: SpritePivot;
             runePivot = rune.pivot;
             runePivot.centerFactorX = cast(var27, Float);
             runePivot.centerFactorY = cast(var28, Float);
@@ -433,9 +428,11 @@ class TopClockTower extends BiomeDisp {
             }
             rune.blendMode = h2d.BlendMode.Add;
             var40 = this.bossRoom.x;
+            var var102: Float;
             var102 = this.bossRoom.x + this.clockX + Math.cos(ang) * 7.6;
             var40 = this.bossRoom.y;
             var40 = this.bossRoom.y + this.clockY;
+            var var107: Float;
             var107 = Math.sin(ang);
             rune.posChanged = true;
             rune.x = var102 * 24.0;
@@ -577,9 +574,12 @@ class TopClockTower extends BiomeDisp {
         circleClockRotating2.y = var237 * 24;
         this.level.scroller.addChildAt(this.circleClockRotating, Const.DP_ROOM_WALLS_BG);
         for (m in this.bossRoom.getMarkersOfType("CustomDeco")) {
+            var mcx: Int;
             mcx = this.bossRoom.x + m.cx;
+            var mcy: Int;
             mcy = this.bossRoom.y + m.cy;
             if (m.customId == "clockRock") {
+                var var262: Int;
                 var262 = Std.int(m.width / 9.0);
                 for (i in 0...var262) {
                     super.addTile(this.groupBackProps, "clockRocks", mcx + i * 9, mcy, cast 0, cast 1, cast 0, cast 1, null, null, null, null, null, null);
@@ -694,45 +694,6 @@ class TopClockTower extends BiomeDisp {
     }
 
     public override function postUpdate(): Void {
-        var var14: Bool;
-        var var106: Bool;
-        var var29: (Void -> Float);
-        var var31: ((Float) -> Void);
-        var _tween: Tween;
-        var var119: (Void -> Float);
-        var var121: ((Float) -> Void);
-        var var47: h2d.col.IPoint;
-        var var257: h2d.col.IPoint;
-        var minutePointerRotation: Float;
-        var var386: Float;
-        var var387: Float;
-        var var395: Float;
-        var var402: Float;
-        var g: { var delay: Float; var hbe: HSpriteBE; };
-        var cd3: Cooldown;
-        var var60: Int;
-        var var425: Int;
-        var var429: Float;
-        var fastCheck2: haxe.ds.IntMap<Dynamic>;
-        var var432: Bool;
-        var var438: Float;
-        var var440: CdInst;
-        var fastCheck3: haxe.ds.IntMap<Dynamic>;
-        var var456: CdInst;
-        var var458: hl.Ref<Int>;
-        var var459: hl.Bytes;
-        var var461: String;
-        var var463: String;
-        var var464: hl.Ref<Int>;
-        var var465: hl.Bytes;
-        var gHbe: HSpriteBE;
-        var var475: AnimManager;
-        var var479: Bool;
-        var tw4: Tweenie;
-        var var481: (Void -> Dynamic);
-        var var482: (Void -> Float);
-        var var483: ((Dynamic) -> Void);
-        var var484: ((Float) -> Void);
         super.postUpdate();
         if (this.clockIsBroken) {
             return;
@@ -744,9 +705,11 @@ class TopClockTower extends BiomeDisp {
             step *= absSpeedMult / 30.0;
             absSpeedMult = 30.0;
         }
+        var var106: Bool;
         if (this.oldSpeedMult == this.speedMult) {
             var cd2: Cooldown = this.cd;
             var var78: Float = 1.0 / absSpeedMult * this.cd.baseFps;
+            var var14: Bool;
             if (cd2.fastCheck.exists(452984832)) {
                 var14 = true;
             } else {
@@ -757,9 +720,11 @@ class TopClockTower extends BiomeDisp {
         } else {
             var106 = true;
         }
+        var _tween: Tween;
         if (var106) {
             var tw2: Tweenie = this.tw;
             var var28: (Void -> Dynamic) = () -> this.minutePointer.rotation;
+            var var29: (Void -> Float);
             if (var28 == null) {
                 var29 = null;
             } else {
@@ -770,10 +735,12 @@ class TopClockTower extends BiomeDisp {
         arg0MinutePointer.posChanged = true;
         arg0MinutePointer.rotation = cast(_setV, Float);
     };
+            var var31: ((Float) -> Void);
             var31 = var30;
             _tween = tw2.create_(var29, var31, null, this.minutePointer.rotation + step / 60.0 * ratio, TType.TElasticEnd, 0.2 / absSpeedMult * 1000.0);
             var tw3: Tweenie = this.tw;
             var var118: (Void -> Dynamic) = () -> this.hourPointer.rotation;
+            var var119: (Void -> Float);
             if (var118 == null) {
                 var119 = null;
             } else {
@@ -784,6 +751,7 @@ class TopClockTower extends BiomeDisp {
         arg0HourPointer.posChanged = true;
         arg0HourPointer.rotation = cast(_setV, Float);
     };
+            var var121: ((Float) -> Void);
             var121 = var120;
             _tween = tw3.create_(var119, var121, null, this.hourPointer.rotation + step / 720.0 * ratio, TType.TBurnOut, 0.2 / absSpeedMult * 1000.0);
         }
@@ -793,6 +761,7 @@ class TopClockTower extends BiomeDisp {
         var var13: Int = (this.bossRoom.x + this.clockX) * 24;
         var var147: Float = Math.cos(this.angccFixed);
         var circleClockFixed2: HSprite = this.circleClockFixed;
+        var var47: h2d.col.IPoint;
         if (!circleClockFixed2.destroyed && circleClockFixed2.lib != null && circleClockFixed2.groupName != null && circleClockFixed2.frameData != null) {
             var frameData2: FrameData = circleClockFixed2.frameData;
             circleClockFixed2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -831,6 +800,7 @@ class TopClockTower extends BiomeDisp {
         var var234: Int = this.bossRoom.y + this.clockY;
         var var238: Float = Math.sin(this.angccFixed);
         var circleClockFixed3: HSprite = this.circleClockFixed;
+        var var257: h2d.col.IPoint;
         if (!circleClockFixed3.destroyed && circleClockFixed3.lib != null && circleClockFixed3.groupName != null && circleClockFixed3.frameData != null) {
             var frameData3: FrameData = circleClockFixed3.frameData;
             circleClockFixed3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -888,8 +858,11 @@ class TopClockTower extends BiomeDisp {
         circleClockRotating3.posChanged = true;
         circleClockRotating3.rotation -= this.tmod * 0.01 * this.speedMult;
         for (r in this.runes) {
+            var minutePointerRotation: Float;
             minutePointerRotation = this.minutePointer.rotation;
+            var var386: Float;
             var386 = r.ang - 1.57;
+            var var387: Float;
             var387 = minutePointerRotation;
             while (var387 < -3.141592653589793) {
                 var387 += 6.283185307179586;
@@ -897,6 +870,7 @@ class TopClockTower extends BiomeDisp {
             while (var387 > 3.141592653589793) {
                 var387 -= 6.283185307179586;
             }
+            var var395: Float;
             var395 = var386;
             while (var395 < -3.141592653589793) {
                 var395 += 6.283185307179586;
@@ -904,6 +878,7 @@ class TopClockTower extends BiomeDisp {
             while (var395 > 3.141592653589793) {
                 var395 -= 6.283185307179586;
             }
+            var var402: Float;
             var402 = var387 - var395;
             while (var402 < -3.141592653589793) {
                 var402 += 6.283185307179586;
@@ -915,16 +890,25 @@ class TopClockTower extends BiomeDisp {
         }
         var gearsLength: Int = this.gears.length;
         for (i in 0...gearsLength) {
+            var g: { var delay: Float; var hbe: HSpriteBE; };
             g = this.gears[i];
+            var cd3: Cooldown;
             cd3 = this.cd;
+            var var60: Int;
             var60 = i & 4194303;
+            var var425: Int;
             var425 = 411041792 | var60;
+            var var429: Float;
             var429 = g.delay * this.cd.baseFps;
+            var fastCheck2: haxe.ds.IntMap<Dynamic>;
             fastCheck2 = cd3.fastCheck;
+            var var432: Bool;
             if (cd3.fastCheck.exists(var425)) {
                 var432 = true;
             } else {
+                var var438: Float;
                 var438 = Math.ffloor(var429 * 1000.0) / 1000.0;
+                var var440: CdInst;
                 var440 = cd3._getCdObject(var425);
                 if (var440 == null || !(var438 < var440.frames) || !false) {
                     if (var438 <= 0.0) {
@@ -932,6 +916,7 @@ class TopClockTower extends BiomeDisp {
                             cd3.cdList.remove(var440);
                             var440.frames = 0.0;
                             var440.cb = null;
+                            var fastCheck3: haxe.ds.IntMap<Dynamic>;
                             fastCheck3 = cd3.fastCheck;
                             var60 = var440.k;
                             fastCheck3.remove(var60);
@@ -948,15 +933,22 @@ class TopClockTower extends BiomeDisp {
                         if (var438 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
+                            var var456: CdInst;
                             var456 = cd3._getCdObject(var425);
                             if (var456 == null) {
                                 var60 = var425;
+                                var var458: hl.Ref<Int>;
                                 var458 = new hl.Ref(var60);
+                                var var459: hl.Bytes;
                                 var459 = Native.n6267_itos(var60, var458);
+                                var var461: String;
                                 var461 = "cannot bind onComplete(" + (@:privateAccess String.__alloc__(var459, var60));
+                                var var463: String;
                                 var463 = var461 + "): cooldown ";
                                 var60 = var425;
+                                var var464: hl.Ref<Int>;
                                 var464 = new hl.Ref(var60);
+                                var var465: hl.Bytes;
                                 var465 = Native.n6267_itos(var60, var464);
                                 throw var463 + (@:privateAccess String.__alloc__(var465, var60)) + " isn't running";
                             }
@@ -966,7 +958,9 @@ class TopClockTower extends BiomeDisp {
                 }
                 var432 = false;
             }
+            var var479: Bool;
             if (!var432) {
+                var gHbe: HSpriteBE;
                 gHbe = g.hbe;
                 if (gHbe._animManager == null) {
                     gHbe._animManager = new AnimManager(gHbe);
@@ -977,20 +971,26 @@ class TopClockTower extends BiomeDisp {
                         gHbe.onAnimManAlloc(gHbe._animManager);
                     }
                 }
+                var var475: AnimManager;
                 var475 = gHbe._animManager;
                 var479 = !(!var475.destroyed && var475.stack.length > 0);
             } else {
                 var479 = false;
             }
             if (var479) {
+                var tw4: Tweenie;
                 tw4 = this.tw;
+                var var481: (Void -> Dynamic);
                 var481 = () -> g.hbe.rotation;
+                var var482: (Void -> Float);
                 if (var481 == null) {
                     var482 = null;
                 } else {
                     var482 = () -> cast(var481(), Float);
                 }
+                var var483: ((Dynamic) -> Void);
                 var483 = (_setV) -> g.hbe.rotation = cast(_setV, Float);
+                var var484: ((Float) -> Void);
                 var484 = var483;
                 _tween = tw4.create_(var482, var484, null, g.hbe.rotation + 0.10466666666666667 * ratio, TType.TElasticEnd, 200.0);
             }
@@ -998,12 +998,12 @@ class TopClockTower extends BiomeDisp {
     }
 
     public override function clear(): Void {
-        var e: h2d.Object<Dynamic>;
         super.clear();
         if (this.sbAlcovesTorches != null) {
             var sbAlcovesTorchesChildren: Array<h2d.Object<Dynamic>> = cast this.sbAlcovesTorches.children;
             var length2: Int = sbAlcovesTorchesChildren.length;
             for (var6 in 0...length2) {
+                var e: h2d.Object<Dynamic>;
                 e = sbAlcovesTorchesChildren[var6];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);

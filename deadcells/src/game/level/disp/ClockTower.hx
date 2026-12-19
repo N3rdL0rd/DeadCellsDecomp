@@ -67,65 +67,30 @@ class ClockTower extends BiomeDisp {
     }
 
     public override function decorateLevel(): Void {
-        var var18: Float;
-        var nwindows: Int;
-        var var19: Float;
-        var windowWid: Int;
-        var cx: Int;
-        var cy: Int;
-        var remainingHei: Int;
-        var var6: Int;
-        var var147: Int;
-        var var20: Int;
-        var c: Corner;
-        var t1: h2d.Tile;
-        var hdir: Int;
-        var vdir: Int;
-        var cornerTiles: Array<{ var angleSize: Int; var tileName: String; }>;
-        var ct: { var angleSize: Int; var tileName: String; };
-        var levelSlib: SpriteLib;
-        var var2210: Int;
-        var dx: Int;
-        var dy: Int;
-        var var278: Int;
-        var var282: Int;
-        var xmin: Int;
-        var ymin: Int;
-        var xmax: Int;
-        var ymax: Int;
-        var xminIgnore: Int;
-        var xmaxIgnore: Int;
-        var yminIgnore: Int;
-        var ymaxIgnore: Int;
-        var valid: Bool;
-        var lmap3: LevelMap;
-        var var314: Int;
-        var lmap2: LevelMap;
-        var var329: Int;
-        var var84: Bool;
-        var lmap4: LevelMap;
-        var wid2: Int;
-        var var344: Int;
-        var decoGrid2: Array<Int>;
-        var nramps: Int;
-        var rng2: Rand;
-        var var390: Float;
-        var ispace: Int;
         super.decorateLevel();
         var ncolSelector: Selector = new Selector(8, 26, Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
+        var var18: Float;
+        var cx: Int;
+        var cy: Int;
+        var var6: Int;
+        var var20: Int;
         for (r in rects) {
             if (r.wid >= 6 && r.hei >= 8) {
                 var18 = r.wid;
                 var18 /= 6.0;
+                var nwindows: Int;
                 nwindows = Math.floor(var18);
                 var18 = r.wid;
+                var var19: Float;
                 var19 = nwindows;
                 var18 /= var19;
+                var windowWid: Int;
                 windowWid = Math.floor(var18);
                 for (i in 0...nwindows) {
                     cx = r.x + windowWid * i + (windowWid >> 1) - 3;
                     cy = r.y + r.hei - 1;
+                    var remainingHei: Int;
                     remainingHei = r.hei;
                     super.addTile(this.groupBackWalls, "windowBot", cx, cy, 0.0, 1.0, 0.0, 1.0, 262160, 262144, null, null, null, null);
                     remainingHei -= 2;
@@ -141,6 +106,7 @@ class ClockTower extends BiomeDisp {
                 if (r.wid >= 6 && r.hei >= 6) {
                     var6 = r.wid;
                     var6 = r.wid >> 1;
+                    var var147: Int;
                     var147 = r.x + var6;
                     var6 = r.y;
                     var20 = r.hei;
@@ -156,6 +122,8 @@ class ClockTower extends BiomeDisp {
         var outerSel: Selector = new Selector(64, 64, Compare.Equal, 0, null);
         var corners: Array<Corner> = this.lmap.parser.getCorners(innerSel, outerSel, true);
         var var183: Int = 0;
+        var c: Corner;
+        var t1: h2d.Tile;
         while (var183 < corners.length) {
             if ((var183 : UInt) >= (corners.length : UInt)) {
                 c = null;
@@ -212,7 +180,9 @@ class ClockTower extends BiomeDisp {
         var outerSel1: Selector = new Selector(0, 72, Compare.Equal, 64, null);
         corners = this.lmap.parser.getCorners(innerSel1, outerSel1, true);
         for (c in corners) {
+            var hdir: Int;
             hdir = 0;
+            var vdir: Int;
             vdir = 0;
             var20 = Type.enumIndex(c.type);
             switch (var20) {
@@ -229,6 +199,7 @@ class ClockTower extends BiomeDisp {
                     hdir = -1;
                     vdir = -1;
             }
+            var cornerTiles: Array<{ var angleSize: Int; var tileName: String; }>;
             if (vdir > 0) {
                 cornerTiles = topCornerTiles;
             } else {
@@ -239,17 +210,22 @@ class ClockTower extends BiomeDisp {
                 if (var20 >= cornerTiles.length) {
                     break;
                 }
+                var ct: { var angleSize: Int; var tileName: String; };
                 ct = cornerTiles[var20];
                 var20++;
+                var levelSlib: SpriteLib;
                 levelSlib = this.level.slib;
                 if (ct.tileName != null && 0 >= 0 && levelSlib.groups.exists(ct.tileName) && (levelSlib.groups.get(ct.tileName) : LibGroup).frames.length > 0 && c.wid >= ct.angleSize && c.hei >= ct.angleSize) {
                     t1 = this.level.slib.getTileRandom(ct.tileName, 0.0, (vdir > 0 ? 1.0 : 0.0), this.rng.random, null);
+                    var var2210: Int;
+                    var dx: Int;
                     if (hdir > 0) {
                         var2210 = -ct.angleSize;
                     } else {
                         dx = ct.angleSize;
                         var2210 = dx;
                     }
+                    var dy: Int;
                     if (vdir > 0) {
                         dy = ct.angleSize;
                     } else {
@@ -258,46 +234,62 @@ class ClockTower extends BiomeDisp {
                     if (hdir < 0) {
                         t1.flipX();
                     }
+                    var var278: Int;
                     var278 = (c.x + var2210) * 24;
+                    var var282: Int;
                     var282 = (c.y + dy) * 24;
+                    var xmin: Int;
                     xmin = Math.floor((var278 + t1.dx) / 24.0);
+                    var ymin: Int;
                     ymin = Math.floor((var282 + t1.dy) / 24.0);
+                    var xmax: Int;
                     xmax = Math.ceil((var278 + t1.dx + t1.width) / 24.0);
+                    var ymax: Int;
                     ymax = Math.ceil((var282 + t1.dy + t1.height) / 24.0);
+                    var xminIgnore: Int;
                     if (hdir > 0) {
                         xminIgnore = xmin;
                     } else {
                         xminIgnore = xmax - ct.angleSize;
                     }
+                    var xmaxIgnore: Int;
                     if (hdir > 0) {
                         xmaxIgnore = xmin + ct.angleSize;
                     } else {
                         xmaxIgnore = xmax;
                     }
+                    var yminIgnore: Int;
                     if (vdir > 0) {
                         yminIgnore = ymax - ct.angleSize;
                     } else {
                         yminIgnore = ymin;
                     }
+                    var ymaxIgnore: Int;
                     if (vdir > 0) {
                         ymaxIgnore = ymax;
                     } else {
                         ymaxIgnore = ymin + ct.angleSize;
                     }
+                    var valid: Bool;
                     valid = true;
                     for (cy in ymin...ymax) {
                         for (cx in xmin...xmax) {
                             if (cx >= xminIgnore && cx < xmaxIgnore && cy >= yminIgnore && cy < ymaxIgnore) {
                                 continue;
                             }
+                            var lmap3: LevelMap;
                             lmap3 = this.lmap;
+                            var var314: Int;
                             if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
                                 var314 = lmap3.decoGrid[cx + cy * lmap3.wid];
                             } else {
                                 var314 = 0;
                             }
+                            var var84: Bool;
                             if (var314 & 64 == 0) {
+                                var lmap2: LevelMap;
                                 lmap2 = this.lmap;
+                                var var329: Int;
                                 if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
                                     var329 = lmap2.decoGrid[cx + cy * lmap2.wid];
                                 } else {
@@ -321,9 +313,13 @@ class ClockTower extends BiomeDisp {
                             if (cx >= xminIgnore && cx < xmaxIgnore && cy >= yminIgnore && cy < ymaxIgnore) {
                                 continue;
                             }
+                            var lmap4: LevelMap;
                             lmap4 = this.lmap;
+                            var wid2: Int;
                             wid2 = lmap4.wid;
+                            var var344: Int;
                             var344 = cx + cy * lmap4.wid;
+                            var decoGrid2: Array<Int>;
                             decoGrid2 = lmap4.decoGrid;
                             decoGrid2[var344] = decoGrid2[var344] | 2;
                         }
@@ -334,12 +330,16 @@ class ClockTower extends BiomeDisp {
             }
         }
         for (dp in this.lmap.listDecoPlatforms(2, 768, 10)) {
+            var nramps: Int;
             nramps = Math.floor(dp.wid / 2.0);
             if (nramps < 2) {
                 continue;
             }
+            var ispace: Int;
             if (nramps % 2 != 0 && nramps > 3) {
+                var rng2: Rand;
                 rng2 = this.rng;
+                var var390: Float;
                 var390 = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var390;
                 ispace = 2 + ((Std.int(var390) & 1073741823) : Int) % ((nramps - 2 - 2 + 1) : Int);
@@ -437,8 +437,6 @@ class ClockTower extends BiomeDisp {
     }
 
     public function addSmallDoors(z: DecoZone): Void {
-        var doorX: Int;
-        var lightX: Int;
         var ndoors: Int = Std.int((z.xmax - z.xmin) / 3.0);
         if (ndoors == 0) {
             return;
@@ -448,8 +446,10 @@ class ClockTower extends BiomeDisp {
         var floorY: Int = z.ymax * 24;
         var lightY: Int = floorY - 72;
         for (i in 0...ndoors) {
+            var doorX: Int;
             doorX = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
             if (i < ndoors - 1) {
+                var lightX: Int;
                 lightX = doorX + (Std.int(tile.width + margin) >> 1);
                 super.addTorch(lightX, lightY, null);
             }
@@ -589,8 +589,8 @@ class ClockTower extends BiomeDisp {
     }
 
     public override function renderFrontCorner(type: CornerType, cx: Int, cy: Int, wid: Int, hei: Int, stonePF: Bool): Void {
-        var var19: Int;
         var lmap2: LevelMap = this.lmap;
+        var var19: Int;
         if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
             var19 = lmap2.decoGrid[cx + cy * lmap2.wid];
         } else {
@@ -602,43 +602,6 @@ class ClockTower extends BiomeDisp {
     }
 
     public function renderBackground(): Void {
-        var var65: LibGroup;
-        var fColor: h3d.Vector;
-        var cloudColor2: h3d.Vector;
-        var x2: Float;
-        var y2: Float;
-        var z2: Float;
-        var w2: Float;
-        var rmap: RandMap;
-        var th: Float;
-        var var578: Int;
-        var rmapData: Array<Float>;
-        var var99: Int;
-        var var98: Int;
-        var var582: Float;
-        var var584: Float;
-        var arrayPick2: String;
-        var levelSlib2: SpriteLib;
-        var hSpriteBE: HSpriteBE;
-        var pivot2: SpritePivot;
-        var var607: AnimManager;
-        var pivot3: SpritePivot;
-        var rng2: Rand;
-        var seed2: Float;
-        var var619: Float;
-        var rmap1: RandMap;
-        var var654: Int;
-        var var663: Float;
-        var var666: Float;
-        var arrayPick3: String;
-        var levelSlib3: SpriteLib;
-        var hSpriteBE2: HSpriteBE;
-        var pivot4: SpritePivot;
-        var var700: AnimManager;
-        var pivot5: SpritePivot;
-        var rng3: Rand;
-        var seed3: Float;
-        var var712: Float;
         var atlas: SpriteLib = this.level.slib;
         if (atlas.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -696,6 +659,7 @@ class ClockTower extends BiomeDisp {
         p1.blendMode = h2d.BlendMode.Alpha;
         var var221: String = "bg/" + "cloud";
         var var225: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+        var var65: LibGroup;
         if (var221 == null) {
             var65 = atlas.currentGroup;
         } else {
@@ -770,14 +734,20 @@ class ClockTower extends BiomeDisp {
         var fog1: h2d.Bitmap = super.addBgScroller(0, var372, 0, Math.ceil(lmapBounds12.yMax - lmapBounds12.yMin), (cast hxd.Res.get_loader().loadCache("textures/fog.png", hxd.res.Image) : hxd.res.Image).toTile(), 0.45, null, true, null, null);
         this.fogs.push(fog1);
         for (f in this.fogs) {
+            var fColor: h3d.Vector;
             fColor = f.color;
+            var cloudColor2: h3d.Vector;
             cloudColor2 = this.cloudColor;
+            var x2: Float;
             x2 = cloudColor2.x;
             fColor.x = cloudColor2.x;
+            var y2: Float;
             y2 = cloudColor2.y;
             fColor.y = cloudColor2.y;
+            var z2: Float;
             z2 = cloudColor2.z;
             fColor.z = cloudColor2.z;
+            var w2: Float;
             w2 = cloudColor2.w;
             fColor.w = cloudColor2.w;
             f.blendMode = h2d.BlendMode.Add;
@@ -826,28 +796,40 @@ class ClockTower extends BiomeDisp {
         var yColSel: Selector = new Selector(64, 64, Compare.Equal, null, null);
         var segs: Array<Segment> = this.lmap.parser.getTransitionSegments(2, yColSel, nColSel);
         var s: Segment = null;
+        var th: Float;
+        var var99: Int;
         for (s_it in segs) {
             s = s_it;
+            var rmap: RandMap;
             rmap = new RandMap(s.b.x - s.a.x, noise_freqs, noise_weights, this.rng.rand);
             th = rmap.getDensityThreshold(density1);
+            var var578: Int;
             var578 = s.b.x - s.a.x;
             for (i in 0...var578) {
+                var rmapData: Array<Float>;
                 rmapData = rmap.data;
                 var99 = rmapData.length;
                 if (rmapData[i] >= th) {
+                    var var98: Int;
                     var98 = s.a.x;
                     var98 = s.a.x + i;
                     var98 *= 24;
+                    var var582: Float;
                     var582 = var98;
                     var98 = s.a.y;
                     var98 = s.a.y * 24;
+                    var var584: Float;
                     var584 = var98;
+                    var arrayPick2: String;
                     arrayPick2 = this.rng.arrayPick((cast ids : Array<Dynamic>));
+                    var levelSlib2: SpriteLib;
                     levelSlib2 = this.level.slib;
                     if (hSpriteBatch.tile.isDisposed() && levelSlib2.pages.length == 1) {
                         hSpriteBatch.tile.setTexture(levelSlib2.pages[0].innerTex);
                     }
+                    var hSpriteBE: HSpriteBE;
                     hSpriteBE = new HSpriteBE(hSpriteBatch, levelSlib2, arrayPick2, 0);
+                    var pivot2: SpritePivot;
                     pivot2 = hSpriteBE.pivot;
                     pivot2.centerFactorX = 0.0;
                     pivot2.centerFactorY = 0.0;
@@ -863,8 +845,10 @@ class ClockTower extends BiomeDisp {
                             hSpriteBE.onAnimManAlloc(hSpriteBE._animManager);
                         }
                     }
+                    var var607: AnimManager;
                     var607 = hSpriteBE._animManager;
                     hSpriteBE._animManager.genSpeed = 0.25;
+                    var pivot3: SpritePivot;
                     pivot3 = hSpriteBE.pivot;
                     pivot3.centerFactorX = 0.5;
                     pivot3.centerFactorY = 0.5;
@@ -873,8 +857,11 @@ class ClockTower extends BiomeDisp {
                     hSpriteBE.updateTile();
                     hSpriteBE.x = var582;
                     hSpriteBE.y = var584;
+                    var rng2: Rand;
                     rng2 = this.rng;
+                    var seed2: Float;
                     seed2 = rng2.seed;
+                    var var619: Float;
                     var619 = (rng2.seed * 16807.0) % 2147483647.0;
                     rng2.seed = var619;
                     var99 = Std.int(var619);
@@ -887,24 +874,32 @@ class ClockTower extends BiomeDisp {
         segs = this.lmap.parser.getTransitionSegments(1, yColSel, nColSel);
         segs = cast segs.concat(this.lmap.parser.getTransitionSegments(3, yColSel, nColSel));
         for (s in segs) {
+            var rmap1: RandMap;
             rmap1 = new RandMap(s.b.y - s.a.y, noise_freqs, noise_weights, this.rng.rand);
             th = rmap1.getDensityThreshold(density1);
+            var var654: Int;
             var654 = s.b.y - s.a.y;
             for (i in 0...var654) {
                 if (rmap1.data[i] >= th) {
                     var99 = s.a.x;
                     var99 = s.a.x * 24;
+                    var var663: Float;
                     var663 = var99;
                     var99 = s.a.y;
                     var99 = s.a.y + i;
                     var99 *= 24;
+                    var var666: Float;
                     var666 = var99;
+                    var arrayPick3: String;
                     arrayPick3 = this.rng.arrayPick((cast ids : Array<Dynamic>));
+                    var levelSlib3: SpriteLib;
                     levelSlib3 = this.level.slib;
                     if (hSpriteBatch.tile.isDisposed() && levelSlib3.pages.length == 1) {
                         hSpriteBatch.tile.setTexture(levelSlib3.pages[0].innerTex);
                     }
+                    var hSpriteBE2: HSpriteBE;
                     hSpriteBE2 = new HSpriteBE(hSpriteBatch, levelSlib3, arrayPick3, 0);
+                    var pivot4: SpritePivot;
                     pivot4 = hSpriteBE2.pivot;
                     pivot4.centerFactorX = 0.0;
                     pivot4.centerFactorY = 0.0;
@@ -920,8 +915,10 @@ class ClockTower extends BiomeDisp {
                             hSpriteBE2.onAnimManAlloc(hSpriteBE2._animManager);
                         }
                     }
+                    var var700: AnimManager;
                     var700 = hSpriteBE2._animManager;
                     hSpriteBE2._animManager.genSpeed = 0.25;
+                    var pivot5: SpritePivot;
                     pivot5 = hSpriteBE2.pivot;
                     pivot5.centerFactorX = 0.5;
                     pivot5.centerFactorY = 0.5;
@@ -930,8 +927,11 @@ class ClockTower extends BiomeDisp {
                     hSpriteBE2.updateTile();
                     hSpriteBE2.x = var663;
                     hSpriteBE2.y = var666;
+                    var rng3: Rand;
                     rng3 = this.rng;
+                    var seed3: Float;
                     seed3 = rng3.seed;
+                    var var712: Float;
                     var712 = (rng3.seed * 16807.0) % 2147483647.0;
                     rng3.seed = var712;
                     this.gears.push(new Gear(hSpriteBE2, 0.1 + ((Std.int(var712) & 1073741823) : Int) % 10007 / 10007.0 * 0.9));
@@ -949,12 +949,12 @@ class ClockTower extends BiomeDisp {
     }
 
     public override function clear(): Void {
-        var e: h2d.Object<Dynamic>;
         super.clear();
         if (this.sbAlcovesTorches != null) {
             var sbAlcovesTorchesChildren: Array<h2d.Object<Dynamic>> = cast this.sbAlcovesTorches.children;
             var length2: Int = sbAlcovesTorchesChildren.length;
             for (var6 in 0...length2) {
+                var e: h2d.Object<Dynamic>;
                 e = sbAlcovesTorchesChildren[var6];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);
@@ -978,12 +978,12 @@ class ClockTower extends BiomeDisp {
     }
 
     public override function reloadRenderConf(): Void {
-        var fColor: h3d.Vector;
-        var cloudColor2: h3d.Vector;
         super.reloadRenderConf();
         if (this.fogs != null) {
             for (f in this.fogs) {
+                var fColor: h3d.Vector;
                 fColor = f.color;
+                var cloudColor2: h3d.Vector;
                 cloudColor2 = this.cloudColor;
                 fColor.x = cloudColor2.x;
                 fColor.y = cloudColor2.y;
@@ -1023,9 +1023,9 @@ class Gear {
     }
 
     public function update(dt: Float): Void {
-        var var7: Float;
         var remaining: Float = dt;
         while (remaining > 0.0) {
+            var var7: Float;
             if (this.isWaiting) {
                 var7 = this.updateCooldown(remaining);
             } else {

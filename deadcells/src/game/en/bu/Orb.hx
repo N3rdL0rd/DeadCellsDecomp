@@ -189,10 +189,6 @@ class Orb extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var58: LibGroup;
-        var var21: FrameData;
         super.initGfx();
         var spr2: HSprite = this.spr;
         if (null != null) {
@@ -207,6 +203,7 @@ class Orb extends en.Bullet {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -220,6 +217,7 @@ class Orb extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var16: LibGroup;
             if (groupName2 == null) {
                 var16 = lib3.currentGroup;
             } else {
@@ -228,11 +226,13 @@ class Orb extends en.Bullet {
             spr2.group = var16;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var58: LibGroup;
             if (groupName3 == null) {
                 var58 = lib2.currentGroup;
             } else {
                 var58 = lib2.groups.get(groupName3);
             }
+            var var21: FrameData;
             if (var58 == null) {
                 var21 = null;
             } else {
@@ -272,9 +272,9 @@ class Orb extends en.Bullet {
     }
 
     public override function postUpdate(): Void {
-        var var53: Int;
         super.postUpdate();
         if (!this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
+            var var53: Int;
             if (this.cd.fastCheck.exists(-1927282688)) {
                 var53 = 16745984;
             } else {
@@ -294,14 +294,6 @@ class Orb extends en.Bullet {
     }
 
     public function explode(): Void {
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var var101: Float;
-        var var103: Float;
-        var var111: Float;
-        var var124: Float;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var35: String = "";
         var r: Int = 3;
         this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24 * r, this.startColor, this.startColor);
@@ -313,6 +305,7 @@ class Orb extends en.Bullet {
         this._level.fx.customMask(this.startColor, cast(var87, Float), 0.04, 0.1, 0.15000000000000002, null);
         super.destroy();
         var parent2: Entity = this.parent;
+        var e: tool.Team.TeamIterator;
         if (parent2._team == null) {
             e = null;
         } else {
@@ -320,14 +313,19 @@ class Orb extends en.Bullet {
             e = var97.opponentsIterator.reset(var97);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
+            var var101: Float;
             if (e1 == null) {
                 var101 = 99999.0;
             } else {
+                var var103: Float;
                 if (e1 == null) {
                     var103 = 99999.0;
                 } else {
+                    var var111: Float;
                     var111 = this.cx + this.xr - (e1.cx + e1.xr);
+                    var var124: Float;
                     var124 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
                     var103 = var111 * var111 + var124 * var124;
                 }
@@ -336,7 +334,9 @@ class Orb extends en.Bullet {
             if (r >= var101) {
                 var item2: tool.InventItem = this.item;
                 if (item2._itemData == null) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
+                    var kind2: tool.InventItemKind;
                     kind2 = item2.kind;
                     switch (kind2) {
                         case Weapon(enumParam175):
@@ -380,20 +380,6 @@ class Orb extends en.Bullet {
     }
 
     public override function fixedUpdate(): Void {
-        var e: tool.Team.TeamIterator;
-        var var101: tool.Team;
-        var e1: Entity;
-        var var22: Bool;
-        var var106: Float;
-        var var112: Float;
-        var var120: Float;
-        var var126: Float;
-        var var134: Float;
-        var parent3: Entity;
-        var item2: tool.InventItem;
-        var item3: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var36: String = "";
         var propsDps: Dynamic;
         var var167: Float;
@@ -434,34 +420,48 @@ class Orb extends en.Bullet {
         }
         if (!this.cd._hasSetF(1463812096, this.tickrate * this.cd.baseFps, false)) {
             var parent2: Entity = this.parent;
+            var e: tool.Team.TeamIterator;
             if (parent2._team == null) {
                 e = null;
             } else {
+                var var101: tool.Team;
                 var101 = parent2._team;
                 e = var101.opponentsIterator.reset(var101);
             }
             while (e.hasNext()) {
+                var e1: Entity;
                 e1 = e.next();
+                var var22: Bool;
                 if (e1 == null) {
                     var22 = false;
                 } else {
+                    var var106: Float;
                     if (e1 == null) {
                         var106 = 99999.0;
                     } else {
+                        var var112: Float;
                         var112 = (this.cx + this.xr) * 24.0;
+                        var var120: Float;
                         var120 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                        var var126: Float;
                         var126 = (e1.cx + e1.xr) * 24.0;
+                        var var134: Float;
                         var134 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
                         var106 = (var112 - var126) * (var112 - var126) + (var120 - var134) * (var120 - var134);
                     }
                     var22 = var106 <= (this.radius + e1.radius) * (this.radius + e1.radius);
                 }
                 if (var22) {
+                    var parent3: Entity;
                     parent3 = this.parent;
+                    var item2: tool.InventItem;
                     item2 = this.item;
+                    var item3: tool.InventItem;
                     item3 = this.item;
                     if (item3._itemData == null) {
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                         dataItem = Data.item;
+                        var kind2: tool.InventItemKind;
                         kind2 = item3.kind;
                         switch (kind2) {
                             case Weapon(enumParam498):

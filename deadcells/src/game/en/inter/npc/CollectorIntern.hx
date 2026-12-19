@@ -41,13 +41,13 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
     }
 
     public override function initGfx(): Void {
-        var var49: Null<Int>;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/collectorIntern.atlas"), "Idle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         this.spr.get_anim().registerStateAnim("IdleFlip", 1, 0.2, () -> this.headFlip);
         this.spr.get_anim().registerStateAnim("Idle", 0, 0.2, null);
         super.createConfLight("CollectorIntern");
         var userStory: tool.StoryManager = this._level.game.user.story;
+        var var49: Null<Int>;
         if (userStory.counters.exists("kickedBackByBerserk")) {
             var49 = userStory.counters.get("kickedBackByBerserk");
         } else {
@@ -63,10 +63,6 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
     }
 
     public override function onGreet(h: en.Hero): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var20: Float;
         super.onGreet(h);
         super.lookAt(h);
         if (this.progress == 0) {
@@ -76,9 +72,13 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
             if (this.life > 0 && !this.destroyed) {
                 super.say(var27, null, null, null);
                 if (this.lastSay != null) {
+                    var cd2: tool.Cooldown;
                     cd2 = this.cd;
+                    var cd3: tool.Cooldown;
                     cd3 = this.cd;
+                    var get2: tool.Cooldown.CdInst;
                     get2 = this.cd.fastCheck.get(226492416);
+                    var var20: Float;
                     if (get2 == null) {
                         var20 = 0.0;
                     } else {
@@ -93,10 +93,10 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
     }
 
     public override function fixedUpdate(): Void {
-        var var16: Int;
         super.fixedUpdate();
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
+            var var16: Int;
             if (gameHero == null) {
                 var16 = this.dir;
             } else {

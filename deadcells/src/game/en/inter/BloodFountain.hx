@@ -18,17 +18,17 @@ class BloodFountain extends en.Interactive {
     public var bloodFlow: HSprite;
 
     public function new(_level: pr.Level, _cx: Int, _cy: Int) {
-        var var10: User;
-        var var12: Null<Int>;
         super(_level, _cx, _cy);
         this.isAlwaysUpdated = true;
         this.radius = 96.0;
+        var var10: User;
         if (this._level == null) {
             var10 = null;
         } else {
             var10 = this._level.game.user;
         }
         var story2: tool.StoryManager = var10.story;
+        var var12: Null<Int>;
         if (story2.counters.exists("activatedBloodFountain")) {
             var12 = story2.counters.get("activatedBloodFountain");
         } else {
@@ -38,10 +38,9 @@ class BloodFountain extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var53: Bool;
-        var get2: LibGroup;
         super.initGfx();
         super.initSprite(this._level.slib, "bloodFountain", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
+        var var53: Bool;
         if (Main.ME != null && Main.ME.options.noBlood == false) {
             var53 = false;
         } else {
@@ -49,6 +48,7 @@ class BloodFountain extends en.Interactive {
             if (!slib2.groups.exists("bloodFountainFlow_noblood")) {
                 var53 = false;
             } else {
+                var get2: LibGroup;
                 get2 = slib2.groups.get("bloodFountainFlow_noblood");
                 var53 = get2.frames.length > 0 && get2.frames[0] != null;
             }
@@ -149,13 +149,13 @@ class BloodFountain extends en.Interactive {
     }
 
     public override function onFocus(): Void {
-        var e: LightTip;
         super.onFocus();
         if (!this.bloodFlowActive) {
             var h: en.Hero = this._level.game.hero;
             if (h != null && !h.inDanger()) {
                 this.triggerFountainCine();
             } else {
+                var e: LightTip;
                 e = super.createLightTip(null);
                 e.addActivate(GetText.inlineL113(Lang.t, "Examiner", null), null, null);
             }
@@ -163,16 +163,14 @@ class BloodFountain extends en.Interactive {
     }
 
     public function beginFlow(): Void {
-        var get2: LibGroup;
-        var var15: Bool;
-        var get3: LibGroup;
-        var var28: Bool;
         var shouldUseNoBlood: Bool = !(Main.ME != null && Main.ME.options.noBlood == false);
         this.bloodFlowActive = true;
         this.bloodFlow.set_visible(this.visible);
+        var var15: Bool;
         if (shouldUseNoBlood) {
             var slib2: SpriteLib = this._level.slib;
             if (0 >= 0 && slib2.groups.exists("BloodFountainStart_noblood")) {
+                var get2: LibGroup;
                 get2 = slib2.groups.get("BloodFountainStart_noblood");
                 var15 = get2.frames.length > 0 && get2.frames[0] != null;
             } else {
@@ -190,9 +188,11 @@ class BloodFountain extends en.Interactive {
         if (!anim.destroyed && anim.stack.length > 0) {
             anim.stack[anim.stack.length - 1].speed = 0.25;
         }
+        var var28: Bool;
         if (shouldUseNoBlood) {
             var slib3: SpriteLib = this._level.slib;
             if (0 >= 0 && slib3.groups.exists("bloodFountainFlow_noblood")) {
+                var get3: LibGroup;
                 get3 = slib3.groups.get("bloodFountainFlow_noblood");
                 var28 = get3.frames.length > 0 && get3.frames[0] != null;
             } else {

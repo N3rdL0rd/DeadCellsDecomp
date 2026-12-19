@@ -75,39 +75,39 @@ class TombstoneEntity extends Entity {
     }
 
     public function addTargetedMobs(array: Array<en.Mob>): Void {
-        var var9: LevelMap;
-        var var37: LevelMap;
-        var cx2: Int;
-        var var40: Int;
-        var yr2: Float;
-        var var13: LevelMap;
-        var groundYr: Float;
         var var23: Bool;
-        var var64: LevelMap;
-        var var66: Int;
-        var var67: Int;
         if (this.targetMobs != null && (this.cd.fastCheck.exists(1426063360) || this.cd.fastCheck.exists(1430257664))) {
             if (this._level != null) {
+                var var9: LevelMap;
                 if (this._level == null) {
                     var9 = null;
                 } else {
                     var9 = this._level.map;
                 }
                 if (var9 != null) {
+                    var var37: LevelMap;
                     if (this._level == null) {
                         var37 = null;
                     } else {
                         var37 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var40: Int;
                     var40 = this.cy + 1;
+                    var var64: LevelMap;
+                    var var66: Int;
+                    var var67: Int;
                     if (cx2 < 0 || cx2 >= var37.wid || var40 < 0 || var40 >= var37.hei || var37.collisions[cx2 + var40 * var37.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var13: LevelMap;
                         if (this._level == null) {
                             var13 = null;
                         } else {
                             var13 = this._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var13.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
                             var23 = true;
@@ -163,35 +163,13 @@ class TombstoneEntity extends Entity {
     }
 
     public override function initGfx(): Void {
-        var depth: Int;
-        var var30: LevelMap;
-        var var76: LevelMap;
-        var cx2: Int;
-        var var79: Int;
-        var yr2: Float;
-        var var34: LevelMap;
-        var groundYr: Float;
-        var var41: Bool;
-        var var104: LevelMap;
-        var var106: Int;
-        var var107: Int;
-        var var138: LevelMap;
-        var var141: LevelMap;
-        var cx3: Int;
-        var var146: Int;
-        var yr3: Float;
-        var var166: LevelMap;
-        var groundYr2: Float;
-        var var48: Bool;
-        var var178: LevelMap;
-        var var180: Int;
-        var var181: Int;
         super.initGfx();
         var var3: Int = this.modelNum;
         var3 *= 10;
         var var5: hl.Ref<Int> = new hl.Ref(var3);
         var var6: hl.Bytes = Native.n6267_itos(var3, var5);
         var spriteName: String = "Weapon_Tombstone" + (@:privateAccess String.__alloc__(var6, var3));
+        var depth: Int;
         if (this.etheral) {
             depth = Const.DP_FOREGROUND;
         } else {
@@ -219,27 +197,38 @@ class TombstoneEntity extends Entity {
         groundSprite2.posChanged = true;
         groundSprite2.y = 0.0;
         var groundSprite3: HSprite = this.groundSprite;
+        var var41: Bool;
         if (this._level != null) {
+            var var30: LevelMap;
             if (this._level == null) {
                 var30 = null;
             } else {
                 var30 = this._level.map;
             }
             if (var30 != null) {
+                var var76: LevelMap;
                 if (this._level == null) {
                     var76 = null;
                 } else {
                     var76 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var79: Int;
                 var79 = this.cy + 1;
+                var var104: LevelMap;
+                var var106: Int;
+                var var107: Int;
                 if (cx2 < 0 || cx2 >= var76.wid || var79 < 0 || var79 >= var76.hei || var76.collisions[cx2 + var79 * var76.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var34: LevelMap;
                     if (this._level == null) {
                         var34 = null;
                     } else {
                         var34 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var34.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var41 = true;
@@ -283,27 +272,38 @@ class TombstoneEntity extends Entity {
         if (this.etheral) {
             super.colorize(4456635, 0.5);
         }
+        var var48: Bool;
         if (this._level != null) {
+            var var138: LevelMap;
             if (this._level == null) {
                 var138 = null;
             } else {
                 var138 = this._level.map;
             }
             if (var138 != null) {
+                var var141: LevelMap;
                 if (this._level == null) {
                     var141 = null;
                 } else {
                     var141 = this._level.map;
                 }
+                var cx3: Int;
                 cx3 = this.cx;
+                var var146: Int;
                 var146 = this.cy + 1;
+                var var178: LevelMap;
+                var var180: Int;
+                var var181: Int;
                 if (cx3 < 0 || cx3 >= var141.wid || var146 < 0 || var146 >= var141.hei || var141.collisions[cx3 + var146 * var141.wid] & 1 != 0) {
+                    var yr3: Float;
                     yr3 = this.yr;
+                    var var166: LevelMap;
                     if (this._level == null) {
                         var166 = null;
                     } else {
                         var166 = this._level.map;
                     }
+                    var groundYr2: Float;
                     groundYr2 = var166.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr3 >= groundYr2 && this.dy == 0.0) {
                         var48 = true;
@@ -380,7 +380,6 @@ class TombstoneEntity extends Entity {
     }
 
     public override function onTouchGround(): Void {
-        var var139: Bool;
         super.onTouchGround();
         var spr2: HSprite = this.spr;
         var var43: Int = -this.dir;
@@ -405,6 +404,7 @@ class TombstoneEntity extends Entity {
             this._level.viewport.bumpAng(-Math.PI * 0.5, 1.5);
             this._level.viewport.shakeS(0.3, 1.1, 0.3);
         }
+        var var139: Bool;
         if (!this.killOnLand) {
             var map2: LevelMap = this._level.map;
             var cx2: Int = this.cx;
@@ -477,17 +477,6 @@ class TombstoneEntity extends Entity {
 
     public function doWeaponGlas(): Void {
         var var40: Bool;
-        var weaponSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-        var var21: tool.Team.TeamMobIterator;
-        var var50: tool.Team;
-        var mob: en.Mob;
-        var doomedMob2: en.Mob;
-        var var27: Float;
-        var var80: Float;
-        var var88: Float;
-        var var94: Float;
-        var var102: Float;
-        var var35: Bool;
         if (this.parent != null) {
             var parent2: Entity = this.parent;
             var40 = !(parent2.life > 0 && !parent2.destroyed);
@@ -506,10 +495,13 @@ class TombstoneEntity extends Entity {
         if (parentWeapon != null) {
             var tombstone: tool.weap.Tombstone = (cast parentWeapon : tool.weap.Tombstone);
             if (parentItem.hasAffix("CascadingTomb")) {
+                var weaponSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
                 weaponSkillInf = this.get_weaponInf().strikeChain[this.get_weaponInf().strikeChain.length - 1];
+                var var21: tool.Team.TeamMobIterator;
                 if (pHero._team == null) {
                     var21 = null;
                 } else {
+                    var var50: tool.Team;
                     var50 = pHero._team;
                     var21 = var50.opponentMobsIterator.reset(var50);
                 }
@@ -521,15 +513,23 @@ class TombstoneEntity extends Entity {
                         if (var21.memberIdx >= var21.team.opposingTeams[var21.teamIdx].asMobs.length) {
                             break;
                         }
+                        var mob: en.Mob;
                         mob = var21.next();
+                        var var35: Bool;
                         if (mob != this.doomedMob) {
+                            var doomedMob2: en.Mob;
                             doomedMob2 = this.doomedMob;
+                            var var27: Float;
                             if (doomedMob2 == null) {
                                 var27 = 99999.0;
                             } else {
+                                var var80: Float;
                                 var80 = (mob.cx + mob.xr) * 24.0;
+                                var var88: Float;
                                 var88 = (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5;
+                                var var94: Float;
                                 var94 = (doomedMob2.cx + doomedMob2.xr) * 24.0;
+                                var var102: Float;
                                 var102 = (doomedMob2.cy + doomedMob2.yr) * 24.0 - doomedMob2.hei * 0.5;
                                 var27 = Math.sqrt((var80 - var94) * (var80 - var94) + (var88 - var102) * (var88 - var102));
                             }
@@ -555,18 +555,6 @@ class TombstoneEntity extends Entity {
 
     public function glasDamage(): Void {
         var var47: Bool;
-        var var14: Float;
-        var var34: String;
-        var var23: Array<Float>;
-        var var64: Float;
-        var var26: Float;
-        var var74: Float;
-        var var86: Float;
-        var var99: Float;
-        var var117: Float;
-        var var133: Float;
-        var var141: Float;
-        var parentCd: tool.Cooldown;
         if (this.doomedMob != null) {
             var doomedMob2: en.Mob = this.doomedMob;
             var47 = !(doomedMob2.life > 0 && !doomedMob2.destroyed);
@@ -580,6 +568,7 @@ class TombstoneEntity extends Entity {
         var parent2: en.Hero = (cast this.parent : en.Hero);
         var weaponItem2: tool.InventItem = this.weaponItem;
         var propsPower: Dynamic = this.get_itemInf().props.power;
+        var var14: Float;
         if (propsPower == null) {
             var14 = 0.0;
         } else {
@@ -594,6 +583,7 @@ class TombstoneEntity extends Entity {
                         if (var20 != String) {
                             var14 = 0.0;
                         } else {
+                            var var34: String;
                             if (propsPower == null) {
                                 var34 = null;
                             } else {
@@ -602,18 +592,24 @@ class TombstoneEntity extends Entity {
                             var14 = cast(Std.parseInt("0x" + var34.substr(1, 999)), Int);
                         }
                     } else {
+                        var var23: Array<Float>;
                         var23 = propsPower;
                         if (var23.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var64: Float;
                                 var64 = var23[0];
+                                var var26: Float;
                                 if (null == null) {
                                     var26 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var74: Float;
                                     var74 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var74;
                                     var26 = 0.9 + ((Std.int(var74) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var86: Float;
                                 var86 = var64 * var26;
+                                var var99: Float;
                                 if (Type.typeof(var23[0]) == Type.ValueType.TInt) {
                                     var99 = Std.int((var86 > 0.0 ? var86 + 0.5 : (var86 < 0.0 ? var86 - 0.5 : 0.0)));
                                 } else {
@@ -628,10 +624,13 @@ class TombstoneEntity extends Entity {
                                 var14 = (var23[0] + var23[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var117: Float;
                                     var117 = var23[0];
                                     var14 = var117 + Math.random() * (var23[1] - var117);
                                 } else {
+                                    var var133: Float;
                                     var133 = var23[0];
+                                    var var141: Float;
                                     var141 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var141;
                                     var14 = var133 + ((Std.int(var141) & 1073741823) : Int) % 10007 / 10007.0 * (var23[1] - var133);
@@ -656,6 +655,7 @@ class TombstoneEntity extends Entity {
             this.doWeaponGlas();
         } else {
             if (this.parent != null && !this.parent.destroyed) {
+                var parentCd: tool.Cooldown;
                 parentCd = this.parent.cd;
                 parentCd._setF(1432354816, 0.3 * this.parent.cd.baseFps, false);
             }
@@ -670,9 +670,6 @@ class TombstoneEntity extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var posY: Float;
-        var doomedMob2: en.Mob;
-        var doomedMob4: en.Mob;
         if (this.cd.fastCheck.exists(1430257664)) {
             this.dy = cast(this.get_itemInf().props.bump, Float);
         }
@@ -680,11 +677,14 @@ class TombstoneEntity extends Entity {
         if (this.etheral && this.doomedMob != null && (this.cd.fastCheck.exists(1426063360) || this.cd.fastCheck.exists(1430257664))) {
             var doomedMob3: en.Mob = this.doomedMob;
             if (doomedMob3.life > 0 && !doomedMob3.destroyed) {
+                var posY: Float;
                 posY = (this.cy + this.yr) * 24.0;
                 if (this.cd.fastCheck.exists(1426063360)) {
+                    var doomedMob2: en.Mob;
                     doomedMob2 = this.doomedMob;
                     posY = (doomedMob2.cy + doomedMob2.yr) * 24.0 - doomedMob2.hei * 0.5 - 24.0 * (cast(this.get_itemInf().props.height, Float) + cast(this.get_itemInf().props.distance, Float) * (1.0 - this.cd._getRatio(1426063360)));
                 }
+                var doomedMob4: en.Mob;
                 doomedMob4 = this.doomedMob;
                 this.setPosFluid((doomedMob4.cx + doomedMob4.xr) * 24.0, posY);
             } else {
@@ -694,39 +694,39 @@ class TombstoneEntity extends Entity {
     }
 
     public override function postUpdate(): Void {
-        var var3: LevelMap;
-        var var42: LevelMap;
-        var cx2: Int;
-        var var44: Int;
-        var var13: Float;
-        var var9: LevelMap;
-        var groundYr: Float;
-        var var19: Bool;
-        var var63: LevelMap;
-        var var65: Int;
-        var var66: Int;
         super.postUpdate();
+        var var19: Bool;
         if (this._level != null) {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {
                 var3 = this._level.map;
             }
             if (var3 != null) {
+                var var42: LevelMap;
                 if (this._level == null) {
                     var42 = null;
                 } else {
                     var42 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var44: Int;
                 var44 = this.cy + 1;
+                var var63: LevelMap;
+                var var65: Int;
+                var var66: Int;
                 if (cx2 < 0 || cx2 >= var42.wid || var44 < 0 || var44 >= var42.hei || var42.collisions[cx2 + var44 * var42.wid] & 1 != 0) {
+                    var var13: Float;
                     var13 = this.yr;
+                    var var9: LevelMap;
                     if (this._level == null) {
                         var9 = null;
                     } else {
                         var9 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (var13 >= groundYr && this.dy == 0.0) {
                         var19 = true;
@@ -774,13 +774,6 @@ class TombstoneEntity extends Entity {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out11: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out12: haxe.io.BytesBuffer;
-        var b10: hl.Bytes;
-        var pos10: Int;
-        var out13: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var modelNum2: Int = this.modelNum;
         if (modelNum2 >= 0 && modelNum2 < 128) {
@@ -867,23 +860,30 @@ class TombstoneEntity extends Entity {
         } else {
             var var107: Int = targetMobs2.length + 1;
             if (var107 >= 0 && var107 < 128) {
+                var out11: haxe.io.BytesBuffer;
                 out11 = __ctx.out;
                 if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                     (@:privateAccess out11.__expand(0));
                 }
+                var b9: hl.Bytes;
                 b9 = (@:privateAccess out11.b);
+                var pos9: Int;
                 pos9 = (@:privateAccess out11.pos);
                 @:privateAccess out11.pos = pos9 + 1;
                 b9[pos9] = var107;
             } else {
+                var out12: haxe.io.BytesBuffer;
                 out12 = __ctx.out;
                 if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
                     (@:privateAccess out12.__expand(0));
                 }
+                var b10: hl.Bytes;
                 b10 = (@:privateAccess out12.b);
+                var pos10: Int;
                 pos10 = (@:privateAccess out12.pos);
                 @:privateAccess out12.pos = pos10 + 1;
                 b10[pos10] = 128;
+                var out13: haxe.io.BytesBuffer;
                 out13 = __ctx.out;
                 if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
                     (@:privateAccess out13.__expand(0));
@@ -941,8 +941,6 @@ class TombstoneEntity extends Entity {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var18: Array<en.Mob>;
-        var e0: en.Mob;
         super.unserialize(__ctx);
         var var27: Int = __ctx.input.get(__ctx.inPos++);
         if (var27 == 128) {
@@ -965,12 +963,14 @@ class TombstoneEntity extends Entity {
             var65 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var18: Array<en.Mob>;
         if (var65 == 0) {
             var18 = null;
         } else {
             var18 = ([] : Array<en.Mob>);
             var var76: Int = var65 - 1;
             for (var21 in 0...var76) {
+                var e0: en.Mob;
                 e0 = (cast __ctx.getRef(en.Mob, en.Mob.__clid) : en.Mob);
                 var18[var21] = e0;
             }

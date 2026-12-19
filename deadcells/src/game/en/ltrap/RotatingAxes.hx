@@ -39,53 +39,14 @@ class RotatingAxes extends en.LevelTrap {
     }
 
     public override function initGfx(): Void {
-        var var11: Int;
-        var var23: Int;
-        var var96: Null<Int>;
-        var var98: Null<Float>;
-        var var100: Null<Float>;
-        var e: HSprite;
-        var ePivot: SpritePivot;
-        var var116: Float;
-        var eFrameData: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var48: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var eRawTile: h2d.Tile;
-        var eRawTile2: h2d.Tile;
-        var eRawTile3: h2d.Tile;
-        var var193: Float;
-        var var215: Int;
-        var var227: Null<Int>;
-        var var229: Null<Float>;
-        var var231: Null<Float>;
-        var e1: HSprite;
-        var e1Pivot: SpritePivot;
-        var var252: Float;
-        var e1FrameData: FrameData;
-        var realX3: Float;
-        var realY3: Float;
-        var realWid3: Float;
-        var realHei3: Float;
-        var var271: h2d.col.IPoint;
-        var rawTileWidth2: Float;
-        var rawTileHeight2: Float;
-        var e1RawTile: h2d.Tile;
-        var e1RawTile2: h2d.Tile;
-        var e1RawTile3: h2d.Tile;
-        var var340: Float;
-        var var391: h2d.col.IPoint;
-        var var490: h2d.col.IPoint;
         super.initGfx();
         this.secondLastTail = { tailX: 0.0, tailY: 0.0, tailTime: 0.0 };
         var var73: Float = Sys.time();
         this.secondLastTail.tailTime = var73 - 99.0;
         super.initSprite(Assets.gameElements, "fixation", 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
         var var82: Float = this.radius / Assets.gameElements.getTile("stick", 0, (null : libs.heaps.slib.TileFlipMode)).width;
+        var var11: Int;
+        var var23: Int;
         if (var82 > 0.0) {
             var11 = Std.int(var82 + 0.5);
             var23 = (var11 < var82 ? var11 + 1 : var11);
@@ -104,8 +65,11 @@ class RotatingAxes extends en.LevelTrap {
         this.chains0 = var26;
         var chains0Length: Int = this.chains0.length;
         for (i in 0...chains0Length) {
+            var var96: Null<Int>;
             var96 = 0;
+            var var98: Null<Float>;
             var98 = cast 0;
+            var var100: Null<Float>;
             var100 = 0.5;
             if (var100 == null) {
                 var100 = 0.0;
@@ -116,10 +80,12 @@ class RotatingAxes extends en.LevelTrap {
             if (var96 == null) {
                 var96 = 0;
             }
+            var e: HSprite;
             e = new HSprite(Assets.gameElements, "stick", var96, null);
             if (null != null) {
                 null.addChild(e);
             }
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = cast(var98, Float);
             ePivot.centerFactorY = cast(var100, Float);
@@ -128,14 +94,21 @@ class RotatingAxes extends en.LevelTrap {
             if (null != null) {
                 e.smooth = null;
             }
+            var var116: Float;
             var116 = this.radius / this.chains0.length;
+            var var48: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
+                var eFrameData: FrameData;
                 eFrameData = e.frameData;
                 e.rawTile.setPosition(eFrameData.x, eFrameData.y);
                 e.rawTile.setSize(eFrameData.wid, eFrameData.hei);
+                var realX2: Float;
                 realX2 = eFrameData.realX;
+                var realY2: Float;
                 realY2 = eFrameData.realY;
+                var realWid2: Float;
                 realWid2 = eFrameData.realWid;
+                var realHei2: Float;
                 realHei2 = eFrameData.realHei;
                 var48 = new h2d.col.IPoint();
                 if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
@@ -148,7 +121,9 @@ class RotatingAxes extends en.LevelTrap {
                     }
                 }
             } else {
+                var rawTileWidth: Float;
                 rawTileWidth = e.rawTile.width;
+                var rawTileHeight: Float;
                 rawTileHeight = e.rawTile.height;
                 var48 = new h2d.col.IPoint();
                 if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
@@ -161,11 +136,15 @@ class RotatingAxes extends en.LevelTrap {
                     }
                 }
             }
+            var eRawTile: h2d.Tile;
             eRawTile = e.rawTile;
             e.rawTile.dx = var48.x;
+            var eRawTile2: h2d.Tile;
             eRawTile2 = e.rawTile;
             e.rawTile.dy = var48.y;
+            var eRawTile3: h2d.Tile;
             eRawTile3 = e.rawTile;
+            var var193: Float;
             var193 = var116 / e.rawTile.width;
             e.posChanged = true;
             e.scaleX = var193;
@@ -175,6 +154,7 @@ class RotatingAxes extends en.LevelTrap {
             this.chains0[i] = e;
         }
         var var209: Float = this.radius / Assets.gameElements.getTile("stick", 0, (null : libs.heaps.slib.TileFlipMode)).width;
+        var var215: Int;
         if (var209 > 0.0) {
             var11 = Std.int(var209 + 0.5);
             var215 = (var11 < var209 ? var11 + 1 : var11);
@@ -193,8 +173,11 @@ class RotatingAxes extends en.LevelTrap {
         this.chains1 = var223;
         var chains1Length: Int = this.chains1.length;
         for (i in 0...chains1Length) {
+            var var227: Null<Int>;
             var227 = 0;
+            var var229: Null<Float>;
             var229 = cast 0;
+            var var231: Null<Float>;
             var231 = 0.5;
             if (var231 == null) {
                 var231 = 0.0;
@@ -205,10 +188,12 @@ class RotatingAxes extends en.LevelTrap {
             if (var227 == null) {
                 var227 = 0;
             }
+            var e1: HSprite;
             e1 = new HSprite(Assets.gameElements, "stick", var227, null);
             if (null != null) {
                 null.addChild(e1);
             }
+            var e1Pivot: SpritePivot;
             e1Pivot = e1.pivot;
             e1Pivot.centerFactorX = cast(var229, Float);
             e1Pivot.centerFactorY = cast(var231, Float);
@@ -217,14 +202,21 @@ class RotatingAxes extends en.LevelTrap {
             if (null != null) {
                 e1.smooth = null;
             }
+            var var252: Float;
             var252 = this.radius / this.chains1.length;
+            var var271: h2d.col.IPoint;
             if (!e1.destroyed && e1.lib != null && e1.groupName != null && e1.frameData != null) {
+                var e1FrameData: FrameData;
                 e1FrameData = e1.frameData;
                 e1.rawTile.setPosition(e1FrameData.x, e1FrameData.y);
                 e1.rawTile.setSize(e1FrameData.wid, e1FrameData.hei);
+                var realX3: Float;
                 realX3 = e1FrameData.realX;
+                var realY3: Float;
                 realY3 = e1FrameData.realY;
+                var realWid3: Float;
                 realWid3 = e1FrameData.realWid;
+                var realHei3: Float;
                 realHei3 = e1FrameData.realHei;
                 var271 = new h2d.col.IPoint();
                 if (!e1.pivot.isUndefined && !e1.pivot.usingFactor) {
@@ -237,7 +229,9 @@ class RotatingAxes extends en.LevelTrap {
                     }
                 }
             } else {
+                var rawTileWidth2: Float;
                 rawTileWidth2 = e1.rawTile.width;
+                var rawTileHeight2: Float;
                 rawTileHeight2 = e1.rawTile.height;
                 var271 = new h2d.col.IPoint();
                 if (!e1.pivot.isUndefined && !e1.pivot.usingFactor) {
@@ -250,11 +244,15 @@ class RotatingAxes extends en.LevelTrap {
                     }
                 }
             }
+            var e1RawTile: h2d.Tile;
             e1RawTile = e1.rawTile;
             e1.rawTile.dx = var271.x;
+            var e1RawTile2: h2d.Tile;
             e1RawTile2 = e1.rawTile;
             e1.rawTile.dy = var271.y;
+            var e1RawTile3: h2d.Tile;
             e1RawTile3 = e1.rawTile;
+            var var340: Float;
             var340 = var252 / e1.rawTile.width;
             e1.posChanged = true;
             e1.scaleX = var340;
@@ -292,6 +290,7 @@ class RotatingAxes extends en.LevelTrap {
         var axe03: HSprite = this.axe0;
         var var377: Float = this.bRadius * 2.0;
         var axe02: HSprite = this.axe0;
+        var var391: h2d.col.IPoint;
         if (!axe02.destroyed && axe02.lib != null && axe02.groupName != null && axe02.frameData != null) {
             var frameData2: FrameData = axe02.frameData;
             axe02.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -360,6 +359,7 @@ class RotatingAxes extends en.LevelTrap {
         var axe13: HSprite = this.axe1;
         var var470: Float = this.bRadius * 2.0;
         var axe12: HSprite = this.axe1;
+        var var490: h2d.col.IPoint;
         if (!axe12.destroyed && axe12.lib != null && axe12.groupName != null && axe12.frameData != null) {
             var frameData3: FrameData = axe12.frameData;
             axe12.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -448,10 +448,8 @@ class RotatingAxes extends en.LevelTrap {
     }
 
     public override function fixedUpdate(): Void {
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var var152: Float;
         super.fixedUpdate();
+        var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
         } else {
@@ -459,6 +457,7 @@ class RotatingAxes extends en.LevelTrap {
             e = var30.opponentsIterator.reset(var30);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             var var39: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
             var var53: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
@@ -472,6 +471,7 @@ class RotatingAxes extends en.LevelTrap {
             var var131: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - Math.sin(this.ang) * this.radius;
             var var137: Float = (e1.cx + e1.xr) * 24.0;
             var var145: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+            var var152: Float;
             var152 = Math.sqrt((var137 - var116) * (var137 - var116) + (var145 - var131) * (var145 - var131));
             if (this.bRadius + e1.radius >= var152 && !e1.cd._hasSetF(926941184, (cast 1) * e1.cd.baseFps, false)) {
                 this.hitHero(e1, 1);
@@ -480,56 +480,26 @@ class RotatingAxes extends en.LevelTrap {
     }
 
     public function hitHero(e: Entity, axeID: Int): Void {
-        var var74: Float;
-        var var77: Float;
-        var var13: Float;
-        var var87: Float;
-        var var99: Float;
-        var var112: Float;
-        var var115: Float;
-        var var131: Float;
-        var var139: Float;
-        var var163: Int;
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var var212: Float;
-        var var37: Bool;
-        var axe02: HSprite;
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var50: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var269: LibGroup;
-        var var55: FrameData;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var var338: Float;
-        var var342: Bool;
-        var axe12: HSprite;
-        var pivot3: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName4: String;
-        var var406: LibGroup;
-        var lib5: SpriteLib;
-        var groupName5: String;
-        var var411: LibGroup;
-        var var414: FrameData;
         var var3: Array<Float> = [15.0];
+        var var74: Float;
         if (var3.length == 1) {
             if (Cdb.NO_RANDOM) {
                 var74 = var3[0];
             } else {
+                var var77: Float;
                 var77 = var3[0];
+                var var13: Float;
                 if (null == null) {
                     var13 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
+                    var var87: Float;
                     var87 = (null.seed * 16807.0) % 2147483647.0;
                     null.seed = var87;
                     var13 = 0.9 + ((Std.int(var87) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
+                var var99: Float;
                 var99 = var77 * var13;
+                var var112: Float;
                 if (Type.typeof(var3[0]) == Type.ValueType.TInt) {
                     var112 = Std.int((var99 > 0.0 ? var99 + 0.5 : (var99 < 0.0 ? var99 - 0.5 : 0.0)));
                 } else {
@@ -539,10 +509,13 @@ class RotatingAxes extends en.LevelTrap {
             }
         } else {
             if (null == null) {
+                var var115: Float;
                 var115 = var3[0];
                 var74 = var115 + Math.random() * (var3[1] - var115);
             } else {
+                var var131: Float;
                 var131 = var3[0];
+                var var139: Float;
                 var139 = (null.seed * 16807.0) % 2147483647.0;
                 null.seed = var139;
                 var74 = var131 + ((Std.int(var139) & 1073741823) : Int) % 10007 / 10007.0 * (var3[1] - var131);
@@ -557,6 +530,7 @@ class RotatingAxes extends en.LevelTrap {
                 (cast e : en.Hero).cancelMainSkills(null);
             }
             e.setAffectS(8, 0.15);
+            var var163: Int;
             if (e == null) {
                 var163 = this.dir;
             } else {
@@ -566,10 +540,14 @@ class RotatingAxes extends en.LevelTrap {
             if (Std.is(e, en.Hero)) {
                 Boot.ME.slowMo(0.4, 0.3, null, null);
                 if (axeID == 0) {
+                    var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     cd2._setF(991952896, this.cd.baseFps, false);
+                    var cd3: tool.Cooldown;
                     cd3 = this.cd;
+                    var var212: Float;
                     var212 = 99999.0 * this.cd.baseFps;
+                    var var37: Bool;
                     if (cd3.fastCheck.exists(994050048)) {
                         var37 = true;
                     } else {
@@ -577,6 +555,7 @@ class RotatingAxes extends en.LevelTrap {
                         var37 = false;
                     }
                     if (!var37 && Main.ME != null && Main.ME.options.noBlood == false) {
+                        var axe02: HSprite;
                         axe02 = this.axe0;
                         if (null != null) {
                             if (null.pages == null || null.pages.length == 0) {
@@ -590,6 +569,7 @@ class RotatingAxes extends en.LevelTrap {
                                 axe02.lib.addChild(axe02);
                             }
                             if (axe02.pivot.isUndefined) {
+                                var pivot2: SpritePivot;
                                 pivot2 = axe02.pivot;
                                 pivot2.centerFactorX = axe02.lib.defaultCenterX;
                                 pivot2.centerFactorY = axe02.lib.defaultCenterY;
@@ -601,21 +581,28 @@ class RotatingAxes extends en.LevelTrap {
                             axe02.groupName = "axeBallBlood";
                         }
                         if (!axe02.destroyed && axe02.lib != null && axe02.groupName != null) {
+                            var lib3: SpriteLib;
                             lib3 = axe02.lib;
+                            var groupName2: String;
                             groupName2 = axe02.groupName;
+                            var var50: LibGroup;
                             if (groupName2 == null) {
                                 var50 = lib3.currentGroup;
                             } else {
                                 var50 = lib3.groups.get(groupName2);
                             }
                             axe02.group = var50;
+                            var lib2: SpriteLib;
                             lib2 = axe02.lib;
+                            var groupName3: String;
                             groupName3 = axe02.groupName;
+                            var var269: LibGroup;
                             if (groupName3 == null) {
                                 var269 = lib2.currentGroup;
                             } else {
                                 var269 = lib2.groups.get(groupName3);
                             }
+                            var var55: FrameData;
                             if (var269 == null) {
                                 var55 = null;
                             } else {
@@ -640,10 +627,14 @@ class RotatingAxes extends en.LevelTrap {
                         }
                     }
                 } else {
+                    var cd4: tool.Cooldown;
                     cd4 = this.cd;
                     cd4._setF(996147200, this.cd.baseFps, false);
+                    var cd5: tool.Cooldown;
                     cd5 = this.cd;
+                    var var338: Float;
                     var338 = 99999.0 * this.cd.baseFps;
+                    var var342: Bool;
                     if (cd5.fastCheck.exists(998244352)) {
                         var342 = true;
                     } else {
@@ -651,6 +642,7 @@ class RotatingAxes extends en.LevelTrap {
                         var342 = false;
                     }
                     if (!var342 && Main.ME != null && Main.ME.options.noBlood == false) {
+                        var axe12: HSprite;
                         axe12 = this.axe1;
                         if (null != null) {
                             if (null.pages == null || null.pages.length == 0) {
@@ -664,6 +656,7 @@ class RotatingAxes extends en.LevelTrap {
                                 axe12.lib.addChild(axe12);
                             }
                             if (axe12.pivot.isUndefined) {
+                                var pivot3: SpritePivot;
                                 pivot3 = axe12.pivot;
                                 pivot3.centerFactorX = axe12.lib.defaultCenterX;
                                 pivot3.centerFactorY = axe12.lib.defaultCenterY;
@@ -675,21 +668,28 @@ class RotatingAxes extends en.LevelTrap {
                             axe12.groupName = "axeBallBlood";
                         }
                         if (!axe12.destroyed && axe12.lib != null && axe12.groupName != null) {
+                            var lib4: SpriteLib;
                             lib4 = axe12.lib;
+                            var groupName4: String;
                             groupName4 = axe12.groupName;
+                            var var406: LibGroup;
                             if (groupName4 == null) {
                                 var406 = lib4.currentGroup;
                             } else {
                                 var406 = lib4.groups.get(groupName4);
                             }
                             axe12.group = var406;
+                            var lib5: SpriteLib;
                             lib5 = axe12.lib;
+                            var groupName5: String;
                             groupName5 = axe12.groupName;
+                            var var411: LibGroup;
                             if (groupName5 == null) {
                                 var411 = lib5.currentGroup;
                             } else {
                                 var411 = lib5.groups.get(groupName5);
                             }
+                            var var414: FrameData;
                             if (var411 == null) {
                                 var414 = null;
                             } else {
@@ -719,15 +719,6 @@ class RotatingAxes extends en.LevelTrap {
     }
 
     public override function postUpdate(): Void {
-        var e: HSprite;
-        var var63: Float;
-        var var74: Float;
-        var var86: Float;
-        var var96: Float;
-        var var111: Float;
-        var var125: Float;
-        var var137: Float;
-        var var149: Float;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -743,13 +734,18 @@ class RotatingAxes extends en.LevelTrap {
         }
         this.ang = var52;
         var chains0Length: Int = this.chains0.length;
+        var e: HSprite;
         for (i in 0...chains0Length) {
             e = this.chains0[i];
+            var var63: Float;
             var63 = this.cx + this.xr;
+            var var74: Float;
             var74 = Math.cos(this.ang) * i * this.radius / this.chains0.length;
             e.posChanged = true;
             e.x = var63 * 24.0 + var74;
+            var var86: Float;
             var86 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var var96: Float;
             var96 = Math.sin(this.ang) * i * this.radius / this.chains0.length;
             e.posChanged = true;
             e.y = var86 + var96;
@@ -759,11 +755,15 @@ class RotatingAxes extends en.LevelTrap {
         var chains1Length: Int = this.chains1.length;
         for (i in 0...chains1Length) {
             e = this.chains1[i];
+            var var111: Float;
             var111 = this.cx + this.xr;
+            var var125: Float;
             var125 = Math.cos(this.ang) * (i + 1) * this.radius / this.chains1.length;
             e.posChanged = true;
             e.x = var111 * 24.0 - var125;
+            var var137: Float;
             var137 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var var149: Float;
             var149 = Math.sin(this.ang) * (i + 1) * this.radius / this.chains1.length;
             e.posChanged = true;
             e.y = var137 - var149;

@@ -89,65 +89,6 @@ class ShopBooth extends en.Interactive {
         var var4: Null<Int>;
         var var5: Entity;
         var var13: Bool;
-        var var9: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var128: LevelMap;
-        var var16: LevelMap;
-        var var37: Bool;
-        var var214: LevelMap;
-        var var216: Int;
-        var var219: Int;
-        var var40: Bool;
-        var var41: SpotFlags;
-        var var224: Int;
-        var var230: LevelMap;
-        var var35: LevelMap;
-        var var43: Bool;
-        var var321: LevelMap;
-        var var323: Int;
-        var var326: Int;
-        var var44: Bool;
-        var var331: SpotFlags;
-        var var335: Int;
-        var var340: Bool;
-        var var350: Int;
-        var var351: Int;
-        var var51: Int;
-        var var363: LevelMap;
-        var wid2: Int;
-        var var382: Bool;
-        var wid3: Int;
-        var var396: LevelMap;
-        var var57: Bool;
-        var var450: LevelMap;
-        var var452: Int;
-        var wid4: Int;
-        var var455: Int;
-        var var59: Bool;
-        var var460: SpotFlags;
-        var var464: Int;
-        var var470: Int;
-        var var476: Int;
-        var var479: LevelMap;
-        var wid5: Int;
-        var var501: Bool;
-        var wid6: Int;
-        var var515: LevelMap;
-        var var570: Bool;
-        var var572: LevelMap;
-        var var574: Int;
-        var wid7: Int;
-        var var577: Int;
-        var var580: Bool;
-        var var583: SpotFlags;
-        var var587: Int;
-        var var593: Int;
-        var var60: ((Int, Int) -> Bool);
-        var var605: Int;
-        var var607: Int;
-        var var632: Int;
-        var var642: Int;
         if (super.canBeActivated(by) && this.item != null) {
             var61 = false;
             var4 = null;
@@ -155,12 +96,15 @@ class ShopBooth extends en.Interactive {
             if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
                 var13 = false;
             } else {
+                var var9: LevelMap;
                 if (by._level == null) {
                     var9 = null;
                 } else {
                     var9 = by._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var cy2: Int;
                 cy2 = this.cy;
                 var13 = cx2 < 0 || cx2 >= var9.wid || cy2 < 0 || cy2 >= var9.hei || var9.collisions[cx2 + cy2 * var9.wid] & 1 != 0;
             }
@@ -182,11 +126,14 @@ class ShopBooth extends en.Interactive {
             var var29: Int = var105;
             var var30: Int = var114;
             var var31: Int = var125;
+            var var128: LevelMap;
             if (by._level == null) {
                 var128 = null;
             } else {
                 var128 = by._level.map;
             }
+            var var16: LevelMap;
+            var var37: Bool;
             if (var94 >= 0 && var94 < var128.wid && var105 >= 0 && var105 < var128.hei) {
                 if (var94 < 0 || var94 >= var128.wid || var105 < 0 || var105 >= var128.hei || var128.collisions[var94 + var105 * var128.wid] & 1 != 0 && var128.collisions[var94 + var105 * var128.wid] & 4 == 0) {
                     if (var61) {
@@ -238,19 +185,25 @@ class ShopBooth extends en.Interactive {
                     var37 = false;
                 }
             }
+            var var40: Bool;
             if (!var37) {
+                var var214: LevelMap;
                 if (by._level == null) {
                     var214 = null;
                 } else {
                     var214 = by._level.map;
                 }
+                var var216: Int;
                 var216 = cast(var4, Int);
+                var var219: Int;
                 var219 = var94 + var105 * var214.wid;
                 if (var219 >= var214.fastSpots.length) {
                     var40 = false;
                 } else {
+                    var var41: SpotFlags;
                     var41 = var214.fastSpots[var219];
                     if (var41 != null) {
+                        var var224: Int;
                         if (var216 > 31) {
                             var224 = var41.high;
                         } else {
@@ -264,12 +217,16 @@ class ShopBooth extends en.Interactive {
             } else {
                 var40 = true;
             }
+            var var340: Bool;
             if (var40) {
+                var var230: LevelMap;
                 if (by._level == null) {
                     var230 = null;
                 } else {
                     var230 = by._level.map;
                 }
+                var var35: LevelMap;
+                var var43: Bool;
                 if (var114 >= 0 && var114 < var230.wid && var125 >= 0 && var125 < var230.hei) {
                     if (var114 < 0 || var114 >= var230.wid || var125 < 0 || var125 >= var230.hei || var230.collisions[var114 + var125 * var230.wid] & 1 != 0 && var230.collisions[var114 + var125 * var230.wid] & 4 == 0) {
                         if (var61) {
@@ -321,19 +278,25 @@ class ShopBooth extends en.Interactive {
                         var43 = false;
                     }
                 }
+                var var44: Bool;
                 if (!var43) {
+                    var var321: LevelMap;
                     if (by._level == null) {
                         var321 = null;
                     } else {
                         var321 = by._level.map;
                     }
+                    var var323: Int;
                     var323 = cast(var4, Int);
+                    var var326: Int;
                     var326 = var114 + var125 * var321.wid;
                     if (var326 >= var321.fastSpots.length) {
                         var44 = false;
                     } else {
+                        var var331: SpotFlags;
                         var331 = var321.fastSpots[var326];
                         if (var331 != null) {
+                            var var335: Int;
                             if (var323 > 31) {
                                 var335 = var331.high;
                             } else {
@@ -366,9 +329,11 @@ class ShopBooth extends en.Interactive {
                 var31 = var114;
             }
             if (var30 < var126) {
+                var var350: Int;
                 var350 = var126;
                 var126 = var30;
                 var30 = var350;
+                var var351: Int;
                 var351 = var29;
                 var29 = var31;
                 var31 = var351;
@@ -381,21 +346,28 @@ class ShopBooth extends en.Interactive {
             var var49: Int = (var29 < var31 ? 1 : -1);
             var var360: Bool = true;
             if (var349) {
+                var var51: Int;
                 var51 = var30 + 1;
                 for (var361 in var126...var51) {
+                    var var363: LevelMap;
                     if (var5._level == null) {
                         var363 = null;
                     } else {
                         var363 = var5._level.map;
                     }
+                    var var396: LevelMap;
+                    var var57: Bool;
                     if (var48 >= 0 && var48 < var363.wid && var361 >= 0 && var361 < var363.hei) {
+                        var var382: Bool;
                         if (var48 >= 0 && var48 < var363.wid && var361 >= 0 && var361 < var363.hei) {
+                            var wid2: Int;
                             wid2 = var363.wid;
                             var382 = var363.collisions[var48 + var361 * var363.wid] & 1 != 0;
                         } else {
                             var382 = true;
                         }
                         if (var382) {
+                            var wid3: Int;
                             wid3 = var363.wid;
                             if (var363.collisions[var48 + var361 * var363.wid] & 4 == 0) {
                                 if (var61) {
@@ -450,20 +422,27 @@ class ShopBooth extends en.Interactive {
                             var57 = false;
                         }
                     }
+                    var var59: Bool;
                     if (!var57) {
+                        var var450: LevelMap;
                         if (var5._level == null) {
                             var450 = null;
                         } else {
                             var450 = var5._level.map;
                         }
+                        var var452: Int;
                         var452 = cast(var4, Int);
+                        var wid4: Int;
                         wid4 = var450.wid;
+                        var var455: Int;
                         var455 = var48 + var361 * var450.wid;
                         if (var455 >= var450.fastSpots.length) {
                             var59 = false;
                         } else {
+                            var var460: SpotFlags;
                             var460 = var450.fastSpots[var455];
                             if (var460 != null) {
+                                var var464: Int;
                                 if (var452 > 31) {
                                     var464 = var460.high;
                                 } else {
@@ -481,6 +460,7 @@ class ShopBooth extends en.Interactive {
                         var360 = false;
                         break;
                     }
+                    var var470: Int;
                     var470 = var359 - var355;
                     var359 = var470;
                     if (var470 < 0) {
@@ -489,21 +469,28 @@ class ShopBooth extends en.Interactive {
                     }
                 }
             } else {
+                var var476: Int;
                 var476 = var30 + 1;
                 for (var477 in var126...var476) {
+                    var var479: LevelMap;
                     if (var5._level == null) {
                         var479 = null;
                     } else {
                         var479 = var5._level.map;
                     }
+                    var var515: LevelMap;
+                    var var570: Bool;
                     if (var477 >= 0 && var477 < var479.wid && var48 >= 0 && var48 < var479.hei) {
+                        var var501: Bool;
                         if (var477 >= 0 && var477 < var479.wid && var48 >= 0 && var48 < var479.hei) {
+                            var wid5: Int;
                             wid5 = var479.wid;
                             var501 = var479.collisions[var477 + var48 * var479.wid] & 1 != 0;
                         } else {
                             var501 = true;
                         }
                         if (var501) {
+                            var wid6: Int;
                             wid6 = var479.wid;
                             if (var479.collisions[var477 + var48 * var479.wid] & 4 == 0) {
                                 if (var61) {
@@ -558,20 +545,27 @@ class ShopBooth extends en.Interactive {
                             var570 = false;
                         }
                     }
+                    var var580: Bool;
                     if (!var570) {
+                        var var572: LevelMap;
                         if (var5._level == null) {
                             var572 = null;
                         } else {
                             var572 = var5._level.map;
                         }
+                        var var574: Int;
                         var574 = cast(var4, Int);
+                        var wid7: Int;
                         wid7 = var572.wid;
+                        var var577: Int;
                         var577 = var477 + var48 * var572.wid;
                         if (var577 >= var572.fastSpots.length) {
                             var580 = false;
                         } else {
+                            var var583: SpotFlags;
                             var583 = var572.fastSpots[var577];
                             if (var583 != null) {
+                                var var587: Int;
                                 if (var574 > 31) {
                                     var587 = var583.high;
                                 } else {
@@ -589,6 +583,7 @@ class ShopBooth extends en.Interactive {
                         var360 = false;
                         break;
                     }
+                    var var593: Int;
                     var593 = var359 - var355;
                     var359 = var593;
                     if (var593 < 0) {
@@ -603,11 +598,14 @@ class ShopBooth extends en.Interactive {
         var var598: Int = var105;
         var var599: Int = var114;
         var var600: Int = var125;
+        var var60: ((Int, Int) -> Bool);
         if (var61) {
             var60 = by.isPositionEmptyWithoutOneWay;
         } else {
             var60 = by.isPositionEmpty;
         }
+        var var605: Int;
+        var var607: Int;
         if (var60(var94, var105) && var60(var114, var125)) {
             var var604: Int = var125 - var105;
             var605 = var114 - var94;
@@ -645,6 +643,7 @@ class ShopBooth extends en.Interactive {
                     var625 = false;
                     break;
                 }
+                var var632: Int;
                 var632 = var622 - var618;
                 var622 = var632;
                 if (var632 < 0) {
@@ -659,6 +658,7 @@ class ShopBooth extends en.Interactive {
                     var625 = false;
                     break;
                 }
+                var var642: Int;
                 var642 = var622 - var618;
                 var622 = var642;
                 if (var642 < 0) {
@@ -671,12 +671,12 @@ class ShopBooth extends en.Interactive {
     }
 
     public override function onFocus(): Void {
-        var var7: Null<Int>;
         super.onFocus();
         var e: Tooltip = super.createLargeTip(null);
         e.set_uMaxWid(200.0);
         e.clampInScreen = true;
         var item2: tool.InventItem = this.item;
+        var var7: Null<Int>;
         if (this.price > 0) {
             var7 = this.price;
         } else {
@@ -692,8 +692,6 @@ class ShopBooth extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var pText2: Text;
-        var var71: Int;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         var var45: Float = spr2.y + (Math.sin(this.__uid + pr.Game.ME.ftime * 0.05) * 3.0 - 4.0);
@@ -710,7 +708,9 @@ class ShopBooth extends en.Interactive {
             icon2.y = this.spr.y - this.hei * 0.5;
             if (this.oldMoney != this._level.game.data.money) {
                 this.oldMoney = this._level.game.data.money;
+                var pText2: Text;
                 pText2 = this.pText;
+                var var71: Int;
                 if (this._level.game.data.money >= this.price) {
                     var71 = cast(Text.COLORS.get("GO"), Int);
                 } else {
@@ -748,8 +748,6 @@ class ShopBooth extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var itemDrop: en.inter.ItemDrop;
-        var itemDropCd: tool.Cooldown;
         super.onActivate(by, lp);
         if (!this.item.isUsefulFor(by)) {
             super.popError(GetText.inlineL113(Lang.t, "Pas utile pour l'instant", null), null);
@@ -759,8 +757,10 @@ class ShopBooth extends en.Interactive {
                     this.checkForMimic();
                 }
                 if (this.get_isMimic()) {
+                    var itemDrop: en.inter.ItemDrop;
                     itemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, this.item, false, false);
                     itemDrop.init();
+                    var itemDropCd: tool.Cooldown;
                     itemDropCd = itemDrop.cd;
                     itemDropCd._setF(425721856, 99999.0 * itemDrop.cd.baseFps, false);
                     this.mimicManager.itemToEat = itemDrop;
@@ -860,15 +860,13 @@ class ShopBooth extends en.Interactive {
     }
 
     public function checkForMimic(): Void {
-        var var16: Room;
-        var var17: LevelMap;
-        var var18: Room;
-        var var28: LevelMap;
         if (!Main.ME.options.assistMode.lockMimicSpawn) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 6106) : Array<en.ShopMimicManager>)) {
+                var var16: Room;
                 if (e._level == null) {
                     var16 = null;
                 } else {
+                    var var17: LevelMap;
                     if (e._level == null) {
                         var17 = null;
                     } else {
@@ -876,9 +874,11 @@ class ShopBooth extends en.Interactive {
                     }
                     var16 = var17.getRoomAt(e.cx, e.cy);
                 }
+                var var18: Room;
                 if (this._level == null) {
                     var18 = null;
                 } else {
+                    var var28: LevelMap;
                     if (this._level == null) {
                         var28 = null;
                     } else {

@@ -40,18 +40,17 @@ class CustomSocketConnection {
 
     public function reconnect(): Void {
         var var9: Bool;
-        var var23: Float;
         var get2: Dynamic;
-        var var13: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (!this.destroyed) {
             var cd2: tool.Cooldown = this.cd;
             var var19: Float = this.exponentialWait * this.cd.baseFps;
             if (cd2.fastCheck.exists(822083584)) {
                 var9 = true;
             } else {
+                var var23: Float;
                 var23 = Math.ffloor(var19 * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(822083584);
+                var var13: tool.Cooldown.CdInst;
                 var13 = get2;
                 if (var13 == null || !(var23 < var13.frames) || !false) {
                     if (var23 <= 0.0 && var13 != null) {
@@ -64,6 +63,7 @@ class CustomSocketConnection {
                         if (var13 != null) {
                             var13.frames = var23;
                         } else {
+                            var cdInst: tool.Cooldown.CdInst;
                             cdInst = new tool.Cooldown.CdInst(822083584, var23);
                             cd2.fastCheck.set(822083584, cdInst);
                             cd2.cdList.push(cdInst);

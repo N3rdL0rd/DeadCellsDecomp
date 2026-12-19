@@ -10,8 +10,6 @@ class Revealed extends GameCinematic {
     public var hero: en.Hero;
 
     public function new() {
-        var var22: (Void -> Float);
-        var var24: ((Float) -> Void);
         super();
         this.hero = pr.Game.ME.hero;
         var throne: en.inter.Throne = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 7136) : Array<en.inter.Throne>)[0];
@@ -25,12 +23,14 @@ class Revealed extends GameCinematic {
         hero2.dir = 1;
         var tw2: Tweenie = this.tw;
         var var21: (Void -> Dynamic) = () -> this.bars;
+        var var22: (Void -> Float);
         if (var21 == null) {
             var22 = null;
         } else {
             var22 = () -> cast(var21(), Float);
         }
         var var23: ((Dynamic) -> Void) = (_setV) -> this.bars = cast(_setV, Float);
+        var var24: ((Float) -> Void);
         var24 = var23;
         tw2.terminate_(var22, var24, false);
         this.bars = 1.0;
@@ -278,17 +278,6 @@ class Revealed extends GameCinematic {
     }
 
     public override function update(): Void {
-        var var20: LevelMap;
-        var var50: LevelMap;
-        var cx2: Int;
-        var var55: Int;
-        var yr2: Float;
-        var var22: LevelMap;
-        var groundYr: Float;
-        var var30: Bool;
-        var var80: LevelMap;
-        var var82: Int;
-        var var83: Int;
         super.update();
         if (this.cd.fastCheck.exists(591396864) && this.hero.dy > 0.0) {
             var cd2: Cooldown = this.cd;
@@ -303,29 +292,40 @@ class Revealed extends GameCinematic {
             }
             this.cm.signal("startFall");
         }
+        var var30: Bool;
         if (this.cd.fastCheck.exists(171966464)) {
             var hero2: en.Hero = this.hero;
             if (hero2._level != null) {
+                var var20: LevelMap;
                 if (hero2._level == null) {
                     var20 = null;
                 } else {
                     var20 = hero2._level.map;
                 }
                 if (var20 != null) {
+                    var var50: LevelMap;
                     if (hero2._level == null) {
                         var50 = null;
                     } else {
                         var50 = hero2._level.map;
                     }
+                    var cx2: Int;
                     cx2 = hero2.cx;
+                    var var55: Int;
                     var55 = hero2.cy + 1;
+                    var var80: LevelMap;
+                    var var82: Int;
+                    var var83: Int;
                     if (cx2 < 0 || cx2 >= var50.wid || var55 < 0 || var55 >= var50.hei || var50.collisions[cx2 + var55 * var50.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = hero2.yr;
+                        var var22: LevelMap;
                         if (hero2._level == null) {
                             var22 = null;
                         } else {
                             var22 = hero2._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var22.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                         if (yr2 >= groundYr && hero2.dy == 0.0) {
                             var30 = true;

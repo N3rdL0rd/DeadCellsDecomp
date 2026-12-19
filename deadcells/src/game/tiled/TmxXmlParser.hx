@@ -344,20 +344,8 @@ class TmxXmlParser {
     }
 
     public static function parseTileset(tmx: tiled.Tmx, xml: Xml, tmxPath: String): Void {
-        var tilesetNode: Xml;
-        var bytes: haxe.io.Bytes;
-        var tsxLines: String;
-        var parse2: Xml;
-        var id: Int;
-        var imageTag: Xml;
-        var imageSource: String;
-        var lastIndexOf2: Int;
-        var substr2: String;
-        var needle: String;
-        var imageSource1: String;
-        var tsi: tiled.TmxTilesetImage;
-        var tsi1: tiled.TmxTilesetImage;
         var firstGID: Int = cast(Std.parseInt((cast ((cast xml : haxe.xml.Access).att.resolve("firstgid")) : String)), Int);
+        var tilesetNode: Xml;
         if (!(cast xml : haxe.xml.Access).has.resolve("source")) {
             tilesetNode = xml;
             tmx.tilesetGIDPaths.set(firstGID, tmxPath);
@@ -370,8 +358,11 @@ class TmxXmlParser {
             if (tiled.Tmx.cachedTilesets.exists(tsxPath)) {
                 tilesetNode = tiled.Tmx.cachedTilesets.get(normalize2);
             } else {
+                var bytes: haxe.io.Bytes;
                 bytes = hxd.File.getBytes(normalize2);
+                var tsxLines: String;
                 tsxLines = bytes.toString();
+                var parse2: Xml;
                 parse2 = Xml.parse(tsxLines);
                 if (parse2.nodeType != Xml.Document && parse2.nodeType != Xml.Element) {
                     throw "Invalid nodeType " + (cast ((parse2.nodeType : Xml.XmlType).toString()) : String);
@@ -383,16 +374,24 @@ class TmxXmlParser {
         }
         tmx.tilesetGIDs.set((cast ((cast tilesetNode : haxe.xml.Access).att.resolve("name")) : String), firstGID);
         var tag: Xml = null;
+        var id: Int;
+        var imageSource: String;
         for (tag_it in (cast (cast ((cast tilesetNode : haxe.xml.Access).nodes.resolve("tile")) : Array<Dynamic>) : Array<Xml>)) {
             tag = tag_it;
             id = firstGID + cast(Std.parseInt((cast ((cast tag : haxe.xml.Access).att.resolve("id")) : String)), Int);
+            var imageTag: Xml;
             imageTag = (cast ((cast tag : haxe.xml.Access).node.resolve("image")) : Xml);
             imageSource = (cast ((cast imageTag : haxe.xml.Access).att.resolve("source")) : String);
+            var lastIndexOf2: Int;
             lastIndexOf2 = imageSource.lastIndexOf(".", null);
+            var substr2: String;
             substr2 = imageSource.substr(0, lastIndexOf2);
             imageSource = substr2;
+            var needle: String;
             needle = "tiles/";
+            var imageSource1: String;
             imageSource1 = imageSource.substr(needle.length + imageSource.lastIndexOf(needle, null), null);
+            var tsi: tiled.TmxTilesetImage;
             tsi = new tiled.TmxTilesetImage();
             tsi.id = id;
             tsi.imageSource = imageSource1;
@@ -410,6 +409,7 @@ class TmxXmlParser {
             tmx.tilesetImages.set(id, tsi);
         }
         for (tag in (cast (cast ((cast tilesetNode : haxe.xml.Access).nodes.resolve("packedtile")) : Array<Dynamic>) : Array<Xml>)) {
+            var tsi1: tiled.TmxTilesetImage;
             tsi1 = new tiled.TmxTilesetImage();
             tsi1.id = firstGID + cast(Std.parseInt((cast ((cast tag : haxe.xml.Access).att.resolve("id")) : String)), Int);
             tsi1.imageSource = (cast ((cast tag : haxe.xml.Access).att.resolve("source")) : String);
@@ -471,13 +471,13 @@ class TmxXmlParser {
     }
 
     public static function parseObjectLayer(tmx: tiled.Tmx, xml: Xml): tiled.TmxObjectLayer {
-        var tmxObject: tiled.TmxObject;
         var newLayer: tiled.TmxObjectLayer = new tiled.TmxObjectLayer();
         tiled.TmxXmlParser.parseCommonLayerAttributes(xml, newLayer);
         if ((cast xml : haxe.xml.Access).has.resolve("color")) {
             newLayer.color = tiled.TmxXmlParser.parseColor((cast ((cast xml : haxe.xml.Access).att.resolve("color")) : String));
         }
         for (objectNode in (cast (cast ((cast xml : haxe.xml.Access).nodes.resolve("object")) : Array<Dynamic>) : Array<Xml>)) {
+            var tmxObject: tiled.TmxObject;
             tmxObject = tiled.TmxXmlParser.parseObject(tmx, objectNode);
             newLayer.objects.push(tmxObject);
         }
@@ -559,16 +559,15 @@ class TmxXmlParser {
     }
 
     public static function parsePointList(pl: String, tmxObj: tiled.TmxObject): Void {
-        var components: Array<String>;
         var x: Float;
         var y: Float;
-        var p: { var x: Float; var y: Float; };
         var outPoints: Array<{ var x: Float; var y: Float; }> = ([] : Array<{ var x: Float; var y: Float; }>);
         var xMin: Float = 3.4028234663852886e+38;
         var xMax: Float = -3.4028234663852886e+38;
         var yMin: Float = 3.4028234663852886e+38;
         var yMax: Float = -3.4028234663852886e+38;
         for (pointStr in pl.split(" ")) {
+            var components: Array<String>;
             components = pointStr.split(",");
             x = Std.parseFloat(components[0]);
             y = Std.parseFloat(components[1]);
@@ -593,6 +592,7 @@ class TmxXmlParser {
         tmxObj.y += yMin;
         var pointsLength: Int = tmxObj.points.length;
         for (i in 0...pointsLength) {
+            var p: { var x: Float; var y: Float; };
             p = tmxObj.points[i];
             tmxObj.points[i] = { x: p.x - xMin, y: p.y - yMin };
         }

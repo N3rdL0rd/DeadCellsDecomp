@@ -19,16 +19,6 @@ class RichterCastleMapBuilder extends MapBuilder {
     }
 
     public override function fillRoomData(rn: RoomNode, rd: Room, dat: LevelMap, inRoomCells: Array<Bool>, drooms: Array<Room>): Void {
-        var t: RoomLinkType;
-        var peerNode: RoomNode;
-        var idx: Int;
-        var var167: Bool;
-        var lnkVert: Bool;
-        var dir: Direction;
-        var lnkDoorX: Int;
-        var lnkDoorY: Int;
-        var peerNodeId: Int;
-        var var192: Int;
         var cellValue: ColType = cast null;
         var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId2: haxe.ds.StringMap<Dynamic>;
@@ -93,12 +83,15 @@ class RichterCastleMapBuilder extends MapBuilder {
             rd.markers.push(m);
         }
         for (lnk in rn.template.links) {
+            var t: RoomLinkType;
             t = null;
+            var peerNode: RoomNode;
             peerNode = null;
             if (lnk == rn.parentLink) {
                 t = RoomLinkType.Enter;
                 peerNode = rn.parent;
             } else {
+                var idx: Int;
                 idx = rn.childrenLinks.indexOf(lnk, null);
                 if (idx < 0) {
                     continue;
@@ -106,12 +99,15 @@ class RichterCastleMapBuilder extends MapBuilder {
                 t = RoomLinkType.Exit;
                 peerNode = rn.children[idx];
             }
+            var var167: Bool;
             if (lnk.vert) {
                 var167 = lnk.doorY == 0;
             } else {
                 var167 = lnk.doorX == 0;
             }
+            var lnkVert: Bool;
             lnkVert = lnk.vert;
+            var dir: Direction;
             switch (t) {
                 case Enter:
                     if (lnkVert) {
@@ -144,8 +140,11 @@ class RichterCastleMapBuilder extends MapBuilder {
                 default:
                     dir = null;
             }
+            var lnkDoorX: Int;
             lnkDoorX = lnk.doorX;
+            var lnkDoorY: Int;
             lnkDoorY = lnk.doorY;
+            var peerNodeId: Int;
             peerNodeId = peerNode.id;
             rd.links.push(new RoomLink(lnkDoorX, lnkDoorY, t, drooms[peerNode.id], dir));
         }
@@ -154,6 +153,7 @@ class RichterCastleMapBuilder extends MapBuilder {
         }
         var blocks: Array<RndBlock> = rn.template.getVariant(this.rnd);
         for (b in blocks) {
+            var var192: Int;
             var192 = Type.enumIndex(b.type);
             switch (var192) {
                 case 0:

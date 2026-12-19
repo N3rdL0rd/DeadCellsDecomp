@@ -39,17 +39,13 @@ class GiantStaff extends tool.Cooldown.Weapon {
     }
 
     public function onOwnerAttackResultReceived(a: tool.atk.AttackData): Void {
-        var aSource: Entity;
-        var aSource2: Entity;
-        var e: tool.Team.TeamIterator;
-        var var110: tool.Team;
-        var e1: Entity;
-        var atk: tool.atk.AttackData;
         var blockAffect: { var a: Int; var t: Float; var uniqId: Int; var val: Float; } = this.owner.getAffect(100, (this.item.permanentId : Float));
         if (a.hitResult == HitResult.Block && !a.hasTag(7) && blockAffect != null) {
             if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
+                var aSource: Entity;
                 aSource = a.source;
                 aSource.dx *= 0.5;
+                var aSource2: Entity;
                 aSource2 = a.source;
                 aSource2.dy *= 0.5;
                 a.source.bump(this.owner.dir * 0.05, 0.0, null);
@@ -66,15 +62,19 @@ class GiantStaff extends tool.Cooldown.Weapon {
             this.shouldCrit = true;
             super.setCritFeedback((cast 1) * this.skills.length - 1.0);
             var owner4: en.Hero = this.owner;
+            var e: tool.Team.TeamIterator;
             if (owner4._team == null) {
                 e = null;
             } else {
+                var var110: tool.Team;
                 var110 = owner4._team;
                 e = var110.opponentsIterator.reset(var110);
             }
             while (e.hasNext()) {
+                var e1: Entity;
                 e1 = e.next();
                 if (super.canHit(e1, null)) {
+                    var atk: tool.atk.AttackData;
                     atk = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                     atk.addTag(13);
                     atk.setTag(25, true);
@@ -89,44 +89,30 @@ class GiantStaff extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var9: Float;
-        var var72: Float;
-        var var76: Float;
-        var var78: Int;
-        var pf: Platform;
-        var var85: Float;
-        var var21: LevelMap;
-        var var96: LevelMap;
-        var cx2: Int;
-        var var101: Int;
-        var yr2: Float;
-        var var22: LevelMap;
-        var var28: Bool;
-        var var129: LevelMap;
-        var var131: Int;
-        var var132: Int;
-        var owner4: en.Hero;
-        var owner5: en.Hero;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.2 * super.get_cycle());
         this.owner._level.viewport.shakeS(0.15 * super.get_cycle(), 0.25 * super.get_cycle(), 0.15 * super.get_cycle());
         var owner2: en.Hero = this.owner;
         var var58: Float = (super.isLastCycle() ? 0.25 : 0.1) * this.owner.dir;
+        var var9: Float;
         if (owner2.life > 0 && !owner2.destroyed) {
             var var63: Int = (var58 > 0.0 ? 1 : -1);
             var9 = 0.5 + (owner2.dx + owner2.bdx + (var58 < 0.0 ? -var58 : var58)) * 5.0;
+            var var72: Float;
             if (owner2.get_pf() == null) {
                 var72 = 0.0;
             } else {
+                var var76: Float;
                 var76 = owner2.cx + owner2.xr;
+                var var78: Int;
                 if (var63 == -1) {
                     var78 = owner2.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = owner2.get_pf();
                     var78 = pf.left + pf.wid - 1 + 1;
                 }
+                var var85: Float;
                 var85 = var76 - var78;
                 var72 = (var85 < 0.0 ? -var85 : var85);
             }
@@ -136,22 +122,32 @@ class GiantStaff extends tool.Cooldown.Weapon {
         }
         if (super.get_cycle() == 2) {
             var owner3: en.Hero = this.owner;
+            var var28: Bool;
             if (owner3._level != null) {
+                var var21: LevelMap;
                 if (owner3._level == null) {
                     var21 = null;
                 } else {
                     var21 = owner3._level.map;
                 }
                 if (var21 != null) {
+                    var var96: LevelMap;
                     if (owner3._level == null) {
                         var96 = null;
                     } else {
                         var96 = owner3._level.map;
                     }
+                    var cx2: Int;
                     cx2 = owner3.cx;
+                    var var101: Int;
                     var101 = owner3.cy + 1;
+                    var var129: LevelMap;
+                    var var131: Int;
+                    var var132: Int;
                     if (cx2 < 0 || cx2 >= var96.wid || var101 < 0 || var101 >= var96.hei || var96.collisions[cx2 + var101 * var96.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = owner3.yr;
+                        var var22: LevelMap;
                         if (owner3._level == null) {
                             var22 = null;
                         } else {
@@ -195,13 +191,16 @@ class GiantStaff extends tool.Cooldown.Weapon {
                 var28 = false;
             }
             if (var28 && this.owner.sightCheckCase(this.owner.cx + this.owner.dir * 3, this.owner.cy, false, null)) {
+                var owner4: en.Hero;
                 owner4 = this.owner;
+                var owner5: en.Hero;
                 owner5 = this.owner;
                 this.owner._level.fx.groundStones((owner4.cx + owner4.xr) * 24.0 + this.owner.dir * 24 * 5, (owner5.cy + owner5.yr) * 24.0, null, 0.7);
             }
         }
         var anyHit: Bool = false;
         var owner6: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner6._team == null) {
             e = null;
         } else {
@@ -209,6 +208,7 @@ class GiantStaff extends tool.Cooldown.Weapon {
             e = var184.opponentsIterator.reset(var184);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);

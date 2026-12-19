@@ -25,10 +25,6 @@ class BasicDoor extends en.inter.Door {
     }
 
     public override function updateDoorSkin(): Void {
-        var pivot2: SpritePivot;
-        var var58: LibGroup;
-        var var60: LibGroup;
-        var var63: FrameData;
         super.updateDoorSkin();
         this.side.set_visible(this.spr.visible && this.life > 0);
         var face2: HSprite = this.face;
@@ -50,6 +46,7 @@ class BasicDoor extends en.inter.Door {
                 face2.lib.addChild(face2);
             }
             if (face2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = face2.pivot;
                 pivot2.centerFactorX = face2.lib.defaultCenterX;
                 pivot2.centerFactorY = face2.lib.defaultCenterY;
@@ -63,6 +60,7 @@ class BasicDoor extends en.inter.Door {
         if (!face2.destroyed && face2.lib != null && face2.groupName != null) {
             var lib3: SpriteLib = face2.lib;
             var groupName2: String = face2.groupName;
+            var var58: LibGroup;
             if (groupName2 == null) {
                 var58 = lib3.currentGroup;
             } else {
@@ -71,11 +69,13 @@ class BasicDoor extends en.inter.Door {
             face2.group = var58;
             var lib2: SpriteLib = face2.lib;
             var groupName3: String = face2.groupName;
+            var var60: LibGroup;
             if (groupName3 == null) {
                 var60 = lib2.currentGroup;
             } else {
                 var60 = lib2.groups.get(groupName3);
             }
+            var var63: FrameData;
             if (var60 == null) {
                 var63 = null;
             } else {

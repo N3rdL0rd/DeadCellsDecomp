@@ -15,14 +15,6 @@ class EnterRoomBoss extends GameCinematic {
     public var boss: en.mob.Boss;
 
     public function new(hero: en.Hero) {
-        var var82: Int;
-        var var96: Int;
-        var var157: Int;
-        var var51: en.inter.door.BossDoor;
-        var e4: en.inter.door.BossDoor;
-        var var202: Int;
-        var var52: en.inter.ForceField;
-        var e12: en.inter.ForceField;
         super();
         var game: pr.Game = pr.Game.ME;
         this.boss = hero._level.boss;
@@ -46,6 +38,7 @@ class EnterRoomBoss extends GameCinematic {
             }
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
+            var var82: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var82 = Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -54,6 +47,7 @@ class EnterRoomBoss extends GameCinematic {
             var var90: Int = Std.int(var82 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
             nameBossTxt.posChanged = true;
             nameBossTxt.x = var90;
+            var var96: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var96 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -129,11 +123,14 @@ class EnterRoomBoss extends GameCinematic {
                 }
             } else {
                 if (bossDoors.length > 0) {
+                    var var157: Int;
                     var157 = 0;
                     while (var157 < bossDoors.length) {
+                        var var51: en.inter.door.BossDoor;
                         if ((var157 : UInt) >= (bossDoors.length : UInt)) {
                             var51 = null;
                         } else {
+                            var e4: en.inter.door.BossDoor;
                             e4 = bossDoors[var157];
                             var51 = e4;
                         }
@@ -201,11 +198,14 @@ class EnterRoomBoss extends GameCinematic {
 
     
         }, 2000, null);
+                var var202: Int;
                 var202 = 0;
                 while (var202 < forceFields.length) {
+                    var var52: en.inter.ForceField;
                     if ((var202 : UInt) >= (forceFields.length : UInt)) {
                         var52 = null;
                     } else {
+                        var e12: en.inter.ForceField;
                         e12 = forceFields[var202];
                         var52 = e12;
                     }

@@ -18,7 +18,6 @@ class BleedAxeWeapon extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var12: String;
         super.onExecute();
         super.consumeAmmo();
         var range: Float = (cast 11) * 0.66;
@@ -26,6 +25,7 @@ class BleedAxeWeapon extends tool.Cooldown.Weapon {
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item3.kind;
+            var var12: String;
             switch (kind2) {
                 case Weapon(enumParam108):
                     var12 = enumParam108;

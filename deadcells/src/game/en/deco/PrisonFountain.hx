@@ -12,14 +12,6 @@ class PrisonFountain extends en.Deco {
     public var waterSurfaceY: Float;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, dir: Int, xr: Float, yr: Null<Float> = 0.5) {
-        var var14: Room;
-        var var15: LevelMap;
-        var var37: LevelMap;
-        var var17: Int;
-        var var22: Bool;
-        var var23: SpotFlags;
-        var var43: Int;
-        var var20: LevelMap;
         super(lvl, cx, cy);
         this.xr = xr;
         this.yr = cast(yr, Float);
@@ -28,9 +20,11 @@ class PrisonFountain extends en.Deco {
             this.onDirChange(var10);
         }
         this.dir = var10;
+        var var14: Room;
         if (this._level == null) {
             var14 = null;
         } else {
+            var var15: LevelMap;
             if (this._level == null) {
                 var15 = null;
             } else {
@@ -40,17 +34,22 @@ class PrisonFountain extends en.Deco {
         }
         var var35: Int = var14.y + var14.hei;
         for (y in cy...var35) {
+            var var37: LevelMap;
             if (this._level == null) {
                 var37 = null;
             } else {
                 var37 = this._level.map;
             }
+            var var17: Int;
             var17 = cx + y * var37.wid;
+            var var22: Bool;
             if (var17 >= var37.fastSpots.length) {
                 var22 = false;
             } else {
+                var var23: SpotFlags;
                 var23 = var37.fastSpots[var17];
                 if (var23 != null) {
+                    var var43: Int;
                     if (31 < 5) {
                         var43 = var23.high;
                     } else {
@@ -62,6 +61,7 @@ class PrisonFountain extends en.Deco {
                 }
             }
             if (var22) {
+                var var20: LevelMap;
                 if (this._level == null) {
                     var20 = null;
                 } else {
@@ -74,23 +74,19 @@ class PrisonFountain extends en.Deco {
     }
 
     public override function initGfx(): Void {
-        var t: h2d.Tile;
-        var tWidth: Int;
-        var tHeight: Int;
-        var bmp: h2d.Bitmap;
-        var waters2: Array<{ var bmp: h2d.Bitmap; var off: Float; var spd: Float; }>;
-        var var72: { var bmp: h2d.Bitmap; var off: Float; var spd: Float; };
-        var var85: Float;
-        var var88: Float;
         super.initGfx();
+        var bmp: h2d.Bitmap;
         var var2: Array<{ var bmp: h2d.Bitmap; var off: Float; var spd: Float; }> = ([] : Array<{ var bmp: h2d.Bitmap; var off: Float; var spd: Float; }>);
         var2[2] = null;
         this.waters = var2;
         var watersLength: Int = this.waters.length;
         for (i in 0...watersLength) {
+            var t: h2d.Tile;
             t = (cast hxd.Res.get_loader().loadCache("prisonFountainWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
+            var tWidth: Int;
             tWidth = t.width;
             t.dx = -Std.int(0.5 * t.width);
+            var tHeight: Int;
             tHeight = t.height;
             t.dy = -Std.int(0.0 * t.height);
             t.setSize(t.width, Std.int(this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)));
@@ -98,10 +94,14 @@ class PrisonFountain extends en.Deco {
             bmp.set_tileWrap(true);
             bmp.alpha = (i == 0 ? 0.7 : 0.5);
             this._level.scroller.addChildAt(bmp, Const.DP_ROOM_MAIN);
+            var waters2: Array<{ var bmp: h2d.Bitmap; var off: Float; var spd: Float; }>;
             waters2 = cast this.waters;
+            var var72: { var bmp: h2d.Bitmap; var off: Float; var spd: Float; };
             var72 = cast {};
             var72.bmp = bmp;
+            var var85: Float;
             var85 = (this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5) >= 144.0 ? 1.5 : 1.0);
+            var var88: Float;
             if (i == 0) {
                 var88 = 1.5 + Math.random();
             } else {
@@ -168,9 +168,9 @@ class PrisonFountain extends en.Deco {
     }
 
     public override function dispose(): Void {
-        var eBmp: h2d.Bitmap;
         super.dispose();
         for (e in this.waters) {
+            var eBmp: h2d.Bitmap;
             eBmp = e.bmp;
             if (eBmp != null && eBmp.parent != null) {
                 eBmp.parent.removeChild(eBmp);
@@ -179,15 +179,15 @@ class PrisonFountain extends en.Deco {
     }
 
     public override function fixedUpdate(): Void {
-        var var73: Float;
-        var var92: Float;
-        var var22: Bool;
         super.fixedUpdate();
         if (this.cd._hasSetF(1126170624, 0.1 * this.cd.baseFps, false)) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+                var var22: Bool;
                 if ((e.cy + e.yr) * 24.0 - e.hei * 0.5 >= (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 20.0) {
+                    var var73: Float;
                     var73 = e.get_headY() + 5.0;
                     if (this.waterSurfaceY >= var73) {
+                        var var92: Float;
                         var92 = (this.cx + this.xr) * 24.0 - ((e.cx + e.xr) * 24.0 - e.dir * 3);
                         var22 = (var92 < 0.0 ? -var92 : var92) <= 12.0;
                     } else {

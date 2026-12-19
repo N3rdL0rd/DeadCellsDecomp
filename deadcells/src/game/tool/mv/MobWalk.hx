@@ -18,10 +18,10 @@ class MobWalk extends tool.mv.MvWalk {
     }
 
     public override function getWalkSpeed(): Float {
-        var var24: Float;
-        var var26: Int;
         var path2: tool.Path = this.path;
         var var10: Float = path2.data[(path2.offset : Int) % (path2.data.length : Int)].cx - this.mob.cx;
+        var var24: Float;
+        var var26: Int;
         if (this.mob.setDirDelayed((var10 > 0.0 ? 1 : (var10 < 0.0 ? -1 : 0)))) {
             var24 = 0.07 * this.mob.getMoveSpeedMul();
             var26 = (this.reverseWalk ? -1 : 1);

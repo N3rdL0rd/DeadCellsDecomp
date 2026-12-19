@@ -31,12 +31,6 @@ class Exit extends en.Interactive {
     public var cursed: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, destLevel: String, _destName: String, _destColor: Null<Int>) {
-        var var15: LevelMap;
-        var var43: Bool;
-        var pf2: Platform;
-        var var84: Int;
-        var pf: Platform;
-        var var28: Bool;
         this.cursed = false;
         this.explorationIncentive = false;
         super(lvl, x, y);
@@ -46,6 +40,7 @@ class Exit extends en.Interactive {
         this.destName = _destName;
         this.destColor = _destColor;
         this.activationPriority = 1.0;
+        var var15: LevelMap;
         if (this._level == null) {
             var15 = null;
         } else {
@@ -53,6 +48,7 @@ class Exit extends en.Interactive {
         }
         var var17: Null<Int> = 3;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var15.infos.flagsProps;
+        var var43: Bool;
         if (null != null) {
             var43 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {
@@ -71,9 +67,13 @@ class Exit extends en.Interactive {
             }
         }
         if (var43 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && var15.infos.group != 3 && var15.infos.group != 1) {
+            var var28: Bool;
             if (super.get_pf() != null) {
+                var pf2: Platform;
                 pf2 = super.get_pf();
+                var var84: Int;
                 var84 = pf2.left + pf2.wid - 1 - this.cx;
+                var pf: Platform;
                 pf = super.get_pf();
                 var28 = var84 > this.cx - pf.left;
             } else {
@@ -208,19 +208,15 @@ class Exit extends en.Interactive {
     }
 
     public function getDestName(): String {
-        var var3: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
-        var var35: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
-        var var21: Bool;
-        var var29: Bool;
-        var var91: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
-        var var98: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
         if (this.destLevel == null) {
             return null;
         }
+        var var3: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
         if (this.destLevel == null) {
             var3 = null;
         } else {
             var get2: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = Data.level.byId.get(this.destLevel);
+            var var35: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
             if ((get2 : Data.Level).transitionTo != null) {
                 var35 = (get2 : Data.Level).transitionTo;
             } else {
@@ -233,6 +229,7 @@ class Exit extends en.Interactive {
         }
         var var16: Null<Int> = 0;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
+        var var21: Bool;
         if (null != null) {
             var21 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {
@@ -250,6 +247,7 @@ class Exit extends en.Interactive {
                 }
             }
         }
+        var var29: Bool;
         if (var21) {
             var var24: Array<Room> = ([] : Array<Room>);
             for (var28 in this._level.map.rooms) {
@@ -265,10 +263,12 @@ class Exit extends en.Interactive {
             return GetText.inlineL113(Lang.t, "Next level", null);
         }
         var langT: GetText = Lang.t;
+        var var91: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
         if (this.destLevel == null) {
             var91 = null;
         } else {
             var get3: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = Data.level.byId.get(this.destLevel);
+            var var98: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
             if ((get3 : Data.Level).transitionTo != null) {
                 var98 = (get3 : Data.Level).transitionTo;
             } else {
@@ -289,40 +289,39 @@ class Exit extends en.Interactive {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var var5: LevelMap;
-        var var30: LevelMap;
-        var byCx: Int;
-        var var32: Int;
-        var byYr: Float;
-        var var10: LevelMap;
-        var groundYr: Float;
         var var20: Bool;
-        var var56: LevelMap;
-        var var58: Int;
-        var var59: Int;
-        var var89: Bool;
         if (super.canBeActivated(by) && this.destLevel != null) {
             if (by._level != null) {
+                var var5: LevelMap;
                 if (by._level == null) {
                     var5 = null;
                 } else {
                     var5 = by._level.map;
                 }
                 if (var5 != null) {
+                    var var30: LevelMap;
                     if (by._level == null) {
                         var30 = null;
                     } else {
                         var30 = by._level.map;
                     }
+                    var byCx: Int;
                     byCx = by.cx;
+                    var var32: Int;
                     var32 = by.cy + 1;
+                    var var56: LevelMap;
+                    var var58: Int;
+                    var var59: Int;
                     if (byCx < 0 || byCx >= var30.wid || var32 < 0 || var32 >= var30.hei || var30.collisions[byCx + var32 * var30.wid] & 1 != 0) {
+                        var byYr: Float;
                         byYr = by.yr;
+                        var var10: LevelMap;
                         if (by._level == null) {
                             var10 = null;
                         } else {
                             var10 = by._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var10.getGroundYr(by.cx, by.cy, by.xr, by.yr);
                         if (byYr >= groundYr && by.dy == 0.0) {
                             var20 = true;
@@ -363,6 +362,7 @@ class Exit extends en.Interactive {
         } else {
             var20 = false;
         }
+        var var89: Bool;
         if (var20 && (!this._level.game.isTraining() || this._level.map.id == "TrainingDojo")) {
             var89 = this._level.game.isBossRush() && this._level.map.id != "BossRushHUB" && this._level.game.bossRush.hasBossRemaining(null);
         } else {
@@ -401,41 +401,15 @@ class Exit extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var count: Float;
-        var typeof2: Type.ValueType;
-        var var36: String;
-        var var26: Array<Float>;
-        var var93: Float;
-        var var30: Float;
-        var var103: Float;
-        var var115: Float;
-        var var128: Float;
-        var var146: Float;
-        var var162: Float;
-        var var170: Float;
-        var var206: Int;
-        var var207: Int;
-        var var247: Bool;
-        var get2: String;
-        var get3: String;
-        var var255: pr.Game;
-        var var263: Bool;
-        var dataGameTimePerLevel: Array<{ var id: String; var t: Float; }>;
-        var lastMainLevel: { var id: String; var t: Float; };
-        var lastMainLevelInfo: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
-        var var291: Float;
-        var var75: User;
-        var userStatsIncentivizedBiomesStats: haxe.Constraints.IMap<Dynamic, Dynamic>;
-        var lLevel: String;
-        var var312: User;
-        var var321: Float;
         super.onActivate(by, lp);
         if (by.inventory.hasItem("ASP_Damned")) {
+            var count: Float;
             var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; } = Data.item.byId.get("ASP_Damned");
             var propsCount: Null<Int> = inf.props.count;
             if (propsCount == null) {
                 count = 0.0;
             } else {
+                var typeof2: Type.ValueType;
                 typeof2 = Type.typeof(propsCount);
                 switch (typeof2) {
                     case TInt, TFloat:
@@ -447,6 +421,7 @@ class Exit extends en.Interactive {
                             if (var23 != String) {
                                 count = 0.0;
                             } else {
+                                var var36: String;
                                 if (propsCount == null) {
                                     var36 = null;
                                 } else {
@@ -455,18 +430,24 @@ class Exit extends en.Interactive {
                                 count = cast(Std.parseInt("0x" + var36.substr(1, 999)), Int);
                             }
                         } else {
+                            var var26: Array<Float>;
                             var26 = cast cast propsCount;
                             if (var26.length == 1) {
                                 if (!false && !Cdb.NO_RANDOM) {
+                                    var var93: Float;
                                     var93 = var26[0];
+                                    var var30: Float;
                                     if (null == null) {
                                         var30 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
+                                        var var103: Float;
                                         var103 = (null.seed * 16807.0) % 2147483647.0;
                                         null.seed = var103;
                                         var30 = 0.9 + ((Std.int(var103) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
+                                    var var115: Float;
                                     var115 = var93 * var30;
+                                    var var128: Float;
                                     if (Type.typeof(var26[0]) == Type.ValueType.TInt) {
                                         var128 = Std.int((var115 > 0.0 ? var115 + 0.5 : (var115 < 0.0 ? var115 - 0.5 : 0.0)));
                                     } else {
@@ -481,10 +462,13 @@ class Exit extends en.Interactive {
                                     count = (var26[0] + var26[1]) * 0.5;
                                 } else {
                                     if (null == null) {
+                                        var var146: Float;
                                         var146 = var26[0];
                                         count = var146 + Math.random() * (var26[1] - var146);
                                     } else {
+                                        var var162: Float;
                                         var162 = var26[0];
+                                        var var170: Float;
                                         var170 = (null.seed * 16807.0) % 2147483647.0;
                                         null.seed = var170;
                                         count = var162 + ((Std.int(var170) & 1073741823) : Int) % 10007 / 10007.0 * (var26[1] - var162);
@@ -499,12 +483,15 @@ class Exit extends en.Interactive {
             this._level.game.cursedChestsSpawnMul = Std.int(count);
         }
         var dlcId: String = (cast Data.level.byId.get(this.destLevel) : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }).dlc;
+        var var263: Bool;
         if (dlcId != null) {
             var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlcId);
             tool.DLC.installMaskCacheDirty = true;
             var var205: Bool = tool.DLC.installMaskCacheDirty;
             if (var205) {
+                var var206: Int;
                 var206 = 0;
+                var var207: Int;
                 var207 = 1;
                 for (var49 in Type.allEnums(tool.DLCId)) {
                     if (Api.isDlcInstalled(tool.DLC.getSteamId(var49))) {
@@ -528,11 +515,15 @@ class Exit extends en.Interactive {
                 case Purple:
                     var205 = tool.DLC.installMask & 16 != 0;
             }
+            var var247: Bool;
             if (var205) {
                 var247 = true;
             } else {
+                var get2: String;
                 get2 = Lang.t.get("Nécessite le DLC ::dlcName::", { _dlcName: tool.DLC.getDLCName(enumFromCdbId) });
+                var get3: String;
                 get3 = Lang.t.get("Aller sur la boutique || PC terminology for Shop", null);
+                var var255: pr.Game;
                 var255 = pr.Game.ME;
                 if (var255 != null && tool.DLC.canShowStore()) {
                     var255.modalPause();
@@ -558,28 +549,37 @@ class Exit extends en.Interactive {
         } else {
             if (this.destLevel != null) {
                 if (this._level.map.infos.group == 1 && this._level.map.infos.nextLevels != null) {
+                    var dataGameTimePerLevel: Array<{ var id: String; var t: Float; }>;
                     dataGameTimePerLevel = cast this._level.game.data.gameTimePerLevel;
+                    var lastMainLevel: { var id: String; var t: Float; };
                     lastMainLevel = dataGameTimePerLevel[dataGameTimePerLevel.length - 1];
                     if (lastMainLevel != null) {
+                        var lastMainLevelInfo: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
                         lastMainLevelInfo = Data.level.byId.get(lastMainLevel.id);
+                        var var291: Float;
                         var291 = 0.1 / lastMainLevelInfo.nextLevels.length;
                         for (levelTransition in lastMainLevelInfo.nextLevels) {
                             if ((levelTransition : Data.Level_nextLevels).level.nextLevels == null) {
                                 continue;
                             }
                             for (l in (levelTransition : Data.Level_nextLevels).level.nextLevels) {
+                                var var75: User;
                                 if (this._level == null) {
                                     var75 = null;
                                 } else {
                                     var75 = this._level.game.user;
                                 }
+                                var userStatsIncentivizedBiomesStats: haxe.Constraints.IMap<Dynamic, Dynamic>;
                                 userStatsIncentivizedBiomesStats = var75.userStats.incentivizedBiomesStats;
+                                var lLevel: String;
                                 lLevel = l.level;
+                                var var312: User;
                                 if (this._level == null) {
                                     var312 = null;
                                 } else {
                                     var312 = this._level.game.user;
                                 }
+                                var var321: Float;
                                 var321 = cast(var312.userStats.incentivizedBiomesStats.get(l.level), Float) + (l.level == this.destLevel ? var291 : -var291);
                                 userStatsIncentivizedBiomesStats.set(lLevel, (var321 < 0.0 ? 0.0 : (var321 > 1.0 ? 1.0 : var321)));
                             }
@@ -601,8 +601,6 @@ class Exit extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var twitchIcon3: HSprite;
-        var var47: Float;
         super.postUpdate();
         if (this.twitchIcon != null) {
             var twitchIcon2: HSprite = this.twitchIcon;
@@ -614,7 +612,9 @@ class Exit extends en.Interactive {
             twitchIcon2.y = headY;
             var s: Float = 2.0;
             if (!this.cd._hasSetF(895483904, 0.5 * this.cd.baseFps, false)) {
+                var twitchIcon3: HSprite;
                 twitchIcon3 = this.twitchIcon;
+                var var47: Float;
                 var47 = s + 0.8;
                 twitchIcon3.posChanged = true;
                 twitchIcon3.scaleX = var47;
@@ -641,40 +641,14 @@ class Exit extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var9: Null<Int>;
-        var var11: Null<Float>;
-        var var12: Null<Float>;
-        var hSprite: HSprite;
-        var pivot2: SpritePivot;
-        var twitchIcon2: HSprite;
-        var twitchIcon3: HSprite;
-        var pivot3: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var33: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var116: LibGroup;
-        var var38: FrameData;
-        var twitchIcon4: HSprite;
-        var pivot4: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName4: String;
-        var var180: LibGroup;
-        var lib5: SpriteLib;
-        var groupName5: String;
-        var var185: LibGroup;
-        var var188: FrameData;
-        var var57: Bool;
-        var var247: Float;
-        var var248: Float;
-        var var255: Float;
-        var var268: Float;
         super.fixedUpdate();
         if (this._level.game.data._twitchMode && this.destLevel != null) {
             if (this.twitchIcon == null && tool.vote.NextLevel.isRunning()) {
+                var var9: Null<Int>;
                 var9 = 0;
+                var var11: Null<Float>;
                 var11 = 0.5;
+                var var12: Null<Float>;
                 var12 = 0.5;
                 if (var12 == null) {
                     var12 = 0.0;
@@ -685,10 +659,12 @@ class Exit extends en.Interactive {
                 if (var9 == null) {
                     var9 = 0;
                 }
+                var hSprite: HSprite;
                 hSprite = new HSprite(Assets.gameElements, "ok", var9, null);
                 if (null != null) {
                     null.addChild(hSprite);
                 }
+                var pivot2: SpritePivot;
                 pivot2 = hSprite.pivot;
                 pivot2.centerFactorX = cast(var11, Float);
                 pivot2.centerFactorY = cast(var12, Float);
@@ -701,6 +677,7 @@ class Exit extends en.Interactive {
                 this._level.scroller.addChildAt(this.twitchIcon, Const.DP_CTX_UI);
             }
             if (this.twitchIcon != null && !tool.vote.NextLevel.isRunning()) {
+                var twitchIcon2: HSprite;
                 twitchIcon2 = this.twitchIcon;
                 if (twitchIcon2 != null && twitchIcon2.parent != null) {
                     twitchIcon2.parent.removeChild(twitchIcon2);
@@ -709,6 +686,7 @@ class Exit extends en.Interactive {
             }
             if (this.twitchIcon != null) {
                 if (tool.vote.NextLevel.isBestLevelId(this.destLevel)) {
+                    var twitchIcon3: HSprite;
                     twitchIcon3 = this.twitchIcon;
                     if (null != null) {
                         if (null.pages == null || null.pages.length == 0) {
@@ -722,6 +700,7 @@ class Exit extends en.Interactive {
                             twitchIcon3.lib.addChild(twitchIcon3);
                         }
                         if (twitchIcon3.pivot.isUndefined) {
+                            var pivot3: SpritePivot;
                             pivot3 = twitchIcon3.pivot;
                             pivot3.centerFactorX = twitchIcon3.lib.defaultCenterX;
                             pivot3.centerFactorY = twitchIcon3.lib.defaultCenterY;
@@ -733,21 +712,28 @@ class Exit extends en.Interactive {
                         twitchIcon3.groupName = "ok";
                     }
                     if (!twitchIcon3.destroyed && twitchIcon3.lib != null && twitchIcon3.groupName != null) {
+                        var lib3: SpriteLib;
                         lib3 = twitchIcon3.lib;
+                        var groupName2: String;
                         groupName2 = twitchIcon3.groupName;
+                        var var33: LibGroup;
                         if (groupName2 == null) {
                             var33 = lib3.currentGroup;
                         } else {
                             var33 = lib3.groups.get(groupName2);
                         }
                         twitchIcon3.group = var33;
+                        var lib2: SpriteLib;
                         lib2 = twitchIcon3.lib;
+                        var groupName3: String;
                         groupName3 = twitchIcon3.groupName;
+                        var var116: LibGroup;
                         if (groupName3 == null) {
                             var116 = lib2.currentGroup;
                         } else {
                             var116 = lib2.groups.get(groupName3);
                         }
+                        var var38: FrameData;
                         if (var116 == null) {
                             var38 = null;
                         } else {
@@ -771,6 +757,7 @@ class Exit extends en.Interactive {
                         twitchIcon3.setEmptyTexture();
                     }
                 } else {
+                    var twitchIcon4: HSprite;
                     twitchIcon4 = this.twitchIcon;
                     if (null != null) {
                         if (null.pages == null || null.pages.length == 0) {
@@ -784,6 +771,7 @@ class Exit extends en.Interactive {
                             twitchIcon4.lib.addChild(twitchIcon4);
                         }
                         if (twitchIcon4.pivot.isUndefined) {
+                            var pivot4: SpritePivot;
                             pivot4 = twitchIcon4.pivot;
                             pivot4.centerFactorX = twitchIcon4.lib.defaultCenterX;
                             pivot4.centerFactorY = twitchIcon4.lib.defaultCenterY;
@@ -795,21 +783,28 @@ class Exit extends en.Interactive {
                         twitchIcon4.groupName = "affectNoPower";
                     }
                     if (!twitchIcon4.destroyed && twitchIcon4.lib != null && twitchIcon4.groupName != null) {
+                        var lib4: SpriteLib;
                         lib4 = twitchIcon4.lib;
+                        var groupName4: String;
                         groupName4 = twitchIcon4.groupName;
+                        var var180: LibGroup;
                         if (groupName4 == null) {
                             var180 = lib4.currentGroup;
                         } else {
                             var180 = lib4.groups.get(groupName4);
                         }
                         twitchIcon4.group = var180;
+                        var lib5: SpriteLib;
                         lib5 = twitchIcon4.lib;
+                        var groupName5: String;
                         groupName5 = twitchIcon4.groupName;
+                        var var185: LibGroup;
                         if (groupName5 == null) {
                             var185 = lib5.currentGroup;
                         } else {
                             var185 = lib5.groups.get(groupName5);
                         }
+                        var var188: FrameData;
                         if (var185 == null) {
                             var188 = null;
                         } else {
@@ -835,17 +830,22 @@ class Exit extends en.Interactive {
                 }
             }
         }
+        var var57: Bool;
         if (!this.locked && (!this._level.game.isTraining() || this._level.map.id == "TrainingDojo") && (!this._level.game.isBossRush() || this._level.map.id == "BossRushHUB" || !this._level.game.bossRush.hasBossRemaining(null))) {
             var57 = false;
         } else {
             var gameHero: en.Hero = this._level.game.hero;
+            var var247: Float;
             if (gameHero == null) {
                 var247 = 99999.0;
             } else {
+                var var248: Float;
                 if (gameHero == null) {
                     var248 = 99999.0;
                 } else {
+                    var var255: Float;
                     var255 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var var268: Float;
                     var268 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
                     var248 = var255 * var255 + var268 * var268;
                 }
@@ -873,20 +873,6 @@ class Exit extends en.Interactive {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var destLevel2: String = this.destLevel;
         if (destLevel2 == null) {
@@ -902,23 +888,30 @@ class Exit extends en.Interactive {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(destLevel2, null);
             var var19: Int = ofString2.length + 1;
             if (var19 >= 0 && var19 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var19;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -942,23 +935,30 @@ class Exit extends en.Interactive {
             var ofString3: haxe.io.Bytes = haxe.io.Bytes.ofString(destName2, null);
             var var67: Int = ofString3.length + 1;
             if (var67 >= 0 && var67 < 128) {
+                var out7: haxe.io.BytesBuffer;
                 out7 = __ctx.out;
                 if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                     (@:privateAccess out7.__expand(0));
                 }
+                var b6: hl.Bytes;
                 b6 = (@:privateAccess out7.b);
+                var pos6: Int;
                 pos6 = (@:privateAccess out7.pos);
                 @:privateAccess out7.pos = pos6 + 1;
                 b6[pos6] = var67;
             } else {
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                     (@:privateAccess out8.__expand(0));
                 }
+                var b7: hl.Bytes;
                 b7 = (@:privateAccess out8.b);
+                var pos7: Int;
                 pos7 = (@:privateAccess out8.pos);
                 @:privateAccess out8.pos = pos7 + 1;
                 b7[pos7] = 128;
+                var out9: haxe.io.BytesBuffer;
                 out9 = __ctx.out;
                 if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                     (@:privateAccess out9.__expand(0));
@@ -998,14 +998,13 @@ class Exit extends en.Interactive {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var v0: String;
-        var var8: String;
         super.unserialize(__ctx);
         var var12: Int = __ctx.input.get(__ctx.inPos++);
         if (var12 == 128) {
             var12 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var v0: String;
         if (var12 == 0) {
             v0 = null;
         } else {
@@ -1018,6 +1017,7 @@ class Exit extends en.Interactive {
             var29 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var8: String;
         if (var29 == 0) {
             var8 = null;
         } else {

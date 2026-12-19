@@ -136,8 +136,6 @@ class BossSelector extends GridSelector {
     }
 
     public function _pickBoss(i: Int, state: Null<Int>): Void {
-        var var30: Int;
-        var var41: Int;
         var bossId: String = (this.bossEntry.get(i) : Data.BossRush_bosses).boss.id;
         var filteredPickedBoss: Array<{ var idx: Int; var kind: String; var state: Int; }> = ([] : Array<{ var idx: Int; var kind: String; var state: Int; }>);
         for (var17 in this.pickedBoss) {
@@ -147,6 +145,7 @@ class BossSelector extends GridSelector {
         }
         if (filteredPickedBoss.length > 0) {
             var entry: { var idx: Int; var kind: String; var state: Int; } = filteredPickedBoss[0];
+            var var30: Int;
             if (state != null) {
                 var30 = cast(state, Int);
             } else {
@@ -164,6 +163,7 @@ class BossSelector extends GridSelector {
             var pickedBoss2: Array<{ var idx: Int; var kind: String; var state: Int; }> = cast this.pickedBoss;
             var var40: { var idx: Int; var kind: String; var state: Int; } = cast {};
             var40.kind = bossId;
+            var var41: Int;
             if (state != null) {
                 var41 = cast(state, Int);
             } else {
@@ -318,9 +318,9 @@ class BossSelector extends GridSelector {
     }
 
     public function getSectionIndex(index: Int): Int {
-        var section: { var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; };
         var sectionsLength: Int = this.sections.length;
         for (i in 0...sectionsLength) {
+            var section: { var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; };
             section = this.sections[i];
             if (index >= section.firstIndex) {
                 if (i + 1 >= this.sections.length) {
@@ -535,16 +535,6 @@ class BossSelector extends GridSelector {
     }
 
     public function updateBackground(bgSpr: HSprite, bgFrontSpr: HSprite, state: Int, hasCursor: Bool): Void {
-        var var21: h2d.col.IPoint;
-        var var111: h2d.col.IPoint;
-        var bgSprPivot: SpritePivot;
-        var var191: LibGroup;
-        var var193: LibGroup;
-        var var196: FrameData;
-        var bgFrontSprPivot: SpritePivot;
-        var var259: LibGroup;
-        var var264: LibGroup;
-        var var267: FrameData;
         var bgGroup: String = "iconBRCustomBack";
         var bgFrontGroup: String = "iconBRCustomFrame";
         if (state > 0) {
@@ -557,6 +547,7 @@ class BossSelector extends GridSelector {
             bgGroup = bgGroup + "Highlight";
         }
         var entryWid: Int = this.get_entryWid();
+        var var21: h2d.col.IPoint;
         if (!bgFrontSpr.destroyed && bgFrontSpr.lib != null && bgFrontSpr.groupName != null && bgFrontSpr.frameData != null) {
             var bgFrontSprFrameData: FrameData = bgFrontSpr.frameData;
             bgFrontSpr.rawTile.setPosition(bgFrontSprFrameData.x, bgFrontSprFrameData.y);
@@ -596,6 +587,7 @@ class BossSelector extends GridSelector {
         var var9: Int = bgFrontSpr.rawTile.width;
         bgSpr.scaleX = bgFrontSpr.scaleX = entryWid / var9;
         var entryHei: Int = this.get_entryHei();
+        var var111: h2d.col.IPoint;
         if (!bgFrontSpr.destroyed && bgFrontSpr.lib != null && bgFrontSpr.groupName != null && bgFrontSpr.frameData != null) {
             var bgFrontSprFrameData2: FrameData = bgFrontSpr.frameData;
             bgFrontSpr.rawTile.setPosition(bgFrontSprFrameData2.x, bgFrontSprFrameData2.y);
@@ -652,6 +644,7 @@ class BossSelector extends GridSelector {
                 bgSpr.lib.addChild(bgSpr);
             }
             if (bgSpr.pivot.isUndefined) {
+                var bgSprPivot: SpritePivot;
                 bgSprPivot = bgSpr.pivot;
                 bgSprPivot.centerFactorX = bgSpr.lib.defaultCenterX;
                 bgSprPivot.centerFactorY = bgSpr.lib.defaultCenterY;
@@ -665,6 +658,7 @@ class BossSelector extends GridSelector {
         if (!bgSpr.destroyed && bgSpr.lib != null && bgSpr.groupName != null) {
             var bgSprLib2: SpriteLib = bgSpr.lib;
             var bgSprGroupName: String = bgSpr.groupName;
+            var var191: LibGroup;
             if (bgSprGroupName == null) {
                 var191 = bgSprLib2.currentGroup;
             } else {
@@ -673,11 +667,13 @@ class BossSelector extends GridSelector {
             bgSpr.group = var191;
             var bgSprLib: SpriteLib = bgSpr.lib;
             var bgSprGroupName2: String = bgSpr.groupName;
+            var var193: LibGroup;
             if (bgSprGroupName2 == null) {
                 var193 = bgSprLib.currentGroup;
             } else {
                 var193 = bgSprLib.groups.get(bgSprGroupName2);
             }
+            var var196: FrameData;
             if (var193 == null) {
                 var196 = null;
             } else {
@@ -718,6 +714,7 @@ class BossSelector extends GridSelector {
                 bgFrontSpr.lib.addChild(bgFrontSpr);
             }
             if (bgFrontSpr.pivot.isUndefined) {
+                var bgFrontSprPivot: SpritePivot;
                 bgFrontSprPivot = bgFrontSpr.pivot;
                 bgFrontSprPivot.centerFactorX = bgFrontSpr.lib.defaultCenterX;
                 bgFrontSprPivot.centerFactorY = bgFrontSpr.lib.defaultCenterY;
@@ -731,6 +728,7 @@ class BossSelector extends GridSelector {
         if (!bgFrontSpr.destroyed && bgFrontSpr.lib != null && bgFrontSpr.groupName != null) {
             var bgFrontSprLib: SpriteLib = bgFrontSpr.lib;
             var bgFrontSprGroupName: String = bgFrontSpr.groupName;
+            var var259: LibGroup;
             if (bgFrontSprGroupName == null) {
                 var259 = bgFrontSprLib.currentGroup;
             } else {
@@ -739,11 +737,13 @@ class BossSelector extends GridSelector {
             bgFrontSpr.group = var259;
             var bgFrontSprLib2: SpriteLib = bgFrontSpr.lib;
             var bgFrontSprGroupName2: String = bgFrontSpr.groupName;
+            var var264: LibGroup;
             if (bgFrontSprGroupName2 == null) {
                 var264 = bgFrontSprLib2.currentGroup;
             } else {
                 var264 = bgFrontSprLib2.groups.get(bgFrontSprGroupName2);
             }
+            var var267: FrameData;
             if (var264 == null) {
                 var267 = null;
             } else {
@@ -783,20 +783,16 @@ class BossSelector extends GridSelector {
     }
 
     public override function isEntryLocked(i: Int): Bool {
-        var var10: Bool;
-        var var4: Int;
-        var var12: Int;
-        var enumFromCdbId2: tool.DLCId;
-        var var69: Bool;
-        var var70: Int;
-        var var71: Int;
         var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; } = this.bossEntry.get(i);
         var dlc2: String = (bossData : Data.BossRush_bosses).boss.dlc;
+        var var10: Bool;
         if (dlc2 != null) {
             var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc2);
             var10 = tool.DLC.installMaskCacheDirty;
             if (var10) {
+                var var4: Int;
                 var4 = 0;
+                var var12: Int;
                 var12 = 1;
                 for (var19 in Type.allEnums(tool.DLCId)) {
                     if (Api.isDlcInstalled(tool.DLC.getSteamId(var19))) {
@@ -823,13 +819,17 @@ class BossSelector extends GridSelector {
         } else {
             var10 = true;
         }
+        var var69: Bool;
         if (var10) {
             var dlc3: String = (bossData : Data.BossRush_bosses).level.dlc;
             if (dlc3 != null) {
+                var enumFromCdbId2: tool.DLCId;
                 enumFromCdbId2 = tool.DLC.getEnumFromCdbId(dlc3);
                 var69 = tool.DLC.installMaskCacheDirty;
                 if (var69) {
+                    var var70: Int;
                     var70 = 0;
+                    var var71: Int;
                     var71 = 1;
                     for (var78 in Type.allEnums(tool.DLCId)) {
                         if (Api.isDlcInstalled(tool.DLC.getSteamId(var78))) {
@@ -866,9 +866,8 @@ class BossSelector extends GridSelector {
     }
 
     public override function onResize(): Void {
-        var var22: Int;
-        var pixelScale: Float;
         super.onResize();
+        var var22: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var22 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -879,6 +878,7 @@ class BossSelector extends GridSelector {
         for (s in this.separators) {
             s.posChanged = true;
             s.scaleX = totalWidth;
+            var pixelScale: Float;
             pixelScale = this.get_pixelScale();
             s.posChanged = true;
             s.scaleY = pixelScale;
@@ -1042,14 +1042,14 @@ class BossSelector extends GridSelector {
     }
 
     public function confirm(): Void {
-        var sectionIndex: Int;
-        var entryState: Int;
-        var get2: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; };
         var choosedBosses: Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; var tier: Int; }> = ([] : Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; var tier: Int; }>);
         for (entry in this.pickedBoss) {
             if (entry.state > 0) {
+                var sectionIndex: Int;
                 sectionIndex = this.getSectionIndex(entry.idx);
+                var entryState: Int;
                 entryState = entry.state;
+                var get2: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; };
                 get2 = this.bossEntry.get(entry.idx);
                 choosedBosses.push({ tier: sectionIndex, state: entryState, bossData: get2 });
             }

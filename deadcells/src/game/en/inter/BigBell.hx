@@ -73,8 +73,6 @@ class BigBell extends en.Interactive {
     }
 
     public function ring(fromHit: Bool, volume: Null<Float> = 1.0): Void {
-        var eBellId: Int;
-        var var90: Int;
         var bellId2: Int = this.bellId;
         var snd: hxd.res.Sound = switch (bellId2) {
             case 0: (cast hxd.Res.get_loader().loadCache("sfx/inter/clock_bell8.wav", hxd.res.Sound) : hxd.res.Sound);
@@ -92,7 +90,9 @@ class BigBell extends en.Interactive {
             for (e_it in bells) {
                 e = e_it;
                 if (!e.bellActive) {
+                    var eBellId: Int;
                     eBellId = e.bellId;
+                    var var90: Int;
                     if (nextBellId < eBellId) {
                         var90 = nextBellId;
                     } else {
@@ -119,15 +119,6 @@ class BigBell extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var92: LibGroup;
-        var pivot3: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName3: String;
-        var var121: LibGroup;
-        var lib3: SpriteLib;
-        var groupName4: String;
-        var var125: LibGroup;
-        var var128: FrameData;
         super.initGfx();
         var var3: Null<Int> = 0;
         var var5: Null<Float> = 0.5;
@@ -166,6 +157,7 @@ class BigBell extends en.Interactive {
             if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName2;
             }
+            var var92: LibGroup;
             if (groupName2 == null) {
                 var92 = lib2.currentGroup;
             } else {
@@ -189,6 +181,7 @@ class BigBell extends en.Interactive {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
+                    var pivot3: SpritePivot;
                     pivot3 = spr2.pivot;
                     pivot3.centerFactorX = spr2.lib.defaultCenterX;
                     pivot3.centerFactorY = spr2.lib.defaultCenterY;
@@ -200,21 +193,28 @@ class BigBell extends en.Interactive {
                 spr2.groupName = groupName2;
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                var lib4: SpriteLib;
                 lib4 = spr2.lib;
+                var groupName3: String;
                 groupName3 = spr2.groupName;
+                var var121: LibGroup;
                 if (groupName3 == null) {
                     var121 = lib4.currentGroup;
                 } else {
                     var121 = lib4.groups.get(groupName3);
                 }
                 spr2.group = var121;
+                var lib3: SpriteLib;
                 lib3 = spr2.lib;
+                var groupName4: String;
                 groupName4 = spr2.groupName;
+                var var125: LibGroup;
                 if (groupName4 == null) {
                     var125 = lib3.currentGroup;
                 } else {
                     var125 = lib3.groups.get(groupName4);
                 }
+                var var128: FrameData;
                 if (var125 == null) {
                     var128 = null;
                 } else {
@@ -270,12 +270,6 @@ class BigBell extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var121: Float;
-        var bdr2: Float;
-        var var128: Float;
-        var var170: Float;
-        var bdr3: Float;
-        var var178: Float;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -328,9 +322,12 @@ class BigBell extends en.Interactive {
             this.bAng = this.spr.rotation + en.inter.BigBell.MAX_BALL_ANG;
             if (this.lastHitSide != 1) {
                 this.lastHitSide = 1;
+                var var121: Float;
                 var121 = Math.abs(this.dr - this.bdr) * 20.0;
                 this.ring(false, (var121 < 0.1 ? 0.1 : (var121 > 1.0 ? 1.0 : var121)));
+                var bdr2: Float;
                 bdr2 = this.bdr;
+                var var128: Float;
                 var128 = (bdr2 < 0.0 ? -bdr2 : bdr2) * 0.7;
                 this.bdr = -(var128 < 0.005 ? 0.005 : var128);
             }
@@ -361,9 +358,12 @@ class BigBell extends en.Interactive {
                 this.bAng = this.spr.rotation - en.inter.BigBell.MAX_BALL_ANG;
                 if (this.lastHitSide != -1) {
                     this.lastHitSide = -1;
+                    var var170: Float;
                     var170 = Math.abs(this.dr - this.bdr) * 20.0;
                     this.ring(false, (var170 < 0.1 ? 0.1 : (var170 > 1.0 ? 1.0 : var170)));
+                    var bdr3: Float;
                     bdr3 = this.bdr;
+                    var var178: Float;
                     var178 = (bdr3 < 0.0 ? -bdr3 : bdr3) * 0.7;
                     this.bdr = (var178 < 0.005 ? 0.005 : var178);
                 }

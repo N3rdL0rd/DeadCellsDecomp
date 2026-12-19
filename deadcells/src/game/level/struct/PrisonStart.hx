@@ -18,24 +18,21 @@ class PrisonStart extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var var54: Null<Int>;
-        var userStory: tool.StoryManager;
-        var var63: Null<Int>;
-        var var67: Bool;
-        var var373: Null<Int>;
-        var var377: Bool;
-        var var424: Null<Int>;
         if (cast(this.user.story.getNpcProgress(NpcId.Knight), Int) <= 1 && !this.ldTool) {
             super.createNode(null, "PrisonTube1", null, "start");
         } else {
             var userStory2: tool.StoryManager = this.user.story;
+            var var54: Null<Int>;
             if (userStory2.counters.exists("kingKilled")) {
                 var54 = userStory2.counters.get("kingKilled");
             } else {
                 var54 = 0;
             }
+            var var67: Bool;
             if (var54 != 1) {
+                var userStory: tool.StoryManager;
                 userStory = this.user.story;
+                var var63: Null<Int>;
                 if (userStory.counters.exists("kickedBackByBerserk")) {
                     var63 = userStory.counters.get("kickedBackByBerserk");
                 } else {
@@ -133,8 +130,10 @@ class PrisonStart extends level.LevelStruct {
         var rng6: Rand = this.rng;
         var var357: Float = (rng6.seed * 16807.0) % 2147483647.0;
         rng6.seed = var357;
+        var var377: Bool;
         if (((Std.int(var357) & 1073741823) : Int) % 10007 / 10007.0 < 0.35) {
             var userStory3: tool.StoryManager = this.user.story;
+            var var373: Null<Int>;
             if (userStory3.counters.exists("newGame")) {
                 var373 = userStory3.counters.get("newGame");
             } else {
@@ -153,6 +152,7 @@ class PrisonStart extends level.LevelStruct {
         }
         super.createNode(null, "GardenerCorridor", null, null).addBefore(null, "eGreenhouse");
         var userStory4: tool.StoryManager = this.user.story;
+        var var424: Null<Int>;
         if (userStory4.counters.exists("greenhouseReached")) {
             var424 = userStory4.counters.get("greenhouseReached");
         } else {
@@ -166,7 +166,6 @@ class PrisonStart extends level.LevelStruct {
     }
 
     public function buildPrisonHUBZDoor(): Void {
-        var var63: Null<Int>;
         var createNodePrisonHUB: ((String, String, Null<Int>, String) -> RoomNode) = function(type: String, templateId: String, group: Null<Int>, id: String): RoomNode {
         var node: RoomNode = this.createNode(type, templateId, group, id);
         node.addGenData({ forcePauseTimer: true });
@@ -181,6 +180,7 @@ class PrisonStart extends level.LevelStruct {
         skinningDoor.addGenData({ zDoorType: ZDoorType.Conditional }).addZChild(d, null);
         var trainingDoor: RoomNode = createNodePrisonHUB(null, "PZTraining", null, null).addAfter(skinningDoor, null);
         var userStory: tool.StoryManager = this.user.story;
+        var var63: Null<Int>;
         if (userStory.counters.exists("BRUnlockPopUp")) {
             var63 = userStory.counters.get("BRUnlockPopUp");
         } else {
@@ -225,8 +225,8 @@ class PrisonStart extends level.LevelStruct {
     }
 
     public override function buildTriggeredDoors(cRooms: Array<RoomNode>): Void {
-        var var8: Bool;
         super.buildTriggeredDoors(cRooms);
+        var var8: Bool;
         if (cRooms.length > 0) {
             var rng2: Rand = this.rng;
             var var14: Float = (rng2.seed * 16807.0) % 2147483647.0;
@@ -258,14 +258,9 @@ class PrisonStart extends level.LevelStruct {
     }
 
     public override function finalize(): Void {
-        var var5: Null<Int>;
-        var var125: Null<Int>;
-        var var129: Bool;
-        var var203: Null<Int>;
-        var var30: RoomNode;
-        var addGenData4: RoomNode;
         super.finalize();
         var userStory: tool.StoryManager = this.user.story;
+        var var5: Null<Int>;
         if (userStory.counters.exists("kickedBackByBerserk")) {
             var5 = userStory.counters.get("kickedBackByBerserk");
         } else {
@@ -310,8 +305,10 @@ class PrisonStart extends level.LevelStruct {
             case 4:
                 var12 = tool.DLC.installMask & 16 != 0;
         }
+        var var129: Bool;
         if (var12 && cast(this.user.story.getNpcProgress(NpcId.Knight), Int) > 1) {
             var userStory2: tool.StoryManager = this.user.story;
+            var var125: Null<Int>;
             if (userStory2.counters.exists("killedDookuBeast")) {
                 var125 = userStory2.counters.get("killedDookuBeast");
             } else {
@@ -338,11 +335,13 @@ class PrisonStart extends level.LevelStruct {
         if (cast(this.user.story.getNpcProgress(NpcId.Knight), Int) >= 3 || this.ldTool) {
             var door: RoomNode = super.createNode(null, "PrisonMonsterDoor", null, "monster").addAfter(null, "start");
             var userStory3: tool.StoryManager = this.user.story;
+            var var203: Null<Int>;
             if (userStory3.counters.exists("cavernDoorOpened")) {
                 var203 = userStory3.counters.get("cavernDoorOpened");
             } else {
                 var203 = 0;
             }
+            var var30: RoomNode;
             if (var203 == 1) {
                 var30 = super.createNode(null, "GiantEscapedEmpty", null, null);
             } else {
@@ -359,6 +358,7 @@ class PrisonStart extends level.LevelStruct {
             addGenData3.set_parent(addGenData2);
             var r: RoomNode = addGenData3;
             if (!this.user.itemMeta.hasRevealedItem("PrisonerGold")) {
+                var addGenData4: RoomNode;
                 addGenData4 = super.createNode(null, "SpecializedShopSkin", null, null).addGenData({ forcePauseTimer: true });
                 addGenData4.set_parent(addGenData3);
                 r = addGenData4;

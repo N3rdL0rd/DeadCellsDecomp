@@ -583,32 +583,10 @@ class Mage360 extends en.Mob {
 
     public override function inDetectArea(e: Entity): Bool {
         var var2: Room;
-        var var4: LevelMap;
-        var var30: Room;
-        var var32: LevelMap;
-        var var38: Int;
-        var var40: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var48: Int;
-        var var53: Int;
-        var var55: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var var67: Int;
-        var var72: Room;
-        var var74: LevelMap;
-        var var15: Room;
-        var var80: LevelMap;
-        var var84: Bool;
-        var var16: Float;
-        var var85: Float;
-        var var92: Float;
-        var var105: Float;
-        var var123: Float;
         if (this._level == null) {
             var2 = null;
         } else {
+            var var4: LevelMap;
             if (this._level == null) {
                 var4 = null;
             } else {
@@ -616,10 +594,13 @@ class Mage360 extends en.Mob {
             }
             var2 = var4.getRoomAt(this.cx, this.cy);
         }
+        var var84: Bool;
         if (var2 != null) {
+            var var30: Room;
             if (e._level == null) {
                 var30 = null;
             } else {
+                var var32: LevelMap;
                 if (e._level == null) {
                     var32 = null;
                 } else {
@@ -628,16 +609,21 @@ class Mage360 extends en.Mob {
                 var30 = var32.getRoomAt(e.cx, e.cy);
             }
             if (var30 != null) {
+                var var38: Int;
                 if (this._level == null) {
                     var38 = -1;
                 } else {
+                    var var40: LevelMap;
                     if (this._level == null) {
                         var40 = null;
                     } else {
                         var40 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var cy2: Int;
                     cy2 = this.cy;
+                    var var48: Int;
                     if (cx2 >= 0 && cx2 < var40.wid && cy2 >= 0 && cy2 < var40.hei) {
                         var48 = var40.cellToRoom[cx2 + cy2 * var40.wid];
                     } else {
@@ -645,16 +631,21 @@ class Mage360 extends en.Mob {
                     }
                     var38 = var48;
                 }
+                var var53: Int;
                 if (e._level == null) {
                     var53 = -1;
                 } else {
+                    var var55: LevelMap;
                     if (e._level == null) {
                         var55 = null;
                     } else {
                         var55 = e._level.map;
                     }
+                    var eCx: Int;
                     eCx = e.cx;
+                    var eCy: Int;
                     eCy = e.cy;
+                    var var67: Int;
                     if (eCx >= 0 && eCx < var55.wid && eCy >= 0 && eCy < var55.hei) {
                         var67 = var55.cellToRoom[eCx + eCy * var55.wid];
                     } else {
@@ -663,9 +654,11 @@ class Mage360 extends en.Mob {
                     var53 = var67;
                 }
                 if (var38 != var53) {
+                    var var72: Room;
                     if (this._level == null) {
                         var72 = null;
                     } else {
+                        var var74: LevelMap;
                         if (this._level == null) {
                             var74 = null;
                         } else {
@@ -673,9 +666,11 @@ class Mage360 extends en.Mob {
                         }
                         var72 = var74.getRoomAt(this.cx, this.cy);
                     }
+                    var var15: Room;
                     if (e._level == null) {
                         var15 = null;
                     } else {
+                        var var80: LevelMap;
                         if (e._level == null) {
                             var80 = null;
                         } else {
@@ -693,14 +688,18 @@ class Mage360 extends en.Mob {
         } else {
             var84 = false;
         }
+        var var16: Float;
         if (var84) {
             if (e == null) {
                 var16 = 99999.0;
             } else {
+                var var85: Float;
                 if (e == null) {
                     var85 = 99999.0;
                 } else {
+                    var var92: Float;
                     var92 = this.cx + this.xr - (e.cx + e.xr);
+                    var var105: Float;
                     var105 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     var85 = var92 * var92 + var105 * var105;
                 }
@@ -709,6 +708,7 @@ class Mage360 extends en.Mob {
         } else {
             return false;
         }
+        var var123: Float;
         if (this.affects[33].length > 0) {
             var var118: Float = this.cy - e.cy;
             var123 = ((var118 < 0.0 ? -var118 : var118) <= 3.0 ? 0.75 : 0.4);
@@ -746,83 +746,38 @@ class Mage360 extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var3: LevelMap;
-        var var52: LevelMap;
-        var cx2: Int;
-        var var54: Int;
-        var yr2: Float;
-        var var9: LevelMap;
-        var groundYr: Float;
         var var19: Bool;
-        var var77: LevelMap;
-        var var79: Int;
-        var var80: Int;
-        var var97: Float;
-        var var98: Float;
-        var var105: Float;
-        var var118: Float;
-        var oldSkill: OldSkill;
-        var a: tool.skill.OldMobSkill;
-        var pf2: Platform;
-        var cx3: Int;
-        var aTarget4: Entity;
-        var var135: Int;
-        var var151: Int;
-        var var39: Bool;
-        var aTarget5: Entity;
-        var dodge2: OldSkill;
-        var var159: Int;
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var aTarget6: Entity;
-        var var177: Float;
-        var var179: Float;
-        var var189: Float;
-        var var203: Float;
-        var aTarget2: Entity;
-        var var212: Int;
-        var var227: Float;
-        var var231: Float;
-        var var234: Int;
-        var pf3: Platform;
-        var var243: Float;
-        var var48: Bool;
-        var aTarget7: Entity;
-        var dodge3: OldSkill;
-        var var251: Int;
-        var aTarget8: Entity;
-        var var270: Int;
-        var var285: Float;
-        var var289: Float;
-        var var292: Int;
-        var pf4: Platform;
-        var var301: Float;
-        var move2: tool.AutoMove;
-        var pf5: Platform;
-        var aTarget9: Entity;
-        var var317: Int;
-        var var331: Int;
-        var pf: Platform;
         if (this._level != null) {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {
                 var3 = this._level.map;
             }
             if (var3 != null) {
+                var var52: LevelMap;
                 if (this._level == null) {
                     var52 = null;
                 } else {
                     var52 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var54: Int;
                 var54 = this.cy + 1;
+                var var77: LevelMap;
+                var var79: Int;
+                var var80: Int;
                 if (cx2 < 0 || cx2 >= var52.wid || var54 < 0 || var54 >= var52.hei || var52.collisions[cx2 + var54 * var52.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var9: LevelMap;
                     if (this._level == null) {
                         var9 = null;
                     } else {
                         var9 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var19 = true;
@@ -867,33 +822,45 @@ class Mage360 extends en.Mob {
             super.behaviour_platformPatrol();
         } else {
             var aTarget3: Entity = this.aTarget;
+            var var97: Float;
             if (aTarget3 == null) {
                 var97 = 99999.0;
             } else {
+                var var98: Float;
                 if (aTarget3 == null) {
                     var98 = 99999.0;
                 } else {
+                    var var105: Float;
                     var105 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                    var var118: Float;
                     var118 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
                     var98 = var105 * var105 + var118 * var118;
                 }
                 var97 = Math.sqrt(var98);
             }
             if ((cast 11) >= var97) {
+                var oldSkill: OldSkill;
                 oldSkill = super.getOldSkill("shoot");
+                var a: tool.skill.OldMobSkill;
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "shoot";
                 }
                 a = Std.downcast(oldSkill, tool.skill.OldMobSkill);
+                var var39: Bool;
                 if (a.getTouchingAreaFor(this.aTarget) != null && !a.canUseOn(this.aTarget) && super.get_pf() != null) {
+                    var pf2: Platform;
                     pf2 = super.get_pf();
+                    var cx3: Int;
                     cx3 = this.cx;
+                    var aTarget4: Entity;
                     aTarget4 = this.aTarget;
+                    var var135: Int;
                     if (aTarget4 == null) {
                         var135 = this.dir;
                     } else {
                         var135 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                     }
+                    var var151: Int;
                     if (-var135 == -1) {
                         var151 = cx3 - pf2.left;
                     } else {
@@ -904,8 +871,11 @@ class Mage360 extends en.Mob {
                     var39 = false;
                 }
                 if (var39) {
+                    var aTarget5: Entity;
                     aTarget5 = this.aTarget;
+                    var dodge2: OldSkill;
                     dodge2 = this.dodge;
+                    var var159: Int;
                     if (aTarget5 == null) {
                         var159 = this.dir;
                     } else {
@@ -914,37 +884,51 @@ class Mage360 extends en.Mob {
                     dodge2.prepare(-var159);
                 }
                 this.move.stop();
+                var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                 inf = super.getOldSkillInfos("dodge");
+                var aTarget6: Entity;
                 aTarget6 = this.aTarget;
+                var var177: Float;
                 if (aTarget6 == null) {
                     var177 = 99999.0;
                 } else {
+                    var var179: Float;
                     if (aTarget6 == null) {
                         var179 = 99999.0;
                     } else {
+                        var var189: Float;
                         var189 = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
+                        var var203: Float;
                         var203 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget6.cy + aTarget6.yr - 0.020833333333333332 * aTarget6.hei);
                         var179 = var189 * var189 + var203 * var203;
                     }
                     var177 = Math.sqrt(var179);
                 }
+                var var48: Bool;
                 if ((cast 11) - cast(inf.props.distance, Float) >= var177) {
+                    var aTarget2: Entity;
                     aTarget2 = this.aTarget;
+                    var var212: Int;
                     if (aTarget2 == null) {
                         var212 = this.dir;
                     } else {
                         var212 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                     }
+                    var var227: Float;
                     if (super.get_pf() == null) {
                         var227 = 0.0;
                     } else {
+                        var var231: Float;
                         var231 = this.cx + this.xr;
+                        var var234: Int;
                         if (var212 == -1) {
                             var234 = super.get_pf().left;
                         } else {
+                            var pf3: Platform;
                             pf3 = super.get_pf();
                             var234 = pf3.left + pf3.wid - 1 + 1;
                         }
+                        var var243: Float;
                         var243 = var231 - var234;
                         var227 = (var243 < 0.0 ? -var243 : var243);
                     }
@@ -953,8 +937,11 @@ class Mage360 extends en.Mob {
                     var48 = false;
                 }
                 if (var48) {
+                    var aTarget7: Entity;
                     aTarget7 = this.aTarget;
+                    var dodge3: OldSkill;
                     dodge3 = this.dodge;
+                    var var251: Int;
                     if (aTarget7 == null) {
                         var251 = this.dir;
                     } else {
@@ -965,22 +952,29 @@ class Mage360 extends en.Mob {
                     super.lookAtDelayed(this.aTarget);
                 }
             } else {
+                var aTarget8: Entity;
                 aTarget8 = this.aTarget;
+                var var270: Int;
                 if (aTarget8 == null) {
                     var270 = this.dir;
                 } else {
                     var270 = ((aTarget8.cx + aTarget8.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }
+                var var285: Float;
                 if (super.get_pf() == null) {
                     var285 = 0.0;
                 } else {
+                    var var289: Float;
                     var289 = this.cx + this.xr;
+                    var var292: Int;
                     if (var270 == -1) {
                         var292 = super.get_pf().left;
                     } else {
+                        var pf4: Platform;
                         pf4 = super.get_pf();
                         var292 = pf4.left + pf4.wid - 1 + 1;
                     }
+                    var var301: Float;
                     var301 = var289 - var292;
                     var285 = (var301 < 0.0 ? -var301 : var301);
                 }
@@ -988,19 +982,25 @@ class Mage360 extends en.Mob {
                     super.lookAtDelayed(this.aTarget);
                     super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
                 } else {
+                    var move2: tool.AutoMove;
                     move2 = this.move;
+                    var pf5: Platform;
                     pf5 = super.get_pf();
+                    var aTarget9: Entity;
                     aTarget9 = this.aTarget;
+                    var var317: Int;
                     if (aTarget9 == null) {
                         var317 = this.dir;
                     } else {
                         var317 = ((aTarget9.cx + aTarget9.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                     }
+                    var var331: Int;
                     if (var317 == -1) {
                         var331 = pf5.left;
                     } else {
                         var331 = pf5.left + pf5.wid - 1;
                     }
+                    var pf: Platform;
                     pf = super.get_pf();
                     move2.goto(var331, pf.walkY);
                 }

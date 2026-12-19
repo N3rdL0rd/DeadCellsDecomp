@@ -58,8 +58,6 @@ class GameData implements hxbit.Serializable {
     public var __uid: Int;
 
     public function new(user: User, seed: Int, lvl: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }, isTwitch: Bool, isCustom: Bool) {
-        var ii: tool.InventItem;
-        var var158: Int;
         var var32: Int = hxbit.Serializer.SEQ << 24;
         var var35: Int = hxbit.Serializer.UID + 1;
         hxbit.Serializer.UID = var35;
@@ -117,6 +115,7 @@ class GameData implements hxbit.Serializable {
         this.inventory.add(tool.InventItem.fromItem((this._twitchMode && Std.int(cast 0) > 0 && this.twitchTalismanAffix ? "TwitchTalisman" : "PrisonerCloth"), null).addAffix("StartItem"));
         if (Main.ME.options.debug == null || lvl.group == 4 || this.cgData != null && this.cgData.hasCustomStartEquipment()) {
             if (lvl.group == 4 || this.cgData == null && !user.itemMeta.hasUnlockedItem("RandomCC") || this.cgData != null && !this.cgData.hasCustomStartEquipment() && (!user.itemMeta.hasUnlockedItem("RandomCC") || this.cgData.itemIsLocked("RandomCC"))) {
+                var ii: tool.InventItem;
                 ii = tool.InventItem.fromItem("StartSword", null);
                 ii.addAffix("StartItem");
                 this.inventory.add(ii);
@@ -127,6 +126,7 @@ class GameData implements hxbit.Serializable {
         for (k in user.itemMeta.permanentItems) {
             this.inventory.add(tool.InventItem.fromItem(k, null));
         }
+        var var158: Int;
         if (isCustom && this.cgData.numMaxPotions >= 0) {
             var158 = this.cgData.numMaxPotions;
         } else {
@@ -183,8 +183,6 @@ class GameData implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var var283: Int;
-        var var288: Int;
         var gameSeed2 = this.gameSeed;
         if (gameSeed2 >= 0 && gameSeed2 < 128) {
             var out2 = __ctx.out;
@@ -384,10 +382,12 @@ class GameData implements hxbit.Serializable {
                         out24.b[out24.pos++] = 0;
                     }
                 } else {
+                    var var283: Int;
                     var var283 = 0;
                     if (var21.id != null) {
                         var283 = var283 | 1;
                     }
+                    var var288: Int;
                     var var288 = var283 + 1;
                     if (var288 >= 0 && var288 < 128) {
                         var out25 = __ctx.out;
@@ -1615,21 +1615,14 @@ class GameData implements hxbit.Serializable {
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var v0: String;
         var var23: Array<{ var id: String; var t: Float; }>;
-        var var153: Int;
         var e0: { var id: String; var t: Float; };
-        var var9: String;
-        var var169: Int;
         var var12: String;
-        var float2: Float;
         var var37: haxe.ds.StringMap<Bool>;
         var var304: Int;
-        var k0: String;
         var get2: Int;
-        var v02: Bool;
         var var10: String;
         var var360: String;
         var var439: Array<String>;
-        var var448: Int;
         var e01: String;
         var var651: haxe.ds.StringMap<Int>;
         var var657: Int;
@@ -1686,6 +1679,7 @@ class GameData implements hxbit.Serializable {
             var23 = ([] : Array<{ var id: String; var t: Float; }>);
             var var150: Int = var139 - 1;
             for (var26 in 0...var150) {
+                                var var153: Int;
                                 var153 = __ctx.input.get(__ctx.inPos++);
                 if (var153 == 128) {
                     var153 = __ctx.input.getInt32(__ctx.inPos);
@@ -1694,8 +1688,10 @@ class GameData implements hxbit.Serializable {
                 if (var153 == 0) {
                     e0 = null;
                 } else {
+                    var var9: String;
                     var9 = null;
                     if (var153 - 1 & 1 != 0) {
+                                                var var169: Int;
                                                 var169 = __ctx.input.get(__ctx.inPos++);
                         if (var169 == 128) {
                             var169 = __ctx.input.getInt32(__ctx.inPos);
@@ -1709,6 +1705,7 @@ class GameData implements hxbit.Serializable {
                         }
                         var9 = var12;
                     }
+                    var float2: Float;
                     float2 = __ctx.input.getFloat(__ctx.inPos);
                     __ctx.inPos += 4;
                     e0 = { id: var9, t: float2 };
@@ -1763,6 +1760,7 @@ class GameData implements hxbit.Serializable {
         }
         this.corruptedHealingKillCount = var270;
                 this.twitchNewVoteSystem = __ctx.input.get(__ctx.inPos++) != 0;
+                var k0: String;
                 var var289: Int = __ctx.input.get(__ctx.inPos++);
         if (var289 == 128) {
             var289 = __ctx.input.getInt32(__ctx.inPos);
@@ -1790,6 +1788,7 @@ class GameData implements hxbit.Serializable {
                     __ctx.inPos += var304 - 1;
                 }
                                 get2 = __ctx.input.get(__ctx.inPos++);
+                var v02: Bool;
                 v02 = get2 != 0;
                 var37.set(k0, v02);
             }
@@ -1840,6 +1839,7 @@ class GameData implements hxbit.Serializable {
             var439 = ([] : Array<String>);
             var var445: Int = var431 - 1;
             for (var48 in 0...var445) {
+                                var var448: Int;
                                 var448 = __ctx.input.get(__ctx.inPos++);
                 if (var448 == 128) {
                     var448 = __ctx.input.getInt32(__ctx.inPos);

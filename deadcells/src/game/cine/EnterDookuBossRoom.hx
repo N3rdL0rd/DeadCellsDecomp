@@ -45,10 +45,6 @@ class EnterDookuBossRoom {
     public var middleM: Marker;
 
     public function new(hero: en.Hero) {
-        var var19: Room;
-        var var21: LevelMap;
-        var var125: Int;
-        var var140: Int;
         this.h = hero;
         var game: pr.Game = pr.Game.ME;
         this.boss = this.h._level.boss;
@@ -60,9 +56,11 @@ class EnterDookuBossRoom {
         this.boss.setAffectS(5, 99999.0);
         this.boss.ignoreDetection = true;
         var boss2: en.mob.Boss = this.boss;
+        var var19: Room;
         if (boss2._level == null) {
             var19 = null;
         } else {
+            var var21: LevelMap;
             if (boss2._level == null) {
                 var21 = null;
             } else {
@@ -86,6 +84,7 @@ class EnterDookuBossRoom {
             this.nameBossTxt = Assets.makeMedievalText(name, true, null, { chars: Lang.getCurrentCharset(), font: "avril" });
             game.root.addChildAt(this.nameBossTxt, Const.ROOT_DP_CTX_UI);
             var nameBossTxt3: Text = this.nameBossTxt;
+            var var125: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var125 = Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -96,6 +95,7 @@ class EnterDookuBossRoom {
             nameBossTxt3.posChanged = true;
             nameBossTxt3.x = var133;
             var nameBossTxt4: Text = this.nameBossTxt;
+            var var140: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var140 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -170,23 +170,20 @@ class EnterDookuBossRoom {
     }
 
     public function killCine(cine_: Pkg_cine_EnterDookuBossRoom_EnterDookuBRCineBase): Void {
-        var var12: (Void -> Float);
-        var var14: ((Float) -> Void);
-        var var154: (Void -> Float);
-        var var156: ((Float) -> Void);
-        var cdInst: tool.Cooldown.CdInst;
         cine_.onEnd();
         this.boss.visible = true;
         this.boss.spr.set_visible(true);
         if (this.nameBossTxt != null) {
             var tw2: Tweenie = pr.Game.ME.tw;
             var var11: (Void -> Dynamic) = () -> this.nameBossTxt.alpha;
+            var var12: (Void -> Float);
             if (var11 == null) {
                 var12 = null;
             } else {
                 var12 = () -> cast(var11(), Float);
             }
             var var13: ((Dynamic) -> Void) = (_setV) -> this.nameBossTxt.alpha = cast(_setV, Float);
+            var var14: ((Float) -> Void);
             var14 = var13;
             var _tween: Tween = Tweenie.inlineL357(tw2, var12, var14, null, 0.0, 600.0);
             _tween.end(this.nameBossTxt.remove);
@@ -242,12 +239,14 @@ class EnterDookuBossRoom {
         var viewport2: Viewport = this.boss._level.viewport;
         var tw3: Tweenie = viewport2.tw;
         var var153: (Void -> Dynamic) = () -> viewport2.zoom;
+        var var154: (Void -> Float);
         if (var153 == null) {
             var154 = null;
         } else {
             var154 = () -> cast(var153(), Float);
         }
         var var155: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
+        var var156: ((Float) -> Void);
         var156 = var155;
         tw3.create_(var154, var156, null, 1.0, null, 500.0).update(viewport2.updateSizes);
         var bossCd: tool.Cooldown = this.boss.cd;
@@ -265,6 +264,7 @@ class EnterDookuBossRoom {
                 if (get3 != null) {
                     get3.frames = var173;
                 } else {
+                    var cdInst: tool.Cooldown.CdInst;
                     cdInst = new tool.Cooldown.CdInst(1031798784, var173);
                     bossCd.fastCheck.set(1031798784, cdInst);
                     bossCd.cdList.push(cdInst);

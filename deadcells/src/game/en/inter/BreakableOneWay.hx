@@ -19,13 +19,6 @@ class BreakableOneWay extends en.Interactive {
     public var cornerSprite: HSprite;
 
     public function new(lvl: pr.Level, x: Int, y: Int, w: Int, h: Int, jumpThroughIt: Bool) {
-        var var19: Int;
-        var lvlMap: LevelMap;
-        var wid2: Int;
-        var cdat: Int;
-        var lvlMap2: LevelMap;
-        var collisions2: Array<Int>;
-        var wid3: Int;
         super(lvl, x, y);
         this.cwid = w;
         this.chei = h;
@@ -35,18 +28,25 @@ class BreakableOneWay extends en.Interactive {
         this.onScreenPadding = Std.int(Math.max(w, h) * 24.0);
         var var10: Int = y + h;
         for (cy in y...var10) {
+            var var19: Int;
             var19 = x + w;
             for (cx in x...var19) {
+                var lvlMap: LevelMap;
                 lvlMap = lvl.map;
+                var wid2: Int;
                 wid2 = lvlMap.wid;
+                var cdat: Int;
                 cdat = lvlMap.collisions[cx + cy * lvlMap.wid];
                 cdat = cdat | 1;
                 cdat = cdat | 128;
                 cdat = cdat | 2;
                 cdat = (jumpThroughIt ? cdat | 8 : cdat & -9);
                 cdat = cdat & -5;
+                var lvlMap2: LevelMap;
                 lvlMap2 = lvl.map;
+                var collisions2: Array<Int>;
                 collisions2 = lvlMap2.collisions;
+                var wid3: Int;
                 wid3 = lvlMap2.wid;
                 collisions2[cx + cy * lvlMap2.wid] = cdat;
             }
@@ -58,10 +58,6 @@ class BreakableOneWay extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var shader_: NormalMap;
-        var shader_Scale__: h3d.Vector;
-        var shader_1: NormalMap;
-        var shader_1Scale__: h3d.Vector;
         super.initGfx();
         if (this._level.map.id == "Shipwreck") {
             this.chooseSprite(this.cx, this.cy);
@@ -70,8 +66,10 @@ class BreakableOneWay extends en.Interactive {
             this._level.lDisp.applyLayerConf(this.spr, "MainProps");
             var cfg: { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } = this._level.lDisp.level.lDisp.getLayerConf("MainProps");
             if (cfg != null && cfg.lightType != 0) {
+                var shader_: NormalMap;
                 shader_ = new NormalMap(this._level.lDisp.level.norm);
                 (cast this.spr.addShader(shader_) : NormalMap);
+                var shader_Scale__: h3d.Vector;
                 shader_Scale__ = shader_.scale__;
                 shader_Scale__.x = (this.spr.scaleX < 0.0 ? -1.0 : 1.0);
                 shader_Scale__.y = 1.0;
@@ -84,8 +82,10 @@ class BreakableOneWay extends en.Interactive {
                 this._level.lDisp.applyLayerConf(this.cornerSprite, "MainProps");
                 cfg = this._level.lDisp.level.lDisp.getLayerConf("MainProps");
                 if (cfg != null && cfg.lightType != 0) {
+                    var shader_1: NormalMap;
                     shader_1 = new NormalMap(this._level.lDisp.level.norm);
                     (cast this.cornerSprite.addShader(shader_1) : NormalMap);
+                    var shader_1Scale__: h3d.Vector;
                     shader_1Scale__ = shader_1.scale__;
                     shader_1Scale__.x = (this.cornerSprite.scaleX < 0.0 ? -1.0 : 1.0);
                     shader_1Scale__.y = 1.0;
@@ -214,22 +214,20 @@ class BreakableOneWay extends en.Interactive {
     }
 
     public override function minimapTracking(): Void {
-        var var7: User;
-        var var11: Room;
-        var var12: LevelMap;
-        var var26: Room;
-        var var28: LevelMap;
         super.minimapTracking();
         HUD.ME.minimap.stopTracking(this);
+        var var7: User;
         if (this._level == null) {
             var7 = null;
         } else {
             var7 = this._level.game.user;
         }
         if (var7.itemMeta.hasPermanentItem("BreakableGroundKey")) {
+            var var11: Room;
             if (this._level == null) {
                 var11 = null;
             } else {
+                var var12: LevelMap;
                 if (this._level == null) {
                     var12 = null;
                 } else {
@@ -238,9 +236,11 @@ class BreakableOneWay extends en.Interactive {
                 var11 = var12.getRoomAt(this.cx, this.cy);
             }
             if (var11 != null) {
+                var var26: Room;
                 if (this._level == null) {
                     var26 = null;
                 } else {
+                    var var28: LevelMap;
                     if (this._level == null) {
                         var28 = null;
                     } else {
@@ -256,34 +256,34 @@ class BreakableOneWay extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        var var26: Int;
-        var map2: LevelMap;
-        var wid2: Int;
-        var cdat: Int;
-        var map3: LevelMap;
-        var collisions2: Array<Int>;
-        var wid3: Int;
-        var var54: Int;
         super.onDie();
         this.visible = false;
         var nx: Int = 2;
         var ny: Int = 1;
         var var25: Int = this.cy + this.chei;
         for (cy in this.cy...var25) {
+            var var26: Int;
             var26 = this.cx + this.cwid;
             for (cx in this.cx...var26) {
+                var map2: LevelMap;
                 map2 = this._level.map;
+                var wid2: Int;
                 wid2 = map2.wid;
+                var cdat: Int;
                 cdat = map2.collisions[cx + cy * map2.wid];
                 cdat = cdat & -2 & -129 & -3 & -9 | 4;
+                var map3: LevelMap;
                 map3 = this._level.map;
+                var collisions2: Array<Int>;
                 collisions2 = map3.collisions;
+                var wid3: Int;
                 wid3 = map3.wid;
                 collisions2[cx + cy * map3.wid] = cdat;
             }
         }
         var var46: Int = this.cx + this.cwid;
         for (cx1 in this.cx...var46) {
+            var var54: Int;
             var54 = this.cy + this.chei + 3;
             for (cy in this.cy + this.chei...var54) {
                 this._level.map.removeSpot(21, cx1, cy);

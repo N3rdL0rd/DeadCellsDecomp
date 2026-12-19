@@ -13,8 +13,6 @@ class Throne extends BiomeDisp {
     public var centerX: Int;
 
     public function new(p: pr.Level, map: LevelMap) {
-        var var38: Int;
-        var var40: Int;
         super(p, map, null);
         Assets.loadAtlas(DynamicLoadAtlas.FxHandOfTheKing);
         var var8: Float = 1e+20;
@@ -25,7 +23,9 @@ class Throne extends BiomeDisp {
         for (var17 in this.level.map.rooms) {
             for (var21 in (cast var17.markers : Array<Marker>)) {
                 if (var21.kind == "CustomDeco" && var21.customId == "tree") {
+                    var var38: Int;
                     var38 = var17.x + var21.cx;
+                    var var40: Int;
                     var40 = var17.y + var21.cy;
                     if (var12 || var38 < var8) {
                         var8 = var38;
@@ -53,13 +53,13 @@ class Throne extends BiomeDisp {
     }
 
     public override function decorateRoom(r: Room): Void {
-        var mcx: Int;
-        var mcy: Int;
-        var mCustomId: String;
         super.decorateRoom(r);
         for (m in r.getMarkersOfType("CustomDeco")) {
+            var mcx: Int;
             mcx = r.x + m.cx;
+            var mcy: Int;
             mcy = r.y + m.cy;
+            var mCustomId: String;
             mCustomId = m.customId;
             switch (mCustomId) {
                 case "boucheTrou":

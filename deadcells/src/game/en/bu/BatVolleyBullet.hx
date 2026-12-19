@@ -56,13 +56,6 @@ class BatVolleyBullet extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var17: LibGroup;
-        var var67: LibGroup;
-        var var22: FrameData;
-        var var39: (Void -> Float);
-        var var41: ((Float) -> Void);
-        var var45: Float;
         super.initGfx();
         var spr2: HSprite = this.spr;
         var assetsGameElements: SpriteLib = Assets.gameElements;
@@ -78,6 +71,7 @@ class BatVolleyBullet extends en.Bullet {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -91,6 +85,7 @@ class BatVolleyBullet extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var17: LibGroup;
             if (groupName2 == null) {
                 var17 = lib3.currentGroup;
             } else {
@@ -99,11 +94,13 @@ class BatVolleyBullet extends en.Bullet {
             spr2.group = var17;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var67: LibGroup;
             if (groupName3 == null) {
                 var67 = lib2.currentGroup;
             } else {
                 var67 = lib2.groups.get(groupName3);
             }
+            var var22: FrameData;
             if (var67 == null) {
                 var22 = null;
             } else {
@@ -135,14 +132,17 @@ class BatVolleyBullet extends en.Bullet {
         this.sprScaleX = this.sprScaleY = 1.0;
         var tw2: Tweenie = this.tw;
         var var38: (Void -> Dynamic) = () -> this.spr.alpha;
+        var var39: (Void -> Float);
         if (var38 == null) {
             var39 = null;
         } else {
             var39 = () -> cast(var38(), Float);
         }
         var var40: ((Dynamic) -> Void) = (_setV) -> this.spr.alpha = cast(_setV, Float);
+        var var41: ((Float) -> Void);
         var41 = var40;
         var var112: Null<Float> = cast 0;
+        var var45: Float;
         if (null == null) {
             var45 = Math.random();
         } else {
@@ -185,13 +185,12 @@ class BatVolleyBullet extends en.Bullet {
 
     public override function onStep(): Void {
         var var1: LevelMap;
-        var var4: Float;
-        var var47: Int;
         if (this._level == null) {
             var1 = null;
         } else {
             var1 = this._level.map;
         }
+        var var4: Float;
         if (this.spr != null) {
             var4 = this.spr.x;
         } else {
@@ -202,6 +201,7 @@ class BatVolleyBullet extends en.Bullet {
         var hasCollOnNextSpot: Bool = var29 < 0 || var29 >= var1.wid || cy2 < 0 || cy2 >= var1.hei || var1.collisions[var29 + cy2 * var1.wid] & 1 != 0;
         if (hasCollOnNextSpot && !this.destroyed) {
             if (this.bigBrains) {
+                var var47: Int;
                 var47 = (this.dir * -1 >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var47) {
                     this.onDirChange(var47);

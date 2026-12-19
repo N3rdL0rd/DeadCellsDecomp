@@ -187,11 +187,10 @@ class Infection extends Process {
     }
 
     public function startGracePeriodFrom(mob: en.Mob, overrideTime: Float = -1.0): Void {
-        var var8: Float;
-        var cdInst: tool.Cooldown.CdInst;
         this.gracePeriodSources.push(mob);
         if (mob.cd != null) {
             var mobCd: tool.Cooldown = mob.cd;
+            var var8: Float;
             if (overrideTime > 0.0) {
                 var8 = overrideTime;
             } else {
@@ -211,6 +210,7 @@ class Infection extends Process {
                     if (get2 != null) {
                         get2.frames = var24;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(109051904, var24);
                         mobCd.fastCheck.set(109051904, cdInst);
                         mobCd.cdList.push(cdInst);

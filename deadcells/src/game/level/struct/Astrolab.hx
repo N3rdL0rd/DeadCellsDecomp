@@ -74,7 +74,6 @@ class Astrolab extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
-        var var25: ((Dynamic, Dynamic) -> Int);
         var base: RoomNode = super.getId("towerBase");
         var top: RoomNode = super.getId("towerTop");
         var bottom: RoomNode = super.getId("towerBottom");
@@ -103,6 +102,7 @@ class Astrolab extends level.LevelStruct {
             }
         }
         var targets: Array<RoomNode> = var64;
+        var var25: ((Dynamic, Dynamic) -> Int);
         if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
             var25 = null;
         } else {

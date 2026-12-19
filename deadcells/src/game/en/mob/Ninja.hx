@@ -543,29 +543,21 @@ class Ninja extends en.Mob {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var var9: Float;
-        var var33: Float;
-        var var40: Float;
-        var var53: Float;
-        var var17: Bool;
-        var var18: Bool;
-        var var75: Int;
-        var var89: Float;
-        var var93: Float;
-        var var95: Int;
-        var pf: Platform;
-        var var103: Float;
-        var var22: Bool;
         super.onDamage(a);
+        var var17: Bool;
         if (this.life > 0 && !this.destroyed && a.source != null && Std.is(a.source, en.Hero)) {
             var aSource2: Entity = a.source;
+            var var9: Float;
             if (aSource2 == null) {
                 var9 = 99999.0;
             } else {
+                var var33: Float;
                 if (aSource2 == null) {
                     var33 = 99999.0;
                 } else {
+                    var var40: Float;
                     var40 = this.cx + this.xr - (aSource2.cx + aSource2.xr);
+                    var var53: Float;
                     var53 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aSource2.cy + aSource2.yr - 0.020833333333333332 * aSource2.hei);
                     var33 = var40 * var40 + var53 * var53;
                 }
@@ -575,30 +567,38 @@ class Ninja extends en.Mob {
         } else {
             var17 = false;
         }
+        var var18: Bool;
         if (var17) {
             var aSource3: Entity = a.source;
             var18 = aSource3.dir == ((this.cx + this.xr) * 24.0 < (aSource3.cx + aSource3.xr) * 24.0 ? -1 : 1);
         } else {
             var18 = false;
         }
+        var var22: Bool;
         if (var18) {
             var aSource4: Entity = a.source;
             var aSource: Entity = a.source;
+            var var75: Int;
             if (aSource == null) {
                 var75 = this.dir;
             } else {
                 var75 = ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
             }
+            var var89: Float;
             if (aSource4.get_pf() == null) {
                 var89 = 0.0;
             } else {
+                var var93: Float;
                 var93 = aSource4.cx + aSource4.xr;
+                var var95: Int;
                 if (var75 == -1) {
                     var95 = aSource4.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = aSource4.get_pf();
                     var95 = pf.left + pf.wid - 1 + 1;
                 }
+                var var103: Float;
                 var103 = var93 - var95;
                 var89 = (var103 < 0.0 ? -var103 : var103);
             }
@@ -613,137 +613,38 @@ class Ninja extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var4: LevelMap;
-        var var70: LevelMap;
-        var cx2: Int;
-        var var72: Int;
-        var yr2: Float;
-        var var10: LevelMap;
-        var groundYr: Float;
         var var20: Bool;
-        var var95: LevelMap;
-        var var97: Int;
-        var var98: Int;
-        var aTarget5: Entity;
-        var var120: Float;
-        var var121: Float;
-        var var128: Float;
-        var var141: Float;
-        var var34: Bool;
-        var pfCells: Array<Int>;
-        var pf: Platform;
-        var x: { function hasNext(): Bool; function next(): Int; };
-        var x2: Int;
-        var dh: tool.DecisionHelper;
-        var dhElementsCount: Int;
-        var var205: tool.DecisionHelper.DecisionElement;
-        var dhElementsCount2: Int;
-        var var237: Int;
-        var var240: tool.DecisionHelper.DecisionElement;
-        var dhElementsCount3: Int;
-        var item2: Int;
-        var var267: tool.DecisionHelper.DecisionElement;
-        var dhElementsCount4: Int;
-        var var301: Int;
-        var var304: tool.DecisionHelper.DecisionElement;
-        var x1: Null<Int>;
-        var teleportTo2: tool.CPoint;
-        var walkY2: Int;
-        var aTarget6: Entity;
-        var var338: Float;
-        var var340: Float;
-        var var350: Float;
-        var var365: Float;
-        var aTarget2: Entity;
-        var var385: Bool;
-        var aTarget7: Entity;
-        var aTarget3: Entity;
-        var var387: Int;
-        var var402: Float;
-        var var406: Float;
-        var var409: Int;
-        var pf2: Platform;
-        var var418: Float;
-        var var57: Bool;
-        var var440: Float;
-        var var442: Float;
-        var var452: Float;
-        var var466: Float;
-        var var60: Bool;
-        var aTarget8: Entity;
-        var aTarget9: Entity;
-        var var474: Int;
-        var var487: Int;
-        var var61: Bool;
-        var aTarget10: Entity;
-        var var511: Float;
-        var var513: Float;
-        var var523: Float;
-        var var538: Float;
-        var var544: Bool;
-        var aTarget11: Entity;
-        var dir2: Int;
-        var var547: Int;
-        var var560: Bool;
-        var aTarget12: Entity;
-        var var562: Int;
-        var var577: Float;
-        var var581: Float;
-        var var585: Int;
-        var pf3: Platform;
-        var var594: Float;
-        var aTarget4: en.Hero;
-        var var629: Bool;
-        var var641: Float;
-        var var643: Float;
-        var var653: Float;
-        var var668: Float;
-        var var674: Bool;
-        var eCd: tool.Cooldown;
-        var var682: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var aTarget13: Entity;
-        var var711: Float;
-        var var713: Float;
-        var var723: Float;
-        var var738: Float;
-        var var744: Bool;
-        var var757: Float;
-        var aTarget14: Entity;
-        var var763: Int;
-        var var778: Float;
-        var var782: Float;
-        var var785: Int;
-        var pf4: Platform;
-        var var794: Float;
-        var move2: tool.AutoMove;
-        var pf5: Platform;
-        var aTarget15: Entity;
-        var var810: Int;
-        var var824: Int;
-        var pf6: Platform;
         if (this._level != null) {
+            var var4: LevelMap;
             if (this._level == null) {
                 var4 = null;
             } else {
                 var4 = this._level.map;
             }
             if (var4 != null) {
+                var var70: LevelMap;
                 if (this._level == null) {
                     var70 = null;
                 } else {
                     var70 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var72: Int;
                 var72 = this.cy + 1;
+                var var95: LevelMap;
+                var var97: Int;
+                var var98: Int;
                 if (cx2 < 0 || cx2 >= var70.wid || var72 < 0 || var72 >= var70.hei || var70.collisions[cx2 + var72 * var70.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var10: LevelMap;
                     if (this._level == null) {
                         var10 = null;
                     } else {
                         var10 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var10.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var20 = true;
@@ -785,15 +686,21 @@ class Ninja extends en.Mob {
             if (this.aTarget == null) {
                 super.behaviour_platformPatrol();
             } else {
+                var var34: Bool;
                 if (super.canTeleportNow() && this.aTarget.get_pf() != null && super.get_pf() != this.aTarget.get_pf()) {
+                    var aTarget5: Entity;
                     aTarget5 = this.aTarget;
+                    var var120: Float;
                     if (aTarget5 == null) {
                         var120 = 99999.0;
                     } else {
+                        var var121: Float;
                         if (aTarget5 == null) {
                             var121 = 99999.0;
                         } else {
+                            var var128: Float;
                             var128 = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
+                            var var141: Float;
                             var141 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget5.cy + aTarget5.yr - 0.020833333333333332 * aTarget5.hei);
                             var121 = var128 * var128 + var141 * var141;
                         }
@@ -804,51 +711,70 @@ class Ninja extends en.Mob {
                     var34 = false;
                 }
                 if (var34 && super.getOldSkill("teleport").isReady() && !this.cd.fastCheck.exists(-2097152000) && !this.cd._hasSetS(-2092957696, 0.3, false) && !super.moveBlocked()) {
+                    var pfCells: Array<Int>;
                     pfCells = ([] : Array<Int>);
+                    var pf: Platform;
                     pf = this.aTarget.get_pf();
+                    var x: { function hasNext(): Bool; function next(): Int; };
                     x = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
                     while (x.hasNext()) {
+                        var x2: Int;
                         x2 = x.next();
                         pfCells.push(x2);
                     }
+                    var dh: tool.DecisionHelper;
                     dh = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
+                    var dhElementsCount: Int;
                     dhElementsCount = dh.elementsCount;
                     for (var198 in 0...dhElementsCount) {
                         if (!dh.all[var198].out) {
+                            var var205: tool.DecisionHelper.DecisionElement;
                             var205 = dh.all[var198];
                             var205.score += (cast(dh.all[var198].item, Int) == this.aTarget.cx ? -10.0 : 0.0);
                         }
                     }
+                    var dhElementsCount2: Int;
                     dhElementsCount2 = dh.elementsCount;
                     for (var221 in 0...dhElementsCount2) {
                         if (!dh.all[var221].out) {
+                            var var237: Int;
                             var237 = (cast(dh.all[var221].item, Int) : Int) - this.aTarget.cx;
+                            var var240: tool.DecisionHelper.DecisionElement;
                             var240 = dh.all[var221];
                             var240.score += ((var237 < 0 ? -var237 : var237) < 3 ? -5.0 : 0.0);
                         }
                     }
+                    var dhElementsCount3: Int;
                     dhElementsCount3 = dh.elementsCount;
                     for (var251 in 0...dhElementsCount3) {
                         if (!dh.all[var251].out) {
+                            var item2: Int;
                             item2 = cast(dh.all[var251].item, Int);
+                            var var267: tool.DecisionHelper.DecisionElement;
                             var267 = dh.all[var251];
                             var267.score += (this.aTarget.dir == -1 && this.aTarget.cx < item2 || this.aTarget.dir == 1 && item2 < this.aTarget.cx ? 3.0 : 0.0);
                         }
                     }
+                    var dhElementsCount4: Int;
                     dhElementsCount4 = dh.elementsCount;
                     for (var285 in 0...dhElementsCount4) {
                         if (!dh.all[var285].out) {
+                            var var301: Int;
                             var301 = (cast(dh.all[var285].item, Int) : Int) - this.aTarget.cx;
+                            var var304: tool.DecisionHelper.DecisionElement;
                             var304 = dh.all[var285];
                             var304.score += -(var301 < 0 ? -var301 : var301);
                         }
                     }
+                    var x1: Null<Int>;
                     x1 = dh.getBest();
                     if (x1 != null) {
                         if (this.teleportTo == null) {
                             this.teleportTo = new tool.CPoint(0, 0);
                         }
+                        var teleportTo2: tool.CPoint;
                         teleportTo2 = this.teleportTo;
+                        var walkY2: Int;
                         walkY2 = this.aTarget.get_pf().walkY;
                         teleportTo2.cx = cast(x1, Int);
                         teleportTo2.cy = walkY2;
@@ -857,43 +783,59 @@ class Ninja extends en.Mob {
                 }
                 if (this.aTarget.get_pf() == super.get_pf()) {
                     if (!this.cd.fastCheck.exists(-2101346304) && !super.hasSkillCharging() && super.getOldSkill("crawl").isReady()) {
+                        var aTarget6: Entity;
                         aTarget6 = this.aTarget;
+                        var var338: Float;
                         if (aTarget6 == null) {
                             var338 = 99999.0;
                         } else {
+                            var var340: Float;
                             if (aTarget6 == null) {
                                 var340 = 99999.0;
                             } else {
+                                var var350: Float;
                                 var350 = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
+                                var var365: Float;
                                 var365 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget6.cy + aTarget6.yr - 0.020833333333333332 * aTarget6.hei);
                                 var340 = var350 * var350 + var365 * var365;
                             }
                             var338 = Math.sqrt(var340);
                         }
+                        var var385: Bool;
                         if (var338 <= 9.0) {
+                            var aTarget2: Entity;
                             aTarget2 = this.aTarget;
                             var385 = aTarget2.dir == ((this.cx + this.xr) * 24.0 < (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
                         } else {
                             var385 = false;
                         }
+                        var var57: Bool;
                         if (var385) {
+                            var aTarget7: Entity;
                             aTarget7 = this.aTarget;
+                            var aTarget3: Entity;
                             aTarget3 = this.aTarget;
+                            var var387: Int;
                             if (aTarget3 == null) {
                                 var387 = this.dir;
                             } else {
                                 var387 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                             }
+                            var var402: Float;
                             if (aTarget7.get_pf() == null) {
                                 var402 = 0.0;
                             } else {
+                                var var406: Float;
                                 var406 = aTarget7.cx + aTarget7.xr;
+                                var var409: Int;
                                 if (var387 == -1) {
                                     var409 = aTarget7.get_pf().left;
                                 } else {
+                                    var pf2: Platform;
                                     pf2 = aTarget7.get_pf();
                                     var409 = pf2.left + pf2.wid - 1 + 1;
                                 }
+                                var var418: Float;
                                 var418 = var406 - var409;
                                 var402 = (var418 < 0.0 ? -var418 : var418);
                             }
@@ -906,14 +848,19 @@ class Ninja extends en.Mob {
                                 super.getOldSkill("crawl").prepare(null);
                             } else {
                                 for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 11511) : Array<en.mob.Ninja>)) {
+                                    var var60: Bool;
                                     if (e != this) {
+                                        var var440: Float;
                                         if (e == null) {
                                             var440 = 99999.0;
                                         } else {
+                                            var var442: Float;
                                             if (e == null) {
                                                 var442 = 99999.0;
                                             } else {
+                                                var var452: Float;
                                                 var452 = this.cx + this.xr - (e.cx + e.xr);
+                                                var var466: Float;
                                                 var466 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                                                 var442 = var452 * var452 + var466 * var466;
                                             }
@@ -923,14 +870,19 @@ class Ninja extends en.Mob {
                                     } else {
                                         var60 = false;
                                     }
+                                    var var61: Bool;
                                     if (var60) {
+                                        var aTarget8: Entity;
                                         aTarget8 = this.aTarget;
+                                        var aTarget9: Entity;
                                         aTarget9 = this.aTarget;
+                                        var var474: Int;
                                         if (aTarget8 == null) {
                                             var474 = e.dir;
                                         } else {
                                             var474 = ((aTarget8.cx + aTarget8.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1);
                                         }
+                                        var var487: Int;
                                         if (aTarget9 == null) {
                                             var487 = this.dir;
                                         } else {
@@ -948,15 +900,21 @@ class Ninja extends en.Mob {
                             }
                         }
                     }
+                    var var544: Bool;
                     if (!this.cd.fastCheck.exists(538968064) && !super.hasSkillCharging()) {
+                        var aTarget10: Entity;
                         aTarget10 = this.aTarget;
+                        var var511: Float;
                         if (aTarget10 == null) {
                             var511 = 99999.0;
                         } else {
+                            var var513: Float;
                             if (aTarget10 == null) {
                                 var513 = 99999.0;
                             } else {
+                                var var523: Float;
                                 var523 = this.cx + this.xr - (aTarget10.cx + aTarget10.xr);
+                                var var538: Float;
                                 var538 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget10.cy + aTarget10.yr - 0.020833333333333332 * aTarget10.hei);
                                 var513 = var523 * var523 + var538 * var538;
                             }
@@ -966,9 +924,13 @@ class Ninja extends en.Mob {
                     } else {
                         var544 = false;
                     }
+                    var var560: Bool;
                     if (var544) {
+                        var aTarget11: Entity;
                         aTarget11 = this.aTarget;
+                        var dir2: Int;
                         dir2 = this.dir;
+                        var var547: Int;
                         if (aTarget11 == null) {
                             var547 = this.dir;
                         } else {
@@ -979,27 +941,36 @@ class Ninja extends en.Mob {
                         var560 = false;
                     }
                     if (var560) {
+                        var aTarget12: Entity;
                         aTarget12 = this.aTarget;
+                        var var562: Int;
                         if (aTarget12 == null) {
                             var562 = this.dir;
                         } else {
                             var562 = ((aTarget12.cx + aTarget12.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                         }
+                        var var577: Float;
                         if (super.get_pf() == null) {
                             var577 = 0.0;
                         } else {
+                            var var581: Float;
                             var581 = this.cx + this.xr;
+                            var var585: Int;
                             if (-var562 == -1) {
                                 var585 = super.get_pf().left;
                             } else {
+                                var pf3: Platform;
                                 pf3 = super.get_pf();
                                 var585 = pf3.left + pf3.wid - 1 + 1;
                             }
+                            var var594: Float;
                             var594 = var581 - var585;
                             var577 = (var594 < 0.0 ? -var594 : var594);
                         }
+                        var var629: Bool;
                         if (var577 > 4.0 && super.getOldSkill("jumpBack").isReady()) {
                             if (Std.is(this.aTarget, en.Hero)) {
+                                var aTarget4: en.Hero;
                                 aTarget4 = (cast this.aTarget : en.Hero);
                                 if (en.Hero.MAX_NEARBY_DIST < 5) {
                                     throw 'Cannot count nearby mobs at dist ${5} (max=${en.Hero.MAX_NEARBY_DIST})';
@@ -1013,14 +984,19 @@ class Ninja extends en.Mob {
                         }
                         if (var629) {
                             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 11511) : Array<en.mob.Ninja>)) {
+                                var var674: Bool;
                                 if (e != this) {
+                                    var var641: Float;
                                     if (e == null) {
                                         var641 = 99999.0;
                                     } else {
+                                        var var643: Float;
                                         if (e == null) {
                                             var643 = 99999.0;
                                         } else {
+                                            var var653: Float;
                                             var653 = this.cx + this.xr - (e.cx + e.xr);
+                                            var var668: Float;
                                             var668 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                                             var643 = var653 * var653 + var668 * var668;
                                         }
@@ -1031,8 +1007,11 @@ class Ninja extends en.Mob {
                                     var674 = false;
                                 }
                                 if (var674) {
+                                    var eCd: tool.Cooldown;
                                     eCd = e.cd;
+                                    var var682: Float;
                                     var682 = Math.ffloor(e.cd.baseFps * 1000.0) / 1000.0;
+                                    var get3: tool.Cooldown.CdInst;
                                     get3 = eCd.fastCheck.get(538968064);
                                     if (get3 != null && var682 < get3.frames && false) {
                                         continue;
@@ -1047,6 +1026,7 @@ class Ninja extends en.Mob {
                                         if (get3 != null) {
                                             get3.frames = var682;
                                         } else {
+                                            var cdInst2: tool.Cooldown.CdInst;
                                             cdInst2 = new tool.Cooldown.CdInst(538968064, var682);
                                             eCd.fastCheck.set(538968064, cdInst2);
                                             eCd.cdList.push(cdInst2);
@@ -1057,15 +1037,21 @@ class Ninja extends en.Mob {
                             super.getOldSkill("jumpBack").prepare(null);
                         }
                     }
+                    var var744: Bool;
                     if (!this.cd.fastCheck.exists(-2099249152)) {
+                        var aTarget13: Entity;
                         aTarget13 = this.aTarget;
+                        var var711: Float;
                         if (aTarget13 == null) {
                             var711 = 99999.0;
                         } else {
+                            var var713: Float;
                             if (aTarget13 == null) {
                                 var713 = 99999.0;
                             } else {
+                                var var723: Float;
                                 var723 = this.cx + this.xr - (aTarget13.cx + aTarget13.xr);
+                                var var738: Float;
                                 var738 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget13.cy + aTarget13.yr - 0.020833333333333332 * aTarget13.hei);
                                 var713 = var723 * var723 + var738 * var738;
                             }
@@ -1082,26 +1068,34 @@ class Ninja extends en.Mob {
                         this.move.goto(this.aTarget.cx, this.aTarget.cy);
                     }
                 } else {
+                    var var757: Float;
                     var757 = this.cx - this.aTarget.cx;
                     if ((var757 < 0.0 ? -var757 : var757) <= 4.0) {
                         this.move.stop();
                     } else {
+                        var aTarget14: Entity;
                         aTarget14 = this.aTarget;
+                        var var763: Int;
                         if (aTarget14 == null) {
                             var763 = this.dir;
                         } else {
                             var763 = ((aTarget14.cx + aTarget14.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                         }
+                        var var778: Float;
                         if (super.get_pf() == null) {
                             var778 = 0.0;
                         } else {
+                            var var782: Float;
                             var782 = this.cx + this.xr;
+                            var var785: Int;
                             if (var763 == -1) {
                                 var785 = super.get_pf().left;
                             } else {
+                                var pf4: Platform;
                                 pf4 = super.get_pf();
                                 var785 = pf4.left + pf4.wid - 1 + 1;
                             }
+                            var var794: Float;
                             var794 = var782 - var785;
                             var778 = (var794 < 0.0 ? -var794 : var794);
                         }
@@ -1109,19 +1103,25 @@ class Ninja extends en.Mob {
                             super.lookAtDelayed(this.aTarget);
                             super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
                         } else {
+                            var move2: tool.AutoMove;
                             move2 = this.move;
+                            var pf5: Platform;
                             pf5 = super.get_pf();
+                            var aTarget15: Entity;
                             aTarget15 = this.aTarget;
+                            var var810: Int;
                             if (aTarget15 == null) {
                                 var810 = this.dir;
                             } else {
                                 var810 = ((aTarget15.cx + aTarget15.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                             }
+                            var var824: Int;
                             if (var810 == -1) {
                                 var824 = pf5.left;
                             } else {
                                 var824 = pf5.left + pf5.wid - 1;
                             }
+                            var pf6: Platform;
                             pf6 = super.get_pf();
                             move2.goto(var824, pf6.walkY);
                         }
@@ -1208,9 +1208,9 @@ class Ninja extends en.Mob {
     }
 
     public static function __anon_28368(arg0: __ClosureCtx_13563, s: Float): Void {
-        var var66: Int;
         (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; })._level.fx.entityTeleport(((switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).hei * 0.5, ((switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).teleportTo.cx + 0.5) * 24.0, ((switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).teleportTo.cy + 0.5) * 24.0, 9711313);
         var teleportToCx: Int = (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).teleportTo.cx;
+        var var66: Int;
         if ((switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).cx < teleportToCx) {
             var66 = 1;
         } else {

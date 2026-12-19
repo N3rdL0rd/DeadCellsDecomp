@@ -172,8 +172,6 @@ class Game extends Process implements hxbit.Serializable {
 
     public function checkModsLoading(cm: Cinematic): Void {
         var linesIgnored: Array<String>;
-        var modState: tool.mod.ModManager.ModState;
-        var var25: String;
         if (tool.mod.CDBManager.instance != null) {
             linesIgnored = cast tool.mod.CDBManager.instance.linesIgnored;
         } else {
@@ -185,6 +183,7 @@ class Game extends Process implements hxbit.Serializable {
         var mapMod: haxe.ds.StringMap<tool.mod.ModManager.ModState> = new haxe.ds.StringMap<tool.mod.ModManager.ModState>();
         var userActiveMods: Array<haxe.Int64> = cast this.user.activeMods;
         for (activeMod in userActiveMods) {
+            var modState: tool.mod.ModManager.ModState;
             modState = tool.mod.ModManager.instance.findMod(activeMod);
             if (modState == null) {
                 continue;
@@ -202,6 +201,7 @@ class Game extends Process implements hxbit.Serializable {
         p.text("Some mod have not been entirely loaded because of DLC security breach. Please ask mod creators to keep the \"DLC\" column untempered.", 16711680, true);
         var text: String = "Security breached on:";
         for (name in linesIgnored) {
+            var var25: String;
             var25 = text + "\n - \"" + name;
             text = var25;
             if (mapMod.exists(name)) {
@@ -218,12 +218,10 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function gameGenData(): Void {
-        var var5: Null<Int>;
         var var21: Bool;
-        var var11: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var usableBiomeDepth: Array<Float>;
         if (!this.get_isInSubMode()) {
             var data2: tool.GameData = this.data;
+            var var5: Null<Int>;
             if (data2.gameFlags.exists("shopMimicSpawned")) {
                 var5 = data2.gameFlags.get("shopMimicSpawned");
             } else {
@@ -235,11 +233,13 @@ class Game extends Process implements hxbit.Serializable {
         }
         if (var21) {
             this.spawnMimicInNextLevel = false;
+            var var11: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
             if (Data.truelle == null) {
                 var11 = null;
             } else {
                 var11 = Data.truelle.byId.get("UsableShopMimicBiomeDepth");
             }
+            var usableBiomeDepth: Array<Float>;
             if (var11 == null) {
                 usableBiomeDepth = null;
             } else {
@@ -322,13 +322,6 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public override function init(): Void {
-        var var27: ((Int, Bool) -> Void);
-        var e: HSprite;
-        var ePivot: SpritePivot;
-        var ePivot2: SpritePivot;
-        var var10: Float;
-        var e1: h2d.Bitmap;
-        var var254: Float;
         super.init();
         Main.ME.initGlobalGameUI();
         pr.Game.ME = this;
@@ -338,6 +331,7 @@ class Game extends Process implements hxbit.Serializable {
         this.root.addChildAt(this.ctrap, Const.ROOT_DP_MAX);
         this.ctrap.set_cursor(null);
         this.ctrap.propagateEvents = true;
+        var e: HSprite;
         this.ctrap.onMove = function(e: hxd.Event) {
         if (this.curLevel != null) {
             this.curLevel.onMouseMove(e);
@@ -363,6 +357,7 @@ class Game extends Process implements hxbit.Serializable {
         }
         var controller2: tool.Controller.ControllerAccess = this.controller;
         var onActPressed2: ((Null<Int>, Bool) -> Void) = this.onActPressed;
+        var var27: ((Int, Bool) -> Void);
         var27 = onActPressed2;
         controller2.onActPressed = var27;
         this.log = new LogManager(Main.ME);
@@ -380,6 +375,7 @@ class Game extends Process implements hxbit.Serializable {
             if (null != null) {
                 null.addChild(e);
             }
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = 0.0;
             ePivot.centerFactorY = 0.0;
@@ -388,12 +384,14 @@ class Game extends Process implements hxbit.Serializable {
             if (null != null) {
                 e.smooth = null;
             }
+            var ePivot2: SpritePivot;
             ePivot2 = e.pivot;
             ePivot2.centerFactorX = 0.5;
             ePivot2.centerFactorY = 0.5;
             ePivot2.usingFactor = true;
             ePivot2.isUndefined = false;
             this.root.addChildAt(e, Const.ROOT_DP_MAX);
+            var var10: Float;
             switch (i) {
                 case 0:
                 case 1:
@@ -451,6 +449,7 @@ class Game extends Process implements hxbit.Serializable {
         this.darkness = var225;
         var darknessLength: Int = this.darkness.length;
         for (i in 0...darknessLength) {
+            var e1: h2d.Bitmap;
             e1 = new h2d.Bitmap(t, null);
             this.root.addChildAt(e1, Const.ROOT_DP_MAX);
             switch (i) {
@@ -467,6 +466,7 @@ class Game extends Process implements hxbit.Serializable {
                     e1.posChanged = true;
                     e1.scaleY *= -1.0;
             }
+            var var254: Float;
             var254 = Math.random() * 6.28;
             e1.posChanged = true;
             e1.rotation = var254;
@@ -573,12 +573,6 @@ class Game extends Process implements hxbit.Serializable {
 
     public function refuseChatMessage(m: tool.TwitchMessage): Void {
         var isCommand: Bool;
-        var var21: Bool;
-        var var41: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var59: Bool;
-        var var64: String;
         if (m.cmdId == null) {
             var var4: Array<tool.Cooldown.TwitchVote> = ([] : Array<tool.Cooldown.TwitchVote>);
             for (var11 in this.twitchVotes) {
@@ -590,13 +584,17 @@ class Game extends Process implements hxbit.Serializable {
         } else {
             isCommand = true;
         }
+        var var59: Bool;
         if (isCommand) {
             var heroCd: tool.Cooldown = this.hero.cd;
             var var37: Float = 30.0 * this.hero.cd.baseFps;
+            var var21: Bool;
             if (heroCd.fastCheck.exists(817889280)) {
                 var21 = true;
             } else {
+                var var41: Float;
                 var41 = Math.ffloor(var37 * 1000.0) / 1000.0;
+                var get2: tool.Cooldown.CdInst;
                 get2 = heroCd.fastCheck.get(817889280);
                 if (get2 != null && var41 < get2.frames && false) {
                 } else {
@@ -610,6 +608,7 @@ class Game extends Process implements hxbit.Serializable {
                         if (get2 != null) {
                             get2.frames = var41;
                         } else {
+                            var cdInst: tool.Cooldown.CdInst;
                             cdInst = new tool.Cooldown.CdInst(817889280, var41);
                             heroCd.fastCheck.set(817889280, cdInst);
                             heroCd.cdList.push(cdInst);
@@ -625,6 +624,7 @@ class Game extends Process implements hxbit.Serializable {
         if (var59) {
             var twitch2: tool.TwitchIrc = this.twitch;
             var var63: String = GetText.inlineL113(Lang.t, "Le support du chat a été désactivé par le streamer. Veuillez utiliser l'extension Twitch pour voter.", null);
+            var var64: String;
             if (twitch2.mainChannel == null) {
                 var64 = "__main";
             } else {
@@ -635,23 +635,6 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function onTwitchMessage(m: tool.TwitchMessage): Void {
-        var mUser: String;
-        var current: en.tpet.CaptainChicken;
-        var var14: Bool;
-        var chicken: en.tpet.CaptainChicken;
-        var healSkill: tool.mainSkills.Heal;
-        var var31: Bool;
-        var mainSkill: tool.mainSkills.HealCaptainChicken;
-        var heroCd: tool.Cooldown;
-        var var101: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var mainSkill3: tool.mainSkills.HealCaptainChicken;
-        var mainSkill2: tool.mainSkills.HealCaptainChicken;
-        var twitch2: tool.TwitchIrc;
-        var var152: String;
-        var var154: String;
-        var var178: Bool;
         for (e in this.twitchVotes) {
             if (!e.isSuspended()) {
                 e.onTwitchMessage(m);
@@ -660,23 +643,30 @@ class Game extends Process implements hxbit.Serializable {
         if (m.cmdId != null) {
             var mCmdId: String = m.cmdId;
         } else {
+            var var14: Bool;
             if (this.data.twitchChicken) {
+                var mUser: String;
                 mUser = m.user;
+                var current: en.tpet.CaptainChicken;
                 current = en.tpet.CaptainChicken.getCurrent();
                 var14 = current != null && current.userNick == mUser;
             } else {
                 var14 = false;
             }
             if (var14) {
+                var chicken: en.tpet.CaptainChicken;
                 chicken = en.tpet.CaptainChicken.getCurrent();
                 if (Main.ME.options.twitchChickenSpeak && (m.firstWordIs(this.twitch.playerUser) || m.firstWordIs("@" + this.twitch.playerUser) || m.firstWordIs(this.twitch.playerDisplayName) || m.firstWordIs("@" + this.twitch.playerDisplayName))) {
                     chicken.say(Std.string(m.rawWithoutFirstWord()), null, null, null);
                 }
+                var healSkill: tool.mainSkills.Heal;
                 healSkill = (cast this.hero.mainSkillsManager.getEnabledMainSkill(tool.mainSkills.Heal) : tool.mainSkills.Heal);
+                var var31: Bool;
                 if (!m.firstWordIs("heal") && !m.firstWordIs("potion") && !m.firstWordIs("life") || healSkill == null || !healSkill.canUse()) {
                     var31 = false;
                 } else {
                     if (!Main.ME.options.twitchFreeChicken) {
+                        var mainSkill: tool.mainSkills.HealCaptainChicken;
                         mainSkill = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.HealCaptainChicken) : tool.mainSkills.HealCaptainChicken);
                         var31 = mainSkill != null && mainSkill.healCalls > 0;
                     } else {
@@ -685,8 +675,11 @@ class Game extends Process implements hxbit.Serializable {
                 }
                 if (var31) {
                     this.log.twitch(GetText.inlineL113(Lang.t, "Votre Poulet ::user:: a choisi de vous soigner !", { _user: chicken.displayName }), null, 2875772, Assets.getItem("Flask1"));
+                    var heroCd: tool.Cooldown;
                     heroCd = this.hero.cd;
+                    var var101: Float;
                     var101 = Math.ffloor(10.0 * this.hero.cd.baseFps * 1000.0) / 1000.0;
+                    var get2: tool.Cooldown.CdInst;
                     get2 = heroCd.fastCheck.get(819986432);
                     if (get2 != null && var101 < get2.frames && false) {
                     } else {
@@ -700,6 +693,7 @@ class Game extends Process implements hxbit.Serializable {
                             if (get2 != null) {
                                 get2.frames = var101;
                             } else {
+                                var cdInst: tool.Cooldown.CdInst;
                                 cdInst = new tool.Cooldown.CdInst(819986432, var101);
                                 heroCd.fastCheck.set(819986432, cdInst);
                                 heroCd.cdList.push(cdInst);
@@ -707,17 +701,22 @@ class Game extends Process implements hxbit.Serializable {
                         }
                     }
                 }
+                var mainSkill3: tool.mainSkills.HealCaptainChicken;
                 mainSkill3 = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.HealCaptainChicken) : tool.mainSkills.HealCaptainChicken);
                 if (mainSkill3 != null && mainSkill3.healCalls > 0 && m.firstWordIs("noheal")) {
                     this.log.twitch(GetText.inlineL113(Lang.t, "Votre Poulet ::user:: a refusé de vous soigner !", { _user: chicken.displayName }), null, 15741212, Assets.getItem("Flask1"));
+                    var mainSkill2: tool.mainSkills.HealCaptainChicken;
                     mainSkill2 = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.HealCaptainChicken) : tool.mainSkills.HealCaptainChicken);
                     if (mainSkill2 != null) {
                         mainSkill2.healCalls = 0;
                     }
                 }
                 if (m.firstWordIs("resign")) {
+                    var twitch2: tool.TwitchIrc;
                     twitch2 = this.twitch;
+                    var var152: String;
                     var152 = GetText.inlineL113(Lang.t, "::user:: a quitté le rôle de Poulet. Merci d'avoir prévenu :)", { _user: chicken.displayName });
+                    var var154: String;
                     if (twitch2.mainChannel == null) {
                         var154 = "__main";
                     } else {
@@ -730,6 +729,7 @@ class Game extends Process implements hxbit.Serializable {
             }
             var var46: Null<Int> = 0;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.curLevel.map.infos.flagsProps;
+            var var178: Bool;
             if (null != null) {
                 var178 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
             } else {
@@ -754,63 +754,20 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function triggerBossAction(keyword: String): Void {
-        var var13: Float;
-        var var7: Int;
-        var var17: Int;
-        var cd2: Cooldown;
-        var var86: Float;
         var var25: Bool;
-        var var91: Float;
-        var var14: CdInst;
-        var var104: CdInst;
-        var twitch2: tool.TwitchIrc;
-        var var116: String;
-        var hero2: en.Hero;
-        var var128: Bool;
-        var keywordIsValid: Bool;
-        var i: Int;
-        var r: Int;
-        var g: en.gr.TwitchEnemyGrenade;
-        var var167: Float;
-        var gCd: tool.Cooldown;
-        var gCd2: tool.Cooldown;
-        var var171: Float;
-        var var173: Float;
-        var fastCheck2: haxe.ds.IntMap<Dynamic>;
-        var get2: Dynamic;
-        var var47: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var191: (Void -> Void);
-        var curLevelMap: LevelMap;
-        var mobDmgTier2: Int;
-        var e: en.Mob;
-        var n: Int;
-        var wid: Float;
-        var var56: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var62: Array<Float>;
-        var curLevelMap2: LevelMap;
-        var mobDmgTier3: Int;
-        var a: tool.atk.AttackData;
-        var ang: Float;
-        var b: en.bu.MagicBall;
-        var var301: Float;
-        var curLevelMap3: LevelMap;
-        var mobDmgTier4: Int;
-        var cd3: Cooldown;
-        var var357: Float;
-        var var359: CdInst;
-        var var375: CdInst;
-        var var393: CdInst;
         if (this.cd.fastCheck.exists(251658240)) {
             var langT: GetText = Lang.t;
             var dataTwitchBossDisplayName: String = this.data.twitchBossDisplayName;
             var var12: CdInst = this.cd._getCdObject(251658240);
+            var var13: Float;
             if (var12 == null) {
                 var13 = 0.0;
             } else {
                 var13 = var12.frames;
             }
             var var71: Float = var13 / this.cd.baseFps + 1.0;
+            var var7: Int;
+            var var17: Int;
             if (var71 > 0.0) {
                 var7 = Std.int(var71 + 0.5);
                 var17 = (var7 < var71 ? var7 + 1 : var7);
@@ -826,12 +783,16 @@ class Game extends Process implements hxbit.Serializable {
             if (this.data.twitchNewVoteSystem) {
                 this.sendTwitchExtensionMessage("bossError", errorMessage);
             } else {
+                var cd2: Cooldown;
                 cd2 = this.cd;
+                var var86: Float;
                 var86 = 5.0 * this.cd.baseFps;
                 if (cd2.fastCheck.exists(255852544)) {
                     var25 = true;
                 } else {
+                    var var91: Float;
                     var91 = Math.ffloor(var86 * 1000.0) / 1000.0;
+                    var var14: CdInst;
                     var14 = cd2._getCdObject(255852544);
                     if (var14 != null && var91 < var14.frames && false) {
                     } else {
@@ -854,6 +815,7 @@ class Game extends Process implements hxbit.Serializable {
                             if (var91 <= 0.0) {
                                 (null : () -> Dynamic)();
                             } else {
+                                var var104: CdInst;
                                 var104 = cd2._getCdObject(255852544);
                                 if (var104 == null) {
                                     throw 'cannot bind onComplete(${255852544}): cooldown ${255852544} isn\'t running';
@@ -865,7 +827,9 @@ class Game extends Process implements hxbit.Serializable {
                     var25 = false;
                 }
                 if (!var25) {
+                    var twitch2: tool.TwitchIrc;
                     twitch2 = this.twitch;
+                    var var116: String;
                     if (twitch2.mainChannel == null) {
                         var116 = "__main";
                     } else {
@@ -876,6 +840,8 @@ class Game extends Process implements hxbit.Serializable {
             }
         } else {
             var boss: en.mob.Boss = (pr.Level.inlineL41(this.curLevel.entitiesByClass, 44161) : Array<en.mob.Boss>)[0];
+            var hero2: en.Hero;
+            var var128: Bool;
             if (boss != null && boss.life > 0 && !boss.destroyed && this.hero != null) {
                 hero2 = this.hero;
                 var128 = hero2.life > 0 && !hero2.destroyed;
@@ -883,24 +849,44 @@ class Game extends Process implements hxbit.Serializable {
                 var128 = false;
             }
             if (var128) {
+                var keywordIsValid: Bool;
                 keywordIsValid = true;
+                var i: Int;
+                var curLevelMap: LevelMap;
+                var e: en.Mob;
+                var n: Int;
+                var wid: Float;
+                var var56: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+                var mobDmgTier3: Int;
+                var a: tool.atk.AttackData;
                 switch (keyword) {
                     case "bombs":
                         i = 0;
                         while (i < 10) {
                             i++;
+                            var r: Int;
                             r = 3;
+                            var g: en.gr.TwitchEnemyGrenade;
                             g = new en.gr.TwitchEnemyGrenade(boss);
                             g.init();
                             g.throwFree((0.2 + Math.random() * 0.49999999999999994) * (Std.random(2) * 2 - 1), -(0.3 + Math.random() * 0.39999999999999997));
+                            var var167: Float;
                             var167 = 3.0 + Math.random() * 0.5;
+                            var gCd: tool.Cooldown;
                             gCd = g.cd;
+                            var gCd2: tool.Cooldown;
                             gCd2 = g.cd;
+                            var var171: Float;
                             var171 = Math.ffloor(var167 * g.cd.baseFps * 1000.0);
+                            var var173: Float;
                             var173 = var171 / 1000.0;
+                            var fastCheck2: haxe.ds.IntMap<Dynamic>;
                             fastCheck2 = gCd.fastCheck;
+                            var get2: Dynamic;
                             get2 = gCd.fastCheck.get(369098752);
+                            var var47: tool.Cooldown.CdInst;
                             var47 = get2;
+                            var cdInst: tool.Cooldown.CdInst;
                             if (var47 != null && var173 < var47.frames && false) {
                             } else {
                                 if (var173 <= 0.0 && var47 != null) {
@@ -919,6 +905,7 @@ class Game extends Process implements hxbit.Serializable {
                                     }
                                 }
                             }
+                            var var191: (Void -> Void);
                             var191 = () -> this.curLevel.fx.warnCircle((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r * 24, 0.5, 16711680);
                             g.onAboutToExplode = var191;
                             g.onTrigger = () -> {
@@ -1850,6 +1837,7 @@ class Game extends Process implements hxbit.Serializable {
                         while (i < 8) {
                             i++;
                             curLevelMap = this.curLevel.map;
+                            var mobDmgTier2: Int;
                             mobDmgTier2 = curLevelMap.mobDmgTier;
                             e = en.Mob.create("Fly", this.curLevel, boss.cx, boss.cy, curLevelMap.mobDmgTier);
                             e.bump((0.3 + Math.random() * 0.5) * (Std.random(2) * 2 - 1), -(0.3 + Math.random() * 0.2), null);
@@ -1866,20 +1854,25 @@ class Game extends Process implements hxbit.Serializable {
                             } else {
                                 var56 = Data.truelle.byId.get("TwitchBossRainDmg");
                             }
+                            var var62: Array<Float>;
                             if (var56 == null) {
                                 var62 = null;
                             } else {
                                 var62 = var56.value0;
                             }
+                            var curLevelMap2: LevelMap;
                             curLevelMap2 = this.curLevel.map;
                             mobDmgTier3 = curLevelMap2.mobDmgTier;
                             a = tool.atk.AttackUtils.createFromMob(null, var62, curLevelMap2.mobDmgTier);
+                            var ang: Float;
                             ang = 1.37;
+                            var b: en.bu.MagicBall;
                             b = new en.bu.MagicBall(boss, a, ang, 0.15 + Math.random() * 0.15, 8408543);
                             b.init();
                             b.initOrigin((boss.cx + boss.xr) * 24.0 - 120.0 - wid * 0.5 + i / (n - 1) * wid + Math.random() * 12.0 * (Std.random(2) * 2 - 1), (boss.cy + boss.yr) * 24.0 - boss.hei * 0.5 - 360.0);
                             b.ignoreWalls = true;
                             b.maxDist = (cast 11) * 4.0 * 24.0;
+                            var var301: Float;
                             var301 = Math.random() * (cast 3);
                             b.bulletDelayF = (var301 <= 0.0 ? 0.0 : 60.0 * var301);
                         }
@@ -1887,7 +1880,9 @@ class Game extends Process implements hxbit.Serializable {
                         i = 0;
                         while (i < 8) {
                             i++;
+                            var curLevelMap3: LevelMap;
                             curLevelMap3 = this.curLevel.map;
+                            var mobDmgTier4: Int;
                             mobDmgTier4 = curLevelMap3.mobDmgTier;
                             e = en.Mob.create("Zombie", this.curLevel, boss.cx, boss.cy, curLevelMap3.mobDmgTier);
                             e.bump((0.3 + Math.random() * 0.5) * (Std.random(2) * 2 - 1), -(0.3 + Math.random() * 0.2), null);
@@ -1899,8 +1894,11 @@ class Game extends Process implements hxbit.Serializable {
                         keywordIsValid = false;
                 }
                 if (keywordIsValid) {
+                    var cd3: Cooldown;
                     cd3 = this.cd;
+                    var var357: Float;
                     var357 = Math.ffloor((cast 20) * this.cd.baseFps * 1000.0) / 1000.0;
+                    var var359: CdInst;
                     var359 = cd3._getCdObject(251658240);
                     if (var359 != null && var357 < var359.frames && false) {
                     } else {
@@ -1923,6 +1921,7 @@ class Game extends Process implements hxbit.Serializable {
                             if (var357 <= 0.0) {
                                 (null : () -> Dynamic)();
                             } else {
+                                var var375: CdInst;
                                 var375 = cd3._getCdObject(251658240);
                                 if (var375 == null) {
                                     throw 'cannot bind onComplete(${251658240}): cooldown ${251658240} isn\'t running';
@@ -1933,6 +1932,7 @@ class Game extends Process implements hxbit.Serializable {
                     }
                 }
                 if (this.cd.fastCheck.exists(251658240)) {
+                    var var393: CdInst;
                     var393 = this.cd._getCdObject(251658240);
                     if (var393 == null) {
                         throw 'cannot bind onComplete(${251658240}): cooldown ${251658240} isn\'t running';
@@ -1958,10 +1958,6 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function onTwitchSubscribe(msgId: String, subscriber: String, giftSentBy: String): Void {
-        var var65: Int;
-        var cdInst: tool.Cooldown.CdInst;
-        var var110: Float;
-        var cdInst2: tool.Cooldown.CdInst;
         var log2: LogManager = this.log;
         var var43: String = GetText.inlineL113(Lang.t, "Nouvel abonné : ::user::", { _user: "@" + subscriber });
         var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("NewSubscriber");
@@ -1973,6 +1969,7 @@ class Game extends Process implements hxbit.Serializable {
         }
         var twitchParallelSubscribers2: Int = this.twitchParallelSubscribers;
         var var63: Int = Std.int(cast 6);
+        var var65: Int;
         if (twitchParallelSubscribers2 < 0) {
             var65 = 0;
         } else {
@@ -2000,6 +1997,7 @@ class Game extends Process implements hxbit.Serializable {
                 if (get3 != null) {
                     get3.frames = var84;
                 } else {
+                    var cdInst: tool.Cooldown.CdInst;
                     cdInst = new tool.Cooldown.CdInst(826277888, var84);
                     heroCd.fastCheck.set(826277888, cdInst);
                     heroCd.cdList.push(cdInst);
@@ -2009,6 +2007,7 @@ class Game extends Process implements hxbit.Serializable {
         var heroCd2: tool.Cooldown = this.hero.cd;
         var heroCd3: tool.Cooldown = this.hero.cd;
         var get4: tool.Cooldown.CdInst = this.hero.cd.fastCheck.get(826277888);
+        var var110: Float;
         if (get4 == null) {
             var110 = 0.0;
         } else {
@@ -2028,6 +2027,7 @@ class Game extends Process implements hxbit.Serializable {
                 if (get5 != null) {
                     get5.frames = var123;
                 } else {
+                    var cdInst2: tool.Cooldown.CdInst;
                     cdInst2 = new tool.Cooldown.CdInst(824180736, var123);
                     heroCd2.fastCheck.set(824180736, cdInst2);
                     heroCd2.cdList.push(cdInst2);
@@ -2046,15 +2046,15 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function banCurrentChicken(): Void {
-        var user: String;
-        var var5: String;
         var current: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
+        var user: String;
         if (current == null) {
             user = null;
         } else {
             user = current.userNick;
         }
         var current2: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
+        var var5: String;
         if (current2 == null) {
             var5 = null;
         } else {
@@ -2094,13 +2094,6 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function genSecretLevel(refLevel: pr.Level, item: tool.InventItem): LevelMap {
-        var lvl: pr.Level;
-        var lvlEntitiesByClass: haxe.ds.IntMap<Array<Dynamic>>;
-        var tc: en.inter.TreasureChest;
-        var i: Int;
-        var var58: Int;
-        var lvlMap: LevelMap;
-        var var59: Int;
         var lvlDat: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = Data.level.byId.get("Challenge");
         var lgen: LevelGen = new LevelGen(Boot.tryRender);
         var lvlSeed: Int = this.data.gameSeed + this.getUniqId();
@@ -2113,13 +2106,20 @@ class Game extends Process implements hxbit.Serializable {
         }
         var levels: Array<pr.Level> = ([] : Array<pr.Level>);
         for (map in maps) {
+            var lvl: pr.Level;
             lvl = new pr.Level(this, map, refLevel, true, false, null);
+            var lvlEntitiesByClass: haxe.ds.IntMap<Array<Dynamic>>;
             lvlEntitiesByClass = lvl.entitiesByClass;
+            var tc: en.inter.TreasureChest;
             tc = (pr.Level.inlineL41(lvl.entitiesByClass, 5789) : Array<en.inter.TreasureChest>)[0];
             tc.addContent(item);
+            var i: Int;
             i = 0;
+            var var58: Int;
             var58 = Std.int(cast 8);
+            var lvlMap: LevelMap;
             lvlMap = lvl.map;
+            var var59: Int;
             var59 = var58 * lvl.map.lootLevel;
             while (i < var59) {
                 i++;
@@ -2171,22 +2171,6 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function loadMainLevel(cine_: cine.LevelTransition, id: String, activate: Bool = false, forcedSeed: Null<Int>): Void {
-        var userStatsRuns: Int;
-        var dataCgData: CustomGameData;
-        var var27: Bool;
-        var br_numActivated2: Int;
-        var allMetaUnlocked: Array<String>;
-        var var32: Array<Float>;
-        var var34: Int;
-        var i: Int;
-        var user2: User;
-        var availableSkins: Array<String>;
-        var availableSkins1: Array<String>;
-        var data2: tool.GameData;
-        var dataCgData2: CustomGameData;
-        var skinsLocked2: Array<Dynamic>;
-        var newSkin: String;
-        var user3: User;
         var var238: String = null;
         var group2: Int;
         var var47: String = "";
@@ -2279,35 +2263,51 @@ class Game extends Process implements hxbit.Serializable {
         var var12: Dynamic = Data.level.byId.get(id);
         var levelInfos: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = var12;
         var isInRichterMode: Bool = Std.is(this.hero, en.hero.Richter) || id == "RichterCastle";
+        var var34: Int;
+        var i: Int;
         if (!this.get_isInSubMode()) {
             if (id == "PrisonStart") {
+                var userStatsRuns: Int;
                 userStatsRuns = this.user.userStats.runs;
+                var dataCgData: CustomGameData;
                 dataCgData = this.data.cgData;
+                var var27: Bool;
                 var27 = this.user.activeMods != null && this.user.activeMods.length > 0;
+                var br_numActivated2: Int;
                 br_numActivated2 = this.user.br_numActivated();
+                var allMetaUnlocked: Array<String>;
                 allMetaUnlocked = this.user.itemMeta.getAllMetaUnlocked();
+                var var32: Array<Float>;
                 var32 = ([] : Array<Float>);
                 var34 = this.user.itemMeta.f_getMaxUpgradeLevel() + 1;
                 for (i in 1...var34) {
+                    var user2: User;
                     user2 = this.user;
                     var32.push(this.user.itemMeta.f_getRawInvestedRatio(i));
                 }
                 this.serverStats = { runNum: userStatsRuns, isCustom: dataCgData != null, hasMods: var27, bossRune: br_numActivated2, endKind: null, meta: allMetaUnlocked, forge: var32, history: ([] : Array<{ var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; }>) };
             }
             if (this.data.cgData != null && this.data.cgData.randomSkin && (id == "PrisonStart" || this.data.cgData.randomSkinEveryLevel && levelInfos.group == 0)) {
+                var availableSkins: Array<String>;
                 availableSkins = this.user.itemMeta.listSkinAvailable();
+                var availableSkins1: Array<String>;
                 availableSkins1 = ([] : Array<String>);
                 for (var226 in availableSkins) {
+                    var data2: tool.GameData;
                     data2 = this.data;
+                    var dataCgData2: CustomGameData;
                     dataCgData2 = this.data.cgData;
+                    var skinsLocked2: Array<Dynamic>;
                     skinsLocked2 = dataCgData2.skinsLocked;
                     if (dataCgData2.skinsLocked.indexOf(var226, null) == -1) {
                         availableSkins1.push(var226);
                     }
                 }
                 if (availableSkins1.length > 0) {
+                    var newSkin: String;
                     newSkin = availableSkins1[Std.random(availableSkins1.length - 1 + 1)];
                     if (!this.hero.initDone) {
+                        var user3: User;
                         user3 = this.user;
                         var238 = newSkin;
                         if (newSkin == null) {
@@ -3305,20 +3305,6 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function chooseNextIncentiveLevel(lInfos: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }): Void {
-        var var61: Array<{ var gates: Int; var level: String; }>;
-        var var19: Null<Int>;
-        var flagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var var25: Bool;
-        var var31: Null<Int>;
-        var flagsProps3: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var var33: Bool;
-        var var129: Bool;
-        var userUserStats: UserStats;
-        var incentivizedBiomesStats2: haxe.Constraints.IMap<Dynamic, Dynamic>;
-        var delta: Float;
-        var var164: tool.DecisionHelper.DecisionElement;
-        var var196: tool.DecisionHelper.DecisionElement;
-        var var210: Float;
         if (lInfos.group != 0) {
             return;
         }
@@ -3328,10 +3314,14 @@ class Game extends Process implements hxbit.Serializable {
                 if ((levelTransition : Data.Level_nextLevels).level.nextLevels == null) {
                     continue;
                 }
+                var var61: Array<{ var gates: Int; var level: String; }>;
                 var61 = ([] : Array<{ var gates: Int; var level: String; }>);
                 for (var15 in (levelTransition : Data.Level_nextLevels).level.nextLevels) {
+                    var var19: Null<Int>;
                     var19 = 16;
+                    var flagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                     flagsProps2 = (var15 : Data.Level_nextLevels).level.flagsProps;
+                    var var25: Bool;
                     if (var19 != null) {
                         var25 = flagsProps2.genFlags & 1 << cast(var19, Int) != 0;
                     } else {
@@ -3349,9 +3339,13 @@ class Game extends Process implements hxbit.Serializable {
                             }
                         }
                     }
+                    var var129: Bool;
                     if (!var25) {
+                        var var31: Null<Int>;
                         var31 = 0;
+                        var flagsProps3: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                         flagsProps3 = (var15 : Data.Level_nextLevels).level.flagsProps;
+                        var var33: Bool;
                         if (null != null) {
                             var33 = flagsProps3.genFlags & 1 << cast(null, Int) != 0;
                         } else {
@@ -3389,8 +3383,11 @@ class Game extends Process implements hxbit.Serializable {
         var maxReached: Int = 0;
         var maxDelta: Float = 0.0;
         for (lvl in nextLevels) {
+            var userUserStats: UserStats;
             userUserStats = this.user.userStats;
+            var incentivizedBiomesStats2: haxe.Constraints.IMap<Dynamic, Dynamic>;
             incentivizedBiomesStats2 = userUserStats.incentivizedBiomesStats;
+            var delta: Float;
             delta = Math.abs(cast(userUserStats.incentivizedBiomesStats.get(lvl), Float) - 0.5);
             if (maxDelta < delta) {
                 maxDelta = delta;
@@ -3403,6 +3400,7 @@ class Game extends Process implements hxbit.Serializable {
             var dhElementsCount: Int = dh.elementsCount;
             for (var156 in 0...dhElementsCount) {
                 if (!dh.all[var156].out) {
+                    var var164: tool.DecisionHelper.DecisionElement;
                     var164 = dh.all[var156];
                     var164.score += 1.0 - cast(this.user.userStats.incentivizedBiomesStats.get(dh.all[var156].item), Float);
                 }
@@ -3411,8 +3409,10 @@ class Game extends Process implements hxbit.Serializable {
             var dhElementsCount2: Int = dh.elementsCount;
             for (var187 in 0...dhElementsCount2) {
                 if (!dh.all[var187].out) {
+                    var var196: tool.DecisionHelper.DecisionElement;
                     var196 = dh.all[var187];
                     dh.all[var187].item;
+                    var var210: Float;
                     var210 = (rseed.seed * 16807.0) % 2147483647.0;
                     rseed.seed = var210;
                     var196.score += ((Std.int(var210) & 1073741823) : Int) % 10007 / 10007.0 * 0.1;
@@ -3424,22 +3424,6 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function chooseNextCursedLevels(lInfos: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }): Void {
-        var _nextLevel: { var gates: Int; var level: String; };
-        var nextLevel: { var gates: Int; var level: String; };
-        var nextLevelData: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
-        var nextLevelDataNextLevels: Array<Dynamic>;
-        var levelAfterTransition: { var gates: Int; var level: String; };
-        var var19: Null<Int>;
-        var nextLevelDataFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var var82: Bool;
-        var var30: Null<Int>;
-        var nextLevelDataFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var var32: Bool;
-        var var139: Null<Int>;
-        var nextLevelDataFlagsProps3: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var var33: Bool;
-        var var193: Float;
-        var pct: Float;
         var globalMaxCursedLevelsCount: Int = this.user.br_getMaxLevelsWithCursedMobs();
         if (globalMaxCursedLevelsCount > 0 && this.cursedLevelsCount < globalMaxCursedLevelsCount) {
             if (lInfos.nextLevels == null) {
@@ -3456,6 +3440,8 @@ class Game extends Process implements hxbit.Serializable {
             var nextPossibleLevels: Array<String> = ([] : Array<String>);
             var lInfosNextLevels: Array<Dynamic> = lInfos.nextLevels;
             for (var64 in 0...lInfosNextLevels.length) {
+                var _nextLevel: { var gates: Int; var level: String; };
+                var nextLevel: { var gates: Int; var level: String; };
                 if ((var64 : UInt) >= (lInfosNextLevels.length : UInt)) {
                     _nextLevel = null;
                     nextLevel = _nextLevel;
@@ -3463,12 +3449,15 @@ class Game extends Process implements hxbit.Serializable {
                     _nextLevel = lInfosNextLevels[var64];
                     nextLevel = _nextLevel;
                 }
+                var nextLevelData: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
                 nextLevelData = (_nextLevel : Data.Level_nextLevels).level;
                 if (!this.areGatesUnlocked(_nextLevel)) {
                     continue;
                 }
                 if (nextLevelData.group == 1 && nextLevelData.nextLevels.length == 1) {
+                    var nextLevelDataNextLevels: Array<Dynamic>;
                     nextLevelDataNextLevels = nextLevelData.nextLevels;
+                    var levelAfterTransition: { var gates: Int; var level: String; };
                     if ((0 : UInt) >= (nextLevelDataNextLevels.length : UInt)) {
                         levelAfterTransition = null;
                         nextLevel = levelAfterTransition;
@@ -3481,8 +3470,11 @@ class Game extends Process implements hxbit.Serializable {
                     }
                     nextLevelData = (levelAfterTransition : Data.Level_nextLevels).level;
                 }
+                var var19: Null<Int>;
                 var19 = 16;
+                var nextLevelDataFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                 nextLevelDataFlagsProps = nextLevelData.flagsProps;
+                var var82: Bool;
                 if (var19 != null) {
                     var82 = nextLevelDataFlagsProps.genFlags & 1 << cast(var19, Int) != 0;
                 } else {
@@ -3500,8 +3492,11 @@ class Game extends Process implements hxbit.Serializable {
                         }
                     }
                 }
+                var var32: Bool;
                 if (!var82) {
+                    var var30: Null<Int>;
                     var30 = 0;
+                    var nextLevelDataFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                     nextLevelDataFlagsProps2 = nextLevelData.flagsProps;
                     if (null != null) {
                         var32 = nextLevelDataFlagsProps2.genFlags & 1 << cast(null, Int) != 0;
@@ -3523,8 +3518,11 @@ class Game extends Process implements hxbit.Serializable {
                 } else {
                     var32 = true;
                 }
+                var var33: Bool;
                 if (!var32) {
+                    var var139: Null<Int>;
                     var139 = 17;
+                    var nextLevelDataFlagsProps3: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                     nextLevelDataFlagsProps3 = nextLevelData.flagsProps;
                     if (var139 != null) {
                         var33 = nextLevelDataFlagsProps3.genFlags & 1 << cast(var139, Int) != 0;
@@ -3559,8 +3557,10 @@ class Game extends Process implements hxbit.Serializable {
             var localMaxCursedLevelsCount: Int = nextPossibleLevels.length - 1;
             Lib.shuffleArray((cast nextPossibleLevels : Array<Dynamic>), rseed.random);
             for (nextPossibleLevel in nextPossibleLevels) {
+                var var193: Float;
                 var193 = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = var193;
+                var pct: Float;
                 pct = ((Std.int(var193) & 1073741823) : Int) % 10007 / 10007.0;
                 if (chanceToCurse >= pct && nextPossibleLevel != this.data.currentIncentivizedLevel) {
                     this.nextCursedLevels.push(nextPossibleLevel);
@@ -3574,8 +3574,6 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function areGatesUnlocked(nextLevel: { var gates: Int; var level: String; }): Bool {
-        var userStory: tool.StoryManager;
-        var var115: Null<Int>;
         var gates: Int = nextLevel.gates;
         var unlocked: Bool = true;
         if (gates & 1 << 0 != 0) {
@@ -3610,7 +3608,9 @@ class Game extends Process implements hxbit.Serializable {
         }
         if (gates & 1 << 10 != 0) {
             if (unlocked) {
+                var userStory: tool.StoryManager;
                 userStory = this.user.story;
+                var var115: Null<Int>;
                 if (userStory.counters.exists("killedDookuBeast")) {
                     var115 = userStory.counters.get("killedDookuBeast");
                 } else {
@@ -3635,10 +3635,7 @@ class Game extends Process implements hxbit.Serializable {
 
     public function saveHeroPetStates(): Array<{ var buffed: Float; var item: tool.InventItem; var oldCd: Float; var skill: OldSkill; }> {
         var item: tool.InventItem;
-        var filteredItems: Array<tool.InventItem>;
         var skill: OldSkill;
-        var get2: tool.Cooldown.CdInst;
-        var var31: Float;
         var buffed: Float;
         var oldCd: Float;
         var savedStates: Array<{ var buffed: Float; var item: tool.InventItem; var oldCd: Float; var skill: OldSkill; }> = ([] : Array<{ var buffed: Float; var item: tool.InventItem; var oldCd: Float; var skill: OldSkill; }>);
@@ -3667,6 +3664,7 @@ class Game extends Process implements hxbit.Serializable {
             if (item == null) {
                 continue;
             }
+            var filteredItems: Array<tool.InventItem>;
             filteredItems = ([] : Array<tool.InventItem>);
             for (var23 in this.hero.inventory.items) {
                 if (item.permanentId == var23.permanentId) {
@@ -3681,7 +3679,9 @@ class Game extends Process implements hxbit.Serializable {
             if (skill == null) {
                 continue;
             }
+            var get2: tool.Cooldown.CdInst;
             get2 = pet2.cd.fastCheck.get(230686720);
+            var var31: Float;
             if (get2 == null) {
                 var31 = 0.0;
             } else {
@@ -3701,26 +3701,21 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function resetPetSavedState(savedStates: Array<{ var buffed: Float; var item: tool.InventItem; var oldCd: Float; var skill: OldSkill; }>): Void {
-        var pet: en.Pet;
-        var petMob: en.pet.PetMob;
-        var petMobCd: tool.Cooldown;
-        var var36: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var petCd: tool.Cooldown;
-        var var61: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         for (savedState in savedStates) {
             savedState.skill.resetCoolDown();
             savedState.skill.prepare(null);
             if (savedState.buffed > 0.0) {
+                var pet: en.Pet;
                 pet = en.Pet.find(this.hero, savedState.item);
                 if (pet == null) {
+                    var petMob: en.pet.PetMob;
                     petMob = en.pet.PetMob.find(this.hero, savedState.item);
                     petMob.buff();
+                    var petMobCd: tool.Cooldown;
                     petMobCd = petMob.cd;
+                    var var36: Float;
                     var36 = Math.ffloor(savedState.buffed * petMob.cd.baseFps * 1000.0) / 1000.0;
+                    var get2: tool.Cooldown.CdInst;
                     get2 = petMobCd.fastCheck.get(230686720);
                     if (get2 != null && var36 < get2.frames && false) {
                     } else {
@@ -3734,6 +3729,7 @@ class Game extends Process implements hxbit.Serializable {
                             if (get2 != null) {
                                 get2.frames = var36;
                             } else {
+                                var cdInst: tool.Cooldown.CdInst;
                                 cdInst = new tool.Cooldown.CdInst(230686720, var36);
                                 petMobCd.fastCheck.set(230686720, cdInst);
                                 petMobCd.cdList.push(cdInst);
@@ -3742,8 +3738,11 @@ class Game extends Process implements hxbit.Serializable {
                     }
                 } else {
                     pet.buff(null);
+                    var petCd: tool.Cooldown;
                     petCd = pet.cd;
+                    var var61: Float;
                     var61 = Math.ffloor(savedState.buffed * pet.cd.baseFps * 1000.0) / 1000.0;
+                    var get3: tool.Cooldown.CdInst;
                     get3 = petCd.fastCheck.get(230686720);
                     if (get3 != null && var61 < get3.frames && false) {
                     } else {
@@ -3757,6 +3756,7 @@ class Game extends Process implements hxbit.Serializable {
                             if (get3 != null) {
                                 get3.frames = var61;
                             } else {
+                                var cdInst2: tool.Cooldown.CdInst;
                                 cdInst2 = new tool.Cooldown.CdInst(230686720, var61);
                                 petCd.fastCheck.set(230686720, cdInst2);
                                 petCd.cdList.push(cdInst2);
@@ -4080,32 +4080,9 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public override function onResize(): Void {
-        var var34: Int;
-        var var40: Int;
-        var var50: Int;
-        var var55: Int;
-        var eScaleX: Float;
-        var var69: Int;
-        var eFrameData: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var23: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var eScaleY: Float;
-        var var156: Int;
-        var eFrameData2: FrameData;
-        var realX3: Float;
-        var realY3: Float;
-        var realWid3: Float;
-        var realHei3: Float;
-        var var177: h2d.col.IPoint;
-        var rawTileWidth2: Float;
-        var rawTileHeight2: Float;
         super.onResize();
         var ctrap2: h2d.Interactive = this.ctrap;
+        var var34: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var34 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -4114,6 +4091,7 @@ class Game extends Process implements hxbit.Serializable {
         ctrap2.posChanged = true;
         ctrap2.scaleX = var34;
         var ctrap3: h2d.Interactive = this.ctrap;
+        var var40: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var40 = Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -4122,11 +4100,13 @@ class Game extends Process implements hxbit.Serializable {
         ctrap3.posChanged = true;
         ctrap3.scaleY = var40;
         for (e in this.outlines) {
+            var var50: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var50 = Process.CUSTOM_STAGE_WIDTH;
             } else {
                 var50 = hxd.Window.getInstance().get_width();
             }
+            var var55: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var55 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -4136,19 +4116,27 @@ class Game extends Process implements hxbit.Serializable {
             e.x = var50 * 0.5;
             e.posChanged = true;
             e.y = var55 * 0.5;
+            var eScaleX: Float;
             eScaleX = e.scaleX;
+            var var69: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var69 = Process.CUSTOM_STAGE_WIDTH;
             } else {
                 var69 = hxd.Window.getInstance().get_width();
             }
+            var var23: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
+                var eFrameData: FrameData;
                 eFrameData = e.frameData;
                 e.rawTile.setPosition(eFrameData.x, eFrameData.y);
                 e.rawTile.setSize(eFrameData.wid, eFrameData.hei);
+                var realX2: Float;
                 realX2 = eFrameData.realX;
+                var realY2: Float;
                 realY2 = eFrameData.realY;
+                var realWid2: Float;
                 realWid2 = eFrameData.realWid;
+                var realHei2: Float;
                 realHei2 = eFrameData.realHei;
                 var23 = new h2d.col.IPoint();
                 if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
@@ -4161,7 +4149,9 @@ class Game extends Process implements hxbit.Serializable {
                     }
                 }
             } else {
+                var rawTileWidth: Float;
                 rawTileWidth = e.rawTile.width;
+                var rawTileHeight: Float;
                 rawTileHeight = e.rawTile.height;
                 var23 = new h2d.col.IPoint();
                 if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
@@ -4178,19 +4168,27 @@ class Game extends Process implements hxbit.Serializable {
             e.rawTile.dy = var23.y;
             e.posChanged = true;
             e.scaleX = (eScaleX > 0.0 ? 1 : (eScaleX < 0.0 ? -1 : 0)) * var69 / e.rawTile.width;
+            var eScaleY: Float;
             eScaleY = e.scaleY;
+            var var156: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var156 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
                 var156 = hxd.Window.getInstance().get_height();
             }
+            var var177: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
+                var eFrameData2: FrameData;
                 eFrameData2 = e.frameData;
                 e.rawTile.setPosition(eFrameData2.x, eFrameData2.y);
                 e.rawTile.setSize(eFrameData2.wid, eFrameData2.hei);
+                var realX3: Float;
                 realX3 = eFrameData2.realX;
+                var realY3: Float;
                 realY3 = eFrameData2.realY;
+                var realWid3: Float;
                 realWid3 = eFrameData2.realWid;
+                var realHei3: Float;
                 realHei3 = eFrameData2.realHei;
                 var177 = new h2d.col.IPoint();
                 if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
@@ -4203,7 +4201,9 @@ class Game extends Process implements hxbit.Serializable {
                     }
                 }
             } else {
+                var rawTileWidth2: Float;
                 rawTileWidth2 = e.rawTile.width;
+                var rawTileHeight2: Float;
                 rawTileHeight2 = e.rawTile.height;
                 var177 = new h2d.col.IPoint();
                 if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
@@ -4241,20 +4241,15 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function getBiomeVisitCount(id: String): Null<Int> {
-        var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var get2: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
         var var18: Bool;
-        var var36: Array<BiomeStat>;
-        var userStatsBiomes: Array<BiomeStat>;
-        var dataLevel2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId3: haxe.ds.StringMap<Dynamic>;
-        var get3: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
         if (this.user != null && this.user.userStats != null && this.user.userStats.biomes != null) {
             var var23: Array<BiomeStat> = ([] : Array<BiomeStat>);
             for (var11 in this.user.userStats.biomes) {
+                var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataLevel = Data.level;
+                var byId2: haxe.ds.StringMap<Dynamic>;
                 byId2 = dataLevel.byId;
+                var get2: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
                 get2 = dataLevel.byId.get(var11.id);
                 if (get2 != null && get2.id == id) {
                     var23.push(var11);
@@ -4264,6 +4259,8 @@ class Game extends Process implements hxbit.Serializable {
         } else {
             var18 = false;
         }
+        var var36: Array<BiomeStat>;
+        var userStatsBiomes: Array<BiomeStat>;
         if (var18) {
             var36 = ([] : Array<BiomeStat>);
             userStatsBiomes = cast this.user.userStats.biomes;
@@ -4271,8 +4268,11 @@ class Game extends Process implements hxbit.Serializable {
             return null;
         }
         for (var43 in userStatsBiomes) {
+            var dataLevel2: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataLevel2 = Data.level;
+            var byId3: haxe.ds.StringMap<Dynamic>;
             byId3 = dataLevel2.byId;
+            var get3: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
             get3 = dataLevel2.byId.get(var43.id);
             if (get3 != null && get3.id == id) {
                 var36.push(var43);
@@ -4441,7 +4441,6 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function decreasingSlowMo(durationS: Float, spd: Float): Void {
-        var var59: CdInst;
         var var29: Float = 1.0 - this.recentSlowMos / 4.0;
         Boot.ME.slowMo(durationS * (var29 < 0.0 ? 0.0 : (var29 > 1.0 ? 1.0 : var29)), spd, false, false);
         var cd2: Cooldown = this.cd;
@@ -4468,6 +4467,7 @@ class Game extends Process implements hxbit.Serializable {
                 if (var41 <= 0.0) {
                     (null : () -> Dynamic)();
                 } else {
+                    var var59: CdInst;
                     var59 = cd2._getCdObject(88080384);
                     if (var59 == null) {
                         throw 'cannot bind onComplete(${88080384}): cooldown ${88080384} isn\'t running';
@@ -4486,10 +4486,6 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function updateTwitchData(forced: Bool = false): Void {
-        var newChickenUsername: String;
-        var var73: Bool;
-        var thereIsBoss: Bool;
-        var newBossName: String;
         if (this.twitchServerSocket == null || !this.twitchServerSocket.connected) {
             return;
         }
@@ -4504,6 +4500,7 @@ class Game extends Process implements hxbit.Serializable {
         }
         var chicken: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
         var banned: Bool = chicken == null || cast(this.data.twitchBans.get(chicken.userNick), Bool);
+        var newChickenUsername: String;
         if (chicken != null && !chicken.destroyed && !banned) {
             newChickenUsername = chicken.userNick;
         } else {
@@ -4514,12 +4511,14 @@ class Game extends Process implements hxbit.Serializable {
             this.twitchServerSocket.sendMessage("chickenUpdate", haxe.format.JsonPrinter.print({ id: this.lastChickenUpdate }, null, null));
         }
         var boss: en.mob.Boss = (pr.Level.inlineL41(this.curLevel.entitiesByClass, 44161) : Array<en.mob.Boss>)[0];
+        var var73: Bool;
         if (boss != null && boss.life > 0 && !boss.destroyed && this.hero != null) {
             var hero2: en.Hero = this.hero;
             var73 = hero2.life > 0 && !hero2.destroyed;
         } else {
             var73 = false;
         }
+        var thereIsBoss: Bool;
         if (var73) {
             var var36: Null<Int> = 0;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.curLevel.map.infos.flagsProps;
@@ -4543,6 +4542,7 @@ class Game extends Process implements hxbit.Serializable {
         } else {
             thereIsBoss = false;
         }
+        var newBossName: String;
         if (thereIsBoss) {
             newBossName = this.data.twitchBossUser;
         } else {
@@ -4555,37 +4555,6 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public override function update(): Void {
-        var var109: CdInst;
-        var var136: Bool;
-        var var30: tool.Controller.ControllerAccess;
-        var var33: Bool;
-        var var196: ui.Console;
-        var var198: String;
-        var var40: en.Homunculus;
-        var controller3: tool.Controller.ControllerAccess;
-        var var229: Bool;
-        var var240: Bool;
-        var var242: Bool;
-        var parent2: tool.Controller;
-        var var277: Int;
-        var var289: Int;
-        var var298: Bool;
-        var var302: Int;
-        var var50: Bool;
-        var var312: Bool;
-        var var322: en.Homunculus;
-        var controller6: tool.Controller.ControllerAccess;
-        var var340: Bool;
-        var var352: Bool;
-        var var354: Bool;
-        var parent3: tool.Controller;
-        var var399: Int;
-        var var409: Bool;
-        var var413: Int;
-        var var423: Bool;
-        var var427: Int;
-        var var56: Bool;
-        var var437: Bool;
         super.update();
         if (!this.checkedMods) {
             this.checkModsLoading(null);
@@ -4645,6 +4614,7 @@ class Game extends Process implements hxbit.Serializable {
                     if (var88 <= 0.0) {
                         (null : () -> Dynamic)();
                     } else {
+                        var var109: CdInst;
                         var109 = cd2._getCdObject(88080384);
                         if (var109 == null) {
                             throw 'cannot bind onComplete(${88080384}): cooldown ${88080384} isn\'t running';
@@ -4655,7 +4625,10 @@ class Game extends Process implements hxbit.Serializable {
             }
         }
         var controller2: tool.Controller.ControllerAccess = this.controller;
+        var var30: tool.Controller.ControllerAccess;
+        var var33: Bool;
         if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
+            var var136: Bool;
             if (controller2.parent.mode & tool.Controller.ENABLE_KEY == 0) {
                 var136 = false;
             } else {
@@ -4721,7 +4694,9 @@ class Game extends Process implements hxbit.Serializable {
                 var33 = hxd.Key.isPressed(114);
             }
             if (var33) {
+                var var196: ui.Console;
                 var196 = ui.Console.ME;
+                var var198: String;
                 var198 = ui.Console.HIDE_UI;
                 if (var196.flags.exists(var198)) {
                     var196.flags.remove(var198);
@@ -4732,16 +4707,21 @@ class Game extends Process implements hxbit.Serializable {
             }
         }
         var homunculusEnts: Array<en.Homunculus> = pr.Level.inlineL41(this.curLevel.entitiesByClass, 17969);
+        var var242: Bool;
         if (this.hero != null && this.hero.awake) {
             if (this.hero.controlsLocked(true)) {
                 if (homunculusEnts.length > 0) {
+                    var var40: en.Homunculus;
                     var40 = homunculusEnts[0];
+                    var var229: Bool;
                     if (!var40.cd.fastCheck.exists(1166016512)) {
+                        var controller3: tool.Controller.ControllerAccess;
                         controller3 = var40.controller;
                         var229 = controller3.manualLock || controller3.parent.isLocked || controller3.parent.exclusiveId != null && controller3.parent.exclusiveId != controller3.id || Sys.time() < controller3.parent.suspendTimer;
                     } else {
                         var229 = true;
                     }
+                    var var240: Bool;
                     var240 = var229 || var40.forCinematic || var40._level.game.hasCinematic() || var40.cd.fastCheck.exists(255852544) || var40.cd.fastCheck.exists(801112064);
                     var242 = !var240;
                 } else {
@@ -4753,10 +4733,12 @@ class Game extends Process implements hxbit.Serializable {
         } else {
             var242 = false;
         }
+        var var312: Bool;
         if (var242) {
             var controller5: tool.Controller.ControllerAccess = this.controller;
             var var41: Bool = controller5.manualLock;
             if (!var41 && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
+                var parent2: tool.Controller;
                 parent2 = controller5.parent;
                 var41 = parent2.padIsPressed(parent2.get_bindings().padA[8]);
                 if (!var41) {
@@ -4764,13 +4746,16 @@ class Game extends Process implements hxbit.Serializable {
                     if (!var41) {
                         var41 = parent2.padIsPressed(parent2.get_bindings().padC[8]);
                         if (!var41) {
+                            var var277: Int;
                             var277 = parent2.get_bindings().primary[8];
                             if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var277 >= 0) {
                                 var41 = hxd.Key.isPressed(var277);
                             } else {
                                 var41 = false;
                             }
+                            var var298: Bool;
                             if (!var41) {
+                                var var289: Int;
                                 var289 = parent2.get_bindings().secondary[8];
                                 if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var289 >= 0) {
                                     var298 = hxd.Key.isPressed(var289);
@@ -4781,7 +4766,9 @@ class Game extends Process implements hxbit.Serializable {
                                 var298 = true;
                             }
                             if (!var298) {
+                                var var302: Int;
                                 var302 = parent2.get_bindings().third[8];
+                                var var50: Bool;
                                 if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var302 >= 0) {
                                     var50 = hxd.Key.isPressed(var302);
                                 } else {
@@ -4813,16 +4800,21 @@ class Game extends Process implements hxbit.Serializable {
                 new DefaultPause();
             }
         }
+        var var354: Bool;
         if (this.hero != null) {
             if (this.hero.controlsLocked(true)) {
                 if (homunculusEnts.length > 0) {
+                    var var322: en.Homunculus;
                     var322 = homunculusEnts[0];
+                    var var340: Bool;
                     if (!var322.cd.fastCheck.exists(1166016512)) {
+                        var controller6: tool.Controller.ControllerAccess;
                         controller6 = var322.controller;
                         var340 = controller6.manualLock || controller6.parent.isLocked || controller6.parent.exclusiveId != null && controller6.parent.exclusiveId != controller6.id || Sys.time() < controller6.parent.suspendTimer;
                     } else {
                         var340 = true;
                     }
+                    var var352: Bool;
                     var352 = var340 || var322.forCinematic || var322._level.game.hasCinematic() || var322.cd.fastCheck.exists(255852544) || var322.cd.fastCheck.exists(801112064);
                     var354 = !var352;
                 } else {
@@ -4834,18 +4826,24 @@ class Game extends Process implements hxbit.Serializable {
         } else {
             var354 = false;
         }
+        var var437: Bool;
         if (var354) {
             var controller7: tool.Controller.ControllerAccess = this.controller;
             if (!controller7.manualLock && !controller7.parent.isLocked && (controller7.parent.exclusiveId == null || controller7.parent.exclusiveId == controller7.id) && !(Sys.time() < controller7.parent.suspendTimer)) {
+                var parent3: tool.Controller;
                 parent3 = controller7.parent;
                 if (!parent3.padIsPressed(parent3.get_bindings().padA[9]) && !parent3.padIsPressed(parent3.get_bindings().padB[9]) && !parent3.padIsPressed(parent3.get_bindings().padC[9])) {
+                    var var399: Int;
                     var399 = parent3.get_bindings().primary[9];
+                    var var409: Bool;
                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var399 >= 0) {
                         var409 = hxd.Key.isPressed(var399);
                     } else {
                         var409 = false;
                     }
+                    var var423: Bool;
                     if (!var409) {
+                        var var413: Int;
                         var413 = parent3.get_bindings().secondary[9];
                         if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var413 >= 0) {
                             var423 = hxd.Key.isPressed(var413);
@@ -4856,7 +4854,9 @@ class Game extends Process implements hxbit.Serializable {
                         var423 = true;
                     }
                     if (!var423) {
+                        var var427: Int;
                         var427 = parent3.get_bindings().third[9];
+                        var var56: Bool;
                         if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var427 >= 0) {
                             var56 = hxd.Key.isPressed(var427);
                         } else {
@@ -4881,81 +4881,48 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public override function postUpdate(): Void {
-        var outlineColorW: Float;
-        var var68: Float;
-        var ta: Float;
-        var eColor: h3d.Vector;
-        var eAlpha: Float;
-        var var80: Float;
-        var eScaleX: Float;
-        var var88: Int;
-        var eFrameData: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var28: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var sx: Float;
-        var eScaleY: Float;
-        var var173: Int;
-        var eFrameData2: FrameData;
-        var realX3: Float;
-        var realY3: Float;
-        var realWid3: Float;
-        var realHei3: Float;
-        var var193: h2d.col.IPoint;
-        var rawTileWidth2: Float;
-        var rawTileHeight2: Float;
-        var sy: Float;
-        var var271: Float;
-        var var281: Float;
-        var var49: Bool;
-        var var327: Bool;
-        var var345: Int;
-        var var355: Int;
-        var var365: Int;
-        var var367: Float;
-        var var372: Int;
-        var var374: Float;
-        var var376: Float;
-        var var386: Float;
-        var var392: Float;
-        var var402: Float;
-        var var420: Float;
-        var var424: Float;
-        var var452: Float;
-        var var462: Float;
-        var var59: tool.Cooldown.TwitchVote;
         super.postUpdate();
         SpriteLib.TMOD = this.tmod;
         var i: Int = 0;
         for (e in this.outlines) {
+            var outlineColorW: Float;
             outlineColorW = this.outlineColor.w;
+            var var68: Float;
             var68 = Math.cos(this.ftime * 0.08 + 6.28 * i / this.outlines.length);
+            var ta: Float;
             ta = outlineColorW * (0.5 + 0.5 * var68);
+            var eColor: h3d.Vector;
             eColor = e.color;
             eColor.x = this.outlineColor.x;
             eColor.y = this.outlineColor.y;
             eColor.z = this.outlineColor.z;
             eColor.w = 1.0;
+            var eAlpha: Float;
             eAlpha = e.alpha;
+            var var80: Float;
             var80 = ta - e.alpha;
             e.alpha = eAlpha + var80 * 0.15;
+            var eScaleX: Float;
             eScaleX = e.scaleX;
+            var var88: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var88 = Process.CUSTOM_STAGE_WIDTH;
             } else {
                 var88 = hxd.Window.getInstance().get_width();
             }
+            var var28: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
+                var eFrameData: FrameData;
                 eFrameData = e.frameData;
                 e.rawTile.setPosition(eFrameData.x, eFrameData.y);
                 e.rawTile.setSize(eFrameData.wid, eFrameData.hei);
+                var realX2: Float;
                 realX2 = eFrameData.realX;
+                var realY2: Float;
                 realY2 = eFrameData.realY;
+                var realWid2: Float;
                 realWid2 = eFrameData.realWid;
+                var realHei2: Float;
                 realHei2 = eFrameData.realHei;
                 var28 = new h2d.col.IPoint();
                 if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
@@ -4968,7 +4935,9 @@ class Game extends Process implements hxbit.Serializable {
                     }
                 }
             } else {
+                var rawTileWidth: Float;
                 rawTileWidth = e.rawTile.width;
+                var rawTileHeight: Float;
                 rawTileHeight = e.rawTile.height;
                 var28 = new h2d.col.IPoint();
                 if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
@@ -4983,20 +4952,29 @@ class Game extends Process implements hxbit.Serializable {
             }
             e.rawTile.dx = var28.x;
             e.rawTile.dy = var28.y;
+            var sx: Float;
             sx = (eScaleX > 0.0 ? 1 : (eScaleX < 0.0 ? -1 : 0)) * var88 / e.rawTile.width;
+            var eScaleY: Float;
             eScaleY = e.scaleY;
+            var var173: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var173 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
                 var173 = hxd.Window.getInstance().get_height();
             }
+            var var193: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
+                var eFrameData2: FrameData;
                 eFrameData2 = e.frameData;
                 e.rawTile.setPosition(eFrameData2.x, eFrameData2.y);
                 e.rawTile.setSize(eFrameData2.wid, eFrameData2.hei);
+                var realX3: Float;
                 realX3 = eFrameData2.realX;
+                var realY3: Float;
                 realY3 = eFrameData2.realY;
+                var realWid3: Float;
                 realWid3 = eFrameData2.realWid;
+                var realHei3: Float;
                 realHei3 = eFrameData2.realHei;
                 var193 = new h2d.col.IPoint();
                 if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
@@ -5009,7 +4987,9 @@ class Game extends Process implements hxbit.Serializable {
                     }
                 }
             } else {
+                var rawTileWidth2: Float;
                 rawTileWidth2 = e.rawTile.width;
+                var rawTileHeight2: Float;
                 rawTileHeight2 = e.rawTile.height;
                 var193 = new h2d.col.IPoint();
                 if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
@@ -5024,19 +5004,24 @@ class Game extends Process implements hxbit.Serializable {
             }
             e.rawTile.dx = var193.x;
             e.rawTile.dy = var193.y;
+            var sy: Float;
             sy = (eScaleY > 0.0 ? 1 : (eScaleY < 0.0 ? -1 : 0)) * var173 / e.rawTile.height;
+            var var271: Float;
             var271 = Math.cos(this.ftime * 0.021);
             e.posChanged = true;
             e.scaleX = sx * (1.03 + 0.03 * var271);
+            var var281: Float;
             var281 = Math.cos(this.ftime * 0.03);
             e.posChanged = true;
             e.scaleY = sy * (1.03 + 0.03 * var281);
             i++;
         }
+        var var327: Bool;
         if (this.curLevel != null) {
             var curLevelMap: LevelMap = this.curLevel.map;
             var var44: Null<Int> = 3;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = curLevelMap.infos.flagsProps;
+            var var49: Bool;
             if (null != null) {
                 var49 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
             } else {
@@ -5065,6 +5050,7 @@ class Game extends Process implements hxbit.Serializable {
             var r: Float = (var330 < 0.0 ? 0.0 : (var330 > 1.0 ? 1.0 : var330));
             for (e1 in this.darkness) {
                 e1.set_visible(true);
+                var var345: Int;
                 if (Process.CUSTOM_STAGE_WIDTH > 0) {
                     var345 = Process.CUSTOM_STAGE_WIDTH;
                 } else {
@@ -5072,6 +5058,7 @@ class Game extends Process implements hxbit.Serializable {
                 }
                 e1.posChanged = true;
                 e1.x = var345 * 0.5;
+                var var355: Int;
                 if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                     var355 = Process.CUSTOM_STAGE_HEIGHT;
                 } else {
@@ -5079,33 +5066,43 @@ class Game extends Process implements hxbit.Serializable {
                 }
                 e1.posChanged = true;
                 e1.y = var355 * 0.5;
+                var var365: Int;
                 if (Process.CUSTOM_STAGE_WIDTH > 0) {
                     var365 = Process.CUSTOM_STAGE_WIDTH;
                 } else {
                     var365 = hxd.Window.getInstance().get_width();
                 }
+                var var367: Float;
                 var367 = var365;
+                var var372: Int;
                 if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                     var372 = Process.CUSTOM_STAGE_HEIGHT;
                 } else {
                     var372 = hxd.Window.getInstance().get_height();
                 }
+                var var374: Float;
                 var374 = var372;
+                var var376: Float;
                 if (var374 < var367) {
                     var376 = var367;
                 } else {
                     var376 = var374;
                 }
+                var var386: Float;
                 var386 = 1.3 * var376 / e1.tile.width + (1.0 - r) * 0.5;
+                var var392: Float;
                 var392 = Math.cos(this.ftime * 0.021);
                 e1.posChanged = true;
                 e1.scaleX = var386 * (1.03 + 0.03 * var392);
+                var var402: Float;
                 var402 = Math.cos(this.ftime * 0.03);
                 e1.posChanged = true;
                 e1.scaleY = var386 * (1.03 + 0.03 * var402);
                 e1.posChanged = true;
+                var var420: Float;
                 var420 = e1.rotation + (i + 1) * 0.0002 * (i % 2 == 0 ? -1 : 1);
                 e1.rotation = var420;
+                var var424: Float;
                 var424 = (r - 0.5) * 2.0;
                 e1.alpha = ((r - 0.5) * 2.0 < 0.0 ? 0.0 : (var424 > 1.0 ? 1.0 : var424));
                 i++;
@@ -5130,12 +5127,14 @@ class Game extends Process implements hxbit.Serializable {
             var listenerPosition: h3d.Vector = listener.position;
             var hero4: en.Hero = this.hero;
             var hero3: en.Hero = this.hero;
+            var var452: Float;
             if (hero4.spr != null) {
                 var452 = hero4.spr.x;
             } else {
                 var452 = (hero4.cx + hero4.xr) * 24.0;
             }
             listenerPosition.x = var452 / 24.0;
+            var var462: Float;
             if (hero3.spr != null) {
                 var462 = hero3.spr.y;
             } else {
@@ -5152,6 +5151,7 @@ class Game extends Process implements hxbit.Serializable {
         }
         i = 0;
         while (i < this.twitchVotes.length) {
+            var var59: tool.Cooldown.TwitchVote;
             var59 = this.twitchVotes[i];
             if (var59.destroyed) {
                 this.twitchVotes[i].dispose();
@@ -5190,327 +5190,6 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out6: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var ofString2: haxe.io.Bytes;
-        var length2: Int;
-        var var97: Int;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
-        var pos8: Int;
-        var b8: hl.Bytes;
-        var pos9: Int;
-        var pos10: Int;
-        var get2: Dynamic;
-        var var25: Float;
-        var out10: haxe.io.BytesBuffer;
-        var pos11: Int;
-        var pos12: Int;
-        var bytesAlignBuffer: hl.Bytes;
-        var var146: Single;
-        var pos13: Int;
-        var out12: haxe.io.BytesBuffer;
-        var b10: hl.Bytes;
-        var pos15: Int;
-        var out13: haxe.io.BytesBuffer;
-        var b11: hl.Bytes;
-        var pos16: Int;
-        var out14: haxe.io.BytesBuffer;
-        var out16: haxe.io.BytesBuffer;
-        var b13: hl.Bytes;
-        var pos18: Int;
-        var out17: haxe.io.BytesBuffer;
-        var b14: hl.Bytes;
-        var pos19: Int;
-        var out18: haxe.io.BytesBuffer;
-        var out19: haxe.io.BytesBuffer;
-        var b15: hl.Bytes;
-        var pos20: Int;
-        var out20: haxe.io.BytesBuffer;
-        var b16: hl.Bytes;
-        var pos21: Int;
-        var out21: haxe.io.BytesBuffer;
-        var vEndKind: String;
-        var out22: haxe.io.BytesBuffer;
-        var b17: hl.Bytes;
-        var pos22: Int;
-        var ofString3: haxe.io.Bytes;
-        var var307: Int;
-        var out23: haxe.io.BytesBuffer;
-        var b18: hl.Bytes;
-        var pos23: Int;
-        var out24: haxe.io.BytesBuffer;
-        var b19: hl.Bytes;
-        var pos24: Int;
-        var out25: haxe.io.BytesBuffer;
-        var vForge: Array<Float>;
-        var out26: haxe.io.BytesBuffer;
-        var b20: hl.Bytes;
-        var pos25: Int;
-        var var357: Int;
-        var out27: haxe.io.BytesBuffer;
-        var b21: hl.Bytes;
-        var pos26: Int;
-        var out28: haxe.io.BytesBuffer;
-        var b22: hl.Bytes;
-        var pos27: Int;
-        var out29: haxe.io.BytesBuffer;
-        var out30: haxe.io.BytesBuffer;
-        var pos28: Int;
-        var pos29: Int;
-        var bytesAlignBuffer2: hl.Bytes;
-        var var411: Single;
-        var pos30: Int;
-        var vHistory: Array<{ var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; }>;
-        var out32: haxe.io.BytesBuffer;
-        var b24: hl.Bytes;
-        var pos32: Int;
-        var var446: Int;
-        var out33: haxe.io.BytesBuffer;
-        var b25: hl.Bytes;
-        var pos33: Int;
-        var out34: haxe.io.BytesBuffer;
-        var b26: hl.Bytes;
-        var pos34: Int;
-        var out35: haxe.io.BytesBuffer;
-        var out36: haxe.io.BytesBuffer;
-        var b27: hl.Bytes;
-        var pos35: Int;
-        var var491: Int;
-        var var496: Int;
-        var out37: haxe.io.BytesBuffer;
-        var b28: hl.Bytes;
-        var pos36: Int;
-        var out38: haxe.io.BytesBuffer;
-        var b29: hl.Bytes;
-        var pos37: Int;
-        var out39: haxe.io.BytesBuffer;
-        var pos38: Int;
-        var b30: hl.Bytes;
-        var pos39: Int;
-        var pos40: Int;
-        var brut2: Int;
-        var out40: haxe.io.BytesBuffer;
-        var b31: hl.Bytes;
-        var pos41: Int;
-        var out41: haxe.io.BytesBuffer;
-        var b32: hl.Bytes;
-        var pos42: Int;
-        var out42: haxe.io.BytesBuffer;
-        var pos43: Int;
-        var b33: hl.Bytes;
-        var pos44: Int;
-        var pos45: Int;
-        var cellsEarned2: Int;
-        var out43: haxe.io.BytesBuffer;
-        var b34: hl.Bytes;
-        var pos46: Int;
-        var out44: haxe.io.BytesBuffer;
-        var b35: hl.Bytes;
-        var pos47: Int;
-        var out45: haxe.io.BytesBuffer;
-        var pos48: Int;
-        var b36: hl.Bytes;
-        var pos49: Int;
-        var pos50: Int;
-        var level2: String;
-        var out46: haxe.io.BytesBuffer;
-        var b37: hl.Bytes;
-        var pos51: Int;
-        var ofString4: haxe.io.Bytes;
-        var length3: Int;
-        var var604: Int;
-        var out47: haxe.io.BytesBuffer;
-        var b38: hl.Bytes;
-        var pos52: Int;
-        var out48: haxe.io.BytesBuffer;
-        var b39: hl.Bytes;
-        var pos53: Int;
-        var out49: haxe.io.BytesBuffer;
-        var pos54: Int;
-        var b40: hl.Bytes;
-        var pos55: Int;
-        var pos56: Int;
-        var surv2: Int;
-        var out50: haxe.io.BytesBuffer;
-        var b41: hl.Bytes;
-        var pos57: Int;
-        var out51: haxe.io.BytesBuffer;
-        var b42: hl.Bytes;
-        var pos58: Int;
-        var out52: haxe.io.BytesBuffer;
-        var pos59: Int;
-        var b43: hl.Bytes;
-        var pos60: Int;
-        var pos61: Int;
-        var tact2: Int;
-        var out53: haxe.io.BytesBuffer;
-        var b44: hl.Bytes;
-        var pos62: Int;
-        var out54: haxe.io.BytesBuffer;
-        var b45: hl.Bytes;
-        var pos63: Int;
-        var out55: haxe.io.BytesBuffer;
-        var pos64: Int;
-        var b46: hl.Bytes;
-        var pos65: Int;
-        var pos66: Int;
-        var time2: Int;
-        var out56: haxe.io.BytesBuffer;
-        var b47: hl.Bytes;
-        var pos67: Int;
-        var out57: haxe.io.BytesBuffer;
-        var b48: hl.Bytes;
-        var pos68: Int;
-        var out58: haxe.io.BytesBuffer;
-        var pos69: Int;
-        var b49: hl.Bytes;
-        var pos70: Int;
-        var pos71: Int;
-        var vMeta: Array<String>;
-        var out60: haxe.io.BytesBuffer;
-        var b51: hl.Bytes;
-        var pos73: Int;
-        var var757: Int;
-        var out61: haxe.io.BytesBuffer;
-        var b52: hl.Bytes;
-        var pos74: Int;
-        var out62: haxe.io.BytesBuffer;
-        var b53: hl.Bytes;
-        var pos75: Int;
-        var out63: haxe.io.BytesBuffer;
-        var out64: haxe.io.BytesBuffer;
-        var b54: hl.Bytes;
-        var pos76: Int;
-        var ofString5: haxe.io.Bytes;
-        var length4: Int;
-        var var807: Int;
-        var out65: haxe.io.BytesBuffer;
-        var b55: hl.Bytes;
-        var pos77: Int;
-        var out66: haxe.io.BytesBuffer;
-        var b56: hl.Bytes;
-        var pos78: Int;
-        var out67: haxe.io.BytesBuffer;
-        var pos79: Int;
-        var b57: hl.Bytes;
-        var pos80: Int;
-        var pos81: Int;
-        var out68: haxe.io.BytesBuffer;
-        var b58: hl.Bytes;
-        var pos82: Int;
-        var out69: haxe.io.BytesBuffer;
-        var b59: hl.Bytes;
-        var pos83: Int;
-        var out70: haxe.io.BytesBuffer;
-        var out72: haxe.io.BytesBuffer;
-        var b61: hl.Bytes;
-        var pos85: Int;
-        var out73: haxe.io.BytesBuffer;
-        var b62: hl.Bytes;
-        var pos86: Int;
-        var out74: haxe.io.BytesBuffer;
-        var out76: haxe.io.BytesBuffer;
-        var b64: hl.Bytes;
-        var pos88: Int;
-        var out77: haxe.io.BytesBuffer;
-        var b65: hl.Bytes;
-        var pos89: Int;
-        var out78: haxe.io.BytesBuffer;
-        var out80: haxe.io.BytesBuffer;
-        var b67: hl.Bytes;
-        var pos91: Int;
-        var out81: haxe.io.BytesBuffer;
-        var b68: hl.Bytes;
-        var pos92: Int;
-        var out82: haxe.io.BytesBuffer;
-        var out87: haxe.io.BytesBuffer;
-        var b72: hl.Bytes;
-        var pos96: Int;
-        var out88: haxe.io.BytesBuffer;
-        var b73: hl.Bytes;
-        var pos97: Int;
-        var out89: haxe.io.BytesBuffer;
-        var out90: haxe.io.BytesBuffer;
-        var b74: hl.Bytes;
-        var pos98: Int;
-        var ofString6: haxe.io.Bytes;
-        var length5: Int;
-        var var1120: Int;
-        var out91: haxe.io.BytesBuffer;
-        var b75: hl.Bytes;
-        var pos99: Int;
-        var out92: haxe.io.BytesBuffer;
-        var b76: hl.Bytes;
-        var pos100: Int;
-        var out93: haxe.io.BytesBuffer;
-        var pos101: Int;
-        var b77: hl.Bytes;
-        var pos102: Int;
-        var pos103: Int;
-        var get3: Dynamic;
-        var var1157: Int;
-        var out94: haxe.io.BytesBuffer;
-        var b78: hl.Bytes;
-        var pos104: Int;
-        var out99: haxe.io.BytesBuffer;
-        var b82: hl.Bytes;
-        var pos108: Int;
-        var out100: haxe.io.BytesBuffer;
-        var b83: hl.Bytes;
-        var pos109: Int;
-        var out101: haxe.io.BytesBuffer;
-        var out107: haxe.io.BytesBuffer;
-        var b87: hl.Bytes;
-        var pos113: Int;
-        var out108: haxe.io.BytesBuffer;
-        var b88: hl.Bytes;
-        var pos114: Int;
-        var out109: haxe.io.BytesBuffer;
-        var out112: haxe.io.BytesBuffer;
-        var b91: hl.Bytes;
-        var pos117: Int;
-        var out113: haxe.io.BytesBuffer;
-        var b92: hl.Bytes;
-        var pos118: Int;
-        var out114: haxe.io.BytesBuffer;
-        var out117: haxe.io.BytesBuffer;
-        var b95: hl.Bytes;
-        var pos121: Int;
-        var out118: haxe.io.BytesBuffer;
-        var b96: hl.Bytes;
-        var pos122: Int;
-        var out119: haxe.io.BytesBuffer;
-        var out120: haxe.io.BytesBuffer;
-        var b97: hl.Bytes;
-        var pos123: Int;
-        var ofString8: haxe.io.Bytes;
-        var length6: Int;
-        var var1474: Int;
-        var out121: haxe.io.BytesBuffer;
-        var b98: hl.Bytes;
-        var pos124: Int;
-        var out122: haxe.io.BytesBuffer;
-        var b99: hl.Bytes;
-        var pos125: Int;
-        var out123: haxe.io.BytesBuffer;
-        var pos126: Int;
-        var b100: hl.Bytes;
-        var pos127: Int;
-        var pos128: Int;
         __ctx.addKnownRef(this.data);
         var dmgTracking2: haxe.ds.StringMap<Float> = this.dmgTracking;
         if (dmgTracking2 == null) {
@@ -5530,23 +5209,30 @@ class Game extends Process implements hxbit.Serializable {
             }
             var var51: Int = var12.length + 1;
             if (var51 >= 0 && var51 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var51;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -5556,65 +5242,90 @@ class Game extends Process implements hxbit.Serializable {
             }
             for (var84 in var12) {
                 if (var84 == null) {
+                    var out6: haxe.io.BytesBuffer;
                     out6 = __ctx.out;
                     if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                         (@:privateAccess out6.__expand(0));
                     }
+                    var b5: hl.Bytes;
                     b5 = (@:privateAccess out6.b);
+                    var pos5: Int;
                     pos5 = (@:privateAccess out6.pos);
                     @:privateAccess out6.pos = pos5 + 1;
                     b5[pos5] = 0;
                 } else {
+                    var ofString2: haxe.io.Bytes;
                     ofString2 = haxe.io.Bytes.ofString(var84, null);
+                    var length2: Int;
                     length2 = ofString2.length;
+                    var var97: Int;
                     var97 = ofString2.length + 1;
                     if (var97 >= 0 && var97 < 128) {
+                        var out7: haxe.io.BytesBuffer;
                         out7 = __ctx.out;
                         if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                             (@:privateAccess out7.__expand(0));
                         }
+                        var b6: hl.Bytes;
                         b6 = (@:privateAccess out7.b);
+                        var pos6: Int;
                         pos6 = (@:privateAccess out7.pos);
                         @:privateAccess out7.pos = pos6 + 1;
                         b6[pos6] = var97;
                     } else {
+                        var out8: haxe.io.BytesBuffer;
                         out8 = __ctx.out;
                         if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                             (@:privateAccess out8.__expand(0));
                         }
+                        var b7: hl.Bytes;
                         b7 = (@:privateAccess out8.b);
+                        var pos7: Int;
                         pos7 = (@:privateAccess out8.pos);
                         @:privateAccess out8.pos = pos7 + 1;
                         b7[pos7] = 128;
+                        var out9: haxe.io.BytesBuffer;
                         out9 = __ctx.out;
+                        var pos8: Int;
                         pos8 = (@:privateAccess out9.pos);
                         if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                             (@:privateAccess out9.__expand(0));
                         }
+                        var b8: hl.Bytes;
                         b8 = (@:privateAccess out9.b);
+                        var pos9: Int;
                         pos9 = (@:privateAccess out9.pos);
                         b8.setI32((@:privateAccess out9.pos), var97);
+                        var pos10: Int;
                         pos10 = (@:privateAccess out9.pos);
                         @:privateAccess out9.pos += 4;
                     }
                     (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
                 }
+                var get2: Dynamic;
                 get2 = dmgTracking2.get(var84);
+                var var25: Float;
                 var25 = cast(get2, Float);
+                var out10: haxe.io.BytesBuffer;
                 out10 = __ctx.out;
+                var pos11: Int;
                 pos11 = (@:privateAccess out10.pos);
                 if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
                     (@:privateAccess out10.__expand(0));
                 }
+                var pos12: Int;
                 pos12 = (@:privateAccess out10.pos);
                 if ((@:privateAccess out10.pos) & 3 == 0) {
                     (@:privateAccess out10.b).setF32((@:privateAccess out10.pos), var25);
                 } else {
+                    var bytesAlignBuffer: hl.Bytes;
                     bytesAlignBuffer = (@:privateAccess haxe.io.Bytes.alignBuffer);
+                    var var146: Single;
                     var146 = var25;
                     bytesAlignBuffer.setF32(0, var146);
                     ((@:privateAccess out10.b)).blit((@:privateAccess out10.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                 }
+                var pos13: Int;
                 pos13 = (@:privateAccess out10.pos);
                 @:privateAccess out10.pos += 4;
             }
@@ -5634,23 +5345,30 @@ class Game extends Process implements hxbit.Serializable {
         } else {
             var var169: Int = subLevels2.length + 1;
             if (var169 >= 0 && var169 < 128) {
+                var out12: haxe.io.BytesBuffer;
                 out12 = __ctx.out;
                 if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
                     (@:privateAccess out12.__expand(0));
                 }
+                var b10: hl.Bytes;
                 b10 = (@:privateAccess out12.b);
+                var pos15: Int;
                 pos15 = (@:privateAccess out12.pos);
                 @:privateAccess out12.pos = pos15 + 1;
                 b10[pos15] = var169;
             } else {
+                var out13: haxe.io.BytesBuffer;
                 out13 = __ctx.out;
                 if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
                     (@:privateAccess out13.__expand(0));
                 }
+                var b11: hl.Bytes;
                 b11 = (@:privateAccess out13.b);
+                var pos16: Int;
                 pos16 = (@:privateAccess out13.pos);
                 @:privateAccess out13.pos = pos16 + 1;
                 b11[pos16] = 128;
+                var out14: haxe.io.BytesBuffer;
                 out14 = __ctx.out;
                 if ((@:privateAccess out14.size) < (@:privateAccess out14.pos) + 4) {
                     (@:privateAccess out14.__expand(0));
@@ -5688,23 +5406,30 @@ class Game extends Process implements hxbit.Serializable {
             }
             var var228: Int = fbits + 1;
             if (fbits + 1 >= 0 && fbits + 1 < 128) {
+                var out16: haxe.io.BytesBuffer;
                 out16 = __ctx.out;
                 if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
                     (@:privateAccess out16.__expand(0));
                 }
+                var b13: hl.Bytes;
                 b13 = (@:privateAccess out16.b);
+                var pos18: Int;
                 pos18 = (@:privateAccess out16.pos);
                 @:privateAccess out16.pos = pos18 + 1;
                 b13[pos18] = var228;
             } else {
+                var out17: haxe.io.BytesBuffer;
                 out17 = __ctx.out;
                 if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
                     (@:privateAccess out17.__expand(0));
                 }
+                var b14: hl.Bytes;
                 b14 = (@:privateAccess out17.b);
+                var pos19: Int;
                 pos19 = (@:privateAccess out17.pos);
                 @:privateAccess out17.pos = pos19 + 1;
                 b14[pos19] = 128;
+                var out18: haxe.io.BytesBuffer;
                 out18 = __ctx.out;
                 if ((@:privateAccess out18.size) < (@:privateAccess out18.pos) + 4) {
                     (@:privateAccess out18.__expand(0));
@@ -5714,23 +5439,30 @@ class Game extends Process implements hxbit.Serializable {
             }
             var vBossRune: Int = v.bossRune;
             if (vBossRune >= 0 && vBossRune < 128) {
+                var out19: haxe.io.BytesBuffer;
                 out19 = __ctx.out;
                 if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
                     (@:privateAccess out19.__expand(0));
                 }
+                var b15: hl.Bytes;
                 b15 = (@:privateAccess out19.b);
+                var pos20: Int;
                 pos20 = (@:privateAccess out19.pos);
                 @:privateAccess out19.pos = pos20 + 1;
                 b15[pos20] = vBossRune;
             } else {
+                var out20: haxe.io.BytesBuffer;
                 out20 = __ctx.out;
                 if ((@:privateAccess out20.pos) == (@:privateAccess out20.size)) {
                     (@:privateAccess out20.__expand(0));
                 }
+                var b16: hl.Bytes;
                 b16 = (@:privateAccess out20.b);
+                var pos21: Int;
                 pos21 = (@:privateAccess out20.pos);
                 @:privateAccess out20.pos = pos21 + 1;
                 b16[pos21] = 128;
+                var out21: haxe.io.BytesBuffer;
                 out21 = __ctx.out;
                 if ((@:privateAccess out21.size) < (@:privateAccess out21.pos) + 4) {
                     (@:privateAccess out21.__expand(0));
@@ -5739,37 +5471,50 @@ class Game extends Process implements hxbit.Serializable {
                 @:privateAccess out21.pos += 4;
             }
             if (fbits & 1 != 0) {
+                var vEndKind: String;
                 vEndKind = v.endKind;
                 if (vEndKind == null) {
+                    var out22: haxe.io.BytesBuffer;
                     out22 = __ctx.out;
                     if ((@:privateAccess out22.pos) == (@:privateAccess out22.size)) {
                         (@:privateAccess out22.__expand(0));
                     }
+                    var b17: hl.Bytes;
                     b17 = (@:privateAccess out22.b);
+                    var pos22: Int;
                     pos22 = (@:privateAccess out22.pos);
                     @:privateAccess out22.pos = pos22 + 1;
                     b17[pos22] = 0;
                 } else {
+                    var ofString3: haxe.io.Bytes;
                     ofString3 = haxe.io.Bytes.ofString(vEndKind, null);
+                    var var307: Int;
                     var307 = ofString3.length + 1;
                     if (var307 >= 0 && var307 < 128) {
+                        var out23: haxe.io.BytesBuffer;
                         out23 = __ctx.out;
                         if ((@:privateAccess out23.pos) == (@:privateAccess out23.size)) {
                             (@:privateAccess out23.__expand(0));
                         }
+                        var b18: hl.Bytes;
                         b18 = (@:privateAccess out23.b);
+                        var pos23: Int;
                         pos23 = (@:privateAccess out23.pos);
                         @:privateAccess out23.pos = pos23 + 1;
                         b18[pos23] = var307;
                     } else {
+                        var out24: haxe.io.BytesBuffer;
                         out24 = __ctx.out;
                         if ((@:privateAccess out24.pos) == (@:privateAccess out24.size)) {
                             (@:privateAccess out24.__expand(0));
                         }
+                        var b19: hl.Bytes;
                         b19 = (@:privateAccess out24.b);
+                        var pos24: Int;
                         pos24 = (@:privateAccess out24.pos);
                         @:privateAccess out24.pos = pos24 + 1;
                         b19[pos24] = 128;
+                        var out25: haxe.io.BytesBuffer;
                         out25 = __ctx.out;
                         if ((@:privateAccess out25.size) < (@:privateAccess out25.pos) + 4) {
                             (@:privateAccess out25.__expand(0));
@@ -5781,36 +5526,48 @@ class Game extends Process implements hxbit.Serializable {
                 }
             }
             if (fbits & 2 != 0) {
+                var vForge: Array<Float>;
                 vForge = v.forge;
                 if (vForge == null) {
+                    var out26: haxe.io.BytesBuffer;
                     out26 = __ctx.out;
                     if ((@:privateAccess out26.pos) == (@:privateAccess out26.size)) {
                         (@:privateAccess out26.__expand(0));
                     }
+                    var b20: hl.Bytes;
                     b20 = (@:privateAccess out26.b);
+                    var pos25: Int;
                     pos25 = (@:privateAccess out26.pos);
                     @:privateAccess out26.pos = pos25 + 1;
                     b20[pos25] = 0;
                 } else {
+                    var var357: Int;
                     var357 = vForge.length + 1;
                     if (var357 >= 0 && var357 < 128) {
+                        var out27: haxe.io.BytesBuffer;
                         out27 = __ctx.out;
                         if ((@:privateAccess out27.pos) == (@:privateAccess out27.size)) {
                             (@:privateAccess out27.__expand(0));
                         }
+                        var b21: hl.Bytes;
                         b21 = (@:privateAccess out27.b);
+                        var pos26: Int;
                         pos26 = (@:privateAccess out27.pos);
                         @:privateAccess out27.pos = pos26 + 1;
                         b21[pos26] = var357;
                     } else {
+                        var out28: haxe.io.BytesBuffer;
                         out28 = __ctx.out;
                         if ((@:privateAccess out28.pos) == (@:privateAccess out28.size)) {
                             (@:privateAccess out28.__expand(0));
                         }
+                        var b22: hl.Bytes;
                         b22 = (@:privateAccess out28.b);
+                        var pos27: Int;
                         pos27 = (@:privateAccess out28.pos);
                         @:privateAccess out28.pos = pos27 + 1;
                         b22[pos27] = 128;
+                        var out29: haxe.io.BytesBuffer;
                         out29 = __ctx.out;
                         if ((@:privateAccess out29.size) < (@:privateAccess out29.pos) + 4) {
                             (@:privateAccess out29.__expand(0));
@@ -5819,20 +5576,26 @@ class Game extends Process implements hxbit.Serializable {
                         @:privateAccess out29.pos += 4;
                     }
                     for (var391 in vForge) {
+                        var out30: haxe.io.BytesBuffer;
                         out30 = __ctx.out;
+                        var pos28: Int;
                         pos28 = (@:privateAccess out30.pos);
                         if ((@:privateAccess out30.size) < (@:privateAccess out30.pos) + 4) {
                             (@:privateAccess out30.__expand(0));
                         }
+                        var pos29: Int;
                         pos29 = (@:privateAccess out30.pos);
                         if ((@:privateAccess out30.pos) & 3 == 0) {
                             (@:privateAccess out30.b).setF32((@:privateAccess out30.pos), var391);
                         } else {
+                            var bytesAlignBuffer2: hl.Bytes;
                             bytesAlignBuffer2 = (@:privateAccess haxe.io.Bytes.alignBuffer);
+                            var var411: Single;
                             var411 = var391;
                             bytesAlignBuffer2.setF32(0, var411);
                             ((@:privateAccess out30.b)).blit((@:privateAccess out30.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                         }
+                        var pos30: Int;
                         pos30 = (@:privateAccess out30.pos);
                         @:privateAccess out30.pos += 4;
                     }
@@ -5848,36 +5611,48 @@ class Game extends Process implements hxbit.Serializable {
             @:privateAccess out31.pos = pos31 + 1;
             b23[pos31] = var422;
             if (fbits & 4 != 0) {
+                var vHistory: Array<{ var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; }>;
                 vHistory = cast v.history;
                 if (vHistory == null) {
+                    var out32: haxe.io.BytesBuffer;
                     out32 = __ctx.out;
                     if ((@:privateAccess out32.pos) == (@:privateAccess out32.size)) {
                         (@:privateAccess out32.__expand(0));
                     }
+                    var b24: hl.Bytes;
                     b24 = (@:privateAccess out32.b);
+                    var pos32: Int;
                     pos32 = (@:privateAccess out32.pos);
                     @:privateAccess out32.pos = pos32 + 1;
                     b24[pos32] = 0;
                 } else {
+                    var var446: Int;
                     var446 = vHistory.length + 1;
                     if (var446 >= 0 && var446 < 128) {
+                        var out33: haxe.io.BytesBuffer;
                         out33 = __ctx.out;
                         if ((@:privateAccess out33.pos) == (@:privateAccess out33.size)) {
                             (@:privateAccess out33.__expand(0));
                         }
+                        var b25: hl.Bytes;
                         b25 = (@:privateAccess out33.b);
+                        var pos33: Int;
                         pos33 = (@:privateAccess out33.pos);
                         @:privateAccess out33.pos = pos33 + 1;
                         b25[pos33] = var446;
                     } else {
+                        var out34: haxe.io.BytesBuffer;
                         out34 = __ctx.out;
                         if ((@:privateAccess out34.pos) == (@:privateAccess out34.size)) {
                             (@:privateAccess out34.__expand(0));
                         }
+                        var b26: hl.Bytes;
                         b26 = (@:privateAccess out34.b);
+                        var pos34: Int;
                         pos34 = (@:privateAccess out34.pos);
                         @:privateAccess out34.pos = pos34 + 1;
                         b26[pos34] = 128;
+                        var out35: haxe.io.BytesBuffer;
                         out35 = __ctx.out;
                         if ((@:privateAccess out35.size) < (@:privateAccess out35.pos) + 4) {
                             (@:privateAccess out35.__expand(0));
@@ -5887,243 +5662,337 @@ class Game extends Process implements hxbit.Serializable {
                     }
                     for (var32 in vHistory) {
                         if (var32 == null) {
+                            var out36: haxe.io.BytesBuffer;
                             out36 = __ctx.out;
                             if ((@:privateAccess out36.pos) == (@:privateAccess out36.size)) {
                                 (@:privateAccess out36.__expand(0));
                             }
+                            var b27: hl.Bytes;
                             b27 = (@:privateAccess out36.b);
+                            var pos35: Int;
                             pos35 = (@:privateAccess out36.pos);
                             @:privateAccess out36.pos = pos35 + 1;
                             b27[pos35] = 0;
                         } else {
+                            var var491: Int;
                             var491 = 0;
                             if (var32.level != null) {
                                 var491 = var491 | 1;
                             }
+                            var var496: Int;
                             var496 = var491 + 1;
                             if (var491 + 1 >= 0 && var491 + 1 < 128) {
+                                var out37: haxe.io.BytesBuffer;
                                 out37 = __ctx.out;
                                 if ((@:privateAccess out37.pos) == (@:privateAccess out37.size)) {
                                     (@:privateAccess out37.__expand(0));
                                 }
+                                var b28: hl.Bytes;
                                 b28 = (@:privateAccess out37.b);
+                                var pos36: Int;
                                 pos36 = (@:privateAccess out37.pos);
                                 @:privateAccess out37.pos = pos36 + 1;
                                 b28[pos36] = var496;
                             } else {
+                                var out38: haxe.io.BytesBuffer;
                                 out38 = __ctx.out;
                                 if ((@:privateAccess out38.pos) == (@:privateAccess out38.size)) {
                                     (@:privateAccess out38.__expand(0));
                                 }
+                                var b29: hl.Bytes;
                                 b29 = (@:privateAccess out38.b);
+                                var pos37: Int;
                                 pos37 = (@:privateAccess out38.pos);
                                 @:privateAccess out38.pos = pos37 + 1;
                                 b29[pos37] = 128;
+                                var out39: haxe.io.BytesBuffer;
                                 out39 = __ctx.out;
+                                var pos38: Int;
                                 pos38 = (@:privateAccess out39.pos);
                                 if ((@:privateAccess out39.size) < (@:privateAccess out39.pos) + 4) {
                                     (@:privateAccess out39.__expand(0));
                                 }
+                                var b30: hl.Bytes;
                                 b30 = (@:privateAccess out39.b);
+                                var pos39: Int;
                                 pos39 = (@:privateAccess out39.pos);
                                 b30.setI32((@:privateAccess out39.pos), var496);
+                                var pos40: Int;
                                 pos40 = (@:privateAccess out39.pos);
                                 @:privateAccess out39.pos += 4;
                             }
+                            var brut2: Int;
                             brut2 = var32.brut;
                             if (brut2 >= 0 && brut2 < 128) {
+                                var out40: haxe.io.BytesBuffer;
                                 out40 = __ctx.out;
                                 if ((@:privateAccess out40.pos) == (@:privateAccess out40.size)) {
                                     (@:privateAccess out40.__expand(0));
                                 }
+                                var b31: hl.Bytes;
                                 b31 = (@:privateAccess out40.b);
+                                var pos41: Int;
                                 pos41 = (@:privateAccess out40.pos);
                                 @:privateAccess out40.pos = pos41 + 1;
                                 b31[pos41] = brut2;
                             } else {
+                                var out41: haxe.io.BytesBuffer;
                                 out41 = __ctx.out;
                                 if ((@:privateAccess out41.pos) == (@:privateAccess out41.size)) {
                                     (@:privateAccess out41.__expand(0));
                                 }
+                                var b32: hl.Bytes;
                                 b32 = (@:privateAccess out41.b);
+                                var pos42: Int;
                                 pos42 = (@:privateAccess out41.pos);
                                 @:privateAccess out41.pos = pos42 + 1;
                                 b32[pos42] = 128;
+                                var out42: haxe.io.BytesBuffer;
                                 out42 = __ctx.out;
+                                var pos43: Int;
                                 pos43 = (@:privateAccess out42.pos);
                                 if ((@:privateAccess out42.size) < (@:privateAccess out42.pos) + 4) {
                                     (@:privateAccess out42.__expand(0));
                                 }
+                                var b33: hl.Bytes;
                                 b33 = (@:privateAccess out42.b);
+                                var pos44: Int;
                                 pos44 = (@:privateAccess out42.pos);
                                 b33.setI32((@:privateAccess out42.pos), brut2);
+                                var pos45: Int;
                                 pos45 = (@:privateAccess out42.pos);
                                 @:privateAccess out42.pos += 4;
                             }
+                            var cellsEarned2: Int;
                             cellsEarned2 = var32.cellsEarned;
                             if (cellsEarned2 >= 0 && cellsEarned2 < 128) {
+                                var out43: haxe.io.BytesBuffer;
                                 out43 = __ctx.out;
                                 if ((@:privateAccess out43.pos) == (@:privateAccess out43.size)) {
                                     (@:privateAccess out43.__expand(0));
                                 }
+                                var b34: hl.Bytes;
                                 b34 = (@:privateAccess out43.b);
+                                var pos46: Int;
                                 pos46 = (@:privateAccess out43.pos);
                                 @:privateAccess out43.pos = pos46 + 1;
                                 b34[pos46] = cellsEarned2;
                             } else {
+                                var out44: haxe.io.BytesBuffer;
                                 out44 = __ctx.out;
                                 if ((@:privateAccess out44.pos) == (@:privateAccess out44.size)) {
                                     (@:privateAccess out44.__expand(0));
                                 }
+                                var b35: hl.Bytes;
                                 b35 = (@:privateAccess out44.b);
+                                var pos47: Int;
                                 pos47 = (@:privateAccess out44.pos);
                                 @:privateAccess out44.pos = pos47 + 1;
                                 b35[pos47] = 128;
+                                var out45: haxe.io.BytesBuffer;
                                 out45 = __ctx.out;
+                                var pos48: Int;
                                 pos48 = (@:privateAccess out45.pos);
                                 if ((@:privateAccess out45.size) < (@:privateAccess out45.pos) + 4) {
                                     (@:privateAccess out45.__expand(0));
                                 }
+                                var b36: hl.Bytes;
                                 b36 = (@:privateAccess out45.b);
+                                var pos49: Int;
                                 pos49 = (@:privateAccess out45.pos);
                                 b36.setI32((@:privateAccess out45.pos), cellsEarned2);
+                                var pos50: Int;
                                 pos50 = (@:privateAccess out45.pos);
                                 @:privateAccess out45.pos += 4;
                             }
                             if (var491 & 1 != 0) {
+                                var level2: String;
                                 level2 = var32.level;
                                 if (level2 == null) {
+                                    var out46: haxe.io.BytesBuffer;
                                     out46 = __ctx.out;
                                     if ((@:privateAccess out46.pos) == (@:privateAccess out46.size)) {
                                         (@:privateAccess out46.__expand(0));
                                     }
+                                    var b37: hl.Bytes;
                                     b37 = (@:privateAccess out46.b);
+                                    var pos51: Int;
                                     pos51 = (@:privateAccess out46.pos);
                                     @:privateAccess out46.pos = pos51 + 1;
                                     b37[pos51] = 0;
                                 } else {
+                                    var ofString4: haxe.io.Bytes;
                                     ofString4 = haxe.io.Bytes.ofString(level2, null);
+                                    var length3: Int;
                                     length3 = ofString4.length;
+                                    var var604: Int;
                                     var604 = ofString4.length + 1;
                                     if (var604 >= 0 && var604 < 128) {
+                                        var out47: haxe.io.BytesBuffer;
                                         out47 = __ctx.out;
                                         if ((@:privateAccess out47.pos) == (@:privateAccess out47.size)) {
                                             (@:privateAccess out47.__expand(0));
                                         }
+                                        var b38: hl.Bytes;
                                         b38 = (@:privateAccess out47.b);
+                                        var pos52: Int;
                                         pos52 = (@:privateAccess out47.pos);
                                         @:privateAccess out47.pos = pos52 + 1;
                                         b38[pos52] = var604;
                                     } else {
+                                        var out48: haxe.io.BytesBuffer;
                                         out48 = __ctx.out;
                                         if ((@:privateAccess out48.pos) == (@:privateAccess out48.size)) {
                                             (@:privateAccess out48.__expand(0));
                                         }
+                                        var b39: hl.Bytes;
                                         b39 = (@:privateAccess out48.b);
+                                        var pos53: Int;
                                         pos53 = (@:privateAccess out48.pos);
                                         @:privateAccess out48.pos = pos53 + 1;
                                         b39[pos53] = 128;
+                                        var out49: haxe.io.BytesBuffer;
                                         out49 = __ctx.out;
+                                        var pos54: Int;
                                         pos54 = (@:privateAccess out49.pos);
                                         if ((@:privateAccess out49.size) < (@:privateAccess out49.pos) + 4) {
                                             (@:privateAccess out49.__expand(0));
                                         }
+                                        var b40: hl.Bytes;
                                         b40 = (@:privateAccess out49.b);
+                                        var pos55: Int;
                                         pos55 = (@:privateAccess out49.pos);
                                         b40.setI32((@:privateAccess out49.pos), var604);
+                                        var pos56: Int;
                                         pos56 = (@:privateAccess out49.pos);
                                         @:privateAccess out49.pos += 4;
                                     }
                                     (@:privateAccess __ctx.out.__add((@:privateAccess ofString4.b), 0, ofString4.length));
                                 }
                             }
+                            var surv2: Int;
                             surv2 = var32.surv;
                             if (surv2 >= 0 && surv2 < 128) {
+                                var out50: haxe.io.BytesBuffer;
                                 out50 = __ctx.out;
                                 if ((@:privateAccess out50.pos) == (@:privateAccess out50.size)) {
                                     (@:privateAccess out50.__expand(0));
                                 }
+                                var b41: hl.Bytes;
                                 b41 = (@:privateAccess out50.b);
+                                var pos57: Int;
                                 pos57 = (@:privateAccess out50.pos);
                                 @:privateAccess out50.pos = pos57 + 1;
                                 b41[pos57] = surv2;
                             } else {
+                                var out51: haxe.io.BytesBuffer;
                                 out51 = __ctx.out;
                                 if ((@:privateAccess out51.pos) == (@:privateAccess out51.size)) {
                                     (@:privateAccess out51.__expand(0));
                                 }
+                                var b42: hl.Bytes;
                                 b42 = (@:privateAccess out51.b);
+                                var pos58: Int;
                                 pos58 = (@:privateAccess out51.pos);
                                 @:privateAccess out51.pos = pos58 + 1;
                                 b42[pos58] = 128;
+                                var out52: haxe.io.BytesBuffer;
                                 out52 = __ctx.out;
+                                var pos59: Int;
                                 pos59 = (@:privateAccess out52.pos);
                                 if ((@:privateAccess out52.size) < (@:privateAccess out52.pos) + 4) {
                                     (@:privateAccess out52.__expand(0));
                                 }
+                                var b43: hl.Bytes;
                                 b43 = (@:privateAccess out52.b);
+                                var pos60: Int;
                                 pos60 = (@:privateAccess out52.pos);
                                 b43.setI32((@:privateAccess out52.pos), surv2);
+                                var pos61: Int;
                                 pos61 = (@:privateAccess out52.pos);
                                 @:privateAccess out52.pos += 4;
                             }
+                            var tact2: Int;
                             tact2 = var32.tact;
                             if (tact2 >= 0 && tact2 < 128) {
+                                var out53: haxe.io.BytesBuffer;
                                 out53 = __ctx.out;
                                 if ((@:privateAccess out53.pos) == (@:privateAccess out53.size)) {
                                     (@:privateAccess out53.__expand(0));
                                 }
+                                var b44: hl.Bytes;
                                 b44 = (@:privateAccess out53.b);
+                                var pos62: Int;
                                 pos62 = (@:privateAccess out53.pos);
                                 @:privateAccess out53.pos = pos62 + 1;
                                 b44[pos62] = tact2;
                             } else {
+                                var out54: haxe.io.BytesBuffer;
                                 out54 = __ctx.out;
                                 if ((@:privateAccess out54.pos) == (@:privateAccess out54.size)) {
                                     (@:privateAccess out54.__expand(0));
                                 }
+                                var b45: hl.Bytes;
                                 b45 = (@:privateAccess out54.b);
+                                var pos63: Int;
                                 pos63 = (@:privateAccess out54.pos);
                                 @:privateAccess out54.pos = pos63 + 1;
                                 b45[pos63] = 128;
+                                var out55: haxe.io.BytesBuffer;
                                 out55 = __ctx.out;
+                                var pos64: Int;
                                 pos64 = (@:privateAccess out55.pos);
                                 if ((@:privateAccess out55.size) < (@:privateAccess out55.pos) + 4) {
                                     (@:privateAccess out55.__expand(0));
                                 }
+                                var b46: hl.Bytes;
                                 b46 = (@:privateAccess out55.b);
+                                var pos65: Int;
                                 pos65 = (@:privateAccess out55.pos);
                                 b46.setI32((@:privateAccess out55.pos), tact2);
+                                var pos66: Int;
                                 pos66 = (@:privateAccess out55.pos);
                                 @:privateAccess out55.pos += 4;
                             }
+                            var time2: Int;
                             time2 = var32.time;
                             if (time2 >= 0 && time2 < 128) {
+                                var out56: haxe.io.BytesBuffer;
                                 out56 = __ctx.out;
                                 if ((@:privateAccess out56.pos) == (@:privateAccess out56.size)) {
                                     (@:privateAccess out56.__expand(0));
                                 }
+                                var b47: hl.Bytes;
                                 b47 = (@:privateAccess out56.b);
+                                var pos67: Int;
                                 pos67 = (@:privateAccess out56.pos);
                                 @:privateAccess out56.pos = pos67 + 1;
                                 b47[pos67] = time2;
                             } else {
+                                var out57: haxe.io.BytesBuffer;
                                 out57 = __ctx.out;
                                 if ((@:privateAccess out57.pos) == (@:privateAccess out57.size)) {
                                     (@:privateAccess out57.__expand(0));
                                 }
+                                var b48: hl.Bytes;
                                 b48 = (@:privateAccess out57.b);
+                                var pos68: Int;
                                 pos68 = (@:privateAccess out57.pos);
                                 @:privateAccess out57.pos = pos68 + 1;
                                 b48[pos68] = 128;
+                                var out58: haxe.io.BytesBuffer;
                                 out58 = __ctx.out;
+                                var pos69: Int;
                                 pos69 = (@:privateAccess out58.pos);
                                 if ((@:privateAccess out58.size) < (@:privateAccess out58.pos) + 4) {
                                     (@:privateAccess out58.__expand(0));
                                 }
+                                var b49: hl.Bytes;
                                 b49 = (@:privateAccess out58.b);
+                                var pos70: Int;
                                 pos70 = (@:privateAccess out58.pos);
                                 b49.setI32((@:privateAccess out58.pos), time2);
+                                var pos71: Int;
                                 pos71 = (@:privateAccess out58.pos);
                                 @:privateAccess out58.pos += 4;
                             }
@@ -6141,36 +6010,48 @@ class Game extends Process implements hxbit.Serializable {
             @:privateAccess out59.pos = pos72 + 1;
             b50[pos72] = var733;
             if (fbits & 8 != 0) {
+                var vMeta: Array<String>;
                 vMeta = cast v.meta;
                 if (vMeta == null) {
+                    var out60: haxe.io.BytesBuffer;
                     out60 = __ctx.out;
                     if ((@:privateAccess out60.pos) == (@:privateAccess out60.size)) {
                         (@:privateAccess out60.__expand(0));
                     }
+                    var b51: hl.Bytes;
                     b51 = (@:privateAccess out60.b);
+                    var pos73: Int;
                     pos73 = (@:privateAccess out60.pos);
                     @:privateAccess out60.pos = pos73 + 1;
                     b51[pos73] = 0;
                 } else {
+                    var var757: Int;
                     var757 = vMeta.length + 1;
                     if (var757 >= 0 && var757 < 128) {
+                        var out61: haxe.io.BytesBuffer;
                         out61 = __ctx.out;
                         if ((@:privateAccess out61.pos) == (@:privateAccess out61.size)) {
                             (@:privateAccess out61.__expand(0));
                         }
+                        var b52: hl.Bytes;
                         b52 = (@:privateAccess out61.b);
+                        var pos74: Int;
                         pos74 = (@:privateAccess out61.pos);
                         @:privateAccess out61.pos = pos74 + 1;
                         b52[pos74] = var757;
                     } else {
+                        var out62: haxe.io.BytesBuffer;
                         out62 = __ctx.out;
                         if ((@:privateAccess out62.pos) == (@:privateAccess out62.size)) {
                             (@:privateAccess out62.__expand(0));
                         }
+                        var b53: hl.Bytes;
                         b53 = (@:privateAccess out62.b);
+                        var pos75: Int;
                         pos75 = (@:privateAccess out62.pos);
                         @:privateAccess out62.pos = pos75 + 1;
                         b53[pos75] = 128;
+                        var out63: haxe.io.BytesBuffer;
                         out63 = __ctx.out;
                         if ((@:privateAccess out63.size) < (@:privateAccess out63.pos) + 4) {
                             (@:privateAccess out63.__expand(0));
@@ -6180,44 +6061,61 @@ class Game extends Process implements hxbit.Serializable {
                     }
                     for (var791 in vMeta) {
                         if (var791 == null) {
+                            var out64: haxe.io.BytesBuffer;
                             out64 = __ctx.out;
                             if ((@:privateAccess out64.pos) == (@:privateAccess out64.size)) {
                                 (@:privateAccess out64.__expand(0));
                             }
+                            var b54: hl.Bytes;
                             b54 = (@:privateAccess out64.b);
+                            var pos76: Int;
                             pos76 = (@:privateAccess out64.pos);
                             @:privateAccess out64.pos = pos76 + 1;
                             b54[pos76] = 0;
                         } else {
+                            var ofString5: haxe.io.Bytes;
                             ofString5 = haxe.io.Bytes.ofString(var791, null);
+                            var length4: Int;
                             length4 = ofString5.length;
+                            var var807: Int;
                             var807 = ofString5.length + 1;
                             if (var807 >= 0 && var807 < 128) {
+                                var out65: haxe.io.BytesBuffer;
                                 out65 = __ctx.out;
                                 if ((@:privateAccess out65.pos) == (@:privateAccess out65.size)) {
                                     (@:privateAccess out65.__expand(0));
                                 }
+                                var b55: hl.Bytes;
                                 b55 = (@:privateAccess out65.b);
+                                var pos77: Int;
                                 pos77 = (@:privateAccess out65.pos);
                                 @:privateAccess out65.pos = pos77 + 1;
                                 b55[pos77] = var807;
                             } else {
+                                var out66: haxe.io.BytesBuffer;
                                 out66 = __ctx.out;
                                 if ((@:privateAccess out66.pos) == (@:privateAccess out66.size)) {
                                     (@:privateAccess out66.__expand(0));
                                 }
+                                var b56: hl.Bytes;
                                 b56 = (@:privateAccess out66.b);
+                                var pos78: Int;
                                 pos78 = (@:privateAccess out66.pos);
                                 @:privateAccess out66.pos = pos78 + 1;
                                 b56[pos78] = 128;
+                                var out67: haxe.io.BytesBuffer;
                                 out67 = __ctx.out;
+                                var pos79: Int;
                                 pos79 = (@:privateAccess out67.pos);
                                 if ((@:privateAccess out67.size) < (@:privateAccess out67.pos) + 4) {
                                     (@:privateAccess out67.__expand(0));
                                 }
+                                var b57: hl.Bytes;
                                 b57 = (@:privateAccess out67.b);
+                                var pos80: Int;
                                 pos80 = (@:privateAccess out67.pos);
                                 b57.setI32((@:privateAccess out67.pos), var807);
+                                var pos81: Int;
                                 pos81 = (@:privateAccess out67.pos);
                                 @:privateAccess out67.pos += 4;
                             }
@@ -6228,23 +6126,30 @@ class Game extends Process implements hxbit.Serializable {
             }
             var vRunNum: Int = v.runNum;
             if (vRunNum >= 0 && vRunNum < 128) {
+                var out68: haxe.io.BytesBuffer;
                 out68 = __ctx.out;
                 if ((@:privateAccess out68.pos) == (@:privateAccess out68.size)) {
                     (@:privateAccess out68.__expand(0));
                 }
+                var b58: hl.Bytes;
                 b58 = (@:privateAccess out68.b);
+                var pos82: Int;
                 pos82 = (@:privateAccess out68.pos);
                 @:privateAccess out68.pos = pos82 + 1;
                 b58[pos82] = vRunNum;
             } else {
+                var out69: haxe.io.BytesBuffer;
                 out69 = __ctx.out;
                 if ((@:privateAccess out69.pos) == (@:privateAccess out69.size)) {
                     (@:privateAccess out69.__expand(0));
                 }
+                var b59: hl.Bytes;
                 b59 = (@:privateAccess out69.b);
+                var pos83: Int;
                 pos83 = (@:privateAccess out69.pos);
                 @:privateAccess out69.pos = pos83 + 1;
                 b59[pos83] = 128;
+                var out70: haxe.io.BytesBuffer;
                 out70 = __ctx.out;
                 if ((@:privateAccess out70.size) < (@:privateAccess out70.pos) + 4) {
                     (@:privateAccess out70.__expand(0));
@@ -6267,23 +6172,30 @@ class Game extends Process implements hxbit.Serializable {
         } else {
             var var885: Int = gameplayMods2.length + 1;
             if (var885 >= 0 && var885 < 128) {
+                var out72: haxe.io.BytesBuffer;
                 out72 = __ctx.out;
                 if ((@:privateAccess out72.pos) == (@:privateAccess out72.size)) {
                     (@:privateAccess out72.__expand(0));
                 }
+                var b61: hl.Bytes;
                 b61 = (@:privateAccess out72.b);
+                var pos85: Int;
                 pos85 = (@:privateAccess out72.pos);
                 @:privateAccess out72.pos = pos85 + 1;
                 b61[pos85] = var885;
             } else {
+                var out73: haxe.io.BytesBuffer;
                 out73 = __ctx.out;
                 if ((@:privateAccess out73.pos) == (@:privateAccess out73.size)) {
                     (@:privateAccess out73.__expand(0));
                 }
+                var b62: hl.Bytes;
                 b62 = (@:privateAccess out73.b);
+                var pos86: Int;
                 pos86 = (@:privateAccess out73.pos);
                 @:privateAccess out73.pos = pos86 + 1;
                 b62[pos86] = 128;
+                var out74: haxe.io.BytesBuffer;
                 out74 = __ctx.out;
                 if ((@:privateAccess out74.size) < (@:privateAccess out74.pos) + 4) {
                     (@:privateAccess out74.__expand(0));
@@ -6308,23 +6220,30 @@ class Game extends Process implements hxbit.Serializable {
         } else {
             var var934: Int = endGameLoots2.length + 1;
             if (var934 >= 0 && var934 < 128) {
+                var out76: haxe.io.BytesBuffer;
                 out76 = __ctx.out;
                 if ((@:privateAccess out76.pos) == (@:privateAccess out76.size)) {
                     (@:privateAccess out76.__expand(0));
                 }
+                var b64: hl.Bytes;
                 b64 = (@:privateAccess out76.b);
+                var pos88: Int;
                 pos88 = (@:privateAccess out76.pos);
                 @:privateAccess out76.pos = pos88 + 1;
                 b64[pos88] = var934;
             } else {
+                var out77: haxe.io.BytesBuffer;
                 out77 = __ctx.out;
                 if ((@:privateAccess out77.pos) == (@:privateAccess out77.size)) {
                     (@:privateAccess out77.__expand(0));
                 }
+                var b65: hl.Bytes;
                 b65 = (@:privateAccess out77.b);
+                var pos89: Int;
                 pos89 = (@:privateAccess out77.pos);
                 @:privateAccess out77.pos = pos89 + 1;
                 b65[pos89] = 128;
+                var out78: haxe.io.BytesBuffer;
                 out78 = __ctx.out;
                 if ((@:privateAccess out78.size) < (@:privateAccess out78.pos) + 4) {
                     (@:privateAccess out78.__expand(0));
@@ -6349,23 +6268,30 @@ class Game extends Process implements hxbit.Serializable {
         } else {
             var var982: Int = twitchVotes2.length + 1;
             if (var982 >= 0 && var982 < 128) {
+                var out80: haxe.io.BytesBuffer;
                 out80 = __ctx.out;
                 if ((@:privateAccess out80.pos) == (@:privateAccess out80.size)) {
                     (@:privateAccess out80.__expand(0));
                 }
+                var b67: hl.Bytes;
                 b67 = (@:privateAccess out80.b);
+                var pos91: Int;
                 pos91 = (@:privateAccess out80.pos);
                 @:privateAccess out80.pos = pos91 + 1;
                 b67[pos91] = var982;
             } else {
+                var out81: haxe.io.BytesBuffer;
                 out81 = __ctx.out;
                 if ((@:privateAccess out81.pos) == (@:privateAccess out81.size)) {
                     (@:privateAccess out81.__expand(0));
                 }
+                var b68: hl.Bytes;
                 b68 = (@:privateAccess out81.b);
+                var pos92: Int;
                 pos92 = (@:privateAccess out81.pos);
                 @:privateAccess out81.pos = pos92 + 1;
                 b68[pos92] = 128;
+                var out82: haxe.io.BytesBuffer;
                 out82 = __ctx.out;
                 if ((@:privateAccess out82.size) < (@:privateAccess out82.pos) + 4) {
                     (@:privateAccess out82.__expand(0));
@@ -6421,23 +6347,30 @@ class Game extends Process implements hxbit.Serializable {
             }
             var var1070: Int = var1062.length + 1;
             if (var1070 >= 0 && var1070 < 128) {
+                var out87: haxe.io.BytesBuffer;
                 out87 = __ctx.out;
                 if ((@:privateAccess out87.pos) == (@:privateAccess out87.size)) {
                     (@:privateAccess out87.__expand(0));
                 }
+                var b72: hl.Bytes;
                 b72 = (@:privateAccess out87.b);
+                var pos96: Int;
                 pos96 = (@:privateAccess out87.pos);
                 @:privateAccess out87.pos = pos96 + 1;
                 b72[pos96] = var1070;
             } else {
+                var out88: haxe.io.BytesBuffer;
                 out88 = __ctx.out;
                 if ((@:privateAccess out88.pos) == (@:privateAccess out88.size)) {
                     (@:privateAccess out88.__expand(0));
                 }
+                var b73: hl.Bytes;
                 b73 = (@:privateAccess out88.b);
+                var pos97: Int;
                 pos97 = (@:privateAccess out88.pos);
                 @:privateAccess out88.pos = pos97 + 1;
                 b73[pos97] = 128;
+                var out89: haxe.io.BytesBuffer;
                 out89 = __ctx.out;
                 if ((@:privateAccess out89.size) < (@:privateAccess out89.pos) + 4) {
                     (@:privateAccess out89.__expand(0));
@@ -6447,56 +6380,78 @@ class Game extends Process implements hxbit.Serializable {
             }
             for (var1104 in var1062) {
                 if (var1104 == null) {
+                    var out90: haxe.io.BytesBuffer;
                     out90 = __ctx.out;
                     if ((@:privateAccess out90.pos) == (@:privateAccess out90.size)) {
                         (@:privateAccess out90.__expand(0));
                     }
+                    var b74: hl.Bytes;
                     b74 = (@:privateAccess out90.b);
+                    var pos98: Int;
                     pos98 = (@:privateAccess out90.pos);
                     @:privateAccess out90.pos = pos98 + 1;
                     b74[pos98] = 0;
                 } else {
+                    var ofString6: haxe.io.Bytes;
                     ofString6 = haxe.io.Bytes.ofString(var1104, null);
+                    var length5: Int;
                     length5 = ofString6.length;
+                    var var1120: Int;
                     var1120 = ofString6.length + 1;
                     if (var1120 >= 0 && var1120 < 128) {
+                        var out91: haxe.io.BytesBuffer;
                         out91 = __ctx.out;
                         if ((@:privateAccess out91.pos) == (@:privateAccess out91.size)) {
                             (@:privateAccess out91.__expand(0));
                         }
+                        var b75: hl.Bytes;
                         b75 = (@:privateAccess out91.b);
+                        var pos99: Int;
                         pos99 = (@:privateAccess out91.pos);
                         @:privateAccess out91.pos = pos99 + 1;
                         b75[pos99] = var1120;
                     } else {
+                        var out92: haxe.io.BytesBuffer;
                         out92 = __ctx.out;
                         if ((@:privateAccess out92.pos) == (@:privateAccess out92.size)) {
                             (@:privateAccess out92.__expand(0));
                         }
+                        var b76: hl.Bytes;
                         b76 = (@:privateAccess out92.b);
+                        var pos100: Int;
                         pos100 = (@:privateAccess out92.pos);
                         @:privateAccess out92.pos = pos100 + 1;
                         b76[pos100] = 128;
+                        var out93: haxe.io.BytesBuffer;
                         out93 = __ctx.out;
+                        var pos101: Int;
                         pos101 = (@:privateAccess out93.pos);
                         if ((@:privateAccess out93.size) < (@:privateAccess out93.pos) + 4) {
                             (@:privateAccess out93.__expand(0));
                         }
+                        var b77: hl.Bytes;
                         b77 = (@:privateAccess out93.b);
+                        var pos102: Int;
                         pos102 = (@:privateAccess out93.pos);
                         b77.setI32((@:privateAccess out93.pos), var1120);
+                        var pos103: Int;
                         pos103 = (@:privateAccess out93.pos);
                         @:privateAccess out93.pos += 4;
                     }
                     (@:privateAccess __ctx.out.__add((@:privateAccess ofString6.b), 0, ofString6.length));
                 }
+                var get3: Dynamic;
                 get3 = bonusQuarterScrollLevels2.get(var1104);
+                var var1157: Int;
                 var1157 = (cast(get3, Bool) ? 1 : 0);
+                var out94: haxe.io.BytesBuffer;
                 out94 = __ctx.out;
                 if ((@:privateAccess out94.pos) == (@:privateAccess out94.size)) {
                     (@:privateAccess out94.__expand(0));
                 }
+                var b78: hl.Bytes;
                 b78 = (@:privateAccess out94.b);
+                var pos104: Int;
                 pos104 = (@:privateAccess out94.pos);
                 @:privateAccess out94.pos = pos104 + 1;
                 b78[pos104] = var1157;
@@ -6542,23 +6497,30 @@ class Game extends Process implements hxbit.Serializable {
             var ofString7: haxe.io.Bytes = haxe.io.Bytes.ofString(explorationBonusIncentiveLevel2, null);
             var var1211: Int = ofString7.length + 1;
             if (var1211 >= 0 && var1211 < 128) {
+                var out99: haxe.io.BytesBuffer;
                 out99 = __ctx.out;
                 if ((@:privateAccess out99.pos) == (@:privateAccess out99.size)) {
                     (@:privateAccess out99.__expand(0));
                 }
+                var b82: hl.Bytes;
                 b82 = (@:privateAccess out99.b);
+                var pos108: Int;
                 pos108 = (@:privateAccess out99.pos);
                 @:privateAccess out99.pos = pos108 + 1;
                 b82[pos108] = var1211;
             } else {
+                var out100: haxe.io.BytesBuffer;
                 out100 = __ctx.out;
                 if ((@:privateAccess out100.pos) == (@:privateAccess out100.size)) {
                     (@:privateAccess out100.__expand(0));
                 }
+                var b83: hl.Bytes;
                 b83 = (@:privateAccess out100.b);
+                var pos109: Int;
                 pos109 = (@:privateAccess out100.pos);
                 @:privateAccess out100.pos = pos109 + 1;
                 b83[pos109] = 128;
+                var out101: haxe.io.BytesBuffer;
                 out101 = __ctx.out;
                 if ((@:privateAccess out101.size) < (@:privateAccess out101.pos) + 4) {
                     (@:privateAccess out101.__expand(0));
@@ -6620,23 +6582,30 @@ class Game extends Process implements hxbit.Serializable {
         } else {
             var var1316: Int = endGameAchievements2.length + 1;
             if (var1316 >= 0 && var1316 < 128) {
+                var out107: haxe.io.BytesBuffer;
                 out107 = __ctx.out;
                 if ((@:privateAccess out107.pos) == (@:privateAccess out107.size)) {
                     (@:privateAccess out107.__expand(0));
                 }
+                var b87: hl.Bytes;
                 b87 = (@:privateAccess out107.b);
+                var pos113: Int;
                 pos113 = (@:privateAccess out107.pos);
                 @:privateAccess out107.pos = pos113 + 1;
                 b87[pos113] = var1316;
             } else {
+                var out108: haxe.io.BytesBuffer;
                 out108 = __ctx.out;
                 if ((@:privateAccess out108.pos) == (@:privateAccess out108.size)) {
                     (@:privateAccess out108.__expand(0));
                 }
+                var b88: hl.Bytes;
                 b88 = (@:privateAccess out108.b);
+                var pos114: Int;
                 pos114 = (@:privateAccess out108.pos);
                 @:privateAccess out108.pos = pos114 + 1;
                 b88[pos114] = 128;
+                var out109: haxe.io.BytesBuffer;
                 out109 = __ctx.out;
                 if ((@:privateAccess out109.size) < (@:privateAccess out109.pos) + 4) {
                     (@:privateAccess out109.__expand(0));
@@ -6668,23 +6637,30 @@ class Game extends Process implements hxbit.Serializable {
             b90[pos116] = 1;
             var shopMimicBiomeDepth2: Int = cast(this.shopMimicBiomeDepth, Int);
             if (shopMimicBiomeDepth2 >= 0 && shopMimicBiomeDepth2 < 128) {
+                var out112: haxe.io.BytesBuffer;
                 out112 = __ctx.out;
                 if ((@:privateAccess out112.pos) == (@:privateAccess out112.size)) {
                     (@:privateAccess out112.__expand(0));
                 }
+                var b91: hl.Bytes;
                 b91 = (@:privateAccess out112.b);
+                var pos117: Int;
                 pos117 = (@:privateAccess out112.pos);
                 @:privateAccess out112.pos = pos117 + 1;
                 b91[pos117] = shopMimicBiomeDepth2;
             } else {
+                var out113: haxe.io.BytesBuffer;
                 out113 = __ctx.out;
                 if ((@:privateAccess out113.pos) == (@:privateAccess out113.size)) {
                     (@:privateAccess out113.__expand(0));
                 }
+                var b92: hl.Bytes;
                 b92 = (@:privateAccess out113.b);
+                var pos118: Int;
                 pos118 = (@:privateAccess out113.pos);
                 @:privateAccess out113.pos = pos118 + 1;
                 b92[pos118] = 128;
+                var out114: haxe.io.BytesBuffer;
                 out114 = __ctx.out;
                 if ((@:privateAccess out114.size) < (@:privateAccess out114.pos) + 4) {
                     (@:privateAccess out114.__expand(0));
@@ -6715,23 +6691,30 @@ class Game extends Process implements hxbit.Serializable {
         } else {
             var var1424: Int = nextCursedLevels2.length + 1;
             if (var1424 >= 0 && var1424 < 128) {
+                var out117: haxe.io.BytesBuffer;
                 out117 = __ctx.out;
                 if ((@:privateAccess out117.pos) == (@:privateAccess out117.size)) {
                     (@:privateAccess out117.__expand(0));
                 }
+                var b95: hl.Bytes;
                 b95 = (@:privateAccess out117.b);
+                var pos121: Int;
                 pos121 = (@:privateAccess out117.pos);
                 @:privateAccess out117.pos = pos121 + 1;
                 b95[pos121] = var1424;
             } else {
+                var out118: haxe.io.BytesBuffer;
                 out118 = __ctx.out;
                 if ((@:privateAccess out118.pos) == (@:privateAccess out118.size)) {
                     (@:privateAccess out118.__expand(0));
                 }
+                var b96: hl.Bytes;
                 b96 = (@:privateAccess out118.b);
+                var pos122: Int;
                 pos122 = (@:privateAccess out118.pos);
                 @:privateAccess out118.pos = pos122 + 1;
                 b96[pos122] = 128;
+                var out119: haxe.io.BytesBuffer;
                 out119 = __ctx.out;
                 if ((@:privateAccess out119.size) < (@:privateAccess out119.pos) + 4) {
                     (@:privateAccess out119.__expand(0));
@@ -6741,44 +6724,61 @@ class Game extends Process implements hxbit.Serializable {
             }
             for (var1458 in nextCursedLevels2) {
                 if (var1458 == null) {
+                    var out120: haxe.io.BytesBuffer;
                     out120 = __ctx.out;
                     if ((@:privateAccess out120.pos) == (@:privateAccess out120.size)) {
                         (@:privateAccess out120.__expand(0));
                     }
+                    var b97: hl.Bytes;
                     b97 = (@:privateAccess out120.b);
+                    var pos123: Int;
                     pos123 = (@:privateAccess out120.pos);
                     @:privateAccess out120.pos = pos123 + 1;
                     b97[pos123] = 0;
                 } else {
+                    var ofString8: haxe.io.Bytes;
                     ofString8 = haxe.io.Bytes.ofString(var1458, null);
+                    var length6: Int;
                     length6 = ofString8.length;
+                    var var1474: Int;
                     var1474 = ofString8.length + 1;
                     if (var1474 >= 0 && var1474 < 128) {
+                        var out121: haxe.io.BytesBuffer;
                         out121 = __ctx.out;
                         if ((@:privateAccess out121.pos) == (@:privateAccess out121.size)) {
                             (@:privateAccess out121.__expand(0));
                         }
+                        var b98: hl.Bytes;
                         b98 = (@:privateAccess out121.b);
+                        var pos124: Int;
                         pos124 = (@:privateAccess out121.pos);
                         @:privateAccess out121.pos = pos124 + 1;
                         b98[pos124] = var1474;
                     } else {
+                        var out122: haxe.io.BytesBuffer;
                         out122 = __ctx.out;
                         if ((@:privateAccess out122.pos) == (@:privateAccess out122.size)) {
                             (@:privateAccess out122.__expand(0));
                         }
+                        var b99: hl.Bytes;
                         b99 = (@:privateAccess out122.b);
+                        var pos125: Int;
                         pos125 = (@:privateAccess out122.pos);
                         @:privateAccess out122.pos = pos125 + 1;
                         b99[pos125] = 128;
+                        var out123: haxe.io.BytesBuffer;
                         out123 = __ctx.out;
+                        var pos126: Int;
                         pos126 = (@:privateAccess out123.pos);
                         if ((@:privateAccess out123.size) < (@:privateAccess out123.pos) + 4) {
                             (@:privateAccess out123.__expand(0));
                         }
+                        var b100: hl.Bytes;
                         b100 = (@:privateAccess out123.b);
+                        var pos127: Int;
                         pos127 = (@:privateAccess out123.pos);
                         b100.setI32((@:privateAccess out123.pos), var1474);
+                        var pos128: Int;
                         pos128 = (@:privateAccess out123.pos);
                         @:privateAccess out123.pos += 4;
                     }
@@ -6902,99 +6902,6 @@ class Game extends Process implements hxbit.Serializable {
     }
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
-        var var13: haxe.ds.StringMap<Float>;
-        var input3: haxe.io.Bytes;
-        var inPos3: Int;
-        var var79: Int;
-        var var81: Int;
-        var k0: String;
-        var v0: Float;
-        var var30: Array<pr.Level>;
-        var e0: pr.Level;
-        var input7: haxe.io.Bytes;
-        var inPos7: Int;
-        var var157: Int;
-        var var159: Int;
-        var var19: String;
-        var input8: haxe.io.Bytes;
-        var inPos8: Int;
-        var var179: Int;
-        var var181: Int;
-        var var38: Array<Float>;
-        var var196: Int;
-        var e111: Float;
-        var input10: haxe.io.Bytes;
-        var inPos10: Int;
-        var var215: Int;
-        var var217: Int;
-        var var44: Array<{ var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; }>;
-        var var232: Int;
-        var input11: haxe.io.Bytes;
-        var inPos11: Int;
-        var var236: Int;
-        var var238: Int;
-        var e1: { var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; };
-        var var17: String;
-        var input12: haxe.io.Bytes;
-        var inPos12: Int;
-        var var249: Int;
-        var var251: Int;
-        var input13: haxe.io.Bytes;
-        var inPos13: Int;
-        var var49: Int;
-        var var261: Int;
-        var input14: haxe.io.Bytes;
-        var inPos14: Int;
-        var var272: Int;
-        var var274: Int;
-        var var21: String;
-        var input15: haxe.io.Bytes;
-        var inPos15: Int;
-        var var290: Int;
-        var var292: Int;
-        var input16: haxe.io.Bytes;
-        var inPos16: Int;
-        var var302: Int;
-        var var304: Int;
-        var input17: haxe.io.Bytes;
-        var inPos17: Int;
-        var var55: Int;
-        var var314: Int;
-        var input19: haxe.io.Bytes;
-        var inPos19: Int;
-        var var334: Int;
-        var var336: Int;
-        var var346: Array<String>;
-        var var352: Int;
-        var input20: haxe.io.Bytes;
-        var inPos20: Int;
-        var var356: Int;
-        var var358: Int;
-        var e11: String;
-        var var402: Array<GameplayMod>;
-        var e041: GameplayMod;
-        var var426: Array<LootType>;
-        var e01: LootType;
-        var var450: Array<tool.Cooldown.TwitchVote>;
-        var e02: tool.Cooldown.TwitchVote;
-        var var63: haxe.Constraints.IMap<Dynamic, Dynamic>;
-        var input27: haxe.io.Bytes;
-        var inPos27: Int;
-        var var491: Int;
-        var var493: Int;
-        var input28: haxe.io.Bytes;
-        var inPos28: Int;
-        var var511: Int;
-        var get2: Int;
-        var v01: String;
-        var var579: Array<EAchievement>;
-        var e03: EAchievement;
-        var var628: Array<String>;
-        var input37: haxe.io.Bytes;
-        var inPos37: Int;
-        var var638: Int;
-        var var640: Int;
-        var e04: String;
         this.data = (cast __ctx.getRef(tool.GameData, tool.GameData.__clid) : tool.GameData);
         var input2: haxe.io.Bytes = __ctx.input;
         var inPos2: Int = __ctx.inPos;
@@ -7006,6 +6913,8 @@ class Game extends Process implements hxbit.Serializable {
             __ctx.inPos += 4;
         }
         var var75: Int = var68;
+        var var13: haxe.ds.StringMap<Float>;
+        var k0: String;
         if (var68 == 0) {
             var13 = null;
         } else {
@@ -7015,10 +6924,14 @@ class Game extends Process implements hxbit.Serializable {
                 if (var75 <= 0) {
                     break;
                 }
+                var input3: haxe.io.Bytes;
                 input3 = __ctx.input;
+                var inPos3: Int;
                 inPos3 = __ctx.inPos;
+                var var79: Int;
                 var79 = inPos3;
                 __ctx.inPos = inPos3 + 1;
+                var var81: Int;
                 var81 = input3.get(inPos3);
                 if (var81 == 128) {
                     var81 = __ctx.input.getInt32(__ctx.inPos);
@@ -7030,6 +6943,7 @@ class Game extends Process implements hxbit.Serializable {
                     k0 = __ctx.input.getString(__ctx.inPos, var81 - 1, null);
                     __ctx.inPos += var81 - 1;
                 }
+                var v0: Float;
                 v0 = __ctx.input.getFloat(__ctx.inPos);
                 __ctx.inPos += 4;
                 var13.set(k0, v0);
@@ -7047,12 +6961,14 @@ class Game extends Process implements hxbit.Serializable {
             var107 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var30: Array<pr.Level>;
         if (var107 == 0) {
             var30 = null;
         } else {
             var30 = ([] : Array<pr.Level>);
             var var120: Int = var107 - 1;
             for (var121 in 0...var120) {
+                var e0: pr.Level;
                 e0 = (cast __ctx.getRef(pr.Level, pr.Level.__clid) : pr.Level);
                 var30[var121] = e0;
             }
@@ -7087,15 +7003,20 @@ class Game extends Process implements hxbit.Serializable {
             }
             var bossRune: Int = var144;
             if (fbits & 1 != 0) {
+                var input7: haxe.io.Bytes;
                 input7 = __ctx.input;
+                var inPos7: Int;
                 inPos7 = __ctx.inPos;
+                var var157: Int;
                 var157 = inPos7;
                 __ctx.inPos = inPos7 + 1;
+                var var159: Int;
                 var159 = input7.get(inPos7);
                 if (var159 == 128) {
                     var159 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var var19: String;
                 if (var159 == 0) {
                     var19 = null;
                 } else {
@@ -7105,21 +7026,28 @@ class Game extends Process implements hxbit.Serializable {
                 endKind = var19;
             }
             if (fbits & 2 != 0) {
+                var input8: haxe.io.Bytes;
                 input8 = __ctx.input;
+                var inPos8: Int;
                 inPos8 = __ctx.inPos;
+                var var179: Int;
                 var179 = inPos8;
                 __ctx.inPos = inPos8 + 1;
+                var var181: Int;
                 var181 = input8.get(inPos8);
                 if (var181 == 128) {
                     var181 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var var38: Array<Float>;
                 if (var181 == 0) {
                     var38 = null;
                 } else {
                     var38 = ([] : Array<Float>);
+                    var var196: Int;
                     var196 = var181 - 1;
                     for (var40 in 0...var196) {
+                        var e111: Float;
                         e111 = __ctx.input.getFloat(__ctx.inPos);
                         __ctx.inPos += 4;
                         var38[var40] = e111;
@@ -7132,62 +7060,87 @@ class Game extends Process implements hxbit.Serializable {
             __ctx.inPos = inPos9 + 1;
             var hasMods: Bool = input9.get(inPos9) != 0;
             if (fbits & 4 != 0) {
+                var input10: haxe.io.Bytes;
                 input10 = __ctx.input;
+                var inPos10: Int;
                 inPos10 = __ctx.inPos;
+                var var215: Int;
                 var215 = inPos10;
                 __ctx.inPos = inPos10 + 1;
+                var var217: Int;
                 var217 = input10.get(inPos10);
                 if (var217 == 128) {
                     var217 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var var44: Array<{ var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; }>;
                 if (var217 == 0) {
                     var44 = null;
                 } else {
                     var44 = ([] : Array<{ var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; }>);
+                    var var232: Int;
                     var232 = var217 - 1;
                     for (var233 in 0...var232) {
+                        var input11: haxe.io.Bytes;
                         input11 = __ctx.input;
+                        var inPos11: Int;
                         inPos11 = __ctx.inPos;
+                        var var236: Int;
                         var236 = inPos11;
                         __ctx.inPos = inPos11 + 1;
+                        var var238: Int;
                         var238 = input11.get(inPos11);
                         if (var238 == 128) {
                             var238 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
                         }
+                        var e1: { var brut: Int; var cellsEarned: Int; var level: String; var surv: Int; var tact: Int; var time: Int; };
                         if (var238 == 0) {
                             e1 = null;
                         } else {
+                            var var17: String;
                             var17 = null;
+                            var input12: haxe.io.Bytes;
                             input12 = __ctx.input;
+                            var inPos12: Int;
                             inPos12 = __ctx.inPos;
+                            var var249: Int;
                             var249 = inPos12;
                             __ctx.inPos = inPos12 + 1;
+                            var var251: Int;
                             var251 = input12.get(inPos12);
                             if (var251 == 128) {
                                 var251 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
+                            var input13: haxe.io.Bytes;
                             input13 = __ctx.input;
+                            var inPos13: Int;
                             inPos13 = __ctx.inPos;
+                            var var49: Int;
                             var49 = inPos13;
                             __ctx.inPos = inPos13 + 1;
+                            var var261: Int;
                             var261 = input13.get(inPos13);
                             if (var261 == 128) {
                                 var261 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
                             if (var238 - 1 & 1 != 0) {
+                                var input14: haxe.io.Bytes;
                                 input14 = __ctx.input;
+                                var inPos14: Int;
                                 inPos14 = __ctx.inPos;
+                                var var272: Int;
                                 var272 = inPos14;
                                 __ctx.inPos = inPos14 + 1;
+                                var var274: Int;
                                 var274 = input14.get(inPos14);
                                 if (var274 == 128) {
                                     var274 = __ctx.input.getInt32(__ctx.inPos);
                                     __ctx.inPos += 4;
                                 }
+                                var var21: String;
                                 if (var274 == 0) {
                                     var21 = null;
                                 } else {
@@ -7196,28 +7149,40 @@ class Game extends Process implements hxbit.Serializable {
                                 }
                                 var17 = var21;
                             }
+                            var input15: haxe.io.Bytes;
                             input15 = __ctx.input;
+                            var inPos15: Int;
                             inPos15 = __ctx.inPos;
+                            var var290: Int;
                             var290 = inPos15;
                             __ctx.inPos = inPos15 + 1;
+                            var var292: Int;
                             var292 = input15.get(inPos15);
                             if (var292 == 128) {
                                 var292 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
+                            var input16: haxe.io.Bytes;
                             input16 = __ctx.input;
+                            var inPos16: Int;
                             inPos16 = __ctx.inPos;
+                            var var302: Int;
                             var302 = inPos16;
                             __ctx.inPos = inPos16 + 1;
+                            var var304: Int;
                             var304 = input16.get(inPos16);
                             if (var304 == 128) {
                                 var304 = __ctx.input.getInt32(__ctx.inPos);
                                 __ctx.inPos += 4;
                             }
+                            var input17: haxe.io.Bytes;
                             input17 = __ctx.input;
+                            var inPos17: Int;
                             inPos17 = __ctx.inPos;
+                            var var55: Int;
                             var55 = inPos17;
                             __ctx.inPos = inPos17 + 1;
+                            var var314: Int;
                             var314 = input17.get(inPos17);
                             if (var314 == 128) {
                                 var314 = __ctx.input.getInt32(__ctx.inPos);
@@ -7235,30 +7200,41 @@ class Game extends Process implements hxbit.Serializable {
             __ctx.inPos = inPos18 + 1;
             var isCustom: Bool = input18.get(inPos18) != 0;
             if (fbits & 8 != 0) {
+                var input19: haxe.io.Bytes;
                 input19 = __ctx.input;
+                var inPos19: Int;
                 inPos19 = __ctx.inPos;
+                var var334: Int;
                 var334 = inPos19;
                 __ctx.inPos = inPos19 + 1;
+                var var336: Int;
                 var336 = input19.get(inPos19);
                 if (var336 == 128) {
                     var336 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var var346: Array<String>;
                 if (var336 == 0) {
                     var346 = null;
                 } else {
                     var346 = ([] : Array<String>);
+                    var var352: Int;
                     var352 = var336 - 1;
                     for (var353 in 0...var352) {
+                        var input20: haxe.io.Bytes;
                         input20 = __ctx.input;
+                        var inPos20: Int;
                         inPos20 = __ctx.inPos;
+                        var var356: Int;
                         var356 = inPos20;
                         __ctx.inPos = inPos20 + 1;
+                        var var358: Int;
                         var358 = input20.get(inPos20);
                         if (var358 == 128) {
                             var358 = __ctx.input.getInt32(__ctx.inPos);
                             __ctx.inPos += 4;
                         }
+                        var e11: String;
                         if (var358 == 0) {
                             e11 = null;
                         } else {
@@ -7292,12 +7268,14 @@ class Game extends Process implements hxbit.Serializable {
             var392 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var402: Array<GameplayMod>;
         if (var392 == 0) {
             var402 = null;
         } else {
             var402 = ([] : Array<GameplayMod>);
             var var408: Int = var392 - 1;
             for (var409 in 0...var408) {
+                var e041: GameplayMod;
                 e041 = hxbit.enumSer.Macros.Level_GameplayMod.doUnserialize(__ctx);
                 var402[var409] = e041;
             }
@@ -7312,12 +7290,14 @@ class Game extends Process implements hxbit.Serializable {
             var416 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var426: Array<LootType>;
         if (var416 == 0) {
             var426 = null;
         } else {
             var426 = ([] : Array<LootType>);
             var var432: Int = var416 - 1;
             for (var433 in 0...var432) {
+                var e01: LootType;
                 e01 = hxbit.enumSer.Macros.LootType.doUnserialize(__ctx);
                 var426[var433] = e01;
             }
@@ -7332,12 +7312,14 @@ class Game extends Process implements hxbit.Serializable {
             var440 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var450: Array<tool.Cooldown.TwitchVote>;
         if (var440 == 0) {
             var450 = null;
         } else {
             var450 = ([] : Array<tool.Cooldown.TwitchVote>);
             var var456: Int = var440 - 1;
             for (var457 in 0...var456) {
+                var e02: tool.Cooldown.TwitchVote;
                 e02 = (cast __ctx.getRef(tool.Cooldown.TwitchVote, tool.Cooldown.TwitchVote.__clid) : tool.Cooldown.TwitchVote);
                 var450[var457] = e02;
             }
@@ -7363,6 +7345,7 @@ class Game extends Process implements hxbit.Serializable {
             __ctx.inPos += 4;
         }
         var var486: Int = var478;
+        var var63: haxe.Constraints.IMap<Dynamic, Dynamic>;
         if (var478 == 0) {
             var63 = null;
         } else {
@@ -7372,10 +7355,14 @@ class Game extends Process implements hxbit.Serializable {
                 if (var486 <= 0) {
                     break;
                 }
+                var input27: haxe.io.Bytes;
                 input27 = __ctx.input;
+                var inPos27: Int;
                 inPos27 = __ctx.inPos;
+                var var491: Int;
                 var491 = inPos27;
                 __ctx.inPos = inPos27 + 1;
+                var var493: Int;
                 var493 = input27.get(inPos27);
                 if (var493 == 128) {
                     var493 = __ctx.input.getInt32(__ctx.inPos);
@@ -7387,10 +7374,14 @@ class Game extends Process implements hxbit.Serializable {
                     k0 = __ctx.input.getString(__ctx.inPos, var493 - 1, null);
                     __ctx.inPos += var493 - 1;
                 }
+                var input28: haxe.io.Bytes;
                 input28 = __ctx.input;
+                var inPos28: Int;
                 inPos28 = __ctx.inPos;
+                var var511: Int;
                 var511 = inPos28;
                 __ctx.inPos = inPos28 + 1;
+                var get2: Int;
                 get2 = input28.get(inPos28);
                 var63.set(k0, get2 != 0);
             }
@@ -7415,6 +7406,7 @@ class Game extends Process implements hxbit.Serializable {
             var532 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var v01: String;
         if (var532 == 0) {
             v01 = null;
         } else {
@@ -7444,12 +7436,14 @@ class Game extends Process implements hxbit.Serializable {
             var569 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var579: Array<EAchievement>;
         if (var569 == 0) {
             var579 = null;
         } else {
             var579 = ([] : Array<EAchievement>);
             var var585: Int = var569 - 1;
             for (var586 in 0...var585) {
+                var e03: EAchievement;
                 e03 = hxbit.enumSer.Macros.Achievements_EAchievement.doUnserialize(__ctx);
                 var579[var586] = e03;
             }
@@ -7487,21 +7481,27 @@ class Game extends Process implements hxbit.Serializable {
             var618 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var628: Array<String>;
         if (var618 == 0) {
             var628 = null;
         } else {
             var628 = ([] : Array<String>);
             var var634: Int = var618 - 1;
             for (var635 in 0...var634) {
+                var input37: haxe.io.Bytes;
                 input37 = __ctx.input;
+                var inPos37: Int;
                 inPos37 = __ctx.inPos;
+                var var638: Int;
                 var638 = inPos37;
                 __ctx.inPos = inPos37 + 1;
+                var var640: Int;
                 var640 = input37.get(inPos37);
                 if (var640 == 128) {
                     var640 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var e04: String;
                 if (var640 == 0) {
                     e04 = null;
                 } else {

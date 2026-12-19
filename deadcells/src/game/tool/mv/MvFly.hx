@@ -51,10 +51,6 @@ class MvFly extends tool.AutoMove {
     }
 
     public override function update(): Void {
-        var var60: Float;
-        var var62: Float;
-        var parent6: Entity;
-        var parent7: Entity;
         if (this.target == null) {
             return;
         }
@@ -72,13 +68,17 @@ class MvFly extends tool.AutoMove {
         var tx2: Float = this.tx;
         if ((var43 - tx2) * (var43 - tx2) + (var51 - this.ty) * (var51 - this.ty) >= 64.0) {
             if (this.linear) {
+                var var60: Float;
                 var60 = Math.cos(a);
                 this.parent.dx = s * var60;
+                var var62: Float;
                 var62 = Math.sin(a);
                 this.parent.dy = s * var62;
             } else {
+                var parent6: Entity;
                 parent6 = this.parent;
                 parent6.dx += s * Math.cos(a);
+                var parent7: Entity;
                 parent7 = this.parent;
                 parent7.dy += s * Math.sin(a);
             }

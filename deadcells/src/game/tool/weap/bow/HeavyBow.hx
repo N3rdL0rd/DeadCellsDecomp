@@ -15,8 +15,6 @@ class HeavyBow extends tool.weap.BaseBow {
     public var bulletSprite: HSprite;
 
     public function new(o: en.Hero, i: tool.InventItem) {
-        var var28: ((Float) -> Bool);
-        var var29: ((Float) -> Void);
         super(o, i);
         this.touchGroundSfx = (cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_metal_hit_floor.wav", hxd.res.Sound) : hxd.res.Sound);
         this.bulletSprite = new HSprite(Assets.gameElements, "heavyArrow", (null : Null<Int>), null);
@@ -28,7 +26,9 @@ class HeavyBow extends tool.weap.BaseBow {
         this.owner._level.scroller.addChildAt(this.bulletSprite, Const.DP_ROOM_FRONT_HERO);
         this.bulletSprite.set_visible(false);
         for (s in this.skills) {
+            var var28: ((Float) -> Bool);
             var28 = (r) -> this.bulletSprite.set_visible(false);
+            var var29: ((Float) -> Void);
             var29 = var28;
             s.dynOnInterrupt = var29;
         }
@@ -52,10 +52,6 @@ class HeavyBow extends tool.weap.BaseBow {
     }
 
     public override function shoot(bulletsOut: Array<Dynamic>): Void {
-        var pivot2: SpritePivot;
-        var var34: LibGroup;
-        var var105: LibGroup;
-        var var39: FrameData;
         super.shoot(cast bulletsOut);
         this.bulletSprite.set_visible(false);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -84,6 +80,7 @@ class HeavyBow extends tool.weap.BaseBow {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = bSpr.pivot;
                 pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                 pivot2.centerFactorY = bSpr.lib.defaultCenterY;
@@ -97,6 +94,7 @@ class HeavyBow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
+            var var34: LibGroup;
             if (groupName2 == null) {
                 var34 = lib3.currentGroup;
             } else {
@@ -105,11 +103,13 @@ class HeavyBow extends tool.weap.BaseBow {
             bSpr.group = var34;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
+            var var105: LibGroup;
             if (groupName3 == null) {
                 var105 = lib2.currentGroup;
             } else {
                 var105 = lib2.groups.get(groupName3);
             }
+            var var39: FrameData;
             if (var105 == null) {
                 var39 = null;
             } else {
@@ -266,31 +266,6 @@ class HeavyBow extends tool.weap.BaseBow {
     }
 
     public static function __anon_36332(b: __ClosureCtx_23391, attachedEntity: Entity, this_: Bool = false): Void {
-        var dist: Float;
-        var var47: Float;
-        var var54: Float;
-        var var70: Float;
-        var curSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-        var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
-        var range: Null<Float>;
-        var var23: Float;
-        var curSkillInf2: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-        var props3: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
-        var bump: Null<Float>;
-        var var84: Float;
-        var bumpDir: Int;
-        var var89: Float;
-        var var94: Float;
-        var curSkillInf3: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-        var props4: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
-        var propsPower2: Dynamic;
-        var owner2: en.Hero;
-        var var112: tool.weap.bow.HeavyBow;
-        var item2: tool.InventItem;
-        var relevantTierFor: Int;
-        var var131: en.Mob;
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon((switch (b) { case __ClosureCtx_23391.Ctx(_, _, __param): __param; }), null);
         atk.addTag(2);
         if (this_) {
@@ -298,33 +273,48 @@ class HeavyBow extends tool.weap.BaseBow {
         }
         atk.addTag(14);
         for (e in (cast pr.Level.inlineL41((switch (b) { case __ClosureCtx_23391.Ctx(_, _, __param): __param; }).owner._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+            var dist: Float;
             if (e == null) {
                 dist = 99999.0;
             } else {
+                var var47: Float;
                 if (e == null) {
                     var47 = 99999.0;
                 } else {
+                    var var54: Float;
                     var54 = (switch (b) { case __ClosureCtx_23391.Ctx(__param, _, _): __param; }).cx + (switch (b) { case __ClosureCtx_23391.Ctx(__param, _, _): __param; }).xr - (e.cx + e.xr);
+                    var var70: Float;
                     var70 = (switch (b) { case __ClosureCtx_23391.Ctx(__param, _, _): __param; }).cy + (switch (b) { case __ClosureCtx_23391.Ctx(__param, _, _): __param; }).yr - 0.020833333333333332 * (switch (b) { case __ClosureCtx_23391.Ctx(__param, _, _): __param; }).hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     var47 = var54 * var54 + var70 * var70;
                 }
                 dist = Math.sqrt(var47);
             }
+            var curSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
             curSkillInf = (switch (b) { case __ClosureCtx_23391.Ctx(_, _, __param): __param; }).get_curSkillInf();
+            var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
             props2 = curSkillInf.props;
+            var range: Null<Float>;
             range = curSkillInf.props.range;
+            var var23: Float;
             var23 = cast(range, Float);
             if (dist < var23 && e.life > 0 && !e.cd.fastCheck.exists(188743680)) {
+                var curSkillInf2: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
                 curSkillInf2 = (switch (b) { case __ClosureCtx_23391.Ctx(_, _, __param): __param; }).get_curSkillInf();
+                var props3: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
                 props3 = curSkillInf2.props;
+                var bump: Null<Float>;
                 bump = curSkillInf2.props.bump;
+                var var84: Float;
                 var84 = cast(bump, Float);
                 var23 = cast(range, Float);
                 var23 -= dist;
                 bump = var84 * var23 / cast(range, Float) + 0.5;
+                var bumpDir: Int;
                 bumpDir = (switch (b) { case __ClosureCtx_23391.Ctx(__param, _, _): __param; }).dir;
+                var var89: Float;
                 var89 = cast(bump, Float);
                 var23 = bumpDir;
+                var var94: Float;
                 var94 = var89 * var23 * (0.9 + Math.random() * 0.29999999999999993);
                 var23 = cast(bump, Float);
                 var23 = -var23;
@@ -332,12 +322,19 @@ class HeavyBow extends tool.weap.BaseBow {
                 var23 *= 0.95 + Math.random() * 0.15000000000000013;
                 e.bump(var94, var23, null);
                 e.setAffectS(65, 5.0);
+                var curSkillInf3: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
                 curSkillInf3 = (switch (b) { case __ClosureCtx_23391.Ctx(_, _, __param): __param; }).get_curSkillInf();
+                var props4: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
                 props4 = curSkillInf3.props;
+                var propsPower2: Dynamic;
                 propsPower2 = curSkillInf3.props.power2;
+                var owner2: en.Hero;
                 owner2 = (switch (b) { case __ClosureCtx_23391.Ctx(_, _, __param): __param; }).owner;
+                var var112: tool.weap.bow.HeavyBow;
                 var112 = (switch (b) { case __ClosureCtx_23391.Ctx(_, _, __param): __param; });
+                var item2: tool.InventItem;
                 item2 = var112.item;
+                var relevantTierFor: Int;
                 relevantTierFor = owner2.getRelevantTierFor(var112.item);
                 var23 = Const.scaleHeroValueToTier(propsPower2, relevantTierFor);
                 e.setAffectS(104, 0.5, var23, null);
@@ -347,10 +344,13 @@ class HeavyBow extends tool.weap.BaseBow {
         if (var20 != null) {
             var life2: Int = (switch (b) { case __ClosureCtx_23391.Ctx(_, __param, _): __param; })[0].life;
             if (life2 > 0) {
+                var var131: en.Mob;
                 var131 = (switch (b) { case __ClosureCtx_23391.Ctx(_, __param, _): __param; })[0];
                 if (!var131.destroyed) {
+                    var cd2: tool.Cooldown;
                     cd2 = (switch (b) { case __ClosureCtx_23391.Ctx(_, __param, _): __param; })[0].cd;
                     cd2._unsetK(713031680);
+                    var cd3: tool.Cooldown;
                     cd3 = (switch (b) { case __ClosureCtx_23391.Ctx(_, __param, _): __param; })[0].cd;
                     cd3._setF(188743680, 0.5 * (switch (b) { case __ClosureCtx_23391.Ctx(_, __param, _): __param; })[0].cd.baseFps, false);
                     tool.atk.AttackUtils.hit(atk, (switch (b) { case __ClosureCtx_23391.Ctx(_, __param, _): __param; })[0]);
@@ -371,29 +371,12 @@ class HeavyBow extends tool.weap.BaseBow {
     }
 
     public static function __anon_36333(b: __ClosureCtx_23393, attachedEntity: Entity, onSecondHit: tool.atk.AttackData): Void {
-        var var54: en.Mob;
-        var var57: Array<Dynamic>;
-        var var78: Array<Dynamic>;
-        var cd2: tool.Cooldown;
-        var attachTimer: Int;
-        var var142: en.Mob;
-        var var31: Bool;
-        var baseTime: Float;
-        var var162: en.Mob;
-        var var178: Float;
-        var pct: Float;
-        var cd3: tool.Cooldown;
-        var var198: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var218: en.Mob;
-        var is2: Bool;
-        var var41: ((Entity, ?Null<Bool>) -> Void);
-        var var42: hl.Ref<Bool>;
         var var7: en.Mob = (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0];
         if (var7 != null) {
             var life2: Int = (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0].life;
+            var var57: Array<Dynamic>;
             if (life2 > 0) {
+                var var54: en.Mob;
                 var54 = (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0];
                 if (var54.destroyed) {
                     var57 = (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; });
@@ -406,17 +389,22 @@ class HeavyBow extends tool.weap.BaseBow {
         }
         if (!(switch (b) { case __ClosureCtx_23393.Ctx(__param, _, _, _): __param; }).cd.fastCheck.exists(702545920)) {
             var var67: en.Mob = (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0];
+            var var31: Bool;
             if (var67 == null && onSecondHit.isSuccess() && Std.is(attachedEntity, en.Mob) && attachedEntity.life > 0 && !attachedEntity.cd.fastCheck.exists(188743680)) {
+                var var78: Array<Dynamic>;
                 var78 = (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; });
                 var78[0] = (cast attachedEntity : en.Mob);
                 if (!Std.is(attachedEntity, en.mob.Boss) && !Std.is(attachedEntity, en.mob.boss.giant.Hand)) {
                     (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0].interruptSkills();
                 }
                 (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0].setAffectS(8, 0.1);
+                var cd2: tool.Cooldown;
                 cd2 = (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0].cd;
                 cd2._setF(713031680, (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0].cd.baseFps, false);
+                var attachTimer: Int;
                 attachTimer = 99999;
                 if (Std.is((switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0], en.Mob)) {
+                    var var142: en.Mob;
                     var142 = (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0];
                     if (var142._infos == null) {
                         var142._infos = Data.mob.byId.get(var142.type);
@@ -426,12 +414,16 @@ class HeavyBow extends tool.weap.BaseBow {
                     var31 = false;
                 }
                 if (var31) {
+                    var baseTime: Float;
                     baseTime = cast((switch (b) { case __ClosureCtx_23393.Ctx(_, _, _, __param): __param; }).itemInf.props.range, Float) / (cast((switch (b) { case __ClosureCtx_23393.Ctx(_, _, _, __param): __param; }).get_curSkillInf().props.speed, Float) * 0.9) * 2.0;
+                    var var162: en.Mob;
                     var162 = (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0];
                     if (var162._infos == null) {
                         var162._infos = Data.mob.byId.get(var162.type);
                     }
+                    var var178: Float;
                     var178 = 1.0 - cast(var162._infos.props.bumpResistance, Float) * 0.75;
+                    var pct: Float;
                     pct = (var178 < 0.0 ? 0.0 : (var178 > 99999.0 ? 99999.0 : var178));
                     attachTimer = Std.int(baseTime * pct);
                 }
@@ -441,8 +433,11 @@ class HeavyBow extends tool.weap.BaseBow {
                         attachTimer = 4;
                     }
                 }
+                var cd3: tool.Cooldown;
                 cd3 = (switch (b) { case __ClosureCtx_23393.Ctx(__param, _, _, _): __param; }).cd;
+                var var198: Float;
                 var198 = Math.ffloor(attachTimer * 1000.0) / 1000.0;
+                var get3: tool.Cooldown.CdInst;
                 get3 = cd3.fastCheck.get(1396703232);
                 if (get3 == null || !(var198 < get3.frames) || !false) {
                     if (var198 <= 0.0 && get3 != null) {
@@ -455,6 +450,7 @@ class HeavyBow extends tool.weap.BaseBow {
                         if (get3 != null) {
                             get3.frames = var198;
                         } else {
+                            var cdInst2: tool.Cooldown.CdInst;
                             cdInst2 = new tool.Cooldown.CdInst(1396703232, var198);
                             cd3.fastCheck.set(1396703232, cdInst2);
                             cd3.cdList.push(cdInst2);
@@ -462,11 +458,15 @@ class HeavyBow extends tool.weap.BaseBow {
                     }
                 }
             } else {
+                var var218: en.Mob;
                 var218 = (switch (b) { case __ClosureCtx_23393.Ctx(_, __param, _, _): __param; })[0];
                 if (var218 != null) {
+                    var is2: Bool;
                     is2 = Std.is(attachedEntity, en.Mob);
+                    var var41: ((Entity, ?Null<Bool>) -> Void);
                     var41 = (switch (b) { case __ClosureCtx_23393.Ctx(_, _, __param, _): __param; });
                     var31 = is2;
+                    var var42: hl.Ref<Bool>;
                     var42 = new hl.Ref(var31);
                     var41(attachedEntity, var31);
                 }

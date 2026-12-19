@@ -14,20 +14,20 @@ class ScoringLimit extends en.Interactive {
     public var arSpr: Array<HSprite>;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        var var10: LevelMap;
-        var var20: Int;
-        var cy2: Int;
         super(lvl, x, y);
         this.radius = 12.0;
         this.cHei = 1;
         this.cWid = 1;
         while (true) {
+            var var10: LevelMap;
             if (this._level == null) {
                 var10 = null;
             } else {
                 var10 = this._level.map;
             }
+            var var20: Int;
             var20 = this.cx + this.cWid;
+            var cy2: Int;
             cy2 = this.cy;
             if (var20 < 0 || var20 >= var10.wid || cy2 < 0 || cy2 >= var10.hei || var10.collisions[var20 + cy2 * var10.wid] & 1 != 0) {
                 break;
@@ -71,18 +71,18 @@ class ScoringLimit extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var8: HSprite;
-        var var11: Float;
-        var ftime2: Float;
-        var var15: Float;
-        var var31: Float;
         super.postUpdate();
         var arSprLength: Int = this.arSpr.length;
         for (i in 0...arSprLength) {
+            var var8: HSprite;
             var8 = this.arSpr[i];
+            var var11: Float;
             var11 = (this.cx + i) * 24;
+            var ftime2: Float;
             ftime2 = pr.Game.ME.ftime;
+            var var15: Float;
             var15 = this.cy * 24;
+            var var31: Float;
             var31 = Math.cos((Std.int(ftime2) + i * 10) / 20.0);
             var8.posChanged = true;
             var8.x = var11;

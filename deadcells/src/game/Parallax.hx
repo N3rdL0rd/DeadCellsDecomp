@@ -20,8 +20,6 @@ class Parallax extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     }
 
     public override function calcAbsPos(): Void {
-        var var16: Float;
-        var var69: Float;
         var oldPosChanged: Bool = this.posChanged;
         var bounds2: h2d.col.Bounds = this.bounds;
         var x0: Float = this.x / (bounds2.xMax - bounds2.xMin) * this.vwid + this.view.x - this.vwid * 0.5;
@@ -41,6 +39,7 @@ class Parallax extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             var limitBoundsXMin: Float = this.limitBounds.xMin;
             var limitBoundsXMax: Float = this.limitBounds.xMax;
             this.posChanged = true;
+            var var16: Float;
             if (var53 < limitBoundsXMin) {
                 var16 = limitBoundsXMin;
             } else {
@@ -55,6 +54,7 @@ class Parallax extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             var limitBoundsYMin: Float = this.limitBounds.yMin;
             var limitBoundsYMax: Float = this.limitBounds.yMax;
             this.posChanged = true;
+            var var69: Float;
             if (var63 < limitBoundsYMin) {
                 var69 = limitBoundsYMin;
             } else {

@@ -36,8 +36,6 @@ class SecretLever extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var67: Float;
-        var var74: Float;
         super.initGfx();
         var var3: Null<Int> = 0;
         var var5: Null<Float> = 0.5;
@@ -94,6 +92,7 @@ class SecretLever extends en.Interactive {
         this.outlineDummy.alpha = 0.0;
         var outlineDummy2: HSprite = this.outlineDummy;
         outlineDummy2.posChanged = true;
+        var var67: Float;
         if (this.spr != null) {
             var67 = this.spr.x;
         } else {
@@ -101,6 +100,7 @@ class SecretLever extends en.Interactive {
         }
         outlineDummy2.x = var67;
         outlineDummy2.posChanged = true;
+        var var74: Float;
         if (this.spr != null) {
             var74 = this.spr.y;
         } else {
@@ -115,9 +115,9 @@ class SecretLever extends en.Interactive {
     }
 
     public override function enableOutline(): Void {
-        var var15: h2d.col.IPoint;
         this.disableOutline();
         var outlineDummy2: HSprite = this.outlineDummy;
+        var var15: h2d.col.IPoint;
         if (!outlineDummy2.destroyed && outlineDummy2.lib != null && outlineDummy2.groupName != null && outlineDummy2.frameData != null) {
             var frameData2: FrameData = outlineDummy2.frameData;
             outlineDummy2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -172,18 +172,18 @@ class SecretLever extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var gameHero: en.Hero;
-        var var22: Bool;
-        var heroCd: tool.Cooldown;
         super.onActivate(by, lp);
         if (!this.isUsed) {
+            var var22: Bool;
             if (this._level.game.hero != null) {
+                var gameHero: en.Hero;
                 gameHero = this._level.game.hero;
                 var22 = gameHero.life > 0 && !gameHero.destroyed;
             } else {
                 var22 = false;
             }
             if (var22) {
+                var heroCd: tool.Cooldown;
                 heroCd = this._level.game.hero.cd;
                 heroCd._unsetK(427819008);
             }
@@ -214,25 +214,6 @@ class SecretLever extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var50: Float;
-        var var63: Float;
-        var var119: Float;
-        var var128: Float;
-        var var141: Float;
-        var int2: Float;
-        var var149: Float;
-        var var151: Float;
-        var var160: Float;
-        var var173: Float;
-        var var181: Float;
-        var var182: Float;
-        var gameHero: en.Hero;
-        var var310: Bool;
-        var heroCd: tool.Cooldown;
-        var var412: Float;
-        var var414: Float;
-        var var424: Float;
-        var var439: Float;
         super.postUpdate();
         this.rune.set_visible(!this.isUsed);
         var rune2: HSprite = this.rune;
@@ -242,12 +223,14 @@ class SecretLever extends en.Interactive {
         rune2.posChanged = true;
         rune2.scaleY = runeScale2;
         var rune3: HSprite = this.rune;
+        var var50: Float;
         if (this.spr != null) {
             var50 = this.spr.x;
         } else {
             var50 = (this.cx + this.xr) * 24.0;
         }
         var var60: Float = var50 + Math.sin(0.8 + pr.Game.ME.ftime * 1.2) * this.runeShake;
+        var var63: Float;
         if (this.spr != null) {
             var63 = this.spr.y;
         } else {
@@ -262,28 +245,38 @@ class SecretLever extends en.Interactive {
             var max: Int = 9;
             this.int = 0.0;
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+                var var119: Float;
                 if (e == null) {
                     var119 = 99999.0;
                 } else {
+                    var var128: Float;
                     var128 = this.cx + this.xr - (e.cx + e.xr);
+                    var var141: Float;
                     var141 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     var119 = var128 * var128 + var141 * var141;
                 }
                 if (max * max >= var119) {
+                    var int2: Float;
                     int2 = this.int;
+                    var var149: Float;
                     if (e == null) {
                         var149 = 99999.0;
                     } else {
+                        var var151: Float;
                         if (e == null) {
                             var151 = 99999.0;
                         } else {
+                            var var160: Float;
                             var160 = this.cx + this.xr - (e.cx + e.xr);
+                            var var173: Float;
                             var173 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                             var151 = var160 * var160 + var173 * var173;
                         }
                         var149 = Math.sqrt(var151);
                     }
+                    var var181: Float;
                     var181 = 1.0 - var149 / max;
+                    var var182: Float;
                     if (var181 < int2) {
                         var182 = int2;
                     } else {
@@ -312,13 +305,16 @@ class SecretLever extends en.Interactive {
             runeColor.y = (var278 >> 8 & 255) / 255.0;
             runeColor.z = (var278 & 255) / 255.0;
             runeColor.w = (var278 >>> 24) / 255.0;
+            var var310: Bool;
             if (this._level.game.hero != null) {
+                var gameHero: en.Hero;
                 gameHero = this._level.game.hero;
                 var310 = gameHero.life > 0 && !gameHero.destroyed;
             } else {
                 var310 = false;
             }
             if (var310 && this.int >= 0.1) {
+                var heroCd: tool.Cooldown;
                 heroCd = this._level.game.hero.cd;
                 heroCd._setF(427819008, (cast 25) * this._level.game.hero.cd.baseFps, false);
             }
@@ -331,13 +327,17 @@ class SecretLever extends en.Interactive {
         }
         if (!this.isUsed && this._level.game.hero.inventory.hasEquipedAffix("SecretHint")) {
             var gameHero2: en.Hero = this._level.game.hero;
+            var var412: Float;
             if (gameHero2 == null) {
                 var412 = 99999.0;
             } else {
+                var var414: Float;
                 if (gameHero2 == null) {
                     var414 = 99999.0;
                 } else {
+                    var var424: Float;
                     var424 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                    var var439: Float;
                     var439 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
                     var414 = var424 * var424 + var439 * var439;
                 }

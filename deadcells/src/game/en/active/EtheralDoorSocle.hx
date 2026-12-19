@@ -33,12 +33,12 @@ class EtheralDoorSocle extends en.Active {
     }
 
     public override function setAffectS(x: Int, sec: Float, val: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
-        var door2: en.inter.door.EtheralDoor;
         var var14: Bool;
         switch (x) {
             case 89, 90, 91:
             default:
                 if (this.door != null) {
+                    var door2: en.inter.door.EtheralDoor;
                     door2 = this.door;
                     var14 = door2.life > 0 && !door2.destroyed;
                 } else {
@@ -68,8 +68,8 @@ class EtheralDoorSocle extends en.Active {
     }
 
     public override function fixedUpdate(): Void {
-        var var8: Bool;
         super.fixedUpdate();
+        var var8: Bool;
         if (this.door != null) {
             var door2: en.inter.door.EtheralDoor = this.door;
             var8 = !(door2.life > 0 && !door2.destroyed);

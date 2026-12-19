@@ -52,9 +52,6 @@ class DookuBatBullet extends en.Bullet {
     }
 
     public function initOnPool(from: Entity, atk: tool.atk.AttackData, ang: Float, spd: Float, dir: Int, amp: Float = 0.15, frequency: Float = 0.09, splatters: Bool = true): Void {
-        var var25: (Void -> Float);
-        var var27: ((Float) -> Void);
-        var var31: Float;
         super.initOrigin(from.get_shootX(), from.get_shootY());
         atk.addTag(7);
         this.atk = atk;
@@ -84,14 +81,17 @@ class DookuBatBullet extends en.Bullet {
         this.activated = true;
         var tw2: Tweenie = this.tw;
         var var24: (Void -> Dynamic) = () -> this.sprite.a;
+        var var25: (Void -> Float);
         if (var24 == null) {
             var25 = null;
         } else {
             var25 = () -> cast(var24(), Float);
         }
         var var26: ((Dynamic) -> Void) = (_setV) -> this.sprite.a = cast(_setV, Float);
+        var var27: ((Float) -> Void);
         var27 = var26;
         var var28: Null<Float> = cast 0;
+        var var31: Float;
         if (null == null) {
             var31 = Math.random();
         } else {

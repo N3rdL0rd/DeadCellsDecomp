@@ -610,21 +610,10 @@ class ScoringDoor extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var5: Float;
-        var var36: Float;
-        var var20: h2d.col.IPoint;
-        var var174: h2d.col.IPoint;
-        var var267: h2d.col.IPoint;
-        var var359: h2d.col.IPoint;
-        var var435: Float;
-        var var461: h2d.col.IPoint;
-        var var536: Float;
-        var var545: Float;
-        var var571: h2d.col.IPoint;
-        var var646: Float;
         super.postUpdate();
         var glowDoor2: HSprite = this.glowDoor;
         glowDoor2.posChanged = true;
+        var var5: Float;
         if (this.spr != null) {
             var5 = this.spr.x;
         } else {
@@ -632,6 +621,7 @@ class ScoringDoor extends en.Interactive {
         }
         glowDoor2.x = var5;
         glowDoor2.posChanged = true;
+        var var36: Float;
         if (this.spr != null) {
             var36 = this.spr.y;
         } else {
@@ -650,6 +640,7 @@ class ScoringDoor extends en.Interactive {
         bg2.y = this.spr.y - this.bg.scaleY * 24.0;
         var leftTriangle2: HSprite = this.leftTriangle;
         var rightDoor2: HSprite = this.rightDoor;
+        var var20: h2d.col.IPoint;
         if (!rightDoor2.destroyed && rightDoor2.lib != null && rightDoor2.groupName != null && rightDoor2.frameData != null) {
             var frameData2: FrameData = rightDoor2.frameData;
             rightDoor2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -686,6 +677,7 @@ class ScoringDoor extends en.Interactive {
         rightDoor2.rawTile.dy = var20.y;
         var var153: Float = -rightDoor2.rawTile.width - 1;
         var rightDoor3: HSprite = this.rightDoor;
+        var var174: h2d.col.IPoint;
         if (!rightDoor3.destroyed && rightDoor3.lib != null && rightDoor3.groupName != null && rightDoor3.frameData != null) {
             var frameData3: FrameData = rightDoor3.frameData;
             rightDoor3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -726,6 +718,7 @@ class ScoringDoor extends en.Interactive {
         leftTriangle2.y = -rightDoor3.rawTile.height;
         var rightTriangle2: HSprite = this.rightTriangle;
         var rightDoor4: HSprite = this.rightDoor;
+        var var267: h2d.col.IPoint;
         if (!rightDoor4.destroyed && rightDoor4.lib != null && rightDoor4.groupName != null && rightDoor4.frameData != null) {
             var frameData4: FrameData = rightDoor4.frameData;
             rightDoor4.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -762,6 +755,7 @@ class ScoringDoor extends en.Interactive {
         rightDoor4.rawTile.dy = var267.y;
         var var338: Float = rightDoor4.rawTile.width + 1;
         var rightDoor5: HSprite = this.rightDoor;
+        var var359: h2d.col.IPoint;
         if (!rightDoor5.destroyed && rightDoor5.lib != null && rightDoor5.groupName != null && rightDoor5.frameData != null) {
             var frameData5: FrameData = rightDoor5.frameData;
             rightDoor5.rawTile.setPosition(frameData5.x, frameData5.y);
@@ -801,12 +795,14 @@ class ScoringDoor extends en.Interactive {
         rightTriangle2.posChanged = true;
         rightTriangle2.y = -rightDoor5.rawTile.height;
         var leftDoor2: HSprite = this.leftDoor;
+        var var435: Float;
         if (this.spr != null) {
             var435 = this.spr.x;
         } else {
             var435 = (this.cx + this.xr) * 24.0;
         }
         var leftDoor3: HSprite = this.leftDoor;
+        var var461: h2d.col.IPoint;
         if (!leftDoor3.destroyed && leftDoor3.lib != null && leftDoor3.groupName != null && leftDoor3.frameData != null) {
             var frameData6: FrameData = leftDoor3.frameData;
             leftDoor3.rawTile.setPosition(frameData6.x, frameData6.y);
@@ -844,6 +840,7 @@ class ScoringDoor extends en.Interactive {
         leftDoor2.posChanged = true;
         leftDoor2.x = var435 - leftDoor3.rawTile.width;
         leftDoor2.posChanged = true;
+        var var536: Float;
         if (this.spr != null) {
             var536 = this.spr.y;
         } else {
@@ -851,12 +848,14 @@ class ScoringDoor extends en.Interactive {
         }
         leftDoor2.y = var536;
         var rightDoor6: HSprite = this.rightDoor;
+        var var545: Float;
         if (this.spr != null) {
             var545 = this.spr.x;
         } else {
             var545 = (this.cx + this.xr) * 24.0;
         }
         var rightDoor7: HSprite = this.rightDoor;
+        var var571: h2d.col.IPoint;
         if (!rightDoor7.destroyed && rightDoor7.lib != null && rightDoor7.groupName != null && rightDoor7.frameData != null) {
             var frameData7: FrameData = rightDoor7.frameData;
             rightDoor7.rawTile.setPosition(frameData7.x, frameData7.y);
@@ -894,6 +893,7 @@ class ScoringDoor extends en.Interactive {
         rightDoor6.posChanged = true;
         rightDoor6.x = var545 + rightDoor7.rawTile.width;
         rightDoor6.posChanged = true;
+        var var646: Float;
         if (this.spr != null) {
             var646 = this.spr.y;
         } else {
@@ -1012,10 +1012,9 @@ class ScoringDoor extends en.Interactive {
     }
 
     public static function __anon_24482(gc: __ClosureCtx_10467): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor.scaleX;
+        var var5: (Void -> Float);
         if (var4 == null) {
             var5 = null;
         } else {
@@ -1026,6 +1025,7 @@ class ScoringDoor extends en.Interactive {
         leftDoor2.posChanged = true;
         leftDoor2.scaleX = cast(this_, Float);
     };
+        var var7: ((Float) -> Void);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, null, 0.5, TType.TBurnOut, 500.0);
         _tween.end(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.signal("endOpening"));
@@ -1050,10 +1050,9 @@ class ScoringDoor extends en.Interactive {
     }
 
     public static function __anon_24511(gc: __ClosureCtx_10467): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor.scaleX;
+        var var5: (Void -> Float);
         if (var4 == null) {
             var5 = null;
         } else {
@@ -1064,6 +1063,7 @@ class ScoringDoor extends en.Interactive {
         leftDoor2.posChanged = true;
         leftDoor2.scaleX = cast(this_, Float);
     };
+        var var7: ((Float) -> Void);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, null, 1.0, TType.TBurnOut, 500.0);
         _tween.end(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.signal("endOpening"));

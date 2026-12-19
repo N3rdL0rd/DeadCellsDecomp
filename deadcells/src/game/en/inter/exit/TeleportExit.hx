@@ -35,7 +35,6 @@ class TeleportExit extends en.inter.Exit {
     }
 
     public override function initGfx(): Void {
-        var fdMap: FrameData;
         super.initGfx();
         super.initSprite(Assets.gameElements, "empty", 0.5, cast 1, Const.DP_ROOM_WALLS, true, 0.85, Assets.common.getNormalMapFromGroup("empty"));
         this.lightTip = null;
@@ -183,6 +182,7 @@ class TeleportExit extends en.inter.Exit {
         }
         this.alphaMapSV = bgLib.pages[0].height / assetsFx.pages[0].height;
         var get2: LibGroup = Assets.fx.groups.get("portalAlphaMap");
+        var fdMap: FrameData;
         if (get2 == null) {
             fdMap = null;
         } else {

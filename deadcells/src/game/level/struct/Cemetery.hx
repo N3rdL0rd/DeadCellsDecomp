@@ -15,11 +15,6 @@ class Cemetery extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var var263: Null<Int>;
-        var canAccessCliff: Bool;
-        var var276: Null<Int>;
-        var exit: RoomNode;
-        var var374: Null<Int>;
         var addFlag2: RoomNode = super.createNode(null, "CemEntrance", null, "start").addFlag(RoomFlag.Outside);
         var addFlag3: RoomNode = super.createNode(null, "CemBigCrypt", null, "bigCrypt").addFlag(RoomFlag.Outside);
         addFlag3.set_parent(addFlag2);
@@ -110,8 +105,10 @@ class Cemetery extends level.LevelStruct {
             case 4:
                 var39 = tool.DLC.installMask & 16 != 0;
         }
+        var canAccessCliff: Bool;
         if (var39) {
             var userStory: tool.StoryManager = this.user.story;
+            var var263: Null<Int>;
             if (userStory.counters.exists("cliffUnlocked")) {
                 var263 = userStory.counters.get("cliffUnlocked");
             } else {
@@ -122,12 +119,14 @@ class Cemetery extends level.LevelStruct {
             canAccessCliff = false;
         }
         var userStory3: tool.StoryManager = this.user.story;
+        var var276: Null<Int>;
         if (userStory3.counters.exists("cavernDoorOpened")) {
             var276 = userStory3.counters.get("cavernDoorOpened");
         } else {
             var276 = 0;
         }
         var heroCanGoToCavern: Bool = var276 == 1 || pr.Game.ME != null && pr.Game.ME.hero != null && pr.Game.ME.hero.inventory.hasItem("CavernKey");
+        var exit: RoomNode;
         if (!canDoCrypt && !canAccessCliff && !heroCanGoToCavern) {
             var id: RoomNode = super.getId("bigCrypt");
             super.createExit("T_ClockTower", null, null, "exit").set_parent(id);
@@ -143,6 +142,7 @@ class Cemetery extends level.LevelStruct {
         super.createNode("Shop", null, null, null).branchBetween("bigCrypt", (["exit"] : Array<String>), null, null);
         super.createExit("T_Cavern", "CemCavernExit", null, null).branchBetween("bigCrypt", (["exit"] : Array<String>), null, "branchCavern");
         var userStory2: tool.StoryManager = this.user.story;
+        var var374: Null<Int>;
         if (userStory2.counters.exists("cliffUnlocked")) {
             var374 = userStory2.counters.get("cliffUnlocked");
         } else {
@@ -245,8 +245,6 @@ class Cemetery extends level.LevelStruct {
     }
 
     public function addCryptContent(entrance: RoomNode, combatRooms: Int, content: RoomNode, clue: ZDoorContentClue): Void {
-        var var37: RoomNode;
-        var nChildren: Array<RoomNode>;
         var n: RoomNode = super.createNode("Corridor", null, 43, null);
         n.addGenData({ specificBiome: "CemeteryInt" });
         var i: Int = 0;
@@ -256,6 +254,7 @@ class Cemetery extends level.LevelStruct {
             var seed2: Float = rng2.seed;
             var var28: Float = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var28;
+            var var37: RoomNode;
             if (((Std.int(var28) & 1073741823) : Int) % 100 < 90) {
                 var37 = super.createNode("Combat", null, null, null);
             } else {
@@ -275,6 +274,7 @@ class Cemetery extends level.LevelStruct {
         if (content != null) {
             content.set_parent(n);
             while (n.children.length > 0) {
+                var nChildren: Array<RoomNode>;
                 nChildren = cast n.children;
                 n = n.children[0];
             }
@@ -312,7 +312,6 @@ class Cemetery extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
-        var var15: ((Dynamic, Dynamic) -> Int);
         var var1: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var10 in this.all) {
             if (!var10.isInZBranch()) {
@@ -320,6 +319,7 @@ class Cemetery extends level.LevelStruct {
             }
         }
         var nodes: Array<RoomNode> = var1;
+        var var15: ((Dynamic, Dynamic) -> Int);
         if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
             var15 = null;
         } else {

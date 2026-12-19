@@ -5,7 +5,6 @@ class HeadCheckHelper {
 
     public static function checkUnlocked(itemKind: String): Bool {
         var var1: User;
-        var var10: User;
         if (pr.Game.ME == null) {
             var1 = null;
         } else {
@@ -14,6 +13,7 @@ class HeadCheckHelper {
         if (var1 == null) {
             return true;
         }
+        var var10: User;
         if (pr.Game.ME == null) {
             var10 = null;
         } else {
@@ -23,11 +23,10 @@ class HeadCheckHelper {
     }
 
     public static function checkItemsUnlockedHeads(array: Array<String>): Bool {
-        var var6: User;
-        var var24: User;
         if (tool.HeadCheckHelper.checkUnlocked("BlackHoleGreen")) {
             return false;
         }
+        var var6: User;
         if (pr.Game.ME == null) {
             var6 = null;
         } else {
@@ -38,6 +37,7 @@ class HeadCheckHelper {
         if (unlockedItemsCount < cast(requiredCount, Int)) {
             return false;
         }
+        var var24: User;
         if (pr.Game.ME == null) {
             var24 = null;
         } else {
@@ -51,11 +51,6 @@ class HeadCheckHelper {
     }
 
     public static function checkMetaItemsUnlockedHeads(array: Array<String>): Bool {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var var20: User;
-        var var47: User;
-        var var55: User;
         if (tool.HeadCheckHelper.checkUnlocked("BlackHoleBlue")) {
             return false;
         }
@@ -65,9 +60,12 @@ class HeadCheckHelper {
         }
         var allUpgradesArray: Array<String> = var4;
         for (upgradeItem in allUpgradesArray) {
+            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
+            var byId2: haxe.ds.StringMap<Dynamic>;
             byId2 = dataItem.byId;
             if (Cdb.itemHasTag(byId2.get(upgradeItem), Cdb.META_KEY)) {
+                var var20: User;
                 if (pr.Game.ME == null) {
                     var20 = null;
                 } else {
@@ -77,6 +75,7 @@ class HeadCheckHelper {
                     return false;
                 }
             } else {
+                var var47: User;
                 if (pr.Game.ME == null) {
                     var47 = null;
                 } else {
@@ -87,6 +86,7 @@ class HeadCheckHelper {
                 }
             }
         }
+        var var55: User;
         if (pr.Game.ME == null) {
             var55 = null;
         } else {
@@ -102,13 +102,11 @@ class HeadCheckHelper {
     public static var guillainHeadFlagName: String = "meetAllGuillains";
 
     public static function checkGuillainMeetHeads(array: Array<String>): Bool {
-        var var6: User;
-        var guillainFlag: Null<Int>;
-        var var25: User;
         if (tool.HeadCheckHelper.checkUnlocked("Guillain")) {
             return false;
         }
         var expectedFlag: Int = 63;
+        var var6: User;
         if (pr.Game.ME == null) {
             var6 = null;
         } else {
@@ -116,6 +114,7 @@ class HeadCheckHelper {
         }
         var story2: tool.StoryManager = var6.story;
         var headCheckHelperGuillainHeadFlagName: String = tool.HeadCheckHelper.guillainHeadFlagName;
+        var guillainFlag: Null<Int>;
         if (story2.counters.exists(headCheckHelperGuillainHeadFlagName)) {
             guillainFlag = story2.counters.get(headCheckHelperGuillainHeadFlagName);
         } else {
@@ -124,6 +123,7 @@ class HeadCheckHelper {
         if (guillainFlag != expectedFlag) {
             return false;
         }
+        var var25: User;
         if (pr.Game.ME == null) {
             var25 = null;
         } else {
@@ -137,17 +137,17 @@ class HeadCheckHelper {
     }
 
     public static function checkPierHead(array: Array<String>): Bool {
-        var var5: User;
-        var var16: User;
         if (tool.HeadCheckHelper.checkUnlocked("Pecheur")) {
             return false;
         }
+        var var5: User;
         if (pr.Game.ME == null) {
             var5 = null;
         } else {
             var5 = pr.Game.ME.user;
         }
         var reachedBiomeCount: Int = var5.userStats.getReachedBiomeCount("BoatDock");
+        var var16: User;
         if (reachedBiomeCount > 0) {
             if (pr.Game.ME == null) {
                 var16 = null;
@@ -176,25 +176,20 @@ class HeadCheckHelper {
     }
 
     public static function checkFlawless(array: Array<String>): Bool {
-        var var11: User;
-        var var33: String;
-        var var18: String;
-        var var20: User;
-        var var106: User;
-        var flag: Null<Int>;
-        var var26: Null<Float>;
-        var var121: User;
         if (tool.HeadCheckHelper.checkUnlocked("Flawless")) {
             return false;
         }
         var bossOrderArrayLength: Int = tool.HeadCheckHelper.bossOrderArray.length;
         for (i in 0...bossOrderArrayLength) {
+            var var11: User;
             if (pr.Game.ME == null) {
                 var11 = null;
             } else {
                 var11 = pr.Game.ME.user;
             }
+            var var33: String;
             var33 = tool.HeadCheckHelper.bossOrderArray[i];
+            var var18: String;
             var18 = switch (var33) {
                 case "AmazonBrutal": "FlawlessServante";
                 case "Behemoth": "FlawlessBehemoth";
@@ -211,6 +206,7 @@ class HeadCheckHelper {
             if (!var11.itemMeta.hasRevealedItem(var18)) {
                 continue;
             }
+            var var20: User;
             if (pr.Game.ME == null) {
                 var20 = null;
             } else {
@@ -219,6 +215,7 @@ class HeadCheckHelper {
             var20.story.setBitFlag(tool.HeadCheckHelper.flawlessHeadFlagName, i, true);
         }
         var expectedFlag: Float = Math.pow(2.0, tool.HeadCheckHelper.bossOrderArray.length) - 1.0;
+        var var106: User;
         if (pr.Game.ME == null) {
             var106 = null;
         } else {
@@ -226,11 +223,13 @@ class HeadCheckHelper {
         }
         var story2: tool.StoryManager = var106.story;
         var headCheckHelperFlawlessHeadFlagName: String = tool.HeadCheckHelper.flawlessHeadFlagName;
+        var flag: Null<Int>;
         if (story2.counters.exists(headCheckHelperFlawlessHeadFlagName)) {
             flag = story2.counters.get(headCheckHelperFlawlessHeadFlagName);
         } else {
             flag = 0;
         }
+        var var26: Null<Float>;
         if (flag != null) {
             var26 = (cast(flag, Int) : Float);
         } else {
@@ -239,6 +238,7 @@ class HeadCheckHelper {
         if (var26 != expectedFlag) {
             return false;
         }
+        var var121: User;
         if (pr.Game.ME == null) {
             var121 = null;
         } else {
@@ -252,7 +252,6 @@ class HeadCheckHelper {
     }
 
     public static function checkAmount(count: Int, item: String): Bool {
-        var var12: User;
         if (tool.HeadCheckHelper.checkUnlocked(item)) {
             return false;
         }
@@ -260,6 +259,7 @@ class HeadCheckHelper {
         if (count < cast(requiredCount, Int)) {
             return false;
         }
+        var var12: User;
         if (pr.Game.ME == null) {
             var12 = null;
         } else {
@@ -270,10 +270,10 @@ class HeadCheckHelper {
     }
 
     public static function unlockHead(head: String): Bool {
-        var var3: User;
         if (tool.HeadCheckHelper.checkUnlocked(head)) {
             return false;
         }
+        var var3: User;
         if (pr.Game.ME == null) {
             var3 = null;
         } else {
@@ -286,18 +286,18 @@ class HeadCheckHelper {
     public static var blobbyGumHeadFlagName: String = "blobbyGumHeadCounter";
 
     public static function checkBlobbyGum(): Bool {
-        var nBitters: Null<Int>;
-        var var18: User;
         if (tool.HeadCheckHelper.checkUnlocked("BlobbyFlameGum")) {
             return false;
         }
         var data2: tool.GameData = pr.Game.ME.data;
         var headCheckHelperBlobbyGumHeadFlagName: String = tool.HeadCheckHelper.blobbyGumHeadFlagName;
+        var nBitters: Null<Int>;
         nBitters = data2.gameFlags.exists(headCheckHelperBlobbyGumHeadFlagName) ? data2.gameFlags.get(headCheckHelperBlobbyGumHeadFlagName) : cast 0;
         var requiredCount: Null<Int> = (cast Data.item.byId.get("BlobbyFlameGum") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.count;
         if (cast(nBitters, Int) < cast(requiredCount, Int)) {
             return false;
         }
+        var var18: User;
         if (pr.Game.ME == null) {
             var18 = null;
         } else {
@@ -308,33 +308,32 @@ class HeadCheckHelper {
     }
 
     public static function checkTrueEnding(array: Array<String>): Bool {
-        var var5: User;
-        var var8: Null<Int>;
-        var var25: User;
-        var var33: Null<Int>;
-        var var37: Bool;
-        var var41: User;
         if (tool.HeadCheckHelper.checkUnlocked("GlitchyHead")) {
             return false;
         }
+        var var5: User;
         if (pr.Game.ME == null) {
             var5 = null;
         } else {
             var5 = pr.Game.ME.user;
         }
         var story2: tool.StoryManager = var5.story;
+        var var8: Null<Int>;
         if (story2.counters.exists("kickedBackByBerserk")) {
             var8 = story2.counters.get("kickedBackByBerserk");
         } else {
             var8 = 0;
         }
+        var var37: Bool;
         if (var8 != 1) {
+            var var25: User;
             if (pr.Game.ME == null) {
                 var25 = null;
             } else {
                 var25 = pr.Game.ME.user;
             }
             var story3: tool.StoryManager = var25.story;
+            var var33: Null<Int>;
             if (story3.counters.exists("collectorKilled")) {
                 var33 = story3.counters.get("collectorKilled");
             } else {
@@ -347,6 +346,7 @@ class HeadCheckHelper {
         if (var37) {
             return false;
         }
+        var var41: User;
         if (pr.Game.ME == null) {
             var41 = null;
         } else {
@@ -387,8 +387,6 @@ class HeadCheckHelper {
     }
 
     public static function checkBoss(boss: String, array: Array<String>): Bool {
-        var var14: User;
-        var var29: User;
         if (boss == "AmazonBrutal" || boss == "AmazonTactic" || boss == "AmazonSurvival") {
             return tool.HeadCheckHelper.checkServants();
         }
@@ -397,6 +395,7 @@ class HeadCheckHelper {
             return false;
         }
         var requiredKills: Null<Int> = (cast Data.item.byId.get(headKind) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.count;
+        var var14: User;
         if (pr.Game.ME == null) {
             var14 = null;
         } else {
@@ -406,6 +405,7 @@ class HeadCheckHelper {
         if (killCount < cast(requiredKills, Int)) {
             return false;
         }
+        var var29: User;
         if (pr.Game.ME == null) {
             var29 = null;
         } else {
@@ -433,40 +433,39 @@ class HeadCheckHelper {
     }
 
     public static function checkServants(): Bool {
-        var var12: User;
-        var var26: User;
-        var var33: User;
-        var var17: Int;
-        var minKillCount: Int;
-        var var41: User;
         var headKind: String = "ServantsMask";
         if (tool.HeadCheckHelper.checkUnlocked(headKind)) {
             return false;
         }
         var requiredKills: Null<Int> = (cast Data.item.byId.get(headKind) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.count;
+        var var12: User;
         if (pr.Game.ME == null) {
             var12 = null;
         } else {
             var12 = pr.Game.ME.user;
         }
         var brutalKillCount: Int = var12.userStats.getKilledMobCount("AmazonBrutal");
+        var var26: User;
         if (pr.Game.ME == null) {
             var26 = null;
         } else {
             var26 = pr.Game.ME.user;
         }
         var tacticKillCount: Int = var26.userStats.getKilledMobCount("AmazonTactic");
+        var var33: User;
         if (pr.Game.ME == null) {
             var33 = null;
         } else {
             var33 = pr.Game.ME.user;
         }
         var survivalKillCount: Int = var33.userStats.getKilledMobCount("AmazonSurvival");
+        var var17: Int;
         if (brutalKillCount < tacticKillCount) {
             var17 = brutalKillCount;
         } else {
             var17 = tacticKillCount;
         }
+        var minKillCount: Int;
         if (var17 < survivalKillCount) {
             minKillCount = var17;
         } else {
@@ -475,6 +474,7 @@ class HeadCheckHelper {
         if (minKillCount < cast(requiredKills, Int)) {
             return false;
         }
+        var var41: User;
         if (pr.Game.ME == null) {
             var41 = null;
         } else {
@@ -485,11 +485,10 @@ class HeadCheckHelper {
     }
 
     public static function checkBossCells(array: Array<String>): Bool {
-        var var4: User;
-        var var16: User;
         if (tool.HeadCheckHelper.checkUnlocked("BossCellHead")) {
             return false;
         }
+        var var4: User;
         if (pr.Game.ME == null) {
             var4 = null;
         } else {
@@ -498,6 +497,7 @@ class HeadCheckHelper {
         if (!var4.itemMeta.hasPermanentItem("BossRune5")) {
             return false;
         }
+        var var16: User;
         if (pr.Game.ME == null) {
             var16 = null;
         } else {
@@ -511,11 +511,10 @@ class HeadCheckHelper {
     }
 
     public static function checkGlitch(array: Array<String>): Bool {
-        var var4: User;
-        var var16: User;
         if (tool.HeadCheckHelper.checkUnlocked("GlitchyHead")) {
             return false;
         }
+        var var4: User;
         if (pr.Game.ME == null) {
             var4 = null;
         } else {
@@ -524,6 +523,7 @@ class HeadCheckHelper {
         if (!var4.itemMeta.hasUnlockedItem("KingDefault")) {
             return false;
         }
+        var var16: User;
         if (pr.Game.ME == null) {
             var16 = null;
         } else {

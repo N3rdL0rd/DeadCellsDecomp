@@ -32,8 +32,6 @@ class DeathArenaWall extends en.inter.ForceField {
     }
 
     public override function open(): Void {
-        var var9: Room;
-        var var10: LevelMap;
         if (!this.closed) {
             return;
         }
@@ -42,9 +40,11 @@ class DeathArenaWall extends en.inter.ForceField {
         this._level.needReparsePlatforms(new tool.CPoint(this.cx, this.cy));
         this.hide();
         if (this._level.game.isScoring()) {
+            var var9: Room;
             if (this._level == null) {
                 var9 = null;
             } else {
+                var var10: LevelMap;
                 if (this._level == null) {
                     var10 = null;
                 } else {
@@ -74,23 +74,14 @@ class DeathArenaWall extends en.inter.ForceField {
     }
 
     public function show(): Void {
-        var dirToHero: Int;
-        var posX: Int;
-        var var44: h2d.col.IPoint;
-        var var215: h2d.col.IPoint;
-        var destY: Float;
-        var tw2: Tweenie;
-        var var56: (Void -> Dynamic);
-        var var57: (Void -> Float);
-        var var58: ((Dynamic) -> Void);
-        var var59: ((Float) -> Void);
-        var _tween: Tween;
         var gameHero: en.Hero = this._level.game.hero;
+        var dirToHero: Int;
         if (gameHero == null) {
             dirToHero = this.dir;
         } else {
             dirToHero = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
         }
+        var posX: Int;
         if (dirToHero == 1) {
             posX = this.cx * 24;
         } else {
@@ -142,6 +133,7 @@ class DeathArenaWall extends en.inter.ForceField {
             spr.scaleY = dirToHero;
             spr.posChanged = true;
             spr.x = posX;
+            var var44: h2d.col.IPoint;
             if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
                 var sprFrameData: FrameData = spr.frameData;
                 spr.rawTile.setPosition(sprFrameData.x, sprFrameData.y);
@@ -179,6 +171,7 @@ class DeathArenaWall extends en.inter.ForceField {
             spr.posChanged = true;
             spr.y = curY - spr.rawTile.width * 0.5;
             this._level.scroller.addChildAt(spr, Const.DP_ROOM_MAIN_BACK);
+            var var215: h2d.col.IPoint;
             if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
                 var sprFrameData2: FrameData = spr.frameData;
                 spr.rawTile.setPosition(sprFrameData2.x, sprFrameData2.y);
@@ -245,18 +238,25 @@ class DeathArenaWall extends en.inter.ForceField {
         this.wallSprites.push(spr1);
         var pixelOffset: Int = 0;
         for (spr1 in this.wallSprites) {
+            var destY: Float;
             destY = spr1.y;
             spr1.posChanged = true;
             spr1.y -= 480 - pixelOffset;
+            var tw2: Tweenie;
             tw2 = this.tw;
+            var var56: (Void -> Dynamic);
             var56 = () -> spr1.y;
+            var var57: (Void -> Float);
             if (var56 == null) {
                 var57 = null;
             } else {
                 var57 = () -> cast(var56(), Float);
             }
+            var var58: ((Dynamic) -> Void);
             var58 = (__anon_30232).bind(spr1, _);
+            var var59: ((Float) -> Void);
             var59 = var58;
+            var _tween: Tween;
             _tween = tw2.create_(var57, var59, null, destY, TType.TLinear, 800.0);
             pixelOffset += 4;
             super.setGlowColor(2442752, null, null, spr1);

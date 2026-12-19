@@ -20,7 +20,6 @@ class LeechBuff extends PassivePower {
     }
 
     public override function doActive(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var spd: Float = 3.0;
         var play2: AnimManager = this.owner.spr.get_anim().play("headPopStart", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -44,6 +43,7 @@ class LeechBuff extends PassivePower {
                 if (get2 != null) {
                     get2.frames = var56;
                 } else {
+                    var cdInst: tool.Cooldown.CdInst;
                     cdInst = new tool.Cooldown.CdInst(257949696, var56);
                     cd2.fastCheck.set(257949696, cdInst);
                     cd2.cdList.push(cdInst);
@@ -510,16 +510,13 @@ class LeechBuff extends PassivePower {
     }
 
     public function onOwnerAttackResultDealt(atk: tool.atk.AttackData, target: Entity): Void {
-        var var59: Float;
-        var cdInst: tool.Cooldown.CdInst;
-        var var98: Float;
-        var cdInst2: tool.Cooldown.CdInst;
         if (this.cd.fastCheck.exists(243269632) && this.item.hasAffix("EternalHunger") && target.life <= 0 && Std.is(target, en.Mob) && !(cast target : en.Mob).isTrashMob()) {
             var affInf: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; } = Data.affix.byId.get("EternalHunger");
             this.owner.setAffectS(78, this.owner.getHighestAffectDurationS(78) + cast(affInf.props.duration, Float));
             var cd3: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var get2: tool.Cooldown.CdInst = (cast this.owner : en.Hero).cd.fastCheck.get(245366784);
+            var var59: Float;
             if (get2 == null) {
                 var59 = 0.0;
             } else {
@@ -539,6 +536,7 @@ class LeechBuff extends PassivePower {
                     if (get3 != null) {
                         get3.frames = var74;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(245366784, var74);
                         cd3.fastCheck.set(245366784, cdInst);
                         cd3.cdList.push(cdInst);
@@ -548,6 +546,7 @@ class LeechBuff extends PassivePower {
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
             var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(243269632);
+            var var98: Float;
             if (get4 == null) {
                 var98 = 0.0;
             } else {
@@ -567,6 +566,7 @@ class LeechBuff extends PassivePower {
                     if (get5 != null) {
                         get5.frames = var112;
                     } else {
+                        var cdInst2: tool.Cooldown.CdInst;
                         cdInst2 = new tool.Cooldown.CdInst(243269632, var112);
                         cd4.fastCheck.set(243269632, cdInst2);
                         cd4.cdList.push(cdInst2);

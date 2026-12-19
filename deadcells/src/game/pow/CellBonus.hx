@@ -121,11 +121,10 @@ class CellBonus extends Power {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
         super.postUpdate();
         var cd2: tool.Cooldown = this.cd;
         var var19: Float = 0.03 * this.cd.baseFps;
+        var var9: Bool;
         if (cd2.fastCheck.exists(423624704)) {
             var9 = true;
         } else {
@@ -143,6 +142,7 @@ class CellBonus extends Power {
                     if (get2 != null) {
                         get2.frames = var22;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(423624704, var22);
                         cd2.fastCheck.set(423624704, cdInst);
                         cd2.cdList.push(cdInst);

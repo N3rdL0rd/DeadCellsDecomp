@@ -10,11 +10,11 @@ class OffHandRanged extends tool.weap.BaseBow {
     }
 
     public function getMainWeapon(): tool.Cooldown.Weapon {
-        var var8: String;
         var item2: tool.InventItem = this.item;
         if (item2._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item2.kind;
+            var var8: String;
             switch (kind2) {
                 case Weapon(enumParam39):
                     var8 = enumParam39;
@@ -55,39 +55,12 @@ class OffHandRanged extends tool.weap.BaseBow {
     }
 
     public override function consumeAmmo(): Bool {
-        var var15: Bool;
-        var var13: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var mainItemKind2: tool.InventItemKind;
-        var var20: Bool;
-        var var25: Bool;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var mainItemKind4: tool.InventItemKind;
-        var var26: Bool;
-        var var28: Int;
-        var var27: Int;
-        var var168: Bool;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var mainItemKind6: tool.InventItemKind;
-        var var194: Bool;
-        var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var mainItemKind7: tool.InventItemKind;
-        var var30: Bool;
-        var var37: Bool;
-        var mainItemKind8: tool.InventItemKind;
-        var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var mainItemKind9: tool.InventItemKind;
-        var var38: Bool;
-        var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var mainItemKind10: tool.InventItemKind;
-        var var39: Bool;
-        var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var mainItemKind11: tool.InventItemKind;
-        var var326: Float;
         var mainItem: tool.InventItem = this.getMainWeapon().item;
         if (mainItem == null) {
             return false;
         }
+        var var15: Bool;
+        var var13: String;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             var15 = false;
         } else {
@@ -122,9 +95,12 @@ class OffHandRanged extends tool.weap.BaseBow {
             }
             var15 = var13 != null;
         }
+        var var20: Bool;
         if (var15) {
             if (mainItem._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var mainItemKind2: tool.InventItemKind;
                 mainItemKind2 = mainItem.kind;
                 switch (mainItemKind2) {
                     case Weapon(enumParam358):
@@ -167,6 +143,7 @@ class OffHandRanged extends tool.weap.BaseBow {
             return false;
         }
         var var87: Int = mainItem.ammo - 1;
+        var var25: Bool;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             var25 = false;
         } else {
@@ -201,9 +178,12 @@ class OffHandRanged extends tool.weap.BaseBow {
             }
             var25 = var13 != null;
         }
+        var var26: Bool;
         if (var25) {
             if (mainItem._itemData == null) {
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem2 = Data.item;
+                var mainItemKind4: tool.InventItemKind;
                 mainItemKind4 = mainItem.kind;
                 switch (mainItemKind4) {
                     case Weapon(enumParam382):
@@ -239,8 +219,10 @@ class OffHandRanged extends tool.weap.BaseBow {
         } else {
             var26 = false;
         }
+        var var27: Int;
         if (var26) {
             var maxAmmo: Int = mainItem.getMaxAmmo();
+            var var28: Int;
             if (var87 < 0) {
                 var28 = 0;
             } else {
@@ -255,6 +237,7 @@ class OffHandRanged extends tool.weap.BaseBow {
             var27 = var87;
         }
         mainItem.ammo = var27;
+        var var168: Bool;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             var168 = false;
         } else {
@@ -289,9 +272,12 @@ class OffHandRanged extends tool.weap.BaseBow {
             }
             var168 = var13 != null;
         }
+        var var194: Bool;
         if (var168) {
             if (mainItem._itemData == null) {
+                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem3 = Data.item;
+                var mainItemKind6: tool.InventItemKind;
                 mainItemKind6 = mainItem.kind;
                 switch (mainItemKind6) {
                     case Weapon(enumParam406):
@@ -327,9 +313,12 @@ class OffHandRanged extends tool.weap.BaseBow {
         } else {
             var194 = false;
         }
+        var var30: Bool;
         if (var194) {
             if (mainItem._itemData == null) {
+                var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem4 = Data.item;
+                var mainItemKind7: tool.InventItemKind;
                 mainItemKind7 = mainItem.kind;
                 switch (mainItemKind7) {
                     case Weapon(enumParam418):
@@ -369,9 +358,11 @@ class OffHandRanged extends tool.weap.BaseBow {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var var222: Int = 1109393408 | (mainItem.permanentId & 2097151);
             var ownerCd2: tool.Cooldown = this.owner.cd;
+            var var37: Bool;
             if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
                 var37 = false;
             } else {
+                var mainItemKind8: tool.InventItemKind;
                 mainItemKind8 = mainItem.kind;
                 switch (mainItemKind8) {
                     case Weapon(enumParam430):
@@ -403,9 +394,12 @@ class OffHandRanged extends tool.weap.BaseBow {
                 }
                 var37 = var13 != null;
             }
+            var var38: Bool;
             if (var37) {
                 if (mainItem._itemData == null) {
+                    var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem5 = Data.item;
+                    var mainItemKind9: tool.InventItemKind;
                     mainItemKind9 = mainItem.kind;
                     switch (mainItemKind9) {
                         case Weapon(enumParam442):
@@ -441,9 +435,12 @@ class OffHandRanged extends tool.weap.BaseBow {
             } else {
                 var38 = false;
             }
+            var var39: Bool;
             if (var38) {
                 if (mainItem._itemData == null) {
+                    var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem6 = Data.item;
+                    var mainItemKind10: tool.InventItemKind;
                     mainItemKind10 = mainItem.kind;
                     switch (mainItemKind10) {
                         case Weapon(enumParam454):
@@ -479,9 +476,12 @@ class OffHandRanged extends tool.weap.BaseBow {
             } else {
                 var39 = false;
             }
+            var var326: Float;
             if (var39) {
                 if (mainItem._itemData == null) {
+                    var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem7 = Data.item;
+                    var mainItemKind11: tool.InventItemKind;
                     mainItemKind11 = mainItem.kind;
                     switch (mainItemKind11) {
                         case Weapon(enumParam466):
@@ -524,18 +524,15 @@ class OffHandRanged extends tool.weap.BaseBow {
     }
 
     public override function updateAmmoHud(): Void {
-        var var14: Bool;
-        var mainItemKind: tool.InventItemKind;
-        var var12: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var mainItemKind2: tool.InventItemKind;
-        var var20: Bool;
-        var var62: Bool;
         var mainItem: tool.InventItem = this.getMainWeapon().item;
+        var var62: Bool;
         if (mainItem != null) {
+            var var14: Bool;
+            var var12: String;
             if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
                 var14 = false;
             } else {
+                var mainItemKind: tool.InventItemKind;
                 mainItemKind = mainItem.kind;
                 switch (mainItemKind) {
                     case Weapon(enumParam65):
@@ -567,9 +564,12 @@ class OffHandRanged extends tool.weap.BaseBow {
                 }
                 var14 = var12 != null;
             }
+            var var20: Bool;
             if (var14) {
                 if (mainItem._itemData == null) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
+                    var mainItemKind2: tool.InventItemKind;
                     mainItemKind2 = mainItem.kind;
                     switch (mainItemKind2) {
                         case Weapon(enumParam77):

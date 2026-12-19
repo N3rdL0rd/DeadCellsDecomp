@@ -27,12 +27,12 @@ class ShopCategory extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var t: h2d.Tile;
         super.initGfx();
         super.initSprite(Assets.gameElements, "shopCatStele", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         super.setGlowColor(16416773, null, null, null);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainAction");
+        var t: h2d.Tile;
         if (this.cat == null) {
             t = Assets.gameElements.getTile("shopCatReroll", 0, (null : libs.heaps.slib.TileFlipMode));
         } else {
@@ -61,14 +61,12 @@ class ShopCategory extends en.Interactive {
     }
 
     public function getCategoryName(): String {
-        var var3: Room;
-        var var5: LevelMap;
-        var var17: Room;
-        var var19: LevelMap;
         if (this.cat == null) {
+            var var3: Room;
             if (this._level == null) {
                 var3 = null;
             } else {
+                var var5: LevelMap;
                 if (this._level == null) {
                     var5 = null;
                 } else {
@@ -79,9 +77,11 @@ class ShopCategory extends en.Interactive {
             if (var3.merchant == null) {
                 return GetText.inlineL113(Lang.t, "Aléatoire", null);
             }
+            var var17: Room;
             if (this._level == null) {
                 var17 = null;
             } else {
+                var var19: LevelMap;
                 if (this._level == null) {
                     var19 = null;
                 } else {
@@ -116,65 +116,6 @@ class ShopCategory extends en.Interactive {
         var var3: Null<Int>;
         var var4: Entity;
         var var12: Bool;
-        var var8: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var127: LevelMap;
-        var var15: LevelMap;
-        var var36: Bool;
-        var var213: LevelMap;
-        var var215: Int;
-        var var218: Int;
-        var var39: Bool;
-        var var40: SpotFlags;
-        var var223: Int;
-        var var229: LevelMap;
-        var var34: LevelMap;
-        var var42: Bool;
-        var var320: LevelMap;
-        var var322: Int;
-        var var325: Int;
-        var var43: Bool;
-        var var330: SpotFlags;
-        var var334: Int;
-        var var339: Bool;
-        var var349: Int;
-        var var350: Int;
-        var var50: Int;
-        var var362: LevelMap;
-        var wid2: Int;
-        var var381: Bool;
-        var wid3: Int;
-        var var395: LevelMap;
-        var var56: Bool;
-        var var449: LevelMap;
-        var var451: Int;
-        var wid4: Int;
-        var var454: Int;
-        var var58: Bool;
-        var var459: SpotFlags;
-        var var463: Int;
-        var var469: Int;
-        var var475: Int;
-        var var478: LevelMap;
-        var wid5: Int;
-        var var500: Bool;
-        var wid6: Int;
-        var var514: LevelMap;
-        var var569: Bool;
-        var var571: LevelMap;
-        var var573: Int;
-        var wid7: Int;
-        var var576: Int;
-        var var579: Bool;
-        var var582: SpotFlags;
-        var var586: Int;
-        var var592: Int;
-        var var59: ((Int, Int) -> Bool);
-        var var604: Int;
-        var var606: Int;
-        var var631: Int;
-        var var641: Int;
         if (super.canBeActivated(by)) {
             var60 = false;
             var3 = null;
@@ -182,12 +123,15 @@ class ShopCategory extends en.Interactive {
             if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
                 var12 = false;
             } else {
+                var var8: LevelMap;
                 if (by._level == null) {
                     var8 = null;
                 } else {
                     var8 = by._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var cy2: Int;
                 cy2 = this.cy;
                 var12 = cx2 < 0 || cx2 >= var8.wid || cy2 < 0 || cy2 >= var8.hei || var8.collisions[cx2 + cy2 * var8.wid] & 1 != 0;
             }
@@ -209,11 +153,14 @@ class ShopCategory extends en.Interactive {
             var var28: Int = var104;
             var var29: Int = var113;
             var var30: Int = var124;
+            var var127: LevelMap;
             if (by._level == null) {
                 var127 = null;
             } else {
                 var127 = by._level.map;
             }
+            var var15: LevelMap;
+            var var36: Bool;
             if (var93 >= 0 && var93 < var127.wid && var104 >= 0 && var104 < var127.hei) {
                 if (var93 < 0 || var93 >= var127.wid || var104 < 0 || var104 >= var127.hei || var127.collisions[var93 + var104 * var127.wid] & 1 != 0 && var127.collisions[var93 + var104 * var127.wid] & 4 == 0) {
                     if (var60) {
@@ -265,19 +212,25 @@ class ShopCategory extends en.Interactive {
                     var36 = false;
                 }
             }
+            var var39: Bool;
             if (!var36) {
+                var var213: LevelMap;
                 if (by._level == null) {
                     var213 = null;
                 } else {
                     var213 = by._level.map;
                 }
+                var var215: Int;
                 var215 = cast(var3, Int);
+                var var218: Int;
                 var218 = var93 + var104 * var213.wid;
                 if (var218 >= var213.fastSpots.length) {
                     var39 = false;
                 } else {
+                    var var40: SpotFlags;
                     var40 = var213.fastSpots[var218];
                     if (var40 != null) {
+                        var var223: Int;
                         if (var215 > 31) {
                             var223 = var40.high;
                         } else {
@@ -291,12 +244,16 @@ class ShopCategory extends en.Interactive {
             } else {
                 var39 = true;
             }
+            var var339: Bool;
             if (var39) {
+                var var229: LevelMap;
                 if (by._level == null) {
                     var229 = null;
                 } else {
                     var229 = by._level.map;
                 }
+                var var34: LevelMap;
+                var var42: Bool;
                 if (var113 >= 0 && var113 < var229.wid && var124 >= 0 && var124 < var229.hei) {
                     if (var113 < 0 || var113 >= var229.wid || var124 < 0 || var124 >= var229.hei || var229.collisions[var113 + var124 * var229.wid] & 1 != 0 && var229.collisions[var113 + var124 * var229.wid] & 4 == 0) {
                         if (var60) {
@@ -348,19 +305,25 @@ class ShopCategory extends en.Interactive {
                         var42 = false;
                     }
                 }
+                var var43: Bool;
                 if (!var42) {
+                    var var320: LevelMap;
                     if (by._level == null) {
                         var320 = null;
                     } else {
                         var320 = by._level.map;
                     }
+                    var var322: Int;
                     var322 = cast(var3, Int);
+                    var var325: Int;
                     var325 = var113 + var124 * var320.wid;
                     if (var325 >= var320.fastSpots.length) {
                         var43 = false;
                     } else {
+                        var var330: SpotFlags;
                         var330 = var320.fastSpots[var325];
                         if (var330 != null) {
+                            var var334: Int;
                             if (var322 > 31) {
                                 var334 = var330.high;
                             } else {
@@ -393,9 +356,11 @@ class ShopCategory extends en.Interactive {
                 var30 = var113;
             }
             if (var29 < var125) {
+                var var349: Int;
                 var349 = var125;
                 var125 = var29;
                 var29 = var349;
+                var var350: Int;
                 var350 = var28;
                 var28 = var30;
                 var30 = var350;
@@ -408,21 +373,28 @@ class ShopCategory extends en.Interactive {
             var var48: Int = (var28 < var30 ? 1 : -1);
             var var359: Bool = true;
             if (var348) {
+                var var50: Int;
                 var50 = var29 + 1;
                 for (var360 in var125...var50) {
+                    var var362: LevelMap;
                     if (var4._level == null) {
                         var362 = null;
                     } else {
                         var362 = var4._level.map;
                     }
+                    var var395: LevelMap;
+                    var var56: Bool;
                     if (var47 >= 0 && var47 < var362.wid && var360 >= 0 && var360 < var362.hei) {
+                        var var381: Bool;
                         if (var47 >= 0 && var47 < var362.wid && var360 >= 0 && var360 < var362.hei) {
+                            var wid2: Int;
                             wid2 = var362.wid;
                             var381 = var362.collisions[var47 + var360 * var362.wid] & 1 != 0;
                         } else {
                             var381 = true;
                         }
                         if (var381) {
+                            var wid3: Int;
                             wid3 = var362.wid;
                             if (var362.collisions[var47 + var360 * var362.wid] & 4 == 0) {
                                 if (var60) {
@@ -477,20 +449,27 @@ class ShopCategory extends en.Interactive {
                             var56 = false;
                         }
                     }
+                    var var58: Bool;
                     if (!var56) {
+                        var var449: LevelMap;
                         if (var4._level == null) {
                             var449 = null;
                         } else {
                             var449 = var4._level.map;
                         }
+                        var var451: Int;
                         var451 = cast(var3, Int);
+                        var wid4: Int;
                         wid4 = var449.wid;
+                        var var454: Int;
                         var454 = var47 + var360 * var449.wid;
                         if (var454 >= var449.fastSpots.length) {
                             var58 = false;
                         } else {
+                            var var459: SpotFlags;
                             var459 = var449.fastSpots[var454];
                             if (var459 != null) {
+                                var var463: Int;
                                 if (var451 > 31) {
                                     var463 = var459.high;
                                 } else {
@@ -508,6 +487,7 @@ class ShopCategory extends en.Interactive {
                         var359 = false;
                         break;
                     }
+                    var var469: Int;
                     var469 = var358 - var354;
                     var358 = var469;
                     if (var469 < 0) {
@@ -516,21 +496,28 @@ class ShopCategory extends en.Interactive {
                     }
                 }
             } else {
+                var var475: Int;
                 var475 = var29 + 1;
                 for (var476 in var125...var475) {
+                    var var478: LevelMap;
                     if (var4._level == null) {
                         var478 = null;
                     } else {
                         var478 = var4._level.map;
                     }
+                    var var514: LevelMap;
+                    var var569: Bool;
                     if (var476 >= 0 && var476 < var478.wid && var47 >= 0 && var47 < var478.hei) {
+                        var var500: Bool;
                         if (var476 >= 0 && var476 < var478.wid && var47 >= 0 && var47 < var478.hei) {
+                            var wid5: Int;
                             wid5 = var478.wid;
                             var500 = var478.collisions[var476 + var47 * var478.wid] & 1 != 0;
                         } else {
                             var500 = true;
                         }
                         if (var500) {
+                            var wid6: Int;
                             wid6 = var478.wid;
                             if (var478.collisions[var476 + var47 * var478.wid] & 4 == 0) {
                                 if (var60) {
@@ -585,20 +572,27 @@ class ShopCategory extends en.Interactive {
                             var569 = false;
                         }
                     }
+                    var var579: Bool;
                     if (!var569) {
+                        var var571: LevelMap;
                         if (var4._level == null) {
                             var571 = null;
                         } else {
                             var571 = var4._level.map;
                         }
+                        var var573: Int;
                         var573 = cast(var3, Int);
+                        var wid7: Int;
                         wid7 = var571.wid;
+                        var var576: Int;
                         var576 = var476 + var47 * var571.wid;
                         if (var576 >= var571.fastSpots.length) {
                             var579 = false;
                         } else {
+                            var var582: SpotFlags;
                             var582 = var571.fastSpots[var576];
                             if (var582 != null) {
+                                var var586: Int;
                                 if (var573 > 31) {
                                     var586 = var582.high;
                                 } else {
@@ -616,6 +610,7 @@ class ShopCategory extends en.Interactive {
                         var359 = false;
                         break;
                     }
+                    var var592: Int;
                     var592 = var358 - var354;
                     var358 = var592;
                     if (var592 < 0) {
@@ -630,11 +625,14 @@ class ShopCategory extends en.Interactive {
         var var597: Int = var104;
         var var598: Int = var113;
         var var599: Int = var124;
+        var var59: ((Int, Int) -> Bool);
         if (var60) {
             var59 = by.isPositionEmptyWithoutOneWay;
         } else {
             var59 = by.isPositionEmpty;
         }
+        var var604: Int;
+        var var606: Int;
         if (var59(var93, var104) && var59(var113, var124)) {
             var var603: Int = var124 - var104;
             var604 = var113 - var93;
@@ -672,6 +670,7 @@ class ShopCategory extends en.Interactive {
                     var624 = false;
                     break;
                 }
+                var var631: Int;
                 var631 = var621 - var617;
                 var621 = var631;
                 if (var631 < 0) {
@@ -686,6 +685,7 @@ class ShopCategory extends en.Interactive {
                     var624 = false;
                     break;
                 }
+                var var641: Int;
                 var641 = var621 - var617;
                 var621 = var641;
                 if (var641 < 0) {
@@ -698,20 +698,17 @@ class ShopCategory extends en.Interactive {
     }
 
     public override function onFocus(): Void {
-        var var8: Room;
-        var var10: LevelMap;
-        var var27: Room;
-        var var29: LevelMap;
-        var var34: Int;
         super.onFocus();
         var e: Tooltip = super.createLargeTip(null);
         e.offset = 20;
         e.pos = Position.Top;
         var var6: String = this.cat;
         if (var6 == null) {
+            var var8: Room;
             if (this._level == null) {
                 var8 = null;
             } else {
+                var var10: LevelMap;
                 if (this._level == null) {
                     var10 = null;
                 } else {
@@ -722,9 +719,11 @@ class ShopCategory extends en.Interactive {
             if (var8.merchant == null) {
                 var6 = GetText.inlineL113(Lang.t, "Obtenir des équipements aléatoires (Choix définitif).", null);
             } else {
+                var var27: Room;
                 if (this._level == null) {
                     var27 = null;
                 } else {
+                    var var29: LevelMap;
                     if (this._level == null) {
                         var29 = null;
                     } else {
@@ -732,6 +731,7 @@ class ShopCategory extends en.Interactive {
                     }
                     var27 = var29.getRoomAt(this.cx, this.cy);
                 }
+                var var34: Int;
                 var34 = Type.enumIndex(var27.merchant.type);
                 switch (var34) {
                     case 0, 2, 4:
@@ -774,45 +774,6 @@ class ShopCategory extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var54: Int;
-        var var25: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var var63: Int;
-        var var68: Int;
-        var var70: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var82: Int;
-        var eCx2: Int;
-        var var87: Int;
-        var var34: Room;
-        var var93: LevelMap;
-        var var100: Room;
-        var var102: LevelMap;
-        var mi: { @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; };
-        var var136: Room;
-        var var138: LevelMap;
-        var var158: Int;
-        var var160: LevelMap;
-        var e2Cx: Int;
-        var e2Cy: Int;
-        var var171: Int;
-        var var177: Int;
-        var var179: LevelMap;
-        var cx3: Int;
-        var cy3: Int;
-        var var191: Int;
-        var var208: Int;
-        var var210: LevelMap;
-        var eCx3: Int;
-        var eCy2: Int;
-        var var223: Int;
-        var var229: Int;
-        var var231: LevelMap;
-        var cx4: Int;
-        var cy4: Int;
-        var var244: Int;
         super.onActivate(by, lp);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -821,16 +782,21 @@ class ShopCategory extends en.Interactive {
         var e: en.inter.ShopCategory = null;
         for (e_it in (cast pr.Level.inlineL41(this._level.entitiesByClass, 26073) : Array<en.inter.ShopCategory>)) {
             e = e_it;
+            var var54: Int;
             if (e._level == null) {
                 var54 = -1;
             } else {
+                var var25: LevelMap;
                 if (e._level == null) {
                     var25 = null;
                 } else {
                     var25 = e._level.map;
                 }
+                var eCx: Int;
                 eCx = e.cx;
+                var eCy: Int;
                 eCy = e.cy;
+                var var63: Int;
                 if (eCx >= 0 && eCx < var25.wid && eCy >= 0 && eCy < var25.hei) {
                     var63 = var25.cellToRoom[eCx + eCy * var25.wid];
                 } else {
@@ -838,16 +804,21 @@ class ShopCategory extends en.Interactive {
                 }
                 var54 = var63;
             }
+            var var68: Int;
             if (this._level == null) {
                 var68 = -1;
             } else {
+                var var70: LevelMap;
                 if (this._level == null) {
                     var70 = null;
                 } else {
                     var70 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var cy2: Int;
                 cy2 = this.cy;
+                var var82: Int;
                 if (cx2 >= 0 && cx2 < var70.wid && cy2 >= 0 && cy2 < var70.hei) {
                     var82 = var70.cellToRoom[cx2 + cy2 * var70.wid];
                 } else {
@@ -856,7 +827,9 @@ class ShopCategory extends en.Interactive {
                 var68 = var82;
             }
             if (var54 == var68) {
+                var eCx2: Int;
                 eCx2 = e.cx;
+                var var87: Int;
                 if (eCx2 < left) {
                     var87 = eCx2;
                 } else {
@@ -869,9 +842,11 @@ class ShopCategory extends en.Interactive {
         var n: Int = Std.int(cast 3);
         var i: Int = 0;
         while (n > 0) {
+            var var34: Room;
             if (this._level == null) {
                 var34 = null;
             } else {
+                var var93: LevelMap;
                 if (this._level == null) {
                     var93 = null;
                 } else {
@@ -882,9 +857,11 @@ class ShopCategory extends en.Interactive {
             if (i >= var34.merchant.items.length) {
                 break;
             }
+            var var100: Room;
             if (this._level == null) {
                 var100 = null;
             } else {
+                var var102: LevelMap;
                 if (this._level == null) {
                     var102 = null;
                 } else {
@@ -892,6 +869,7 @@ class ShopCategory extends en.Interactive {
                 }
                 var100 = var102.getRoomAt(this.cx, this.cy);
             }
+            var mi: { @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; };
             mi = var100.merchant.items[i];
             if (this.cat != null && mi.cat != this.cat) {
                 i++;
@@ -911,9 +889,11 @@ class ShopCategory extends en.Interactive {
                 fx2.shopReroll(var119 * 24.0, var124 * 24.0 - e1.hei * 0.5, 16754176);
                 n--;
                 x += Std.int(cast 3);
+                var var136: Room;
                 if (this._level == null) {
                     var136 = null;
                 } else {
+                    var var138: LevelMap;
                     if (this._level == null) {
                         var138 = null;
                     } else {
@@ -925,16 +905,21 @@ class ShopCategory extends en.Interactive {
             }
         }
         for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32699) : Array<en.inter.ShopReroll>)) {
+            var var158: Int;
             if (e2._level == null) {
                 var158 = -1;
             } else {
+                var var160: LevelMap;
                 if (e2._level == null) {
                     var160 = null;
                 } else {
                     var160 = e2._level.map;
                 }
+                var e2Cx: Int;
                 e2Cx = e2.cx;
+                var e2Cy: Int;
                 e2Cy = e2.cy;
+                var var171: Int;
                 if (e2Cx >= 0 && e2Cx < var160.wid && e2Cy >= 0 && e2Cy < var160.hei) {
                     var171 = var160.cellToRoom[e2Cx + e2Cy * var160.wid];
                 } else {
@@ -942,16 +927,21 @@ class ShopCategory extends en.Interactive {
                 }
                 var158 = var171;
             }
+            var var177: Int;
             if (this._level == null) {
                 var177 = -1;
             } else {
+                var var179: LevelMap;
                 if (this._level == null) {
                     var179 = null;
                 } else {
                     var179 = this._level.map;
                 }
+                var cx3: Int;
                 cx3 = this.cx;
+                var cy3: Int;
                 cy3 = this.cy;
+                var var191: Int;
                 if (cx3 >= 0 && cx3 < var179.wid && cy3 >= 0 && cy3 < var179.hei) {
                     var191 = var179.cellToRoom[cx3 + cy3 * var179.wid];
                 } else {
@@ -965,16 +955,21 @@ class ShopCategory extends en.Interactive {
             }
         }
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 26073) : Array<en.inter.ShopCategory>)) {
+            var var208: Int;
             if (e._level == null) {
                 var208 = -1;
             } else {
+                var var210: LevelMap;
                 if (e._level == null) {
                     var210 = null;
                 } else {
                     var210 = e._level.map;
                 }
+                var eCx3: Int;
                 eCx3 = e.cx;
+                var eCy2: Int;
                 eCy2 = e.cy;
+                var var223: Int;
                 if (eCx3 >= 0 && eCx3 < var210.wid && eCy2 >= 0 && eCy2 < var210.hei) {
                     var223 = var210.cellToRoom[eCx3 + eCy2 * var210.wid];
                 } else {
@@ -982,16 +977,21 @@ class ShopCategory extends en.Interactive {
                 }
                 var208 = var223;
             }
+            var var229: Int;
             if (this._level == null) {
                 var229 = -1;
             } else {
+                var var231: LevelMap;
                 if (this._level == null) {
                     var231 = null;
                 } else {
                     var231 = this._level.map;
                 }
+                var cx4: Int;
                 cx4 = this.cx;
+                var cy4: Int;
                 cy4 = this.cy;
+                var var244: Int;
                 if (cx4 >= 0 && cx4 < var231.wid && cy4 >= 0 && cy4 < var231.hei) {
                     var244 = var231.cellToRoom[cx4 + cy4 * var231.wid];
                 } else {
@@ -1018,13 +1018,6 @@ class ShopCategory extends en.Interactive {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var cat2: String = this.cat;
         if (cat2 == null) {
@@ -1040,23 +1033,30 @@ class ShopCategory extends en.Interactive {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(cat2, null);
             var var18: Int = ofString2.length + 1;
             if (var18 >= 0 && var18 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var18;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -1077,13 +1077,13 @@ class ShopCategory extends en.Interactive {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var v0: String;
         super.unserialize(__ctx);
         var var11: Int = __ctx.input.get(__ctx.inPos++);
         if (var11 == 128) {
             var11 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var v0: String;
         if (var11 == 0) {
             v0 = null;
         } else {

@@ -51,23 +51,19 @@ class Scribe extends en.inter.Npc {
     }
 
     public override function onGreet(h: en.Hero): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var20: Float;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
-        var var98: Float;
         super.onGreet(h);
         if (this.progress == 0) {
             var var27: String = GetText.inlineL113(Lang.t, "Encore mort ?", null);
             if (this.life > 0 && !this.destroyed) {
                 super.say(var27, null, null, null);
                 if (this.lastSay != null) {
+                    var cd2: tool.Cooldown;
                     cd2 = this.cd;
+                    var cd3: tool.Cooldown;
                     cd3 = this.cd;
+                    var get2: tool.Cooldown.CdInst;
                     get2 = this.cd.fastCheck.get(226492416);
+                    var var20: Float;
                     if (get2 == null) {
                         var20 = 0.0;
                     } else {
@@ -90,9 +86,13 @@ class Scribe extends en.inter.Npc {
             if (this.life > 0 && !this.destroyed) {
                 super.say(var67, null, null, null);
                 if (this.lastSay != null) {
+                    var cd4: tool.Cooldown;
                     cd4 = this.cd;
+                    var cd5: tool.Cooldown;
                     cd5 = this.cd;
+                    var get4: tool.Cooldown.CdInst;
                     get4 = this.cd.fastCheck.get(226492416);
+                    var var98: Float;
                     if (get4 == null) {
                         var98 = 0.0;
                     } else {

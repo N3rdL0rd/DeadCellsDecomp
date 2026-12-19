@@ -13,8 +13,6 @@ class IntroduceAmazonBrutal extends GameCinematic {
     public var hero: en.Hero;
 
     public function new(_hero: en.Hero) {
-        var var55: Int;
-        var var68: Int;
         super();
         this.hero = _hero;
         this.servante = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 38651) : Array<en.mob.AmazonBrutal>)[0];
@@ -26,6 +24,7 @@ class IntroduceAmazonBrutal extends GameCinematic {
         var name: String = langT.get(servante2._infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
         pr.Game.ME.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
+        var var55: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var55 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -34,6 +33,7 @@ class IntroduceAmazonBrutal extends GameCinematic {
         var var62: Int = Std.int(var55 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
         nameBossTxt.posChanged = true;
         nameBossTxt.x = var62;
+        var var68: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var68 = Process.CUSTOM_STAGE_HEIGHT;
         } else {

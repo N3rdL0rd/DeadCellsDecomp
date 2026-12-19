@@ -32,10 +32,6 @@ class TerrariaSoulsEaterCorpse extends en.Deco {
     }
 
     public function removeSword(): Void {
-        var pivot2: SpritePivot;
-        var var17: LibGroup;
-        var var55: LibGroup;
-        var var22: FrameData;
         var spr2: HSprite = this.spr;
         if (null != null) {
             if (null.pages == null || null.pages.length == 0) {
@@ -49,6 +45,7 @@ class TerrariaSoulsEaterCorpse extends en.Deco {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -62,6 +59,7 @@ class TerrariaSoulsEaterCorpse extends en.Deco {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var17: LibGroup;
             if (groupName2 == null) {
                 var17 = lib3.currentGroup;
             } else {
@@ -70,11 +68,13 @@ class TerrariaSoulsEaterCorpse extends en.Deco {
             spr2.group = var17;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var55: LibGroup;
             if (groupName3 == null) {
                 var55 = lib2.currentGroup;
             } else {
                 var55 = lib2.groups.get(groupName3);
             }
+            var var22: FrameData;
             if (var55 == null) {
                 var22 = null;
             } else {

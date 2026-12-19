@@ -21,9 +21,6 @@ class Path implements hxbit.Serializable {
     }
 
     public function grow(): Void {
-        var cPoint: tool.CPoint;
-        var op: tool.CPoint;
-        var np: tool.CPoint;
         var end: Int = this.data.length;
         var var4: Int = end * 2;
         var var19: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
@@ -33,10 +30,13 @@ class Path implements hxbit.Serializable {
         var ndata: Array<tool.CPoint> = var19;
         var ndataLength: Int = ndata.length;
         for (i in 0...ndataLength) {
+            var cPoint: tool.CPoint;
             cPoint = new tool.CPoint(0, 0);
             ndata[i] = cPoint;
         }
         var dataLength: Int = this.data.length;
+        var op: tool.CPoint;
+        var np: tool.CPoint;
         for (i in 0...dataLength) {
             op = this.data[i];
             np = ndata[i];
@@ -61,13 +61,6 @@ class Path implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out6: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
         var length2: Int = this.length;
         if (length2 >= 0 && length2 < 128) {
             var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -107,23 +100,30 @@ class Path implements hxbit.Serializable {
         } else {
             var var50: Int = data2.length + 1;
             if (var50 >= 0 && var50 < 128) {
+                var out6: haxe.io.BytesBuffer;
                 out6 = __ctx.out;
                 if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                     (@:privateAccess out6.__expand(0));
                 }
+                var b5: hl.Bytes;
                 b5 = (@:privateAccess out6.b);
+                var pos5: Int;
                 pos5 = (@:privateAccess out6.pos);
                 @:privateAccess out6.pos = pos5 + 1;
                 b5[pos5] = var50;
             } else {
+                var out7: haxe.io.BytesBuffer;
                 out7 = __ctx.out;
                 if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                     (@:privateAccess out7.__expand(0));
                 }
+                var b6: hl.Bytes;
                 b6 = (@:privateAccess out7.b);
+                var pos6: Int;
                 pos6 = (@:privateAccess out7.pos);
                 @:privateAccess out7.pos = pos6 + 1;
                 b6[pos6] = 128;
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
                     (@:privateAccess out8.__expand(0));
@@ -180,7 +180,6 @@ class Path implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var var9: Array<tool.CPoint>;
-        var e0: tool.CPoint;
                 var var23: Int = __ctx.input.get(__ctx.inPos++);
         if (var23 == 128) {
             var23 = __ctx.input.getInt32(__ctx.inPos);
@@ -203,6 +202,7 @@ class Path implements hxbit.Serializable {
             }
             var9 = var44;
             for (var16 in 0...var42) {
+                var e0: tool.CPoint;
                 e0 = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
                 var9[var16] = e0;
             }

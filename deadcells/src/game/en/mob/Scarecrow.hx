@@ -285,13 +285,6 @@ class Scarecrow extends en.Mob {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var var46: Float;
-        var var49: Int;
-        var dps: Float;
-        var var13: Float;
-        var var81: Entity;
-        var var96: Entity;
-        var var119: tool.InventItem;
         super.onDamage(a);
         this.totalDmg += a.finalDmg;
         if (this.firstHit <= 0.0) {
@@ -299,11 +292,13 @@ class Scarecrow extends en.Mob {
         }
         this.lastHit = pr.Game.ME.ftime;
         var var41: Float = this.lastHit - this.firstHit;
+        var var46: Float;
         if (var41 > 0.0) {
             var var44: Int = Std.int(var41 + 0.5);
             var46 = (var44 < var41 ? var44 + 1 : var44);
         } else {
             if (var41 < 0.0) {
+                var var49: Int;
                 var49 = Std.int(var41 - 0.5);
                 var46 = (var49 < var41 ? var49 + 1 : var49);
             } else {
@@ -311,12 +306,14 @@ class Scarecrow extends en.Mob {
             }
         }
         var t: Float = var46 / 60.0;
+        var dps: Float;
         if (t < 1.0) {
             dps = this.totalDmg;
         } else {
             dps = this.totalDmg / t;
         }
         var highest2: Float = this.highest;
+        var var13: Float;
         if (highest2 < dps) {
             var13 = dps;
         } else {
@@ -330,6 +327,7 @@ class Scarecrow extends en.Mob {
         }
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(2095054848, 2.1 * this.cd.baseFps, false);
+        var var81: Entity;
         if (a.carrier != null) {
             var81 = a.carrier;
         } else {
@@ -340,6 +338,7 @@ class Scarecrow extends en.Mob {
             var var93: Float = Std.int((aRawFinalDmg > 0.0 ? aRawFinalDmg + 0.5 : (aRawFinalDmg < 0.0 ? aRawFinalDmg - 0.5 : 0.0))) / 150.0;
             var p: Float = (var93 < 0.0 ? 0.0 : (var93 > 1.0 ? 1.0 : var93));
             var spr2: HSprite = this.spr;
+            var var96: Entity;
             if (a.carrier != null) {
                 var96 = a.carrier;
             } else {
@@ -349,6 +348,7 @@ class Scarecrow extends en.Mob {
             spr2.rotation += -((this.cx + this.xr) * 24.0 < (var96.cx + var96.xr) * 24.0 ? -1 : 1) * (0.1 + 0.8 * p);
         }
         if (a.sourceWeapon != null || a.sourceItem != null) {
+            var var119: tool.InventItem;
             if (a.sourceWeapon != null) {
                 var119 = a.sourceWeapon.item;
             } else {

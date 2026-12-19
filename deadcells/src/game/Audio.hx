@@ -110,9 +110,9 @@ class Audio extends Process {
     }
 
     public function setReverb(preset: hxd.snd.effect.ReverbPreset): Void {
-        var e: hxd.snd.effect.Reverb;
         if (preset == null) {
             for (rcg in this.reverbChanGroups) {
+                var e: hxd.snd.effect.Reverb;
                 e = (cast rcg.getEffect(hxd.snd.effect.Reverb) : hxd.snd.effect.Reverb);
                 if (e != null) {
                     rcg.removeEffect(e);
@@ -228,13 +228,13 @@ class Audio extends Process {
     }
 
     public function setOverrideMusicPosition(position: Float = 0.0): Void {
-        var var19: Float;
         if (this.musicOverride == null) {
             return;
         }
         if (this.musicOverride.duration < position) {
             var var5: Float = position - this.musicOverride.duration * Math.floor(position / this.musicOverride.duration);
             var musicOverrideDuration: Float = this.musicOverride.duration;
+            var var19: Float;
             if (var5 < 0.0) {
                 var19 = 0.0;
             } else {
@@ -261,10 +261,10 @@ class Audio extends Process {
     }
 
     public function playSpeechEvent(snd: hxd.res.Sound, volume: Null<Float> = 1.0, pitch: Null<Float>): Void {
-        var var18: Float;
         var c: hxd.snd.Channel = snd.play(null, volume, this.sfxNpcChanGroup, this.speechEventSoundGroup);
         if (pitch != 1.0) {
             var e: hxd.snd.effect.Pitch = new hxd.snd.effect.Pitch();
+            var var18: Float;
             if (pitch != null) {
                 var18 = cast(pitch, Float);
             } else {
@@ -317,16 +317,6 @@ class Audio extends Process {
     }
 
     public override function update(): Void {
-        var var45: Float;
-        var var52: Float;
-        var var61: Float;
-        var var80: Float;
-        var var89: Float;
-        var var98: Float;
-        var var107: Float;
-        var var116: Float;
-        var var125: Float;
-        var var134: Float;
         super.update();
         var modalEffectGain: Float = -0.25 * this.modalEffectMix + 1.0;
         var modalEffectGainHF: Float = -0.95 * this.modalEffectMix + 1.0;
@@ -335,6 +325,7 @@ class Audio extends Process {
         var timeEffectGainHF: Float = -0.98 * this.timeEffectMix + 1.0;
         var options2: Options = Main.ME.options;
         var ambientChanGroup2: hxd.snd.ChannelGroup = this.ambientChanGroup;
+        var var45: Float;
         if (options2.mute) {
             var45 = 0.0;
         } else {
@@ -343,6 +334,7 @@ class Audio extends Process {
         ambientChanGroup2.set_volume(var45 * modalEffectGain);
         var options3: Options = Main.ME.options;
         var musicChanGroup2: hxd.snd.ChannelGroup = this.musicChanGroup;
+        var var52: Float;
         if (options3.mute) {
             var52 = 0.0;
         } else {
@@ -351,6 +343,7 @@ class Audio extends Process {
         musicChanGroup2.set_volume(var52 * modalEffectGain * jingleEffectGain * this.musicVolumeOverride);
         var options4: Options = Main.ME.options;
         var sfxChanGroup2: hxd.snd.ChannelGroup = this.sfxChanGroup;
+        var var61: Float;
         if (options4.mute) {
             var61 = 0.0;
         } else {
@@ -363,6 +356,7 @@ class Audio extends Process {
             var options5: Options = Main.ME.options;
             var sfxActiveChanGroup2: hxd.snd.ChannelGroup = this.sfxActiveChanGroup;
             var sfxActVolume2: Float = options5.sfxActVolume;
+            var var80: Float;
             if (options5.mute) {
                 var80 = 0.0;
             } else {
@@ -372,6 +366,7 @@ class Audio extends Process {
             var options6: Options = Main.ME.options;
             var sfxEnmChanGroup2: hxd.snd.ChannelGroup = this.sfxEnmChanGroup;
             var sfxEnmVolume2: Float = options6.sfxEnmVolume;
+            var var89: Float;
             if (options6.mute) {
                 var89 = 0.0;
             } else {
@@ -381,6 +376,7 @@ class Audio extends Process {
             var options7: Options = Main.ME.options;
             var sfxEnvChanGroup2: hxd.snd.ChannelGroup = this.sfxEnvChanGroup;
             var sfxEnvVolume2: Float = options7.sfxEnvVolume;
+            var var98: Float;
             if (options7.mute) {
                 var98 = 0.0;
             } else {
@@ -390,6 +386,7 @@ class Audio extends Process {
             var options8: Options = Main.ME.options;
             var sfxHeroChanGroup2: hxd.snd.ChannelGroup = this.sfxHeroChanGroup;
             var sfxHeroVolume2: Float = options8.sfxHeroVolume;
+            var var107: Float;
             if (options8.mute) {
                 var107 = 0.0;
             } else {
@@ -399,6 +396,7 @@ class Audio extends Process {
             var options9: Options = Main.ME.options;
             var sfxInterChanGroup2: hxd.snd.ChannelGroup = this.sfxInterChanGroup;
             var sfxInterVolume2: Float = options9.sfxInterVolume;
+            var var116: Float;
             if (options9.mute) {
                 var116 = 0.0;
             } else {
@@ -408,6 +406,7 @@ class Audio extends Process {
             var options10: Options = Main.ME.options;
             var sfxNpcChanGroup2: hxd.snd.ChannelGroup = this.sfxNpcChanGroup;
             var sfxNpcVolume2: Float = options10.sfxNpcVolume;
+            var var125: Float;
             if (options10.mute) {
                 var125 = 0.0;
             } else {
@@ -417,6 +416,7 @@ class Audio extends Process {
             var options11: Options = Main.ME.options;
             var sfxWeaponChanGroup2: hxd.snd.ChannelGroup = this.sfxWeaponChanGroup;
             var sfxWeapVolume2: Float = options11.sfxWeapVolume;
+            var var134: Float;
             if (options11.mute) {
                 var134 = 0.0;
             } else {

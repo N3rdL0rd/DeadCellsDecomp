@@ -332,20 +332,20 @@ class Bull extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var cd2: tool.Cooldown;
-        var var12: LevelMap;
-        var colData: Int;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(134217728)) {
             if (this.dx >= -0.1 && this.dx <= 0.1) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._unsetK(134217728);
                 if (this.currentTarget != null) {
+                    var var12: LevelMap;
                     if (this._level == null) {
                         var12 = null;
                     } else {
                         var12 = this._level.map;
                     }
+                    var colData: Int;
                     colData = var12.collisions[this.cx + this.dir + this.cy * var12.wid];
                     if (colData & 1 != 0) {
                         tool.atk.AttackUtils.createFromMobAndHit(this, this.infCharge.power, null, this.currentTarget);

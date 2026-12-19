@@ -210,32 +210,10 @@ class Curser extends en.Mob {
 
     public override function inDetectArea(e: Entity): Bool {
         var var2: Room;
-        var var4: LevelMap;
-        var var30: Room;
-        var var32: LevelMap;
-        var var38: Int;
-        var var40: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var48: Int;
-        var var53: Int;
-        var var55: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var var67: Int;
-        var var72: Room;
-        var var74: LevelMap;
-        var var15: Room;
-        var var80: LevelMap;
-        var var84: Bool;
-        var var16: Float;
-        var var85: Float;
-        var var92: Float;
-        var var105: Float;
-        var var123: Float;
         if (this._level == null) {
             var2 = null;
         } else {
+            var var4: LevelMap;
             if (this._level == null) {
                 var4 = null;
             } else {
@@ -243,10 +221,13 @@ class Curser extends en.Mob {
             }
             var2 = var4.getRoomAt(this.cx, this.cy);
         }
+        var var84: Bool;
         if (var2 != null) {
+            var var30: Room;
             if (e._level == null) {
                 var30 = null;
             } else {
+                var var32: LevelMap;
                 if (e._level == null) {
                     var32 = null;
                 } else {
@@ -255,16 +236,21 @@ class Curser extends en.Mob {
                 var30 = var32.getRoomAt(e.cx, e.cy);
             }
             if (var30 != null) {
+                var var38: Int;
                 if (this._level == null) {
                     var38 = -1;
                 } else {
+                    var var40: LevelMap;
                     if (this._level == null) {
                         var40 = null;
                     } else {
                         var40 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var cy2: Int;
                     cy2 = this.cy;
+                    var var48: Int;
                     if (cx2 >= 0 && cx2 < var40.wid && cy2 >= 0 && cy2 < var40.hei) {
                         var48 = var40.cellToRoom[cx2 + cy2 * var40.wid];
                     } else {
@@ -272,16 +258,21 @@ class Curser extends en.Mob {
                     }
                     var38 = var48;
                 }
+                var var53: Int;
                 if (e._level == null) {
                     var53 = -1;
                 } else {
+                    var var55: LevelMap;
                     if (e._level == null) {
                         var55 = null;
                     } else {
                         var55 = e._level.map;
                     }
+                    var eCx: Int;
                     eCx = e.cx;
+                    var eCy: Int;
                     eCy = e.cy;
+                    var var67: Int;
                     if (eCx >= 0 && eCx < var55.wid && eCy >= 0 && eCy < var55.hei) {
                         var67 = var55.cellToRoom[eCx + eCy * var55.wid];
                     } else {
@@ -290,9 +281,11 @@ class Curser extends en.Mob {
                     var53 = var67;
                 }
                 if (var38 != var53) {
+                    var var72: Room;
                     if (this._level == null) {
                         var72 = null;
                     } else {
+                        var var74: LevelMap;
                         if (this._level == null) {
                             var74 = null;
                         } else {
@@ -300,9 +293,11 @@ class Curser extends en.Mob {
                         }
                         var72 = var74.getRoomAt(this.cx, this.cy);
                     }
+                    var var15: Room;
                     if (e._level == null) {
                         var15 = null;
                     } else {
+                        var var80: LevelMap;
                         if (e._level == null) {
                             var80 = null;
                         } else {
@@ -320,14 +315,18 @@ class Curser extends en.Mob {
         } else {
             var84 = false;
         }
+        var var16: Float;
         if (var84) {
             if (e == null) {
                 var16 = 99999.0;
             } else {
+                var var85: Float;
                 if (e == null) {
                     var85 = 99999.0;
                 } else {
+                    var var92: Float;
                     var92 = this.cx + this.xr - (e.cx + e.xr);
+                    var var105: Float;
                     var105 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     var85 = var92 * var92 + var105 * var105;
                 }
@@ -336,6 +335,7 @@ class Curser extends en.Mob {
         } else {
             return false;
         }
+        var var123: Float;
         if (this.affects[33].length > 0) {
             var var118: Float = this.cy - e.cy;
             var123 = ((var118 < 0.0 ? -var118 : var118) <= 3.0 ? 0.75 : 0.4);

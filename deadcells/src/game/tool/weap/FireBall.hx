@@ -37,7 +37,6 @@ class FireBall extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var20: String;
         super.onExecute();
         super.consumeAmmo();
         this.owner._level.viewport.bumpDir(this.owner.dir, null);
@@ -48,6 +47,7 @@ class FireBall extends tool.Cooldown.Weapon {
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item3.kind;
+            var var20: String;
             switch (kind2) {
                 case Weapon(enumParam144):
                     var20 = enumParam144;
@@ -133,13 +133,11 @@ class FireBall extends tool.Cooldown.Weapon {
     }
 
     public function explode(cycle: Int, x: Float, y: Float, victim: Entity, overrideRadius: Null<Int>): Void {
-        var var28: Float;
-        var dotDmg: Float;
-        var var34: Int;
         var cycleInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = this.wInfos.strikeChain[cycle];
         if (cycle >= 3 || overrideRadius != null) {
             this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/active/active_grenade_fire.wav", hxd.res.Sound) : hxd.res.Sound), x, y, null, null, null);
             var fx2: Fx = this.owner._level.fx;
+            var var28: Float;
             if (overrideRadius != null) {
                 var28 = cast(overrideRadius, Int) * 24;
             } else {
@@ -158,12 +156,14 @@ class FireBall extends tool.Cooldown.Weapon {
         }
         if (overrideRadius == null && !(0.0 < cast(cycleInf.props.range, Float))) {
             if (victim != null) {
+                var dotDmg: Float;
                 dotDmg = this.owner.getDoTValue(this.item, cycleInf.props.dps, victim, this);
                 victim.setAffectS(88, cast(cycleInf.props.duration, Float), dotDmg, null);
             }
         } else {
             var cx: Int = Std.int(x / 24.0);
             var cy: Int = Std.int(y / 24.0);
+            var var34: Int;
             if (overrideRadius != null) {
                 var34 = cast(overrideRadius, Int);
             } else {
@@ -186,77 +186,29 @@ class FireBall extends tool.Cooldown.Weapon {
     }
 
     public static function __anon_36188(cycleInf: __ClosureCtx_22834, cx: Int, cy: Int): Void {
-        var var13: LevelMap;
-        var var15: Bool;
-        var var58: LevelMap;
-        var var19: LevelMap;
-        var var24: Bool;
-        var var142: LevelMap;
-        var var144: Int;
-        var var147: Int;
-        var var27: SpotFlags;
-        var var153: Int;
-        var var158: Bool;
-        var var162: LevelMap;
-        var var165: Bool;
-        var var167: LevelMap;
-        var var203: LevelMap;
-        var var30: Bool;
-        var var259: LevelMap;
-        var var261: Int;
-        var var264: Int;
-        var var270: SpotFlags;
-        var var274: Int;
-        var var279: Bool;
-        var var283: Bool;
-        var var286: Bool;
-        var var294: Int;
-        var var295: Int;
-        var var296: Int;
-        var var40: Int;
-        var var305: LevelMap;
-        var var39: Bool;
-        var var308: LevelMap;
-        var var341: LevelMap;
-        var var47: Bool;
-        var var395: LevelMap;
-        var var397: Int;
-        var var400: Int;
-        var var406: SpotFlags;
-        var var410: Int;
-        var var415: Bool;
-        var var419: Int;
-        var var425: Int;
-        var var428: LevelMap;
-        var var431: Bool;
-        var var433: LevelMap;
-        var var469: LevelMap;
-        var var524: Bool;
-        var var526: LevelMap;
-        var var528: Int;
-        var var531: Int;
-        var var537: SpotFlags;
-        var var541: Int;
-        var var546: Bool;
-        var var550: Int;
         var owner2: en.Hero = (switch (cycleInf) { case __ClosureCtx_22834.Ctx(_, _, _, __param): __param; }).owner;
         var var9: Int = (switch (cycleInf) { case __ClosureCtx_22834.Ctx(_, __param, _, _): __param; });
         var var10: Int = (switch (cycleInf) { case __ClosureCtx_22834.Ctx(_, _, __param, _): __param; });
         var var11: Int = cx;
         var var12: Int = cy;
+        var var13: LevelMap;
         if (owner2._level == null) {
             var13 = null;
         } else {
             var13 = owner2._level.map;
         }
+        var var15: Bool;
         if (var13 == null) {
             var15 = true;
         } else {
+            var var58: LevelMap;
             if (owner2._level == null) {
                 var58 = null;
             } else {
                 var58 = owner2._level.map;
             }
+            var var19: LevelMap;
+            var var24: Bool;
             if (var9 >= 0 && var9 < var58.wid && var10 >= 0 && var10 < var58.hei) {
                 if (var9 < 0 || var9 >= var58.wid || var10 < 0 || var10 >= var58.hei || var58.collisions[var9 + var10 * var58.wid] & 1 != 0 && var58.collisions[var9 + var10 * var58.wid] & 4 == 0) {
                     if (false) {
@@ -310,18 +262,24 @@ class FireBall extends tool.Cooldown.Weapon {
             }
             if (!var24) {
                 if (null != null) {
+                    var var142: LevelMap;
                     if (owner2._level == null) {
                         var142 = null;
                     } else {
                         var142 = owner2._level.map;
                     }
+                    var var144: Int;
                     var144 = cast(null, Int);
+                    var var147: Int;
                     var147 = var9 + var10 * var142.wid;
                     if (var147 >= var142.fastSpots.length) {
                         var15 = false;
                     } else {
+                        var var27: SpotFlags;
                         var27 = var142.fastSpots[var147];
+                        var var158: Bool;
                         if (var27 != null) {
+                            var var153: Int;
                             if (var144 > 31) {
                                 var153 = var27.high;
                             } else {
@@ -340,20 +298,26 @@ class FireBall extends tool.Cooldown.Weapon {
                 var15 = true;
             }
         }
+        var var283: Bool;
         if (var15) {
+            var var162: LevelMap;
             if (owner2._level == null) {
                 var162 = null;
             } else {
                 var162 = owner2._level.map;
             }
+            var var165: Bool;
             if (var162 == null) {
                 var165 = true;
             } else {
+                var var167: LevelMap;
                 if (owner2._level == null) {
                     var167 = null;
                 } else {
                     var167 = owner2._level.map;
                 }
+                var var203: LevelMap;
+                var var30: Bool;
                 if (cx >= 0 && cx < var167.wid && cy >= 0 && cy < var167.hei) {
                     if (cx < 0 || cx >= var167.wid || cy < 0 || cy >= var167.hei || var167.collisions[cx + cy * var167.wid] & 1 != 0 && var167.collisions[cx + cy * var167.wid] & 4 == 0) {
                         if (false) {
@@ -407,18 +371,24 @@ class FireBall extends tool.Cooldown.Weapon {
                 }
                 if (!var30) {
                     if (null != null) {
+                        var var259: LevelMap;
                         if (owner2._level == null) {
                             var259 = null;
                         } else {
                             var259 = owner2._level.map;
                         }
+                        var var261: Int;
                         var261 = cast(null, Int);
+                        var var264: Int;
                         var264 = cx + cy * var259.wid;
                         if (var264 >= var259.fastSpots.length) {
                             var165 = false;
                         } else {
+                            var var270: SpotFlags;
                             var270 = var259.fastSpots[var264];
+                            var var279: Bool;
                             if (var270 != null) {
+                                var var274: Int;
                                 if (var261 > 31) {
                                     var274 = var270.high;
                                 } else {
@@ -441,6 +411,7 @@ class FireBall extends tool.Cooldown.Weapon {
         } else {
             var283 = true;
         }
+        var var286: Bool;
         if (var283) {
             var286 = false;
         } else {
@@ -450,6 +421,7 @@ class FireBall extends tool.Cooldown.Weapon {
             var var292: Int = (var288 < 0 ? -var288 : var288);
             var var293: Bool = var290 > var292;
             if (var290 > var292) {
+                var var294: Int;
                 var294 = var9;
                 var9 = var10;
                 var10 = var294;
@@ -457,9 +429,11 @@ class FireBall extends tool.Cooldown.Weapon {
                 var12 = cx;
             }
             if (var11 < var9) {
+                var var295: Int;
                 var295 = var9;
                 var9 = var11;
                 var11 = var295;
+                var var296: Int;
                 var296 = var10;
                 var10 = var12;
                 var12 = var296;
@@ -472,21 +446,27 @@ class FireBall extends tool.Cooldown.Weapon {
             var var37: Int = (var10 < var12 ? 1 : -1);
             var var31: Bool = true;
             if (var293) {
+                var var40: Int;
                 var40 = var11 + 1;
                 for (var303 in var9...var40) {
+                    var var305: LevelMap;
                     if (owner2._level == null) {
                         var305 = null;
                     } else {
                         var305 = owner2._level.map;
                     }
+                    var var39: Bool;
                     if (var305 == null) {
                         var39 = true;
                     } else {
+                        var var308: LevelMap;
                         if (owner2._level == null) {
                             var308 = null;
                         } else {
                             var308 = owner2._level.map;
                         }
+                        var var341: LevelMap;
+                        var var47: Bool;
                         if (var36 >= 0 && var36 < var308.wid && var303 >= 0 && var303 < var308.hei) {
                             if (var36 < 0 || var36 >= var308.wid || var303 < 0 || var303 >= var308.hei || var308.collisions[var36 + var303 * var308.wid] & 1 != 0 && var308.collisions[var36 + var303 * var308.wid] & 4 == 0) {
                                 if (false) {
@@ -540,18 +520,24 @@ class FireBall extends tool.Cooldown.Weapon {
                         }
                         if (!var47) {
                             if (null != null) {
+                                var var395: LevelMap;
                                 if (owner2._level == null) {
                                     var395 = null;
                                 } else {
                                     var395 = owner2._level.map;
                                 }
+                                var var397: Int;
                                 var397 = cast(null, Int);
+                                var var400: Int;
                                 var400 = var36 + var303 * var395.wid;
                                 if (var400 >= var395.fastSpots.length) {
                                     var39 = false;
                                 } else {
+                                    var var406: SpotFlags;
                                     var406 = var395.fastSpots[var400];
+                                    var var415: Bool;
                                     if (var406 != null) {
+                                        var var410: Int;
                                         if (var397 > 31) {
                                             var410 = var406.high;
                                         } else {
@@ -574,6 +560,7 @@ class FireBall extends tool.Cooldown.Weapon {
                         var31 = false;
                         break;
                     }
+                    var var419: Int;
                     var419 = var302 - var299;
                     var302 = var419;
                     if (var419 < 0) {
@@ -582,21 +569,27 @@ class FireBall extends tool.Cooldown.Weapon {
                     }
                 }
             } else {
+                var var425: Int;
                 var425 = var11 + 1;
                 for (var426 in var9...var425) {
+                    var var428: LevelMap;
                     if (owner2._level == null) {
                         var428 = null;
                     } else {
                         var428 = owner2._level.map;
                     }
+                    var var431: Bool;
                     if (var428 == null) {
                         var431 = true;
                     } else {
+                        var var433: LevelMap;
                         if (owner2._level == null) {
                             var433 = null;
                         } else {
                             var433 = owner2._level.map;
                         }
+                        var var469: LevelMap;
+                        var var524: Bool;
                         if (var426 >= 0 && var426 < var433.wid && var36 >= 0 && var36 < var433.hei) {
                             if (var426 < 0 || var426 >= var433.wid || var36 < 0 || var36 >= var433.hei || var433.collisions[var426 + var36 * var433.wid] & 1 != 0 && var433.collisions[var426 + var36 * var433.wid] & 4 == 0) {
                                 if (false) {
@@ -650,18 +643,24 @@ class FireBall extends tool.Cooldown.Weapon {
                         }
                         if (!var524) {
                             if (null != null) {
+                                var var526: LevelMap;
                                 if (owner2._level == null) {
                                     var526 = null;
                                 } else {
                                     var526 = owner2._level.map;
                                 }
+                                var var528: Int;
                                 var528 = cast(null, Int);
+                                var var531: Int;
                                 var531 = var426 + var36 * var526.wid;
                                 if (var531 >= var526.fastSpots.length) {
                                     var431 = false;
                                 } else {
+                                    var var537: SpotFlags;
                                     var537 = var526.fastSpots[var531];
+                                    var var546: Bool;
                                     if (var537 != null) {
+                                        var var541: Int;
                                         if (var528 > 31) {
                                             var541 = var537.high;
                                         } else {
@@ -684,6 +683,7 @@ class FireBall extends tool.Cooldown.Weapon {
                         var31 = false;
                         break;
                     }
+                    var var550: Int;
                     var550 = var302 - var299;
                     var302 = var550;
                     if (var550 < 0) {

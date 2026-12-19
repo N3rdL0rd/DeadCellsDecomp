@@ -3891,8 +3891,6 @@ class HeadSelector extends GridSelector {
     }
 
     public override function onResize(): Void {
-        var var46: Int;
-        var var56: Int;
         super.onResize();
         var rightFlowWid2: Float = this.rightFlowWid;
         this.rightFlow.set_minWidth(this.rightFlow.set_maxWidth(Std.int(this.get_pixelScale() * rightFlowWid2)));
@@ -3901,12 +3899,14 @@ class HeadSelector extends GridSelector {
         this.rightFlow.reflow();
         this.mainFlow.reflow();
         var mainFlow2: h2d.Flow = this.mainFlow;
+        var var46: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var46 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
             var46 = hxd.Window.getInstance().get_width();
         }
         var var51: Float = var46 / 2.0 - this.mainFlow.get_outerWidth() / 2.0;
+        var var56: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var56 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -4068,9 +4068,9 @@ class HeadSelector extends GridSelector {
     }
 
     public override function postUpdate(): Void {
-        var heroHead: tool.HeroHead;
         super.postUpdate();
         for (h in this.heads) {
+            var heroHead: tool.HeroHead;
             heroHead = h.head;
             if (heroHead != null) {
                 heroHead.setForcedPos(this.getHeadX(), this.getHeadY() - 3.0);

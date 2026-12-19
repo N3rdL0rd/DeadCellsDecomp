@@ -27,21 +27,17 @@ class SuspendedCage extends en.deco.Pendulum {
     }
 
     public override function initGfx(): Void {
-        var var45: LibGroup;
-        var dcFrame: Null<Int>;
-        var var60: Bool;
-        var get2: LibGroup;
-        var var191: Null<Int>;
-        var var192: Null<Int>;
         this.sbChain = this._level.sbPendulum_ChainBack;
         super.initGfx();
         this.dc = null;
+        var dcFrame: Null<Int>;
         if (this.forcedFrame == null) {
             var slib2: SpriteLib = this._level.slib;
             var bottomName2: String = this.bottomName;
             if (bottomName2 == null || 0 < 0 || !slib2.groups.exists(bottomName2) || (slib2.groups.get(bottomName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + bottomName2;
             }
+            var var45: LibGroup;
             if (bottomName2 == null) {
                 var45 = slib2.currentGroup;
             } else {
@@ -51,6 +47,7 @@ class SuspendedCage extends en.deco.Pendulum {
         } else {
             dcFrame = this.forcedFrame;
         }
+        var var60: Bool;
         if (Main.ME != null && Main.ME.options.noBlood == false) {
             var60 = false;
         } else {
@@ -58,6 +55,7 @@ class SuspendedCage extends en.deco.Pendulum {
             var var56: String = this.bottomName + "_noblood";
             var var9: Int = cast(dcFrame, Int);
             if (var56 != null && var9 >= 0 && slib3.groups.exists(var56)) {
+                var get2: LibGroup;
                 get2 = slib3.groups.get(var56);
                 var60 = var9 < get2.frames.length && get2.frames[var9] != null;
             } else {
@@ -65,6 +63,7 @@ class SuspendedCage extends en.deco.Pendulum {
             }
         }
         if (var60) {
+            var var191: Null<Int>;
             if (dcFrame == null) {
                 var191 = 0;
             } else {
@@ -84,6 +83,7 @@ class SuspendedCage extends en.deco.Pendulum {
             }
             this.dc = hSprite;
         } else {
+            var var192: Null<Int>;
             if (dcFrame == null) {
                 var192 = 0;
             } else {
@@ -128,8 +128,6 @@ class SuspendedCage extends en.deco.Pendulum {
     }
 
     public override function initTingle(dir: Int, fromHero: Bool): Void {
-        var var29: Float;
-        var var68: Float;
         super.initTingle(dir, fromHero);
         if (en.deco.SuspendedCage.tingleSounds == null) {
             en.deco.SuspendedCage.tingleSounds = [(cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage2.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage3.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage4.wav", hxd.res.Sound) : hxd.res.Sound)];
@@ -137,11 +135,13 @@ class SuspendedCage extends en.deco.Pendulum {
         if (fromHero && !this.cd.fastCheck.exists(832569344)) {
             var lAudio2: LevelAudio = this._level.lAudio;
             var var59: hxd.res.Sound = en.deco.SuspendedCage.tingleSounds[Std.random(en.deco.SuspendedCage.tingleSounds.length)];
+            var var29: Float;
             if (this.spr != null) {
                 var29 = this.spr.x;
             } else {
                 var29 = (this.cx + this.xr) * 24.0;
             }
+            var var68: Float;
             if (this.spr != null) {
                 var68 = this.spr.y;
             } else {

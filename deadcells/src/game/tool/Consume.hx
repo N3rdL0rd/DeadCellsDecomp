@@ -49,10 +49,6 @@ class Consume {
     }
 
     public static function genPoints(wid: Int, hei: Int, n: Int, dir: tool.ConsumeDir, rng: Rand): Array<h2d.col.Point> {
-        var var61: ((Dynamic, Dynamic) -> Int);
-        var var63: ((Dynamic, Dynamic) -> Int);
-        var var32: ((Dynamic, Dynamic) -> Int);
-        var var58: ((Dynamic, Dynamic) -> Int);
         var voronoi: h2d.col.Voronoi = new h2d.col.Voronoi(0.1);
         var bounds: h2d.col.Bounds = new h2d.col.Bounds();
         bounds.xMin = 0.0;
@@ -73,6 +69,7 @@ class Consume {
         }
         if (dir != tool.ConsumeDir.Left && dir != tool.ConsumeDir.Right) {
             if (dir == tool.ConsumeDir.Down) {
+                var var61: ((Dynamic, Dynamic) -> Int);
                 if (__anon_34832 == null) {
                     var61 = null;
                 } else {
@@ -80,6 +77,7 @@ class Consume {
                 }
                 ppts.sort(var61);
             } else {
+                var var63: ((Dynamic, Dynamic) -> Int);
                 if (__anon_34833 == null) {
                     var63 = null;
                 } else {
@@ -89,6 +87,7 @@ class Consume {
             }
         } else {
             if (dir == tool.ConsumeDir.Right) {
+                var var32: ((Dynamic, Dynamic) -> Int);
                 if (__anon_34830 == null) {
                     var32 = null;
                 } else {
@@ -96,6 +95,7 @@ class Consume {
                 }
                 ppts.sort(var32);
             } else {
+                var var58: ((Dynamic, Dynamic) -> Int);
                 if (__anon_34831 == null) {
                     var58 = null;
                 } else {
@@ -127,22 +127,13 @@ class Consume {
     }
 
     public function consume(dir: tool.ConsumeDir, nparts: Int, spreadDuration: Float, totalDuration: Float): Void {
-        var pt: h2d.col.Point;
-        var p: HParticle;
-        var pT: h2d.Tile;
-        var width2: Int;
-        var height2: Int;
-        var var108: Float;
-        var pFps: Int;
-        var pFps2: Float;
-        var var112: Float;
-        var var114: Float;
         var rng: Rand = new Rand(0);
         var pts: Array<h2d.col.Point> = Consume.genPoints(this.wid, this.hei, nparts, tool.ConsumeDir.Left, rng);
         var animDurationS: Float = (Assets.fx.groups.get("consumePart") : LibGroup).anim.length / 30.0;
         var animationSpeed: Float = 1.0 / ((totalDuration - spreadDuration) / animDurationS);
         var parts2: ParticlePool = this.parts;
         var busyList_DontKillEarly2: HParticleList = parts2.busyList_DontKillEarly;
+        var p: HParticle;
         while (!busyList_DontKillEarly2.isEmpty()) {
             var p2: HParticle = busyList_DontKillEarly2.first().p;
             if (p2.onKill != null) {
@@ -164,21 +155,30 @@ class Consume {
         }
         var ptsLength: Int = pts.length;
         for (i in 0...ptsLength) {
+            var pt: h2d.col.Point;
             pt = pts[i];
             p = this.parts.alloc(this.batch, new tool.FxTileCache.FxTile(null, Assets.fx.getTile("consumePart", 0, (null : libs.heaps.slib.TileFlipMode))), Std.int(pt.x), Std.int(pt.y), false, null, null);
             p.playAnimAndStop(Assets.fx, "consumePart", animationSpeed);
+            var pT: h2d.Tile;
             pT = p.t;
+            var width2: Int;
             width2 = pT.width;
             pT.dx = -Std.int(0.5 * pT.width);
+            var height2: Int;
             height2 = pT.height;
             pT.dy = -Std.int(0.5 * pT.height);
             p.animXr = 0.5;
             p.animYr = 0.5;
             p.set_lifeS(999.0);
+            var var108: Float;
             var108 = (i + 1) / pts.length;
+            var pFps: Int;
             pFps = p.fps;
+            var pFps2: Float;
             pFps2 = p.fps;
+            var var112: Float;
             var112 = var108 * spreadDuration * pFps2;
+            var var114: Float;
             var114 = (var108 * spreadDuration * pFps2 < 0.0 ? 0.0 : var112);
             p.visible = !p.killed && var114 <= 0.0;
             p.delayF = var114;

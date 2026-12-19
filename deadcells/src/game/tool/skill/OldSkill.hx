@@ -118,12 +118,12 @@ class OldSkill extends Process {
     }
 
     public function useWeaponSkillInfos(inf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
-        var var19: Null<Int>;
         if (inf == null) {
             return;
         }
         this.setTimers(inf.charge, inf.coolDown, inf.lockCtrlAfter);
         this.hitFrame = inf.hitFrame * 2;
+        var var19: Null<Int>;
         if (inf.fxProps != null && inf.fxProps.fxStartFrame != null) {
             var19 = (cast(inf.fxProps.fxStartFrame, Int) : Int) * 2;
         } else {
@@ -146,9 +146,6 @@ class OldSkill extends Process {
 
     public function useActiveItem(ii: tool.InventItem): Void {
         var var9: String;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iiKind2: tool.InventItemKind;
-        var var20: Bool;
         if (ii._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var iiKind: tool.InventItemKind = ii.kind;
@@ -186,8 +183,11 @@ class OldSkill extends Process {
         if ((cast this.owner : en.Hero) != null && Std.is((cast this.owner : en.Hero), en.hero.Richter)) {
             this.setTimers(0.0, 0.0, null);
         } else {
+            var var20: Bool;
             if ((cast this.owner : en.Hero) != null && (cast this.owner : en.Hero).inventory.hasItem("ASP_Tinker")) {
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem2 = Data.item;
+                var iiKind2: tool.InventItemKind;
                 iiKind2 = ii.kind;
                 switch (iiKind2) {
                     case Weapon(enumParam90):
@@ -282,10 +282,10 @@ class OldSkill extends Process {
     }
 
     public function interrupt(): Void {
-        var r: Float;
         if (!(0.0 < this.chargeF) || this.ignoreInterrupt) {
             return;
         }
+        var r: Float;
         if (this.chargeF <= 0.01) {
             r = 1.0;
         } else {
@@ -324,16 +324,13 @@ class OldSkill extends Process {
     }
 
     public function playSfx(sfx: hxd.res.Sound, holdCond: (Void -> Bool), loop: Bool, fadeOutTime: Float, volume: Float, pitch: Null<Float>): Void {
-        var owner2: en.Mob;
-        var var21: Bool;
-        var e: Event;
-        var owner4: Entity;
-        var owner3: Entity;
         if (sfx == null) {
             return;
         }
+        var var21: Bool;
         if (this.owner != null && !Std.is(this.owner, en.Hero)) {
             if (Std.is(this.owner, en.Mob)) {
+                var owner2: en.Mob;
                 owner2 = (cast this.owner : en.Mob);
                 if (owner2._infos == null) {
                     owner2._infos = Data.mob.byId.get(owner2.type);
@@ -345,13 +342,16 @@ class OldSkill extends Process {
         } else {
             var21 = true;
         }
+        var e: Event;
         if (var21) {
             e = pr.Game.ME.curLevel.lAudio.playEvent(sfx, volume, pitch, null);
         } else {
             if (holdCond != null) {
                 e = pr.Game.ME.curLevel.lAudio.playEventOn(sfx, this.owner, volume, pitch, null);
             } else {
+                var owner4: Entity;
                 owner4 = this.owner;
+                var owner3: Entity;
                 owner3 = this.owner;
                 e = pr.Game.ME.curLevel.lAudio.playEventAt(sfx, (owner4.cx + owner4.xr) * 24.0, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, volume, pitch, null);
             }
@@ -362,7 +362,6 @@ class OldSkill extends Process {
     }
 
     public function playChargeSfx(volume: Null<Float> = 1.0, holdCond: (Void -> Bool), loop: Bool = false, fadeOutTime: Float = 0.0, pitch: Null<Float> = null): Void {
-        var var18: Float;
         if (holdCond == null && this.owner != null && Std.is(this.owner, en.Mob)) {
             holdCond = function(): Bool {
         var arg0Owner: Entity = this.owner;
@@ -371,6 +370,7 @@ class OldSkill extends Process {
             fadeOutTime = 0.1;
         }
         if (fadeOutTime == 0.0) {
+            var var18: Float;
             if (this.sfxCharge == null) {
                 var18 = 0.0;
             } else {
@@ -402,21 +402,15 @@ class OldSkill extends Process {
     }
 
     public override function update(): Void {
-        var owner2: en.Mob;
-        var var34: Bool;
-        var oldCharge: Float;
-        var var79: Float;
-        var chargeMaxF2: Float;
-        var var20: Float;
-        var var93: Float;
-        var var99: Float;
         super.update();
         if (this.owner.destroyed) {
             this.destroyed = true;
             return;
         }
+        var var34: Bool;
         if (this.owner.life <= 0) {
             if (Std.is(this.owner, en.Mob)) {
+                var owner2: en.Mob;
                 owner2 = (cast this.owner : en.Mob);
                 var34 = !(owner2.cd != null && owner2.cd.fastCheck.exists(46137344));
             } else {
@@ -446,13 +440,17 @@ class OldSkill extends Process {
             }
             if (this.owner.affects[9].length <= 0) {
                 if (this.owner.affects[23].length <= 0) {
+                    var oldCharge: Float;
                     oldCharge = this.chargeF - this.tmod * this.getCastSpeed();
                     this.chargeF = oldCharge;
                     if (!this.attackAnimDone && this.hitFrame >= this.chargeF) {
                         this.attackAnimDone = true;
                         this.dynOnAttackAnim();
+                        var var79: Float;
                         var79 = this.chargeMaxF - this.chargeF;
+                        var chargeMaxF2: Float;
                         chargeMaxF2 = this.chargeMaxF;
+                        var var20: Float;
                         if (var79 < 0.0) {
                             var20 = 0.0;
                         } else {
@@ -468,9 +466,11 @@ class OldSkill extends Process {
                         this.fxDone = true;
                         this.dynOnFxFrame();
                     }
+                    var var93: Float;
                     if (this.chargeF <= 0.01) {
                         var93 = 1.0;
                     } else {
+                        var var99: Float;
                         var99 = 1.0 - this.chargeF / (this.chargeMaxF * this.chargeMul);
                         var93 = (var99 < 0.0 ? 0.0 : (var99 > 1.0 ? 1.0 : var99));
                     }
@@ -497,8 +497,6 @@ class OldSkill extends Process {
 
     public function getCastSpeed(): Float {
         var var1: Float;
-        var var11: Float;
-        var var41: Float;
         if (this.owner.affects[133].length > 0) {
             if (Std.is(this.owner, en.Mob)) {
                 var1 = (cast this.owner : en.Mob).get_slowFactor();
@@ -508,12 +506,14 @@ class OldSkill extends Process {
         } else {
             var1 = 1.0;
         }
+        var var11: Float;
         if (this.owner.affects[85].length > 0 && Std.is(this.owner, en.Mob)) {
             var11 = pow.Taunt.CASTSPEEDMULT;
         } else {
             var11 = 1.0;
         }
         var var30: Float = var1 * var11;
+        var var41: Float;
         if (this.owner.affects[10].length > 0) {
             var41 = cast 2;
         } else {

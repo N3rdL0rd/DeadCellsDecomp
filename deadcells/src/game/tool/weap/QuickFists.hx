@@ -27,10 +27,9 @@ class QuickFists extends tool.Cooldown.Weapon {
     }
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
-        var a: AnimManager;
-        var var19: AnimInstance;
         if (cinf.animId != null) {
             var cinfAnimId: String = cinf.animId;
+            var a: AnimManager;
             if (cinfAnimId == null) {
                 a = this.owner.spr.get_anim().play(cinf.animId, null, null);
             } else {
@@ -42,6 +41,7 @@ class QuickFists extends tool.Cooldown.Weapon {
             }
             var stopOnLastFrame2: AnimManager = a.stopOnLastFrame();
             if (!stopOnLastFrame2.destroyed && stopOnLastFrame2.stack.length > 0) {
+                var var19: AnimInstance;
                 var19 = stopOnLastFrame2.stack[stopOnLastFrame2.stack.length - 1];
                 var19.speed = (cinf.animSpd != null ? cast(cinf.animSpd, Float) : 1.0);
             }
@@ -49,16 +49,8 @@ class QuickFists extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var59: Int;
-        var var67: Float;
-        var var69: Float;
-        var var73: Float;
-        var var75: Int;
-        var pf: Platform;
-        var var82: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
+        var e: tool.Team.TeamIterator;
         if (super.get_cycle() <= 1) {
             var cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = super.get_curSkillInf();
             var cachedCurSkill: tool.Weapon.WeaponSkill = super.get_curSkill();
@@ -101,18 +93,25 @@ class QuickFists extends tool.Cooldown.Weapon {
             var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
             var var55: Float = ownerDir * propsBump * (super.isLastCycle() ? 0.8 : 1.0);
             if (owner3.life > 0 && !owner3.destroyed) {
+                var var59: Int;
                 var59 = (var55 > 0.0 ? 1 : -1);
+                var var67: Float;
                 var67 = 0.5 + (owner3.dx + owner3.bdx + (var55 < 0.0 ? -var55 : var55)) * 5.0;
+                var var69: Float;
                 if (owner3.get_pf() == null) {
                     var69 = 0.0;
                 } else {
+                    var var73: Float;
                     var73 = owner3.cx + owner3.xr;
+                    var var75: Int;
                     if (var59 == -1) {
                         var75 = owner3.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = owner3.get_pf();
                         var75 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var82: Float;
                     var82 = var73 - var75;
                     var69 = (var82 < 0.0 ? -var82 : var82);
                 }
@@ -130,6 +129,7 @@ class QuickFists extends tool.Cooldown.Weapon {
             e = var87.opponentsIterator.reset(var87);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
@@ -140,9 +140,9 @@ class QuickFists extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var var22: Bool;
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
+        var var22: Bool;
         if (super.get_curSkillInf().canCrit) {
             var lifeRatio: Float = e.getLifeRatio();
             var22 = cast(this.itemInf.props.prct, Float) >= lifeRatio;
@@ -162,29 +162,14 @@ class QuickFists extends tool.Cooldown.Weapon {
     }
 
     public function explode(e: Entity): Void {
-        var opponent: tool.Team.TeamIterator;
-        var opponent1: Entity;
-        var var119: Bool;
-        var propsPower: Dynamic;
-        var dmg: Float;
-        var typeof2: Type.ValueType;
-        var var60: String;
-        var var53: Array<Float>;
-        var var177: Float;
-        var var184: Float;
-        var var189: Float;
-        var var201: Float;
-        var var214: Float;
-        var var232: Float;
-        var var248: Float;
-        var var256: Float;
-        var atk: tool.atk.AttackData;
         var affInf: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; } = Data.affix.byId.get("OmaeWaMou");
         var range: Null<Float> = affInf.props.radius;
         this.owner._level.fx.minorDeflagration((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, cast(range, Float) * 24.0, 16777215, 0.5);
         this.owner._level.viewport.shakeS(0.6, 0.6, 0.2);
         this.owner._level.fx.dispShockWave((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 1.0, null, null);
         var entitiesToHit: Array<Entity> = ([] : Array<Entity>);
+        var typeof2: Type.ValueType;
+        var var256: Float;
         var canHitEntity: ((Entity) -> Bool) = (this_) -> {
         var var5: Float;
         var var68: Float;
@@ -779,6 +764,7 @@ class QuickFists extends tool.Cooldown.Weapon {
         return (closeEnough && canHit ? sightCheck : false);
     };
         var owner4: en.Hero = this.owner;
+        var opponent: tool.Team.TeamIterator;
         if (owner4._team == null) {
             opponent = null;
         } else {
@@ -786,6 +772,7 @@ class QuickFists extends tool.Cooldown.Weapon {
             opponent = var107.opponentsIterator.reset(var107);
         }
         while (opponent.hasNext()) {
+            var opponent1: Entity;
             opponent1 = opponent.next();
             if (canHitEntity(opponent1)) {
                 entitiesToHit.push(opponent1);
@@ -793,6 +780,7 @@ class QuickFists extends tool.Cooldown.Weapon {
         }
         var var35: Null<Int> = 5;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
+        var var119: Bool;
         if (null != null) {
             var119 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {
@@ -818,7 +806,9 @@ class QuickFists extends tool.Cooldown.Weapon {
             }
         }
         for (target in entitiesToHit) {
+            var propsPower: Dynamic;
             propsPower = affInf.props.power;
+            var dmg: Float;
             if (propsPower == null) {
                 dmg = 0.0;
             } else {
@@ -833,6 +823,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                             if (var50 != String) {
                                 dmg = 0.0;
                             } else {
+                                var var60: String;
                                 if (propsPower == null) {
                                     var60 = null;
                                 } else {
@@ -841,18 +832,24 @@ class QuickFists extends tool.Cooldown.Weapon {
                                 dmg = cast(Std.parseInt("0x" + var60.substr(1, 999)), Int);
                             }
                         } else {
+                            var var53: Array<Float>;
                             var53 = propsPower;
                             if (var53.length == 1) {
                                 if (!false && !Cdb.NO_RANDOM) {
+                                    var var177: Float;
                                     var177 = var53[0];
+                                    var var184: Float;
                                     if (null == null) {
                                         var184 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
+                                        var var189: Float;
                                         var189 = (null.seed * 16807.0) % 2147483647.0;
                                         null.seed = var189;
                                         var184 = 0.9 + ((Std.int(var189) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
+                                    var var201: Float;
                                     var201 = var177 * var184;
+                                    var var214: Float;
                                     if (Type.typeof(var53[0]) == Type.ValueType.TInt) {
                                         var214 = Std.int((var201 > 0.0 ? var201 + 0.5 : (var201 < 0.0 ? var201 - 0.5 : 0.0)));
                                     } else {
@@ -867,9 +864,11 @@ class QuickFists extends tool.Cooldown.Weapon {
                                     dmg = (var53[0] + var53[1]) * 0.5;
                                 } else {
                                     if (null == null) {
+                                        var var232: Float;
                                         var232 = var53[0];
                                         dmg = var232 + Math.random() * (var53[1] - var232);
                                     } else {
+                                        var var248: Float;
                                         var248 = var53[0];
                                         var256 = (null.seed * 16807.0) % 2147483647.0;
                                         null.seed = var256;
@@ -882,6 +881,7 @@ class QuickFists extends tool.Cooldown.Weapon {
                         dmg = 0.0;
                 }
             }
+            var atk: tool.atk.AttackData;
             atk = tool.atk.AttackUtils.createFromHeroItem(this.owner, this.item, dmg);
             atk.addTag(14);
             atk.addTag(2);

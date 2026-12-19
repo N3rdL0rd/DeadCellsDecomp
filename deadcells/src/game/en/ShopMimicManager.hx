@@ -43,23 +43,12 @@ class ShopMimicManager extends Entity {
     }
 
     public function triggerMimic(): Void {
-        var var13: Room;
-        var var14: LevelMap;
-        var var15: Room;
-        var var51: LevelMap;
-        var var66: Room;
-        var var68: LevelMap;
-        var var73: Room;
-        var var75: LevelMap;
-        var var91: Room;
-        var var93: LevelMap;
-        var var98: Room;
-        var var100: LevelMap;
-        var e2Cd: tool.Cooldown;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 65409) : Array<en.inter.ShopBooth>)) {
+            var var13: Room;
             if (e._level == null) {
                 var13 = null;
             } else {
+                var var14: LevelMap;
                 if (e._level == null) {
                     var14 = null;
                 } else {
@@ -67,9 +56,11 @@ class ShopMimicManager extends Entity {
                 }
                 var13 = var14.getRoomAt(e.cx, e.cy);
             }
+            var var15: Room;
             if (this._level == null) {
                 var15 = null;
             } else {
+                var var51: LevelMap;
                 if (this._level == null) {
                     var51 = null;
                 } else {
@@ -82,9 +73,11 @@ class ShopMimicManager extends Entity {
             }
         }
         for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32699) : Array<en.inter.ShopReroll>)) {
+            var var66: Room;
             if (e1._level == null) {
                 var66 = null;
             } else {
+                var var68: LevelMap;
                 if (e1._level == null) {
                     var68 = null;
                 } else {
@@ -92,9 +85,11 @@ class ShopMimicManager extends Entity {
                 }
                 var66 = var68.getRoomAt(e1.cx, e1.cy);
             }
+            var var73: Room;
             if (this._level == null) {
                 var73 = null;
             } else {
+                var var75: LevelMap;
                 if (this._level == null) {
                     var75 = null;
                 } else {
@@ -108,9 +103,11 @@ class ShopMimicManager extends Entity {
         }
         var t: Float = 0.6 + 0.6 / 60.0;
         for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 43886) : Array<en.inter.Merchant>)) {
+            var var91: Room;
             if (e2._level == null) {
                 var91 = null;
             } else {
+                var var93: LevelMap;
                 if (e2._level == null) {
                     var93 = null;
                 } else {
@@ -118,9 +115,11 @@ class ShopMimicManager extends Entity {
                 }
                 var91 = var93.getRoomAt(e2.cx, e2.cy);
             }
+            var var98: Room;
             if (this._level == null) {
                 var98 = null;
             } else {
+                var var100: LevelMap;
                 if (this._level == null) {
                     var100 = null;
                 } else {
@@ -132,6 +131,7 @@ class ShopMimicManager extends Entity {
                 var audioRecv = this._level.lAudio;
                 var loader: hxd.res.Loader = hxd.Res.get_loader();
                 audioRecv.playEventAt((cast loader.loadCache("sfx/enm/enm_shopmimic_transform.wav", hxd.res.Sound) : hxd.res.Sound), (e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, null, null, null);
+                var e2Cd: tool.Cooldown;
                 e2Cd = e2.cd;
                 e2Cd._setF(616562688, 99999.0 * e2.cd.baseFps, false);
                 this._level.fx.attackAnnounceFree(e2.cx * 24, e2.cy * 24, null);
@@ -146,11 +146,10 @@ class ShopMimicManager extends Entity {
     }
 
     public function initMob(cx: Int, cy: Int): Void {
-        var var11: User;
-        var var44: User;
         var dmgTier: Int = this._level.map.mobDmgTier;
         var lifeTier: Int = this._level.map.mobLifeTier;
         var mapId: String = this._level.map.id;
+        var var11: User;
         if (this._level == null) {
             var11 = null;
         } else {
@@ -158,6 +157,7 @@ class ShopMimicManager extends Entity {
         }
         var extraDmg: Null<Int> = Cdb.getExtraMobTierValue(mapId, var11.br_getDifficulty());
         var mapId2: String = this._level.map.id;
+        var var44: User;
         if (this._level == null) {
             var44 = null;
         } else {
@@ -248,13 +248,6 @@ class ShopMimicManager extends Entity {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         __ctx.addKnownRef(this.hero);
         hxbit.enumSer.Macros.Level_MerchantType.doSerialize(__ctx, this.type);
@@ -272,23 +265,30 @@ class ShopMimicManager extends Entity {
         } else {
             var var25: Int = rewards2.length + 1;
             if (var25 >= 0 && var25 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var25;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -320,8 +320,6 @@ class ShopMimicManager extends Entity {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var16: Array<tool.InventItem>;
-        var e0: tool.InventItem;
         super.unserialize(__ctx);
         this.hero = (cast __ctx.getRef(en.Hero, en.Hero.__clid) : en.Hero);
         var __e: MerchantType = hxbit.enumSer.Macros.Level_MerchantType.doUnserialize(__ctx);
@@ -332,12 +330,14 @@ class ShopMimicManager extends Entity {
             var32 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var16: Array<tool.InventItem>;
         if (var32 == 0) {
             var16 = null;
         } else {
             var16 = ([] : Array<tool.InventItem>);
             var var43: Int = var32 - 1;
             for (var19 in 0...var43) {
+                var e0: tool.InventItem;
                 e0 = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
                 var16[var19] = e0;
             }

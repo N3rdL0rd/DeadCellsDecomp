@@ -32,17 +32,15 @@ class TumulusMapBuilder extends MapBuilder {
     }
 
     public function addBgWallSpots(levelMap: LevelMap): Void {
-        var roomWid: Int;
-        var roomHei: Int;
-        var var48: Int;
-        var var51: Int;
         for (room in levelMap.rooms) {
             if (room == null) {
                 continue;
             }
             if (room.flags.value & 8 == 0) {
+                var roomWid: Int;
                 roomWid = room.wid;
                 for (cx in 0...roomWid) {
+                    var roomHei: Int;
                     roomHei = room.hei;
                     for (cy in 0...roomHei) {
                         levelMap.addSpot(29, room.x + cx, room.y + cy);
@@ -51,8 +49,10 @@ class TumulusMapBuilder extends MapBuilder {
             } else {
                 for (m in (cast room.markers : Array<Marker>)) {
                     if (m.cx >= 0 && m.cx < room.wid && m.cy >= 0 && m.cy < room.hei && m.kind == "BgWall") {
+                        var var48: Int;
                         var48 = m.cx + m.width;
                         for (cx in m.cx...var48) {
+                            var var51: Int;
                             var51 = m.cy + m.height;
                             for (cy in m.cy...var51) {
                                 levelMap.addSpot(29, room.x + cx, room.y + cy);
@@ -65,13 +65,6 @@ class TumulusMapBuilder extends MapBuilder {
     }
 
     public function addFatalFallUnder(room: Room, levelMap: LevelMap): Void {
-        var var20: Int;
-        var cx: Int;
-        var var45: Int;
-        var var52: Int;
-        var var65: Int;
-        var canPlace: Bool;
-        var var85: Int;
         var offset: Int = 100;
         var nextToRoomOffset: Int = 10;
         var roomHalfWidth: Int = Std.int(room.wid / 2.0);
@@ -83,13 +76,16 @@ class TumulusMapBuilder extends MapBuilder {
         var lx: Int = 0;
         var rx: Int = 0;
         var var17: Int = roomHalfWidth + offset;
+        var cx: Int;
         for (i in 0...var17) {
+            var var20: Int;
             var20 = roomCenterX - i;
             cx = var20;
             if (var20 < 0) {
                 lx = 0;
                 break;
             }
+            var var45: Int;
             if (var20 >= 0 && var20 < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
                 var45 = levelMap.cellToRoom[cx + cy * levelMap.wid];
             } else {
@@ -103,12 +99,14 @@ class TumulusMapBuilder extends MapBuilder {
         }
         var var51: Int = roomHalfWidth + offset;
         for (i in 0...var51) {
+            var var52: Int;
             var52 = roomCenterX + i;
             cx = var52;
             if (levelMap.wid < var52) {
                 rx = var52 - 1;
                 break;
             }
+            var var65: Int;
             if (var52 >= 0 && var52 < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
                 var65 = levelMap.cellToRoom[cx + cy * levelMap.wid];
             } else {
@@ -125,9 +123,11 @@ class TumulusMapBuilder extends MapBuilder {
         for (cx in lx...var18) {
             for (ry in 0...fatalFallHeight) {
                 cy = room.y + room.hei + ry;
+                var canPlace: Bool;
                 canPlace = true;
                 for (py in 0...paddingFFAbove) {
                     if (canPlace) {
+                        var var85: Int;
                         if (cx >= 0 && cx < levelMap.wid && cy + py >= 0 && cy + py < levelMap.hei) {
                             var85 = levelMap.cellToRoom[cx + (cy + py) * levelMap.wid];
                         } else {
@@ -146,8 +146,6 @@ class TumulusMapBuilder extends MapBuilder {
     }
 
     public override function fillRoomData(rn: RoomNode, rd: Room, dat: LevelMap, inRoomCells: Array<Bool>, drooms: Array<Room>): Void {
-        var var170: Int;
-        var var172: Int;
         var var39: ColType = cast null;
         var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId2: haxe.ds.StringMap<Dynamic>;
@@ -229,7 +227,9 @@ class TumulusMapBuilder extends MapBuilder {
             for (lnk in rn.template.links) {
                 if (lnk != rn.parentLink && rn.childrenLinks.indexOf(lnk, null) < 0) {
                     for (p in (cast lnk.cells : Array<tool.CPoint>)) {
+                        var var170: Int;
                         var170 = rn.x + p.cx;
+                        var var172: Int;
                         var172 = rn.y + p.cy;
                         var39 = ColType.Plain;
                         dat.setCell(var170, var172, var39);
@@ -331,32 +331,6 @@ class TumulusMapBuilder extends MapBuilder {
     }
 
     public override function buildMap(): LevelMap {
-        var item2: Dynamic;
-        var r1: RoomRect;
-        var next2: Dynamic;
-        var var35: Bool;
-        var datHei: Int;
-        var rn: RoomNode;
-        var rd: Room;
-        var rnId: Int;
-        var rnId2: Int;
-        var cnId: Int;
-        var viewportRectYMax: Int;
-        var var291: Int;
-        var datViewportRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-        var var293: Int;
-        var viewportRectYMin: Int;
-        var var298: Int;
-        var datViewportRect2: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-        var var300: Int;
-        var viewportRectXMax: Int;
-        var var311: Int;
-        var datViewportRect3: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-        var var313: Int;
-        var viewportRectXMin: Int;
-        var var318: Int;
-        var datViewportRect4: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-        var var320: Int;
         super.initRoomNodes();
         var root: RoomNode = this.genMapData.root;
         var xmin: Int = root.x;
@@ -389,8 +363,11 @@ class TumulusMapBuilder extends MapBuilder {
         if (this.genMapData.rects != null) {
             var var21 = (@:privateAccess this.genMapData.rects.h);
             while (var21 != null) {
+                var item2: Dynamic;
                 item2 = var21.item;
+                var r1: RoomRect;
                 r1 = var21.item;
+                var next2: Dynamic;
                 next2 = var21.next;
                 var21 = var21.next;
                 r1.x -= xmin - pad;
@@ -404,6 +381,7 @@ class TumulusMapBuilder extends MapBuilder {
         dat.seed = this.seed;
         var var29: Null<Int> = 1;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.infos.flagsProps;
+        var var35: Bool;
         if (var29 != null) {
             var35 = infosFlagsProps.genFlags & 1 << cast(var29, Int) != 0;
         } else {
@@ -424,6 +402,7 @@ class TumulusMapBuilder extends MapBuilder {
         if (var35 && !this.isSubLevel(dat)) {
             var datWid: Int = dat.wid;
             for (cx in 0...datWid) {
+                var datHei: Int;
                 datHei = dat.hei;
                 for (cy in 0...datHei) {
                     dat.setCell(cx, cy, ColType.Invisible);
@@ -433,6 +412,8 @@ class TumulusMapBuilder extends MapBuilder {
         var hasError: Bool = false;
         var drooms: Array<Room> = ([] : Array<Room>);
         var roomNodesLength: Int = this.roomNodes.length;
+        var rn: RoomNode;
+        var rd: Room;
         for (i in 0...roomNodesLength) {
             rn = this.roomNodes[i];
             if (rn.template == null) {
@@ -459,6 +440,7 @@ class TumulusMapBuilder extends MapBuilder {
             if (rn.template == null) {
                 continue;
             }
+            var rnId: Int;
             rnId = rn.id;
             rd = drooms[rn.id];
             this.fillRoomData(rn, rd, dat, inRoomCells, drooms);
@@ -492,6 +474,7 @@ class TumulusMapBuilder extends MapBuilder {
             if (rn.template == null) {
                 continue;
             }
+            var rnId2: Int;
             rnId2 = rn.id;
             rd = drooms[rn.id];
             if (rn.parent != null && !rn.isZRoot) {
@@ -499,6 +482,7 @@ class TumulusMapBuilder extends MapBuilder {
             }
             rd.children = ([] : Array<Room>);
             for (cn in rn.children) {
+                var cnId: Int;
                 cnId = cn.id;
                 rd.children.push(drooms[cn.id]);
             }
@@ -518,9 +502,13 @@ class TumulusMapBuilder extends MapBuilder {
                     }
                     if (m.width == r.wid) {
                         if (m.cy > 0 && m.customId != "up") {
+                            var viewportRectYMax: Int;
                             viewportRectYMax = dat.viewportRect.yMax;
+                            var var291: Int;
                             var291 = r.y + m.cy;
+                            var datViewportRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
                             datViewportRect = dat.viewportRect;
+                            var var293: Int;
                             if (var291 < viewportRectYMax) {
                                 var293 = var291;
                             } else {
@@ -528,9 +516,13 @@ class TumulusMapBuilder extends MapBuilder {
                             }
                             datViewportRect.yMax = var293;
                         } else {
+                            var viewportRectYMin: Int;
                             viewportRectYMin = dat.viewportRect.yMin;
+                            var var298: Int;
                             var298 = r.y + m.cy;
+                            var datViewportRect2: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
                             datViewportRect2 = dat.viewportRect;
+                            var var300: Int;
                             if (viewportRectYMin < var298) {
                                 var300 = var298;
                             } else {
@@ -541,9 +533,13 @@ class TumulusMapBuilder extends MapBuilder {
                     } else {
                         if (m.height == r.hei) {
                             if (m.cx > 0 && m.customId != "left") {
+                                var viewportRectXMax: Int;
                                 viewportRectXMax = dat.viewportRect.xMax;
+                                var var311: Int;
                                 var311 = r.x + m.cx;
+                                var datViewportRect3: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
                                 datViewportRect3 = dat.viewportRect;
+                                var var313: Int;
                                 if (var311 < viewportRectXMax) {
                                     var313 = var311;
                                 } else {
@@ -551,9 +547,13 @@ class TumulusMapBuilder extends MapBuilder {
                                 }
                                 datViewportRect3.xMax = var313;
                             } else {
+                                var viewportRectXMin: Int;
                                 viewportRectXMin = dat.viewportRect.xMin;
+                                var var318: Int;
                                 var318 = r.x + m.cx;
+                                var datViewportRect4: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
                                 datViewportRect4 = dat.viewportRect;
+                                var var320: Int;
                                 if (viewportRectXMin < var318) {
                                     var320 = var318;
                                 } else {

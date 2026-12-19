@@ -179,28 +179,28 @@ class DookuManager extends Entity {
     }
 
     public function prepareDookuBeast(intensity: Int): Void {
-        var focusEntity: en.FocusEntity;
-        var var77: Null<Float>;
-        var var79: Null<Float>;
-        var var110: Null<Float>;
-        var var112: Null<Float>;
-        var lvlDispDookuCandle: HSprite;
-        var var159: Null<Float>;
-        var var161: Null<Float>;
-        var var207: Null<Float>;
-        var var209: Null<Float>;
         var lvlDisp: DookuArena = (cast this.hero._level.lDisp : DookuArena);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEvent((cast loader.loadCache("sfx/cine/rtc_dracula_impact.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
         if (this.roomMiddle != null && lvlDisp != null) {
             if (this.fe == null) {
+                var focusEntity: en.FocusEntity;
                 focusEntity = new en.FocusEntity(this._level, this._level.game.hero.cx, this.roomMiddle.cy - 6, false);
                 focusEntity.init();
                 this.fe = focusEntity;
                 this.fe.isActive = true;
             }
             this._level.fx.dispShockWave(this.roomMiddle.cx * 24, (this.roomMiddle.cy - 10) * 24, 720.0, null, null);
+            var var77: Null<Float>;
+            var var79: Null<Float>;
+            var var110: Null<Float>;
+            var var112: Null<Float>;
+            var lvlDispDookuCandle: HSprite;
+            var var159: Null<Float>;
+            var var161: Null<Float>;
+            var var207: Null<Float>;
+            var var209: Null<Float>;
             switch (intensity) {
                 case 0:
                     this.hero._level.viewport.shakeS(0.4, 0.6, 0.5);
@@ -265,7 +265,6 @@ class DookuManager extends Entity {
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
-        var cd2: tool.Cooldown;
         super.onCooldownEnd(k, idx);
         if (k == "dookuNextPhase") {
             new FakeKillDooku(this.hero, this);
@@ -275,6 +274,7 @@ class DookuManager extends Entity {
             } else {
                 if (k == "startShake") {
                     this.prepareDookuBeast(0);
+                    var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     cd2._setF(1665138688, 10.0 * this.cd.baseFps, false);
                     this._level.game.delayer.addS(null, function() {

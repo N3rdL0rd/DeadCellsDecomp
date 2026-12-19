@@ -72,9 +72,9 @@ class SmallSoul extends Entity {
     }
 
     public function overrideColor(color: Int, offColor: Null<Int>): Void {
-        var var3: Int;
         this.mainColor = color;
         var b: Bool = (cast offColor : Dynamic) != null;
+        var var3: Int;
         if (b) {
             var3 = cast(offColor, Int);
         } else {
@@ -132,38 +132,6 @@ class SmallSoul extends Entity {
     }
 
     public override function postUpdate(): Void {
-        var p: HParticle;
-        var var173: Float;
-        var var91: Float;
-        var var191: Float;
-        var var198: Float;
-        var var210: Float;
-        var var215: Float;
-        var n: Int;
-        var even: Bool;
-        var var265: Float;
-        var var281: Float;
-        var var288: Float;
-        var var303: Float;
-        var var312: Float;
-        var var325: Float;
-        var var332: Float;
-        var var368: Float;
-        var var374: Float;
-        var var389: Float;
-        var var397: Float;
-        var var410: Float;
-        var var416: Float;
-        var ang: Float;
-        var dist1: Int;
-        var var457: Float;
-        var var462: Float;
-        var var465: Float;
-        var var468: Float;
-        var var474: Float;
-        var var496: Float;
-        var grav: Float;
-        var var520: Float;
         super.postUpdate();
         if (this.visible && this.spr != null && this.spr.visible && !this.cd._hasSetF(1902116864, 0.15 * this.cd.baseFps, false)) {
             var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
@@ -205,6 +173,7 @@ class SmallSoul extends Entity {
             var charged2: Bool = this.charged;
             var customSbAdd2: HSpriteBatch = this.customSbAdd;
             var mainColor2: Int = this.mainColor;
+            var even: Bool;
             var updateCore: Bool = this.even;
             var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
             var ceil: ((Float) -> Int) = MLib.ceil;
@@ -228,15 +197,22 @@ class SmallSoul extends Entity {
             var colorCore: Int = mainColor2;
             var colorFlame: Int = this.sideColor;
             var angTrail: Float = this.angTrail;
+            var p: HParticle;
             if (updateCore) {
                 p = fx2.allocExternal(customSbAdd2, var52, 0.0, 0.0, (null : { var __alloc: Int; }));
+                var var173: Float;
                 var173 = 16777215 >>> 16;
+                var var91: Float;
                 var91 = var173 + ((mainColor2 >>> 16) - var173) * 1.0;
                 p.r = Std.int((var91 > 0.0 ? var91 + 0.5 : (var91 < 0.0 ? var91 - 0.5 : 0.0))) / 255.0;
+                var var191: Float;
                 var191 = 16777215 >>> 8 & 255;
+                var var198: Float;
                 var198 = var191 + ((mainColor2 >>> 8 & 255) - var191) * 1.0;
                 p.g = Std.int((var198 > 0.0 ? var198 + 0.5 : (var198 < 0.0 ? var198 - 0.5 : 0.0))) / 255.0;
+                var var210: Float;
                 var210 = 16777215 & 255;
+                var var215: Float;
                 var215 = var210 + ((mainColor2 & 255) - var210) * 1.0;
                 p.b = Std.int((var215 > 0.0 ? var215 + 0.5 : (var215 < 0.0 ? var215 - 0.5 : 0.0))) / 255.0;
                 p.dx = 0.0;
@@ -246,6 +222,7 @@ class SmallSoul extends Entity {
                 p.scaleX = p.scaleY = 0.12;
                 p.alphaFlicker = 0.05;
                 p.set_lifeS(0.8);
+                var n: Int;
                 n = (charged2 ? 5 : 2);
                 for (i in 0...n) {
                     even = i % 2 == 0;
@@ -257,6 +234,7 @@ class SmallSoul extends Entity {
                     p.rotation = rnd(0.0, 6.28);
                     p.setScale((even ? 0.0 : 0.11));
                     p.ds = (even ? 0.015 : -0.015);
+                    var var265: Float;
                     if (charged && !even) {
                         var265 = rnd(0.9, 1.0);
                     } else {
@@ -268,13 +246,19 @@ class SmallSoul extends Entity {
                 }
                 if (charged) {
                     p = fx.allocExternal(spriteBatch, assetSmallStar, 0.0, 0.0, (null : { var __alloc: Int; }));
+                    var var281: Float;
                     var281 = 16777215 >>> 16;
+                    var var288: Float;
                     var288 = var281 + ((16777215 >>> 16) - var281) * 1.0;
                     p.r = Std.int((var288 > 0.0 ? var288 + 0.5 : (var288 < 0.0 ? var288 - 0.5 : 0.0))) / 255.0;
+                    var var303: Float;
                     var303 = 16777215 >>> 8 & 255;
+                    var var312: Float;
                     var312 = var303 + ((16777215 >>> 8 & 255) - var303) * 1.0;
                     p.g = Std.int((var312 > 0.0 ? var312 + 0.5 : (var312 < 0.0 ? var312 - 0.5 : 0.0))) / 255.0;
+                    var var325: Float;
                     var325 = 16777215 & 255;
+                    var var332: Float;
                     var332 = var325 + ((16777215 & 255) - var325) * 1.0;
                     p.b = Std.int((var332 > 0.0 ? var332 + 0.5 : (var332 < 0.0 ? var332 - 0.5 : 0.0))) / 255.0;
                     p.setFadeS(rnd(0.8, 0.9), 0.1, 0.5);
@@ -286,13 +270,19 @@ class SmallSoul extends Entity {
             }
             if (eyeVisible) {
                 p = fx.allocExternal(spriteBatch, assetSmallStar, 4.0, 1.0, (null : { var __alloc: Int; }));
+                var var368: Float;
                 var368 = 16777215 >>> 16;
+                var var374: Float;
                 var374 = var368 + ((eyeColor >>> 16) - var368) * 1.0;
                 p.r = Std.int((var374 > 0.0 ? var374 + 0.5 : (var374 < 0.0 ? var374 - 0.5 : 0.0))) / 255.0;
+                var var389: Float;
                 var389 = 16777215 >>> 8 & 255;
+                var var397: Float;
                 var397 = var389 + ((eyeColor >>> 8 & 255) - var389) * 1.0;
                 p.g = Std.int((var397 > 0.0 ? var397 + 0.5 : (var397 < 0.0 ? var397 - 0.5 : 0.0))) / 255.0;
+                var var410: Float;
                 var410 = 16777215 & 255;
+                var var416: Float;
                 var416 = var410 + ((eyeColor & 255) - var410) * 1.0;
                 p.b = Std.int((var416 > 0.0 ? var416 + 0.5 : (var416 < 0.0 ? var416 - 0.5 : 0.0))) / 255.0;
                 p.setFadeS(rnd(0.3, 0.5), 0.1, 0.5);
@@ -305,35 +295,45 @@ class SmallSoul extends Entity {
             var i1: Int = 0;
             while (i1 < 3) {
                 i1++;
+                var ang: Float;
                 ang = rnd(0.0, 6.28);
+                var dist1: Int;
                 dist1 = 2;
+                var var457: Float;
                 if (entity.spr != null) {
                     var457 = entity.spr.x;
                 } else {
                     var457 = (entity.cx + entity.xr) * 24.0;
                 }
+                var var462: Float;
                 var462 = cos(ang);
+                var var465: Float;
                 var465 = var457 + var462 * dist1;
+                var var468: Float;
                 if (entity.spr != null) {
                     var468 = entity.spr.y;
                 } else {
                     var468 = (entity.cy + entity.yr) * 24.0;
                 }
+                var var474: Float;
                 var474 = sin(ang);
                 p = fx.allocBg(assetFlame, var465, var468 + var474 * dist1, (null : { var __alloc: Int; }));
                 p.colorAnimS(colorCore, colorFlame, rnd(0.3, 0.5));
                 p.setFadeS(rnd(0.5, 0.9), 0.2, 0.8);
                 p.dx = 0.0;
                 p.dy = 0.0;
+                var var496: Float;
                 var496 = rnd(1.0, 2.0);
                 p.scaleX = p.scaleY = var496 * scale;
                 p.rotation = rnd(0.0, 6.28);
                 p.dr = rnd(0.02, 0.05, true);
                 p.ds = 0.1;
                 p.dsFrict = 0.8;
+                var grav: Float;
                 grav = -rnd(0.05, 0.1) * (charged ? 2 : 1) * scale;
                 p.gx = cos(angTrail) * grav;
                 p.gy = sin(angTrail) * grav;
+                var var520: Float;
                 var520 = (charged ? 0.8 : 0.9);
                 p.frictY = var520;
                 p.frictX = var520;

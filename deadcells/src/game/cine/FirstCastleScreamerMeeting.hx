@@ -11,12 +11,12 @@ class FirstCastleScreamerMeeting extends GameCinematic {
     public var levelsDone: Array<pr.Level>;
 
     public function new(room: Room) {
-        var var17: Null<Int>;
         this.levelsDone = ([] : Array<pr.Level>);
         super();
         var cpoint: Marker = room.getMarker("SpecialEquipment", null);
         var userStory: tool.StoryManager = pr.Game.ME.user.story;
         var userStory2: tool.StoryManager = pr.Game.ME.user.story;
+        var var17: Null<Int>;
         if (userStory2.counters.exists("hasMetCastleScreamer")) {
             var17 = userStory2.counters.get("hasMetCastleScreamer");
         } else {
@@ -189,8 +189,8 @@ class FirstCastleScreamerMeeting extends GameCinematic {
     }
 
     public function getLevelUndone(): pr.Level {
-        var b: Bool;
         for (le in pr.Game.ME.subLevels) {
+            var b: Bool;
             b = true;
             for (ld in this.levelsDone) {
                 if (ld == le) {

@@ -59,7 +59,6 @@ class TwitchChest extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var67: LevelMap;
         super.initGfx();
         super.enableBar(16776960, false);
         var var4: Null<Int> = 0;
@@ -211,6 +210,7 @@ class TwitchChest extends en.Interactive {
         hSpriteBE.updateTile();
         this.godRays = hSpriteBE;
         this.godRays.x = super.get_headX();
+        var var67: LevelMap;
         if (this._level == null) {
             var67 = null;
         } else {
@@ -389,7 +389,6 @@ class TwitchChest extends en.Interactive {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var var54: Int;
         super.onDamage(a);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -398,6 +397,7 @@ class TwitchChest extends en.Interactive {
         var fx2: Fx = this._level.fx;
         var var41: Float = this.cx + this.xr;
         var var53: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var var54: Int;
         if (gameHero == null) {
             var54 = this.dir;
         } else {
@@ -456,158 +456,8 @@ class TwitchChest extends en.Interactive {
     }
 
     public function hitNearbyMobs(dmg: Float): Void {
-        var e: tool.Team.TeamIterator;
-        var var14: Float;
-        var var81: Float;
-        var cx3: Int;
-        var cx2: Float;
-        var xr2: Float;
-        var var84: Float;
-        var e1Cx: Int;
-        var e1Cx2: Float;
-        var e1Xr: Float;
-        var var88: Float;
-        var cy2: Int;
-        var cy3: Float;
-        var yr2: Float;
-        var var92: Float;
-        var hei2: Float;
-        var var94: Float;
-        var e1Cy: Int;
-        var e1Cy2: Float;
-        var e1Yr: Float;
-        var var98: Float;
-        var e1Hei: Float;
-        var var101: Float;
-        var var22: Bool;
-        var var28: Bool;
-        var var27: LevelMap;
-        var e1Cx3: Int;
-        var e1Cy3: Int;
-        var wid2: Int;
-        var e1Cx4: Int;
-        var var126: Int;
-        var e1Cy4: Int;
-        var var136: Bool;
-        var cx4: Int;
-        var cx5: Float;
-        var xr3: Float;
-        var var145: Int;
-        var cy4: Int;
-        var cy5: Float;
-        var yr3: Float;
-        var var151: Float;
-        var hei3: Float;
-        var var158: Int;
-        var e1Cx5: Int;
-        var e1Cx6: Float;
-        var e1Xr2: Float;
-        var var167: Int;
-        var e1Cy5: Int;
-        var e1Cy6: Float;
-        var e1Yr2: Float;
-        var var173: Float;
-        var e1Hei2: Float;
-        var var180: Int;
-        var var181: Int;
-        var var38: Int;
-        var var39: Int;
-        var var40: Int;
-        var var183: LevelMap;
-        var wid3: Int;
-        var var202: Bool;
-        var wid5: Int;
-        var var31: LevelMap;
-        var var46: Bool;
-        var var269: LevelMap;
-        var var271: Int;
-        var wid6: Int;
-        var var274: Int;
-        var var49: Bool;
-        var var50: SpotFlags;
-        var var279: Int;
-        var var285: LevelMap;
-        var wid7: Int;
-        var var307: Bool;
-        var wid8: Int;
-        var var44: LevelMap;
-        var var53: Bool;
-        var var376: LevelMap;
-        var var378: Int;
-        var wid9: Int;
-        var var381: Int;
-        var var54: Bool;
-        var var386: SpotFlags;
-        var var390: Int;
-        var var395: Bool;
-        var var398: Int;
-        var var399: Int;
-        var var401: Int;
-        var var403: Int;
-        var var404: Bool;
-        var var405: Int;
-        var var406: Int;
-        var var407: Int;
-        var var408: Int;
-        var var410: Int;
-        var var414: Int;
-        var var58: Int;
-        var var59: Int;
-        var var415: Bool;
-        var var61: Int;
-        var var418: LevelMap;
-        var wid4: Int;
-        var var437: Bool;
-        var wid10: Int;
-        var var451: LevelMap;
-        var var67: Bool;
-        var var505: LevelMap;
-        var var507: Int;
-        var wid11: Int;
-        var var510: Int;
-        var var69: Bool;
-        var var515: SpotFlags;
-        var var519: Int;
-        var var525: Int;
-        var var531: Int;
-        var var534: LevelMap;
-        var wid12: Int;
-        var var556: Bool;
-        var wid13: Int;
-        var var570: LevelMap;
-        var var625: Bool;
-        var var627: LevelMap;
-        var var629: Int;
-        var wid14: Int;
-        var var632: Int;
-        var var635: Bool;
-        var var638: SpotFlags;
-        var var642: Int;
-        var var648: Int;
-        var var652: Int;
-        var var653: Int;
-        var var654: Int;
-        var var655: Int;
-        var var70: ((Int, Int) -> Bool);
-        var var659: Int;
-        var var660: Int;
-        var var662: Int;
-        var var664: Int;
-        var var665: Bool;
-        var var666: Int;
-        var var667: Int;
-        var var668: Int;
-        var var669: Int;
-        var var673: Int;
-        var var677: Int;
-        var var678: Int;
-        var var679: Int;
-        var var680: Bool;
-        var var683: Int;
-        var var687: Int;
-        var var693: Int;
-        var var697: Int;
         var gameHero: en.Hero = this._level.game.hero;
+        var e: tool.Team.TeamIterator;
         if (gameHero._team == null) {
             e = null;
         } else {
@@ -616,32 +466,55 @@ class TwitchChest extends en.Interactive {
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
+            var var22: Bool;
             if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
+                var var14: Float;
                 if (e1 == null) {
                     var14 = 99999.0;
                 } else {
+                    var var81: Float;
                     if (e1 == null) {
                         var81 = 99999.0;
                     } else {
+                        var cx3: Int;
                         cx3 = this.cx;
+                        var cx2: Float;
                         cx2 = this.cx;
+                        var xr2: Float;
                         xr2 = this.xr;
+                        var var84: Float;
                         var84 = cx2 + this.xr;
+                        var e1Cx: Int;
                         e1Cx = e1.cx;
+                        var e1Cx2: Float;
                         e1Cx2 = e1.cx;
+                        var e1Xr: Float;
                         e1Xr = e1.xr;
+                        var var88: Float;
                         var88 = var84 - (e1Cx2 + e1.xr);
+                        var cy2: Int;
                         cy2 = this.cy;
+                        var cy3: Float;
                         cy3 = this.cy;
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var92: Float;
                         var92 = cy3 + this.yr;
+                        var hei2: Float;
                         hei2 = this.hei;
+                        var var94: Float;
                         var94 = var92 - 0.020833333333333332 * this.hei;
+                        var e1Cy: Int;
                         e1Cy = e1.cy;
+                        var e1Cy2: Float;
                         e1Cy2 = e1.cy;
+                        var e1Yr: Float;
                         e1Yr = e1.yr;
+                        var var98: Float;
                         var98 = e1Cy2 + e1.yr;
+                        var e1Hei: Float;
                         e1Hei = e1.hei;
+                        var var101: Float;
                         var101 = var94 - (var98 - 0.020833333333333332 * e1.hei);
                         var81 = var88 * var88 + var101 * var101;
                     }
@@ -651,18 +524,24 @@ class TwitchChest extends en.Interactive {
             } else {
                 var22 = false;
             }
+            var var136: Bool;
             if (var22) {
+                var var28: Bool;
                 if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var28 = false;
                 } else {
+                    var var27: LevelMap;
                     if (this._level == null) {
                         var27 = null;
                     } else {
                         var27 = this._level.map;
                     }
+                    var e1Cx3: Int;
                     e1Cx3 = e1.cx;
+                    var e1Cy3: Int;
                     e1Cy3 = e1.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < var27.wid && e1Cy3 >= 0 && e1Cy3 < var27.hei) {
+                        var wid2: Int;
                         wid2 = var27.wid;
                         var28 = var27.collisions[e1Cx3 + e1Cy3 * var27.wid] & 1 != 0;
                     } else {
@@ -670,49 +549,82 @@ class TwitchChest extends en.Interactive {
                     }
                 }
                 if (var28) {
+                    var e1Cx4: Int;
                     e1Cx4 = e1.cx;
+                    var var126: Int;
                     var126 = e1.cx - 1;
+                    var e1Cy4: Int;
                     e1Cy4 = e1.cy;
                     var136 = super.sightCheckCase(var126, e1.cy, false, null) || super.sightCheckCase(e1.cx + 1, e1.cy, false, null);
                 } else {
+                    var cx4: Int;
                     cx4 = this.cx;
+                    var cx5: Float;
                     cx5 = this.cx;
+                    var xr3: Float;
                     xr3 = this.xr;
+                    var var145: Int;
                     var145 = Std.int((cx5 + this.xr) * 24.0 / 24.0);
+                    var cy4: Int;
                     cy4 = this.cy;
+                    var cy5: Float;
                     cy5 = this.cy;
+                    var yr3: Float;
                     yr3 = this.yr;
+                    var var151: Float;
                     var151 = (cy5 + this.yr) * 24.0;
+                    var hei3: Float;
                     hei3 = this.hei;
+                    var var158: Int;
                     var158 = Std.int((var151 - this.hei * 0.5) / 24.0);
+                    var e1Cx5: Int;
                     e1Cx5 = e1.cx;
+                    var e1Cx6: Float;
                     e1Cx6 = e1.cx;
+                    var e1Xr2: Float;
                     e1Xr2 = e1.xr;
+                    var var167: Int;
                     var167 = Std.int((e1Cx6 + e1.xr) * 24.0 / 24.0);
+                    var e1Cy5: Int;
                     e1Cy5 = e1.cy;
+                    var e1Cy6: Float;
                     e1Cy6 = e1.cy;
+                    var e1Yr2: Float;
                     e1Yr2 = e1.yr;
+                    var var173: Float;
                     var173 = (e1Cy6 + e1.yr) * 24.0;
+                    var e1Hei2: Float;
                     e1Hei2 = e1.hei;
+                    var var180: Int;
                     var180 = Std.int((var173 - e1.hei * 0.5) / 24.0);
                     if (null != null) {
+                        var var181: Int;
                         var181 = var145;
+                        var var38: Int;
                         var38 = var158;
+                        var var39: Int;
                         var39 = var167;
+                        var var40: Int;
                         var40 = var180;
+                        var var183: LevelMap;
                         if (this._level == null) {
                             var183 = null;
                         } else {
                             var183 = this._level.map;
                         }
+                        var var31: LevelMap;
+                        var var46: Bool;
                         if (var145 >= 0 && var145 < var183.wid && var158 >= 0 && var158 < var183.hei) {
+                            var var202: Bool;
                             if (var145 >= 0 && var145 < var183.wid && var158 >= 0 && var158 < var183.hei) {
+                                var wid3: Int;
                                 wid3 = var183.wid;
                                 var202 = var183.collisions[var145 + var158 * var183.wid] & 1 != 0;
                             } else {
                                 var202 = true;
                             }
                             if (var202) {
+                                var wid5: Int;
                                 wid5 = var183.wid;
                                 if (var183.collisions[var145 + var158 * var183.wid] & 4 == 0) {
                                     if (false) {
@@ -767,20 +679,27 @@ class TwitchChest extends en.Interactive {
                                 var46 = false;
                             }
                         }
+                        var var49: Bool;
                         if (!var46) {
+                            var var269: LevelMap;
                             if (this._level == null) {
                                 var269 = null;
                             } else {
                                 var269 = this._level.map;
                             }
+                            var var271: Int;
                             var271 = cast(null, Int);
+                            var wid6: Int;
                             wid6 = var269.wid;
+                            var var274: Int;
                             var274 = var145 + var158 * var269.wid;
                             if (var274 >= var269.fastSpots.length) {
                                 var49 = false;
                             } else {
+                                var var50: SpotFlags;
                                 var50 = var269.fastSpots[var274];
                                 if (var50 != null) {
+                                    var var279: Int;
                                     if (var271 > 31) {
                                         var279 = var50.high;
                                     } else {
@@ -794,20 +713,27 @@ class TwitchChest extends en.Interactive {
                         } else {
                             var49 = true;
                         }
+                        var var395: Bool;
                         if (var49) {
+                            var var285: LevelMap;
                             if (this._level == null) {
                                 var285 = null;
                             } else {
                                 var285 = this._level.map;
                             }
+                            var var44: LevelMap;
+                            var var53: Bool;
                             if (var167 >= 0 && var167 < var285.wid && var180 >= 0 && var180 < var285.hei) {
+                                var var307: Bool;
                                 if (var167 >= 0 && var167 < var285.wid && var180 >= 0 && var180 < var285.hei) {
+                                    var wid7: Int;
                                     wid7 = var285.wid;
                                     var307 = var285.collisions[var167 + var180 * var285.wid] & 1 != 0;
                                 } else {
                                     var307 = true;
                                 }
                                 if (var307) {
+                                    var wid8: Int;
                                     wid8 = var285.wid;
                                     if (var285.collisions[var167 + var180 * var285.wid] & 4 == 0) {
                                         if (false) {
@@ -862,20 +788,27 @@ class TwitchChest extends en.Interactive {
                                     var53 = false;
                                 }
                             }
+                            var var54: Bool;
                             if (!var53) {
+                                var var376: LevelMap;
                                 if (this._level == null) {
                                     var376 = null;
                                 } else {
                                     var376 = this._level.map;
                                 }
+                                var var378: Int;
                                 var378 = cast(null, Int);
+                                var wid9: Int;
                                 wid9 = var376.wid;
+                                var var381: Int;
                                 var381 = var167 + var180 * var376.wid;
                                 if (var381 >= var376.fastSpots.length) {
                                     var54 = false;
                                 } else {
+                                    var var386: SpotFlags;
                                     var386 = var376.fastSpots[var381];
                                     if (var386 != null) {
+                                        var var390: Int;
                                         if (var378 > 31) {
                                             var390 = var386.high;
                                         } else {
@@ -896,10 +829,15 @@ class TwitchChest extends en.Interactive {
                         if (var395) {
                             var136 = false;
                         } else {
+                            var var398: Int;
                             var398 = var180 - var158;
+                            var var399: Int;
                             var399 = var167 - var145;
+                            var var401: Int;
                             var401 = (var398 < 0 ? -var398 : var398);
+                            var var403: Int;
                             var403 = (var399 < 0 ? -var399 : var399);
+                            var var404: Bool;
                             var404 = var401 > var403;
                             if (var401 > var403) {
                                 var181 = var158;
@@ -908,36 +846,52 @@ class TwitchChest extends en.Interactive {
                                 var40 = var167;
                             }
                             if (var39 < var181) {
+                                var var405: Int;
                                 var405 = var181;
                                 var181 = var39;
                                 var39 = var405;
+                                var var406: Int;
                                 var406 = var38;
                                 var38 = var40;
                                 var40 = var406;
                             }
+                            var var407: Int;
                             var407 = var39 - var181;
+                            var var408: Int;
                             var408 = var40 - var38;
+                            var var410: Int;
                             var410 = Math.floor((var40 - var38 < 0 ? -var408 : var408));
+                            var var414: Int;
                             var414 = Math.floor(var407 / 2.0);
+                            var var58: Int;
                             var58 = var38;
+                            var var59: Int;
                             var59 = (var38 < var40 ? 1 : -1);
+                            var var415: Bool;
                             var415 = true;
                             if (var404) {
+                                var var61: Int;
                                 var61 = var39 + 1;
                                 for (var416 in var181...var61) {
+                                    var var418: LevelMap;
                                     if (this._level == null) {
                                         var418 = null;
                                     } else {
                                         var418 = this._level.map;
                                     }
+                                    var var451: LevelMap;
+                                    var var67: Bool;
                                     if (var58 >= 0 && var58 < var418.wid && var416 >= 0 && var416 < var418.hei) {
+                                        var var437: Bool;
                                         if (var58 >= 0 && var58 < var418.wid && var416 >= 0 && var416 < var418.hei) {
+                                            var wid4: Int;
                                             wid4 = var418.wid;
                                             var437 = var418.collisions[var58 + var416 * var418.wid] & 1 != 0;
                                         } else {
                                             var437 = true;
                                         }
                                         if (var437) {
+                                            var wid10: Int;
                                             wid10 = var418.wid;
                                             if (var418.collisions[var58 + var416 * var418.wid] & 4 == 0) {
                                                 if (false) {
@@ -992,20 +946,27 @@ class TwitchChest extends en.Interactive {
                                             var67 = false;
                                         }
                                     }
+                                    var var69: Bool;
                                     if (!var67) {
+                                        var var505: LevelMap;
                                         if (this._level == null) {
                                             var505 = null;
                                         } else {
                                             var505 = this._level.map;
                                         }
+                                        var var507: Int;
                                         var507 = cast(null, Int);
+                                        var wid11: Int;
                                         wid11 = var505.wid;
+                                        var var510: Int;
                                         var510 = var58 + var416 * var505.wid;
                                         if (var510 >= var505.fastSpots.length) {
                                             var69 = false;
                                         } else {
+                                            var var515: SpotFlags;
                                             var515 = var505.fastSpots[var510];
                                             if (var515 != null) {
+                                                var var519: Int;
                                                 if (var507 > 31) {
                                                     var519 = var515.high;
                                                 } else {
@@ -1023,6 +984,7 @@ class TwitchChest extends en.Interactive {
                                         var415 = false;
                                         break;
                                     }
+                                    var var525: Int;
                                     var525 = var414 - var410;
                                     var414 = var525;
                                     if (var525 < 0) {
@@ -1031,21 +993,28 @@ class TwitchChest extends en.Interactive {
                                     }
                                 }
                             } else {
+                                var var531: Int;
                                 var531 = var39 + 1;
                                 for (var532 in var181...var531) {
+                                    var var534: LevelMap;
                                     if (this._level == null) {
                                         var534 = null;
                                     } else {
                                         var534 = this._level.map;
                                     }
+                                    var var570: LevelMap;
+                                    var var625: Bool;
                                     if (var532 >= 0 && var532 < var534.wid && var58 >= 0 && var58 < var534.hei) {
+                                        var var556: Bool;
                                         if (var532 >= 0 && var532 < var534.wid && var58 >= 0 && var58 < var534.hei) {
+                                            var wid12: Int;
                                             wid12 = var534.wid;
                                             var556 = var534.collisions[var532 + var58 * var534.wid] & 1 != 0;
                                         } else {
                                             var556 = true;
                                         }
                                         if (var556) {
+                                            var wid13: Int;
                                             wid13 = var534.wid;
                                             if (var534.collisions[var532 + var58 * var534.wid] & 4 == 0) {
                                                 if (false) {
@@ -1100,20 +1069,27 @@ class TwitchChest extends en.Interactive {
                                             var625 = false;
                                         }
                                     }
+                                    var var635: Bool;
                                     if (!var625) {
+                                        var var627: LevelMap;
                                         if (this._level == null) {
                                             var627 = null;
                                         } else {
                                             var627 = this._level.map;
                                         }
+                                        var var629: Int;
                                         var629 = cast(null, Int);
+                                        var wid14: Int;
                                         wid14 = var627.wid;
+                                        var var632: Int;
                                         var632 = var532 + var58 * var627.wid;
                                         if (var632 >= var627.fastSpots.length) {
                                             var635 = false;
                                         } else {
+                                            var var638: SpotFlags;
                                             var638 = var627.fastSpots[var632];
                                             if (var638 != null) {
+                                                var var642: Int;
                                                 if (var629 > 31) {
                                                     var642 = var638.high;
                                                 } else {
@@ -1131,6 +1107,7 @@ class TwitchChest extends en.Interactive {
                                         var415 = false;
                                         break;
                                     }
+                                    var var648: Int;
                                     var648 = var414 - var410;
                                     var414 = var648;
                                     if (var648 < 0) {
@@ -1142,20 +1119,30 @@ class TwitchChest extends en.Interactive {
                             var136 = var415;
                         }
                     } else {
+                        var var652: Int;
                         var652 = var145;
+                        var var653: Int;
                         var653 = var158;
+                        var var654: Int;
                         var654 = var167;
+                        var var655: Int;
                         var655 = var180;
+                        var var70: ((Int, Int) -> Bool);
                         if (false) {
                             var70 = this.isPositionEmptyWithoutOneWay;
                         } else {
                             var70 = this.isPositionEmpty;
                         }
                         if (var70(var145, var158) && var70(var167, var180)) {
+                            var var659: Int;
                             var659 = var180 - var158;
+                            var var660: Int;
                             var660 = var167 - var145;
+                            var var662: Int;
                             var662 = (var659 < 0 ? -var659 : var659);
+                            var var664: Int;
                             var664 = (var660 < 0 ? -var660 : var660);
+                            var var665: Bool;
                             var665 = var662 > var664;
                             if (var662 > var664) {
                                 var652 = var158;
@@ -1164,27 +1151,38 @@ class TwitchChest extends en.Interactive {
                                 var655 = var167;
                             }
                             if (var654 < var652) {
+                                var var666: Int;
                                 var666 = var652;
                                 var652 = var654;
                                 var654 = var666;
+                                var var667: Int;
                                 var667 = var653;
                                 var653 = var655;
                                 var655 = var667;
                             }
+                            var var668: Int;
                             var668 = var654 - var652;
+                            var var669: Int;
                             var669 = var655 - var653;
+                            var var673: Int;
                             var673 = Math.floor((var655 - var653 < 0 ? -var669 : var669));
+                            var var677: Int;
                             var677 = Math.floor(var668 / 2.0);
+                            var var678: Int;
                             var678 = var653;
+                            var var679: Int;
                             var679 = (var653 < var655 ? 1 : -1);
+                            var var680: Bool;
                             var680 = true;
                             if (var665) {
+                                var var683: Int;
                                 var683 = var654 + 1;
                                 for (var684 in var652...var683) {
                                     if (!var70(var678, var684)) {
                                         var680 = false;
                                         break;
                                     }
+                                    var var687: Int;
                                     var687 = var677 - var673;
                                     var677 = var687;
                                     if (var687 < 0) {
@@ -1193,12 +1191,14 @@ class TwitchChest extends en.Interactive {
                                     }
                                 }
                             } else {
+                                var var693: Int;
                                 var693 = var654 + 1;
                                 for (var694 in var652...var693) {
                                     if (!var70(var694, var678)) {
                                         var680 = false;
                                         break;
                                     }
+                                    var var697: Int;
                                     var697 = var677 - var673;
                                     var677 = var697;
                                     if (var697 < 0) {
@@ -1318,28 +1318,26 @@ class TwitchChest extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var12: Float;
-        var var39: Float;
-        var var46: Float;
-        var var59: Float;
-        var var66: Float;
-        var godRays2: HSpriteBE;
-        var godRaysA: Float;
         super.postUpdate();
         var d: Float = 99999.0;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            var var12: Float;
             if (e == null) {
                 var12 = 99999.0;
             } else {
+                var var39: Float;
                 if (e == null) {
                     var39 = 99999.0;
                 } else {
+                    var var46: Float;
                     var46 = this.cx + this.xr - (e.cx + e.xr);
+                    var var59: Float;
                     var59 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     var39 = var46 * var46 + var59 * var59;
                 }
                 var12 = Math.sqrt(var39);
             }
+            var var66: Float;
             if (d < var12 - 1.0) {
                 var66 = d;
             } else {
@@ -1378,8 +1376,10 @@ class TwitchChest extends en.Interactive {
             this.godRays.a = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.03);
         } else {
             if (this.isOpen && this.godRays.a > 0.0) {
+                var godRays2: HSpriteBE;
                 godRays2 = this.godRays;
                 godRays2.a *= 0.99;
+                var godRaysA: Float;
                 godRaysA = this.godRays.a;
                 if (godRaysA <= 0.02) {
                     this.godRays.a = 0.0;
@@ -1401,13 +1401,6 @@ class TwitchChest extends en.Interactive {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var out6: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var var3: Int = (this.isOpen ? 1 : 0);
         var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -1431,23 +1424,30 @@ class TwitchChest extends en.Interactive {
         } else {
             var var30: Int = items2.length + 1;
             if (var30 >= 0 && var30 < 128) {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = var30;
             } else {
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
                     (@:privateAccess out5.__expand(0));
                 }
+                var b5: hl.Bytes;
                 b5 = (@:privateAccess out5.b);
+                var pos5: Int;
                 pos5 = (@:privateAccess out5.pos);
                 @:privateAccess out5.pos = pos5 + 1;
                 b5[pos5] = 128;
+                var out6: haxe.io.BytesBuffer;
                 out6 = __ctx.out;
                 if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
                     (@:privateAccess out6.__expand(0));
@@ -1478,8 +1478,6 @@ class TwitchChest extends en.Interactive {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var9: Array<tool.InventItem>;
-        var e0: tool.InventItem;
         super.unserialize(__ctx);
         this.isOpen = __ctx.input.get(__ctx.inPos++) != 0;
         var var26: Int = __ctx.input.get(__ctx.inPos++);
@@ -1487,12 +1485,14 @@ class TwitchChest extends en.Interactive {
             var26 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var9: Array<tool.InventItem>;
         if (var26 == 0) {
             var9 = null;
         } else {
             var9 = ([] : Array<tool.InventItem>);
             var var37: Int = var26 - 1;
             for (var12 in 0...var37) {
+                var e0: tool.InventItem;
                 e0 = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
                 var9[var12] = e0;
             }

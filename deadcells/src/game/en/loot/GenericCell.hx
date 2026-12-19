@@ -26,7 +26,6 @@ class GenericCell extends en.Loot {
     public var colorOverride: Null<Int>;
 
     public function new(lvl: pr.Level, x: Int, y: Int, hasLight: Bool = true, scale: Float = 1.0, colorOverride: Null<Int>) {
-        var var23: LevelMap;
         this.scale = 1.0;
         this.stuckToHead = false;
         super(lvl, x, y);
@@ -55,6 +54,7 @@ class GenericCell extends en.Loot {
         super.lockFor(0.7);
         this.disableStats = false;
         this.value = 1;
+        var var23: LevelMap;
         if (this._level == null) {
             var23 = null;
         } else {
@@ -75,14 +75,6 @@ class GenericCell extends en.Loot {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.GenericCell);
 
     public override function initGfx(): Void {
-        var var75: Float;
-        var var25: Float;
-        var var114: Int;
-        var var115: Int;
-        var var116: Int;
-        var var131: Float;
-        var var132: Float;
-        var var133: Float;
         super.initGfx();
         super.set_easeSpritePos(true);
         super.initSprite(Assets.gameElements, "empty", 0.5, cast 1, Const.DP_ROOM_FRONT, null, null, null);
@@ -91,6 +83,7 @@ class GenericCell extends en.Loot {
         var var70: Float = (cellOutColor >> 16 & 255) / 255.0;
         var var72: Float = (cellOutColor >> 8 & 255) / 255.0;
         var var74: Float = (cellOutColor & 255) / 255.0;
+        var var75: Float;
         if (var72 >= var70 && var74 >= var70) {
             var75 = var70;
         } else {
@@ -100,6 +93,7 @@ class GenericCell extends en.Loot {
                 var75 = var74;
             }
         }
+        var var25: Float;
         if (var70 >= var72 && var70 >= var74) {
             var25 = var70;
         } else {
@@ -135,6 +129,9 @@ class GenericCell extends en.Loot {
                 var27 -= 1.0;
             }
         }
+        var var114: Int;
+        var var115: Int;
+        var var116: Int;
         if (var28 == 0.0) {
             var var37: Int = Math.round(0.08 * 255.0);
             var114 = var37;
@@ -146,6 +143,9 @@ class GenericCell extends en.Loot {
             var var121: Float = 0.08 * (1.0 - var28);
             var var123: Float = 0.08 * (1.0 - var28 * (var118 - var119));
             var var129: Float = 0.08 * (1.0 - var28 * (1.0 - (var118 - var119)));
+            var var131: Float;
+            var var132: Float;
+            var var133: Float;
             if (var119 != 0 && var119 != 6) {
                 switch (var119) {
                     case 1:
@@ -203,13 +203,13 @@ class GenericCell extends en.Loot {
     }
 
     public override function pickUp(h: en.Hero): Void {
-        var var48: Null<Int>;
         super.pickUp(h);
         h.addCells(this.value, this.disableStats);
         (cast this.magnetedTo : en.Hero).setHeadMode(tool.HeadMode.Electric(this.cell.coreColor, this.cell.outColor), 0.5, null);
         var fx2: Fx = this._level.fx;
         var cellOutColor: Int = this.cell.outColor;
         var length2: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 58390) : Array<Dynamic>).length;
+        var var48: Null<Int>;
         if (length2 >= 4) {
             var48 = 7;
         } else {
@@ -232,7 +232,6 @@ class GenericCell extends en.Loot {
     }
 
     public override function updateMagnet(pow_: Float): Void {
-        var cell2: UpgradeCell;
         var headX: Float = (cast this.magnetedTo : en.Hero).get_headX();
         var magnetedTo2: en.Hero = (cast this.magnetedTo : en.Hero);
         var tx: Float = headX + (magnetedTo2.dx + magnetedTo2.bdx) * 24.0 * 2.0;
@@ -250,6 +249,7 @@ class GenericCell extends en.Loot {
             var var88: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             if (Math.sqrt((var80 - tx) * (var80 - tx) + (var88 - ty) * (var88 - ty)) <= 4.0) {
                 this.cell.setBlendMode(h2d.BlendMode.Add);
+                var cell2: UpgradeCell;
                 cell2 = this.cell;
                 cell2.alpha *= 0.5;
                 this.stuckToHead = true;
@@ -299,13 +299,6 @@ class GenericCell extends en.Loot {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out11: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out12: haxe.io.BytesBuffer;
-        var b10: hl.Bytes;
-        var pos10: Int;
-        var out13: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var var3: Int = (this.stuckToHead ? 1 : 0);
         var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -393,23 +386,30 @@ class GenericCell extends en.Loot {
             b8[pos8] = 1;
             var colorOverride2: Int = cast(this.colorOverride, Int);
             if (colorOverride2 >= 0 && colorOverride2 < 128) {
+                var out11: haxe.io.BytesBuffer;
                 out11 = __ctx.out;
                 if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                     (@:privateAccess out11.__expand(0));
                 }
+                var b9: hl.Bytes;
                 b9 = (@:privateAccess out11.b);
+                var pos9: Int;
                 pos9 = (@:privateAccess out11.pos);
                 @:privateAccess out11.pos = pos9 + 1;
                 b9[pos9] = colorOverride2;
             } else {
+                var out12: haxe.io.BytesBuffer;
                 out12 = __ctx.out;
                 if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
                     (@:privateAccess out12.__expand(0));
                 }
+                var b10: hl.Bytes;
                 b10 = (@:privateAccess out12.b);
+                var pos10: Int;
                 pos10 = (@:privateAccess out12.pos);
                 @:privateAccess out12.pos = pos10 + 1;
                 b10[pos10] = 128;
+                var out13: haxe.io.BytesBuffer;
                 out13 = __ctx.out;
                 if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
                     (@:privateAccess out13.__expand(0));

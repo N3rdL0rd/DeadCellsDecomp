@@ -8,11 +8,11 @@ class HeroMainSkillsManager extends tool.HeroManager {
     public var blackBoards: Array<tool.mainSkills.blackboards.MainSkillBlackBoard>;
 
     public function new(h: en.Hero, game: pr.Game) {
-        var skill: tool.Cooldown.HeroMainSkill;
         super(h);
         this.skills = ([] : Array<tool.Cooldown.HeroMainSkill>);
         this.blackBoards = ([] : Array<tool.mainSkills.blackboards.MainSkillBlackBoard>);
         for (skillData in this.hero.get_infos().skills) {
+            var skill: tool.Cooldown.HeroMainSkill;
             skill = tool.Cooldown.HeroMainSkill.create(h, game, skillData);
             this.skills.push(skill);
         }
@@ -227,9 +227,9 @@ class HeroMainSkillsManager extends tool.HeroManager {
     }
 
     public function startDoubleJumpTutorial(): Void {
-        var jmpSkill: tool.mainSkills.AirJump;
         for (skill in this.skills) {
             if (Std.is(skill, tool.mainSkills.AirJump)) {
+                var jmpSkill: tool.mainSkills.AirJump;
                 jmpSkill = (cast skill : tool.mainSkills.AirJump);
                 jmpSkill.startDoubleJumpTutorial();
                 return;
@@ -238,11 +238,11 @@ class HeroMainSkillsManager extends tool.HeroManager {
     }
 
     public function updateHealingTimers(): Void {
-        var healSkill: tool.mainSkills.Heal;
         for (skill in this.skills) {
             if (!Std.is(skill, tool.mainSkills.Heal)) {
                 continue;
             }
+            var healSkill: tool.mainSkills.Heal;
             healSkill = (cast skill : tool.mainSkills.Heal);
             healSkill.updateHealingTimers();
         }
@@ -253,20 +253,6 @@ class HeroMainSkillsManager extends tool.HeroManager {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var skills2: Array<tool.Cooldown.HeroMainSkill> = cast this.skills;
         if (skills2 == null) {
@@ -281,23 +267,30 @@ class HeroMainSkillsManager extends tool.HeroManager {
         } else {
             var var21: Int = skills2.length + 1;
             if (var21 >= 0 && var21 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var21;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -322,23 +315,30 @@ class HeroMainSkillsManager extends tool.HeroManager {
         } else {
             var var66: Int = blackBoards2.length + 1;
             if (var66 >= 0 && var66 < 128) {
+                var out7: haxe.io.BytesBuffer;
                 out7 = __ctx.out;
                 if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                     (@:privateAccess out7.__expand(0));
                 }
+                var b6: hl.Bytes;
                 b6 = (@:privateAccess out7.b);
+                var pos6: Int;
                 pos6 = (@:privateAccess out7.pos);
                 @:privateAccess out7.pos = pos6 + 1;
                 b6[pos6] = var66;
             } else {
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                     (@:privateAccess out8.__expand(0));
                 }
+                var b7: hl.Bytes;
                 b7 = (@:privateAccess out8.b);
+                var pos7: Int;
                 pos7 = (@:privateAccess out8.pos);
                 @:privateAccess out8.pos = pos7 + 1;
                 b7[pos7] = 128;
+                var out9: haxe.io.BytesBuffer;
                 out9 = __ctx.out;
                 if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                     (@:privateAccess out9.__expand(0));
@@ -363,22 +363,20 @@ class HeroMainSkillsManager extends tool.HeroManager {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: Array<tool.Cooldown.HeroMainSkill>;
-        var e0: tool.Cooldown.HeroMainSkill;
-        var var49: Array<tool.mainSkills.blackboards.MainSkillBlackBoard>;
-        var e01: tool.mainSkills.blackboards.MainSkillBlackBoard;
         super.unserialize(__ctx);
                 var var22: Int = __ctx.input.get(__ctx.inPos++);
         if (var22 == 128) {
             var22 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var8: Array<tool.Cooldown.HeroMainSkill>;
         if (var22 == 0) {
             var8 = null;
         } else {
             var8 = ([] : Array<tool.Cooldown.HeroMainSkill>);
             var var33: Int = var22 - 1;
             for (var11 in 0...var33) {
+                var e0: tool.Cooldown.HeroMainSkill;
                 e0 = (cast __ctx.getRef(tool.Cooldown.HeroMainSkill, tool.Cooldown.HeroMainSkill.__clid) : tool.Cooldown.HeroMainSkill);
                 var8[var11] = e0;
             }
@@ -389,12 +387,14 @@ class HeroMainSkillsManager extends tool.HeroManager {
             var39 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var49: Array<tool.mainSkills.blackboards.MainSkillBlackBoard>;
         if (var39 == 0) {
             var49 = null;
         } else {
             var49 = ([] : Array<tool.mainSkills.blackboards.MainSkillBlackBoard>);
             var var55: Int = var39 - 1;
             for (var56 in 0...var55) {
+                var e01: tool.mainSkills.blackboards.MainSkillBlackBoard;
                 e01 = (cast __ctx.getRef(tool.mainSkills.blackboards.MainSkillBlackBoard, tool.mainSkills.blackboards.MainSkillBlackBoard.__clid) : tool.mainSkills.blackboards.MainSkillBlackBoard);
                 var49[var56] = e01;
             }

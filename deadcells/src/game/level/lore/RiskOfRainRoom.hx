@@ -36,14 +36,14 @@ class RiskOfRainRoom extends LoreManager {
     }
 
     public override function attachSprite(sInf: { var blendMode: Int; var cx: Float; var cy: Float; var depth: Int; @:optional var flags: Null<Int>; @:optional var frame: Null<Int>; @:optional var layerConf: String; @:optional var light: String; var offsetX: Float; var offsetY: Float; @:optional var spriteId: String; }): Bool {
-        var lights2: Array<PointLight>;
-        var lights3: Array<PointLight>;
         if (super.attachSprite(sInf)) {
             if (sInf.light == "RiskOfRainGolem") {
+                var lights2: Array<PointLight>;
                 lights2 = cast this.lights;
                 this.golemLight = lights2[lights2.length - 1];
             } else {
                 if (sInf.light == "RiskOfRainDrone") {
+                    var lights3: Array<PointLight>;
                     lights3 = cast this.lights;
                     this.droneLight = lights3[lights3.length - 1];
                 }
@@ -69,10 +69,6 @@ class RiskOfRainRoom extends LoreManager {
     }
 
     public override function onDropLoot(e: en.inter.Examinable, by: Entity, examinableId: String): Void {
-        var chestSpritePivot: SpritePivot;
-        var var19: LibGroup;
-        var var54: LibGroup;
-        var var24: FrameData;
         super.onDropLoot(e, by, examinableId);
         var chestSprite: HSprite = super.getSprite("RoR_chest");
         if (null != null) {
@@ -87,6 +83,7 @@ class RiskOfRainRoom extends LoreManager {
                 chestSprite.lib.addChild(chestSprite);
             }
             if (chestSprite.pivot.isUndefined) {
+                var chestSpritePivot: SpritePivot;
                 chestSpritePivot = chestSprite.pivot;
                 chestSpritePivot.centerFactorX = chestSprite.lib.defaultCenterX;
                 chestSpritePivot.centerFactorY = chestSprite.lib.defaultCenterY;
@@ -100,6 +97,7 @@ class RiskOfRainRoom extends LoreManager {
         if (!chestSprite.destroyed && chestSprite.lib != null && chestSprite.groupName != null) {
             var chestSpriteLib2: SpriteLib = chestSprite.lib;
             var chestSpriteGroupName: String = chestSprite.groupName;
+            var var19: LibGroup;
             if (chestSpriteGroupName == null) {
                 var19 = chestSpriteLib2.currentGroup;
             } else {
@@ -108,11 +106,13 @@ class RiskOfRainRoom extends LoreManager {
             chestSprite.group = var19;
             var chestSpriteLib: SpriteLib = chestSprite.lib;
             var chestSpriteGroupName2: String = chestSprite.groupName;
+            var var54: LibGroup;
             if (chestSpriteGroupName2 == null) {
                 var54 = chestSpriteLib.currentGroup;
             } else {
                 var54 = chestSpriteLib.groups.get(chestSpriteGroupName2);
             }
+            var var24: FrameData;
             if (var54 == null) {
                 var24 = null;
             } else {
@@ -138,8 +138,6 @@ class RiskOfRainRoom extends LoreManager {
     }
 
     public override function onCustomEvent(id: String, e: en.inter.Examinable): Void {
-        var stayAliveText2: Text;
-        var stayAliveText3: Text;
         super.onCustomEvent(id, e);
         var h: en.Hero = pr.Game.ME.hero;
         switch (id) {
@@ -154,6 +152,7 @@ class RiskOfRainRoom extends LoreManager {
                     this.stayAliveText.set_textColor(16777215);
                     this.stayAliveText.set_textAlign(h2d.Align.Center);
                     this.stayAliveText.set_text(GetText.inlineL113(Lang.t, "U32_ROR_STAY_ALIVE", null));
+                    var stayAliveText2: Text;
                     stayAliveText2 = this.stayAliveText;
                     stayAliveText2.posChanged = true;
                     stayAliveText2.x = (e.cx + e.xr) * 24.0 - 7.199999999999999;
@@ -161,6 +160,7 @@ class RiskOfRainRoom extends LoreManager {
                     stayAliveText2.y = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - 146.39999999999998;
                     h._level.scroller.addChildAt(this.stayAliveText, Const.DP_FOREGROUND_FX);
                 } else {
+                    var stayAliveText3: Text;
                     stayAliveText3 = this.stayAliveText;
                     if (stayAliveText3 != null && stayAliveText3.parent != null) {
                         stayAliveText3.parent.removeChild(stayAliveText3);

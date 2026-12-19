@@ -594,19 +594,19 @@ class EndCollectorPostSmash extends GameCinematic {
     }
 
     public override function onResize(): Void {
-        var var19: Int;
-        var var24: Int;
         super.onResize();
         if (this.endMask != null) {
             this.endMask.clear();
             this.endMask.beginFill(0, 1.0);
             var endMask2: h2d.Graphics = this.endMask;
+            var var19: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var19 = Process.CUSTOM_STAGE_WIDTH;
             } else {
                 var19 = hxd.Window.getInstance().get_width();
             }
             var var13: Float = var19;
+            var var24: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var24 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -618,11 +618,6 @@ class EndCollectorPostSmash extends GameCinematic {
     }
 
     public override function update(): Void {
-        var var17: Bool;
-        var var70: Float;
-        var var20: CdInst;
-        var var89: CdInst;
-        var var101: Bool;
         super.update();
         var blackBg2: HSprite = this.blackBg;
         blackBg2.posChanged = true;
@@ -637,13 +632,17 @@ class EndCollectorPostSmash extends GameCinematic {
         blackBg4.x = curLevelViewport2.realX - curLevelViewport2.wid * 0.5;
         blackBg4.posChanged = true;
         blackBg4.y = curLevelViewport.realY - curLevelViewport.hei * 0.5;
+        var var101: Bool;
         if (this.dissolutionLevel > 0) {
             var cd2: Cooldown = this.cd;
             var var64: Float = 0.15 * this.cd.baseFps;
+            var var17: Bool;
             if (cd2.fastCheck.exists(834666496)) {
                 var17 = true;
             } else {
+                var var70: Float;
                 var70 = Math.ffloor(var64 * 1000.0) / 1000.0;
+                var var20: CdInst;
                 var20 = cd2._getCdObject(834666496);
                 if (var20 != null && var70 < var20.frames && false) {
                 } else {
@@ -666,6 +665,7 @@ class EndCollectorPostSmash extends GameCinematic {
                         if (var70 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
+                            var var89: CdInst;
                             var89 = cd2._getCdObject(834666496);
                             if (var89 == null) {
                                 throw 'cannot bind onComplete(${834666496}): cooldown ${834666496} isn\'t running';

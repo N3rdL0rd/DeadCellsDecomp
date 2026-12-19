@@ -122,22 +122,6 @@ class Boomerang extends Entity {
     }
 
     public function updateSkin(): Void {
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var61: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var63: LibGroup;
-        var var66: FrameData;
-        var pivot3: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName4: String;
-        var var146: LibGroup;
-        var lib5: SpriteLib;
-        var groupName5: String;
-        var var151: LibGroup;
-        var var154: FrameData;
         if (this.isPowerful) {
             var spr2: HSprite = this.spr;
             var var5: String = (Main.ME != null && Main.ME.options.noBlood == false && this.cd.fastCheck.exists(1000341504) ? "boomerangBloodPower" : "boomerangPower");
@@ -158,6 +142,7 @@ class Boomerang extends Entity {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = spr2.pivot;
                     pivot2.centerFactorX = spr2.lib.defaultCenterX;
                     pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -169,21 +154,28 @@ class Boomerang extends Entity {
                 spr2.groupName = var5;
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                var lib3: SpriteLib;
                 lib3 = spr2.lib;
+                var groupName2: String;
                 groupName2 = spr2.groupName;
+                var var61: LibGroup;
                 if (groupName2 == null) {
                     var61 = lib3.currentGroup;
                 } else {
                     var61 = lib3.groups.get(groupName2);
                 }
                 spr2.group = var61;
+                var lib2: SpriteLib;
                 lib2 = spr2.lib;
+                var groupName3: String;
                 groupName3 = spr2.groupName;
+                var var63: LibGroup;
                 if (groupName3 == null) {
                     var63 = lib2.currentGroup;
                 } else {
                     var63 = lib2.groups.get(groupName3);
                 }
+                var var66: FrameData;
                 if (var63 == null) {
                     var66 = null;
                 } else {
@@ -226,6 +218,7 @@ class Boomerang extends Entity {
                     spr3.lib.addChild(spr3);
                 }
                 if (spr3.pivot.isUndefined) {
+                    var pivot3: SpritePivot;
                     pivot3 = spr3.pivot;
                     pivot3.centerFactorX = spr3.lib.defaultCenterX;
                     pivot3.centerFactorY = spr3.lib.defaultCenterY;
@@ -237,21 +230,28 @@ class Boomerang extends Entity {
                 spr3.groupName = var114;
             }
             if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null) {
+                var lib4: SpriteLib;
                 lib4 = spr3.lib;
+                var groupName4: String;
                 groupName4 = spr3.groupName;
+                var var146: LibGroup;
                 if (groupName4 == null) {
                     var146 = lib4.currentGroup;
                 } else {
                     var146 = lib4.groups.get(groupName4);
                 }
                 spr3.group = var146;
+                var lib5: SpriteLib;
                 lib5 = spr3.lib;
+                var groupName5: String;
                 groupName5 = spr3.groupName;
+                var var151: LibGroup;
                 if (groupName5 == null) {
                     var151 = lib5.currentGroup;
                 } else {
                     var151 = lib5.groups.get(groupName5);
                 }
+                var var154: FrameData;
                 if (var151 == null) {
                     var154 = null;
                 } else {
@@ -296,8 +296,6 @@ class Boomerang extends Entity {
     }
 
     public override function onTouch(e: Entity): Void {
-        var var17: Bool;
-        var var92: Int;
         super.onTouch(e);
         if (this.cd.fastCheck.exists(956301312 | (e.__uid & 2097151)) || !e._targetable || !super.isOpponent(e)) {
             return;
@@ -305,6 +303,7 @@ class Boomerang extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var37: Int = -1681915904 | (e.__uid & 2097151);
         var var38: Float = cast(this.inf.props.tick, Float) * this.cd.baseFps;
+        var var17: Bool;
         if (cd2.fastCheck.exists(var37)) {
             var17 = true;
         } else {
@@ -317,6 +316,7 @@ class Boomerang extends Entity {
             this.updateSkin();
             var parent2: Entity = this.parent;
             var var91: Float = this.backHits / cast(this.inf.props.count, Int);
+            var var92: Int;
             if (parent2 == null) {
                 var92 = this.dir;
             } else {
@@ -492,17 +492,6 @@ class Boomerang extends Entity {
 
     public override function fixedUpdate(): Void {
         var var53: Bool;
-        var var8: Float;
-        var var116: Float;
-        var var29: LevelMap;
-        var var37: Bool;
-        var var33: LevelMap;
-        var var283: Bool;
-        var var353: Float;
-        var var355: Float;
-        var var365: Float;
-        var var380: Float;
-        var var386: Bool;
         if (this.parent != null) {
             var parent3: Entity = this.parent;
             var53 = !(parent3.life > 0 && !parent3.destroyed);
@@ -515,6 +504,7 @@ class Boomerang extends Entity {
         }
         if (this.comingBack) {
             var parent4: Entity = this.parent;
+            var var8: Float;
             if (parent4 == null) {
                 var8 = 0.0;
             } else {
@@ -548,6 +538,7 @@ class Boomerang extends Entity {
             }
             var ang3: Float = this.ang;
             var parent2: Entity = this.parent;
+            var var116: Float;
             if (parent2 == null) {
                 var116 = 0.0;
             } else {
@@ -586,6 +577,7 @@ class Boomerang extends Entity {
                 this.comeBack(false);
             }
         }
+        var var29: LevelMap;
         if (this._level == null) {
             var29 = null;
         } else {
@@ -593,6 +585,7 @@ class Boomerang extends Entity {
         }
         var var204: Int = this.cx + this.dir;
         var cy2: Int = this.cy;
+        var var37: Bool;
         if (var204 < 0 || var204 >= var29.wid || cy2 < 0 || cy2 >= var29.hei || var29.collisions[var204 + cy2 * var29.wid] & 1 != 0) {
             var dx2: Float = this.dx;
             var37 = (dx2 > 0.0 ? 1 : (dx2 < 0.0 ? -1 : 0)) == this.dir;
@@ -602,6 +595,7 @@ class Boomerang extends Entity {
         if ((var37 && (this.dir == -1 && this.xr <= 0.6 || this.dir == 1 && this.xr >= 0.4)) && !this.cd._hasSetF(-1677721600, 99999.0 * this.cd.baseFps, false)) {
             this.comeBack(true);
         }
+        var var33: LevelMap;
         if (this._level == null) {
             var33 = null;
         } else {
@@ -609,6 +603,7 @@ class Boomerang extends Entity {
         }
         var cx2: Int = this.cx;
         var cy3: Int = this.cy;
+        var var283: Bool;
         if (cx2 < 0 || cx2 >= var33.wid || cy3 < 0 || cy3 >= var33.hei || var33.collisions[cx2 + cy3 * var33.wid] & 1 != 0) {
             var dx3: Float = this.dx;
             var283 = (dx3 > 0.0 ? 1 : (dx3 < 0.0 ? -1 : 0)) == this.dir;
@@ -624,15 +619,20 @@ class Boomerang extends Entity {
         if (!this.destroyed) {
             this.onFixedUpdate();
         }
+        var var386: Bool;
         if (this.comingBack) {
             var parent5: Entity = this.parent;
+            var var353: Float;
             if (parent5 == null) {
                 var353 = 99999.0;
             } else {
+                var var355: Float;
                 if (parent5 == null) {
                     var355 = 99999.0;
                 } else {
+                    var var365: Float;
                     var365 = this.cx + this.xr - (parent5.cx + parent5.xr);
+                    var var380: Float;
                     var380 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent5.cy + parent5.yr - 0.020833333333333332 * parent5.hei);
                     var355 = var365 * var365 + var380 * var380;
                 }

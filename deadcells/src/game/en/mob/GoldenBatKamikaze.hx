@@ -56,7 +56,6 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
     }
 
     public override function dropLoot(): Void {
-        var droppedAmount: Int;
         super.dropLoot();
         if (this.cd.fastCheck.exists(668991488)) {
             var doDrop: ((Int, Float) -> Void) = function(amount: Int, speed: Float) {
@@ -73,6 +72,7 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
             var var14: Int = dropNumber - 1;
             while (i < var14) {
                 i++;
+                var droppedAmount: Int;
                 droppedAmount = Math.floor(cast(goldAmount, Int) / dropNumber);
                 totalDropped += droppedAmount;
                 doDrop(droppedAmount, cast(speed, Float));

@@ -76,9 +76,9 @@ class Scoring extends level.LevelStruct {
     }
 
     public override function buildSecondaryRooms(): Void {
-        var p: RoomNode;
         super.buildSecondaryRooms();
         for (e in this.exits) {
+            var p: RoomNode;
             p = super.getId(e).parent;
             if (p.rType != "Combat") {
                 super.createNode("Combat", null, null, null).addBefore(super.getId(e), null);
@@ -87,8 +87,6 @@ class Scoring extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
-        var var15: ((Dynamic, Dynamic) -> Int);
-        var e1: RoomNode;
         var var1: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var10 in this.all) {
             if (!var10.isZRoot) {
@@ -96,6 +94,7 @@ class Scoring extends level.LevelStruct {
             }
         }
         var sorted: Array<RoomNode> = var1;
+        var var15: ((Dynamic, Dynamic) -> Int);
         if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
             var15 = null;
         } else {
@@ -109,6 +108,7 @@ class Scoring extends level.LevelStruct {
         }
         var e: { function hasNext(): Bool; function next(): RoomNode; } = this.nodes.iterator();
         while (e.hasNext()) {
+            var e1: RoomNode;
             e1 = e.next();
             if (e1.uid != "endScoreBoss" && e1.rType != "Teleport" && e1.calcTypeDistance("Teleport", true) > 1 && e1.children.length == 0) {
                 super.createTeleportAfter(e1, null);
@@ -117,11 +117,6 @@ class Scoring extends level.LevelStruct {
     }
 
     public override function finalize(): Void {
-        var item2: RoomNode;
-        var var22: Bool;
-        var item3: RoomNode;
-        var var71: Bool;
-        var pn: RoomNode;
         super.finalize();
         var rng2: Rand = this.rng;
         var var32: Float = (rng2.seed * 16807.0) % 2147483647.0;
@@ -133,7 +128,9 @@ class Scoring extends level.LevelStruct {
             var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.all : Array<Dynamic>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var14 in 0...dhElementsCount) {
+                var var22: Bool;
                 if (!dh.all[var14].out) {
+                    var item2: RoomNode;
                     item2 = dh.all[var14].item;
                     var22 = item2.parent == null || item2.children.length == 0;
                 } else {
@@ -145,7 +142,9 @@ class Scoring extends level.LevelStruct {
             }
             var dhElementsCount2: Int = dh.elementsCount;
             for (var54 in 0...dhElementsCount2) {
+                var var71: Bool;
                 if (!dh.all[var54].out) {
+                    var item3: RoomNode;
                     item3 = dh.all[var54].item;
                     var71 = item3.hasParentType("Boss") || item3.hasParentType("BasicKeyDoor");
                 } else {
@@ -162,6 +161,7 @@ class Scoring extends level.LevelStruct {
                 }
             }
             var remainingRandom: Dynamic = dh.getRemainingRandom(this.rng.random);
+            var pn: RoomNode;
             pn = remainingRandom;
             if (pn != null) {
                 super.createNode("ScoringTreasure", null, null, null).addBefore(pn, null);

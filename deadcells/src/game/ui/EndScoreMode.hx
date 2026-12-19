@@ -36,8 +36,6 @@ class EndScoreMode extends Process {
     public var saveScoreSuccess: Null<Bool>;
 
     public function new() {
-        var userUserStats: UserStats;
-        var daysLeft: Null<Int>;
         super(Main.ME);
         SpriteLib.TMOD = 1.0;
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MENU);
@@ -82,12 +80,14 @@ class EndScoreMode extends Process {
                 Achievements.setAchievement(EAchievement.FEAT_COMPLETE_1_DAILYRUN);
                 if ((pr.Game.ME.user.userStats.lastDailyRunWon == null || pr.Game.ME.user.userStats.lastDailyRunWon < Main.ME.dailyParam.date) && pr.Game.ME.user.howManyDaysBeforeDailyRun() != null) {
                     pr.Game.ME.user.userStats.lastDailyRunWon = Main.ME.dailyParam.date;
+                    var userUserStats: UserStats;
                     userUserStats = pr.Game.ME.user.userStats;
                     userUserStats.dailyRunWon++;
                 }
                 Main.ME.writeSave();
                 this.scoreState = this.scoreState | 1;
                 this.subTitleText.set_text(GetText.inlineL113(Lang.t, "Félicitations, vous avez terminé la partie quotidienne !", null));
+                var daysLeft: Null<Int>;
                 daysLeft = pr.Game.ME.user.howManyDaysBeforeDailyRun();
                 if (daysLeft != null) {
                     this.subTitleText2.set_visible(true);
@@ -309,15 +309,15 @@ class EndScoreMode extends Process {
     }
 
     public function addStep(desc: String, v: String, textBig: Bool = false): { var flow: h2d.Flow; var v: Text; } {
-        var var9: Null<Int>;
-        var var24: Null<Int>;
         var flowStep: h2d.Flow = new h2d.Flow(this.fb);
+        var var9: Null<Int>;
         if (textBig) {
             var9 = 16777215;
         } else {
             var9 = Text.COLORS.get("ST");
         }
         var t1: Text = Assets.makeText(desc, var9, textBig, flowStep);
+        var var24: Null<Int>;
         if (textBig) {
             var24 = 16777215;
         } else {
@@ -373,19 +373,6 @@ class EndScoreMode extends Process {
     }
 
     public function showRank(sr: { var newRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var oldRank: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var saved: Bool; var valid: Bool; }): Void {
-        var rankText1: Text;
-        var tw2: Tweenie;
-        var var21: (Void -> Dynamic);
-        var var22: (Void -> Float);
-        var var23: ((Dynamic) -> Void);
-        var var24: ((Float) -> Void);
-        var _tween: Tween;
-        var rankText11: Text;
-        var tw3: Tweenie;
-        var var83: (Void -> Dynamic);
-        var var84: (Void -> Float);
-        var var85: ((Dynamic) -> Void);
-        var var86: ((Float) -> Void);
         if (sr.saved && sr.valid && sr.newRank != null) {
             var t1: String = null;
             var t2: String = null;
@@ -406,29 +393,42 @@ class EndScoreMode extends Process {
                     }
                 }
             }
+            var _tween: Tween;
             if (t1 != null) {
+                var rankText1: Text;
                 rankText1 = Assets.makeText(t1, null, false, this.fb);
+                var tw2: Tweenie;
                 tw2 = this.tw;
+                var var21: (Void -> Dynamic);
                 var21 = () -> rankText1.alpha;
+                var var22: (Void -> Float);
                 if (var21 == null) {
                     var22 = null;
                 } else {
                     var22 = () -> cast(var21(), Float);
                 }
+                var var23: ((Dynamic) -> Void);
                 var23 = (_setV) -> rankText1.alpha = cast(_setV, Float);
+                var var24: ((Float) -> Void);
                 var24 = var23;
                 _tween = Tweenie.inlineL357(tw2, var22, var24, cast 0, 1.0, 200.0);
             }
             if (t2 != null) {
+                var rankText11: Text;
                 rankText11 = Assets.makeText(t2, null, true, this.fb);
+                var tw3: Tweenie;
                 tw3 = this.tw;
+                var var83: (Void -> Dynamic);
                 var83 = () -> rankText11.alpha;
+                var var84: (Void -> Float);
                 if (var83 == null) {
                     var84 = null;
                 } else {
                     var84 = () -> cast(var83(), Float);
                 }
+                var var85: ((Dynamic) -> Void);
                 var85 = (_setV) -> rankText11.alpha = cast(_setV, Float);
+                var var86: ((Float) -> Void);
                 var86 = var85;
                 _tween = Tweenie.inlineL357(tw3, var84, var86, cast 0, 1.0, 200.0);
             }
@@ -436,12 +436,8 @@ class EndScoreMode extends Process {
     }
 
     public override function onResize(): Void {
-        var var33: Int;
-        var var60: Float;
-        var pixelScale: Float;
-        var var88: Text;
-        var var113: Int;
         super.onResize();
+        var var33: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var33 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -466,9 +462,11 @@ class EndScoreMode extends Process {
         sendText2.maxWidthWanted = this.wid;
         sendText2.onResize();
         for (sl in this.spaceLine) {
+            var var60: Float;
             var60 = this.wid - Std.int(this.get_pixelScale() * 6.0);
             sl.posChanged = true;
             sl.scaleX = var60;
+            var pixelScale: Float;
             pixelScale = this.get_pixelScale();
             sl.posChanged = true;
             sl.scaleY = pixelScale;
@@ -479,6 +477,7 @@ class EndScoreMode extends Process {
         }
         var var83: Int = Std.int(this.get_pixelScale() * 5.0);
         this.fb.getProperties(this.titleText).paddingBottom = var83;
+        var var88: Text;
         if (this.subTitleText2.visible) {
             var88 = this.subTitleText2;
         } else {
@@ -491,6 +490,7 @@ class EndScoreMode extends Process {
         this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
+        var var113: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var113 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -513,41 +513,28 @@ class EndScoreMode extends Process {
     }
 
     public override function update(): Void {
-        var controller2: tool.Controller.ControllerAccess;
-        var parent2: tool.Controller;
-        var var95: Int;
-        var var103: Bool;
-        var var107: Int;
-        var var25: Bool;
-        var var119: Int;
-        var var27: Bool;
-        var var129: Bool;
-        var cd2: Cooldown;
-        var controller3: tool.Controller.ControllerAccess;
-        var parent3: tool.Controller;
-        var var222: Int;
-        var var232: Bool;
-        var var236: Int;
-        var var245: Bool;
-        var var249: Int;
-        var var45: Bool;
-        var var259: Bool;
-        var cd3: Cooldown;
         super.update();
         if (pr.Game.ME != null && !pr.Game.ME.destroyed) {
             this.cm.update(this.tmod);
             if (!this.controller.manualLock && !this.controller.parent.isLocked && (this.controller.parent.exclusiveId == null || this.controller.parent.exclusiveId == this.controller.id) && !(Sys.time() < this.controller.parent.suspendTimer) && !this.cd.fastCheck.exists(645922816)) {
+                var controller2: tool.Controller.ControllerAccess;
                 controller2 = this.controller;
+                var var129: Bool;
                 if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
+                    var parent2: tool.Controller;
                     parent2 = controller2.parent;
                     if (!parent2.padIsPressed(parent2.get_bindings().padA[16]) && !parent2.padIsPressed(parent2.get_bindings().padB[16]) && !parent2.padIsPressed(parent2.get_bindings().padC[16])) {
+                        var var95: Int;
                         var95 = parent2.get_bindings().primary[16];
+                        var var103: Bool;
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var95 >= 0) {
                             var103 = hxd.Key.isPressed(var95);
                         } else {
                             var103 = false;
                         }
+                        var var25: Bool;
                         if (!var103) {
+                            var var107: Int;
                             var107 = parent2.get_bindings().secondary[16];
                             if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var107 >= 0) {
                                 var25 = hxd.Key.isPressed(var107);
@@ -558,7 +545,9 @@ class EndScoreMode extends Process {
                             var25 = true;
                         }
                         if (!var25) {
+                            var var119: Int;
                             var119 = parent2.get_bindings().third[16];
+                            var var27: Bool;
                             if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var119 >= 0) {
                                 var27 = hxd.Key.isPressed(var119);
                             } else {
@@ -580,22 +569,30 @@ class EndScoreMode extends Process {
                         this.destroyed = true;
                         Main.ME.transition(null, __anon_36877, true, null, null);
                     } else {
+                        var cd2: Cooldown;
                         cd2 = this.cd;
                         cd2._setCd(645922816, 0.5 * this.cd.baseFps, null);
                         this.cm.skip();
                     }
                 } else {
+                    var controller3: tool.Controller.ControllerAccess;
                     controller3 = this.controller;
+                    var var259: Bool;
                     if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
+                        var parent3: tool.Controller;
                         parent3 = controller3.parent;
                         if (!parent3.padIsPressed(parent3.get_bindings().padA[14]) && !parent3.padIsPressed(parent3.get_bindings().padB[14]) && !parent3.padIsPressed(parent3.get_bindings().padC[14])) {
+                            var var222: Int;
                             var222 = parent3.get_bindings().primary[14];
+                            var var232: Bool;
                             if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var222 >= 0) {
                                 var232 = hxd.Key.isPressed(var222);
                             } else {
                                 var232 = false;
                             }
+                            var var245: Bool;
                             if (!var232) {
+                                var var236: Int;
                                 var236 = parent3.get_bindings().secondary[14];
                                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var236 >= 0) {
                                     var245 = hxd.Key.isPressed(var236);
@@ -606,7 +603,9 @@ class EndScoreMode extends Process {
                                 var245 = true;
                             }
                             if (!var245) {
+                                var var249: Int;
                                 var249 = parent3.get_bindings().third[14];
+                                var var45: Bool;
                                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var249 >= 0) {
                                     var45 = hxd.Key.isPressed(var249);
                                 } else {
@@ -635,6 +634,7 @@ class EndScoreMode extends Process {
                                 }
                             }
                         } else {
+                            var cd3: Cooldown;
                             cd3 = this.cd;
                             cd3._setCd(645922816, 0.5 * this.cd.baseFps, null);
                             this.cm.skip();

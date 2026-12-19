@@ -36,102 +36,11 @@ class KillQueenCinem extends KeyframesCinematic {
     }
 
     public override function postUpdate(): Void {
-        var var10: Bool;
-        var var137: CdInst;
-        var wrap: ((Float, Float, Float) -> Float);
-        var sqrt: ((Float) -> Float);
-        var sin: ((Float) -> Float);
-        var signMod: ((Float, Float) -> Float);
-        var sign: ((Float) -> Int);
-        var round: ((Float) -> Int);
-        var rnd: ((Float, Float, ?Null<Bool>) -> Float);
-        var randRange: ((Float, Float, (Void -> Float)) -> Float);
-        var rand: ((Null<Int>, (Void -> Float)) -> Int);
-        var rad: ((Float) -> Float);
-        var mod: ((Float, Float) -> Float);
-        var min: ((Float, Float) -> Float);
-        var max: ((Float, Float) -> Float);
-        var lerpColor: ((Int, Int, Float) -> Int);
-        var lerp: ((Float, Float, Float) -> Float);
-        var isNaN: ((Float) -> Bool);
-        var isEven: ((Int) -> Bool);
-        var irnd: ((Int, Int, ?Null<Bool>) -> Int);
-        var int: ((Int) -> Int);
-        var imin: ((Int, Int) -> Int);
-        var floor: ((Float) -> Int);
-        var distGx: ((Float, Float, Float, Float) -> Float);
-        var distBetween: ((Float, Float, Float, Float) -> Float);
-        var dist: ((Float, Float) -> Float);
-        var deg: ((Float) -> Float);
-        var cos: ((Float) -> Float);
-        var var152: Int;
-        var var155: Float;
-        var var159: Int;
-        var var161: Int;
-        var var165: Int;
-        var var172: Float;
-        var var177: Int;
-        var var181: Float;
-        var var184: Int;
-        var var187: Int;
-        var var191: Int;
-        var var198: Float;
-        var var203: Int;
-        var var207: Float;
-        var var210: Int;
-        var var213: Int;
-        var var217: Int;
-        var var222: Float;
-        var var227: Int;
-        var var231: Float;
-        var var234: Int;
-        var var237: Int;
-        var var241: Int;
-        var frame: Float;
-        var clamp: ((Float, Float, Float) -> Float);
-        var ceil: ((Float) -> Int);
-        var brightnessInt: ((Int, Float) -> Int);
-        var atan2: ((Float, Float) -> Float);
-        var abs: ((Float) -> Float);
-        var PIHALF: Float;
-        var PI2: Float;
-        var PI: Float;
-        var GRID: Int;
-        var centerX: Float;
-        var centerY: Float;
-        var wid: Float;
-        var hei: Float;
-        var frequency1: Float;
-        var amount: Int;
-        var i: Int;
-        var var89: pr.Game;
-        var curLevel2: pr.Level;
-        var makeFxTile2: tool.FxTileCache.FxTile;
-        var var256: Float;
-        var var261: Float;
-        var p: HParticle;
-        var var269: Float;
-        var var274: Float;
-        var var108: Float;
-        var var288: Float;
-        var var296: Float;
-        var var308: Float;
-        var var313: Float;
-        var var314: Float;
-        var var350: Float;
-        var pFps: Int;
-        var pFps2: Float;
-        var var353: Float;
-        var var355: Float;
-        var fxPool2: ParticlePool;
-        var busyList_DontKillEarly2: HParticleList;
-        var p2: HParticle;
-        var busyList_Killable2: HParticleList;
-        var p3: HParticle;
         super.postUpdate();
         var frequency: Float = 0.1;
         var cd2: Cooldown = this.cd;
         var var4: Float = frequency * this.cd.baseFps;
+        var var10: Bool;
         if (cd2.fastCheck.exists(868220928)) {
             var10 = true;
         } else {
@@ -158,6 +67,7 @@ class KillQueenCinem extends KeyframesCinematic {
                     if (var122 <= 0.0) {
                         (null : () -> Dynamic)();
                     } else {
+                        var var137: CdInst;
                         var137 = cd2._getCdObject(868220928);
                         if (var137 == null) {
                             throw 'cannot bind onComplete(${868220928}): cooldown ${868220928} isn\'t running';
@@ -170,6 +80,64 @@ class KillQueenCinem extends KeyframesCinematic {
         }
         if (!var10) {
             var cur2: Int = this.cur;
+            var wrap: ((Float, Float, Float) -> Float);
+            var sqrt: ((Float) -> Float);
+            var sin: ((Float) -> Float);
+            var signMod: ((Float, Float) -> Float);
+            var sign: ((Float) -> Int);
+            var round: ((Float) -> Int);
+            var rnd: ((Float, Float, ?Null<Bool>) -> Float);
+            var randRange: ((Float, Float, (Void -> Float)) -> Float);
+            var rand: ((Null<Int>, (Void -> Float)) -> Int);
+            var rad: ((Float) -> Float);
+            var mod: ((Float, Float) -> Float);
+            var min: ((Float, Float) -> Float);
+            var max: ((Float, Float) -> Float);
+            var lerpColor: ((Int, Int, Float) -> Int);
+            var lerp: ((Float, Float, Float) -> Float);
+            var isNaN: ((Float) -> Bool);
+            var isEven: ((Int) -> Bool);
+            var irnd: ((Int, Int, ?Null<Bool>) -> Int);
+            var int: ((Int) -> Int);
+            var imin: ((Int, Int) -> Int);
+            var floor: ((Float) -> Int);
+            var distGx: ((Float, Float, Float, Float) -> Float);
+            var distBetween: ((Float, Float, Float, Float) -> Float);
+            var dist: ((Float, Float) -> Float);
+            var deg: ((Float) -> Float);
+            var cos: ((Float) -> Float);
+            var var152: Int;
+            var var155: Float;
+            var var161: Int;
+            var var172: Float;
+            var var177: Int;
+            var var181: Float;
+            var var187: Int;
+            var var198: Float;
+            var var203: Int;
+            var var207: Float;
+            var var213: Int;
+            var var222: Float;
+            var var227: Int;
+            var var231: Float;
+            var var237: Int;
+            var frame: Float;
+            var clamp: ((Float, Float, Float) -> Float);
+            var ceil: ((Float) -> Int);
+            var brightnessInt: ((Int, Float) -> Int);
+            var atan2: ((Float, Float) -> Float);
+            var abs: ((Float) -> Float);
+            var PIHALF: Float;
+            var PI2: Float;
+            var PI: Float;
+            var GRID: Int;
+            var centerX: Float;
+            var centerY: Float;
+            var wid: Float;
+            var hei: Float;
+            var frequency1: Float;
+            var amount: Int;
+            var p: HParticle;
             switch (cur2) {
                 case 0, 1, 3, 4, 5, 6:
                 case 2:
@@ -206,10 +174,12 @@ class KillQueenCinem extends KeyframesCinematic {
                     }
                     var155 = var152 / this.fxSbAdd.scaleX;
                     if (var155 > 0.0) {
+                        var var159: Int;
                         var159 = Std.int(var155 + 0.5);
                         var161 = (var159 < var155 ? var159 + 1 : var159);
                     } else {
                         if (var155 < 0.0) {
+                            var var165: Int;
                             var165 = Std.int(var155 - 0.5);
                             var161 = (var165 < var155 ? var165 + 1 : var165);
                         } else {
@@ -224,10 +194,12 @@ class KillQueenCinem extends KeyframesCinematic {
                     }
                     var181 = var177 / this.fxSbAdd.scaleY;
                     if (var181 > 0.0) {
+                        var var184: Int;
                         var184 = Std.int(var181 + 0.5);
                         var187 = (var184 < var181 ? var184 + 1 : var184);
                     } else {
                         if (var181 < 0.0) {
+                            var var191: Int;
                             var191 = Std.int(var181 - 0.5);
                             var187 = (var191 < var181 ? var191 + 1 : var191);
                         } else {
@@ -242,10 +214,12 @@ class KillQueenCinem extends KeyframesCinematic {
                     }
                     var207 = var203 / this.fxSbAdd.scaleX;
                     if (var207 > 0.0) {
+                        var var210: Int;
                         var210 = Std.int(var207 + 0.5);
                         var213 = (var210 < var207 ? var210 + 1 : var210);
                     } else {
                         if (var207 < 0.0) {
+                            var var217: Int;
                             var217 = Std.int(var207 - 0.5);
                             var213 = (var217 < var207 ? var217 + 1 : var217);
                         } else {
@@ -260,10 +234,12 @@ class KillQueenCinem extends KeyframesCinematic {
                     }
                     var231 = var227 / this.fxSbAdd.scaleY;
                     if (var231 > 0.0) {
+                        var var234: Int;
                         var234 = Std.int(var231 + 0.5);
                         var237 = (var234 < var231 ? var234 + 1 : var234);
                     } else {
                         if (var231 < 0.0) {
+                            var var241: Int;
                             var241 = Std.int(var231 - 0.5);
                             var237 = (var241 < var231 ? var241 + 1 : var241);
                         } else {
@@ -287,24 +263,38 @@ class KillQueenCinem extends KeyframesCinematic {
                     frequency1 = frequency;
                     amount = ceil(frequency * 100.0);
                     if (this.fxPool != null && frame >= 35.0 && frame < 101.0) {
+                        var i: Int;
                         i = 0;
                         while (i < amount) {
                             i++;
+                            var var89: pr.Game;
                             var89 = pr.Game.ME;
+                            var curLevel2: pr.Level;
                             curLevel2 = var89.curLevel;
+                            var makeFxTile2: tool.FxTileCache.FxTile;
                             makeFxTile2 = var89.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxDotLarge", 0.0, 0.0, null, null), null);
+                            var var256: Float;
                             var256 = rnd(0.0, wid, true) / 2.0;
+                            var var261: Float;
                             var261 = rnd(0.0, hei, true) / 2.0;
                             p = this.fxPool.alloc(this.fxSbAdd, makeFxTile2, centerX - var256, centerY - var261, false, null, null);
+                            var var269: Float;
                             var269 = 16777215 >>> 16;
+                            var var274: Float;
                             var274 = ((4443621 >>> 16) - var269) * 1.0;
+                            var var108: Float;
                             var108 = var269 + var274;
                             p.r = Std.int((var269 + var274 > 0.0 ? var108 + 0.5 : (var108 < 0.0 ? var108 - 0.5 : 0.0))) / 255.0;
+                            var var288: Float;
                             var288 = 16777215 >>> 8 & 255;
+                            var var296: Float;
                             var296 = var288 + ((4443621 >>> 8 & 255) - var288) * 1.0;
                             p.g = Std.int((var296 > 0.0 ? var296 + 0.5 : (var296 < 0.0 ? var296 - 0.5 : 0.0))) / 255.0;
+                            var var308: Float;
                             var308 = 16777215 & 255;
+                            var var313: Float;
                             var313 = ((4443621 & 255) - var308) * 1.0;
+                            var var314: Float;
                             var314 = var308 + var313;
                             p.b = Std.int((var308 + var313 > 0.0 ? var314 + 0.5 : (var314 < 0.0 ? var314 - 0.5 : 0.0))) / 255.0;
                             p.scaleMul = rnd(0.98, 0.99);
@@ -314,10 +304,15 @@ class KillQueenCinem extends KeyframesCinematic {
                             p.gx = rnd(0.0, 0.02);
                             p.frictX = 0.97;
                             p.frictY = 0.999;
+                            var var350: Float;
                             var350 = rnd(0.0, frequency1);
+                            var pFps: Int;
                             pFps = p.fps;
+                            var pFps2: Float;
                             pFps2 = p.fps;
+                            var var353: Float;
                             var353 = var350 * pFps2;
+                            var var355: Float;
                             var355 = (var350 * pFps2 < 0.0 ? 0.0 : var353);
                             p.visible = !p.killed && var355 <= 0.0;
                             p.delayF = var355;
@@ -326,9 +321,12 @@ class KillQueenCinem extends KeyframesCinematic {
                     }
                     if (this.kfs[this.cur].curFrame > 100.0) {
                         if (this.kfs[this.cur].curFrame < 105.0) {
+                            var fxPool2: ParticlePool;
                             fxPool2 = this.fxPool;
+                            var busyList_DontKillEarly2: HParticleList;
                             busyList_DontKillEarly2 = fxPool2.busyList_DontKillEarly;
                             while (!busyList_DontKillEarly2.isEmpty()) {
+                                var p2: HParticle;
                                 p2 = busyList_DontKillEarly2.first().p;
                                 if (p2.onKill != null) {
                                     p2.onKill();
@@ -337,8 +335,10 @@ class KillQueenCinem extends KeyframesCinematic {
                                 p2.visible = false;
                                 fxPool2.free(p2);
                             }
+                            var busyList_Killable2: HParticleList;
                             busyList_Killable2 = fxPool2.busyList_Killable;
                             while (!busyList_Killable2.isEmpty()) {
+                                var p3: HParticle;
                                 p3 = busyList_Killable2.first().p;
                                 if (p3.onKill != null) {
                                     p3.onKill();
@@ -354,12 +354,11 @@ class KillQueenCinem extends KeyframesCinematic {
     }
 
     public override function next(): Void {
-        var p2: HParticle;
-        var p3: HParticle;
         if (this.cur != 0) {
             var fxPool2: ParticlePool = this.fxPool;
             var busyList_DontKillEarly2: HParticleList = fxPool2.busyList_DontKillEarly;
             while (!busyList_DontKillEarly2.isEmpty()) {
+                var p2: HParticle;
                 p2 = busyList_DontKillEarly2.first().p;
                 if (p2.onKill != null) {
                     p2.onKill();
@@ -370,6 +369,7 @@ class KillQueenCinem extends KeyframesCinematic {
             }
             var busyList_Killable2: HParticleList = fxPool2.busyList_Killable;
             while (!busyList_Killable2.isEmpty()) {
+                var p3: HParticle;
                 p3 = busyList_Killable2.first().p;
                 if (p3.onKill != null) {
                     p3.onKill();
@@ -383,8 +383,6 @@ class KillQueenCinem extends KeyframesCinematic {
     }
 
     public override function onResize(): Void {
-        var var19: Int;
-        var var24: Int;
         super.onResize();
         if (this.endMask != null) {
             this.endMask.clear();
@@ -392,12 +390,14 @@ class KillQueenCinem extends KeyframesCinematic {
             var endMask2: h2d.Graphics = this.endMask;
             var zero0: Float = 0.0;
             var zero1: Float = 0.0;
+            var var19: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var19 = Process.CUSTOM_STAGE_WIDTH;
             } else {
                 var19 = hxd.Window.getInstance().get_width();
             }
             var var13: Float = var19;
+            var var24: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var24 = Process.CUSTOM_STAGE_HEIGHT;
             } else {

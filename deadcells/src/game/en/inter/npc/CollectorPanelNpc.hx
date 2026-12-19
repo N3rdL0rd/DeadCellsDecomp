@@ -20,15 +20,12 @@ class CollectorPanelNpc extends en.inter.Npc {
     }
 
     public function setDoor(wantOpen: Bool): Void {
-        var var12: Room;
-        var var13: LevelMap;
-        var var14: Room;
-        var var35: LevelMap;
-        var var40: Int;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 64804) : Array<en.inter.door.TriggeredDoor>)) {
+            var var12: Room;
             if (e._level == null) {
                 var12 = null;
             } else {
+                var var13: LevelMap;
                 if (e._level == null) {
                     var13 = null;
                 } else {
@@ -36,9 +33,11 @@ class CollectorPanelNpc extends en.inter.Npc {
                 }
                 var12 = var13.getRoomAt(e.cx, e.cy);
             }
+            var var14: Room;
             if (this._level == null) {
                 var14 = null;
             } else {
+                var var35: LevelMap;
                 if (this._level == null) {
                     var35 = null;
                 } else {
@@ -48,6 +47,7 @@ class CollectorPanelNpc extends en.inter.Npc {
             }
             if (var12 == var14 && !e.broken) {
                 if (wantOpen && e._closed) {
+                    var var40: Int;
                     if (e == null) {
                         var40 = this.dir;
                     } else {
@@ -84,19 +84,19 @@ class CollectorPanelNpc extends en.inter.Npc {
     }
 
     public override function fixedUpdate(): Void {
-        var var5: Float;
-        var var27: Float;
-        var var33: Float;
-        var var46: Float;
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
+        var var5: Float;
         if (gameHero == null) {
             var5 = 99999.0;
         } else {
+            var var27: Float;
             if (gameHero == null) {
                 var27 = 99999.0;
             } else {
+                var var33: Float;
                 var33 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var var46: Float;
                 var46 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
                 var27 = var33 * var33 + var46 * var46;
             }

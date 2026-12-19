@@ -6,9 +6,6 @@ class SynergyUIHandler {
     public static var excludedItems: Array<tool.InventItem> = [];
 
     public static function countSynergy(synergy: String, trigger: Bool): Int {
-        var var52: Int;
-        var var53: Int;
-        var var22: Bool;
         var c: Int = 0;
         if (ui.SynergyUIHandler.includedItems == null) {
             ui.SynergyUIHandler.includedItems = ([] : Array<tool.InventItem>);
@@ -21,8 +18,11 @@ class SynergyUIHandler {
         }
         var inventoryItems: Array<tool.InventItem> = cast pr.Game.ME.hero.inventory.items;
         for (i in inventoryItems) {
+            var var22: Bool;
             if (i.canHaveSynergy()) {
+                var var52: Int;
                 var52 = -1;
+                var var53: Int;
                 var53 = -1;
                 for (var13 in ui.SynergyUIHandler.excludedItems) {
                     var53++;

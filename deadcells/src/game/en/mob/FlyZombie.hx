@@ -386,8 +386,8 @@ class FlyZombie extends en.Mob {
     }
 
     public override function getMoveSpeedMul(): Float {
-        var var2: Null<Float>;
         var moveSpeedMul: Float = super.getMoveSpeedMul();
+        var var2: Null<Float>;
         if (this.cd.fastCheck.exists(1700790272)) {
             var2 = this.rushSkillInfo.props.speed;
         } else {
@@ -397,8 +397,6 @@ class FlyZombie extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var cd2: tool.Cooldown;
-        var oldSkill2: OldSkill;
         super.fixedUpdate();
         var count: Int = this.children.length;
         var oldSkill: OldSkill = super.getOldSkill("birdCage");
@@ -412,10 +410,12 @@ class FlyZombie extends en.Mob {
         if (this.cd.fastCheck.exists(1700790272)) {
             tool.OnionSkin.fromEntity(this, null, null);
             if (!this.move.hasTarget() || super.hasSkillCharging()) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._unsetK(1700790272);
                 this.spr.get_anim().setStateAnimSpeed("walk", 1.0);
                 this.move.stop();
+                var oldSkill2: OldSkill;
                 oldSkill2 = super.getOldSkill("cc");
                 if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "cc";
@@ -447,8 +447,6 @@ class FlyZombie extends en.Mob {
     }
 
     public function reorganizeFlies(): Void {
-        var fly: en.mob.S_ZombieFly;
-        var flyCd: tool.Cooldown;
         if (this.children.length == 0) {
             return;
         }
@@ -464,11 +462,13 @@ class FlyZombie extends en.Mob {
         var startAngle: Float = startFly.angle;
         var childrenLength: Int = this.children.length;
         for (i in 1...childrenLength) {
+            var fly: en.mob.S_ZombieFly;
             fly = this.children[i];
             if (fly.life <= 0) {
                 continue;
             }
             fly.angle = startAngle - i * 6.283185307179586 / this.children.length;
+            var flyCd: tool.Cooldown;
             flyCd = fly.cd;
             flyCd._setF(-2069889024, 0.8 * fly.cd.baseFps, false);
             fly.linked = this.children[i - 1];
@@ -484,13 +484,6 @@ class FlyZombie extends en.Mob {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var children2: Array<en.mob.S_ZombieFly> = cast this.children;
         if (children2 == null) {
@@ -505,23 +498,30 @@ class FlyZombie extends en.Mob {
         } else {
             var var20: Int = children2.length + 1;
             if (var20 >= 0 && var20 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var20;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -544,20 +544,20 @@ class FlyZombie extends en.Mob {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: Array<en.mob.S_ZombieFly>;
-        var e0: en.mob.S_ZombieFly;
         super.unserialize(__ctx);
         var var19: Int = __ctx.input.get(__ctx.inPos++);
         if (var19 == 128) {
             var19 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var8: Array<en.mob.S_ZombieFly>;
         if (var19 == 0) {
             var8 = null;
         } else {
             var8 = ([] : Array<en.mob.S_ZombieFly>);
             var var30: Int = var19 - 1;
             for (var11 in 0...var30) {
+                var e0: en.mob.S_ZombieFly;
                 e0 = (cast __ctx.getRef(en.mob.S_ZombieFly, en.mob.S_ZombieFly.__clid) : en.mob.S_ZombieFly);
                 var8[var11] = e0;
             }

@@ -124,9 +124,9 @@ class Process {
     }
 
     public static function _checkDestroyeds(plist: Array<Process>): Void {
-        var p: Process;
         var i: Int = 0;
         while (i < plist.length) {
+            var p: Process;
             p = plist[i];
             if (p.destroyed) {
                 Process._dispose(p);

@@ -57,10 +57,6 @@ class HookChainTimeKeeper extends Process {
     }
 
     public function new(e: en.Mob, k: String, idProjectile: String, len: Float, targetGetter: (Void -> Array<Dynamic>), color: Null<Int>) {
-        var var48: h2d.col.IPoint;
-        var var154: LibGroup;
-        var var55: Int;
-        var var217: h2d.col.IPoint;
         this.lastWy = 0.0;
         this.lastWx = 0.0;
         this.wy = 0.0;
@@ -104,6 +100,7 @@ class HookChainTimeKeeper extends Process {
         }
         this.grappling = hSprite;
         var grappling2: HSprite = this.grappling;
+        var var48: h2d.col.IPoint;
         if (!grappling2.destroyed && grappling2.lib != null && grappling2.groupName != null && grappling2.frameData != null) {
             var frameData2: FrameData = grappling2.frameData;
             grappling2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -146,6 +143,7 @@ class HookChainTimeKeeper extends Process {
             if (k == null || 0 < 0 || !assetsGameElements.groups.exists(k) || (assetsGameElements.groups.get(k) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + k;
             }
+            var var154: LibGroup;
             if (k == null) {
                 var154 = assetsGameElements.currentGroup;
             } else {
@@ -171,6 +169,7 @@ class HookChainTimeKeeper extends Process {
                 e1.smooth = null;
             }
             this.owner._level.scroller.addChildAt(e1, Const.DP_ROOM_BACK);
+            var var55: Int;
             if (color != null) {
                 var e1Color: h3d.Vector = e1.color;
                 var var170: Null<Float> = 1.0;
@@ -191,6 +190,7 @@ class HookChainTimeKeeper extends Process {
             e1Pivot2.usingFactor = true;
             e1Pivot2.isUndefined = false;
             this.parts.push(e1);
+            var var217: h2d.col.IPoint;
             if (!e1.destroyed && e1.lib != null && e1.groupName != null && e1.frameData != null) {
                 var e1FrameData: FrameData = e1.frameData;
                 e1.rawTile.setPosition(e1FrameData.x, e1FrameData.y);
@@ -315,11 +315,11 @@ class HookChainTimeKeeper extends Process {
     }
 
     public override function onDispose(): Void {
-        var hookedCd: tool.Cooldown;
         super.onDispose();
         if (this.hooked != null) {
             var hooked2: Entity = this.hooked;
             if (hooked2.life > 0 && !hooked2.destroyed) {
+                var hookedCd: tool.Cooldown;
                 hookedCd = this.hooked.cd;
                 hookedCd._unsetK(335544320);
                 this.hooked.removeAllAffects(16);
@@ -356,63 +356,14 @@ class HookChainTimeKeeper extends Process {
     }
 
     public override function update(): Void {
-        var owner3: en.Mob;
-        var var89: Bool;
-        var hookedCd: tool.Cooldown;
-        var owner4: en.Mob;
-        var var162: Float;
-        var var164: Float;
-        var var171: Float;
-        var var184: Float;
-        var var33: Bool;
-        var wx2: Float;
-        var wy2: Float;
-        var var203: Float;
-        var var213: Float;
-        var var221: Float;
-        var cd2: Pkg_libs_Cooldown;
-        var cd3: Pkg_libs_Cooldown;
-        var map2: LevelMap;
-        var var335: Int;
-        var var339: Int;
-        var var354: Bool;
-        var var364: Bool;
-        var hooked3: Entity;
-        var hooked4: Entity;
-        var cd4: Pkg_libs_Cooldown;
-        var map3: LevelMap;
-        var var458: Int;
-        var var462: Int;
-        var var490: Bool;
-        var cd5: Pkg_libs_Cooldown;
-        var cd6: Pkg_libs_Cooldown;
-        var cd7: Pkg_libs_Cooldown;
-        var cd8: Pkg_libs_Cooldown;
-        var var652: Float;
-        var var656: Bool;
-        var angBack: Float;
-        var var711: Int;
-        var var713: Float;
-        var var716: Int;
-        var var718: Float;
-        var map4: LevelMap;
-        var var747: Int;
-        var var751: Int;
-        var ownerShootXHook2: Float;
-        var ownerShootYHook2: Float;
-        var wx4: Float;
-        var hooked5: Entity;
-        var hookedCd2: tool.Cooldown;
-        var hooked6: Entity;
-        var var830: Bool;
-        var var844: Bool;
-        var var888: Null<Float>;
         super.update();
         this.speedMod = (this.owner.affects[24].length > 0 ? 0.05 : 1.0);
         var owner2: en.Mob = this.owner;
+        var var89: Bool;
         if (owner2.life > 0 && !owner2.destroyed) {
             if (!this.owner.isUnconscious()) {
                 if (this.owner.affects[23].length <= 0) {
+                    var owner3: en.Mob;
                     owner3 = this.owner;
                     var89 = !(owner3.life > 0 && !owner3.destroyed);
                 } else {
@@ -428,6 +379,7 @@ class HookChainTimeKeeper extends Process {
         if (var89 && this.hooked != null) {
             var hooked2: Entity = this.hooked;
             if (hooked2.life > 0 && !hooked2.destroyed) {
+                var hookedCd: tool.Cooldown;
                 hookedCd = this.hooked.cd;
                 hookedCd._unsetK(335544320);
                 this.hooked.removeAllAffects(16);
@@ -453,16 +405,22 @@ class HookChainTimeKeeper extends Process {
             this.wy += this.dy * this.tmod;
             if (this.hooked == null) {
                 for (e in this.targetGetter()) {
+                    var var33: Bool;
                     if (e.canBeHitBy(this.owner) && e._team != this.owner._team) {
                         if (e.affects[3].length <= 0) {
+                            var owner4: en.Mob;
                             owner4 = this.owner;
+                            var var162: Float;
                             if (e == null) {
                                 var162 = 99999.0;
                             } else {
+                                var var164: Float;
                                 if (e == null) {
                                     var164 = 99999.0;
                                 } else {
+                                    var var171: Float;
                                     var171 = owner4.cx + owner4.xr - (e.cx + e.xr);
+                                    var var184: Float;
                                     var184 = owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                                     var164 = var171 * var171 + var184 * var184;
                                 }
@@ -478,10 +436,15 @@ class HookChainTimeKeeper extends Process {
                     if (var33) {
                         continue;
                     }
+                    var wx2: Float;
                     wx2 = this.wx;
+                    var wy2: Float;
                     wy2 = this.wy;
+                    var var203: Float;
                     var203 = (e.cx + e.xr) * 24.0;
+                    var var213: Float;
                     var213 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var var221: Float;
                     var221 = Math.sqrt((var203 - wx2) * (var203 - wx2) + (var213 - wy2) * (var213 - wy2));
                     if (this.hookRadius + e.radius >= var221) {
                         tool.atk.AttackUtils.hit(this.atkData, e);
@@ -493,6 +456,7 @@ class HookChainTimeKeeper extends Process {
                             this.onHook(this.hooked);
                         } else {
                             this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/arrow_block.wav", hxd.res.Sound) : hxd.res.Sound), this.wx, this.wy, null, null, null);
+                            var cd2: Pkg_libs_Cooldown;
                             cd2 = this.cd;
                             for (var49 in cd2.cdList) {
                                 if (var49.k == 633339904) {
@@ -503,6 +467,7 @@ class HookChainTimeKeeper extends Process {
                                     break;
                                 }
                             }
+                            var cd3: Pkg_libs_Cooldown;
                             cd3 = this.cd;
                             cd3._setCd(637534208, 0.06 * this.cd.baseFps, null);
                             this.wx = this.lastWx;
@@ -515,14 +480,19 @@ class HookChainTimeKeeper extends Process {
             var ownerShootXHook: Float = this.owner.shootXHook();
             var ownerShootYHook: Float = this.owner.shootYHook();
             var wx3: Float = this.wx;
+            var var354: Bool;
             if (!(Math.sqrt((ownerShootXHook - wx3) * (ownerShootXHook - wx3) + (ownerShootYHook - this.wy) * (ownerShootYHook - this.wy)) >= this.maxChainLength)) {
+                var map2: LevelMap;
                 map2 = this.owner._level.map;
+                var var335: Int;
                 var335 = Std.int(this.wx / 24.0);
+                var var339: Int;
                 var339 = Std.int(this.wy / 24.0);
                 var354 = var335 < 0 || var335 >= map2.wid || var339 < 0 || var339 >= map2.hei || map2.collisions[var335 + var339 * map2.wid] & 1 != 0;
             } else {
                 var354 = true;
             }
+            var var364: Bool;
             if (!var354) {
                 var364 = !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), false, null);
             } else {
@@ -532,16 +502,23 @@ class HookChainTimeKeeper extends Process {
                 if (this.hooked != null) {
                     this.owner._level.lAudio.playEventAt((cast hxd.Res.get_loader().loadCache("sfx/env/arrow_hit.wav", hxd.res.Sound) : hxd.res.Sound), this.wx, this.wy, null, null, null);
                     this.owner._level.fx.hookedMult(this, true);
+                    var hooked3: Entity;
                     hooked3 = this.hooked;
                     this.wx = (hooked3.cx + hooked3.xr) * 24.0;
+                    var hooked4: Entity;
                     hooked4 = this.hooked;
                     this.wy = (hooked4.cy + hooked4.yr) * 24.0 - hooked4.hei * 0.5;
+                    var cd4: Pkg_libs_Cooldown;
                     cd4 = this.cd;
                     cd4._setCd(637534208, 0.4 * this.cd.baseFps, null);
                 } else {
+                    var map3: LevelMap;
                     map3 = this.owner._level.map;
+                    var var458: Int;
                     var458 = Std.int(this.wx / 24.0);
+                    var var462: Int;
                     var462 = Std.int(this.wy / 24.0);
+                    var var490: Bool;
                     if (!(var458 < 0 || var458 >= map3.wid || var462 < 0 || var462 >= map3.hei || map3.collisions[var458 + var462 * map3.wid] & 1 != 0)) {
                         var490 = !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), false, null);
                     } else {
@@ -553,16 +530,19 @@ class HookChainTimeKeeper extends Process {
                         this.wx = (this.lastWx + this.wx) / 2.0;
                         this.wy = (this.lastWy + this.wy) / 2.0;
                         this.owner._level.fx.hookedMult(this, false);
+                        var cd5: Pkg_libs_Cooldown;
                         cd5 = this.cd;
                         cd5._setCd(637534208, 0.2 * this.cd.baseFps, null);
                     } else {
                         this.oscil = 0.6;
                         this.onReachNothing();
                         this.owner._level.fx.hookTensionMult(this);
+                        var cd6: Pkg_libs_Cooldown;
                         cd6 = this.cd;
                         cd6._setCd(637534208, 0.2 * this.cd.baseFps, null);
                     }
                 }
+                var cd7: Pkg_libs_Cooldown;
                 cd7 = this.cd;
                 for (var631 in cd7.cdList) {
                     if (var631.k == 633339904) {
@@ -576,8 +556,11 @@ class HookChainTimeKeeper extends Process {
             }
         } else {
             if (!this.cd.fastCheck.exists(637534208) && this.canRetract) {
+                var cd8: Pkg_libs_Cooldown;
                 cd8 = this.cd;
+                var var652: Float;
                 var652 = 99999.0 * this.cd.baseFps;
+                var var656: Bool;
                 if (cd8.fastCheck.exists(666894336)) {
                     var656 = true;
                 } else {
@@ -587,11 +570,16 @@ class HookChainTimeKeeper extends Process {
                 if (!var656) {
                     this.retract();
                 }
+                var angBack: Float;
                 angBack = Math.atan2(this.owner.shootYHook() - this.wy, this.owner.shootXHook() - this.wx);
+                var var711: Int;
                 var711 = (this.hooked != null ? 30 : 50);
+                var var713: Float;
                 var713 = Math.cos(angBack);
                 this.dx = var711 * var713;
+                var var716: Int;
                 var716 = (this.hooked != null ? 30 : 50);
+                var var718: Float;
                 var718 = Math.sin(angBack);
                 this.dy = var716 * var718;
                 this.wx += this.dx * this.tmod;
@@ -600,8 +588,11 @@ class HookChainTimeKeeper extends Process {
                     if (this.hooked.affects[15].length > 0) {
                         this.hooked = null;
                     } else {
+                        var map4: LevelMap;
                         map4 = this.owner._level.map;
+                        var var747: Int;
                         var747 = Std.int(this.wx / 24.0);
+                        var var751: Int;
                         var751 = Std.int(this.wy / 24.0);
                         if (var747 < 0 || var747 >= map4.wid || var751 < 0 || var751 >= map4.hei || map4.collisions[var747 + var751 * map4.wid] & 1 != 0) {
                             this.hooked = null;
@@ -610,16 +601,21 @@ class HookChainTimeKeeper extends Process {
                         }
                     }
                 }
+                var ownerShootXHook2: Float;
                 ownerShootXHook2 = this.owner.shootXHook();
+                var ownerShootYHook2: Float;
                 ownerShootYHook2 = this.owner.shootYHook();
+                var wx4: Float;
                 wx4 = this.wx;
                 if (this.grapplingWid * this.grapplingWid >= (ownerShootXHook2 - wx4) * (ownerShootXHook2 - wx4) + (ownerShootYHook2 - this.wy) * (ownerShootYHook2 - this.wy)) {
                     this.isBack = true;
                     this.canRetract = false;
                     this.onRetractComplete(this.hooked != null);
                     if (this.hooked != null) {
+                        var hooked5: Entity;
                         hooked5 = this.hooked;
                         if (hooked5.life > 0 && !hooked5.destroyed) {
+                            var hookedCd2: tool.Cooldown;
                             hookedCd2 = this.hooked.cd;
                             hookedCd2._unsetK(335544320);
                             this.hooked.removeAllAffects(16);
@@ -630,7 +626,9 @@ class HookChainTimeKeeper extends Process {
             } else {
                 if (this.cd.fastCheck.exists(637534208)) {
                     this.canRetract = true;
+                    var var830: Bool;
                     if (this.hooked != null) {
+                        var hooked6: Entity;
                         hooked6 = this.hooked;
                         var830 = hooked6.life > 0 && !hooked6.destroyed;
                     } else {
@@ -642,6 +640,7 @@ class HookChainTimeKeeper extends Process {
                 }
             }
         }
+        var var844: Bool;
         if (this.hooked != null) {
             var hooked7: Entity = this.hooked;
             var844 = hooked7.life > 0 && !hooked7.destroyed;
@@ -653,6 +652,7 @@ class HookChainTimeKeeper extends Process {
             hookedCd3._setF(335544320, 0.1 * this.hooked.cd.baseFps, false);
             this.hooked.setAffectS(16, 0.1);
         }
+        var var888: Null<Float>;
         if (this.cd.fastCheck.exists(637534208) && !this.cd.fastCheck.exists(633339904) || this.hooked != null) {
             var888 = cast 1;
         } else {
@@ -662,39 +662,6 @@ class HookChainTimeKeeper extends Process {
     }
 
     public override function postUpdate(): Void {
-        var var90: Float;
-        var cur: HSprite;
-        var r: Float;
-        var var142: Float;
-        var var148: Float;
-        var var182: Float;
-        var var188: Float;
-        var curX: Float;
-        var curY: Float;
-        var lastX2: Float;
-        var lastY2: Float;
-        var var217: Float;
-        var curFrameData: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var32: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var var292: Float;
-        var var302: Float;
-        var var42: Bool;
-        var var348: Bool;
-        var spPivot: SpritePivot;
-        var spPivot2: SpritePivot;
-        var spLib2: SpriteLib;
-        var spGroupName: String;
-        var var400: LibGroup;
-        var spLib: SpriteLib;
-        var spGroupName2: String;
-        var var403: LibGroup;
-        var var406: FrameData;
         super.postUpdate();
         var grappling2: HSprite = this.grappling;
         grappling2.posChanged = true;
@@ -711,6 +678,7 @@ class HookChainTimeKeeper extends Process {
             grappling4.rotation = var81;
         }
         this.oscil *= Math.pow(0.9, this.tmod);
+        var var90: Float;
         if (this.tensionOverride != null) {
             var90 = cast(this.tensionOverride, Float);
         } else {
@@ -727,29 +695,46 @@ class HookChainTimeKeeper extends Process {
         this.curve = (1.0 - this.cr) * this.maxChainLength * 0.3;
         var partsLength: Int = this.parts.length;
         for (i in 0...partsLength) {
+            var cur: HSprite;
             cur = this.parts[i];
+            var r: Float;
             r = i / (this.parts.length - 1);
+            var var142: Float;
             var142 = r * (this.wx - this.owner.shootXHook()) + this.owner.shootXHook() + Math.cos(i * 0.7 + this.ftime) * 4.0 * this.oscil;
+            var var148: Float;
             var148 = Math.cos(i * (1.0 - this.cr));
             cur.posChanged = true;
             cur.x = var142 + var148 * 13.0 * (1.0 - this.cr) * (1.0 - i / this.parts.length);
+            var var182: Float;
             var182 = r * (this.wy - this.owner.shootYHook()) + this.owner.shootYHook() + Math.sin(i * 0.7 + this.ftime) * 4.0 * this.oscil;
+            var var188: Float;
             var188 = Math.sin(i * (1.0 - this.cr));
             cur.posChanged = true;
             cur.y = var182 + var188 * 13.0 * (1.0 - this.cr) * (1.0 - i / this.parts.length);
             if (i > 0) {
+                var curX: Float;
                 curX = cur.x;
+                var curY: Float;
                 curY = cur.y;
+                var lastX2: Float;
                 lastX2 = this.lastX;
+                var lastY2: Float;
                 lastY2 = this.lastY;
+                var var217: Float;
                 var217 = Math.sqrt((curX - lastX2) * (curX - lastX2) + (curY - lastY2) * (curY - lastY2));
+                var var32: h2d.col.IPoint;
                 if (!cur.destroyed && cur.lib != null && cur.groupName != null && cur.frameData != null) {
+                    var curFrameData: FrameData;
                     curFrameData = cur.frameData;
                     cur.rawTile.setPosition(curFrameData.x, curFrameData.y);
                     cur.rawTile.setSize(curFrameData.wid, curFrameData.hei);
+                    var realX2: Float;
                     realX2 = curFrameData.realX;
+                    var realY2: Float;
                     realY2 = curFrameData.realY;
+                    var realWid2: Float;
                     realWid2 = curFrameData.realWid;
+                    var realHei2: Float;
                     realHei2 = curFrameData.realHei;
                     var32 = new h2d.col.IPoint();
                     if (!cur.pivot.isUndefined && !cur.pivot.usingFactor) {
@@ -762,7 +747,9 @@ class HookChainTimeKeeper extends Process {
                         }
                     }
                 } else {
+                    var rawTileWidth: Float;
                     rawTileWidth = cur.rawTile.width;
+                    var rawTileHeight: Float;
                     rawTileHeight = cur.rawTile.height;
                     var32 = new h2d.col.IPoint();
                     if (!cur.pivot.isUndefined && !cur.pivot.usingFactor) {
@@ -777,9 +764,11 @@ class HookChainTimeKeeper extends Process {
                 }
                 cur.rawTile.dx = var32.x;
                 cur.rawTile.dy = var32.y;
+                var var292: Float;
                 var292 = var217 / cur.rawTile.width;
                 cur.posChanged = true;
                 cur.scaleX = (var292 < 0.4 ? 0.4 : var292);
+                var var302: Float;
                 var302 = Math.atan2(cur.y - this.lastY, cur.x - this.lastX);
                 cur.posChanged = true;
                 cur.rotation = var302;
@@ -790,9 +779,11 @@ class HookChainTimeKeeper extends Process {
             this.lastX = cur.x;
             this.lastY = cur.y;
         }
+        var var348: Bool;
         if (this.cd.fastCheck.exists(633339904)) {
             var cd2: Pkg_libs_Cooldown = this.cd;
             var var314: Float = 0.02 * this.cd.baseFps;
+            var var42: Bool;
             if (cd2.fastCheck.exists(771751936)) {
                 var42 = true;
             } else {
@@ -813,6 +804,7 @@ class HookChainTimeKeeper extends Process {
             }
             if (sp == null) {
                 sp = new HSprite(this.grappling.lib, this.grappling.groupName, this.grappling.frame, null);
+                var spPivot: SpritePivot;
                 spPivot = sp.pivot;
                 spPivot.centerFactorX = 1.0;
                 spPivot.centerFactorY = 0.5;
@@ -841,6 +833,7 @@ class HookChainTimeKeeper extends Process {
                     sp.lib.addChild(sp);
                 }
                 if (sp.pivot.isUndefined) {
+                    var spPivot2: SpritePivot;
                     spPivot2 = sp.pivot;
                     spPivot2.centerFactorX = sp.lib.defaultCenterX;
                     spPivot2.centerFactorY = sp.lib.defaultCenterY;
@@ -852,21 +845,28 @@ class HookChainTimeKeeper extends Process {
                 sp.groupName = grapplingGroupName;
             }
             if (!sp.destroyed && sp.lib != null && sp.groupName != null) {
+                var spLib2: SpriteLib;
                 spLib2 = sp.lib;
+                var spGroupName: String;
                 spGroupName = sp.groupName;
+                var var400: LibGroup;
                 if (spGroupName == null) {
                     var400 = spLib2.currentGroup;
                 } else {
                     var400 = spLib2.groups.get(spGroupName);
                 }
                 sp.group = var400;
+                var spLib: SpriteLib;
                 spLib = sp.lib;
+                var spGroupName2: String;
                 spGroupName2 = sp.groupName;
+                var var403: LibGroup;
                 if (spGroupName2 == null) {
                     var403 = spLib.currentGroup;
                 } else {
                     var403 = spLib.groups.get(spGroupName2);
                 }
+                var var406: FrameData;
                 if (var403 == null) {
                     var406 = null;
                 } else {

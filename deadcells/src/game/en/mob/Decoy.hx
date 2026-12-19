@@ -2311,44 +2311,40 @@ class Decoy extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var3: LevelMap;
-        var var47: LevelMap;
-        var cx2: Int;
-        var var49: Int;
-        var yr2: Float;
-        var var9: LevelMap;
-        var groundYr: Float;
-        var var19: Bool;
-        var var72: LevelMap;
-        var var74: Int;
-        var var75: Int;
-        var cd3: tool.Cooldown;
-        var cd4: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
-        var var143: Float;
         super.fixedUpdate();
         super.updateDeployedBuffs();
+        var var19: Bool;
         if (this._level != null) {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {
                 var3 = this._level.map;
             }
             if (var3 != null) {
+                var var47: LevelMap;
                 if (this._level == null) {
                     var47 = null;
                 } else {
                     var47 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var49: Int;
                 var49 = this.cy + 1;
+                var var72: LevelMap;
+                var var74: Int;
+                var var75: Int;
                 if (cx2 < 0 || cx2 >= var47.wid || var49 < 0 || var49 >= var47.hei || var47.collisions[cx2 + var49 * var47.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var9: LevelMap;
                     if (this._level == null) {
                         var9 = null;
                     } else {
                         var9 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var19 = true;
@@ -2397,9 +2393,13 @@ class Decoy extends en.Mob {
             if (this.life > 0 && !this.destroyed) {
                 super.say(var121, null, null, null);
                 if (this.lastSay != null) {
+                    var cd3: tool.Cooldown;
                     cd3 = this.cd;
+                    var cd4: tool.Cooldown;
                     cd4 = this.cd;
+                    var get3: tool.Cooldown.CdInst;
                     get3 = this.cd.fastCheck.get(226492416);
+                    var var143: Float;
                     if (get3 == null) {
                         var143 = 0.0;
                     } else {

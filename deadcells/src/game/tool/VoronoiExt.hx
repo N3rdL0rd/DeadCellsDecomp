@@ -23,13 +23,6 @@ class VoronoiExt {
     }
 
     public static function cellCentroid(c: h2d.col.Voronoi.Cell): h2d.col.Point {
-        var p1: h2d.col.Point;
-        var p2: h2d.col.Point;
-        var v: Float;
-        var pr_X: Float;
-        var var38: Float;
-        var pr_Y: Float;
-        var var44: Float;
         var pr_: h2d.col.Point = new h2d.col.Point();
         var area: Float = tool.VoronoiExt.cellArea(c);
         if (area == 0.0) {
@@ -38,21 +31,28 @@ class VoronoiExt {
             return pr_;
         }
         for (he in c.halfedges) {
+            var p1: h2d.col.Point;
             if (he.edge.lPoint == he.point) {
                 p1 = he.edge.va;
             } else {
                 p1 = he.edge.vb;
             }
+            var p2: h2d.col.Point;
             if (he.edge.lPoint == he.point) {
                 p2 = he.edge.vb;
             } else {
                 p2 = he.edge.va;
             }
+            var v: Float;
             v = p1.x * p2.y - p2.x * p1.y;
+            var pr_X: Float;
             pr_X = pr_.x;
+            var var38: Float;
             var38 = (p1.x + p2.x) * v;
             pr_.x = pr_X + var38;
+            var pr_Y: Float;
             pr_Y = pr_.y;
+            var var44: Float;
             var44 = (p1.y + p2.y) * v;
             pr_.y = pr_Y + var44;
         }
@@ -63,15 +63,15 @@ class VoronoiExt {
     }
 
     public static function cellArea(c: h2d.col.Voronoi.Cell): Float {
-        var p1: h2d.col.Point;
-        var p2: h2d.col.Point;
         var area: Float = 0.0;
         for (he in c.halfedges) {
+            var p1: h2d.col.Point;
             if (he.edge.lPoint == he.point) {
                 p1 = he.edge.va;
             } else {
                 p1 = he.edge.vb;
             }
+            var p2: h2d.col.Point;
             if (he.edge.lPoint == he.point) {
                 p2 = he.edge.vb;
             } else {
@@ -112,9 +112,6 @@ class VoronoiExt {
     }
 
     public static function checkMinDist(points: Array<h2d.col.Point>, minDist: Float): Bool {
-        var p2: h2d.col.Point;
-        var var23: Float;
-        var var25: Float;
         var distSq: Float = minDist * minDist;
         var start: Int = 0;
         while (start < points.length - 1) {
@@ -123,8 +120,11 @@ class VoronoiExt {
             var p1: h2d.col.Point = points[var5];
             var pointsLength: Int = points.length;
             for (i in start...pointsLength) {
+                var p2: h2d.col.Point;
                 p2 = points[i];
+                var var23: Float;
                 var23 = p1.x - p2.x;
+                var var25: Float;
                 var25 = p1.y - p2.y;
                 if (distSq >= var23 * var23 + var25 * var25) {
                     return false;

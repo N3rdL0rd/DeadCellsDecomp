@@ -50,15 +50,6 @@ class MobThrowingAxe extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var28: LibGroup;
-        var var88: LibGroup;
-        var var33: FrameData;
-        var var148: Null<Int>;
-        var var150: Null<Float>;
-        var var152: Null<Float>;
-        var e: HSprite;
-        var ePivot: SpritePivot;
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -76,6 +67,7 @@ class MobThrowingAxe extends en.Bullet {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -89,6 +81,7 @@ class MobThrowingAxe extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var28: LibGroup;
             if (groupName2 == null) {
                 var28 = lib3.currentGroup;
             } else {
@@ -97,11 +90,13 @@ class MobThrowingAxe extends en.Bullet {
             spr2.group = var28;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var88: LibGroup;
             if (groupName3 == null) {
                 var88 = lib2.currentGroup;
             } else {
                 var88 = lib2.groups.get(groupName3);
             }
+            var var33: FrameData;
             if (var88 == null) {
                 var33 = null;
             } else {
@@ -139,8 +134,11 @@ class MobThrowingAxe extends en.Bullet {
         this.retinas = var142;
         var retinasLength: Int = this.retinas.length;
         for (i in 0...retinasLength) {
+            var var148: Null<Int>;
             var148 = 0;
+            var var150: Null<Float>;
             var150 = 0.5;
+            var var152: Null<Float>;
             var152 = 0.5;
             if (var152 == null) {
                 var152 = 0.0;
@@ -151,10 +149,12 @@ class MobThrowingAxe extends en.Bullet {
             if (var148 == null) {
                 var148 = 0;
             }
+            var e: HSprite;
             e = new HSprite(Assets.gameElements, "axe", var148, null);
             if (null != null) {
                 null.addChild(e);
             }
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = cast(var150, Float);
             ePivot.centerFactorY = cast(var152, Float);
@@ -190,9 +190,6 @@ class MobThrowingAxe extends en.Bullet {
     }
 
     public override function onHitWall(): Void {
-        var var30: Float;
-        var var37: Float;
-        var var20: LevelMap;
         if (this.comingBack && !this.cd.fastCheck.exists(-2078277632)) {
             super.block(false);
             return;
@@ -201,11 +198,13 @@ class MobThrowingAxe extends en.Bullet {
         this.dx = 0.0;
         var lAudio2: LevelAudio = this._level.lAudio;
         var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/env/hit_blade.wav", hxd.res.Sound) : hxd.res.Sound);
+        var var30: Float;
         if (this.spr != null) {
             var30 = this.spr.x;
         } else {
             var30 = (this.cx + this.xr) * 24.0;
         }
+        var var37: Float;
         if (this.spr != null) {
             var37 = this.spr.y;
         } else {
@@ -213,6 +212,7 @@ class MobThrowingAxe extends en.Bullet {
         }
         lAudio2.playEventAt(loadCache2, var30, var37, 0.5, null, null);
         while (true) {
+            var var20: LevelMap;
             if (this._level == null) {
                 var20 = null;
             } else {
@@ -247,10 +247,6 @@ class MobThrowingAxe extends en.Bullet {
     }
 
     public override function postUpdate(): Void {
-        var var25: HSprite;
-        var var28: Float;
-        var var36: Float;
-        var var44: HSprite;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -258,8 +254,10 @@ class MobThrowingAxe extends en.Bullet {
         this.rot += 0.45 * this.rotDir * super.get_tmod();
         var retinasLength: Int = this.retinas.length;
         for (i in 0...retinasLength) {
+            var var25: HSprite;
             var25 = this.retinas[i];
             var25.posChanged = true;
+            var var28: Float;
             if (this.spr != null) {
                 var28 = this.spr.x;
             } else {
@@ -267,12 +265,14 @@ class MobThrowingAxe extends en.Bullet {
             }
             var25.x = var28;
             var25.posChanged = true;
+            var var36: Float;
             if (this.spr != null) {
                 var36 = this.spr.y;
             } else {
                 var36 = (this.cy + this.yr) * 24.0;
             }
             var25.y = var36;
+            var var44: HSprite;
             var44 = this.retinas[i];
             var44.posChanged = true;
             var44.rotation = this.rot - 3 * (i + 1) / this.retinas.length * this.rotDir;
@@ -283,29 +283,29 @@ class MobThrowingAxe extends en.Bullet {
     }
 
     public override function fixedUpdate(): Void {
-        var var23: Bool;
-        var var27: Float;
-        var var29: Float;
-        var var36: Float;
-        var var49: Float;
-        var var14: Bool;
         super.fixedUpdate();
         this.dx += this.dir * this.accel;
+        var var23: Bool;
         if (this.parent != null) {
             var parent2: Entity = this.parent;
             var23 = parent2.life > 0 && !parent2.destroyed;
         } else {
             var23 = false;
         }
+        var var14: Bool;
         if (var23 && this.comingBack) {
             var parent3: Entity = this.parent;
+            var var27: Float;
             if (parent3 == null) {
                 var27 = 99999.0;
             } else {
+                var var29: Float;
                 if (parent3 == null) {
                     var29 = 99999.0;
                 } else {
+                    var var36: Float;
                     var36 = this.cx + this.xr - (parent3.cx + parent3.xr);
+                    var var49: Float;
                     var49 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent3.cy + parent3.yr - 0.020833333333333332 * parent3.hei);
                     var29 = var36 * var36 + var49 * var49;
                 }

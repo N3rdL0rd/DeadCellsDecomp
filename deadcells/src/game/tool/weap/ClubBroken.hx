@@ -58,13 +58,6 @@ class ClubBroken extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var46: Float;
-        var var50: Float;
-        var var52: Int;
-        var pf: Platform;
-        var var59: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
         var owner2: en.Hero = this.owner;
@@ -72,16 +65,21 @@ class ClubBroken extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var var36: Int = (var33 > 0.0 ? 1 : -1);
             var var44: Float = 0.5 + (owner2.dx + owner2.bdx + (var33 < 0.0 ? -var33 : var33)) * 5.0;
+            var var46: Float;
             if (owner2.get_pf() == null) {
                 var46 = 0.0;
             } else {
+                var var50: Float;
                 var50 = owner2.cx + owner2.xr;
+                var var52: Int;
                 if (var36 == -1) {
                     var52 = owner2.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = owner2.get_pf();
                     var52 = pf.left + pf.wid - 1 + 1;
                 }
+                var var59: Float;
                 var59 = var50 - var52;
                 var46 = (var59 < 0.0 ? -var59 : var59);
             }
@@ -91,6 +89,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner3: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner3._team == null) {
             e = null;
         } else {
@@ -98,6 +97,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
             e = var64.opponentsIterator.reset(var64);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
@@ -108,11 +108,6 @@ class ClubBroken extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var ownerDir: Int;
-        var propsBump2: Float;
-        var var55: Float;
-        var var58: Float;
-        var propsDuration: Float;
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         tool.atk.AttackUtils.hit(atk, e);
@@ -120,14 +115,19 @@ class ClubBroken extends tool.Cooldown.Weapon {
             this.owner._level.fx.wood((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 10, this.owner.dir);
             var propsBump: Null<Float> = super.get_curSkillInf().props.bump;
             if (propsBump != (cast 0)) {
+                var ownerDir: Int;
                 ownerDir = this.owner.dir;
+                var propsBump2: Float;
                 propsBump2 = cast(super.get_curSkillInf().props.bump, Float);
+                var var55: Float;
                 var55 = ownerDir * propsBump2;
+                var var58: Float;
                 var58 = (super.get_cycle() == 0 ? -0.15 : 0.0);
                 e.bump(var55, var58, null);
             }
             var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = super.get_curSkillInf().props;
             if (props2.duration != null) {
+                var propsDuration: Float;
                 propsDuration = cast(super.get_curSkillInf().props.duration, Float);
                 e.setAffectS(8, propsDuration);
             }
@@ -144,7 +144,6 @@ class ClubBroken extends tool.Cooldown.Weapon {
     }
 
     public override function fixedUpdate(): Void {
-        var var15: Float;
         super.fixedUpdate();
         if (this.owner.cd.fastCheck.exists(251658240 | (this.item.permanentId & 2097151))) {
             this.woodRechargeFXDone = false;
@@ -152,6 +151,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
             var var32: Int = 1304428544 | (this.item.permanentId & 2097151);
             var ownerCd: tool.Cooldown = this.owner.cd;
             var get2: tool.Cooldown.CdInst = this.owner.cd.fastCheck.get(251658240 | (this.item.permanentId & 2097151));
+            var var15: Float;
             if (get2 == null) {
                 var15 = 0.0;
             } else {
@@ -252,7 +252,6 @@ class ClubBroken extends tool.Cooldown.Weapon {
     }
 
     public function woodRechargeCompleteFX(): Void {
-        var p: HParticle;
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
         var sqrt: ((Float) -> Float) = Math.sqrt;
         var sin: ((Float) -> Float) = Math.sin;
@@ -296,6 +295,7 @@ class ClubBroken extends tool.Cooldown.Weapon {
         GRID = 24;
         var c: Int = 6699527;
         var i: Int = 0;
+        var p: HParticle;
         while (i < 55) {
             i++;
             p = fx.allocMid(fxTile._fxLongLine[Std.random(fxTile._fxLongLine.length)], (hero.cx + hero.xr) * 24.0 + rnd(0.0, 25.0, true), (hero.cy + hero.yr) * 24.0 - hero.hei * rnd(0.2, 0.8), (null : { var __alloc: Int; }));
@@ -384,16 +384,16 @@ class ClubBroken extends tool.Cooldown.Weapon {
     }
 
     public override function postUpdate(): Void {
-        var var10: Float;
-        var get2: tool.Cooldown.CdInst;
-        var var43: Float;
-        var var14: Bool;
         super.postUpdate();
+        var var14: Bool;
         if (!this.woodRechargeFXDone) {
+            var var10: Float;
             if (this.owner != null && this.owner.cd != null && !this.owner.cd.fastCheck.exists(1304428544 | (this.item.permanentId & 2097151)) || this.owner == null || this.owner.cd == null) {
                 var10 = 0.0;
             } else {
+                var get2: tool.Cooldown.CdInst;
                 get2 = this.owner.cd.fastCheck.get(1304428544 | (this.item.permanentId & 2097151));
+                var var43: Float;
                 if (get2 == null) {
                     var43 = 0.0;
                 } else {

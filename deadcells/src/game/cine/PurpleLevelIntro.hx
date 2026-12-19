@@ -16,12 +16,6 @@ class PurpleLevelIntro extends GameCinematic {
     public var textScale: Float;
 
     public function new(mainId: String, hero: en.Hero) {
-        var var49: Int;
-        var var59: Int;
-        var var91: Int;
-        var var102: Int;
-        var var121: Int;
-        var var132: Int;
         super();
         var game: pr.Game = pr.Game.ME;
         super.disableBars();
@@ -33,6 +27,7 @@ class PurpleLevelIntro extends GameCinematic {
             this.finalStageTxt = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "DLCP_FINAL_STAGE", null), false, null, null);
             game.root.addChildAt(this.finalStageTxt, Const.ROOT_DP_HUD);
             var finalStageTxt2: Text = this.finalStageTxt;
+            var var49: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var49 = Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -41,6 +36,7 @@ class PurpleLevelIntro extends GameCinematic {
             finalStageTxt2.posChanged = true;
             finalStageTxt2.x = 0.0 - var49 * 0.3;
             var finalStageTxt3: Text = this.finalStageTxt;
+            var var59: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var59 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -53,6 +49,7 @@ class PurpleLevelIntro extends GameCinematic {
         this.lvlNameTxt = Assets.makeMedievalText("\"" + Lang.t.get((cast Data.level.byId.get(mainId) : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }).name, null) + "\"", true, null, null);
         game.root.addChildAt(this.lvlNameTxt, Const.ROOT_DP_HUD);
         var lvlNameTxt2: Text = this.lvlNameTxt;
+        var var91: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var91 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -61,6 +58,7 @@ class PurpleLevelIntro extends GameCinematic {
         lvlNameTxt2.posChanged = true;
         lvlNameTxt2.x = var91 * 1.3;
         var lvlNameTxt3: Text = this.lvlNameTxt;
+        var var102: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var102 = Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -72,6 +70,7 @@ class PurpleLevelIntro extends GameCinematic {
         this.triangle = new h2d.Bitmap(Assets.ui.getTile("PurpleTriangle", 0, (null : libs.heaps.slib.TileFlipMode)), null);
         game.root.addChildAt(this.triangle, Const.ROOT_DP_MENU);
         var triangle2: h2d.Bitmap = this.triangle;
+        var var121: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var121 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -80,6 +79,7 @@ class PurpleLevelIntro extends GameCinematic {
         triangle2.posChanged = true;
         triangle2.x = var121 * 0.35;
         var triangle3: h2d.Bitmap = this.triangle;
+        var var132: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var132 = Process.CUSTOM_STAGE_HEIGHT;
         } else {

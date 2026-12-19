@@ -20,13 +20,12 @@ class ExitToAdele extends GameCinematic {
     public var gradient: HSprite;
 
     public function new(game: pr.Game, hero: en.Hero, exit: Entity, to: String) {
-        var var57: Int;
-        var var64: Int;
         super();
         this.hero = hero;
         this.exit = exit;
         this.blackScreen = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, cast 1, null), null);
         var blackScreen2: h2d.Bitmap = this.blackScreen;
+        var var57: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var57 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -35,6 +34,7 @@ class ExitToAdele extends GameCinematic {
         blackScreen2.posChanged = true;
         blackScreen2.scaleX = var57;
         var blackScreen3: h2d.Bitmap = this.blackScreen;
+        var var64: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var64 = Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -213,9 +213,6 @@ class ExitToAdele extends GameCinematic {
     }
 
     public function setGradient(): Void {
-        var var93: Int;
-        var var39: h2d.col.IPoint;
-        var var196: h2d.col.IPoint;
         var var2: Null<Int> = 0;
         var var5: Null<Float> = cast 1;
         var var6: Null<Float> = 0.5;
@@ -253,12 +250,14 @@ class ExitToAdele extends GameCinematic {
         gradientColor.z = (var65 & 255) / 255.0;
         gradientColor.w = (var65 >>> 24) / 255.0;
         var gradient3: HSprite = this.gradient;
+        var var93: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var93 = Process.CUSTOM_STAGE_WIDTH;
         } else {
             var93 = hxd.Window.getInstance().get_width();
         }
         var gradient2: HSprite = this.gradient;
+        var var39: h2d.col.IPoint;
         if (!gradient2.destroyed && gradient2.lib != null && gradient2.groupName != null && gradient2.frameData != null) {
             var frameData2: FrameData = gradient2.frameData;
             gradient2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -297,6 +296,7 @@ class ExitToAdele extends GameCinematic {
         gradient3.scaleY = var93 / gradient2.rawTile.height;
         var gradient4: HSprite = this.gradient;
         var gradient5: HSprite = this.gradient;
+        var var196: h2d.col.IPoint;
         if (!gradient5.destroyed && gradient5.lib != null && gradient5.groupName != null && gradient5.frameData != null) {
             var frameData3: FrameData = gradient5.frameData;
             gradient5.rawTile.setPosition(frameData3.x, frameData3.y);

@@ -41,10 +41,6 @@ class MiniGrenade extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var79: LibGroup;
-        var var83: LibGroup;
-        var var26: FrameData;
         super.initGfx();
         var spr2: HSprite = this.spr;
         var assetsGameElements: SpriteLib = Assets.gameElements;
@@ -65,6 +61,7 @@ class MiniGrenade extends en.Bullet {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -78,6 +75,7 @@ class MiniGrenade extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib4: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var79: LibGroup;
             if (groupName2 == null) {
                 var79 = lib4.currentGroup;
             } else {
@@ -86,11 +84,13 @@ class MiniGrenade extends en.Bullet {
             spr2.group = var79;
             var lib3: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var83: LibGroup;
             if (groupName3 == null) {
                 var83 = lib3.currentGroup;
             } else {
                 var83 = lib3.groups.get(groupName3);
             }
+            var var26: FrameData;
             if (var83 == null) {
                 var26 = null;
             } else {
@@ -142,8 +142,8 @@ class MiniGrenade extends en.Bullet {
     }
 
     public override function postUpdate(): Void {
-        var var2: Int;
         super.postUpdate();
+        var var2: Int;
         if (this.dx > 0.0) {
             var2 = 1;
         } else {
@@ -168,40 +168,40 @@ class MiniGrenade extends en.Bullet {
     }
 
     public override function fixedUpdate(): Void {
-        var var5: LevelMap;
-        var var25: LevelMap;
-        var cx2: Int;
-        var var27: Int;
-        var yr2: Float;
-        var var11: LevelMap;
-        var groundYr: Float;
-        var var19: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         super.fixedUpdate();
+        var var19: Bool;
         if (this.dy == 0.0) {
             if (this._level != null) {
+                var var5: LevelMap;
                 if (this._level == null) {
                     var5 = null;
                 } else {
                     var5 = this._level.map;
                 }
                 if (var5 != null) {
+                    var var25: LevelMap;
                     if (this._level == null) {
                         var25 = null;
                     } else {
                         var25 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var27: Int;
                     var27 = this.cy + 1;
+                    var var51: LevelMap;
+                    var var53: Int;
+                    var var54: Int;
                     if (cx2 < 0 || cx2 >= var25.wid || var27 < 0 || var27 >= var25.hei || var25.collisions[cx2 + var27 * var25.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var11: LevelMap;
                         if (this._level == null) {
                             var11 = null;
                         } else {
                             var11 = this._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var11.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
                             var19 = true;

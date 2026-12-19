@@ -106,11 +106,11 @@ class BossRushData implements hxbit.Serializable {
     }
 
     public function isAvailable(idx: Int): Bool {
-        var var16: Bool;
         if (idx >= this.unlockedGameMode.length) {
             this.unlockedGameMode.push(cast { idx: idx, unlock: false });
             return false;
         }
+        var var16: Bool;
         if (this.unlockedGameMode[idx].unlock) {
             var16 = idx < 2;
         } else {
@@ -167,32 +167,27 @@ class BossRushData implements hxbit.Serializable {
     }
 
     public function hasSeenEnoughBoss(isShort: Bool): Bool {
-        var count: Int;
-        var length: Int;
-        var dlc2: String;
-        var enumFromCdbId: tool.DLCId;
-        var var13: Bool;
-        var var40: Int;
-        var var41: Int;
-        var dlc3: String;
-        var enumFromCdbId2: tool.DLCId;
-        var var85: Bool;
-        var var86: Int;
-        var var87: Int;
         for (brData in (cast (cast (Data.bossRush.all)) : Array<{ var baseLootLevel: Int; var bosses: Array<Dynamic>; var id: String; var longModeLength: Int; var name: String; }>)) {
+            var count: Int;
             count = 0;
+            var length: Int;
             if (isShort) {
                 length = 1;
             } else {
                 length = brData.longModeLength;
             }
             for (stage in (cast brData.bosses : Array<{ var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }>)) {
+                var dlc2: String;
                 dlc2 = (stage : Data.BossRush_bosses).boss.dlc;
+                var var13: Bool;
                 if (dlc2 != null) {
+                    var enumFromCdbId: tool.DLCId;
                     enumFromCdbId = tool.DLC.getEnumFromCdbId(dlc2);
                     var13 = tool.DLC.installMaskCacheDirty;
                     if (var13) {
+                        var var40: Int;
                         var40 = 0;
+                        var var41: Int;
                         var41 = 1;
                         for (var28 in Type.allEnums(tool.DLCId)) {
                             if (Api.isDlcInstalled(tool.DLC.getSteamId(var28))) {
@@ -219,13 +214,18 @@ class BossRushData implements hxbit.Serializable {
                 } else {
                     var13 = true;
                 }
+                var var85: Bool;
                 if (var13) {
+                    var dlc3: String;
                     dlc3 = (stage : Data.BossRush_bosses).level.dlc;
                     if (dlc3 != null) {
+                        var enumFromCdbId2: tool.DLCId;
                         enumFromCdbId2 = tool.DLC.getEnumFromCdbId(dlc3);
                         var85 = tool.DLC.installMaskCacheDirty;
                         if (var85) {
+                            var var86: Int;
                             var86 = 0;
+                            var var87: Int;
                             var87 = 1;
                             for (var94 in Type.allEnums(tool.DLCId)) {
                                 if (Api.isDlcInstalled(tool.DLC.getSteamId(var94))) {
@@ -302,15 +302,6 @@ class BossRushData implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var var67: Int;
-        var var504: Int;
-        var var636: Int;
-        var var768: Int;
-        var var900: Int;
-        var var1032: Int;
-        var var1164: Int;
-        var var1296: Int;
-        var var1428: Int;
         var unlockedGameMode2: Array<{ var idx: Int; var unlock: Bool; }> = cast this.unlockedGameMode;
         if (unlockedGameMode2 == null) {
             var out2 = __ctx.out;
@@ -356,6 +347,7 @@ class BossRushData implements hxbit.Serializable {
                     }
                 } else {
                     var fbits = 0;
+                    var var67: Int;
                     var var67 = fbits + 1;
                     if (var67 >= 0 && var67 < 128) {
                         var out7 = __ctx.out;
@@ -701,6 +693,7 @@ class BossRushData implements hxbit.Serializable {
                     }
                 } else {
                     var fbits = 0;
+                    var var504: Int;
                     var var504 = fbits + 1;
                     if (var504 >= 0 && var504 < 128) {
                         var out49 = __ctx.out;
@@ -805,6 +798,7 @@ class BossRushData implements hxbit.Serializable {
                     }
                 } else {
                     var fbits = 0;
+                    var var636: Int;
                     var var636 = fbits + 1;
                     if (var636 >= 0 && var636 < 128) {
                         var out61 = __ctx.out;
@@ -909,6 +903,7 @@ class BossRushData implements hxbit.Serializable {
                     }
                 } else {
                     var fbits = 0;
+                    var var768: Int;
                     var var768 = fbits + 1;
                     if (var768 >= 0 && var768 < 128) {
                         var out73 = __ctx.out;
@@ -1013,6 +1008,7 @@ class BossRushData implements hxbit.Serializable {
                     }
                 } else {
                     var fbits = 0;
+                    var var900: Int;
                     var var900 = fbits + 1;
                     if (var900 >= 0 && var900 < 128) {
                         var out85 = __ctx.out;
@@ -1117,6 +1113,7 @@ class BossRushData implements hxbit.Serializable {
                     }
                 } else {
                     var fbits = 0;
+                    var var1032: Int;
                     var var1032 = fbits + 1;
                     if (var1032 >= 0 && var1032 < 128) {
                         var out97 = __ctx.out;
@@ -1221,6 +1218,7 @@ class BossRushData implements hxbit.Serializable {
                     }
                 } else {
                     var fbits = 0;
+                    var var1164: Int;
                     var var1164 = fbits + 1;
                     if (var1164 >= 0 && var1164 < 128) {
                         var out109 = __ctx.out;
@@ -1325,6 +1323,7 @@ class BossRushData implements hxbit.Serializable {
                     }
                 } else {
                     var fbits = 0;
+                    var var1296: Int;
                     var var1296 = fbits + 1;
                     if (var1296 >= 0 && var1296 < 128) {
                         var out121 = __ctx.out;
@@ -1429,6 +1428,7 @@ class BossRushData implements hxbit.Serializable {
                     }
                 } else {
                     var fbits = 0;
+                    var var1428: Int;
                     var var1428 = fbits + 1;
                     if (var1428 >= 0 && var1428 < 128) {
                         var out133 = __ctx.out;
@@ -1539,10 +1539,8 @@ class BossRushData implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: Array<{ var idx: Int; var unlock: Bool; }>;
-        var e0: { var idx: Int; var unlock: Bool; };
         var var206: Array<{ var idx: Int; var unlock: Bool; }>;
         var var16: { var idx: Int; var unlock: Bool; };
-        var e01: { var idx: Int; var unlock: Bool; };
         var var257: Array<{ var idx: Int; var unlock: Bool; }>;
         var var1610: { var idx: Int; var unlock: Bool; };
         var var315: Array<{ var idx: Int; var unlock: Bool; }>;
@@ -1557,6 +1555,7 @@ class BossRushData implements hxbit.Serializable {
         var var1615: { var idx: Int; var unlock: Bool; };
         var var605: Array<{ var idx: Int; var unlock: Bool; }>;
         var var1616: { var idx: Int; var unlock: Bool; };
+                var e0: { var idx: Int; var unlock: Bool; };
                 var var30: Int = __ctx.input.get(__ctx.inPos++);
         if (var30 == 128) {
             var30 = __ctx.input.getInt32(__ctx.inPos);
@@ -1648,6 +1647,7 @@ class BossRushData implements hxbit.Serializable {
             __ctx.inPos += 4;
         }
         this.material = var185;
+                var e01: { var idx: Int; var unlock: Bool; };
                 var var197: Int = __ctx.input.get(__ctx.inPos++);
         if (var197 == 128) {
             var197 = __ctx.input.getInt32(__ctx.inPos);

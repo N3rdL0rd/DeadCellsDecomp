@@ -7,7 +7,6 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
     public var isFirstWeapon: Bool;
 
     public function new(o: en.Hero, i: tool.InventItem) {
-        var var11: Float;
         this.isFirstWeapon = true;
         super(o, i);
         if (this.owner.cd == null) {
@@ -16,6 +15,7 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
         this.onSwapCreate();
         if (this.owner.cd.fastCheck.exists(1312817152)) {
             var get2: tool.Cooldown.CdInst = this.owner.cd.fastCheck.get(1312817152);
+            var var11: Float;
             if (get2 == null) {
                 var11 = 0.0;
             } else {
@@ -26,11 +26,11 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
     }
 
     public function getOtherWeapon(): tool.Cooldown.Weapon {
-        var var8: String;
         var item2: tool.InventItem = this.item;
         if (item2._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item2.kind;
+            var var8: String;
             switch (kind2) {
                 case Weapon(enumParam39):
                     var8 = enumParam39;
@@ -95,12 +95,12 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
     }
 
     public function getLastWeaponCycle(): Int {
-        var ownerCd: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
         var skillsLength: Int = this.skills.length;
         for (i in 0...skillsLength) {
             if (this.owner.cd.fastCheck.exists(1310720000 | (i & 2097151))) {
+                var ownerCd: tool.Cooldown;
                 ownerCd = this.owner.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = ownerCd.fastCheck.get(1310720000 | (i & 2097151));
                 if (get2 != null) {
                     ownerCd.cdList.remove(get2);
@@ -114,9 +114,6 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var51: Null<Float>;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.playReleaseSfx(null, null, false, null, null);
         var otherWeapon: tool.Cooldown.Weapon = this.getOtherWeapon();
         if (otherWeapon != null && otherWeapon.anticipateNext) {
@@ -127,6 +124,7 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
         }
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
+        var var51: Null<Float>;
         if (this.item.hasAffix("LongerCrit")) {
             var51 = (cast Data.affix.byId.get("LongerCrit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration;
         } else {
@@ -138,6 +136,7 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
         this.owner.tryToPlayAtkSound();
         var anyHit: Bool = false;
         var owner2: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner2._team == null) {
             e = null;
         } else {
@@ -145,6 +144,7 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
             e = var77.opponentsIterator.reset(var77);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);

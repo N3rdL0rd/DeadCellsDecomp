@@ -149,91 +149,6 @@ class JumpBeheaded extends tool.mainSkills.Jump {
     }
 
     public override function normalJump(): Void {
-        var hero3: en.Hero;
-        var dy2: Float;
-        var eDy: Float;
-        var parent3: tool.Controller;
-        var var50: Int;
-        var var210: Bool;
-        var var214: Int;
-        var var55: Bool;
-        var var226: Int;
-        var var57: Bool;
-        var var202: Float;
-        var parent2: tool.Controller;
-        var var264: Int;
-        var var274: Bool;
-        var var278: Int;
-        var var60: Bool;
-        var var290: Int;
-        var var62: Bool;
-        var parent4: tool.Controller;
-        var var380: Int;
-        var var389: Bool;
-        var var393: Int;
-        var var402: Bool;
-        var var406: Int;
-        var var416: Bool;
-        var var376: Float;
-        var parent5: tool.Controller;
-        var var447: Int;
-        var var457: Bool;
-        var var461: Int;
-        var var470: Bool;
-        var var474: Int;
-        var var484: Bool;
-        var parent6: tool.Controller;
-        var var570: Int;
-        var var579: Bool;
-        var var583: Int;
-        var var592: Bool;
-        var var596: Int;
-        var var606: Bool;
-        var var566: Float;
-        var parent7: tool.Controller;
-        var var638: Int;
-        var var648: Bool;
-        var var652: Int;
-        var var661: Bool;
-        var var665: Int;
-        var var675: Bool;
-        var var704: Float;
-        var parent8: tool.Controller;
-        var parentGc: GamePad;
-        var var714: Float;
-        var var715: Float;
-        var var718: Int;
-        var device2: hxd.Pad;
-        var var727: Float;
-        var var732: Float;
-        var var733: Float;
-        var hero4: en.Hero;
-        var parent9: tool.Controller;
-        var var800: Int;
-        var var810: Bool;
-        var var814: Int;
-        var var824: Bool;
-        var var828: Int;
-        var var838: Bool;
-        var var796: Float;
-        var parent10: tool.Controller;
-        var var870: Int;
-        var var880: Bool;
-        var var884: Int;
-        var var893: Bool;
-        var var897: Int;
-        var var907: Bool;
-        var var938: Float;
-        var parent11: tool.Controller;
-        var parentGc2: GamePad;
-        var var949: Float;
-        var var950: Float;
-        var var957: Int;
-        var device3: hxd.Pad;
-        var var967: Float;
-        var var972: Float;
-        var var974: Float;
-        var hero5: en.Hero;
         super.normalJump();
         var wasClimbingLadder: Bool = this.hero.collisionMode == CollisionMode.Ladder;
         var wasClimbingWall: Bool = this.hero.collisionMode == CollisionMode.WallGrab;
@@ -257,8 +172,11 @@ class JumpBeheaded extends tool.mainSkills.Jump {
         }
         for (e in (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 63654) : Array<en.inter.Elevator>)) {
             if (e.dy < 0.0 && e.isSnapping(this.hero)) {
+                var hero3: en.Hero;
                 hero3 = this.hero;
+                var dy2: Float;
                 dy2 = hero3.dy;
+                var eDy: Float;
                 eDy = e.dy;
                 hero3.dy = dy2 + eDy;
             }
@@ -274,15 +192,21 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var var187: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             heroController.getMovementSticks(true);
             var leftDeadZone4: Null<Float> = heroController.leftDeadZone;
+            var var202: Float;
             if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
+                var parent3: tool.Controller;
                 parent3 = heroController.parent;
+                var var50: Int;
                 var50 = parent3.get_bindings().primary[12];
+                var var210: Bool;
                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var50 >= 0) {
                     var210 = hxd.Key.isDown(var50);
                 } else {
                     var210 = false;
                 }
+                var var55: Bool;
                 if (!var210) {
+                    var var214: Int;
                     var214 = parent3.get_bindings().secondary[12];
                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var214 >= 0) {
                         var55 = hxd.Key.isDown(var214);
@@ -292,7 +216,9 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 } else {
                     var55 = true;
                 }
+                var var57: Bool;
                 if (!var55) {
+                    var var226: Int;
                     var226 = parent3.get_bindings().third[12];
                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var226 >= 0) {
                         var57 = hxd.Key.isDown(var226);
@@ -305,14 +231,19 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 if (!(!var57 && !parent3.padIsDown(parent3.get_bindings().padA[12]) && !parent3.padIsDown(parent3.get_bindings().padB[12])) || parent3.padIsDown(parent3.get_bindings().padC[12])) {
                     var202 = -1.0 * var187;
                 } else {
+                    var parent2: tool.Controller;
                     parent2 = heroController.parent;
+                    var var264: Int;
                     var264 = parent2.get_bindings().primary[10];
+                    var var274: Bool;
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var264 >= 0) {
                         var274 = hxd.Key.isDown(var264);
                     } else {
                         var274 = false;
                     }
+                    var var60: Bool;
                     if (!var274) {
+                        var var278: Int;
                         var278 = parent2.get_bindings().secondary[10];
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var278 >= 0) {
                             var60 = hxd.Key.isDown(var278);
@@ -322,7 +253,9 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                     } else {
                         var60 = true;
                     }
+                    var var62: Bool;
                     if (!var60) {
+                        var var290: Int;
                         var290 = parent2.get_bindings().third[10];
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var290 >= 0) {
                             var62 = hxd.Key.isDown(var290);
@@ -348,15 +281,21 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var var358: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             heroController2.getMovementSticks(true);
             var leftDeadZone5: Null<Float> = heroController2.leftDeadZone;
+            var var376: Float;
             if (!heroController2.manualLock && !heroController2.parent.isLocked && (heroController2.parent.exclusiveId == null || heroController2.parent.exclusiveId == heroController2.id) && !(Sys.time() < heroController2.parent.suspendTimer)) {
+                var parent4: tool.Controller;
                 parent4 = heroController2.parent;
+                var var380: Int;
                 var380 = parent4.get_bindings().primary[12];
+                var var389: Bool;
                 if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var380 >= 0) {
                     var389 = hxd.Key.isDown(var380);
                 } else {
                     var389 = false;
                 }
+                var var402: Bool;
                 if (!var389) {
+                    var var393: Int;
                     var393 = parent4.get_bindings().secondary[12];
                     if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var393 >= 0) {
                         var402 = hxd.Key.isDown(var393);
@@ -366,7 +305,9 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 } else {
                     var402 = true;
                 }
+                var var416: Bool;
                 if (!var402) {
+                    var var406: Int;
                     var406 = parent4.get_bindings().third[12];
                     if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var406 >= 0) {
                         var416 = hxd.Key.isDown(var406);
@@ -379,14 +320,19 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 if (!(!var416 && !parent4.padIsDown(parent4.get_bindings().padA[12]) && !parent4.padIsDown(parent4.get_bindings().padB[12])) || parent4.padIsDown(parent4.get_bindings().padC[12])) {
                     var376 = -1.0 * var358;
                 } else {
+                    var parent5: tool.Controller;
                     parent5 = heroController2.parent;
+                    var var447: Int;
                     var447 = parent5.get_bindings().primary[10];
+                    var var457: Bool;
                     if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var447 >= 0) {
                         var457 = hxd.Key.isDown(var447);
                     } else {
                         var457 = false;
                     }
+                    var var470: Bool;
                     if (!var457) {
+                        var var461: Int;
                         var461 = parent5.get_bindings().secondary[10];
                         if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var461 >= 0) {
                             var470 = hxd.Key.isDown(var461);
@@ -396,7 +342,9 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                     } else {
                         var470 = true;
                     }
+                    var var484: Bool;
                     if (!var470) {
+                        var var474: Int;
                         var474 = parent5.get_bindings().third[10];
                         if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var474 >= 0) {
                             var484 = hxd.Key.isDown(var474);
@@ -423,15 +371,21 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var var549: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = heroController3.getMovementSticks(null);
             var leftDeadZone2: Null<Float> = heroController3.leftDeadZone;
+            var var566: Float;
             if (!heroController3.manualLock && !heroController3.parent.isLocked && (heroController3.parent.exclusiveId == null || heroController3.parent.exclusiveId == heroController3.id) && !(Sys.time() < heroController3.parent.suspendTimer)) {
+                var parent6: tool.Controller;
                 parent6 = heroController3.parent;
+                var var570: Int;
                 var570 = parent6.get_bindings().primary[11];
+                var var579: Bool;
                 if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var570 >= 0) {
                     var579 = hxd.Key.isDown(var570);
                 } else {
                     var579 = false;
                 }
+                var var592: Bool;
                 if (!var579) {
+                    var var583: Int;
                     var583 = parent6.get_bindings().secondary[11];
                     if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var583 >= 0) {
                         var592 = hxd.Key.isDown(var583);
@@ -441,7 +395,9 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 } else {
                     var592 = true;
                 }
+                var var606: Bool;
                 if (!var592) {
+                    var var596: Int;
                     var596 = parent6.get_bindings().third[11];
                     if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var596 >= 0) {
                         var606 = hxd.Key.isDown(var596);
@@ -454,14 +410,19 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 if (!(!var606 && !parent6.padIsDown(parent6.get_bindings().padA[11]) && !parent6.padIsDown(parent6.get_bindings().padB[11])) || parent6.padIsDown(parent6.get_bindings().padC[11])) {
                     var566 = -1.0 * var549;
                 } else {
+                    var parent7: tool.Controller;
                     parent7 = heroController3.parent;
+                    var var638: Int;
                     var638 = parent7.get_bindings().primary[13];
+                    var var648: Bool;
                     if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var638 >= 0) {
                         var648 = hxd.Key.isDown(var638);
                     } else {
                         var648 = false;
                     }
+                    var var661: Bool;
                     if (!var648) {
+                        var var652: Int;
                         var652 = parent7.get_bindings().secondary[13];
                         if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var652 >= 0) {
                             var661 = hxd.Key.isDown(var652);
@@ -471,7 +432,9 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                     } else {
                         var661 = true;
                     }
+                    var var675: Bool;
                     if (!var661) {
+                        var var665: Int;
                         var665 = parent7.get_bindings().third[13];
                         if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var665 >= 0) {
                             var675 = hxd.Key.isDown(var665);
@@ -487,24 +450,34 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                         if (heroController3.parent.gc == null) {
                             var566 = 0.0;
                         } else {
+                            var var704: Float;
                             var704 = 0.0;
                             for (var708 in movementSticks) {
+                                var parent8: tool.Controller;
                                 parent8 = heroController3.parent;
+                                var parentGc: GamePad;
                                 parentGc = heroController3.parent.gc;
+                                var var714: Float;
                                 if (leftDeadZone2 == null) {
                                     var714 = -1.0;
                                 } else {
+                                    var var715: Float;
                                     var715 = cast(leftDeadZone2, Float);
                                     var714 = (var715 < 0.0 ? 0.0 : (var715 > 1.0 ? 1.0 : var715));
                                 }
+                                var var733: Float;
                                 if (parentGc.device != null) {
+                                    var var718: Int;
                                     var718 = GamePad.MAPPING[var708];
+                                    var var727: Float;
                                     if (var718 > -1 && var718 < parentGc.device.values.length) {
+                                        var device2: hxd.Pad;
                                         device2 = parentGc.device;
                                         var727 = parentGc.device.values[var718];
                                     } else {
                                         var727 = 0.0;
                                     }
+                                    var var732: Float;
                                     if (var714 < 0.0) {
                                         var732 = parentGc.deadZone;
                                     } else {
@@ -524,6 +497,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 var566 = 0.0;
             }
             if (var566 < 0.0) {
+                var hero4: en.Hero;
                 hero4 = this.hero;
                 hero4.dx -= 0.3;
                 this.hero.cd._setS(736100352, 0.4, false);
@@ -532,15 +506,21 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var var779: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks2: Array<Int> = heroController4.getMovementSticks(null);
             var leftDeadZone3: Null<Float> = heroController4.leftDeadZone;
+            var var796: Float;
             if (!heroController4.manualLock && !heroController4.parent.isLocked && (heroController4.parent.exclusiveId == null || heroController4.parent.exclusiveId == heroController4.id) && !(Sys.time() < heroController4.parent.suspendTimer)) {
+                var parent9: tool.Controller;
                 parent9 = heroController4.parent;
+                var var800: Int;
                 var800 = parent9.get_bindings().primary[11];
+                var var810: Bool;
                 if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var800 >= 0) {
                     var810 = hxd.Key.isDown(var800);
                 } else {
                     var810 = false;
                 }
+                var var824: Bool;
                 if (!var810) {
+                    var var814: Int;
                     var814 = parent9.get_bindings().secondary[11];
                     if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var814 >= 0) {
                         var824 = hxd.Key.isDown(var814);
@@ -550,7 +530,9 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 } else {
                     var824 = true;
                 }
+                var var838: Bool;
                 if (!var824) {
+                    var var828: Int;
                     var828 = parent9.get_bindings().third[11];
                     if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var828 >= 0) {
                         var838 = hxd.Key.isDown(var828);
@@ -563,14 +545,19 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 if (!(!var838 && !parent9.padIsDown(parent9.get_bindings().padA[11]) && !parent9.padIsDown(parent9.get_bindings().padB[11])) || parent9.padIsDown(parent9.get_bindings().padC[11])) {
                     var796 = -1.0 * var779;
                 } else {
+                    var parent10: tool.Controller;
                     parent10 = heroController4.parent;
+                    var var870: Int;
                     var870 = parent10.get_bindings().primary[13];
+                    var var880: Bool;
                     if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var870 >= 0) {
                         var880 = hxd.Key.isDown(var870);
                     } else {
                         var880 = false;
                     }
+                    var var893: Bool;
                     if (!var880) {
+                        var var884: Int;
                         var884 = parent10.get_bindings().secondary[13];
                         if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var884 >= 0) {
                             var893 = hxd.Key.isDown(var884);
@@ -580,7 +567,9 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                     } else {
                         var893 = true;
                     }
+                    var var907: Bool;
                     if (!var893) {
+                        var var897: Int;
                         var897 = parent10.get_bindings().third[13];
                         if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var897 >= 0) {
                             var907 = hxd.Key.isDown(var897);
@@ -596,24 +585,34 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                         if (heroController4.parent.gc == null) {
                             var796 = 0.0;
                         } else {
+                            var var938: Float;
                             var938 = 0.0;
                             for (var942 in movementSticks2) {
+                                var parent11: tool.Controller;
                                 parent11 = heroController4.parent;
+                                var parentGc2: GamePad;
                                 parentGc2 = heroController4.parent.gc;
+                                var var949: Float;
                                 if (leftDeadZone3 == null) {
                                     var949 = -1.0;
                                 } else {
+                                    var var950: Float;
                                     var950 = cast(leftDeadZone3, Float);
                                     var949 = (var950 < 0.0 ? 0.0 : (var950 > 1.0 ? 1.0 : var950));
                                 }
+                                var var974: Float;
                                 if (parentGc2.device != null) {
+                                    var var957: Int;
                                     var957 = GamePad.MAPPING[var942];
+                                    var var967: Float;
                                     if (var957 > -1 && var957 < parentGc2.device.values.length) {
+                                        var device3: hxd.Pad;
                                         device3 = parentGc2.device;
                                         var967 = parentGc2.device.values[var957];
                                     } else {
                                         var967 = 0.0;
                                     }
+                                    var var972: Float;
                                     if (var949 < 0.0) {
                                         var972 = parentGc2.deadZone;
                                     } else {
@@ -633,6 +632,7 @@ class JumpBeheaded extends tool.mainSkills.Jump {
                 var796 = 0.0;
             }
             if (var796 > 0.0) {
+                var hero5: en.Hero;
                 hero5 = this.hero;
                 hero5.dx += 0.3;
                 this.hero.cd._setS(736100352, 0.4, false);

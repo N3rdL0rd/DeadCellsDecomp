@@ -12,43 +12,43 @@ class Rod extends Entity {
     public var isLastRod: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, power: pow.LightningRod, isLastRod: Bool) {
-        var var12: LevelMap;
-        var var38: LevelMap;
-        var cx2: Int;
-        var var40: Int;
-        var yr2: Float;
-        var var15: LevelMap;
-        var groundYr: Float;
-        var var24: Bool;
-        var var65: LevelMap;
-        var var67: Int;
-        var var68: Int;
         super(lvl, x, y);
         this.baseWeight = 0.0;
         this.hasGravity = true;
         this.power = power;
         this.isLastRod = isLastRod;
+        var var24: Bool;
         if (this._level != null) {
+            var var12: LevelMap;
             if (this._level == null) {
                 var12 = null;
             } else {
                 var12 = this._level.map;
             }
             if (var12 != null) {
+                var var38: LevelMap;
                 if (this._level == null) {
                     var38 = null;
                 } else {
                     var38 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var40: Int;
                 var40 = this.cy + 1;
+                var var65: LevelMap;
+                var var67: Int;
+                var var68: Int;
                 if (cx2 < 0 || cx2 >= var38.wid || var40 < 0 || var40 >= var38.hei || var38.collisions[cx2 + var40 * var38.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var15: LevelMap;
                     if (this._level == null) {
                         var15 = null;
                     } else {
                         var15 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var15.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var24 = true;
@@ -97,41 +97,41 @@ class Rod extends Entity {
     }
 
     public override function initGfx(): Void {
-        var var15: LevelMap;
-        var var51: LevelMap;
-        var cx2: Int;
-        var var54: Int;
-        var yr2: Float;
-        var var19: LevelMap;
-        var groundYr: Float;
-        var var28: Bool;
-        var var79: LevelMap;
-        var var81: Int;
-        var var82: Int;
         var var43: String = "";
         super.initGfx();
         super.initSprite(Assets.gameElements, "lightningRod", 0.5, cast 1, null, false, null, null);
+        var var28: Bool;
         if (this._level != null) {
+            var var15: LevelMap;
             if (this._level == null) {
                 var15 = null;
             } else {
                 var15 = this._level.map;
             }
             if (var15 != null) {
+                var var51: LevelMap;
                 if (this._level == null) {
                     var51 = null;
                 } else {
                     var51 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var54: Int;
                 var54 = this.cy + 1;
+                var var79: LevelMap;
+                var var81: Int;
+                var var82: Int;
                 if (cx2 < 0 || cx2 >= var51.wid || var54 < 0 || var54 >= var51.hei || var51.collisions[cx2 + var54 * var51.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var19: LevelMap;
                     if (this._level == null) {
                         var19 = null;
                     } else {
                         var19 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var19.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var28 = true;

@@ -43,15 +43,6 @@ class BreakableProp extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var65: LibGroup;
-        var pivot2: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName3: String;
-        var var94: LibGroup;
-        var lib3: SpriteLib;
-        var groupName4: String;
-        var var98: LibGroup;
-        var var101: FrameData;
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var var4: Int = Const.DP_ROOM_BACK_DECO;
@@ -65,6 +56,7 @@ class BreakableProp extends en.Interactive {
             if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName2;
             }
+            var var65: LibGroup;
             if (groupName2 == null) {
                 var65 = lib2.currentGroup;
             } else {
@@ -88,6 +80,7 @@ class BreakableProp extends en.Interactive {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = spr2.pivot;
                     pivot2.centerFactorX = spr2.lib.defaultCenterX;
                     pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -99,21 +92,28 @@ class BreakableProp extends en.Interactive {
                 spr2.groupName = groupName2;
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                var lib4: SpriteLib;
                 lib4 = spr2.lib;
+                var groupName3: String;
                 groupName3 = spr2.groupName;
+                var var94: LibGroup;
                 if (groupName3 == null) {
                     var94 = lib4.currentGroup;
                 } else {
                     var94 = lib4.groups.get(groupName3);
                 }
                 spr2.group = var94;
+                var lib3: SpriteLib;
                 lib3 = spr2.lib;
+                var groupName4: String;
                 groupName4 = spr2.groupName;
+                var var98: LibGroup;
                 if (groupName4 == null) {
                     var98 = lib3.currentGroup;
                 } else {
                     var98 = lib3.groups.get(groupName4);
                 }
+                var var101: FrameData;
                 if (var98 == null) {
                     var101 = null;
                 } else {
@@ -225,13 +225,13 @@ class BreakableProp extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var19: tool.LevelAreaAffect;
         this.dx = 0.0;
         super.fixedUpdate();
         if (!this.cd._hasSetF(478150656, (0.4 + Math.random() * 0.6) * this.cd.baseFps, false)) {
             var var16: pr.Level = this._level;
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
+            var var19: tool.LevelAreaAffect;
             if (cx2 >= 0 && cx2 < var16.map.wid && cy2 >= 0 && cy2 < var16.map.hei) {
                 var19 = var16.fastAoeAccess[cx2 + cy2 * var16.map.wid];
             } else {

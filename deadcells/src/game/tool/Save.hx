@@ -32,9 +32,8 @@ class Save {
     }
 
     public static function fileName(slot: Null<Int>): String {
-        var var1: Null<Int>;
-        var var7: String;
         if (slot == null) {
+            var var1: Null<Int>;
             if (Main.ME.options == null) {
                 var1 = 0;
             } else {
@@ -45,6 +44,7 @@ class Save {
         if (slot == null) {
             slot = 0;
         }
+        var var7: String;
         if (slot == null) {
             var7 = null;
         } else {
@@ -65,12 +65,6 @@ class Save {
     }
 
     public static function tryLoad(): User {
-        var dlc: { var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var lockByDefault: Bool; var pressHidden: Bool; };
-        var enumFromCdbId: tool.DLCId;
-        var var15: Bool;
-        var var17: Int;
-        var var18: Int;
-        var var68: Bool;
         hxbit.Serializer.resetCounters();
         var bytes: haxe.io.Bytes = tool.File.getBytes(tool.Save.fileName(null));
         if (bytes == null) {
@@ -82,17 +76,23 @@ class Save {
         }
         if (s.mainGameData != null) {
             var lvlKind: String = s.mainGameData.mainLevel;
+            var dlc: { var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var lockByDefault: Bool; var pressHidden: Bool; };
             var lvl: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = Data.level.byId.get(lvlKind);
             if (lvl == null) {
                 s.endMainGame();
                 s.onReload();
             } else {
                 dlc = (lvl : Data.Level).dlc;
+                var var68: Bool;
                 if (dlc != null) {
+                    var enumFromCdbId: tool.DLCId;
                     enumFromCdbId = tool.DLC.getEnumFromCdbId(dlc.id);
+                    var var15: Bool;
                     var15 = tool.DLC.installMaskCacheDirty;
                     if (var15) {
+                        var var17: Int;
                         var17 = 0;
+                        var var18: Int;
                         var18 = 1;
                         for (var25 in Type.allEnums(tool.DLCId)) {
                             if (Api.isDlcInstalled(tool.DLC.getSteamId(var25))) {
@@ -147,11 +147,11 @@ class Save {
     }
 
     public static function canUseCurrent(): Bool {
-        var h: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; };
         if (!tool.File.exists(tool.Save.fileName(null))) {
             return true;
         }
         var bytes: haxe.io.Bytes = tool.File.getBytes(tool.Save.fileName(null));
+        var h: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; };
         if (bytes == null) {
             h = null;
         } else {
@@ -208,9 +208,6 @@ class Save {
     }
 
     public static function listSlots(includeUser: Bool = false): Array<{ @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; }> {
-        var var13: Null<Int>;
-        var bytes: haxe.io.Bytes;
-        var h: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; };
         var chunkPos: Int = 0;
         var timestamp: Float = 0.0;
         var s: hxbit.Serializer = cast null;
@@ -223,6 +220,7 @@ class Save {
         while (var7 < tool.Save.NUM_SLOTS) {
             var i: Int = var7;
             var7++;
+            var var13: Null<Int>;
             if (i < 0) {
                 var13 = null;
             } else {
@@ -230,11 +228,13 @@ class Save {
             }
             var f: String = tool.Save.fileName(var13);
             var exists2: Bool = tool.File.exists(f);
+            var bytes: haxe.io.Bytes;
             if (exists2) {
                 bytes = tool.File.getBytes(f);
             } else {
                 bytes = null;
             }
+            var h: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; };
             if (bytes == null) {
                 h = null;
             } else {
@@ -314,10 +314,6 @@ class Save {
     }
 
     public static function genSave(user: User, onlyGameData: Bool): haxe.io.Bytes {
-        var s1: hxbit.Serializer;
-        var var152: Int;
-        var length2: Int;
-        var get2: haxe.io.Bytes;
         if (user != null && user.itemMeta != null && user.itemMeta.hasPermanentItem("HomKey")) {
             tool.Save.HAS_SLOT_WITH_HOMUNCULUS = true;
         }
@@ -327,6 +323,7 @@ class Save {
         s.addKnownRef(user);
         var endSave2: haxe.io.Bytes = s.endSave();
         chunks.set(tool.SaveContent.S_User, endSave2);
+        var s1: hxbit.Serializer;
         if (user.mainGame != null && !onlyGameData) {
             s1 = new hxbit.Serializer();
             s1.beginSave();
@@ -406,17 +403,20 @@ class Save {
             if (!chunks.exists(chunkID)) {
                 continue;
             }
+            var var152: Int;
             var152 = flags | 1 << Type.enumIndex(chunkID);
             flags = var152;
             if (!tool.Save.isDataChunk(chunkID)) {
                 throw "not a data chunk: " + Std.string(chunkID);
             }
+            var length2: Int;
             length2 = (chunks.get(chunkID) : haxe.io.Bytes).length;
             if ((@:privateAccess payload.size) < (@:privateAccess payload.pos) + 4) {
                 (@:privateAccess payload.__expand(0));
             }
             (@:privateAccess payload.b).setI32((@:privateAccess payload.pos), length2);
             @:privateAccess payload.pos += 4;
+            var get2: haxe.io.Bytes;
             get2 = chunks.get(chunkID);
             (@:privateAccess payload.__add((@:privateAccess get2.b), 0, get2.length));
         }
@@ -535,15 +535,15 @@ class Save {
     }
 
     public static function getPosition(bytes: haxe.io.Bytes, header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }, part: tool.SaveContent): Int {
-        var p: tool.SaveContent;
-        var int32: Int;
         var pos: Int = 0;
         var var5: Int = Type.enumIndex(part);
         for (i in 0...var5) {
+            var p: tool.SaveContent;
             p = Type.createEnumIndex(tool.SaveContent, i, null);
             if (!tool.Save.isDataChunk(p) || header.flags & 1 << Type.enumIndex(p) == 0) {
                 continue;
             }
+            var int32: Int;
             int32 = bytes.getInt32(pos);
             pos += 4 + int32;
         }

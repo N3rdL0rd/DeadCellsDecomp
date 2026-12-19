@@ -27,8 +27,6 @@ class SmashCinem extends KeyframesCinematic {
     public var funnySfx: Array<hxd.res.Sound>;
 
     public function new(hasKingSkin: Bool, endCb: (Void -> Void)) {
-        var var67: (Void -> Float);
-        var var69: ((Float) -> Void);
         this.funnySfx = [(cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick4.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick5.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick6.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/cine/rtc_collector_kick7.wav", hxd.res.Sound) : hxd.res.Sound)];
         var var97: hl.NativeArray<String> = new hl.NativeArray<String>(9);
         var97[0] = Lang.t.get("Incapable de régler un conflit pacifiquement...", null);
@@ -114,12 +112,14 @@ class SmashCinem extends KeyframesCinematic {
         super.next();
         var tw2: Tweenie = this.tw;
         var var66: (Void -> Dynamic) = () -> this.startMask.alpha;
+        var var67: (Void -> Float);
         if (var66 == null) {
             var67 = null;
         } else {
             var67 = () -> cast(var66(), Float);
         }
         var var68: ((Dynamic) -> Void) = (_setV) -> this.startMask.alpha = cast(_setV, Float);
+        var var69: ((Float) -> Void);
         var69 = var68;
         var _tween: Tween = tw2.create_(var67, var69, cast 1, 0.0, null, 300.0);
         this.delayer.addS("newText", function() {
@@ -138,8 +138,6 @@ class SmashCinem extends KeyframesCinematic {
     }
 
     public function setText(nt: String): Void {
-        var var24: Int;
-        var var28: Int;
         if (this.cs != null) {
             this.cs.destroyed = true;
             this.cs = null;
@@ -147,11 +145,13 @@ class SmashCinem extends KeyframesCinematic {
         if (nt != null) {
             this.cs = new CollectorSaying(this, nt, this.speechSfxDeck, null);
             var csRoot: h2d.Layers = this.cs.root;
+            var var24: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var24 = Process.CUSTOM_STAGE_WIDTH;
             } else {
                 var24 = hxd.Window.getInstance().get_width();
             }
+            var var28: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var28 = Process.CUSTOM_STAGE_HEIGHT;
             } else {

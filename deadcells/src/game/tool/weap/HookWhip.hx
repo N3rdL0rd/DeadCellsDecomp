@@ -8,12 +8,11 @@ class HookWhip extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
         var anyHit: Bool = false;
         var owner2: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner2._team == null) {
             e = null;
         } else {
@@ -21,6 +20,7 @@ class HookWhip extends tool.Cooldown.Weapon {
             e = var18.opponentsIterator.reset(var18);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
@@ -31,8 +31,6 @@ class HookWhip extends tool.Cooldown.Weapon {
     }
 
     public override function prepare(attackSpeed: Float): Void {
-        var bumpVal: Float;
-        var caltrop: en.CaltropRetiarus;
         super.prepare(attackSpeed);
         if (this.item.hasAffix("Retiarus") && !this.owner.cd.fastCheck.exists(1541406720)) {
             for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 31366) : Array<en.CaltropRetiarus>)) {
@@ -43,7 +41,9 @@ class HookWhip extends tool.Cooldown.Weapon {
             ownerCd._setF(1541406720, cast(inf.props.coolDown, Float) * this.owner.cd.baseFps, false);
             var count: Null<Int> = inf.props.count;
             for (i in 0...cast(count, Int)) {
+                var bumpVal: Float;
                 bumpVal = this.owner.dir * (i + 1) * cast(inf.props.multiplier, Float);
+                var caltrop: en.CaltropRetiarus;
                 caltrop = new en.CaltropRetiarus(this.owner, this.owner.cx, this.owner.cy, inf.props.power, cast(inf.props.duration, Float), cast(inf.props.power2, Int));
                 caltrop.init();
                 caltrop.bump(bumpVal, 0.0, null);
@@ -52,28 +52,10 @@ class HookWhip extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var var10: Int;
-        var var22: en.Mob;
-        var var29: Bool;
-        var var33: LevelMap;
-        var var90: LevelMap;
-        var cx2: Int;
-        var var95: Int;
-        var yr2: Float;
-        var var35: LevelMap;
-        var groundYr: Float;
-        var var139: Bool;
-        var var121: LevelMap;
-        var var123: Int;
-        var var124: Int;
-        var var141: Float;
-        var var142: Float;
-        var var149: Float;
-        var var162: Float;
-        var var50: Bool;
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var owner2: en.Hero = this.owner;
+        var var10: Int;
         if (e == null) {
             var10 = owner2.dir;
         } else {
@@ -87,7 +69,9 @@ class HookWhip extends tool.Cooldown.Weapon {
         if (atk.isSuccess()) {
             var t: Float = cast(super.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(41, 1, 2, null);
             e.setAffectS(9, t);
+            var var29: Bool;
             if (Std.is(e, en.Mob)) {
+                var var22: en.Mob;
                 var22 = (cast e : en.Mob);
                 if (var22._infos == null) {
                     var22._infos = Data.mob.byId.get(var22.type);
@@ -103,27 +87,38 @@ class HookWhip extends tool.Cooldown.Weapon {
             bumpX *= 0.5;
         }
         var owner3: en.Hero = this.owner;
+        var var139: Bool;
         if (owner3._level != null) {
+            var var33: LevelMap;
             if (owner3._level == null) {
                 var33 = null;
             } else {
                 var33 = owner3._level.map;
             }
             if (var33 != null) {
+                var var90: LevelMap;
                 if (owner3._level == null) {
                     var90 = null;
                 } else {
                     var90 = owner3._level.map;
                 }
+                var cx2: Int;
                 cx2 = owner3.cx;
+                var var95: Int;
                 var95 = owner3.cy + 1;
+                var var121: LevelMap;
+                var var123: Int;
+                var var124: Int;
                 if (cx2 < 0 || cx2 >= var90.wid || var95 < 0 || var95 >= var90.hei || var90.collisions[cx2 + var95 * var90.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = owner3.yr;
+                    var var35: LevelMap;
                     if (owner3._level == null) {
                         var35 = null;
                     } else {
                         var35 = owner3._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var35.getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr);
                     if (yr2 >= groundYr && owner3.dy == 0.0) {
                         var139 = true;
@@ -161,15 +156,20 @@ class HookWhip extends tool.Cooldown.Weapon {
         } else {
             var139 = false;
         }
+        var var50: Bool;
         if (var139) {
             var owner4: en.Hero = this.owner;
+            var var141: Float;
             if (e == null) {
                 var141 = 99999.0;
             } else {
+                var var142: Float;
                 if (e == null) {
                     var142 = 99999.0;
                 } else {
+                    var var149: Float;
                     var149 = owner4.cx + owner4.xr - (e.cx + e.xr);
+                    var var162: Float;
                     var162 = owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     var142 = var149 * var149 + var162 * var162;
                 }

@@ -65,53 +65,8 @@ class DookuGroundPillar extends Entity {
     }
 
     public function checkTouchOpponents(): Void {
-        var o: tool.Team.TeamIterator;
-        var o1: Entity;
-        var var14: Float;
-        var relativeTo2: Entity;
-        var var62: Float;
-        var relativeTo3: Entity;
-        var var19: Bool;
-        var var93: Float;
-        var relativeTo4: Entity;
-        var relativeTo5: Entity;
-        var var24: Bool;
-        var var150: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
-        var var32: Bool;
-        var var212: Float;
-        var relativeTo8: Entity;
-        var var238: Float;
-        var relativeTo9: Entity;
-        var var263: Bool;
-        var var265: Float;
-        var relativeTo10: Entity;
-        var relativeTo11: Entity;
-        var var318: Bool;
-        var var320: Float;
-        var relativeTo12: Entity;
-        var relativeTo13: Entity;
-        var var13: Float;
-        var relativeTo14: Entity;
-        var var393: Float;
-        var relativeTo15: Entity;
-        var relativeTo16: Entity;
-        var var435: Float;
-        var var445: Float;
-        var var473: Float;
-        var relativeTo17: Entity;
-        var var503: Float;
-        var relativeTo18: Entity;
-        var var531: Bool;
-        var var534: Float;
-        var relativeTo19: Entity;
-        var relativeTo20: Entity;
-        var var589: Bool;
-        var var592: Float;
-        var relativeTo21: Entity;
-        var relativeTo22: Entity;
         var dooku2: en.mob.boss.Dooku = this.dooku;
+        var o: tool.Team.TeamIterator;
         if (dooku2._team == null) {
             o = null;
         } else {
@@ -119,21 +74,28 @@ class DookuGroundPillar extends Entity {
             o = var28.opponentsIterator.reset(var28);
         }
         while (o.hasNext()) {
+            var o1: Entity;
             o1 = o.next();
             var area2: tool.Area = this.area;
+            var var32: Bool;
             if (o1.life > 0 && !o1.destroyed) {
                 if (o1.useRectHitbox) {
                     if (area2.isCircle) {
+                        var var14: Float;
                         if (area2.relativeTo == null) {
                             var14 = area2.x;
                         } else {
+                            var relativeTo2: Entity;
                             relativeTo2 = area2.relativeTo;
                             var14 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
+                        var var19: Bool;
                         if (var14 >= (o1.cx + o1.xr) * 24.0 - o1.radius - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            var var62: Float;
                             if (area2.relativeTo == null) {
                                 var62 = area2.x;
                             } else {
+                                var relativeTo3: Entity;
                                 relativeTo3 = area2.relativeTo;
                                 var62 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
@@ -141,14 +103,18 @@ class DookuGroundPillar extends Entity {
                         } else {
                             var19 = false;
                         }
+                        var var24: Bool;
                         if (var19) {
+                            var var93: Float;
                             if (area2.relativeTo == null) {
                                 var93 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo4: Entity;
                                     relativeTo4 = area2.relativeTo;
                                     var93 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo5: Entity;
                                     relativeTo5 = area2.relativeTo;
                                     var93 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + area2.y;
                                 }
@@ -158,13 +124,16 @@ class DookuGroundPillar extends Entity {
                             var24 = false;
                         }
                         if (var24) {
+                            var var150: Float;
                             if (area2.relativeTo == null) {
                                 var150 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo6: Entity;
                                     relativeTo6 = area2.relativeTo;
                                     var150 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo7: Entity;
                                     relativeTo7 = area2.relativeTo;
                                     var150 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + area2.y;
                                 }
@@ -174,16 +143,21 @@ class DookuGroundPillar extends Entity {
                             var32 = false;
                         }
                     } else {
+                        var var212: Float;
                         if (area2.relativeTo == null) {
                             var212 = area2.x;
                         } else {
+                            var relativeTo8: Entity;
                             relativeTo8 = area2.relativeTo;
                             var212 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
+                        var var263: Bool;
                         if (var212 >= (o1.cx + o1.xr) * 24.0 - o1.radius - area2.widPx * 0.5) {
+                            var var238: Float;
                             if (area2.relativeTo == null) {
                                 var238 = area2.x;
                             } else {
+                                var relativeTo9: Entity;
                                 relativeTo9 = area2.relativeTo;
                                 var238 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
@@ -191,14 +165,18 @@ class DookuGroundPillar extends Entity {
                         } else {
                             var263 = false;
                         }
+                        var var318: Bool;
                         if (var263) {
+                            var var265: Float;
                             if (area2.relativeTo == null) {
                                 var265 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo10: Entity;
                                     relativeTo10 = area2.relativeTo;
                                     var265 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo11: Entity;
                                     relativeTo11 = area2.relativeTo;
                                     var265 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + area2.y;
                                 }
@@ -208,13 +186,16 @@ class DookuGroundPillar extends Entity {
                             var318 = false;
                         }
                         if (var318) {
+                            var var320: Float;
                             if (area2.relativeTo == null) {
                                 var320 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo12: Entity;
                                     relativeTo12 = area2.relativeTo;
                                     var320 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo13: Entity;
                                     relativeTo13 = area2.relativeTo;
                                     var320 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + area2.y;
                                 }
@@ -226,37 +207,49 @@ class DookuGroundPillar extends Entity {
                     }
                 } else {
                     if (area2.isCircle) {
+                        var var13: Float;
                         if (area2.relativeTo == null) {
                             var13 = area2.x;
                         } else {
+                            var relativeTo14: Entity;
                             relativeTo14 = area2.relativeTo;
                             var13 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
+                        var var393: Float;
                         if (area2.relativeTo == null) {
                             var393 = area2.y;
                         } else {
                             if (area2.relativeTo.affects[0].length > 0) {
+                                var relativeTo15: Entity;
                                 relativeTo15 = area2.relativeTo;
                                 var393 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                             } else {
+                                var relativeTo16: Entity;
                                 relativeTo16 = area2.relativeTo;
                                 var393 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area2.y;
                             }
                         }
+                        var var435: Float;
                         var435 = (o1.cx + o1.xr) * 24.0;
+                        var var445: Float;
                         var445 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
                         var32 = (var13 - var435) * (var13 - var435) + (var393 - var445) * (var393 - var445) <= (area2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (area2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
                     } else {
+                        var var473: Float;
                         if (area2.relativeTo == null) {
                             var473 = area2.x;
                         } else {
+                            var relativeTo17: Entity;
                             relativeTo17 = area2.relativeTo;
                             var473 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
+                        var var531: Bool;
                         if ((o1.cx + o1.xr) * 24.0 >= var473 - area2.widPx * 0.5 - o1.radius * 0.75) {
+                            var var503: Float;
                             if (area2.relativeTo == null) {
                                 var503 = area2.x;
                             } else {
+                                var relativeTo18: Entity;
                                 relativeTo18 = area2.relativeTo;
                                 var503 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
@@ -264,14 +257,18 @@ class DookuGroundPillar extends Entity {
                         } else {
                             var531 = false;
                         }
+                        var var589: Bool;
                         if (var531) {
+                            var var534: Float;
                             if (area2.relativeTo == null) {
                                 var534 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo19: Entity;
                                     relativeTo19 = area2.relativeTo;
                                     var534 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo20: Entity;
                                     relativeTo20 = area2.relativeTo;
                                     var534 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + area2.y;
                                 }
@@ -281,13 +278,16 @@ class DookuGroundPillar extends Entity {
                             var589 = false;
                         }
                         if (var589) {
+                            var var592: Float;
                             if (area2.relativeTo == null) {
                                 var592 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo21: Entity;
                                     relativeTo21 = area2.relativeTo;
                                     var592 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo22: Entity;
                                     relativeTo22 = area2.relativeTo;
                                     var592 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + area2.y;
                                 }
@@ -326,13 +326,6 @@ class DookuGroundPillar extends Entity {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         __ctx.addKnownRef(this.dooku);
         var skillName2: String = this.skillName;
@@ -349,23 +342,30 @@ class DookuGroundPillar extends Entity {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(skillName2, null);
             var var20: Int = ofString2.length + 1;
             if (var20 >= 0 && var20 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var20;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -388,7 +388,6 @@ class DookuGroundPillar extends Entity {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var12: String;
         super.unserialize(__ctx);
         this.dooku = (cast __ctx.getRef(en.mob.boss.Dooku, en.mob.boss.Dooku.__clid) : en.mob.boss.Dooku);
         var var16: Int = __ctx.input.get(__ctx.inPos++);
@@ -396,6 +395,7 @@ class DookuGroundPillar extends Entity {
             var16 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var12: String;
         if (var16 == 0) {
             var12 = null;
         } else {

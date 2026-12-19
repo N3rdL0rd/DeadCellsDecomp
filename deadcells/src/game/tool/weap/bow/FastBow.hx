@@ -25,10 +25,6 @@ class FastBow extends tool.weap.BaseBow {
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
-        var pivot2: SpritePivot;
-        var var35: LibGroup;
-        var var110: LibGroup;
-        var var40: FrameData;
         super.playReleaseSfx(null, null, false, null, null);
         super.consumeAmmo();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -56,6 +52,7 @@ class FastBow extends tool.weap.BaseBow {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = bSpr.pivot;
                 pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                 pivot2.centerFactorY = bSpr.lib.defaultCenterY;
@@ -69,6 +66,7 @@ class FastBow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
+            var var35: LibGroup;
             if (groupName2 == null) {
                 var35 = lib3.currentGroup;
             } else {
@@ -77,11 +75,13 @@ class FastBow extends tool.weap.BaseBow {
             bSpr.group = var35;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
+            var var110: LibGroup;
             if (groupName3 == null) {
                 var110 = lib2.currentGroup;
             } else {
                 var110 = lib2.groups.get(groupName3);
             }
+            var var40: FrameData;
             if (var110 == null) {
                 var40 = null;
             } else {

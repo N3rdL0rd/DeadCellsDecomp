@@ -465,8 +465,6 @@ class Duelist extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var80: Float;
-        var var36: Float;
         super.postUpdate();
         if (this.cd.fastCheck.exists(1170210816) && !this.cd._hasSetF(1941962752, 0.03 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 2654423, 0.2);
@@ -474,6 +472,7 @@ class Duelist extends en.Mob {
         var spr2: HSprite = this.spr;
         var x2: Float = spr2.x;
         var dir2: Int = this.dir;
+        var var80: Float;
         if (this.spr.get_anim() != null) {
             var var30: AnimInstance = this.spr.get_anim().stack[0];
             if (var30 != null) {
@@ -488,6 +487,7 @@ class Duelist extends en.Mob {
         var var92: Float = (var90 < 1.0 ? var90 : 1.0);
         spr2.posChanged = true;
         var var35: Float = dir2;
+        var var36: Float;
         if (this.spr.groupName == "atkA") {
             var36 = -40.0;
         } else {
@@ -530,56 +530,42 @@ class Duelist extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var10: LevelMap;
-        var var51: LevelMap;
-        var cx2: Int;
-        var var54: Int;
-        var yr2: Float;
-        var var14: LevelMap;
-        var groundYr: Float;
-        var var21: Bool;
-        var var80: LevelMap;
-        var var82: Int;
-        var var83: Int;
-        var aTarget2: Entity;
-        var var107: Bool;
-        var aTarget3: Entity;
-        var dir2: Int;
-        var var114: Int;
-        var var31: Bool;
-        var aTarget4: Entity;
-        var var137: Float;
-        var var139: Float;
-        var var146: Float;
-        var var159: Float;
-        var var39: Bool;
-        var var169: Float;
-        var var43: Bool;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(1170210816)) {
             super.setPosPixel(this.backDashX, (this.cy + this.yr) * 24.0 - 1e-06);
         } else {
+            var var21: Bool;
             if (this._level != null) {
+                var var10: LevelMap;
                 if (this._level == null) {
                     var10 = null;
                 } else {
                     var10 = this._level.map;
                 }
                 if (var10 != null) {
+                    var var51: LevelMap;
                     if (this._level == null) {
                         var51 = null;
                     } else {
                         var51 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var54: Int;
                     var54 = this.cy + 1;
+                    var var80: LevelMap;
+                    var var82: Int;
+                    var var83: Int;
                     if (cx2 < 0 || cx2 >= var51.wid || var54 < 0 || var54 >= var51.hei || var51.collisions[cx2 + var54 * var51.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var14: LevelMap;
                         if (this._level == null) {
                             var14 = null;
                         } else {
                             var14 = this._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var14.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
                             var21 = true;
@@ -617,8 +603,10 @@ class Duelist extends en.Mob {
             } else {
                 var21 = false;
             }
+            var var107: Bool;
             if (var21 && !super.isUnconscious()) {
                 if (this.affects[23].length <= 0 && this.aTarget != null) {
+                    var aTarget2: Entity;
                     aTarget2 = this.aTarget;
                     var107 = aTarget2.life > 0 && !aTarget2.destroyed;
                 } else {
@@ -627,9 +615,13 @@ class Duelist extends en.Mob {
             } else {
                 var107 = false;
             }
+            var var31: Bool;
             if (var107 && Std.is(this.aTarget, en.Hero) && (cast this.aTarget : en.Hero).isChargingSkill()) {
+                var aTarget3: Entity;
                 aTarget3 = this.aTarget;
+                var dir2: Int;
                 dir2 = this.dir;
+                var var114: Int;
                 if (aTarget3 == null) {
                     var114 = this.dir;
                 } else {
@@ -639,15 +631,21 @@ class Duelist extends en.Mob {
             } else {
                 var31 = false;
             }
+            var var39: Bool;
             if (var31 && this.backDash.isReady() && !this.cd.fastCheck.exists(1170210816) && !this.cd.fastCheck.exists(1939865600)) {
+                var aTarget4: Entity;
                 aTarget4 = this.aTarget;
+                var var137: Float;
                 if (aTarget4 == null) {
                     var137 = 99999.0;
                 } else {
+                    var var139: Float;
                     if (aTarget4 == null) {
                         var139 = 99999.0;
                     } else {
+                        var var146: Float;
                         var146 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                        var var159: Float;
                         var159 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
                         var139 = var146 * var146 + var159 * var159;
                     }
@@ -657,7 +655,9 @@ class Duelist extends en.Mob {
             } else {
                 var39 = false;
             }
+            var var43: Bool;
             if (var39) {
+                var var169: Float;
                 var169 = this.cy - this.aTarget.cy;
                 var43 = (var169 < 0.0 ? -var169 : var169) <= 2.0;
             } else {
@@ -696,12 +696,6 @@ class Duelist extends en.Mob {
     }
 
     public static function __anon_27842(arg0: __ClosureCtx_12877, distBehind: Float): Void {
-        var var15: Int;
-        var var86: Float;
-        var var20: Int;
-        var var105: Float;
-        var var119: Int;
-        var var125: Float;
         (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).stopEverything();
         (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; })._level.fx.chargeStarFree(((switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).hei * 0.5, 0.5, 14123048);
         if (!(switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).moveBlocked()) {
@@ -709,9 +703,11 @@ class Duelist extends en.Mob {
             var startY: Float = ((switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).hei * 0.5;
             var aTarget2: Entity = (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).aTarget;
             var aTargetCx: Int = (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).aTarget.cx;
+            var var15: Int;
             if (aTarget2 == null) {
                 var15 = (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).dir;
             } else {
+                var var86: Float;
                 var86 = (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).xr;
                 var15 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var86 * 24.0 ? -1 : 1);
             }
@@ -719,17 +715,21 @@ class Duelist extends en.Mob {
             var targetCY: Int = (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).get_pf().walkY;
             var aTarget4: Entity = (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).aTarget;
             var var98: en.mob.Duelist = (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; });
+            var var20: Int;
             if (aTarget4 == null) {
                 var20 = (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).dir;
             } else {
+                var var105: Float;
                 var105 = (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).xr;
                 var20 = ((aTarget4.cx + aTarget4.xr) * 24.0 < var105 * 24.0 ? -1 : 1);
             }
             var98.setPosCase(targetCX, targetCY, 0.5 + 0.4 * var20, 1.0);
             var aTarget3: Entity = (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).aTarget;
+            var var119: Int;
             if (aTarget3 == null) {
                 var119 = (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).dir;
             } else {
+                var var125: Float;
                 var125 = (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12877.Ctx(__param, _): __param; }).xr;
                 var119 = ((aTarget3.cx + aTarget3.xr) * 24.0 < var125 * 24.0 ? -1 : 1);
             }

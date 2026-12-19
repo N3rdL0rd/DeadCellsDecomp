@@ -29,7 +29,6 @@ class CollectorSaying extends Pkg_ui_Process {
     public var onSfxPlay: (Void -> Void);
 
     public function new(p: Process, str: String, sfxDeck: RandDeck, onSfxPlay: (Void -> Void)) {
-        var var89: Bool;
         this.uMaxWid = 150;
         this.padding = 8;
         super(p);
@@ -65,6 +64,7 @@ class CollectorSaying extends Pkg_ui_Process {
             if (!match2) {
                 break;
             }
+            var var89: Bool;
             var89 = Text.REG_TAG.matched(2) == "img";
             stringBuf.add(Text.REG_TAG.matchedLeft());
             stringBuf2.add(Text.REG_TAG.matchedLeft());
@@ -139,52 +139,20 @@ class CollectorSaying extends Pkg_ui_Process {
     }
 
     public override function update(): Void {
-        var speed: Float;
-        var i: Int;
-        var len: Int;
-        var punct: Null<Int>;
-        var var66: Int;
-        var accu: Float;
-        var last: Int;
-        var var91: Float;
-        var t: String;
-        var substring2: String;
-        var var105: String;
-        var substring3: String;
-        var substring4: String;
-        var var115: String;
-        var substring5: String;
-        var var119: String;
-        var var121: String;
-        var var123: String;
-        var var125: String;
-        var substring6: String;
-        var c: Null<Int>;
-        var cd2: Cooldown;
-        var var150: Float;
-        var var39: CdInst;
-        var var171: CdInst;
-        var cd3: Cooldown;
-        var var224: Float;
-        var var227: CdInst;
-        var var248: CdInst;
-        var cd4: Cooldown;
-        var var276: Float;
-        var var279: CdInst;
-        var var300: CdInst;
-        var cd5: Cooldown;
-        var var330: Float;
-        var var333: CdInst;
-        var var354: CdInst;
         super.update();
         if (pr.Game.ME != null && !pr.Game.ME.destroyed) {
             if (!this.cd.fastCheck.exists(859832320) && !this.destroyed && !(this.charId >= this.chars.length - 1)) {
+                var speed: Float;
                 speed = 1.0;
+                var i: Int;
                 i = Std.int(this.charId);
+                var len: Int;
                 len = 0;
+                var punct: Null<Int>;
                 punct = null;
                 while (i < this.chars.length) {
                     punct = this.chars[i];
+                    var var66: Int;
                     var66 = this.chars[i];
                     if (var66 != 33 && var66 != 65281) {
                         if (var66 != 46) {
@@ -208,39 +176,58 @@ class CollectorSaying extends Pkg_ui_Process {
                 if (len >= 20) {
                     speed += 1.0;
                 }
+                var accu: Float;
                 accu = this.tmod * speed;
                 while (accu > 0.0) {
+                    var last: Int;
                     last = Std.int(this.charId);
+                    var var91: Float;
                     var91 = this.charId + (accu > 1.0 ? 1.0 : accu);
                     this.charId = var91;
                     if (Std.int(var91) != last) {
+                        var t: String;
                         t = this.cleanedText.substr(0, Std.int(this.charId) + 1);
                         for (tag in this.tags) {
                             if (this.charId >= tag.from) {
                                 if (tag.to == null) {
+                                    var substring2: String;
                                     substring2 = t.substring(0, tag.from);
+                                    var var105: String;
                                     var105 = substring2 + tag.id;
+                                    var substring3: String;
                                     substring3 = t.substring(tag.from, null);
                                     t = var105 + substring3;
                                 } else {
+                                    var substring4: String;
                                     substring4 = t.substring(0, tag.from);
+                                    var var115: String;
                                     var115 = substring4 + "{";
+                                    var substring5: String;
                                     substring5 = t.substring(tag.from, tag.to);
+                                    var var119: String;
                                     var119 = var115 + substring5;
+                                    var var121: String;
                                     var121 = var119 + "@";
+                                    var var123: String;
                                     var123 = var121 + tag.id;
+                                    var var125: String;
                                     var125 = var123 + "}";
+                                    var substring6: String;
                                     substring6 = t.substring(cast(tag.to, Int), null);
                                     t = var125 + substring6;
                                 }
                             }
                         }
                         this.tf.set_text(t);
+                        var c: Null<Int>;
                         c = this.chars[Std.int(this.charId)];
                         if (c == 33 || c == 65281) {
                             this.shake = 0.5;
+                            var cd2: Cooldown;
                             cd2 = this.cd;
+                            var var150: Float;
                             var150 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
+                            var var39: CdInst;
                             var39 = cd2._getCdObject(859832320);
                             if (var39 != null && var150 < var39.frames && false) {
                             } else {
@@ -263,6 +250,7 @@ class CollectorSaying extends Pkg_ui_Process {
                                     if (var150 <= 0.0) {
                                         (null : () -> Dynamic)();
                                     } else {
+                                        var var171: CdInst;
                                         var171 = cd2._getCdObject(859832320);
                                         if (var171 == null) {
                                             throw 'cannot bind onComplete(${859832320}): cooldown ${859832320} isn\'t running';
@@ -273,8 +261,11 @@ class CollectorSaying extends Pkg_ui_Process {
                             }
                         }
                         if (c == 46 || c == 65294) {
+                            var cd3: Cooldown;
                             cd3 = this.cd;
+                            var var224: Float;
                             var224 = Math.ffloor((this.chars[Std.int(this.charId) + 1] == 46 || this.chars[Std.int(this.charId) + 1] == 65294 ? 0.2 : 0.3) * this.cd.baseFps * 1000.0) / 1000.0;
+                            var var227: CdInst;
                             var227 = cd3._getCdObject(859832320);
                             if (var227 != null && var224 < var227.frames && false) {
                             } else {
@@ -297,6 +288,7 @@ class CollectorSaying extends Pkg_ui_Process {
                                     if (var224 <= 0.0) {
                                         (null : () -> Dynamic)();
                                     } else {
+                                        var var248: CdInst;
                                         var248 = cd3._getCdObject(859832320);
                                         if (var248 == null) {
                                             throw 'cannot bind onComplete(${859832320}): cooldown ${859832320} isn\'t running';
@@ -307,8 +299,11 @@ class CollectorSaying extends Pkg_ui_Process {
                             }
                         }
                         if (c == 8230) {
+                            var cd4: Cooldown;
                             cd4 = this.cd;
+                            var var276: Float;
                             var276 = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
+                            var var279: CdInst;
                             var279 = cd4._getCdObject(859832320);
                             if (var279 != null && var276 < var279.frames && false) {
                             } else {
@@ -331,6 +326,7 @@ class CollectorSaying extends Pkg_ui_Process {
                                     if (var276 <= 0.0) {
                                         (null : () -> Dynamic)();
                                     } else {
+                                        var var300: CdInst;
                                         var300 = cd4._getCdObject(859832320);
                                         if (var300 == null) {
                                             throw 'cannot bind onComplete(${859832320}): cooldown ${859832320} isn\'t running';
@@ -341,8 +337,11 @@ class CollectorSaying extends Pkg_ui_Process {
                             }
                         }
                         if (c == 44 || c == 65292) {
+                            var cd5: Cooldown;
                             cd5 = this.cd;
+                            var var330: Float;
                             var330 = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
+                            var var333: CdInst;
                             var333 = cd5._getCdObject(859832320);
                             if (var333 != null && var330 < var333.frames && false) {
                             } else {
@@ -365,6 +364,7 @@ class CollectorSaying extends Pkg_ui_Process {
                                     if (var330 <= 0.0) {
                                         (null : () -> Dynamic)();
                                     } else {
+                                        var var354: CdInst;
                                         var354 = cd5._getCdObject(859832320);
                                         if (var354 == null) {
                                             throw 'cannot bind onComplete(${859832320}): cooldown ${859832320} isn\'t running';
@@ -395,10 +395,9 @@ class CollectorSaying extends Pkg_ui_Process {
     }
 
     public function playSpeechSfx(): Void {
-        var var9: Bool;
-        var var50: CdInst;
         var cd2: Cooldown = this.cd;
         var var28: Float = 0.075 * this.cd.baseFps;
+        var var9: Bool;
         if (cd2.fastCheck.exists(817889280)) {
             var9 = true;
         } else {
@@ -425,6 +424,7 @@ class CollectorSaying extends Pkg_ui_Process {
                     if (var31 <= 0.0) {
                         (null : () -> Dynamic)();
                     } else {
+                        var var50: CdInst;
                         var50 = cd2._getCdObject(817889280);
                         if (var50 == null) {
                             throw 'cannot bind onComplete(${817889280}): cooldown ${817889280} isn\'t running';

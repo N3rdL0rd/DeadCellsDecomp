@@ -32,6 +32,9 @@ class DodgeRoll extends tool.mainSkills.Dodge {
     }
 
     public override function activePreUpdate(): Void {
+        var map2: LevelMap = this.hero._level.map;
+        var heroCx: Int = this.hero.cx;
+        var heroCy: Int = this.hero.cy;
         var var16: tool.Controller.ControllerAccess;
         var var93: Int;
         var var94: Array<Int>;
@@ -121,11 +124,6 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         var var631: Int;
         var var632: Int;
         var var687: AnimManager;
-        var device2: hxd.Pad;
-        var device3: hxd.Pad;
-        var map2: LevelMap = this.hero._level.map;
-        var heroCx: Int = this.hero.cx;
-        var heroCy: Int = this.hero.cy;
         if (heroCx >= 0 && heroCx < map2.wid && heroCy >= 0 && heroCy < map2.hei) {
             if (map2.collisions[heroCx + heroCy * map2.wid] & 64 == 0 && !this.cd.fastCheck.exists(1262485504)) {
                 if (this.hero.dir == 1) {
@@ -608,6 +606,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                                             var237 = GamePad.MAPPING;
                                             var238 = var237[var229];
                                             if (var238 > -1 && var238 < var234.device.values.length) {
+                                                var device2: hxd.Pad;
                                                 device2 = var234.device;
                                                 var43 = var234.device.values[var238];
                                             } else {
@@ -815,6 +814,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                                                 var543 = GamePad.MAPPING;
                                                 var545 = var543[var529];
                                                 if (var545 > -1 && var545 < var534.device.values.length) {
+                                                    var device3: hxd.Pad;
                                                     device3 = var534.device;
                                                     var556 = var534.device.values[var545];
                                                 } else {
@@ -924,54 +924,40 @@ class DodgeRoll extends tool.mainSkills.Dodge {
     }
 
     public override function activeFixedUpdate(): Void {
-        var lMap2: LevelMap;
-        var var46: Int;
-        var walkY2: Int;
-        var lMap3: LevelMap;
-        var var62: Int;
-        var var65: Int;
         var var80: Bool;
-        var lMap4: LevelMap;
-        var var88: Int;
-        var walkY3: Int;
-        var lMap5: LevelMap;
-        var var114: Int;
-        var var117: Int;
-        var var143: Int;
-        var var20: Bool;
-        var var154: LevelMap;
-        var var157: LevelMap;
-        var cx2: Int;
-        var var162: Int;
-        var yr2: Float;
-        var var182: LevelMap;
-        var groundYr: Float;
-        var var29: Bool;
-        var var192: LevelMap;
-        var var194: Int;
-        var var195: Int;
-        var play2: AnimManager;
         if (Main.ME.options.stopDodgeOnCliff && this.hero.get_pf() != null && this.stopDodgeOnCliff) {
             var pf: Platform = this.hero.get_pf();
             if (this.hero.dir == -1) {
+                var lMap2: LevelMap;
                 lMap2 = pf.lMap;
+                var var46: Int;
                 var46 = pf.left - 1;
+                var walkY2: Int;
                 walkY2 = pf.walkY;
                 if (!(var46 < 0 || var46 >= lMap2.wid || walkY2 < 0 || walkY2 >= lMap2.hei || lMap2.collisions[var46 + walkY2 * lMap2.wid] & 1 != 0)) {
+                    var lMap3: LevelMap;
                     lMap3 = pf.lMap;
+                    var var62: Int;
                     var62 = pf.left - 1;
+                    var var65: Int;
                     var65 = pf.walkY + 1;
                     var80 = !(var62 < 0 || var62 >= lMap3.wid || var65 < 0 || var65 >= lMap3.hei || lMap3.collisions[var62 + var65 * lMap3.wid] & 1 != 0);
                 } else {
                     var80 = false;
                 }
             } else {
+                var lMap4: LevelMap;
                 lMap4 = pf.lMap;
+                var var88: Int;
                 var88 = pf.left + pf.wid - 1 + 1;
+                var walkY3: Int;
                 walkY3 = pf.walkY;
                 if (!(var88 < 0 || var88 >= lMap4.wid || walkY3 < 0 || walkY3 >= lMap4.hei || lMap4.collisions[var88 + walkY3 * lMap4.wid] & 1 != 0)) {
+                    var lMap5: LevelMap;
                     lMap5 = pf.lMap;
+                    var var114: Int;
                     var114 = pf.left + pf.wid - 1 + 1;
+                    var var117: Int;
                     var117 = pf.walkY + 1;
                     var80 = !(var114 < 0 || var114 >= lMap5.wid || var117 < 0 || var117 >= lMap5.hei || lMap5.collisions[var114 + var117 * lMap5.wid] & 1 != 0);
                 } else {
@@ -981,9 +967,11 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         } else {
             var80 = false;
         }
+        var var20: Bool;
         if (var80) {
             var pf2: Platform = this.hero.get_pf();
             var heroCx: Int = this.hero.cx;
+            var var143: Int;
             if (this.hero.dir == -1) {
                 var143 = heroCx - pf2.left;
             } else {
@@ -998,27 +986,38 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             var hero2: en.Hero = this.hero;
             hero2.dx *= 0.5;
             var hero3: en.Hero = this.hero;
+            var var29: Bool;
             if (hero3._level != null) {
+                var var154: LevelMap;
                 if (hero3._level == null) {
                     var154 = null;
                 } else {
                     var154 = hero3._level.map;
                 }
                 if (var154 != null) {
+                    var var157: LevelMap;
                     if (hero3._level == null) {
                         var157 = null;
                     } else {
                         var157 = hero3._level.map;
                     }
+                    var cx2: Int;
                     cx2 = hero3.cx;
+                    var var162: Int;
                     var162 = hero3.cy + 1;
+                    var var192: LevelMap;
+                    var var194: Int;
+                    var var195: Int;
                     if (cx2 < 0 || cx2 >= var157.wid || var162 < 0 || var162 >= var157.hei || var157.collisions[cx2 + var162 * var157.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = hero3.yr;
+                        var var182: LevelMap;
                         if (hero3._level == null) {
                             var182 = null;
                         } else {
                             var182 = hero3._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var182.getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr);
                         if (yr2 >= groundYr && hero3.dy == 0.0) {
                             var29 = true;
@@ -1057,6 +1056,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 var29 = false;
             }
             if (var29) {
+                var play2: AnimManager;
                 play2 = this.hero.spr.get_anim().play("rollIdle", null, null);
                 if (!play2.destroyed && play2.stack.length > 0) {
                     play2.stack[play2.stack.length - 1].speed = 0.6;
@@ -1080,67 +1080,9 @@ class DodgeRoll extends tool.mainSkills.Dodge {
     }
 
     public override function onStart(): Void {
-        var var5: User;
-        var var97: User;
-        var var248: Bool;
-        var var24: Float;
-        var heroController: tool.Controller.ControllerAccess;
-        var var116: Int;
-        var leftDeadZone2: Null<Float>;
-        var parent3: tool.Controller;
-        var var39: Int;
-        var var133: Bool;
-        var var137: Int;
-        var var44: Bool;
-        var var149: Int;
-        var var46: Bool;
-        var parent2: tool.Controller;
-        var var186: Int;
-        var var196: Bool;
-        var var200: Int;
-        var var48: Bool;
-        var var212: Int;
-        var var50: Bool;
-        var var263: Bool;
-        var var53: SpotFlags;
-        var var268: Int;
-        var hero7: en.Hero;
-        var var294: Bool;
-        var var297: SpotFlags;
-        var var301: Int;
-        var hero8: en.Hero;
-        var var336: LevelMap;
-        var var339: LevelMap;
-        var cx2: Int;
-        var var344: Int;
-        var yr2: Float;
-        var var364: LevelMap;
-        var var396: Bool;
-        var var376: LevelMap;
-        var var378: Int;
-        var var379: Int;
-        var cdInst: tool.Cooldown.CdInst;
-        var cd5: tool.Cooldown;
-        var cdInst3: tool.Cooldown.CdInst;
-        var pfLMap: LevelMap;
-        var var581: Int;
-        var pfWalkY: Int;
-        var pfLMap2: LevelMap;
-        var var607: Int;
-        var var610: Int;
-        var var628: Bool;
-        var pfLMap3: LevelMap;
-        var var645: Int;
-        var pfWalkY2: Int;
-        var pfLMap4: LevelMap;
-        var var667: Int;
-        var var670: Int;
-        var var688: Bool;
-        var var752: Float;
-        var var772: Float;
-        var var784: Null<Float>;
         super.onStart();
         var hero2: en.Hero = this.hero;
+        var var5: User;
         if (hero2._level == null) {
             var5 = null;
         } else {
@@ -1150,6 +1092,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             hero2.tutoTip.hide();
         }
         var hero5: en.Hero = this.hero;
+        var var97: User;
         if (hero5._level == null) {
             var97 = null;
         } else {
@@ -1161,6 +1104,8 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         var cd2: tool.Cooldown = this.cd;
         cd2._unsetK(1241513984);
         var hero6: en.Hero = this.hero;
+        var var248: Bool;
+        var var24: Float;
         if (hero6.collisionMode != CollisionMode.Ladder && hero6.collisionMode != CollisionMode.WallGrab) {
             var248 = false;
         } else {
@@ -1168,19 +1113,27 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             var var114: Float = hero3.dy + hero3.bdy;
             var24 = 0.0;
             if (!(var114 < 0.0)) {
+                var heroController: tool.Controller.ControllerAccess;
                 heroController = this.hero.controller;
+                var var116: Int;
                 var116 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 heroController.getMovementSticks(true);
+                var leftDeadZone2: Null<Float>;
                 leftDeadZone2 = heroController.leftDeadZone;
                 if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
+                    var parent3: tool.Controller;
                     parent3 = heroController.parent;
+                    var var39: Int;
                     var39 = parent3.get_bindings().primary[12];
+                    var var133: Bool;
                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var39 >= 0) {
                         var133 = hxd.Key.isDown(var39);
                     } else {
                         var133 = false;
                     }
+                    var var44: Bool;
                     if (!var133) {
+                        var var137: Int;
                         var137 = parent3.get_bindings().secondary[12];
                         if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var137 >= 0) {
                             var44 = hxd.Key.isDown(var137);
@@ -1190,7 +1143,9 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                     } else {
                         var44 = true;
                     }
+                    var var46: Bool;
                     if (!var44) {
+                        var var149: Int;
                         var149 = parent3.get_bindings().third[12];
                         if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var149 >= 0) {
                             var46 = hxd.Key.isDown(var149);
@@ -1203,14 +1158,19 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                     if (!(!var46 && !parent3.padIsDown(parent3.get_bindings().padA[12]) && !parent3.padIsDown(parent3.get_bindings().padB[12])) || parent3.padIsDown(parent3.get_bindings().padC[12])) {
                         var24 = -1.0 * var116;
                     } else {
+                        var parent2: tool.Controller;
                         parent2 = heroController.parent;
+                        var var186: Int;
                         var186 = parent2.get_bindings().primary[10];
+                        var var196: Bool;
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var186 >= 0) {
                             var196 = hxd.Key.isDown(var186);
                         } else {
                             var196 = false;
                         }
+                        var var48: Bool;
                         if (!var196) {
+                            var var200: Int;
                             var200 = parent2.get_bindings().secondary[10];
                             if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var200 >= 0) {
                                 var48 = hxd.Key.isDown(var200);
@@ -1220,7 +1180,9 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                         } else {
                             var48 = true;
                         }
+                        var var50: Bool;
                         if (!var48) {
+                            var var212: Int;
                             var212 = parent2.get_bindings().third[10];
                             if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var212 >= 0) {
                                 var50 = hxd.Key.isDown(var212);
@@ -1247,11 +1209,14 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         if (var248) {
             var map2: LevelMap = this.hero._level.map;
             var var260: Int = this.hero.cx + (this.hero.cy - 3) * map2.wid;
+            var var263: Bool;
             if (var260 >= map2.fastSpots.length) {
                 var263 = false;
             } else {
+                var var53: SpotFlags;
                 var53 = map2.fastSpots[var260];
                 if (var53 != null) {
+                    var var268: Int;
                     if (31 < 1) {
                         var268 = var53.high;
                     } else {
@@ -1263,6 +1228,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 }
             }
             if (var263) {
+                var hero7: en.Hero;
                 hero7 = this.hero;
                 hero7.cy -= 2;
                 this.hero.cancelVelocities();
@@ -1270,11 +1236,14 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             }
             var map3: LevelMap = this.hero._level.map;
             var var291: Int = this.hero.cx + (this.hero.cy - 2) * map3.wid;
+            var var294: Bool;
             if (var291 >= map3.fastSpots.length) {
                 var294 = false;
             } else {
+                var var297: SpotFlags;
                 var297 = map3.fastSpots[var291];
                 if (var297 != null) {
+                    var var301: Int;
                     if (31 < 1) {
                         var301 = var297.high;
                     } else {
@@ -1286,6 +1255,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 }
             }
             if (var294) {
+                var hero8: en.Hero;
                 hero8 = this.hero;
                 hero8.cy -= 1;
                 this.hero.cancelVelocities();
@@ -1299,22 +1269,32 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         this.hero.stopClimbing();
         this.dodgeCancelCpt = 0.0;
         var hero10: en.Hero = this.hero;
+        var var396: Bool;
         if (hero10._level != null) {
+            var var336: LevelMap;
             if (hero10._level == null) {
                 var336 = null;
             } else {
                 var336 = hero10._level.map;
             }
             if (var336 != null) {
+                var var339: LevelMap;
                 if (hero10._level == null) {
                     var339 = null;
                 } else {
                     var339 = hero10._level.map;
                 }
+                var cx2: Int;
                 cx2 = hero10.cx;
+                var var344: Int;
                 var344 = hero10.cy + 1;
+                var var376: LevelMap;
+                var var378: Int;
+                var var379: Int;
                 if (cx2 < 0 || cx2 >= var339.wid || var344 < 0 || var344 >= var339.hei || var339.collisions[cx2 + var344 * var339.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = hero10.yr;
+                    var var364: LevelMap;
                     if (hero10._level == null) {
                         var364 = null;
                     } else {
@@ -1380,6 +1360,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                     if (get3 != null) {
                         get3.frames = var427;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(377487360, var427);
                         cd3.fastCheck.set(377487360, cdInst);
                         cd3.cdList.push(cdInst);
@@ -1389,6 +1370,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             if (cast(var416, Float) > 0.0) {
                 hero12.cd._setS(494927872, cast(var416, Float), false);
             } else {
+                var cd5: tool.Cooldown;
                 cd5 = hero12.cd;
                 cd5._unsetK(494927872);
             }
@@ -1409,6 +1391,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                     if (get6 != null) {
                         get6.frames = var497;
                     } else {
+                        var cdInst3: tool.Cooldown.CdInst;
                         cdInst3 = new tool.Cooldown.CdInst(377487360, var497);
                         cd6.fastCheck.set(377487360, cdInst3);
                         cd6.cdList.push(cdInst3);
@@ -1427,13 +1410,20 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         this.stopDodgeOnCliff = false;
         var pf: Platform = this.hero.get_pf();
         if (pf != null) {
+            var var628: Bool;
             if (this.hero.dir == 1) {
+                var pfLMap: LevelMap;
                 pfLMap = pf.lMap;
+                var var581: Int;
                 var581 = pf.left + pf.wid - 1 + 1;
+                var pfWalkY: Int;
                 pfWalkY = pf.walkY;
                 if (!(var581 < 0 || var581 >= pfLMap.wid || pfWalkY < 0 || pfWalkY >= pfLMap.hei || pfLMap.collisions[var581 + pfWalkY * pfLMap.wid] & 1 != 0)) {
+                    var pfLMap2: LevelMap;
                     pfLMap2 = pf.lMap;
+                    var var607: Int;
                     var607 = pf.left + pf.wid - 1 + 1;
+                    var var610: Int;
                     var610 = pf.walkY + 1;
                     var628 = !(var607 < 0 || var607 >= pfLMap2.wid || var610 < 0 || var610 >= pfLMap2.hei || pfLMap2.collisions[var607 + var610 * pfLMap2.wid] & 1 != 0);
                 } else {
@@ -1445,13 +1435,20 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             if (var628 && pf.left + pf.wid - 1 - this.hero.cx >= 3) {
                 this.stopDodgeOnCliff = true;
             }
+            var var688: Bool;
             if (this.hero.dir == -1) {
+                var pfLMap3: LevelMap;
                 pfLMap3 = pf.lMap;
+                var var645: Int;
                 var645 = pf.left - 1;
+                var pfWalkY2: Int;
                 pfWalkY2 = pf.walkY;
                 if (!(var645 < 0 || var645 >= pfLMap3.wid || pfWalkY2 < 0 || pfWalkY2 >= pfLMap3.hei || pfLMap3.collisions[var645 + pfWalkY2 * pfLMap3.wid] & 1 != 0)) {
+                    var pfLMap4: LevelMap;
                     pfLMap4 = pf.lMap;
+                    var var667: Int;
                     var667 = pf.left - 1;
+                    var var670: Int;
                     var670 = pf.walkY + 1;
                     var688 = !(var667 < 0 || var667 >= pfLMap4.wid || var670 < 0 || var670 >= pfLMap4.hei || pfLMap4.collisions[var667 + var670 * pfLMap4.wid] & 1 != 0);
                 } else {
@@ -1481,17 +1478,20 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             var hero14: en.Hero = this.hero;
             var spdComboKills2: Float = hero14.spdComboKills;
             var props2: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = hero14.get_infos().props;
+            var var752: Float;
             if (spdComboKills2 >= props2.speedComboMaxMobs) {
                 var752 = 1.0;
             } else {
                 var752 = (hero14.spdComboKills >= hero14.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0);
             }
             var var759: Float = 1.0 + propsSpeedComboRoll * var752;
+            var var772: Float;
             if (this.hero.affects[116].length > 0) {
                 var772 = this.hero.getHighestAffectValue(116);
             } else {
                 var772 = 0.0;
             }
+            var var784: Null<Float>;
             if (this.hero.affects[72].length > 0) {
                 var784 = (cast Data.item.byId.get("P_Traps") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.prct2;
             } else {
@@ -1505,45 +1505,38 @@ class DodgeRoll extends tool.mainSkills.Dodge {
     }
 
     public override function onEnd(): Void {
-        var e: tool.Team.TeamIterator;
-        var var48: tool.Team;
-        var e1: Entity;
-        var hero3: en.Hero;
-        var var17: Bool;
-        var var18: Float;
-        var var57: Float;
-        var var65: Float;
-        var var71: Float;
-        var var79: Float;
-        var cd2: tool.Cooldown;
-        var var102: Float;
-        var get2: tool.Cooldown.CdInst;
-        var var29: tool.Cooldown.CdInst;
-        var var154: Bool;
-        var var182: Bool;
-        var var206: Bool;
         super.onEnd();
         if (!this.cd.fastCheck.exists(1243611136) && !ui.Console.ME.flags.exists("roll")) {
             var hero2: en.Hero = this.hero;
+            var e: tool.Team.TeamIterator;
             if (hero2._team == null) {
                 e = null;
             } else {
+                var var48: tool.Team;
                 var48 = hero2._team;
                 e = var48.opponentsIterator.reset(var48);
             }
             while (e.hasNext()) {
+                var e1: Entity;
                 e1 = e.next();
+                var var17: Bool;
                 if (Std.is(e1, en.Mob)) {
+                    var hero3: en.Hero;
                     hero3 = this.hero;
                     if (e1 == null) {
                         var17 = false;
                     } else {
+                        var var18: Float;
                         if (e1 == null) {
                             var18 = 99999.0;
                         } else {
+                            var var57: Float;
                             var57 = (hero3.cx + hero3.xr) * 24.0;
+                            var var65: Float;
                             var65 = (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5;
+                            var var71: Float;
                             var71 = (e1.cx + e1.xr) * 24.0;
+                            var var79: Float;
                             var79 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
                             var18 = (var57 - var71) * (var57 - var71) + (var65 - var79) * (var65 - var79);
                         }
@@ -1554,9 +1547,13 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 }
                 if (var17) {
                     this.extendDodgeRoll(0.1);
+                    var cd2: tool.Cooldown;
                     cd2 = this.cd;
+                    var var102: Float;
                     var102 = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
+                    var get2: tool.Cooldown.CdInst;
                     get2 = cd2.fastCheck.get(1243611136);
+                    var var29: tool.Cooldown.CdInst;
                     if (get2 != null) {
                         if (var102 < get2.frames) {
                             if (!false) {
@@ -1647,6 +1644,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         var map2: LevelMap = this.hero._level.map;
         var heroCx: Int = this.hero.cx;
         var heroCy: Int = this.hero.cy;
+        var var154: Bool;
         if (heroCx < 0 || heroCx >= map2.wid || heroCy < 0 || heroCy >= map2.hei || map2.collisions[heroCx + heroCy * map2.wid] & 1 != 0) {
             var map3: LevelMap = this.hero._level.map;
             var heroCx2: Int = this.hero.cx;
@@ -1655,6 +1653,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         } else {
             var154 = false;
         }
+        var var182: Bool;
         if (var154) {
             this.extendDodgeRoll(0.1);
             var map5: LevelMap = this.hero._level.map;
@@ -1665,6 +1664,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             this.applyEndDodgeMovement();
             return;
         }
+        var var206: Bool;
         if (var182) {
             var map4: LevelMap = this.hero._level.map;
             var var189: Int = this.hero.cx + this.hero.dir;
@@ -1708,60 +1708,41 @@ class DodgeRoll extends tool.mainSkills.Dodge {
     }
 
     public function applyDodgeMovement(): Void {
-        var var7: LevelMap;
-        var var53: LevelMap;
-        var cx2: Int;
-        var var55: Int;
-        var yr2: Float;
-        var var13: LevelMap;
-        var groundYr: Float;
-        var var23: Bool;
-        var var78: LevelMap;
-        var var80: Int;
-        var var81: Int;
-        var var99: Float;
-        var propsSpeedComboRoll: Float;
-        var hero3: en.Hero;
-        var spdComboKills2: Float;
-        var props2: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; };
-        var var106: Float;
-        var var113: Float;
-        var var122: Float;
-        var var133: Null<Float>;
-        var var31: Float;
-        var var184: Float;
-        var propsSpeedComboRoll2: Float;
-        var hero4: en.Hero;
-        var spdComboKills3: Float;
-        var props3: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; };
-        var var196: Float;
-        var var205: Float;
-        var var218: Float;
-        var var235: Null<Float>;
         if (this.hero.ignoreGround == null) {
             var heroDx: Float = this.hero.dx;
             var hero2: en.Hero = this.hero;
+            var var23: Bool;
             if (hero2._level != null) {
+                var var7: LevelMap;
                 if (hero2._level == null) {
                     var7 = null;
                 } else {
                     var7 = hero2._level.map;
                 }
                 if (var7 != null) {
+                    var var53: LevelMap;
                     if (hero2._level == null) {
                         var53 = null;
                     } else {
                         var53 = hero2._level.map;
                     }
+                    var cx2: Int;
                     cx2 = hero2.cx;
+                    var var55: Int;
                     var55 = hero2.cy + 1;
+                    var var78: LevelMap;
+                    var var80: Int;
+                    var var81: Int;
                     if (cx2 < 0 || cx2 >= var53.wid || var55 < 0 || var55 >= var53.hei || var53.collisions[cx2 + var55 * var53.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = hero2.yr;
+                        var var13: LevelMap;
                         if (hero2._level == null) {
                             var13 = null;
                         } else {
                             var13 = hero2._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var13.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                         if (yr2 >= groundYr && hero2.dy == 0.0) {
                             var23 = true;
@@ -1799,23 +1780,33 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             } else {
                 var23 = false;
             }
+            var var31: Float;
             if (var23) {
+                var var99: Float;
                 var99 = this.hero.dir * cast(this.skillInfos.props.speed, Float);
+                var propsSpeedComboRoll: Float;
                 propsSpeedComboRoll = this.hero.get_infos().props.speedComboRoll;
+                var hero3: en.Hero;
                 hero3 = this.hero;
+                var spdComboKills2: Float;
                 spdComboKills2 = hero3.spdComboKills;
+                var props2: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; };
                 props2 = hero3.get_infos().props;
+                var var106: Float;
                 if (spdComboKills2 >= props2.speedComboMaxMobs) {
                     var106 = 1.0;
                 } else {
                     var106 = (hero3.spdComboKills >= hero3.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0);
                 }
+                var var113: Float;
                 var113 = 1.0 + propsSpeedComboRoll * var106;
+                var var122: Float;
                 if (this.hero.affects[116].length > 0) {
                     var122 = this.hero.getHighestAffectValue(116);
                 } else {
                     var122 = 0.0;
                 }
+                var var133: Null<Float>;
                 if (this.hero.affects[72].length > 0) {
                     var133 = (cast Data.item.byId.get("P_Traps") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.prct2;
                 } else {
@@ -1823,22 +1814,31 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 }
                 var31 = var99 * (var113 + 0.33 * (var122 + cast(var133, Float) + (this.hero.affects[69].length > 0 ? 0.4 : 0.0) + (this.hero.affects[71].length > 0 ? 0.2 : 0.0) + (this.hero.affects[70].length > 0 ? 0.2 : 0.0) + this.hero.activeSkillsManager.getDodgeSpeedMul()));
             } else {
+                var var184: Float;
                 var184 = this.hero.dir * cast(this.skillInfos.props.speed, Float) * 0.7;
+                var propsSpeedComboRoll2: Float;
                 propsSpeedComboRoll2 = this.hero.get_infos().props.speedComboRoll;
+                var hero4: en.Hero;
                 hero4 = this.hero;
+                var spdComboKills3: Float;
                 spdComboKills3 = hero4.spdComboKills;
+                var props3: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; };
                 props3 = hero4.get_infos().props;
+                var var196: Float;
                 if (spdComboKills3 >= props3.speedComboMaxMobs) {
                     var196 = 1.0;
                 } else {
                     var196 = (hero4.spdComboKills >= hero4.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0);
                 }
+                var var205: Float;
                 var205 = 1.0 + propsSpeedComboRoll2 * var196;
+                var var218: Float;
                 if (this.hero.affects[116].length > 0) {
                     var218 = this.hero.getHighestAffectValue(116);
                 } else {
                     var218 = 0.0;
                 }
+                var var235: Null<Float>;
                 if (this.hero.affects[72].length > 0) {
                     var235 = (cast Data.item.byId.get("P_Traps") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.prct2;
                 } else {
@@ -1925,9 +1925,9 @@ class DodgeRoll extends tool.mainSkills.Dodge {
     }
 
     public override function canPreventStuckInWall(cx: Int, cy: Int): Bool {
-        var var17: Int;
         if (super.isActive()) {
             var map2: LevelMap = this.hero._level.map;
+            var var17: Int;
             if (cx >= 0 && cx < map2.wid && cy >= 0 && cy < map2.hei) {
                 var17 = map2.collisions[cx + cy * map2.wid];
             } else {

@@ -26,14 +26,6 @@ class PurpleElevatorButton extends en.Interactive {
     }
 
     public function set_isActivated(v: Bool): Bool {
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var52: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var54: LibGroup;
-        var var57: FrameData;
         if (v != this.isActivated && this.spr != null) {
             var spr2: HSprite = this.spr;
             var var7: String = (v ? "switchPurpleDown" : "switchPurpleUp");
@@ -54,6 +46,7 @@ class PurpleElevatorButton extends en.Interactive {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = spr2.pivot;
                     pivot2.centerFactorX = spr2.lib.defaultCenterX;
                     pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -65,21 +58,28 @@ class PurpleElevatorButton extends en.Interactive {
                 spr2.groupName = var7;
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                var lib3: SpriteLib;
                 lib3 = spr2.lib;
+                var groupName2: String;
                 groupName2 = spr2.groupName;
+                var var52: LibGroup;
                 if (groupName2 == null) {
                     var52 = lib3.currentGroup;
                 } else {
                     var52 = lib3.groups.get(groupName2);
                 }
                 spr2.group = var52;
+                var lib2: SpriteLib;
                 lib2 = spr2.lib;
+                var groupName3: String;
                 groupName3 = spr2.groupName;
+                var var54: LibGroup;
                 if (groupName3 == null) {
                     var54 = lib2.currentGroup;
                 } else {
                     var54 = lib2.groups.get(groupName3);
                 }
+                var var57: FrameData;
                 if (var54 == null) {
                     var57 = null;
                 } else {
@@ -108,13 +108,13 @@ class PurpleElevatorButton extends en.Interactive {
     }
 
     public override function init(): Void {
-        var var11: Room;
-        var var12: LevelMap;
         super.init();
         for (elevator in (cast pr.Level.inlineL41(this._level.entitiesByClass, 24519) : Array<en.inter.elevator.PurpleElevator>)) {
+            var var11: Room;
             if (elevator._level == null) {
                 var11 = null;
             } else {
+                var var12: LevelMap;
                 if (elevator._level == null) {
                     var12 = null;
                 } else {
@@ -150,11 +150,6 @@ class PurpleElevatorButton extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var23: Room;
-        var var24: LevelMap;
-        var var54: Room;
-        var var56: LevelMap;
-        var playEventOn2: Event;
         super.onActivate(by, lp);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -163,9 +158,11 @@ class PurpleElevatorButton extends en.Interactive {
         this._level.fx.activateATSwitch(this, 10946356);
         this._level.fx.radiusATSwitch(super.get_headX(), super.get_headY(), 10946356);
         if (this.elevatorTarget != null) {
+            var var23: Room;
             if (this._level == null) {
                 var23 = null;
             } else {
+                var var24: LevelMap;
                 if (this._level == null) {
                     var24 = null;
                 } else {
@@ -174,9 +171,11 @@ class PurpleElevatorButton extends en.Interactive {
                 var23 = var24.getRoomAt(this.cx, this.cy);
             }
             var m: Marker = var23.getMarker("SpecialEquipment", null);
+            var var54: Room;
             if (this._level == null) {
                 var54 = null;
             } else {
+                var var56: LevelMap;
                 if (this._level == null) {
                     var56 = null;
                 } else {
@@ -196,6 +195,7 @@ class PurpleElevatorButton extends en.Interactive {
             elevatorTarget2.moveDir = ((elevatorTarget2.cy + elevatorTarget2.yr) * 24.0 < elevatorTarget2.ty ? 1 : -1);
             if ((elevatorTarget2.cy + elevatorTarget2.yr) * 24.0 != elevatorTarget2.ty) {
                 elevatorTarget2._level.lAudio.playEventAt(elevatorTarget2.sfxElevatorStart, (elevatorTarget2.cx + elevatorTarget2.xr) * 24.0, (elevatorTarget2.cy + elevatorTarget2.yr) * 24.0, null, null, null);
+                var playEventOn2: Event;
                 playEventOn2 = elevatorTarget2._level.lAudio.playEventOn(elevatorTarget2.sfxElevatorLoop, elevatorTarget2, null, null, null);
                 playEventOn2.fadeInTime = 1.5;
                 playEventOn2.holdWhile(elevatorTarget2.isMoving, true, 0.0, null);

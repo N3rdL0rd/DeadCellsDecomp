@@ -9,7 +9,6 @@ class TentacleDLC3Cine extends GameCinematic {
     public var itemsGiven: Bool;
 
     public function new(h: en.Hero, _tentacle: en.MessengerTtcl, _note: en.inter.TentacleNote, bringKey: Bool) {
-        var var16: Null<Int>;
         this.itemsGiven = false;
         super();
         this.bringKey = bringKey;
@@ -18,6 +17,7 @@ class TentacleDLC3Cine extends GameCinematic {
         this.note = _note;
         this.tentacle.spot = this.hero.cx - 4;
         var userStory: tool.StoryManager = pr.Game.ME.user.story;
+        var var16: Null<Int>;
         if (userStory.counters.exists("seenStaphyCine")) {
             var16 = userStory.counters.get("seenStaphyCine");
         } else {

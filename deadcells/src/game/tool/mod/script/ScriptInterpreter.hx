@@ -16,7 +16,6 @@ class ScriptInterpreter extends hscript.Interp {
     }
 
     public function loadScripts(_path: String): Void {
-        var fileContent: String;
         if (this.active) {
             return;
         }
@@ -27,6 +26,7 @@ class ScriptInterpreter extends hscript.Interp {
             this.active = list.length > 0;
             for (s in list) {
                 if (!sys.FileSystem.isDirectory(s) && s.lastIndexOf(".hx", null) == s.length - 3) {
+                    var fileContent: String;
                     fileContent = "";
                     fileContent = sys.io.File.getContent(_path + "/" + s);
                     this.contents.set(s.substr(0, s.length - 3).toLowerCase(), fileContent);
@@ -57,8 +57,8 @@ class ScriptInterpreter extends hscript.Interp {
     }
 
     public function dumpVariables(): Void {
-        var key1: String;
         var key: { function hasNext(): Bool; function next(): String; } = this.variables.keys();
+        var key1: String;
         while (key.hasNext()) {
             key1 = key.next();
         }

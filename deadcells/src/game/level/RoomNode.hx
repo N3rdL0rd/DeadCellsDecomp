@@ -61,11 +61,11 @@ class RoomNode {
     }
 
     public static function copyRec(root: RoomNode): RoomNode {
-        var k1: RoomNode;
         var map: haxe.ds.ObjectMap<Dynamic,RoomNode> = new haxe.ds.ObjectMap<Dynamic,RoomNode>();
         var rootCopy: RoomNode = root.copy(null, null, map);
         var k: { function hasNext(): Bool; function next(): RoomNode; } = map.keys();
         while (k.hasNext()) {
+            var k1: RoomNode;
             k1 = k.next();
             if (k1.subTeleportTo != null) {
                 var get2: RoomNode = map.get(k1.subTeleportTo);
@@ -76,14 +76,14 @@ class RoomNode {
     }
 
     public function setUID(_uid: String): Void {
-        var i: Int;
-        var buid: String;
         if (_uid != this.uid || this.uid == null) {
             if (this.struct != null) {
                 if (_uid == null) {
                     _uid = this.rType;
                 }
+                var i: Int;
                 i = 0;
+                var buid: String;
                 buid = _uid;
                 if (this.uid != null && this.uid != "") {
                     this.struct.nodes.remove(this.uid);
@@ -276,7 +276,6 @@ class RoomNode {
     }
 
     public function calcDistanceCond(f: ((RoomNode) -> Bool), checkThis: Bool): Int {
-        var eParent: RoomNode;
         if (checkThis && f(this)) {
             return 0;
         }
@@ -289,6 +288,7 @@ class RoomNode {
                 if ((e != this || checkThis) && f(e)) {
                     return l;
                 }
+                var eParent: RoomNode;
                 eParent = e.parent;
                 if (eParent != null && !done.exists(eParent.uid)) {
                     done.set(eParent.uid, true);
@@ -364,19 +364,19 @@ class RoomNode {
     }
 
     public function addBetween(start: String, ends: Dynamic, minSpawnDist: Null<Int> = 0): RoomNode {
-        var var23: String;
-        var var11: String;
-        var var28: String;
         var a: Array<RoomNode> = this.struct.listBetween(start, ends, minSpawnDist);
         if (a.length == 0) {
             var var22: String = "No node between " + start + " and ";
+            var var23: String;
             if (ends == null) {
                 var23 = null;
             } else {
                 var23 = Std.string(ends);
             }
             var var24: String = var22 + var23;
+            var var28: String;
             if (cast(minSpawnDist, Int) > 0) {
+                var var11: String;
                 if (minSpawnDist == null) {
                     var11 = null;
                 } else {
@@ -483,11 +483,11 @@ class RoomNode {
     }
 
     public function searchChildren(type: String): RoomNode {
-        var r: RoomNode;
         if (this.rType == type) {
             return this;
         }
         for (n in this.children) {
+            var r: RoomNode;
             r = n.searchChildren(type);
             if (r != null) {
                 return r;
@@ -497,12 +497,12 @@ class RoomNode {
     }
 
     public function searchParent(check: ((RoomNode) -> Bool)): RoomNode {
-        var var5: Bool;
         if (check(this)) {
             return this;
         }
         var n: RoomNode = this.parent;
         while (n != null) {
+            var var5: Bool;
             var5 = check(n);
             if (var5) {
                 return n;

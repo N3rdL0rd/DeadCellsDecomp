@@ -67,8 +67,6 @@ class HangedDeadBody extends en.deco.Pendulum {
     }
 
     public override function initTingle(dir: Int, fromHero: Bool): Void {
-        var var29: Float;
-        var var68: Float;
         super.initTingle(dir, fromHero);
         if (en.deco.HangedDeadBody.tingleSounds == null) {
             en.deco.HangedDeadBody.tingleSounds = [(cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage2.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage3.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage4.wav", hxd.res.Sound) : hxd.res.Sound)];
@@ -76,11 +74,13 @@ class HangedDeadBody extends en.deco.Pendulum {
         if (fromHero && !this.cd.fastCheck.exists(832569344)) {
             var lAudio2: LevelAudio = this._level.lAudio;
             var var59: hxd.res.Sound = en.deco.HangedDeadBody.tingleSounds[Std.random(en.deco.HangedDeadBody.tingleSounds.length)];
+            var var29: Float;
             if (this.spr != null) {
                 var29 = this.spr.x;
             } else {
                 var29 = (this.cx + this.xr) * 24.0;
             }
+            var var68: Float;
             if (this.spr != null) {
                 var68 = this.spr.y;
             } else {

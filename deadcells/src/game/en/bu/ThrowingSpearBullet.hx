@@ -36,7 +36,6 @@ class ThrowingSpearBullet extends en.Bullet {
     }
 
     public override function initAmmo(a: en.loot.Ammo): Void {
-        var var40: Float;
         super.initAmmo(a);
         var sprPivot: SpritePivot = a.spr.pivot;
         sprPivot.centerFactorX = 0.88;
@@ -46,6 +45,7 @@ class ThrowingSpearBullet extends en.Bullet {
         var var34: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
         a.sprScaleX = a.sprScaleY = var34 * 0.8;
         a.setGlowColor(this.glowColIn, this.glowColOut, null, null);
+        var var40: Float;
         if (this.cd.fastCheck.exists(1512046592)) {
             var40 = 0.5;
         } else {
@@ -217,10 +217,6 @@ class ThrowingSpearBullet extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var28: LibGroup;
-        var var69: LibGroup;
-        var var33: FrameData;
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -238,6 +234,7 @@ class ThrowingSpearBullet extends en.Bullet {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -251,6 +248,7 @@ class ThrowingSpearBullet extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var28: LibGroup;
             if (groupName2 == null) {
                 var28 = lib3.currentGroup;
             } else {
@@ -259,11 +257,13 @@ class ThrowingSpearBullet extends en.Bullet {
             spr2.group = var28;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var69: LibGroup;
             if (groupName3 == null) {
                 var69 = lib2.currentGroup;
             } else {
                 var69 = lib2.groups.get(groupName3);
             }
+            var var33: FrameData;
             if (var69 == null) {
                 var33 = null;
             } else {

@@ -11,7 +11,6 @@ import libs.misc.Tweenie.Tween;
 
 class SecretExitOpening extends GameCinematic {
     public function new(hero: en.Hero, lever: en.inter.SecretLever, portal: en.inter.Portal) {
-        var var172: Bool;
         super();
         var c: Int = (portal.isExit ? 16301458 : 8450041);
         var oc: Int = (!portal.isExit ? 16301458 : 8450041);
@@ -175,6 +174,7 @@ class SecretExitOpening extends GameCinematic {
         var curLevelMap: LevelMap = pr.Game.ME.curLevel.map;
         var var32: Null<Int> = 3;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = curLevelMap.infos.flagsProps;
+        var var172: Bool;
         if (null != null) {
             var172 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {

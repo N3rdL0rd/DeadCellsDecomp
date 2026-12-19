@@ -68,23 +68,16 @@ class Tailor extends en.inter.Npc {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var17: Room;
-        var var18: LevelMap;
-        var var19: Room;
-        var var52: LevelMap;
-        var var28: User;
-        var countUnlockedSkin2: Int;
-        var gc1: GameCinematic;
-        var var219: User;
-        var gc2: GameCinematic;
         super.onActivate(by, lp);
         var hero: en.Hero = by;
         var skinner: Skinner = (pr.Level.inlineL41(this._level.entitiesByClass, 29558) : Array<Dynamic>)[0];
         if (this.progress == 0) {
             for (fe in (cast pr.Level.inlineL41(this._level.entitiesByClass, 8781) : Array<en.FocusEntity>)) {
+                var var17: Room;
                 if (fe._level == null) {
                     var17 = null;
                 } else {
+                    var var18: LevelMap;
                     if (fe._level == null) {
                         var18 = null;
                     } else {
@@ -92,9 +85,11 @@ class Tailor extends en.inter.Npc {
                     }
                     var17 = var18.getRoomAt(fe.cx, fe.cy);
                 }
+                var var19: Room;
                 if (skinner._level == null) {
                     var19 = null;
                 } else {
+                    var var52: LevelMap;
                     if (skinner._level == null) {
                         var52 = null;
                     } else {
@@ -139,14 +134,19 @@ class Tailor extends en.inter.Npc {
             gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
             gc.onSkip = this.onComplete;
         } else {
+            var var219: User;
+            var gc2: GameCinematic;
             if (this.progress == 1) {
+                var var28: User;
                 if (this._level == null) {
                     var28 = null;
                 } else {
                     var28 = this._level.game.user;
                 }
+                var countUnlockedSkin2: Int;
                 countUnlockedSkin2 = var28.countUnlockedSkin();
                 if (countUnlockedSkin2 > 15) {
+                    var gc1: GameCinematic;
                     gc1 = new GameCinematic();
                     gc1.cm.__beginNewQueue();
                     gc1.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
@@ -231,10 +231,6 @@ class Tailor extends en.inter.Npc {
     }
 
     public function dance(): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var26: Float;
         super.lookAt(this._level.game.hero);
         var var6: hl.NativeArray<String> = new hl.NativeArray<String>(4);
         var langT: GetText = Lang.t;
@@ -250,9 +246,13 @@ class Tailor extends en.inter.Npc {
         if (this.life > 0 && !this.destroyed) {
             super.say(var68, null, null, null);
             if (this.lastSay != null) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
+                var var26: Float;
                 if (get2 == null) {
                     var26 = 0.0;
                 } else {
@@ -279,20 +279,17 @@ class Tailor extends en.inter.Npc {
     }
 
     public function onComplete(): Void {
-        var var12: Room;
-        var var13: LevelMap;
-        var var14: Room;
-        var var63: LevelMap;
-        var var20: User;
         var var25: String = "";
         var var24: String = "";
         var var144: User;
         var var148: User;
         var skinner: Skinner = (pr.Level.inlineL41(this._level.entitiesByClass, 29558) : Array<Dynamic>)[0];
         for (fe in (cast pr.Level.inlineL41(this._level.entitiesByClass, 8781) : Array<en.FocusEntity>)) {
+            var var12: Room;
             if (fe._level == null) {
                 var12 = null;
             } else {
+                var var13: LevelMap;
                 if (fe._level == null) {
                     var13 = null;
                 } else {
@@ -300,9 +297,11 @@ class Tailor extends en.inter.Npc {
                 }
                 var12 = var13.getRoomAt(fe.cx, fe.cy);
             }
+            var var14: Room;
             if (skinner._level == null) {
                 var14 = null;
             } else {
+                var var63: LevelMap;
                 if (skinner._level == null) {
                     var63 = null;
                 } else {
@@ -323,6 +322,7 @@ class Tailor extends en.inter.Npc {
                     i = tool.InventItem.fromItem("Comb", this._level.map.lootLevel);
                 }
             }
+            var var20: User;
             if (this._level == null) {
                 var20 = null;
             } else {
@@ -425,167 +425,70 @@ class Tailor extends en.inter.Npc {
     }
 
     public override function fixedUpdate(): Void {
-        var var6: Float;
-        var var73: Float;
-        var var78: Float;
-        var var91: Float;
-        var var23: Bool;
-        var var21: LevelMap;
-        var hCx: Int;
-        var hCy: Int;
-        var var122: Bool;
-        var var128: Int;
-        var var136: Int;
-        var var145: Int;
-        var var158: Int;
-        var var159: Int;
-        var var33: Int;
-        var var34: Int;
-        var var35: Int;
-        var var161: LevelMap;
-        var var26: LevelMap;
-        var var41: Bool;
-        var var247: LevelMap;
-        var var249: Int;
-        var var252: Int;
-        var var44: Bool;
-        var var45: SpotFlags;
-        var var257: Int;
-        var var263: LevelMap;
-        var var39: LevelMap;
-        var var48: Bool;
-        var var354: LevelMap;
-        var var356: Int;
-        var var359: Int;
-        var var49: Bool;
-        var var364: SpotFlags;
-        var var368: Int;
-        var var373: Bool;
-        var var376: Int;
-        var var377: Int;
-        var var379: Int;
-        var var381: Int;
-        var var382: Bool;
-        var var383: Int;
-        var var384: Int;
-        var var385: Int;
-        var var386: Int;
-        var var388: Int;
-        var var392: Int;
-        var var53: Int;
-        var var54: Int;
-        var var393: Bool;
-        var var56: Int;
-        var var396: LevelMap;
-        var wid2: Int;
-        var var415: Bool;
-        var wid3: Int;
-        var var429: LevelMap;
-        var var62: Bool;
-        var var483: LevelMap;
-        var var485: Int;
-        var wid4: Int;
-        var var488: Int;
-        var var64: Bool;
-        var var493: SpotFlags;
-        var var497: Int;
-        var var503: Int;
-        var var509: Int;
-        var var512: LevelMap;
-        var wid5: Int;
-        var var534: Bool;
-        var wid6: Int;
-        var var548: LevelMap;
-        var var603: Bool;
-        var var605: LevelMap;
-        var var607: Int;
-        var wid7: Int;
-        var var610: Int;
-        var var613: Bool;
-        var var616: SpotFlags;
-        var var620: Int;
-        var var626: Int;
-        var var630: Int;
-        var var631: Int;
-        var var632: Int;
-        var var633: Int;
-        var var65: ((Int, Int) -> Bool);
-        var var637: Int;
-        var var638: Int;
-        var var640: Int;
-        var var642: Int;
-        var var643: Bool;
-        var var644: Int;
-        var var645: Int;
-        var var646: Int;
-        var var647: Int;
-        var var651: Int;
-        var var655: Int;
-        var var656: Int;
-        var var657: Int;
-        var var658: Bool;
-        var var661: Int;
-        var var665: Int;
-        var var671: Int;
-        var var675: Int;
-        var var684: LevelMap;
-        var var687: LevelMap;
-        var hCx2: Int;
-        var var692: Int;
-        var hYr: Float;
-        var var712: LevelMap;
-        var groundYr: Float;
-        var var744: Bool;
-        var var724: LevelMap;
-        var var726: Int;
-        var var727: Int;
-        var var790: Int;
-        var var809: Float;
-        var var813: Bool;
         super.fixedUpdate();
         var h: en.Hero = this._level.game.hero;
+        var var6: Float;
         if (h == null) {
             var6 = 99999.0;
         } else {
+            var var73: Float;
             if (h == null) {
                 var73 = 99999.0;
             } else {
+                var var78: Float;
                 var78 = this.cx + this.xr - (h.cx + h.xr);
+                var var91: Float;
                 var91 = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
                 var73 = var78 * var78 + var91 * var91;
             }
             var6 = Math.sqrt(var73);
         }
+        var var122: Bool;
         if (var6 <= 10.0) {
+            var var23: Bool;
             if (!Std.is(h, en.inter.Door) && !Std.is(h, en.active.EtheralDoorSocle)) {
                 var23 = false;
             } else {
+                var var21: LevelMap;
                 if (this._level == null) {
                     var21 = null;
                 } else {
                     var21 = this._level.map;
                 }
+                var hCx: Int;
                 hCx = h.cx;
+                var hCy: Int;
                 hCy = h.cy;
                 var23 = hCx < 0 || hCx >= var21.wid || hCy < 0 || hCy >= var21.hei || var21.collisions[hCx + hCy * var21.wid] & 1 != 0;
             }
             if (var23) {
                 var122 = super.sightCheckCase(h.cx - 1, h.cy, false, null) || super.sightCheckCase(h.cx + 1, h.cy, false, null);
             } else {
+                var var128: Int;
                 var128 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var var136: Int;
                 var136 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var var145: Int;
                 var145 = Std.int((h.cx + h.xr) * 24.0 / 24.0);
+                var var158: Int;
                 var158 = Std.int(((h.cy + h.yr) * 24.0 - h.hei * 0.5) / 24.0);
                 if (null != null) {
+                    var var159: Int;
                     var159 = var128;
+                    var var33: Int;
                     var33 = var136;
+                    var var34: Int;
                     var34 = var145;
+                    var var35: Int;
                     var35 = var158;
+                    var var161: LevelMap;
                     if (this._level == null) {
                         var161 = null;
                     } else {
                         var161 = this._level.map;
                     }
+                    var var26: LevelMap;
+                    var var41: Bool;
                     if (var128 >= 0 && var128 < var161.wid && var136 >= 0 && var136 < var161.hei) {
                         if (var128 < 0 || var128 >= var161.wid || var136 < 0 || var136 >= var161.hei || var161.collisions[var128 + var136 * var161.wid] & 1 != 0 && var161.collisions[var128 + var136 * var161.wid] & 4 == 0) {
                             if (false) {
@@ -637,19 +540,25 @@ class Tailor extends en.inter.Npc {
                             var41 = false;
                         }
                     }
+                    var var44: Bool;
                     if (!var41) {
+                        var var247: LevelMap;
                         if (this._level == null) {
                             var247 = null;
                         } else {
                             var247 = this._level.map;
                         }
+                        var var249: Int;
                         var249 = cast(null, Int);
+                        var var252: Int;
                         var252 = var128 + var136 * var247.wid;
                         if (var252 >= var247.fastSpots.length) {
                             var44 = false;
                         } else {
+                            var var45: SpotFlags;
                             var45 = var247.fastSpots[var252];
                             if (var45 != null) {
+                                var var257: Int;
                                 if (var249 > 31) {
                                     var257 = var45.high;
                                 } else {
@@ -663,12 +572,16 @@ class Tailor extends en.inter.Npc {
                     } else {
                         var44 = true;
                     }
+                    var var373: Bool;
                     if (var44) {
+                        var var263: LevelMap;
                         if (this._level == null) {
                             var263 = null;
                         } else {
                             var263 = this._level.map;
                         }
+                        var var39: LevelMap;
+                        var var48: Bool;
                         if (var145 >= 0 && var145 < var263.wid && var158 >= 0 && var158 < var263.hei) {
                             if (var145 < 0 || var145 >= var263.wid || var158 < 0 || var158 >= var263.hei || var263.collisions[var145 + var158 * var263.wid] & 1 != 0 && var263.collisions[var145 + var158 * var263.wid] & 4 == 0) {
                                 if (false) {
@@ -720,19 +633,25 @@ class Tailor extends en.inter.Npc {
                                 var48 = false;
                             }
                         }
+                        var var49: Bool;
                         if (!var48) {
+                            var var354: LevelMap;
                             if (this._level == null) {
                                 var354 = null;
                             } else {
                                 var354 = this._level.map;
                             }
+                            var var356: Int;
                             var356 = cast(null, Int);
+                            var var359: Int;
                             var359 = var145 + var158 * var354.wid;
                             if (var359 >= var354.fastSpots.length) {
                                 var49 = false;
                             } else {
+                                var var364: SpotFlags;
                                 var364 = var354.fastSpots[var359];
                                 if (var364 != null) {
+                                    var var368: Int;
                                     if (var356 > 31) {
                                         var368 = var364.high;
                                     } else {
@@ -753,10 +672,15 @@ class Tailor extends en.inter.Npc {
                     if (var373) {
                         var122 = false;
                     } else {
+                        var var376: Int;
                         var376 = var158 - var136;
+                        var var377: Int;
                         var377 = var145 - var128;
+                        var var379: Int;
                         var379 = (var376 < 0 ? -var376 : var376);
+                        var var381: Int;
                         var381 = (var377 < 0 ? -var377 : var377);
+                        var var382: Bool;
                         var382 = var379 > var381;
                         if (var379 > var381) {
                             var159 = var136;
@@ -765,36 +689,52 @@ class Tailor extends en.inter.Npc {
                             var35 = var145;
                         }
                         if (var34 < var159) {
+                            var var383: Int;
                             var383 = var159;
                             var159 = var34;
                             var34 = var383;
+                            var var384: Int;
                             var384 = var33;
                             var33 = var35;
                             var35 = var384;
                         }
+                        var var385: Int;
                         var385 = var34 - var159;
+                        var var386: Int;
                         var386 = var35 - var33;
+                        var var388: Int;
                         var388 = Math.floor((var35 - var33 < 0 ? -var386 : var386));
+                        var var392: Int;
                         var392 = Math.floor(var385 / 2.0);
+                        var var53: Int;
                         var53 = var33;
+                        var var54: Int;
                         var54 = (var33 < var35 ? 1 : -1);
+                        var var393: Bool;
                         var393 = true;
                         if (var382) {
+                            var var56: Int;
                             var56 = var34 + 1;
                             for (var394 in var159...var56) {
+                                var var396: LevelMap;
                                 if (this._level == null) {
                                     var396 = null;
                                 } else {
                                     var396 = this._level.map;
                                 }
+                                var var429: LevelMap;
+                                var var62: Bool;
                                 if (var53 >= 0 && var53 < var396.wid && var394 >= 0 && var394 < var396.hei) {
+                                    var var415: Bool;
                                     if (var53 >= 0 && var53 < var396.wid && var394 >= 0 && var394 < var396.hei) {
+                                        var wid2: Int;
                                         wid2 = var396.wid;
                                         var415 = var396.collisions[var53 + var394 * var396.wid] & 1 != 0;
                                     } else {
                                         var415 = true;
                                     }
                                     if (var415) {
+                                        var wid3: Int;
                                         wid3 = var396.wid;
                                         if (var396.collisions[var53 + var394 * var396.wid] & 4 == 0) {
                                             if (false) {
@@ -849,20 +789,27 @@ class Tailor extends en.inter.Npc {
                                         var62 = false;
                                     }
                                 }
+                                var var64: Bool;
                                 if (!var62) {
+                                    var var483: LevelMap;
                                     if (this._level == null) {
                                         var483 = null;
                                     } else {
                                         var483 = this._level.map;
                                     }
+                                    var var485: Int;
                                     var485 = cast(null, Int);
+                                    var wid4: Int;
                                     wid4 = var483.wid;
+                                    var var488: Int;
                                     var488 = var53 + var394 * var483.wid;
                                     if (var488 >= var483.fastSpots.length) {
                                         var64 = false;
                                     } else {
+                                        var var493: SpotFlags;
                                         var493 = var483.fastSpots[var488];
                                         if (var493 != null) {
+                                            var var497: Int;
                                             if (var485 > 31) {
                                                 var497 = var493.high;
                                             } else {
@@ -880,6 +827,7 @@ class Tailor extends en.inter.Npc {
                                     var393 = false;
                                     break;
                                 }
+                                var var503: Int;
                                 var503 = var392 - var388;
                                 var392 = var503;
                                 if (var503 < 0) {
@@ -888,21 +836,28 @@ class Tailor extends en.inter.Npc {
                                 }
                             }
                         } else {
+                            var var509: Int;
                             var509 = var34 + 1;
                             for (var510 in var159...var509) {
+                                var var512: LevelMap;
                                 if (this._level == null) {
                                     var512 = null;
                                 } else {
                                     var512 = this._level.map;
                                 }
+                                var var548: LevelMap;
+                                var var603: Bool;
                                 if (var510 >= 0 && var510 < var512.wid && var53 >= 0 && var53 < var512.hei) {
+                                    var var534: Bool;
                                     if (var510 >= 0 && var510 < var512.wid && var53 >= 0 && var53 < var512.hei) {
+                                        var wid5: Int;
                                         wid5 = var512.wid;
                                         var534 = var512.collisions[var510 + var53 * var512.wid] & 1 != 0;
                                     } else {
                                         var534 = true;
                                     }
                                     if (var534) {
+                                        var wid6: Int;
                                         wid6 = var512.wid;
                                         if (var512.collisions[var510 + var53 * var512.wid] & 4 == 0) {
                                             if (false) {
@@ -957,20 +912,27 @@ class Tailor extends en.inter.Npc {
                                         var603 = false;
                                     }
                                 }
+                                var var613: Bool;
                                 if (!var603) {
+                                    var var605: LevelMap;
                                     if (this._level == null) {
                                         var605 = null;
                                     } else {
                                         var605 = this._level.map;
                                     }
+                                    var var607: Int;
                                     var607 = cast(null, Int);
+                                    var wid7: Int;
                                     wid7 = var605.wid;
+                                    var var610: Int;
                                     var610 = var510 + var53 * var605.wid;
                                     if (var610 >= var605.fastSpots.length) {
                                         var613 = false;
                                     } else {
+                                        var var616: SpotFlags;
                                         var616 = var605.fastSpots[var610];
                                         if (var616 != null) {
+                                            var var620: Int;
                                             if (var607 > 31) {
                                                 var620 = var616.high;
                                             } else {
@@ -988,6 +950,7 @@ class Tailor extends en.inter.Npc {
                                     var393 = false;
                                     break;
                                 }
+                                var var626: Int;
                                 var626 = var392 - var388;
                                 var392 = var626;
                                 if (var626 < 0) {
@@ -999,20 +962,30 @@ class Tailor extends en.inter.Npc {
                         var122 = var393;
                     }
                 } else {
+                    var var630: Int;
                     var630 = var128;
+                    var var631: Int;
                     var631 = var136;
+                    var var632: Int;
                     var632 = var145;
+                    var var633: Int;
                     var633 = var158;
+                    var var65: ((Int, Int) -> Bool);
                     if (false) {
                         var65 = this.isPositionEmptyWithoutOneWay;
                     } else {
                         var65 = this.isPositionEmpty;
                     }
                     if (var65(var128, var136) && var65(var145, var158)) {
+                        var var637: Int;
                         var637 = var158 - var136;
+                        var var638: Int;
                         var638 = var145 - var128;
+                        var var640: Int;
                         var640 = (var637 < 0 ? -var637 : var637);
+                        var var642: Int;
                         var642 = (var638 < 0 ? -var638 : var638);
+                        var var643: Bool;
                         var643 = var640 > var642;
                         if (var640 > var642) {
                             var630 = var136;
@@ -1021,27 +994,38 @@ class Tailor extends en.inter.Npc {
                             var633 = var145;
                         }
                         if (var632 < var630) {
+                            var var644: Int;
                             var644 = var630;
                             var630 = var632;
                             var632 = var644;
+                            var var645: Int;
                             var645 = var631;
                             var631 = var633;
                             var633 = var645;
                         }
+                        var var646: Int;
                         var646 = var632 - var630;
+                        var var647: Int;
                         var647 = var633 - var631;
+                        var var651: Int;
                         var651 = Math.floor((var633 - var631 < 0 ? -var647 : var647));
+                        var var655: Int;
                         var655 = Math.floor(var646 / 2.0);
+                        var var656: Int;
                         var656 = var631;
+                        var var657: Int;
                         var657 = (var631 < var633 ? 1 : -1);
+                        var var658: Bool;
                         var658 = true;
                         if (var643) {
+                            var var661: Int;
                             var661 = var632 + 1;
                             for (var662 in var630...var661) {
                                 if (!var65(var656, var662)) {
                                     var658 = false;
                                     break;
                                 }
+                                var var665: Int;
                                 var665 = var655 - var651;
                                 var655 = var665;
                                 if (var665 < 0) {
@@ -1050,12 +1034,14 @@ class Tailor extends en.inter.Npc {
                                 }
                             }
                         } else {
+                            var var671: Int;
                             var671 = var632 + 1;
                             for (var672 in var630...var671) {
                                 if (!var65(var672, var656)) {
                                     var658 = false;
                                     break;
                                 }
+                                var var675: Int;
                                 var675 = var655 - var651;
                                 var655 = var675;
                                 if (var675 < 0) {
@@ -1073,28 +1059,39 @@ class Tailor extends en.inter.Npc {
         } else {
             var122 = false;
         }
+        var var744: Bool;
         if (var122 && this.progress <= 2) {
             if (h._level != null) {
+                var var684: LevelMap;
                 if (h._level == null) {
                     var684 = null;
                 } else {
                     var684 = h._level.map;
                 }
                 if (var684 != null) {
+                    var var687: LevelMap;
                     if (h._level == null) {
                         var687 = null;
                     } else {
                         var687 = h._level.map;
                     }
+                    var hCx2: Int;
                     hCx2 = h.cx;
+                    var var692: Int;
                     var692 = h.cy + 1;
+                    var var724: LevelMap;
+                    var var726: Int;
+                    var var727: Int;
                     if (hCx2 < 0 || hCx2 >= var687.wid || var692 < 0 || var692 >= var687.hei || var687.collisions[hCx2 + var692 * var687.wid] & 1 != 0) {
+                        var hYr: Float;
                         hYr = h.yr;
+                        var var712: LevelMap;
                         if (h._level == null) {
                             var712 = null;
                         } else {
                             var712 = h._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var712.getGroundYr(h.cx, h.cy, h.xr, h.yr);
                         if (hYr >= groundYr && h.dy == 0.0) {
                             var744 = true;
@@ -1141,12 +1138,15 @@ class Tailor extends en.inter.Npc {
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir2: Int = this.dir;
+            var var790: Int;
             if (gameHero == null) {
                 var790 = this.dir;
             } else {
                 var790 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
             }
+            var var813: Bool;
             if (dir2 != var790) {
+                var var809: Float;
                 var809 = this._level.game.hero.cx - this.cx;
                 var813 = (var809 < 0.0 ? -var809 : var809) >= 2.0;
             } else {

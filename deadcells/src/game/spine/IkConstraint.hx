@@ -30,22 +30,6 @@ class IkConstraint implements spine.Constraint {
     }
 
     public static function applyOne(bone: spine.Bone, targetX: Float, targetY: Float, alpha: Float): Void {
-        var a2: Float;
-        var b2: Float;
-        var c2: Float;
-        var d2: Float;
-        var var70: Float;
-        var var73: Float;
-        var var75: Float;
-        var var85: Float;
-        var var86: Float;
-        var var17: Float;
-        var var18: Float;
-        var var88: Float;
-        var var92: Float;
-        var var96: Float;
-        var var100: Float;
-        var var110: Float;
         if (!bone.appliedValid) {
             bone.appliedValid = true;
             var boneParent: spine.Bone = bone.parent;
@@ -58,26 +42,42 @@ class IkConstraint implements spine.Constraint {
                 bone.ashearX = 0.0;
                 bone.ashearY = Math.atan2(bone.a * bone.b + bone.c * bone.d, bone.a * bone.d - bone.b * bone.c) * spine.utils.SpineUtils.radDeg;
             } else {
+                var a2: Float;
                 a2 = boneParent.a;
+                var b2: Float;
                 b2 = boneParent.b;
+                var c2: Float;
                 c2 = boneParent.c;
+                var d2: Float;
                 d2 = boneParent.d;
+                var var70: Float;
                 var70 = 1.0 / (a2 * d2 - b2 * c2);
+                var var73: Float;
                 var73 = bone.worldX - boneParent.worldX;
+                var var75: Float;
                 var75 = bone.worldY - boneParent.worldY;
                 bone.ax = var73 * d2 * var70 - var75 * b2 * var70;
                 bone.ay = var75 * a2 * var70 - var73 * c2 * var70;
+                var var85: Float;
                 var85 = var70 * d2;
+                var var86: Float;
                 var86 = var70 * a2;
+                var var17: Float;
                 var17 = var70 * b2;
+                var var18: Float;
                 var18 = var70 * c2;
+                var var88: Float;
                 var88 = var85 * bone.a - var17 * bone.c;
+                var var92: Float;
                 var92 = var85 * bone.b - var17 * bone.d;
+                var var96: Float;
                 var96 = var86 * bone.c - var18 * bone.a;
+                var var100: Float;
                 var100 = var86 * bone.d - var18 * bone.b;
                 bone.ashearX = 0.0;
                 bone.ascaleX = Math.sqrt(var88 * var88 + var96 * var96);
                 if (bone.ascaleX > 0.0001) {
+                    var var110: Float;
                     var110 = var88 * var100 - var92 * var96;
                     bone.ascaleY = (var88 * var100 - var92 * var96) / bone.ascaleX;
                     bone.ashearY = Math.atan2(var88 * var92 + var96 * var100, var110) * spine.utils.SpineUtils.radDeg;
@@ -111,47 +111,6 @@ class IkConstraint implements spine.Constraint {
     }
 
     public static function applyTwo(parent: spine.Bone, child: spine.Bone, targetX: Float, targetY: Float, bendDir: Int, alpha: Float): Void {
-        var a3: Float;
-        var b2: Float;
-        var c3: Float;
-        var d2: Float;
-        var var104: Float;
-        var var107: Float;
-        var var109: Float;
-        var var119: Float;
-        var var120: Float;
-        var var19: Float;
-        var var20: Float;
-        var var122: Float;
-        var var126: Float;
-        var var130: Float;
-        var var134: Float;
-        var var144: Float;
-        var a4: Float;
-        var b3: Float;
-        var c4: Float;
-        var d3: Float;
-        var var223: Float;
-        var var226: Float;
-        var var229: Float;
-        var var240: Float;
-        var var241: Float;
-        var var242: Float;
-        var var243: Float;
-        var var248: Float;
-        var var253: Float;
-        var var258: Float;
-        var var263: Float;
-        var var273: Float;
-        var var301: Int;
-        var _gotoLabel_outer: Int;
-        var q: Float;
-        var var400: Float;
-        var r0: Float;
-        var r1: Float;
-        var r: Float;
-        var _gotoLabel_outer1: Int;
-        var var418: Float;
         if (alpha == 0.0) {
             child.updateWorldTransform();
             return;
@@ -168,26 +127,42 @@ class IkConstraint implements spine.Constraint {
                 parent.ashearX = 0.0;
                 parent.ashearY = Math.atan2(parent.a * parent.b + parent.c * parent.d, parent.a * parent.d - parent.b * parent.c) * spine.utils.SpineUtils.radDeg;
             } else {
+                var a3: Float;
                 a3 = parentParent.a;
+                var b2: Float;
                 b2 = parentParent.b;
+                var c3: Float;
                 c3 = parentParent.c;
+                var d2: Float;
                 d2 = parentParent.d;
+                var var104: Float;
                 var104 = 1.0 / (a3 * d2 - b2 * c3);
+                var var107: Float;
                 var107 = parent.worldX - parentParent.worldX;
+                var var109: Float;
                 var109 = parent.worldY - parentParent.worldY;
                 parent.ax = var107 * d2 * var104 - var109 * b2 * var104;
                 parent.ay = var109 * a3 * var104 - var107 * c3 * var104;
+                var var119: Float;
                 var119 = var104 * d2;
+                var var120: Float;
                 var120 = var104 * a3;
+                var var19: Float;
                 var19 = var104 * b2;
+                var var20: Float;
                 var20 = var104 * c3;
+                var var122: Float;
                 var122 = var119 * parent.a - var19 * parent.c;
+                var var126: Float;
                 var126 = var119 * parent.b - var19 * parent.d;
+                var var130: Float;
                 var130 = var120 * parent.c - var20 * parent.a;
+                var var134: Float;
                 var134 = var120 * parent.d - var20 * parent.b;
                 parent.ashearX = 0.0;
                 parent.ascaleX = Math.sqrt(var122 * var122 + var130 * var130);
                 if (parent.ascaleX > 0.0001) {
+                    var var144: Float;
                     var144 = var122 * var134 - var126 * var130;
                     parent.ascaleY = (var122 * var134 - var126 * var130) / parent.ascaleX;
                     parent.ashearY = Math.atan2(var122 * var126 + var130 * var134, var144) * spine.utils.SpineUtils.radDeg;
@@ -212,26 +187,42 @@ class IkConstraint implements spine.Constraint {
                 child.ashearX = 0.0;
                 child.ashearY = Math.atan2(child.a * child.b + child.c * child.d, child.a * child.d - child.b * child.c) * spine.utils.SpineUtils.radDeg;
             } else {
+                var a4: Float;
                 a4 = childParent.a;
+                var b3: Float;
                 b3 = childParent.b;
+                var c4: Float;
                 c4 = childParent.c;
+                var d3: Float;
                 d3 = childParent.d;
+                var var223: Float;
                 var223 = 1.0 / (a4 * d3 - b3 * c4);
+                var var226: Float;
                 var226 = child.worldX - childParent.worldX;
+                var var229: Float;
                 var229 = child.worldY - childParent.worldY;
                 child.ax = var226 * d3 * var223 - var229 * b3 * var223;
                 child.ay = var229 * a4 * var223 - var226 * c4 * var223;
+                var var240: Float;
                 var240 = var223 * d3;
+                var var241: Float;
                 var241 = var223 * a4;
+                var var242: Float;
                 var242 = var223 * b3;
+                var var243: Float;
                 var243 = var223 * c4;
+                var var248: Float;
                 var248 = var240 * child.a - var242 * child.c;
+                var var253: Float;
                 var253 = var240 * child.b - var242 * child.d;
+                var var258: Float;
                 var258 = var241 * child.c - var243 * child.a;
+                var var263: Float;
                 var263 = var241 * child.d - var243 * child.b;
                 child.ashearX = 0.0;
                 child.ascaleX = Math.sqrt(var248 * var248 + var258 * var258);
                 if (child.ascaleX > 0.0001) {
+                    var var273: Float;
                     var273 = var248 * var263 - var253 * var258;
                     child.ascaleY = (var248 * var263 - var253 * var258) / child.ascaleX;
                     child.ashearY = Math.atan2(var248 * var253 + var258 * var263, var273) * spine.utils.SpineUtils.radDeg;
@@ -252,6 +243,7 @@ class IkConstraint implements spine.Constraint {
         var os1: Int = 0;
         var os2: Int = 0;
         var s2: Int = 0;
+        var var301: Int;
         if (psx < 0.0) {
             psx = -psx;
             os1 = 180;
@@ -309,6 +301,7 @@ class IkConstraint implements spine.Constraint {
         var a1: Float = 0.0;
         var a2: Float = 0.0;
         while (true) {
+            var _gotoLabel_outer: Int;
             _gotoLabel_outer = 0;
             if (u) {
                 l2 *= psx;
@@ -336,14 +329,19 @@ class IkConstraint implements spine.Constraint {
                 var c2: Float = bb - aa;
                 d = c1 * c1 - 4.0 * c2 * c;
                 if (d >= 0.0) {
+                    var q: Float;
                     q = Math.sqrt(d);
                     if (c1 < 0.0) {
                         q = -q;
                     }
+                    var var400: Float;
                     var400 = c1 + q;
                     q = -var400 / 2.0;
+                    var r0: Float;
                     r0 = q / c2;
+                    var r1: Float;
                     r1 = c / q;
+                    var r: Float;
                     if (Math.abs(r0) < Math.abs(r1)) {
                         r = r0;
                     } else {
@@ -353,6 +351,7 @@ class IkConstraint implements spine.Constraint {
                         y = Math.sqrt(dd - r * r) * bendDir;
                         a1 = ta - Math.atan2(y, r);
                         a2 = Math.atan2(y / psy, (r - l1) / psx);
+                        var _gotoLabel_outer1: Int;
                         _gotoLabel_outer1 = 1;
                         break;
                     }
@@ -367,6 +366,7 @@ class IkConstraint implements spine.Constraint {
                 var maxY: Float = 0.0;
                 c = -a * l1 / (aa - bb);
                 if (c >= -1.0 && c <= 1.0) {
+                    var var418: Float;
                     var418 = Math.acos(c);
                     c = var418;
                     x = a * Math.cos(c) + l1;
@@ -423,13 +423,13 @@ class IkConstraint implements spine.Constraint {
     }
 
     public function update(): Void {
-        var var9: spine.Bone;
-        var var24: spine.Bone;
         var target: spine.Bone = this.target;
         var bones: Array<spine.Bone> = cast this.bones;
         var _continueAfterSwitch0: Bool = false;
         if (true) {
             var _switchCond0: Int = bones.length;
+            var var9: spine.Bone;
+            var var24: spine.Bone;
             switch (_switchCond0) {
                 case 1:
                     if (bones.length > 0) {

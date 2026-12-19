@@ -22,84 +22,30 @@ class SnakeFang extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var76: Float;
-        var var80: Float;
-        var var82: Int;
-        var pf: Platform;
-        var var89: Float;
-        var var25: tool.Team.TeamIterator;
-        var var33: tool.Area;
-        var var111: Float;
-        var relativeTo23: Entity;
-        var var142: Float;
-        var relativeTo24: Entity;
-        var var38: Bool;
-        var var174: Float;
-        var relativeTo25: Entity;
-        var relativeTo26: Entity;
-        var var39: Bool;
-        var var234: Float;
-        var relativeTo27: Entity;
-        var relativeTo28: Entity;
-        var var108: Bool;
-        var var296: Float;
-        var relativeTo29: Entity;
-        var var322: Float;
-        var relativeTo30: Entity;
-        var var347: Bool;
-        var var349: Float;
-        var relativeTo31: Entity;
-        var relativeTo32: Entity;
-        var var402: Bool;
-        var var404: Float;
-        var relativeTo33: Entity;
-        var relativeTo34: Entity;
-        var var462: Float;
-        var relativeTo35: Entity;
-        var var478: Float;
-        var relativeTo36: Entity;
-        var relativeTo37: Entity;
-        var var520: Float;
-        var var530: Float;
-        var var559: Float;
-        var relativeTo38: Entity;
-        var var589: Float;
-        var relativeTo39: Entity;
-        var var617: Bool;
-        var var620: Float;
-        var relativeTo40: Entity;
-        var relativeTo41: Entity;
-        var var675: Bool;
-        var var678: Float;
-        var relativeTo42: Entity;
-        var relativeTo43: Entity;
-        var owner4: en.Hero;
-        var var737: Float;
-        var var739: Float;
-        var var749: Float;
-        var var764: Float;
-        var var771: Bool;
-        var var49: ((Dynamic, Dynamic) -> Int);
-        var e: tool.Team.TeamIterator;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
         var owner2: en.Hero = this.owner;
         var ownerDir: Int = this.owner.dir;
         var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
         var var63: Float = ownerDir * propsBump;
+        var var82: Int;
         if (owner2.life > 0 && !owner2.destroyed) {
             var var66: Int = (var63 > 0.0 ? 1 : -1);
             var var74: Float = 0.5 + (owner2.dx + owner2.bdx + (var63 < 0.0 ? -var63 : var63)) * 5.0;
+            var var76: Float;
             if (owner2.get_pf() == null) {
                 var76 = 0.0;
             } else {
+                var var80: Float;
                 var80 = owner2.cx + owner2.xr;
                 if (var66 == -1) {
                     var82 = owner2.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = owner2.get_pf();
                     var82 = pf.left + pf.wid - 1 + 1;
                 }
+                var var89: Float;
                 var89 = var80 - var82;
                 var76 = (var89 < 0.0 ? -var89 : var89);
             }
@@ -109,6 +55,7 @@ class SnakeFang extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner3: en.Hero = this.owner;
+        var var25: tool.Team.TeamIterator;
         if (owner3._team == null) {
             var25 = null;
         } else {
@@ -116,25 +63,34 @@ class SnakeFang extends tool.Cooldown.Weapon {
             var25 = var94.opponentsIterator.reset(var94);
         }
         var shortRangeOpponents: Array<Entity> = ([] : Array<Entity>);
+        var var462: Float;
+        var var520: Float;
         for (var31 in var25.toArray()) {
+            var var33: tool.Area;
             if (this.areas != null) {
                 var33 = this.areas[super.get_cycle()];
             } else {
                 var33 = null;
             }
+            var var108: Bool;
             if (var31.life > 0 && !var31.destroyed) {
                 if (var31.useRectHitbox) {
                     if (var33.isCircle) {
+                        var var111: Float;
                         if (var33.relativeTo == null) {
                             var111 = var33.x;
                         } else {
+                            var relativeTo23: Entity;
                             relativeTo23 = var33.relativeTo;
                             var111 = (relativeTo23.cx + relativeTo23.xr) * 24.0 + var33.x * var33.relativeTo.dir;
                         }
+                        var var38: Bool;
                         if (var111 >= (var31.cx + var31.xr) * 24.0 - var31.radius - var33.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            var var142: Float;
                             if (var33.relativeTo == null) {
                                 var142 = var33.x;
                             } else {
+                                var relativeTo24: Entity;
                                 relativeTo24 = var33.relativeTo;
                                 var142 = (relativeTo24.cx + relativeTo24.xr) * 24.0 + var33.x * var33.relativeTo.dir;
                             }
@@ -142,14 +98,18 @@ class SnakeFang extends tool.Cooldown.Weapon {
                         } else {
                             var38 = false;
                         }
+                        var var39: Bool;
                         if (var38) {
+                            var var174: Float;
                             if (var33.relativeTo == null) {
                                 var174 = var33.y;
                             } else {
                                 if (var33.relativeTo.affects[0].length > 0) {
+                                    var relativeTo25: Entity;
                                     relativeTo25 = var33.relativeTo;
                                     var174 = (relativeTo25.cy + relativeTo25.yr) * 24.0 - var33.relativeTo.hei * 0.5 + var33.y;
                                 } else {
+                                    var relativeTo26: Entity;
                                     relativeTo26 = var33.relativeTo;
                                     var174 = (relativeTo26.cy + relativeTo26.yr) * 24.0 - relativeTo26.hei * 0.5 + var33.y;
                                 }
@@ -159,13 +119,16 @@ class SnakeFang extends tool.Cooldown.Weapon {
                             var39 = false;
                         }
                         if (var39) {
+                            var var234: Float;
                             if (var33.relativeTo == null) {
                                 var234 = var33.y;
                             } else {
                                 if (var33.relativeTo.affects[0].length > 0) {
+                                    var relativeTo27: Entity;
                                     relativeTo27 = var33.relativeTo;
                                     var234 = (relativeTo27.cy + relativeTo27.yr) * 24.0 - var33.relativeTo.hei * 0.5 + var33.y;
                                 } else {
+                                    var relativeTo28: Entity;
                                     relativeTo28 = var33.relativeTo;
                                     var234 = (relativeTo28.cy + relativeTo28.yr) * 24.0 - relativeTo28.hei * 0.5 + var33.y;
                                 }
@@ -175,16 +138,21 @@ class SnakeFang extends tool.Cooldown.Weapon {
                             var108 = false;
                         }
                     } else {
+                        var var296: Float;
                         if (var33.relativeTo == null) {
                             var296 = var33.x;
                         } else {
+                            var relativeTo29: Entity;
                             relativeTo29 = var33.relativeTo;
                             var296 = (relativeTo29.cx + relativeTo29.xr) * 24.0 + var33.x * var33.relativeTo.dir;
                         }
+                        var var347: Bool;
                         if (var296 >= (var31.cx + var31.xr) * 24.0 - var31.radius - var33.widPx * 0.5) {
+                            var var322: Float;
                             if (var33.relativeTo == null) {
                                 var322 = var33.x;
                             } else {
+                                var relativeTo30: Entity;
                                 relativeTo30 = var33.relativeTo;
                                 var322 = (relativeTo30.cx + relativeTo30.xr) * 24.0 + var33.x * var33.relativeTo.dir;
                             }
@@ -192,14 +160,18 @@ class SnakeFang extends tool.Cooldown.Weapon {
                         } else {
                             var347 = false;
                         }
+                        var var402: Bool;
                         if (var347) {
+                            var var349: Float;
                             if (var33.relativeTo == null) {
                                 var349 = var33.y;
                             } else {
                                 if (var33.relativeTo.affects[0].length > 0) {
+                                    var relativeTo31: Entity;
                                     relativeTo31 = var33.relativeTo;
                                     var349 = (relativeTo31.cy + relativeTo31.yr) * 24.0 - var33.relativeTo.hei * 0.5 + var33.y;
                                 } else {
+                                    var relativeTo32: Entity;
                                     relativeTo32 = var33.relativeTo;
                                     var349 = (relativeTo32.cy + relativeTo32.yr) * 24.0 - relativeTo32.hei * 0.5 + var33.y;
                                 }
@@ -209,13 +181,16 @@ class SnakeFang extends tool.Cooldown.Weapon {
                             var402 = false;
                         }
                         if (var402) {
+                            var var404: Float;
                             if (var33.relativeTo == null) {
                                 var404 = var33.y;
                             } else {
                                 if (var33.relativeTo.affects[0].length > 0) {
+                                    var relativeTo33: Entity;
                                     relativeTo33 = var33.relativeTo;
                                     var404 = (relativeTo33.cy + relativeTo33.yr) * 24.0 - var33.relativeTo.hei * 0.5 + var33.y;
                                 } else {
+                                    var relativeTo34: Entity;
                                     relativeTo34 = var33.relativeTo;
                                     var404 = (relativeTo34.cy + relativeTo34.yr) * 24.0 - relativeTo34.hei * 0.5 + var33.y;
                                 }
@@ -230,34 +205,44 @@ class SnakeFang extends tool.Cooldown.Weapon {
                         if (var33.relativeTo == null) {
                             var462 = var33.x;
                         } else {
+                            var relativeTo35: Entity;
                             relativeTo35 = var33.relativeTo;
                             var462 = (relativeTo35.cx + relativeTo35.xr) * 24.0 + var33.x * var33.relativeTo.dir;
                         }
+                        var var478: Float;
                         if (var33.relativeTo == null) {
                             var478 = var33.y;
                         } else {
                             if (var33.relativeTo.affects[0].length > 0) {
+                                var relativeTo36: Entity;
                                 relativeTo36 = var33.relativeTo;
                                 var478 = (relativeTo36.cy + relativeTo36.yr) * 24.0 - var33.relativeTo.hei * 0.5 + var33.y;
                             } else {
+                                var relativeTo37: Entity;
                                 relativeTo37 = var33.relativeTo;
                                 var478 = (relativeTo37.cy + relativeTo37.yr) * 24.0 - relativeTo37.hei * 0.5 + var33.y;
                             }
                         }
                         var520 = (var31.cx + var31.xr) * 24.0;
+                        var var530: Float;
                         var530 = (var31.cy + var31.yr) * 24.0 - var31.hei * 0.5;
                         var108 = (var462 - var520) * (var462 - var520) + (var478 - var530) * (var478 - var530) <= (var33.widPx / 24.0 * 24.0 * 0.5 + var31.radius) * (var33.widPx / 24.0 * 24.0 * 0.5 + var31.radius);
                     } else {
+                        var var559: Float;
                         if (var33.relativeTo == null) {
                             var559 = var33.x;
                         } else {
+                            var relativeTo38: Entity;
                             relativeTo38 = var33.relativeTo;
                             var559 = (relativeTo38.cx + relativeTo38.xr) * 24.0 + var33.x * var33.relativeTo.dir;
                         }
+                        var var617: Bool;
                         if ((var31.cx + var31.xr) * 24.0 >= var559 - var33.widPx * 0.5 - var31.radius * 0.75) {
+                            var var589: Float;
                             if (var33.relativeTo == null) {
                                 var589 = var33.x;
                             } else {
+                                var relativeTo39: Entity;
                                 relativeTo39 = var33.relativeTo;
                                 var589 = (relativeTo39.cx + relativeTo39.xr) * 24.0 + var33.x * var33.relativeTo.dir;
                             }
@@ -265,14 +250,18 @@ class SnakeFang extends tool.Cooldown.Weapon {
                         } else {
                             var617 = false;
                         }
+                        var var675: Bool;
                         if (var617) {
+                            var var620: Float;
                             if (var33.relativeTo == null) {
                                 var620 = var33.y;
                             } else {
                                 if (var33.relativeTo.affects[0].length > 0) {
+                                    var relativeTo40: Entity;
                                     relativeTo40 = var33.relativeTo;
                                     var620 = (relativeTo40.cy + relativeTo40.yr) * 24.0 - var33.relativeTo.hei * 0.5 + var33.y;
                                 } else {
+                                    var relativeTo41: Entity;
                                     relativeTo41 = var33.relativeTo;
                                     var620 = (relativeTo41.cy + relativeTo41.yr) * 24.0 - relativeTo41.hei * 0.5 + var33.y;
                                 }
@@ -282,13 +271,16 @@ class SnakeFang extends tool.Cooldown.Weapon {
                             var675 = false;
                         }
                         if (var675) {
+                            var var678: Float;
                             if (var33.relativeTo == null) {
                                 var678 = var33.y;
                             } else {
                                 if (var33.relativeTo.affects[0].length > 0) {
+                                    var relativeTo42: Entity;
                                     relativeTo42 = var33.relativeTo;
                                     var678 = (relativeTo42.cy + relativeTo42.yr) * 24.0 - var33.relativeTo.hei * 0.5 + var33.y;
                                 } else {
+                                    var relativeTo43: Entity;
                                     relativeTo43 = var33.relativeTo;
                                     var678 = (relativeTo43.cy + relativeTo43.yr) * 24.0 - relativeTo43.hei * 0.5 + var33.y;
                                 }
@@ -302,15 +294,21 @@ class SnakeFang extends tool.Cooldown.Weapon {
             } else {
                 var108 = false;
             }
+            var var771: Bool;
             if (var108) {
+                var owner4: en.Hero;
                 owner4 = this.owner;
+                var var737: Float;
                 if (var31 == null) {
                     var737 = 99999.0;
                 } else {
+                    var var739: Float;
                     if (var31 == null) {
                         var739 = 99999.0;
                     } else {
+                        var var749: Float;
                         var749 = owner4.cx + owner4.xr - (var31.cx + var31.xr);
+                        var var764: Float;
                         var764 = owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei - (var31.cy + var31.yr - 0.020833333333333332 * var31.hei);
                         var739 = var749 * var749 + var764 * var764;
                     }
@@ -324,6 +322,7 @@ class SnakeFang extends tool.Cooldown.Weapon {
                 shortRangeOpponents.push(var31);
             }
         }
+        var e: tool.Team.TeamIterator;
         if (shortRangeOpponents.length == 0) {
             var owner5: en.Hero = this.owner;
             var th: tool.TargetHelper = owner5._team.get_targetHelper().init(owner5);
@@ -552,6 +551,7 @@ class SnakeFang extends tool.Cooldown.Weapon {
     });
             th.scoreDistance(this.tpArea.widPx / 24.0);
             var thCurrents: Array<{ var e: Entity; var out: Bool; var score: Float; }> = cast th.currents;
+            var var49: ((Dynamic, Dynamic) -> Int);
             if (((var0, var1) -> -Reflect.compare(var0.score, var1.score)) == null) {
                 var49 = null;
             } else {
@@ -606,8 +606,6 @@ class SnakeFang extends tool.Cooldown.Weapon {
     }
 
     public function teleportTo(e: Entity): Void {
-        var dirToE: Int;
-        var map4: LevelMap;
         var x: Float = (e.cx + e.xr) * 24.0 - this.owner.dir * (e.radius + this.owner.radius);
         var y: Float = 0.0;
         if (e.hei > 288.0) {
@@ -620,6 +618,7 @@ class SnakeFang extends tool.Cooldown.Weapon {
         var txr: Float = (x - tcx * 24) / 24.0;
         var tyr: Float = (y - tcy * 24) / 24.0;
         var owner2: en.Hero = this.owner;
+        var dirToE: Int;
         if (e == null) {
             dirToE = owner2.dir;
         } else {
@@ -637,6 +636,7 @@ class SnakeFang extends tool.Cooldown.Weapon {
             if (!var18) {
                 tcy--;
             } else {
+                var map4: LevelMap;
                 map4 = this.owner._level.map;
                 var18 = tcx - dirToE < 0 || tcx - dirToE >= map4.wid || tcy < 0 || tcy >= map4.hei || map4.collisions[tcx - dirToE + tcy * map4.wid] & 1 != 0;
                 if (var18) {

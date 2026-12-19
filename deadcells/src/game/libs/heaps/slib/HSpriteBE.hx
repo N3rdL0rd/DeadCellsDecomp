@@ -26,10 +26,6 @@ class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface 
     public var anim(get, never): AnimManager;
 
     public function new(sb: HSpriteBatch, l: SpriteLib, g: String, f: Int = 0) {
-        var pivot2: SpritePivot;
-        var var57: LibGroup;
-        var var60: LibGroup;
-        var var63: FrameData;
         if (l.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
@@ -53,6 +49,7 @@ class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface 
                 this.lib.addChild(this);
             }
             if (this.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = this.pivot;
                 pivot2.centerFactorX = this.lib.defaultCenterX;
                 pivot2.centerFactorY = this.lib.defaultCenterY;
@@ -72,6 +69,7 @@ class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface 
         if (!this.destroyed && this.groupName != null && var34) {
             var lib3: SpriteLib = this.lib;
             var groupName2: String = this.groupName;
+            var var57: LibGroup;
             if (groupName2 == null) {
                 var57 = lib3.currentGroup;
             } else {
@@ -80,11 +78,13 @@ class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface 
             this.group = var57;
             var lib2: SpriteLib = this.lib;
             var groupName3: String = this.groupName;
+            var var60: LibGroup;
             if (groupName3 == null) {
                 var60 = lib2.currentGroup;
             } else {
                 var60 = lib2.groups.get(groupName3);
             }
+            var var63: FrameData;
             if (var60 == null) {
                 var63 = null;
             } else {
@@ -139,10 +139,6 @@ class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface 
     }
 
     public function set(l: SpriteLib, g: String, f: Int = 0, stopAllAnims: Bool = false): Void {
-        var pivot2: SpritePivot;
-        var var61: LibGroup;
-        var var63: LibGroup;
-        var var66: FrameData;
         var changed: Bool = false;
         if (l != null && this.lib != l) {
             changed = true;
@@ -159,6 +155,7 @@ class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface 
                 this.lib.addChild(this);
             }
             if (this.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = this.pivot;
                 pivot2.centerFactorX = this.lib.defaultCenterX;
                 pivot2.centerFactorY = this.lib.defaultCenterY;
@@ -190,6 +187,7 @@ class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface 
             }
             var lib3: SpriteLib = this.lib;
             var groupName2: String = this.groupName;
+            var var61: LibGroup;
             if (groupName2 == null) {
                 var61 = lib3.currentGroup;
             } else {
@@ -198,11 +196,13 @@ class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface 
             this.group = var61;
             var lib2: SpriteLib = this.lib;
             var groupName3: String = this.groupName;
+            var var63: LibGroup;
             if (groupName3 == null) {
                 var63 = lib2.currentGroup;
             } else {
                 var63 = lib2.groups.get(groupName3);
             }
+            var var66: FrameData;
             if (var63 == null) {
                 var66 = null;
             } else {
@@ -220,19 +220,19 @@ class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface 
     }
 
     public function setFrame(f: Int): Void {
-        var var9: LibGroup;
-        var var13: FrameData;
         var changed: Bool = f != this.frame;
         this.frame = f;
         if (!this.destroyed && this.groupName != null && changed) {
             var lib2: SpriteLib = this.lib;
             var groupName2: String = this.groupName;
             var frame2: Int = this.frame;
+            var var9: LibGroup;
             if (groupName2 == null) {
                 var9 = lib2.currentGroup;
             } else {
                 var9 = lib2.groups.get(groupName2);
             }
+            var var13: FrameData;
             if (var9 == null) {
                 var13 = null;
             } else {
@@ -283,7 +283,6 @@ class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface 
     }
 
     public override function update(et: Float): Bool {
-        var var20: Float;
         if (this._animManager != null) {
             if (this._animManager == null) {
                 this._animManager = new AnimManager(this);
@@ -295,6 +294,7 @@ class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface 
                 }
             }
             var var17: AnimManager = this._animManager;
+            var var20: Float;
             if (!Math.isNaN(SpriteLib.TMOD)) {
                 var20 = SpriteLib.TMOD;
             } else {

@@ -400,8 +400,8 @@ class Rampager extends en.Mob {
     }
 
     public override function getMoveSpeedMul(): Float {
-        var var14: Null<Float>;
         var moveSpeedMul: Float = super.getMoveSpeedMul();
+        var var14: Null<Float>;
         if (this.cd.fastCheck.exists(205520896) && super.get_mvWalk().curJump == null) {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -435,77 +435,42 @@ class Rampager extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var8: LevelMap;
-        var var58: LevelMap;
-        var cx2: Int;
-        var var61: Int;
-        var yr2: Float;
-        var var12: LevelMap;
-        var groundYr: Float;
-        var var22: Bool;
-        var var84: LevelMap;
-        var var86: Int;
-        var var87: Int;
-        var var113: LevelMap;
-        var var116: LevelMap;
-        var cx3: Int;
-        var var121: Int;
-        var yr3: Float;
-        var var141: LevelMap;
-        var groundYr2: Float;
-        var var29: Bool;
-        var var152: LevelMap;
-        var var154: Int;
-        var var155: Int;
-        var viewport2: Viewport;
-        var var185: Float;
-        var var28: Float;
-        var propsNear: Int;
-        var var195: Float;
-        var var203: Float;
-        var var48: Bool;
-        var var212: LevelMap;
-        var var215: LevelMap;
-        var cx4: Int;
-        var var220: Int;
-        var yr4: Float;
-        var var240: LevelMap;
-        var var50: Bool;
-        var var254: LevelMap;
-        var var256: Int;
-        var var257: Int;
-        var var278: Bool;
-        var var52: Room;
-        var var286: LevelMap;
-        var aTarget3: Entity;
-        var var53: Room;
-        var var293: LevelMap;
-        var var297: Bool;
         if (this.cd.fastCheck.exists(73400320)) {
             return;
         }
         super.behaviourAi();
+        var var22: Bool;
         if (this._level != null) {
+            var var8: LevelMap;
             if (this._level == null) {
                 var8 = null;
             } else {
                 var8 = this._level.map;
             }
             if (var8 != null) {
+                var var58: LevelMap;
                 if (this._level == null) {
                     var58 = null;
                 } else {
                     var58 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var61: Int;
                 var61 = this.cy + 1;
+                var var84: LevelMap;
+                var var86: Int;
+                var var87: Int;
                 if (cx2 < 0 || cx2 >= var58.wid || var61 < 0 || var61 >= var58.hei || var58.collisions[cx2 + var61 * var58.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var12: LevelMap;
                     if (this._level == null) {
                         var12 = null;
                     } else {
                         var12 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var12.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var22 = true;
@@ -543,29 +508,40 @@ class Rampager extends en.Mob {
         } else {
             var22 = false;
         }
+        var var29: Bool;
         if (var22 && this.aTarget != null && this.aTarget.canBeDetected() && !super.moveBlocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
             var aTarget2: Entity = this.aTarget;
             if (aTarget2._level != null) {
+                var var113: LevelMap;
                 if (aTarget2._level == null) {
                     var113 = null;
                 } else {
                     var113 = aTarget2._level.map;
                 }
                 if (var113 != null) {
+                    var var116: LevelMap;
                     if (aTarget2._level == null) {
                         var116 = null;
                     } else {
                         var116 = aTarget2._level.map;
                     }
+                    var cx3: Int;
                     cx3 = aTarget2.cx;
+                    var var121: Int;
                     var121 = aTarget2.cy + 1;
+                    var var152: LevelMap;
+                    var var154: Int;
+                    var var155: Int;
                     if (cx3 < 0 || cx3 >= var116.wid || var121 < 0 || var121 >= var116.hei || var116.collisions[cx3 + var121 * var116.wid] & 1 != 0) {
+                        var yr3: Float;
                         yr3 = aTarget2.yr;
+                        var var141: LevelMap;
                         if (aTarget2._level == null) {
                             var141 = null;
                         } else {
                             var141 = aTarget2._level.map;
                         }
+                        var groundYr2: Float;
                         groundYr2 = var141.getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr);
                         if (yr3 >= groundYr2 && aTarget2.dy == 0.0) {
                             var29 = true;
@@ -609,18 +585,26 @@ class Rampager extends en.Mob {
         if (var29 && this.aTarget.get_pf() != super.get_pf()) {
             this.teleJump.prepare(null);
         }
+        var var278: Bool;
         if (!this.cd.fastCheck.exists(205520896)) {
+            var var28: Float;
+            var var48: Bool;
             if (pr.Game.ME.curLevel == this._level) {
                 if (this._level.viewport != null) {
+                    var viewport2: Viewport;
                     viewport2 = this._level.viewport;
+                    var var185: Float;
                     var185 = this.cx + this.xr;
                     var28 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
+                    var propsNear: Int;
                     propsNear = Std.int(cast(this._infos.props.near, Float));
+                    var var195: Float;
                     var195 = var185 * 24.0 - viewport2.x;
                     if (((viewport2.wid >> 1) + propsNear : Float) >= (var195 < 0.0 ? -var195 : var195)) {
+                        var var203: Float;
                         var203 = var28 - viewport2.y;
                         var48 = (var203 < 0.0 ? -var203 : var203) <= ((viewport2.hei >> 1) + propsNear : Float);
                     } else {
@@ -632,23 +616,33 @@ class Rampager extends en.Mob {
             } else {
                 var48 = false;
             }
+            var var50: Bool;
             if (var48) {
                 if (this._level != null) {
+                    var var212: LevelMap;
                     if (this._level == null) {
                         var212 = null;
                     } else {
                         var212 = this._level.map;
                     }
                     if (var212 != null) {
+                        var var215: LevelMap;
                         if (this._level == null) {
                             var215 = null;
                         } else {
                             var215 = this._level.map;
                         }
+                        var cx4: Int;
                         cx4 = this.cx;
+                        var var220: Int;
                         var220 = this.cy + 1;
+                        var var254: LevelMap;
+                        var var256: Int;
+                        var var257: Int;
                         if (cx4 < 0 || cx4 >= var215.wid || var220 < 0 || var220 >= var215.hei || var215.collisions[cx4 + var220 * var215.wid] & 1 != 0) {
+                            var yr4: Float;
                             yr4 = this.yr;
+                            var var240: LevelMap;
                             if (this._level == null) {
                                 var240 = null;
                             } else {
@@ -698,11 +692,14 @@ class Rampager extends en.Mob {
         } else {
             var278 = false;
         }
+        var var297: Bool;
         if (var278 && this.shouldGoRampage() && this.aTarget != null) {
             if (this.aTarget.inSanctuaryRoom(this)) {
+                var var52: Room;
                 if (this._level == null) {
                     var52 = null;
                 } else {
+                    var var286: LevelMap;
                     if (this._level == null) {
                         var286 = null;
                     } else {
@@ -710,10 +707,13 @@ class Rampager extends en.Mob {
                     }
                     var52 = var286.getRoomAt(this.cx, this.cy);
                 }
+                var aTarget3: Entity;
                 aTarget3 = this.aTarget;
+                var var53: Room;
                 if (aTarget3._level == null) {
                     var53 = null;
                 } else {
+                    var var293: LevelMap;
                     if (aTarget3._level == null) {
                         var293 = null;
                     } else {
@@ -770,112 +770,13 @@ class Rampager extends en.Mob {
     }
 
     public function shouldGoRampage(): Bool {
-        var aTarget2: Entity;
-        var var76: Int;
         var var10: Bool;
-        var var21: Bool;
-        var var19: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var119: Bool;
-        var var128: Int;
-        var var140: Int;
-        var var149: Int;
-        var var160: Int;
-        var var161: Int;
-        var var34: Int;
-        var var35: Int;
-        var var36: Int;
-        var var163: LevelMap;
-        var var24: LevelMap;
-        var var42: Bool;
-        var var249: LevelMap;
-        var var251: Int;
-        var var254: Int;
-        var var44: Bool;
-        var var45: SpotFlags;
-        var var262: Int;
-        var var268: LevelMap;
-        var var40: LevelMap;
-        var var46: Bool;
-        var var359: LevelMap;
-        var var361: Int;
-        var var364: Int;
-        var var47: Bool;
-        var var369: SpotFlags;
-        var var373: Int;
-        var var378: Bool;
-        var var381: Int;
-        var var382: Int;
-        var var384: Int;
-        var var386: Int;
-        var var387: Bool;
-        var var388: Int;
-        var var389: Int;
-        var var390: Int;
-        var var391: Int;
-        var var393: Int;
-        var var397: Int;
-        var var51: Int;
-        var var52: Int;
-        var var398: Bool;
-        var var54: Int;
-        var var401: LevelMap;
-        var wid2: Int;
-        var var420: Bool;
-        var wid3: Int;
-        var var434: LevelMap;
-        var var60: Bool;
-        var var488: LevelMap;
-        var var490: Int;
-        var wid4: Int;
-        var var493: Int;
-        var var62: Bool;
-        var var498: SpotFlags;
-        var var502: Int;
-        var var508: Int;
-        var var514: Int;
-        var var517: LevelMap;
-        var wid5: Int;
-        var var539: Bool;
-        var wid6: Int;
-        var var553: LevelMap;
-        var var608: Bool;
-        var var610: LevelMap;
-        var var612: Int;
-        var wid7: Int;
-        var var615: Int;
-        var var618: Bool;
-        var var621: SpotFlags;
-        var var625: Int;
-        var var631: Int;
-        var var635: Int;
-        var var636: Int;
-        var var637: Int;
-        var var638: Int;
-        var var63: ((Int, Int) -> Bool);
-        var var642: Int;
-        var var643: Int;
-        var var645: Int;
-        var var647: Int;
-        var var648: Bool;
-        var var649: Int;
-        var var650: Int;
-        var var651: Int;
-        var var652: Int;
-        var var656: Int;
-        var var660: Int;
-        var var661: Int;
-        var var662: Int;
-        var var663: Bool;
-        var var666: Int;
-        var var670: Int;
-        var var676: Int;
-        var var680: Int;
         if (!(0.0 < this.rampageSkl.chargeF)) {
             if (this.affects[8].length <= 0) {
                 if (this.affects[23].length <= 0 && this.aTarget != null) {
+                    var aTarget2: Entity;
                     aTarget2 = this.aTarget;
+                    var var76: Int;
                     if (aTarget2 == null) {
                         var76 = this.dir;
                     } else {
@@ -891,37 +792,53 @@ class Rampager extends en.Mob {
         } else {
             var10 = false;
         }
+        var var119: Bool;
         if (var10 && this.aTarget.get_pf() == super.get_pf()) {
             var aTarget3: Entity = this.aTarget;
+            var var21: Bool;
             if (!Std.is(aTarget3, en.inter.Door) && !Std.is(aTarget3, en.active.EtheralDoorSocle)) {
                 var21 = false;
             } else {
+                var var19: LevelMap;
                 if (this._level == null) {
                     var19 = null;
                 } else {
                     var19 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = aTarget3.cx;
+                var cy2: Int;
                 cy2 = aTarget3.cy;
                 var21 = cx2 < 0 || cx2 >= var19.wid || cy2 < 0 || cy2 >= var19.hei || var19.collisions[cx2 + cy2 * var19.wid] & 1 != 0;
             }
             if (var21) {
                 var119 = super.sightCheckCase(aTarget3.cx - 1, aTarget3.cy, false, null) || super.sightCheckCase(aTarget3.cx + 1, aTarget3.cy, false, null);
             } else {
+                var var128: Int;
                 var128 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var var140: Int;
                 var140 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var var149: Int;
                 var149 = Std.int((aTarget3.cx + aTarget3.xr) * 24.0 / 24.0);
+                var var160: Int;
                 var160 = Std.int(((aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5) / 24.0);
                 if (null != null) {
+                    var var161: Int;
                     var161 = var128;
+                    var var34: Int;
                     var34 = var140;
+                    var var35: Int;
                     var35 = var149;
+                    var var36: Int;
                     var36 = var160;
+                    var var163: LevelMap;
                     if (this._level == null) {
                         var163 = null;
                     } else {
                         var163 = this._level.map;
                     }
+                    var var24: LevelMap;
+                    var var42: Bool;
                     if (var128 >= 0 && var128 < var163.wid && var140 >= 0 && var140 < var163.hei) {
                         if (var128 < 0 || var128 >= var163.wid || var140 < 0 || var140 >= var163.hei || var163.collisions[var128 + var140 * var163.wid] & 1 != 0 && var163.collisions[var128 + var140 * var163.wid] & 4 == 0) {
                             if (false) {
@@ -973,19 +890,25 @@ class Rampager extends en.Mob {
                             var42 = false;
                         }
                     }
+                    var var44: Bool;
                     if (!var42) {
+                        var var249: LevelMap;
                         if (this._level == null) {
                             var249 = null;
                         } else {
                             var249 = this._level.map;
                         }
+                        var var251: Int;
                         var251 = cast(null, Int);
+                        var var254: Int;
                         var254 = var128 + var140 * var249.wid;
                         if (var254 >= var249.fastSpots.length) {
                             var44 = false;
                         } else {
+                            var var45: SpotFlags;
                             var45 = var249.fastSpots[var254];
                             if (var45 != null) {
+                                var var262: Int;
                                 if (var251 > 31) {
                                     var262 = var45.high;
                                 } else {
@@ -999,12 +922,16 @@ class Rampager extends en.Mob {
                     } else {
                         var44 = true;
                     }
+                    var var378: Bool;
                     if (var44) {
+                        var var268: LevelMap;
                         if (this._level == null) {
                             var268 = null;
                         } else {
                             var268 = this._level.map;
                         }
+                        var var40: LevelMap;
+                        var var46: Bool;
                         if (var149 >= 0 && var149 < var268.wid && var160 >= 0 && var160 < var268.hei) {
                             if (var149 < 0 || var149 >= var268.wid || var160 < 0 || var160 >= var268.hei || var268.collisions[var149 + var160 * var268.wid] & 1 != 0 && var268.collisions[var149 + var160 * var268.wid] & 4 == 0) {
                                 if (false) {
@@ -1056,19 +983,25 @@ class Rampager extends en.Mob {
                                 var46 = false;
                             }
                         }
+                        var var47: Bool;
                         if (!var46) {
+                            var var359: LevelMap;
                             if (this._level == null) {
                                 var359 = null;
                             } else {
                                 var359 = this._level.map;
                             }
+                            var var361: Int;
                             var361 = cast(null, Int);
+                            var var364: Int;
                             var364 = var149 + var160 * var359.wid;
                             if (var364 >= var359.fastSpots.length) {
                                 var47 = false;
                             } else {
+                                var var369: SpotFlags;
                                 var369 = var359.fastSpots[var364];
                                 if (var369 != null) {
+                                    var var373: Int;
                                     if (var361 > 31) {
                                         var373 = var369.high;
                                     } else {
@@ -1089,10 +1022,15 @@ class Rampager extends en.Mob {
                     if (var378) {
                         var119 = false;
                     } else {
+                        var var381: Int;
                         var381 = var160 - var140;
+                        var var382: Int;
                         var382 = var149 - var128;
+                        var var384: Int;
                         var384 = (var381 < 0 ? -var381 : var381);
+                        var var386: Int;
                         var386 = (var382 < 0 ? -var382 : var382);
+                        var var387: Bool;
                         var387 = var384 > var386;
                         if (var384 > var386) {
                             var161 = var140;
@@ -1101,36 +1039,52 @@ class Rampager extends en.Mob {
                             var36 = var149;
                         }
                         if (var35 < var161) {
+                            var var388: Int;
                             var388 = var161;
                             var161 = var35;
                             var35 = var388;
+                            var var389: Int;
                             var389 = var34;
                             var34 = var36;
                             var36 = var389;
                         }
+                        var var390: Int;
                         var390 = var35 - var161;
+                        var var391: Int;
                         var391 = var36 - var34;
+                        var var393: Int;
                         var393 = Math.floor((var36 - var34 < 0 ? -var391 : var391));
+                        var var397: Int;
                         var397 = Math.floor(var390 / 2.0);
+                        var var51: Int;
                         var51 = var34;
+                        var var52: Int;
                         var52 = (var34 < var36 ? 1 : -1);
+                        var var398: Bool;
                         var398 = true;
                         if (var387) {
+                            var var54: Int;
                             var54 = var35 + 1;
                             for (var399 in var161...var54) {
+                                var var401: LevelMap;
                                 if (this._level == null) {
                                     var401 = null;
                                 } else {
                                     var401 = this._level.map;
                                 }
+                                var var434: LevelMap;
+                                var var60: Bool;
                                 if (var51 >= 0 && var51 < var401.wid && var399 >= 0 && var399 < var401.hei) {
+                                    var var420: Bool;
                                     if (var51 >= 0 && var51 < var401.wid && var399 >= 0 && var399 < var401.hei) {
+                                        var wid2: Int;
                                         wid2 = var401.wid;
                                         var420 = var401.collisions[var51 + var399 * var401.wid] & 1 != 0;
                                     } else {
                                         var420 = true;
                                     }
                                     if (var420) {
+                                        var wid3: Int;
                                         wid3 = var401.wid;
                                         if (var401.collisions[var51 + var399 * var401.wid] & 4 == 0) {
                                             if (false) {
@@ -1185,20 +1139,27 @@ class Rampager extends en.Mob {
                                         var60 = false;
                                     }
                                 }
+                                var var62: Bool;
                                 if (!var60) {
+                                    var var488: LevelMap;
                                     if (this._level == null) {
                                         var488 = null;
                                     } else {
                                         var488 = this._level.map;
                                     }
+                                    var var490: Int;
                                     var490 = cast(null, Int);
+                                    var wid4: Int;
                                     wid4 = var488.wid;
+                                    var var493: Int;
                                     var493 = var51 + var399 * var488.wid;
                                     if (var493 >= var488.fastSpots.length) {
                                         var62 = false;
                                     } else {
+                                        var var498: SpotFlags;
                                         var498 = var488.fastSpots[var493];
                                         if (var498 != null) {
+                                            var var502: Int;
                                             if (var490 > 31) {
                                                 var502 = var498.high;
                                             } else {
@@ -1216,6 +1177,7 @@ class Rampager extends en.Mob {
                                     var398 = false;
                                     break;
                                 }
+                                var var508: Int;
                                 var508 = var397 - var393;
                                 var397 = var508;
                                 if (var508 < 0) {
@@ -1224,21 +1186,28 @@ class Rampager extends en.Mob {
                                 }
                             }
                         } else {
+                            var var514: Int;
                             var514 = var35 + 1;
                             for (var515 in var161...var514) {
+                                var var517: LevelMap;
                                 if (this._level == null) {
                                     var517 = null;
                                 } else {
                                     var517 = this._level.map;
                                 }
+                                var var553: LevelMap;
+                                var var608: Bool;
                                 if (var515 >= 0 && var515 < var517.wid && var51 >= 0 && var51 < var517.hei) {
+                                    var var539: Bool;
                                     if (var515 >= 0 && var515 < var517.wid && var51 >= 0 && var51 < var517.hei) {
+                                        var wid5: Int;
                                         wid5 = var517.wid;
                                         var539 = var517.collisions[var515 + var51 * var517.wid] & 1 != 0;
                                     } else {
                                         var539 = true;
                                     }
                                     if (var539) {
+                                        var wid6: Int;
                                         wid6 = var517.wid;
                                         if (var517.collisions[var515 + var51 * var517.wid] & 4 == 0) {
                                             if (false) {
@@ -1293,20 +1262,27 @@ class Rampager extends en.Mob {
                                         var608 = false;
                                     }
                                 }
+                                var var618: Bool;
                                 if (!var608) {
+                                    var var610: LevelMap;
                                     if (this._level == null) {
                                         var610 = null;
                                     } else {
                                         var610 = this._level.map;
                                     }
+                                    var var612: Int;
                                     var612 = cast(null, Int);
+                                    var wid7: Int;
                                     wid7 = var610.wid;
+                                    var var615: Int;
                                     var615 = var515 + var51 * var610.wid;
                                     if (var615 >= var610.fastSpots.length) {
                                         var618 = false;
                                     } else {
+                                        var var621: SpotFlags;
                                         var621 = var610.fastSpots[var615];
                                         if (var621 != null) {
+                                            var var625: Int;
                                             if (var612 > 31) {
                                                 var625 = var621.high;
                                             } else {
@@ -1324,6 +1300,7 @@ class Rampager extends en.Mob {
                                     var398 = false;
                                     break;
                                 }
+                                var var631: Int;
                                 var631 = var397 - var393;
                                 var397 = var631;
                                 if (var631 < 0) {
@@ -1335,20 +1312,30 @@ class Rampager extends en.Mob {
                         var119 = var398;
                     }
                 } else {
+                    var var635: Int;
                     var635 = var128;
+                    var var636: Int;
                     var636 = var140;
+                    var var637: Int;
                     var637 = var149;
+                    var var638: Int;
                     var638 = var160;
+                    var var63: ((Int, Int) -> Bool);
                     if (false) {
                         var63 = this.isPositionEmptyWithoutOneWay;
                     } else {
                         var63 = this.isPositionEmpty;
                     }
                     if (var63(var128, var140) && var63(var149, var160)) {
+                        var var642: Int;
                         var642 = var160 - var140;
+                        var var643: Int;
                         var643 = var149 - var128;
+                        var var645: Int;
                         var645 = (var642 < 0 ? -var642 : var642);
+                        var var647: Int;
                         var647 = (var643 < 0 ? -var643 : var643);
+                        var var648: Bool;
                         var648 = var645 > var647;
                         if (var645 > var647) {
                             var635 = var140;
@@ -1357,27 +1344,38 @@ class Rampager extends en.Mob {
                             var638 = var149;
                         }
                         if (var637 < var635) {
+                            var var649: Int;
                             var649 = var635;
                             var635 = var637;
                             var637 = var649;
+                            var var650: Int;
                             var650 = var636;
                             var636 = var638;
                             var638 = var650;
                         }
+                        var var651: Int;
                         var651 = var637 - var635;
+                        var var652: Int;
                         var652 = var638 - var636;
+                        var var656: Int;
                         var656 = Math.floor((var638 - var636 < 0 ? -var652 : var652));
+                        var var660: Int;
                         var660 = Math.floor(var651 / 2.0);
+                        var var661: Int;
                         var661 = var636;
+                        var var662: Int;
                         var662 = (var636 < var638 ? 1 : -1);
+                        var var663: Bool;
                         var663 = true;
                         if (var648) {
+                            var var666: Int;
                             var666 = var637 + 1;
                             for (var667 in var635...var666) {
                                 if (!var63(var661, var667)) {
                                     var663 = false;
                                     break;
                                 }
+                                var var670: Int;
                                 var670 = var660 - var656;
                                 var660 = var670;
                                 if (var670 < 0) {
@@ -1386,12 +1384,14 @@ class Rampager extends en.Mob {
                                 }
                             }
                         } else {
+                            var var676: Int;
                             var676 = var637 + 1;
                             for (var677 in var635...var676) {
                                 if (!var63(var677, var661)) {
                                     var663 = false;
                                     break;
                                 }
+                                var var680: Int;
                                 var680 = var660 - var656;
                                 var660 = var680;
                                 if (var680 < 0) {
@@ -1469,29 +1469,26 @@ class Rampager extends en.Mob {
     }
 
     public static function __anon_28448(chainWith: __ClosureCtx_13686, inf: Float): Void {
-        var var59: Float;
-        var var65: Float;
-        var var68: Int;
-        var pf: Platform;
-        var var76: Float;
-        var var88: Bool;
-        var get3: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; };
-        var get4: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; };
         var var42: Float = (switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; }).dir * cast((switch (chainWith) { case __ClosureCtx_13686.Ctx(_, __param, _): __param; }).props.bump, Float);
         var life2: Int = (switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; }).life;
         if (life2 > 0 && !(switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; }).destroyed) {
             var var46: Int = (var42 > 0.0 ? 1 : -1);
             var var56: Float = 0.5 + ((switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; }).dx + (switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; }).bdx + (var42 < 0.0 ? -var42 : var42)) * 5.0;
+            var var59: Float;
             if ((switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; }).get_pf() == null) {
                 var59 = 0.0;
             } else {
+                var var65: Float;
                 var65 = (switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; }).cx + (switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; }).xr;
+                var var68: Int;
                 if (var46 == -1) {
                     var68 = (switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; }).get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = (switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; }).get_pf();
                     var68 = pf.left + pf.wid - 1 + 1;
                 }
+                var var76: Float;
                 var76 = var65 - var68;
                 var59 = (var76 < 0.0 ? -var76 : var76);
             }
@@ -1502,6 +1499,7 @@ class Rampager extends en.Mob {
         var var81: en.mob.Rampager = (switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; });
         var var83: Int = var81.atkCount - 1;
         var81.atkCount = var83;
+        var var88: Bool;
         if (var83 > 0) {
             var aTarget2: Entity = (switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; }).aTarget;
             var88 = aTarget2.life > 0 && !aTarget2.destroyed;
@@ -1517,6 +1515,7 @@ class Rampager extends en.Mob {
             (switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; }).queueAttack(var28, false, null);
         } else {
             if ((switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; })._infos == null) {
+                var get3: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; };
                 get3 = Data.mob.byId.get((switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; }).type);
                 (switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; })._infos = get3;
             }
@@ -1526,6 +1525,7 @@ class Rampager extends en.Mob {
             var cd4: tool.Cooldown = (switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; }).cd;
             var cd3: tool.Cooldown = (switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; }).cd;
             if ((switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; })._infos == null) {
+                var get4: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; };
                 get4 = Data.mob.byId.get((switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; }).type);
                 (switch (chainWith) { case __ClosureCtx_13686.Ctx(_, _, __param): __param; })._infos = get4;
             }

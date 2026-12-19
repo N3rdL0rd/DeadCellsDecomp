@@ -53,15 +53,6 @@ class GroundPart extends Entity {
     }
 
     public override function initGfx(): Void {
-        var var57: LibGroup;
-        var pivot2: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName3: String;
-        var var86: LibGroup;
-        var lib3: SpriteLib;
-        var groupName4: String;
-        var var90: LibGroup;
-        var var93: FrameData;
         super.initGfx();
         super.set_easeSpritePos(true);
         super.initSprite(Assets.gameElements, (this.isWood ? "woodPart" : "groundPart"), 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
@@ -73,6 +64,7 @@ class GroundPart extends Entity {
             if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName2;
             }
+            var var57: LibGroup;
             if (groupName2 == null) {
                 var57 = lib2.currentGroup;
             } else {
@@ -96,6 +88,7 @@ class GroundPart extends Entity {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = spr2.pivot;
                     pivot2.centerFactorX = spr2.lib.defaultCenterX;
                     pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -107,21 +100,28 @@ class GroundPart extends Entity {
                 spr2.groupName = groupName2;
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                var lib4: SpriteLib;
                 lib4 = spr2.lib;
+                var groupName3: String;
                 groupName3 = spr2.groupName;
+                var var86: LibGroup;
                 if (groupName3 == null) {
                     var86 = lib4.currentGroup;
                 } else {
                     var86 = lib4.groups.get(groupName3);
                 }
                 spr2.group = var86;
+                var lib3: SpriteLib;
                 lib3 = spr2.lib;
+                var groupName4: String;
                 groupName4 = spr2.groupName;
+                var var90: LibGroup;
                 if (groupName4 == null) {
                     var90 = lib3.currentGroup;
                 } else {
                     var90 = lib3.groups.get(groupName4);
                 }
+                var var93: FrameData;
                 if (var90 == null) {
                     var93 = null;
                 } else {
@@ -152,22 +152,13 @@ class GroundPart extends Entity {
     }
 
     public override function onTouch(e: Entity): Void {
-        var var13: Bool;
-        var var57: Bool;
-        var var81: Float;
-        var var84: Float;
-        var var91: Float;
-        var var96: Float;
-        var var108: Float;
-        var var122: Float;
-        var var125: Float;
-        var var141: Float;
-        var var149: Float;
         super.onTouch(e);
+        var var57: Bool;
         if (this.canDamage) {
             var cd2: tool.Cooldown = this.cd;
             var var39: Int = 402653184 | (e.__uid & 2097151);
             var var40: Float = 0.5 * this.cd.baseFps;
+            var var13: Bool;
             if (cd2.fastCheck.exists(var39)) {
                 var13 = true;
             } else {
@@ -180,19 +171,25 @@ class GroundPart extends Entity {
         }
         if (var57 && e.canBeHitBy(this) && this.canHit && e._team == this._level.teamMob && Std.is(e, en.Mob) && (this.source == null || !Std.is(this.source, en.Mob))) {
             var var25: Array<Float> = [50.0];
+            var var81: Float;
             if (var25.length == 1) {
                 if (Cdb.NO_RANDOM) {
                     var81 = var25[0];
                 } else {
+                    var var84: Float;
                     var84 = var25[0];
+                    var var91: Float;
                     if (null == null) {
                         var91 = 0.9 + Math.random() * 0.20000000000000007;
                     } else {
+                        var var96: Float;
                         var96 = (null.seed * 16807.0) % 2147483647.0;
                         null.seed = var96;
                         var91 = 0.9 + ((Std.int(var96) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                     }
+                    var var108: Float;
                     var108 = var84 * var91;
+                    var var122: Float;
                     if (Type.typeof(var25[0]) == Type.ValueType.TInt) {
                         var122 = Std.int((var108 > 0.0 ? var108 + 0.5 : (var108 < 0.0 ? var108 - 0.5 : 0.0)));
                     } else {
@@ -202,10 +199,13 @@ class GroundPart extends Entity {
                 }
             } else {
                 if (null == null) {
+                    var var125: Float;
                     var125 = var25[0];
                     var81 = var125 + Math.random() * (var25[1] - var125);
                 } else {
+                    var var141: Float;
                     var141 = var25[0];
+                    var var149: Float;
                     var149 = (null.seed * 16807.0) % 2147483647.0;
                     null.seed = var149;
                     var81 = var141 + ((Std.int(var149) & 1073741823) : Int) % 10007 / 10007.0 * (var25[1] - var141);
@@ -264,17 +264,6 @@ class GroundPart extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var var9: LevelMap;
-        var var41: LevelMap;
-        var cx2: Int;
-        var var44: Int;
-        var yr2: Float;
-        var var13: LevelMap;
-        var groundYr: Float;
-        var var21: Bool;
-        var var69: LevelMap;
-        var var71: Int;
-        var var72: Int;
         super.fixedUpdate();
         this.hasGravity = !this.cd.fastCheck.exists(400556032);
         if (Math.abs(this.dx) + Math.abs(this.dy) < 0.01) {
@@ -282,27 +271,38 @@ class GroundPart extends Entity {
         } else {
             this.canHit = true;
         }
+        var var21: Bool;
         if (this._level != null) {
+            var var9: LevelMap;
             if (this._level == null) {
                 var9 = null;
             } else {
                 var9 = this._level.map;
             }
             if (var9 != null) {
+                var var41: LevelMap;
                 if (this._level == null) {
                     var41 = null;
                 } else {
                     var41 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var44: Int;
                 var44 = this.cy + 1;
+                var var69: LevelMap;
+                var var71: Int;
+                var var72: Int;
                 if (cx2 < 0 || cx2 >= var41.wid || var44 < 0 || var44 >= var41.hei || var41.collisions[cx2 + var44 * var41.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var13: LevelMap;
                     if (this._level == null) {
                         var13 = null;
                     } else {
                         var13 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var13.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var21 = true;

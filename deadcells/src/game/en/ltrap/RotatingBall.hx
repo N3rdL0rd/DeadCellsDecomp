@@ -44,32 +44,14 @@ class RotatingBall extends en.LevelTrap {
     }
 
     public function setChainSprite(): Void {
-        var var14: Int;
-        var var57: Int;
-        var var24: Null<Int>;
-        var var25: Null<Float>;
-        var var26: Null<Float>;
-        var e: HSprite;
-        var ePivot: SpritePivot;
-        var var85: Float;
-        var eFrameData: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var41: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var eRawTile: h2d.Tile;
-        var eRawTile2: h2d.Tile;
-        var eRawTile3: h2d.Tile;
-        var var163: Float;
         var var49: Float = this.radius / Assets.gameElements.getTile("chain", 0, (null : libs.heaps.slib.TileFlipMode)).width;
+        var var14: Int;
         if (var49 > 0.0) {
             var var52: Int = Std.int(var49 + 0.5);
             var14 = (var52 < var49 ? var52 + 1 : var52);
         } else {
             if (var49 < 0.0) {
+                var var57: Int;
                 var57 = Std.int(var49 - 0.5);
                 var14 = (var57 < var49 ? var57 + 1 : var57);
             } else {
@@ -83,8 +65,11 @@ class RotatingBall extends en.LevelTrap {
         this.chains = var17;
         var chainsLength: Int = this.chains.length;
         for (i in 0...chainsLength) {
+            var var24: Null<Int>;
             var24 = 0;
+            var var25: Null<Float>;
             var25 = cast 0;
+            var var26: Null<Float>;
             var26 = 0.5;
             if (var26 == null) {
                 var26 = 0.0;
@@ -95,10 +80,12 @@ class RotatingBall extends en.LevelTrap {
             if (var24 == null) {
                 var24 = 0;
             }
+            var e: HSprite;
             e = new HSprite(Assets.gameElements, "chain", var24, null);
             if (null != null) {
                 null.addChild(e);
             }
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = cast(var25, Float);
             ePivot.centerFactorY = cast(var26, Float);
@@ -107,14 +94,21 @@ class RotatingBall extends en.LevelTrap {
             if (null != null) {
                 e.smooth = null;
             }
+            var var85: Float;
             var85 = this.radius / this.chains.length;
+            var var41: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
+                var eFrameData: FrameData;
                 eFrameData = e.frameData;
                 e.rawTile.setPosition(eFrameData.x, eFrameData.y);
                 e.rawTile.setSize(eFrameData.wid, eFrameData.hei);
+                var realX2: Float;
                 realX2 = eFrameData.realX;
+                var realY2: Float;
                 realY2 = eFrameData.realY;
+                var realWid2: Float;
                 realWid2 = eFrameData.realWid;
+                var realHei2: Float;
                 realHei2 = eFrameData.realHei;
                 var41 = new h2d.col.IPoint();
                 if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
@@ -127,7 +121,9 @@ class RotatingBall extends en.LevelTrap {
                     }
                 }
             } else {
+                var rawTileWidth: Float;
                 rawTileWidth = e.rawTile.width;
+                var rawTileHeight: Float;
                 rawTileHeight = e.rawTile.height;
                 var41 = new h2d.col.IPoint();
                 if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
@@ -140,11 +136,15 @@ class RotatingBall extends en.LevelTrap {
                     }
                 }
             }
+            var eRawTile: h2d.Tile;
             eRawTile = e.rawTile;
             e.rawTile.dx = var41.x;
+            var eRawTile2: h2d.Tile;
             eRawTile2 = e.rawTile;
             e.rawTile.dy = var41.y;
+            var eRawTile3: h2d.Tile;
             eRawTile3 = e.rawTile;
+            var var163: Float;
             var163 = var85 / e.rawTile.width;
             e.posChanged = true;
             e.scaleX = var163;
@@ -156,7 +156,6 @@ class RotatingBall extends en.LevelTrap {
     }
 
     public function setBallSprite(): Void {
-        var var36: h2d.col.IPoint;
         var var2: Null<Int> = 0;
         var var5: Null<Float> = 0.5;
         var var6: Null<Float> = 0.5;
@@ -186,6 +185,7 @@ class RotatingBall extends en.LevelTrap {
         var ball3: HSprite = this.ball;
         var var54: Float = this.bRadius * 2.0;
         var ball2: HSprite = this.ball;
+        var var36: h2d.col.IPoint;
         if (!ball2.destroyed && ball2.lib != null && ball2.groupName != null && ball2.frameData != null) {
             var frameData2: FrameData = ball2.frameData;
             ball2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -253,25 +253,8 @@ class RotatingBall extends en.LevelTrap {
     }
 
     public override function fixedUpdate(): Void {
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var var94: Float;
-        var var140: Float;
-        var var143: Float;
-        var var150: Float;
-        var var155: Float;
-        var var167: Float;
-        var var181: Float;
-        var var184: Float;
-        var var200: Float;
-        var var208: Float;
-        var hero: en.Hero;
-        var var235: Int;
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var var289: Float;
-        var var293: Bool;
         super.fixedUpdate();
+        var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
         } else {
@@ -279,27 +262,35 @@ class RotatingBall extends en.LevelTrap {
             e = var50.opponentsIterator.reset(var50);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             var var59: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
             var var73: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
             var var79: Float = (e1.cx + e1.xr) * 24.0;
             var var87: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+            var var94: Float;
             var94 = Math.sqrt((var79 - var59) * (var79 - var59) + (var87 - var73) * (var87 - var73));
             if (this.bRadius + e1.radius >= var94 && !e1.cd._hasSetF(926941184, (cast 1) * e1.cd.baseFps, false)) {
                 var var25: Array<Float> = [15.0];
+                var var140: Float;
                 if (var25.length == 1) {
                     if (Cdb.NO_RANDOM) {
                         var140 = var25[0];
                     } else {
+                        var var143: Float;
                         var143 = var25[0];
+                        var var150: Float;
                         if (null == null) {
                             var150 = 0.9 + Math.random() * 0.20000000000000007;
                         } else {
+                            var var155: Float;
                             var155 = (null.seed * 16807.0) % 2147483647.0;
                             null.seed = var155;
                             var150 = 0.9 + ((Std.int(var155) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                         }
+                        var var167: Float;
                         var167 = var143 * var150;
+                        var var181: Float;
                         if (Type.typeof(var25[0]) == Type.ValueType.TInt) {
                             var181 = Std.int((var167 > 0.0 ? var167 + 0.5 : (var167 < 0.0 ? var167 - 0.5 : 0.0)));
                         } else {
@@ -309,10 +300,13 @@ class RotatingBall extends en.LevelTrap {
                     }
                 } else {
                     if (null == null) {
+                        var var184: Float;
                         var184 = var25[0];
                         var140 = var184 + Math.random() * (var25[1] - var184);
                     } else {
+                        var var200: Float;
                         var200 = var25[0];
+                        var var208: Float;
                         var208 = (null.seed * 16807.0) % 2147483647.0;
                         null.seed = var208;
                         var140 = var200 + ((Std.int(var208) & 1073741823) : Int) % 10007 / 10007.0 * (var25[1] - var200);
@@ -324,6 +318,7 @@ class RotatingBall extends en.LevelTrap {
                 if (a.isSuccess()) {
                     e1.cancelVelocities();
                     if (Std.is(e1, en.Hero) || Std.is(e1, pow.PolloPower)) {
+                        var hero: en.Hero;
                         if (Std.is(e1, pow.PolloPower)) {
                             hero = (cast e1 : pow.PolloPower).pHero;
                         } else {
@@ -332,6 +327,7 @@ class RotatingBall extends en.LevelTrap {
                         this.onHitHero(hero);
                     }
                     e1.setAffectS(8, 0.15);
+                    var var235: Int;
                     if (e1 == null) {
                         var235 = this.dir;
                     } else {
@@ -340,10 +336,14 @@ class RotatingBall extends en.LevelTrap {
                     e1.bump(var235 * 0.35, -0.15, null);
                     if (Std.is(e1, en.Hero)) {
                         Boot.ME.slowMo(0.4, 0.3, null, null);
+                        var cd2: tool.Cooldown;
                         cd2 = this.cd;
                         cd2._setF(931135488, this.cd.baseFps, false);
+                        var cd3: tool.Cooldown;
                         cd3 = this.cd;
+                        var var289: Float;
                         var289 = 99999.0 * this.cd.baseFps;
+                        var var293: Bool;
                         if (cd3.fastCheck.exists(1000341504)) {
                             var293 = true;
                         } else {
@@ -360,10 +360,6 @@ class RotatingBall extends en.LevelTrap {
     }
 
     public function setBloodSprite(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
         var ball2: HSprite = this.ball;
         if (null != null) {
             if (null.pages == null || null.pages.length == 0) {
@@ -377,6 +373,7 @@ class RotatingBall extends en.LevelTrap {
                 ball2.lib.addChild(ball2);
             }
             if (ball2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = ball2.pivot;
                 pivot2.centerFactorX = ball2.lib.defaultCenterX;
                 pivot2.centerFactorY = ball2.lib.defaultCenterY;
@@ -390,6 +387,7 @@ class RotatingBall extends en.LevelTrap {
         if (!ball2.destroyed && ball2.lib != null && ball2.groupName != null) {
             var lib3: SpriteLib = ball2.lib;
             var groupName2: String = ball2.groupName;
+            var var16: LibGroup;
             if (groupName2 == null) {
                 var16 = lib3.currentGroup;
             } else {
@@ -398,11 +396,13 @@ class RotatingBall extends en.LevelTrap {
             ball2.group = var16;
             var lib2: SpriteLib = ball2.lib;
             var groupName3: String = ball2.groupName;
+            var var50: LibGroup;
             if (groupName3 == null) {
                 var50 = lib2.currentGroup;
             } else {
                 var50 = lib2.groups.get(groupName3);
             }
+            var var21: FrameData;
             if (var50 == null) {
                 var21 = null;
             } else {
@@ -481,12 +481,9 @@ class RotatingBall extends en.LevelTrap {
     }
 
     public override function _isOnScreen(): Bool {
-        var var16: h2d.col.IPoint;
-        var var144: h2d.col.IPoint;
-        var var234: h2d.col.IPoint;
-        var var326: h2d.col.IPoint;
         var var39: Float = (this.cx + this.xr) * 24.0 - this.radius;
         var ball2: HSprite = this.ball;
+        var var16: h2d.col.IPoint;
         if (!ball2.destroyed && ball2.lib != null && ball2.groupName != null && ball2.frameData != null) {
             var frameData2: FrameData = ball2.frameData;
             ball2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -524,6 +521,7 @@ class RotatingBall extends en.LevelTrap {
         var x: Float = var39 - ball2.rawTile.width / 2.0;
         var var124: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.radius;
         var ball3: HSprite = this.ball;
+        var var144: h2d.col.IPoint;
         if (!ball3.destroyed && ball3.lib != null && ball3.groupName != null && ball3.frameData != null) {
             var frameData3: FrameData = ball3.frameData;
             ball3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -561,6 +559,7 @@ class RotatingBall extends en.LevelTrap {
         var y: Float = var124 - ball3.rawTile.height / 2.0;
         var radius2: Float = this.radius;
         var ball4: HSprite = this.ball;
+        var var234: h2d.col.IPoint;
         if (!ball4.destroyed && ball4.lib != null && ball4.groupName != null && ball4.frameData != null) {
             var frameData4: FrameData = ball4.frameData;
             ball4.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -598,6 +597,7 @@ class RotatingBall extends en.LevelTrap {
         var w: Float = (radius2 + ball4.rawTile.width / 2.0) * 2.0;
         var radius3: Float = this.radius;
         var ball5: HSprite = this.ball;
+        var var326: h2d.col.IPoint;
         if (!ball5.destroyed && ball5.lib != null && ball5.groupName != null && ball5.frameData != null) {
             var frameData5: FrameData = ball5.frameData;
             ball5.rawTile.setPosition(frameData5.x, frameData5.y);

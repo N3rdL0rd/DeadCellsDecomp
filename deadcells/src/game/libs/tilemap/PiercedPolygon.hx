@@ -21,8 +21,8 @@ class PiercedPolygon {
     public var holes: Array<Polygon>;
 
     public function new(shape: Polygon, holes: Array<Polygon>) {
-        var var3: Array<Polygon>;
         this.shape = shape;
+        var var3: Array<Polygon>;
         if (holes == null) {
             var3 = ([] : Array<Polygon>);
         } else {
@@ -69,9 +69,6 @@ class PiercedPolygon {
     }
 
     public function getDiagonals(): Array<Segment> {
-        var vEnd: Vertex;
-        var valid: Bool;
-        var edge: Segment;
         if (PiercedPolygon.HDIAG_START_MATRIX == null) {
             PiercedPolygon.initDiagMatrices();
         }
@@ -105,6 +102,9 @@ class PiercedPolygon {
         var iEnds: Int = 0;
         var iEdges: Int = 0;
         var vStart: Vertex = null;
+        var vEnd: Vertex;
+        var valid: Bool;
+        var edge: Segment;
         for (vStart_it in vStarts) {
             vStart = vStart_it;
             while (iEnds < vEnds.length) {
@@ -206,21 +206,6 @@ class PiercedPolygon {
     }
 
     public function getCoveringRectangles(parser: Parser, s: Selector, mode: SplitMode): Array<Rectangle> {
-        var var13: Array<Null<Bool>>;
-        var sample2: Int;
-        var var18: Bool;
-        var vSample: Int;
-        var var92: Int;
-        var var102: Int;
-        var var112: Int;
-        var var122: Int;
-        var var132: Int;
-        var var142: Int;
-        var var152: Int;
-        var var162: Int;
-        var hInter: RayIntersection;
-        var vInter: RayIntersection;
-        var var32: RayIntersection;
         var inter: RayIntersection = cast null;
         var toVert: Vertex;
         var interX2: Int;
@@ -244,8 +229,11 @@ class PiercedPolygon {
         var newSeg: Segment;
         var segs: Array<Segment> = this.getEdges();
         var var6: Array<Vertex> = ([] : Array<Vertex>);
+        var var18: Bool;
         for (var14 in this.getVertices()) {
+            var var13: Array<Null<Bool>>;
             var13 = cast Vertex.CONCAVE_MATRIX;
+            var sample2: Int;
             sample2 = var14.sample;
             var18 = var13[var14.sample];
             if (var18) {
@@ -267,7 +255,16 @@ class PiercedPolygon {
         for (v in verts) {
             hRay.x = vRay.x = v.x;
             hRay.y = vRay.y = v.y;
+            var vSample: Int;
             vSample = v.sample;
+            var var92: Int;
+            var var102: Int;
+            var var112: Int;
+            var var122: Int;
+            var var132: Int;
+            var var142: Int;
+            var var152: Int;
+            var var162: Int;
             switch (vSample) {
                 case 7:
                     var92 = 1;
@@ -420,6 +417,9 @@ class PiercedPolygon {
                 default:
                     throw "non concave vertex";
             }
+            var hInter: RayIntersection;
+            var vInter: RayIntersection;
+            var var32: RayIntersection;
             switch (mode) {
                 case MinRects:
                     hInter = hRay.rayCast(segs);

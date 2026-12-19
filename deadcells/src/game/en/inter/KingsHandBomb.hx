@@ -79,8 +79,6 @@ class KingsHandBomb extends en.Interactive {
     }
 
     public override function onFocus(): Void {
-        var weapon: tool.Cooldown.Weapon;
-        var var22: hl.Bytes;
         super.onFocus();
         if (!super.canBeHit()) {
             var e: LightTip = super.createLightTip(null);
@@ -88,8 +86,10 @@ class KingsHandBomb extends en.Interactive {
             var validWeaponFound: Bool = false;
             var mainWeaponsLength: Int = h.weaponsManager.mainWeapons.length;
             for (i in 0...mainWeaponsLength) {
+                var weapon: tool.Cooldown.Weapon;
                 weapon = h.weaponsManager.mainWeapons[i];
                 if (weapon != null && !weapon.item.hasTag("NoDamage")) {
+                    var var22: hl.Bytes;
                     var22 = new hl.Bytes(4);
                     var22.setI32(0 << 2, h.weaponsManager.weaponInputs[i]);
                     e.addControlLabel(cast hl.types.ArrayBase.allocI32(var22, 1), GetText.inlineL113(Lang.t, "Détruire", null), null);
@@ -128,34 +128,10 @@ class KingsHandBomb extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var8: Float;
-        var var65: Float;
-        var var22: LevelMap;
-        var var77: LevelMap;
-        var cx2: Int;
-        var var81: Int;
-        var yr2: Float;
-        var var26: LevelMap;
-        var groundYr: Float;
-        var var33: Bool;
-        var var106: LevelMap;
-        var var108: Int;
-        var var109: Int;
-        var var223: LevelMap;
-        var var241: Float;
-        var var50: Bool;
-        var fx3: Fx;
-        var var350: Float;
-        var var361: Float;
-        var var365: Float;
-        var get9: tool.Cooldown.CdInst;
-        var var53: Float;
-        var var376: Float;
-        var get10: tool.Cooldown.CdInst;
-        var var55: Float;
         super.postUpdate();
         var lastTimer2: Int = this.lastTimer;
         var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(132120576);
+        var var8: Float;
         if (get2 == null) {
             var8 = 0.0;
         } else {
@@ -163,6 +139,7 @@ class KingsHandBomb extends en.Interactive {
         }
         if (lastTimer2 != Std.int(var8 / this.cd.baseFps + 1.0)) {
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(132120576);
+            var var65: Float;
             if (get3 == null) {
                 var65 = 0.0;
             } else {
@@ -171,27 +148,38 @@ class KingsHandBomb extends en.Interactive {
             this.lastTimer = Std.int(var65 / this.cd.baseFps + 1.0);
             this.pText.set_text(Lang.t.untranslated(this.lastTimer + "s"));
         }
+        var var33: Bool;
         if (this._level != null) {
+            var var22: LevelMap;
             if (this._level == null) {
                 var22 = null;
             } else {
                 var22 = this._level.map;
             }
             if (var22 != null) {
+                var var77: LevelMap;
                 if (this._level == null) {
                     var77 = null;
                 } else {
                     var77 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var81: Int;
                 var81 = this.cy + 1;
+                var var106: LevelMap;
+                var var108: Int;
+                var var109: Int;
                 if (cx2 < 0 || cx2 >= var77.wid || var81 < 0 || var81 >= var77.hei || var77.collisions[cx2 + var81 * var77.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var26: LevelMap;
                     if (this._level == null) {
                         var26 = null;
                     } else {
                         var26 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var26.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var33 = true;
@@ -240,6 +228,7 @@ class KingsHandBomb extends en.Interactive {
             var fx2: Fx = this._level.fx;
             var var209: Float = this.cx + this.xr;
             var var221: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var var223: LevelMap;
             if (this._level == null) {
                 var223 = null;
             } else {
@@ -248,6 +237,7 @@ class KingsHandBomb extends en.Interactive {
             fx2.khBombFallAnnounce(var209 * 24.0, var221, (var223.getGroundY(this.cx, cy2) - cy2) * 24, 16764687, 1.0 - this.cd._getRatio(618659840));
         }
         var get6: tool.Cooldown.CdInst = this.cd.fastCheck.get(132120576);
+        var var241: Float;
         if (get6 == null) {
             var241 = 0.0;
         } else {
@@ -264,6 +254,7 @@ class KingsHandBomb extends en.Interactive {
             }
             var cd5: tool.Cooldown = this.cd;
             var var315: Float = 0.03 * this.cd.baseFps;
+            var var50: Bool;
             if (cd5.fastCheck.exists(1870659584)) {
                 var50 = true;
             } else {
@@ -271,18 +262,27 @@ class KingsHandBomb extends en.Interactive {
                 var50 = false;
             }
             if (!var50 && this._level.fx != null && this.inf != null) {
+                var fx3: Fx;
                 fx3 = this._level.fx;
+                var var350: Float;
                 var350 = this.cx + this.xr;
+                var var361: Float;
                 var361 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var var365: Float;
                 var365 = this.inf.radius * 24.0;
+                var get9: tool.Cooldown.CdInst;
                 get9 = this.cd.fastCheck.get(132120576);
+                var var53: Float;
                 if (get9 == null) {
                     var53 = 0.0;
                 } else {
                     var53 = get9.frames;
                 }
+                var var376: Float;
                 var376 = 1.0 - var53 / this.cd.baseFps / 3.0;
+                var get10: tool.Cooldown.CdInst;
                 get10 = this.cd.fastCheck.get(132120576);
+                var var55: Float;
                 if (get10 == null) {
                     var55 = 0.0;
                 } else {

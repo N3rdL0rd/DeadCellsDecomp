@@ -48,7 +48,6 @@ class FlashLight {
     }
 
     public static function create(lvl: pr.Level, x: Float, y: Float, col: Int, radiusPx: Float, int: Null<Float> = 1.0, durationS: Null<Float> = 0.45, depth: Null<Float>): FlashLight {
-        var var51: Float;
         var conf: { var animated: Bool; var color: Int; var decayPower: Dynamic; var decayStart: Dynamic; var depth: Dynamic; var disableWallShadows: Bool; var intensity: Dynamic; var name: String; var radius: Dynamic; } = Data.lightConf.byId.get("GenericFlashLight");
         var e: FlashLight = FlashLight.getOne(lvl);
         e.createTime = Sys.time();
@@ -69,6 +68,7 @@ class FlashLight {
         e.light.shader.decayPower__ = cast(conf.decayPower, Float);
         e.light.visibilityGroup = 2;
         var eLight2: PointLight = e.light;
+        var var51: Float;
         if (depth != null) {
             var51 = cast(depth, Float);
         } else {

@@ -377,8 +377,8 @@ class BootlegSwordsman extends en.mob.BootlegBase {
     }
 
     public override function getMoveSpeedMul(): Float {
-        var var6: Null<Float>;
         var moveSpeedMul: Float = super.getMoveSpeedMul();
+        var var6: Null<Float>;
         if (this.cd.fastCheck.exists(595591168)) {
             var6 = super.getOldSkillInfos("roll").props.speed;
         } else {
@@ -395,8 +395,8 @@ class BootlegSwordsman extends en.mob.BootlegBase {
     }
 
     public override function fixedUpdate(): Void {
-        var var26: Bool;
         super.fixedUpdate();
+        var var26: Bool;
         if (!super.aiLocked()) {
             var anim: AnimManager = this.spr.get_anim();
             var26 = (anim.destroyed || anim.stack.length <= 0) && anim.spr.frame == anim.spr.totalFrames() - 1;

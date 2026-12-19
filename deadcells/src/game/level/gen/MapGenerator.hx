@@ -60,10 +60,9 @@ class MapGenerator {
     }
 
     public function get_levelLeftToRight(): Bool {
-        var var9: Bool;
-        var var15: RoomTemplateLink;
         var var2: Null<Int> = 0;
         var ldatFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.ldat.flagsProps;
+        var var9: Bool;
         if (var2 != null) {
             var9 = ldatFlagsProps.genFlags & 1 << cast(var2, Int) != 0;
         } else {
@@ -81,6 +80,7 @@ class MapGenerator {
                 }
             }
         }
+        var var15: RoomTemplateLink;
         if (var9 && this.root.template.links.length <= 1) {
             var15 = this.root.template.links[0];
         } else {
@@ -90,9 +90,6 @@ class MapGenerator {
     }
 
     public function generate(): Void {
-        var k1: String;
-        var v: Null<Int>;
-        var var107: Bool;
         var resStack: Array<RoomNode> = cast this.res.stack;
         var sortChildrenAndGetZRoots2: Array<RoomNode> = this.sortChildrenAndGetZRoots();
         this.res.stack = resStack.concat(sortChildrenAndGetZRoots2);
@@ -119,9 +116,11 @@ class MapGenerator {
         var repeat: Int = 0;
         var k: { function hasNext(): Bool; function next(): String; } = this.tplUseCounts.keys();
         while (k.hasNext()) {
+            var k1: String;
             k1 = k.next();
             if (Data.room.byId.get(k1) != null && (Data.room.byId.get(k1) : Data.Room).type != null) {
                 var id2: String = (Data.room.byId.get(k1) : Data.Room).type.id;
+                var v: Null<Int>;
                 switch (id2) {
                     case "BasicKeyDoor", "Combat", "Corridor", "Teleport":
                         v = this.tplUseCounts.get(k1);
@@ -142,6 +141,7 @@ class MapGenerator {
         } else {
             var var31: Null<Int> = 0;
             var ldatFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.ldat.flagsProps;
+            var var107: Bool;
             if (var31 != null) {
                 var107 = ldatFlagsProps.genFlags & 1 << cast(var31, Int) != 0;
             } else {
@@ -172,12 +172,12 @@ class MapGenerator {
     }
 
     public function sortChildrenAndGetZRoots(): Array<RoomNode> {
-        var var13: ((Dynamic, Dynamic) -> Int);
         var stack: Array<RoomNode> = [this.root];
         var resStack: Array<RoomNode> = ([] : Array<RoomNode>);
         while (stack.length > 0) {
             var r: RoomNode = stack.pop();
             var rChildren: Array<RoomNode> = cast r.children;
+            var var13: ((Dynamic, Dynamic) -> Int);
             if (((a, b) -> -Reflect.compare(a.childPriority, b.childPriority)) == null) {
                 var13 = null;
             } else {
@@ -197,9 +197,6 @@ class MapGenerator {
     }
 
     public function tryGenerateMap(): Bool {
-        var exitCombos: Array<Dynamic>;
-        var var73: Array<RoomTemplateLink>;
-        var validCombo: Bool;
         var stack: Array<RoomNode> = [this.root];
         var k: { function hasNext(): Bool; function next(): String; } = this.tplUseCounts.keys();
         while (k.hasNext()) {
@@ -221,11 +218,13 @@ class MapGenerator {
         this.yMax = this.root.template.hei;
         while (stack.length > 0) {
             var parentRoom: RoomNode = stack.shift();
+            var exitCombos: Array<Dynamic>;
             if (parentRoom.children.length > 2) {
                 exitCombos = this.getAllValidExitCombos(parentRoom);
             } else {
                 var parentRoomTemplate: RoomTemplate = parentRoom.template;
                 var childrenLength: Int = parentRoom.children.length;
+                var var73: Array<RoomTemplateLink>;
                 if (parentRoom.parentLink != null) {
                     var73 = [parentRoom.parentLink];
                 } else {
@@ -234,6 +233,7 @@ class MapGenerator {
                 exitCombos = parentRoomTemplate.getExitLinkCombos(childrenLength, var73);
             }
             Lib.shuffleArray((cast exitCombos : Array<Dynamic>), this.rnd.random);
+            var validCombo: Bool;
             validCombo = false;
             for (ec in exitCombos) {
                 if (this.tryExitCombo(parentRoom, ec)) {
@@ -256,13 +256,13 @@ class MapGenerator {
 
     public function getAllValidExitCombos(parentRoom: RoomNode): Array<Dynamic> {
         var filter: Array<RoomTemplateLink>;
-        var links: Array<RoomTemplateLink>;
         if (parentRoom.parentLink != null) {
             filter = [parentRoom.parentLink];
         } else {
             filter = ([] : Array<RoomTemplateLink>);
         }
         var exitLinks: Array<RoomTemplateLink> = ([] : Array<RoomTemplateLink>);
+        var links: Array<RoomTemplateLink>;
         for (lnk in parentRoom.template.links) {
             if (lnk.type == RoomLinkType.Enter || filter != null && filter.indexOf(lnk, null) >= 0) {
                 continue;
@@ -290,10 +290,6 @@ class MapGenerator {
     }
 
     public function getAllLinkSwaps(links: Array<Array<Dynamic>>, filter: Array<RoomTemplateLink>): Array<Dynamic> {
-        var beginning: Array<RoomTemplateLink>;
-        var slice2: Array<Array<Dynamic>>;
-        var var16: Array<RoomTemplateLink>;
-        var ends: Array<Dynamic>;
         var toIterate: Array<RoomTemplateLink> = cast links[0];
         if (filter != null) {
             var var8: Array<RoomTemplateLink> = ([] : Array<RoomTemplateLink>);
@@ -311,13 +307,17 @@ class MapGenerator {
             }
         } else {
             for (link in toIterate) {
+                var beginning: Array<RoomTemplateLink>;
                 beginning = [link];
+                var slice2: Array<Array<Dynamic>>;
                 slice2 = links.slice(1, null);
+                var var16: Array<RoomTemplateLink>;
                 if (filter == null) {
                     var16 = beginning;
                 } else {
                     var16 = cast filter.concat(beginning);
                 }
+                var ends: Array<Dynamic>;
                 ends = this.getAllLinkSwaps(slice2, var16);
                 for (end in ends) {
                     ret.push(beginning.concat(cast end));
@@ -328,18 +328,16 @@ class MapGenerator {
     }
 
     public function tryExitCombo(parentRoom: RoomNode, ec: Array<Dynamic>): Bool {
-        var var14: Dynamic;
-        var item2: Dynamic;
-        var r: RoomRect;
-        var next2: Dynamic;
-        var datId: String;
-        var var23: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; };
         for (c in parentRoom.children) {
             if (this.placedRooms.remove(c)) {
+                var var14: Dynamic;
                 var14 = (@:privateAccess this.rects.h);
                 while (var14 != null) {
+                    var item2: Dynamic;
                     item2 = var14.item;
+                    var r: RoomRect;
                     r = var14.item;
+                    var next2: Dynamic;
                     next2 = var14.next;
                     var14 = var14.next;
                     if (r.room == c) {
@@ -347,6 +345,7 @@ class MapGenerator {
                     }
                 }
                 if (c.template != null) {
+                    var datId: String;
                     datId = c.template.dat.id;
                     this.tplUseCounts.set(datId, (cast(this.tplUseCounts.get(datId), Int) : Int) - 1);
                 }
@@ -355,6 +354,7 @@ class MapGenerator {
         }
         var childrenLength: Int = parentRoom.children.length;
         for (i in 0...childrenLength) {
+            var var23: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; };
             var23 = { parentRoom: parentRoom, indexChild: i, childRoom: parentRoom.children[i], parentLink: ec[i] };
             if (!this.tryPlaceChildren(var23)) {
                 return false;
@@ -397,9 +397,8 @@ class MapGenerator {
     }
 
     public function chooseTemplate(validTemplates: Array<{ var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; }>, context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }): { var cx: Int; var cy: Int; var lnk: RoomTemplateLink; var score: Int; var tpl: RoomTemplate; var useCount: Int; } {
-        var var6: ((Dynamic, Dynamic) -> Int);
-        var var44: Int;
         this.setTemplatesScore(validTemplates, context);
+        var var6: ((Dynamic, Dynamic) -> Int);
         if (((a, b) -> b.score - a.score) == null) {
             var6 = null;
         } else {
@@ -422,6 +421,7 @@ class MapGenerator {
         var var41: Float = (rnd2.seed * 16807.0) % 2147483647.0;
         rnd2.seed = var41;
         var var43: Int = Std.int(var41) & 1073741823;
+        var var44: Int;
         if (b < validTemplatesLength) {
             var44 = b;
         } else {
@@ -431,27 +431,13 @@ class MapGenerator {
     }
 
     public function setTemplatesScore(validTemplates: Array<Dynamic>, context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }): Void {
-        var var14: Null<Int>;
-        var ldatFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var var21: Bool;
-        var xMin2: Int;
-        var vtplCx: Int;
-        var vxMin: Int;
-        var xMax2: Int;
-        var var79: Int;
-        var vxMax: Int;
-        var yMin2: Int;
-        var vtplCy: Int;
-        var vyMin: Int;
-        var yMax2: Int;
-        var var81: Int;
-        var vyMax: Int;
-        var w: Int;
-        var h: Int;
         Lib.shuffleArray((cast validTemplates : Array<Dynamic>), this.rnd.random);
         for (vtpl in validTemplates) {
+            var var14: Null<Int>;
             var14 = 0;
+            var ldatFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
             ldatFlagsProps = this.ldat.flagsProps;
+            var var21: Bool;
             if (var14 != null) {
                 var21 = ldatFlagsProps.genFlags & 1 << cast(var14, Int) != 0;
             } else {
@@ -470,35 +456,49 @@ class MapGenerator {
                 }
             }
             if (!var21 && this.ldat.group != 3 && this.placedRooms.length > 5) {
+                var xMin2: Int;
                 xMin2 = this.xMin;
+                var vtplCx: Int;
                 vtplCx = vtpl.cx;
+                var vxMin: Int;
                 if (xMin2 < vtplCx) {
                     vxMin = xMin2;
                 } else {
                     vxMin = vtplCx;
                 }
+                var xMax2: Int;
                 xMax2 = this.xMax;
+                var var79: Int;
                 var79 = vtpl.cx + vtpl.tpl.wid;
+                var vxMax: Int;
                 if (var79 < xMax2) {
                     vxMax = xMax2;
                 } else {
                     vxMax = var79;
                 }
+                var yMin2: Int;
                 yMin2 = this.yMin;
+                var vtplCy: Int;
                 vtplCy = vtpl.cy;
+                var vyMin: Int;
                 if (yMin2 < vtplCy) {
                     vyMin = yMin2;
                 } else {
                     vyMin = vtplCy;
                 }
+                var yMax2: Int;
                 yMax2 = this.yMax;
+                var var81: Int;
                 var81 = vtpl.cy + vtpl.tpl.hei;
+                var vyMax: Int;
                 if (var81 < yMax2) {
                     vyMax = yMax2;
                 } else {
                     vyMax = var81;
                 }
+                var w: Int;
                 w = (vxMax - vxMin > 90 ? vxMax - vxMin : 90);
+                var h: Int;
                 h = (vyMax - vyMin > 90 ? vyMax - vyMin : 90);
                 vtpl.score -= Std.int(Math.sqrt(w * w + h * h) / 10.0);
             }
@@ -507,8 +507,8 @@ class MapGenerator {
     }
 
     public function checkLinkConstraint(childRoom: RoomNode, parentLink: RoomTemplateLink): Bool {
-        var var25: Bool;
         var var3: Int = Type.enumIndex(childRoom.parentLinkConstraint);
+        var var25: Bool;
         switch (var3) {
             case 0:
                 return true;
@@ -551,19 +551,12 @@ class MapGenerator {
     }
 
     public function getValidTemplates(context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; }, placedRects: haxe.ds.List<RoomRect>): Array<{ var cx: Int; var cy: Int; @:optional var lnk: RoomTemplateLink; var score: Int; @:optional var tpl: RoomTemplate; @:optional var useCount: Null<Int>; }> {
-        var gotOne: Bool;
-        var cx: Int;
-        var cy: Int;
-        var exitCount: Int;
-        var var75: Int;
-        var var78: Int;
-        var var85: Int;
-        var var87: Int;
-        var valid: Bool;
         var room: RoomNode = context.childRoom;
         var on: RoomNode = context.parentRoom;
         var at: RoomTemplateLink = context.parentLink;
         var tmpRect: RoomRect = new RoomRect(null, -1, -1, -1, -1);
+        var cx: Int;
+        var cy: Int;
         var ret: Array<{ var cx: Int; var cy: Int; @:optional var lnk: RoomTemplateLink; var score: Int; @:optional var tpl: RoomTemplate; @:optional var useCount: Null<Int>; }> = ([] : Array<{ var cx: Int; var cy: Int; @:optional var lnk: RoomTemplateLink; var score: Int; @:optional var tpl: RoomTemplate; @:optional var useCount: Null<Int>; }>);
         var validTemplates: Array<RoomTemplate> = cast this.getTemplates(room, null);
         var validTemplatesLength: Int = validTemplates.length;
@@ -574,6 +567,7 @@ class MapGenerator {
                 continue;
             }
             var46++;
+            var gotOne: Bool;
             gotOne = false;
             for (lnk in tpl.links) {
                 cx = on.x + at.doorX - (lnk.doorX : Int);
@@ -581,11 +575,13 @@ class MapGenerator {
                 if (lnk.type == RoomLinkType.Exit || lnk.vert != at.vert || lnk.dir == at.dir) {
                     continue;
                 }
+                var exitCount: Int;
                 exitCount = 0;
                 for (e in tpl.links) {
                     if (e != lnk && e.type != RoomLinkType.Enter) {
                         if (e.vert) {
                             tmpRect.x = e.doorX;
+                            var var75: Int;
                             if (e.doorY > 0) {
                                 var75 = e.doorY;
                             } else {
@@ -593,6 +589,7 @@ class MapGenerator {
                             }
                             tmpRect.y = var75;
                         } else {
+                            var var78: Int;
                             if (e.doorX > 0) {
                                 var78 = e.doorX;
                             } else {
@@ -601,12 +598,14 @@ class MapGenerator {
                             tmpRect.x = var78;
                             tmpRect.y = (e.doorY : Int) - (e.size : Int) + 1;
                         }
+                        var var85: Int;
                         if (e.vert) {
                             var85 = e.size;
                         } else {
                             var85 = 24;
                         }
                         tmpRect.wid = var85;
+                        var var87: Int;
                         if (e.vert) {
                             var87 = 24;
                         } else {
@@ -622,6 +621,7 @@ class MapGenerator {
                 if (exitCount < room.children.length) {
                     continue;
                 }
+                var valid: Bool;
                 valid = true;
                 for (r in tpl.rects) {
                     valid = r.checkFit(placedRects, cx, cy);
@@ -643,10 +643,6 @@ class MapGenerator {
     }
 
     public function getTemplates(node: RoomNode, altKind: String): Array<RoomTemplate> {
-        var var41: Array<RoomTemplate>;
-        var var51: String;
-        var var74: String;
-        var var78: Array<String>;
         var validTemplates: Array<RoomTemplate> = null;
         if (node.forcedTemplate != null) {
             validTemplates = ([] : Array<RoomTemplate>);
@@ -661,6 +657,7 @@ class MapGenerator {
         } else {
             var m: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; } = this.templates.get(node.group);
             if (m != null) {
+                var var41: Array<RoomTemplate>;
                 var41 = m.get(node.rType);
                 validTemplates = var41;
                 if (altKind != null && (var41 == null || var41.length == 0)) {
@@ -681,6 +678,7 @@ class MapGenerator {
         if (validTemplates == null || validTemplates.length == 0) {
             var s: String = "No valid template for " + Std.string(node);
             if (node != null) {
+                var var51: String;
                 var51 = s + " ## Constraints: ";
                 s = var51;
                 if (node.forcedTemplate != null) {
@@ -694,9 +692,11 @@ class MapGenerator {
                 if (node.children.length > 0) {
                     s = var51 + "children=" + node.children.length + "; ";
                 }
+                var var74: String;
                 if (node.zLinks.length == 0) {
                     var74 = "-none-";
                 } else {
+                    var var78: Array<String>;
                     var78 = ([] : Array<String>);
                     for (var26 in node.zLinks) {
                         var78.push(var26.doorId);
@@ -711,11 +711,11 @@ class MapGenerator {
     }
 
     public function filterByNumberExit(validTemplates: Array<RoomTemplate>, node: RoomNode, culled: Array<RoomTemplate>): Void {
-        var tpl: RoomTemplate;
-        var hasParent: Bool;
         var i: Int = 0;
         while (i < validTemplates.length) {
+            var tpl: RoomTemplate;
             tpl = validTemplates[i];
+            var hasParent: Bool;
             hasParent = node.parent != null && !node.isZRoot;
             if (tpl.hasLinks((hasParent ? 1 : 0), node.children.length) && tpl.hasZDoors(cast node.zLinks)) {
                 i++;
@@ -730,13 +730,6 @@ class MapGenerator {
     }
 
     public function filterByChildrenConstraints(validTemplates: Array<RoomTemplate>, node: RoomNode, culled: Array<RoomTemplate>): Void {
-        var rParentLinkConstraint: LinkConstraint;
-        var tplHorizontals: Int;
-        var tplRight: Int;
-        var tplLeft: Int;
-        var tplVerticals: Int;
-        var tplUps: Int;
-        var tplDowns: Int;
         var nHorizontals: Int = 0;
         var nRight: Int = 0;
         var nLeft: Int = 0;
@@ -748,6 +741,7 @@ class MapGenerator {
         var nNotUps: Int = 0;
         var nNotDowns: Int = 0;
         for (r in node.children) {
+            var rParentLinkConstraint: LinkConstraint;
             rParentLinkConstraint = r.parentLinkConstraint;
             if (rParentLinkConstraint == null) {
                 continue;
@@ -785,11 +779,17 @@ class MapGenerator {
         var i: Int = 0;
         while (i < validTemplates.length) {
             var tpl: RoomTemplate = validTemplates[i];
+            var tplHorizontals: Int;
             tplHorizontals = 0;
+            var tplRight: Int;
             tplRight = 0;
+            var tplLeft: Int;
             tplLeft = 0;
+            var tplVerticals: Int;
             tplVerticals = 0;
+            var tplUps: Int;
             tplUps = 0;
+            var tplDowns: Int;
             tplDowns = 0;
             for (lnk in tpl.links) {
                 if (lnk.vert) {

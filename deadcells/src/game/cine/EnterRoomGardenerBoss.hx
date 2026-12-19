@@ -15,15 +15,6 @@ class EnterRoomGardenerBoss extends GameCinematic {
     public var boss: en.mob.Boss;
 
     public function new(hero: en.Hero) {
-        var var61: Bool;
-        var var82: Int;
-        var var96: Int;
-        var var152: Int;
-        var var47: en.inter.door.BossDoor;
-        var e4: en.inter.door.BossDoor;
-        var var197: Int;
-        var var48: en.inter.ForceField;
-        var e12: en.inter.ForceField;
         super();
         var game: pr.Game = pr.Game.ME;
         this.boss = hero._level.boss;
@@ -32,6 +23,7 @@ class EnterRoomGardenerBoss extends GameCinematic {
         hero.cancelMainSkills(null);
         hero.cancelVelocities();
         hero.resetTpItems();
+        var var61: Bool;
         if (this.boss != null) {
             var boss2: en.mob.Boss = this.boss;
             var61 = boss2.life > 0 && !boss2.destroyed;
@@ -52,6 +44,7 @@ class EnterRoomGardenerBoss extends GameCinematic {
             this.boss.unlockAi();
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
+            var var82: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var82 = Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -60,6 +53,7 @@ class EnterRoomGardenerBoss extends GameCinematic {
             var var90: Int = Std.int(var82 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
             nameBossTxt.posChanged = true;
             nameBossTxt.x = var90;
+            var var96: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var96 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -132,11 +126,14 @@ class EnterRoomGardenerBoss extends GameCinematic {
                 }
             } else {
                 if (bossDoors.length > 0) {
+                    var var152: Int;
                     var152 = 0;
                     while (var152 < bossDoors.length) {
+                        var var47: en.inter.door.BossDoor;
                         if ((var152 : UInt) >= (bossDoors.length : UInt)) {
                             var47 = null;
                         } else {
+                            var e4: en.inter.door.BossDoor;
                             e4 = bossDoors[var152];
                             var47 = e4;
                         }
@@ -202,11 +199,14 @@ class EnterRoomGardenerBoss extends GameCinematic {
 
     
         }, 1000, null);
+                var var197: Int;
                 var197 = 0;
                 while (var197 < forceFields.length) {
+                    var var48: en.inter.ForceField;
                     if ((var197 : UInt) >= (forceFields.length : UInt)) {
                         var48 = null;
                     } else {
+                        var e12: en.inter.ForceField;
                         e12 = forceFields[var197];
                         var48 = e12;
                     }

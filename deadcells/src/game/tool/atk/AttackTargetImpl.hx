@@ -175,95 +175,6 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
     }
 
     public function computeBonusMul(atk: tool.atk.AttackData): Float {
-        var n: Int;
-        var propsPrct: Null<Float>;
-        var var280: Float;
-        var typeof2: Type.ValueType;
-        var var41: String;
-        var var31: Array<Float>;
-        var var296: Float;
-        var var34: Float;
-        var var306: Float;
-        var var318: Float;
-        var var331: Float;
-        var var349: Float;
-        var var365: Float;
-        var var373: Float;
-        var var417: Float;
-        var typeof3: Type.ValueType;
-        var var546: String;
-        var var429: Array<Float>;
-        var var442: Float;
-        var var451: Float;
-        var var456: Float;
-        var var469: Float;
-        var var485: Float;
-        var var503: Float;
-        var var519: Float;
-        var var527: Float;
-        var propsPrct3: Null<Float>;
-        var var573: Float;
-        var typeof4: Type.ValueType;
-        var var702: String;
-        var var585: Array<Float>;
-        var var598: Float;
-        var var607: Float;
-        var var612: Float;
-        var var625: Float;
-        var var641: Float;
-        var var659: Float;
-        var var675: Float;
-        var var683: Float;
-        var propsPrct4: Null<Float>;
-        var var729: Float;
-        var typeof5: Type.ValueType;
-        var var858: String;
-        var var741: Array<Float>;
-        var var754: Float;
-        var var763: Float;
-        var var768: Float;
-        var var781: Float;
-        var var797: Float;
-        var var815: Float;
-        var var831: Float;
-        var var839: Float;
-        var propsPrct5: Null<Float>;
-        var var885: Float;
-        var typeof6: Type.ValueType;
-        var var1014: String;
-        var var897: Array<Float>;
-        var var910: Float;
-        var var919: Float;
-        var var924: Float;
-        var var937: Float;
-        var var953: Float;
-        var var971: Float;
-        var var987: Float;
-        var var995: Float;
-        var var1039: Float;
-        var typeof7: Type.ValueType;
-        var var1168: String;
-        var var1051: Array<Float>;
-        var var1064: Float;
-        var var1073: Float;
-        var var1078: Float;
-        var var1091: Float;
-        var var1107: Float;
-        var var1125: Float;
-        var var1141: Float;
-        var var1149: Float;
-        var var1191: Float;
-        var typeof8: Type.ValueType;
-        var var1320: String;
-        var var1203: Array<Float>;
-        var var1216: Float;
-        var var1225: Float;
-        var var1230: Float;
-        var var1243: Float;
-        var var1259: Float;
-        var var1277: Float;
-        var var1293: Float;
-        var var1301: Float;
         var dmgBonusMul: Float = 0.0;
         if (atk.hasAffix("IceDamage")) {
             if (this.parent.affects[23].length > 0) {
@@ -326,13 +237,17 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 }
             }
         }
+        var n: Int;
         if (atk.hasAffix("QuadDamage")) {
             n = atk.countAffix("QuadDamage");
             if (n > 0) {
+                var propsPrct: Null<Float>;
                 propsPrct = (cast Data.affix.byId.get("QuadDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct;
+                var var280: Float;
                 if (propsPrct == null) {
                     var280 = 0.0;
                 } else {
+                    var typeof2: Type.ValueType;
                     typeof2 = Type.typeof(propsPrct);
                     switch (typeof2) {
                         case TInt, TFloat:
@@ -344,6 +259,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                 if (var28 != String) {
                                     var280 = 0.0;
                                 } else {
+                                    var var41: String;
                                     if (propsPrct == null) {
                                         var41 = null;
                                     } else {
@@ -352,18 +268,24 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     var280 = cast(Std.parseInt("0x" + var41.substr(1, 999)), Int);
                                 }
                             } else {
+                                var var31: Array<Float>;
                                 var31 = cast cast propsPrct;
                                 if (var31.length == 1) {
                                     if (!false && !Cdb.NO_RANDOM) {
+                                        var var296: Float;
                                         var296 = var31[0];
+                                        var var34: Float;
                                         if (null == null) {
                                             var34 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
+                                            var var306: Float;
                                             var306 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var306;
                                             var34 = 0.9 + ((Std.int(var306) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
+                                        var var318: Float;
                                         var318 = var296 * var34;
+                                        var var331: Float;
                                         if (Type.typeof(var31[0]) == Type.ValueType.TInt) {
                                             var331 = Std.int((var318 > 0.0 ? var318 + 0.5 : (var318 < 0.0 ? var318 - 0.5 : 0.0)));
                                         } else {
@@ -378,10 +300,13 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                         var280 = (var31[0] + var31[1]) * 0.5;
                                     } else {
                                         if (null == null) {
+                                            var var349: Float;
                                             var349 = var31[0];
                                             var280 = var349 + Math.random() * (var31[1] - var349);
                                         } else {
+                                            var var365: Float;
                                             var365 = var31[0];
+                                            var var373: Float;
                                             var373 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var373;
                                             var280 = var365 + ((Std.int(var373) & 1073741823) : Int) % 10007 / 10007.0 * (var31[1] - var365);
@@ -399,9 +324,11 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         if (atk.hasAffix("MoreDamage")) {
             var countAffix2: Int = atk.countAffix("MoreDamage");
             var propsPrct2: Null<Float> = (cast Data.affix.byId.get("MoreDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct;
+            var var417: Float;
             if (propsPrct2 == null) {
                 var417 = 0.0;
             } else {
+                var typeof3: Type.ValueType;
                 typeof3 = Type.typeof(propsPrct2);
                 switch (typeof3) {
                     case TInt, TFloat:
@@ -413,6 +340,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                             if (var425 != String) {
                                 var417 = 0.0;
                             } else {
+                                var var546: String;
                                 if (propsPrct2 == null) {
                                     var546 = null;
                                 } else {
@@ -421,18 +349,24 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                 var417 = cast(Std.parseInt("0x" + var546.substr(1, 999)), Int);
                             }
                         } else {
+                            var var429: Array<Float>;
                             var429 = cast cast propsPrct2;
                             if (var429.length == 1) {
                                 if (!false && !Cdb.NO_RANDOM) {
+                                    var var442: Float;
                                     var442 = var429[0];
+                                    var var451: Float;
                                     if (null == null) {
                                         var451 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
+                                        var var456: Float;
                                         var456 = (null.seed * 16807.0) % 2147483647.0;
                                         null.seed = var456;
                                         var451 = 0.9 + ((Std.int(var456) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
+                                    var var469: Float;
                                     var469 = var442 * var451;
+                                    var var485: Float;
                                     if (Type.typeof(var429[0]) == Type.ValueType.TInt) {
                                         var485 = Std.int((var469 > 0.0 ? var469 + 0.5 : (var469 < 0.0 ? var469 - 0.5 : 0.0)));
                                     } else {
@@ -447,10 +381,13 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     var417 = (var429[0] + var429[1]) * 0.5;
                                 } else {
                                     if (null == null) {
+                                        var var503: Float;
                                         var503 = var429[0];
                                         var417 = var503 + Math.random() * (var429[1] - var503);
                                     } else {
+                                        var var519: Float;
                                         var519 = var429[0];
+                                        var var527: Float;
                                         var527 = (null.seed * 16807.0) % 2147483647.0;
                                         null.seed = var527;
                                         var417 = var519 + ((Std.int(var527) & 1073741823) : Int) % 10007 / 10007.0 * (var429[1] - var519);
@@ -467,10 +404,13 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         if (atk.hasAffix("DoubleDamage")) {
             n = atk.countAffix("DoubleDamage");
             if (n > 0) {
+                var propsPrct3: Null<Float>;
                 propsPrct3 = (cast Data.affix.byId.get("DoubleDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct;
+                var var573: Float;
                 if (propsPrct3 == null) {
                     var573 = 0.0;
                 } else {
+                    var typeof4: Type.ValueType;
                     typeof4 = Type.typeof(propsPrct3);
                     switch (typeof4) {
                         case TInt, TFloat:
@@ -482,6 +422,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                 if (var581 != String) {
                                     var573 = 0.0;
                                 } else {
+                                    var var702: String;
                                     if (propsPrct3 == null) {
                                         var702 = null;
                                     } else {
@@ -490,18 +431,24 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     var573 = cast(Std.parseInt("0x" + var702.substr(1, 999)), Int);
                                 }
                             } else {
+                                var var585: Array<Float>;
                                 var585 = cast cast propsPrct3;
                                 if (var585.length == 1) {
                                     if (!false && !Cdb.NO_RANDOM) {
+                                        var var598: Float;
                                         var598 = var585[0];
+                                        var var607: Float;
                                         if (null == null) {
                                             var607 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
+                                            var var612: Float;
                                             var612 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var612;
                                             var607 = 0.9 + ((Std.int(var612) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
+                                        var var625: Float;
                                         var625 = var598 * var607;
+                                        var var641: Float;
                                         if (Type.typeof(var585[0]) == Type.ValueType.TInt) {
                                             var641 = Std.int((var625 > 0.0 ? var625 + 0.5 : (var625 < 0.0 ? var625 - 0.5 : 0.0)));
                                         } else {
@@ -516,10 +463,13 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                         var573 = (var585[0] + var585[1]) * 0.5;
                                     } else {
                                         if (null == null) {
+                                            var var659: Float;
                                             var659 = var585[0];
                                             var573 = var659 + Math.random() * (var585[1] - var659);
                                         } else {
+                                            var var675: Float;
                                             var675 = var585[0];
+                                            var var683: Float;
                                             var683 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var683;
                                             var573 = var675 + ((Std.int(var683) & 1073741823) : Int) % 10007 / 10007.0 * (var585[1] - var675);
@@ -537,10 +487,13 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         if (atk.hasAffix("DoubleDamageFree")) {
             n = atk.countAffix("DoubleDamageFree");
             if (n > 0) {
+                var propsPrct4: Null<Float>;
                 propsPrct4 = (cast Data.affix.byId.get("DoubleDamageFree") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct;
+                var var729: Float;
                 if (propsPrct4 == null) {
                     var729 = 0.0;
                 } else {
+                    var typeof5: Type.ValueType;
                     typeof5 = Type.typeof(propsPrct4);
                     switch (typeof5) {
                         case TInt, TFloat:
@@ -552,6 +505,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                 if (var737 != String) {
                                     var729 = 0.0;
                                 } else {
+                                    var var858: String;
                                     if (propsPrct4 == null) {
                                         var858 = null;
                                     } else {
@@ -560,18 +514,24 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     var729 = cast(Std.parseInt("0x" + var858.substr(1, 999)), Int);
                                 }
                             } else {
+                                var var741: Array<Float>;
                                 var741 = cast cast propsPrct4;
                                 if (var741.length == 1) {
                                     if (!false && !Cdb.NO_RANDOM) {
+                                        var var754: Float;
                                         var754 = var741[0];
+                                        var var763: Float;
                                         if (null == null) {
                                             var763 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
+                                            var var768: Float;
                                             var768 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var768;
                                             var763 = 0.9 + ((Std.int(var768) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
+                                        var var781: Float;
                                         var781 = var754 * var763;
+                                        var var797: Float;
                                         if (Type.typeof(var741[0]) == Type.ValueType.TInt) {
                                             var797 = Std.int((var781 > 0.0 ? var781 + 0.5 : (var781 < 0.0 ? var781 - 0.5 : 0.0)));
                                         } else {
@@ -586,10 +546,13 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                         var729 = (var741[0] + var741[1]) * 0.5;
                                     } else {
                                         if (null == null) {
+                                            var var815: Float;
                                             var815 = var741[0];
                                             var729 = var815 + Math.random() * (var741[1] - var815);
                                         } else {
+                                            var var831: Float;
                                             var831 = var741[0];
+                                            var var839: Float;
                                             var839 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var839;
                                             var729 = var831 + ((Std.int(var839) & 1073741823) : Int) % 10007 / 10007.0 * (var741[1] - var831);
@@ -607,10 +570,13 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         if (atk.hasAffix("QuadDamageFree")) {
             n = atk.countAffix("QuadDamageFree");
             if (n > 0) {
+                var propsPrct5: Null<Float>;
                 propsPrct5 = (cast Data.affix.byId.get("QuadDamageFree") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct;
+                var var885: Float;
                 if (propsPrct5 == null) {
                     var885 = 0.0;
                 } else {
+                    var typeof6: Type.ValueType;
                     typeof6 = Type.typeof(propsPrct5);
                     switch (typeof6) {
                         case TInt, TFloat:
@@ -622,6 +588,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                 if (var893 != String) {
                                     var885 = 0.0;
                                 } else {
+                                    var var1014: String;
                                     if (propsPrct5 == null) {
                                         var1014 = null;
                                     } else {
@@ -630,18 +597,24 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     var885 = cast(Std.parseInt("0x" + var1014.substr(1, 999)), Int);
                                 }
                             } else {
+                                var var897: Array<Float>;
                                 var897 = cast cast propsPrct5;
                                 if (var897.length == 1) {
                                     if (!false && !Cdb.NO_RANDOM) {
+                                        var var910: Float;
                                         var910 = var897[0];
+                                        var var919: Float;
                                         if (null == null) {
                                             var919 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
+                                            var var924: Float;
                                             var924 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var924;
                                             var919 = 0.9 + ((Std.int(var924) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
+                                        var var937: Float;
                                         var937 = var910 * var919;
+                                        var var953: Float;
                                         if (Type.typeof(var897[0]) == Type.ValueType.TInt) {
                                             var953 = Std.int((var937 > 0.0 ? var937 + 0.5 : (var937 < 0.0 ? var937 - 0.5 : 0.0)));
                                         } else {
@@ -656,10 +629,13 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                         var885 = (var897[0] + var897[1]) * 0.5;
                                     } else {
                                         if (null == null) {
+                                            var var971: Float;
                                             var971 = var897[0];
                                             var885 = var971 + Math.random() * (var897[1] - var971);
                                         } else {
+                                            var var987: Float;
                                             var987 = var897[0];
+                                            var var995: Float;
                                             var995 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var995;
                                             var885 = var987 + ((Std.int(var995) & 1073741823) : Int) % 10007 / 10007.0 * (var897[1] - var987);
@@ -676,9 +652,11 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         }
         if (atk.hasAffix("HeavyDamage")) {
             var propsPrct6: Null<Float> = (cast Data.affix.byId.get("HeavyDamage") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct;
+            var var1039: Float;
             if (propsPrct6 == null) {
                 var1039 = 0.0;
             } else {
+                var typeof7: Type.ValueType;
                 typeof7 = Type.typeof(propsPrct6);
                 switch (typeof7) {
                     case TInt, TFloat:
@@ -690,6 +668,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                             if (var1047 != String) {
                                 var1039 = 0.0;
                             } else {
+                                var var1168: String;
                                 if (propsPrct6 == null) {
                                     var1168 = null;
                                 } else {
@@ -698,18 +677,24 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                 var1039 = cast(Std.parseInt("0x" + var1168.substr(1, 999)), Int);
                             }
                         } else {
+                            var var1051: Array<Float>;
                             var1051 = cast cast propsPrct6;
                             if (var1051.length == 1) {
                                 if (!false && !Cdb.NO_RANDOM) {
+                                    var var1064: Float;
                                     var1064 = var1051[0];
+                                    var var1073: Float;
                                     if (null == null) {
                                         var1073 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
+                                        var var1078: Float;
                                         var1078 = (null.seed * 16807.0) % 2147483647.0;
                                         null.seed = var1078;
                                         var1073 = 0.9 + ((Std.int(var1078) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
+                                    var var1091: Float;
                                     var1091 = var1064 * var1073;
+                                    var var1107: Float;
                                     if (Type.typeof(var1051[0]) == Type.ValueType.TInt) {
                                         var1107 = Std.int((var1091 > 0.0 ? var1091 + 0.5 : (var1091 < 0.0 ? var1091 - 0.5 : 0.0)));
                                     } else {
@@ -724,10 +709,13 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     var1039 = (var1051[0] + var1051[1]) * 0.5;
                                 } else {
                                     if (null == null) {
+                                        var var1125: Float;
                                         var1125 = var1051[0];
                                         var1039 = var1125 + Math.random() * (var1051[1] - var1125);
                                     } else {
+                                        var var1141: Float;
                                         var1141 = var1051[0];
+                                        var var1149: Float;
                                         var1149 = (null.seed * 16807.0) % 2147483647.0;
                                         null.seed = var1149;
                                         var1039 = var1141 + ((Std.int(var1149) & 1073741823) : Int) % 10007 / 10007.0 * (var1051[1] - var1141);
@@ -743,9 +731,11 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         }
         if (atk.hasAffix("HeavyDamageRare")) {
             var propsPrct7: Null<Float> = (cast Data.affix.byId.get("HeavyDamageRare") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct;
+            var var1191: Float;
             if (propsPrct7 == null) {
                 var1191 = 0.0;
             } else {
+                var typeof8: Type.ValueType;
                 typeof8 = Type.typeof(propsPrct7);
                 switch (typeof8) {
                     case TInt, TFloat:
@@ -757,6 +747,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                             if (var1199 != String) {
                                 var1191 = 0.0;
                             } else {
+                                var var1320: String;
                                 if (propsPrct7 == null) {
                                     var1320 = null;
                                 } else {
@@ -765,18 +756,24 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                 var1191 = cast(Std.parseInt("0x" + var1320.substr(1, 999)), Int);
                             }
                         } else {
+                            var var1203: Array<Float>;
                             var1203 = cast cast propsPrct7;
                             if (var1203.length == 1) {
                                 if (!false && !Cdb.NO_RANDOM) {
+                                    var var1216: Float;
                                     var1216 = var1203[0];
+                                    var var1225: Float;
                                     if (null == null) {
                                         var1225 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
+                                        var var1230: Float;
                                         var1230 = (null.seed * 16807.0) % 2147483647.0;
                                         null.seed = var1230;
                                         var1225 = 0.9 + ((Std.int(var1230) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
+                                    var var1243: Float;
                                     var1243 = var1216 * var1225;
+                                    var var1259: Float;
                                     if (Type.typeof(var1203[0]) == Type.ValueType.TInt) {
                                         var1259 = Std.int((var1243 > 0.0 ? var1243 + 0.5 : (var1243 < 0.0 ? var1243 - 0.5 : 0.0)));
                                     } else {
@@ -791,10 +788,13 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     var1191 = (var1203[0] + var1203[1]) * 0.5;
                                 } else {
                                     if (null == null) {
+                                        var var1277: Float;
                                         var1277 = var1203[0];
                                         var1191 = var1277 + Math.random() * (var1203[1] - var1277);
                                     } else {
+                                        var var1293: Float;
                                         var1293 = var1203[0];
+                                        var var1301: Float;
                                         var1301 = (null.seed * 16807.0) % 2147483647.0;
                                         null.seed = var1301;
                                         var1191 = var1293 + ((Std.int(var1301) & 1073741823) : Int) % 10007 / 10007.0 * (var1203[1] - var1293);
@@ -904,55 +904,6 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
     }
 
     public function postHitResultUpdate(atk: tool.atk.AttackData): Void {
-        var parentCd: tool.Cooldown;
-        var parentCd2: tool.Cooldown;
-        var var73: Float;
-        var var25: Bool;
-        var var26: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var90: Bool;
-        var parent2: Entity;
-        var propsDuration: Float;
-        var var5: Float;
-        var parentCd3: tool.Cooldown;
-        var parentCd4: tool.Cooldown;
-        var var128: Float;
-        var var132: Bool;
-        var var27: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var149: Bool;
-        var parent3: Entity;
-        var propsDuration2: Float;
-        var parentCd5: tool.Cooldown;
-        var parentCd6: tool.Cooldown;
-        var var188: Float;
-        var var192: Bool;
-        var var32: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var209: Bool;
-        var parent4: Entity;
-        var propsDuration3: Float;
-        var parentCd7: tool.Cooldown;
-        var parentCd8: tool.Cooldown;
-        var var248: Float;
-        var var252: Bool;
-        var var269: Bool;
-        var parent5: Entity;
-        var propsDuration4: Float;
-        var random2: Int;
-        var parent6: Entity;
-        var var385: Float;
-        var propsDuration5: Null<Float>;
-        var parent7: Entity;
-        var var422: Float;
-        var propsDuration6: Null<Float>;
-        var parent8: Entity;
-        var var445: Float;
-        var propsDuration7: Null<Float>;
-        var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; };
         if (atk.isSuccess() && atk.targetFreezeCast > 0.0 && !atk.hasTag(5)) {
             this.parent.setAffectS(9, atk.targetFreezeCast);
         }
@@ -960,15 +911,22 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             (this.parent : Dynamic).removeAllAffects(86);
         }
         if (atk.isSuccess()) {
+            var var26: Float;
+            var var90: Bool;
             if (!atk.hasTag(27) && atk.hasAffix("PoisonOnHit")) {
+                var parentCd: tool.Cooldown;
                 parentCd = this.parent.cd;
+                var parentCd2: tool.Cooldown;
                 parentCd2 = this.parent.cd;
+                var var73: Float;
                 var73 = cast((cast Data.affix.byId.get("PoisonOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.coolDown, Float) * parentCd2.baseFps;
+                var var25: Bool;
                 if (parentCd.fastCheck.exists(-1923088384)) {
                     var25 = true;
                 } else {
                     var26 = Math.ffloor(var73 * 1000.0);
                     var26 /= 1000.0;
+                    var get2: tool.Cooldown.CdInst;
                     get2 = parentCd.fastCheck.get(-1923088384);
                     if (get2 == null || !(var26 < get2.frames) || !false) {
                         if (var26 <= 0.0 && get2 != null) {
@@ -981,6 +939,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                             if (get2 != null) {
                                 get2.frames = var26;
                             } else {
+                                var cdInst: tool.Cooldown.CdInst;
                                 cdInst = new tool.Cooldown.CdInst(-1923088384, var26);
                                 parentCd.fastCheck.set(-1923088384, cdInst);
                                 parentCd.cdList.push(cdInst);
@@ -994,21 +953,31 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 var90 = false;
             }
             if (var90) {
+                var parent2: Entity;
                 parent2 = this.parent;
+                var propsDuration: Float;
                 propsDuration = cast((cast Data.affix.byId.get("PoisonOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float);
+                var var5: Float;
                 var5 = Const.scaleHeroValueToTier((cast Data.affix.byId.get("PoisonOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.dps, atk.sourceTier);
                 var5 *= atk.dmgMultiplier;
                 parent2.setAffectS(90, propsDuration, var5, null);
             }
+            var var27: Float;
+            var var149: Bool;
             if (atk.hasAffix("BleedOnHit")) {
+                var parentCd3: tool.Cooldown;
                 parentCd3 = this.parent.cd;
+                var parentCd4: tool.Cooldown;
                 parentCd4 = this.parent.cd;
+                var var128: Float;
                 var128 = cast((cast Data.affix.byId.get("BleedOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.coolDown, Float) * parentCd4.baseFps;
+                var var132: Bool;
                 if (parentCd3.fastCheck.exists(-1920991232)) {
                     var132 = true;
                 } else {
                     var27 = Math.ffloor(var128 * 1000.0);
                     var27 /= 1000.0;
+                    var get3: tool.Cooldown.CdInst;
                     get3 = parentCd3.fastCheck.get(-1920991232);
                     if (get3 == null || !(var27 < get3.frames) || !false) {
                         if (var27 <= 0.0 && get3 != null) {
@@ -1021,6 +990,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                             if (get3 != null) {
                                 get3.frames = var27;
                             } else {
+                                var cdInst2: tool.Cooldown.CdInst;
                                 cdInst2 = new tool.Cooldown.CdInst(-1920991232, var27);
                                 parentCd3.fastCheck.set(-1920991232, cdInst2);
                                 parentCd3.cdList.push(cdInst2);
@@ -1034,21 +1004,30 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 var149 = false;
             }
             if (var149) {
+                var parent3: Entity;
                 parent3 = this.parent;
+                var propsDuration2: Float;
                 propsDuration2 = cast((cast Data.affix.byId.get("BleedOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float);
                 var26 = Const.scaleHeroValueToTier((cast Data.affix.byId.get("BleedOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.dps, atk.sourceTier);
                 var26 *= atk.dmgMultiplier;
                 parent3.setAffectS(89, propsDuration2, var26, null);
             }
+            var var32: Float;
+            var var209: Bool;
             if (atk.hasAffix("FireOnHit")) {
+                var parentCd5: tool.Cooldown;
                 parentCd5 = this.parent.cd;
+                var parentCd6: tool.Cooldown;
                 parentCd6 = this.parent.cd;
+                var var188: Float;
                 var188 = cast((cast Data.affix.byId.get("FireOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.coolDown, Float) * parentCd6.baseFps;
+                var var192: Bool;
                 if (parentCd5.fastCheck.exists(-1918894080)) {
                     var192 = true;
                 } else {
                     var32 = Math.ffloor(var188 * 1000.0);
                     var32 /= 1000.0;
+                    var get4: tool.Cooldown.CdInst;
                     get4 = parentCd5.fastCheck.get(-1918894080);
                     if (get4 == null || !(var32 < get4.frames) || !false) {
                         if (var32 <= 0.0 && get4 != null) {
@@ -1061,6 +1040,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                             if (get4 != null) {
                                 get4.frames = var32;
                             } else {
+                                var cdInst3: tool.Cooldown.CdInst;
                                 cdInst3 = new tool.Cooldown.CdInst(-1918894080, var32);
                                 parentCd5.fastCheck.set(-1918894080, cdInst3);
                                 parentCd5.cdList.push(cdInst3);
@@ -1074,16 +1054,23 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 var209 = false;
             }
             if (var209) {
+                var parent4: Entity;
                 parent4 = this.parent;
+                var propsDuration3: Float;
                 propsDuration3 = cast((cast Data.affix.byId.get("FireOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float);
                 var27 = Const.scaleHeroValueToTier((cast Data.affix.byId.get("FireOnHit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.dps, atk.sourceTier);
                 var27 *= atk.dmgMultiplier;
                 parent4.setAffectS(88, propsDuration3, var27, null);
             }
+            var var269: Bool;
             if (atk.hasAffix("SuperBleedOnCrit") && atk.hitResult == HitResult.Critical) {
+                var parentCd7: tool.Cooldown;
                 parentCd7 = this.parent.cd;
+                var parentCd8: tool.Cooldown;
                 parentCd8 = this.parent.cd;
+                var var248: Float;
                 var248 = cast((cast Data.affix.byId.get("SuperBleedOnCrit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.coolDown, Float) * parentCd8.baseFps;
+                var var252: Bool;
                 if (parentCd7.fastCheck.exists(-1920991232)) {
                     var252 = true;
                 } else {
@@ -1095,7 +1082,9 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 var269 = false;
             }
             if (var269) {
+                var parent5: Entity;
                 parent5 = this.parent;
+                var propsDuration4: Float;
                 propsDuration4 = cast((cast Data.affix.byId.get("SuperBleedOnCrit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float);
                 var32 = Const.scaleHeroValueToTier((cast Data.affix.byId.get("SuperBleedOnCrit") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.dps, atk.sourceTier);
                 var32 *= atk.dmgMultiplier;
@@ -1105,7 +1094,17 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 this.parent.setAffectS(94, cast((cast Data.affix.byId.get("Oil") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float), cast 0, null);
             }
             if (atk.hasAffix("RandomEffect")) {
+                var random2: Int;
                 random2 = Std.random(9);
+                var parent6: Entity;
+                var var385: Float;
+                var propsDuration5: Null<Float>;
+                var parent7: Entity;
+                var var422: Float;
+                var propsDuration6: Null<Float>;
+                var parent8: Entity;
+                var var445: Float;
+                var propsDuration7: Null<Float>;
                 switch (random2) {
                     case 0:
                         this.parent.setAffectS(8, cast((cast Data.affix.byId.get("HeavyStun") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.duration, Float) * this.parent.getDiminishingFactor(6, 5, 12, null));
@@ -1139,6 +1138,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 }
             }
             if (this.parent._level != null && atk.hasAffix("PoisonCloudOnHit")) {
+                var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; };
                 inf = Data.affix.byId.get("PoisonCloudOnHit");
                 Bresenham.iterateDisc(this.parent.cx, this.parent.cy, Std.int(cast(inf.props.radius, Float)), (__lam0: Int, __lam1: Int) -> __anon_35950(__ClosureCtx_21884.Ctx(atk, inf, this), __lam0, __lam1));
             }
@@ -1172,9 +1172,6 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
 
     public function isFacingAttack(atk: tool.atk.AttackData): Bool {
         var source: Entity;
-        var var24: Float;
-        var var49: Int;
-        var var19: Bool;
         if (atk.carrier != null) {
             source = atk.carrier;
         } else {
@@ -1182,6 +1179,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
         }
         if (source != null && Std.is(source, en.Bullet)) {
             var ang: Float = Math.atan2(source.dy + source.bdy, source.dx + source.bdx);
+            var var24: Float;
             if (this.parent.dir == 1) {
                 var24 = Math.PI;
             } else {
@@ -1213,8 +1211,10 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             }
             return false;
         }
+        var var19: Bool;
         if (source != null) {
             var parent2: Entity = this.parent;
+            var var49: Int;
             if (source == null) {
                 var49 = parent2.dir;
             } else {

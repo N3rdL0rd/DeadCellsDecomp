@@ -716,12 +716,11 @@ class Blueprint extends en.Loot {
     }
 
     public override function onDropAsLoot(): Void {
-        var var43: Int;
-        var var20: hxd.res.Sound;
         super.onDropAsLoot();
         var fx2: Fx = this._level.fx;
         var var23: Float = this.cx + this.xr;
         var var33: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var var43: Int;
         if (this.rarity != null) {
             var chance2: Float = (cast Data.blueprintDrop.byId.get(this.rarity) : { var chance: Float; var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).chance;
             var43 = ((cast Data.blueprintDrop.byId.get("Rare") : { var chance: Float; var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).chance >= chance2 ? 15967534 : 2462669);
@@ -730,6 +729,7 @@ class Blueprint extends en.Loot {
         }
         fx2.blueprintPop(var23 * 24.0, var33, var43);
         var var15: Audio = Audio.ME;
+        var var20: hxd.res.Sound;
         if (this.rarity != null) {
             var chance3: Float = (cast Data.blueprintDrop.byId.get(this.rarity) : { var chance: Float; var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).chance;
             if ((cast Data.blueprintDrop.byId.get("Rare") : { var chance: Float; var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).chance >= chance3) {
@@ -827,20 +827,6 @@ class Blueprint extends en.Loot {
     }
 
     public override function postUpdate(): Void {
-        var var52: Float;
-        var var59: Float;
-        var var14: LevelMap;
-        var var68: LevelMap;
-        var cx2: Int;
-        var var71: Int;
-        var yr2: Float;
-        var var18: LevelMap;
-        var var24: Bool;
-        var var98: LevelMap;
-        var var100: Int;
-        var var101: Int;
-        var chance2: Float;
-        var var169: Int;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         var y2: Float = spr2.y;
@@ -849,6 +835,7 @@ class Blueprint extends en.Loot {
         spr2.y = y2 + var4;
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
+        var var52: Float;
         if (this.spr != null) {
             var52 = this.spr.x;
         } else {
@@ -856,29 +843,40 @@ class Blueprint extends en.Loot {
         }
         icon2.x = var52;
         icon2.posChanged = true;
+        var var59: Float;
         if (this.spr != null) {
             var59 = this.spr.y;
         } else {
             var59 = (this.cy + this.yr) * 24.0;
         }
         icon2.y = var59 - 3.0;
+        var var24: Bool;
         if (this.active) {
             if (this._level != null) {
+                var var14: LevelMap;
                 if (this._level == null) {
                     var14 = null;
                 } else {
                     var14 = this._level.map;
                 }
                 if (var14 != null) {
+                    var var68: LevelMap;
                     if (this._level == null) {
                         var68 = null;
                     } else {
                         var68 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var71: Int;
                     var71 = this.cy + 1;
+                    var var98: LevelMap;
+                    var var100: Int;
+                    var var101: Int;
                     if (cx2 < 0 || cx2 >= var68.wid || var71 < 0 || var71 >= var68.hei || var68.collisions[cx2 + var71 * var68.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var18: LevelMap;
                         if (this._level == null) {
                             var18 = null;
                         } else {
@@ -928,7 +926,9 @@ class Blueprint extends en.Loot {
             var fx2: Fx = this._level.fx;
             var var146: Float = this.cx + this.xr;
             var var158: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var var169: Int;
             if (this.rarity != null) {
+                var chance2: Float;
                 chance2 = (cast Data.blueprintDrop.byId.get(this.rarity) : { var chance: Float; var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).chance;
                 var169 = ((cast Data.blueprintDrop.byId.get("Rare") : { var chance: Float; var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).chance >= chance2 ? 15967534 : 2462669);
             } else {
@@ -939,76 +939,8 @@ class Blueprint extends en.Loot {
     }
 
     public override function fixedUpdate(): Void {
-        var var3: LevelMap;
-        var var18: Float;
-        var cdInst: tool.Cooldown.CdInst;
-        var item2: h2d.col.IPoint;
-        var var10: LevelMap;
-        var x2: Int;
-        var y2: Int;
-        var var127: Bool;
-        var item3: h2d.col.IPoint;
-        var var151: LevelMap;
-        var x3: Int;
-        var var156: Int;
-        var var159: tool.DecisionHelper.DecisionElement;
-        var item4: h2d.col.IPoint;
-        var var199: Float;
-        var x4: Int;
-        var var206: Float;
-        var y3: Int;
-        var var36: Float;
-        var var210: tool.DecisionHelper.DecisionElement;
-        var item5: h2d.col.IPoint;
-        var var239: tool.DecisionHelper.DecisionElement;
-        var pt: h2d.col.IPoint;
-        var var269: LevelMap;
-        var var272: LevelMap;
-        var cx3: Int;
-        var var277: Int;
-        var yr2: Float;
-        var var34: LevelMap;
-        var var326: Bool;
-        var var306: LevelMap;
-        var var308: Int;
-        var var309: Int;
-        var var376: LevelMap;
-        var var379: LevelMap;
-        var eCx: Int;
-        var var384: Int;
-        var eYr: Float;
-        var var404: LevelMap;
-        var var438: Bool;
-        var var418: LevelMap;
-        var var420: Int;
-        var var421: Int;
-        var var439: Bool;
-        var cd4: tool.Cooldown;
-        var var497: Float;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
-        var var518: LevelMap;
-        var var530: Bool;
-        var var536: Int;
-        var item6: h2d.col.IPoint;
-        var var564: LevelMap;
-        var x5: Int;
-        var y4: Int;
-        var var584: Bool;
-        var item7: h2d.col.IPoint;
-        var var610: Float;
-        var var618: Float;
-        var var622: Float;
-        var var625: Float;
-        var var628: tool.DecisionHelper.DecisionElement;
-        var item8: h2d.col.IPoint;
-        var var656: LevelMap;
-        var x6: Int;
-        var var661: Int;
-        var var664: tool.DecisionHelper.DecisionElement;
-        var var705: tool.DecisionHelper.DecisionElement;
-        var var718: Int;
         super.fixedUpdate();
+        var var3: LevelMap;
         if (this._level == null) {
             var3 = null;
         } else {
@@ -1016,6 +948,9 @@ class Blueprint extends en.Loot {
         }
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
+        var var18: Float;
+        var var36: Float;
+        var pt: h2d.col.IPoint;
         if (cx2 < 0 || cx2 >= var3.wid || cy2 < 0 || cy2 >= var3.hei || var3.collisions[cx2 + cy2 * var3.wid] & 1 != 0 && !this.cd.fastCheck.exists(465567744)) {
             var cd2: tool.Cooldown = this.cd;
             var18 = Math.ffloor(this.cd.baseFps * 1000.0);
@@ -1032,6 +967,7 @@ class Blueprint extends en.Loot {
                     if (get2 != null) {
                         get2.frames = var18;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(465567744, var18);
                         cd2.fastCheck.set(465567744, cdInst);
                         cd2.cdList.push(cdInst);
@@ -1041,14 +977,19 @@ class Blueprint extends en.Loot {
             var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, 15) : Array<Dynamic>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var100 in 0...dhElementsCount) {
+                var var127: Bool;
                 if (!dh.all[var100].out) {
+                    var item2: h2d.col.IPoint;
                     item2 = dh.all[var100].item;
+                    var var10: LevelMap;
                     if (this._level == null) {
                         var10 = null;
                     } else {
                         var10 = this._level.map;
                     }
+                    var x2: Int;
                     x2 = item2.x;
+                    var y2: Int;
                     y2 = item2.y;
                     var127 = !!(x2 < 0 || x2 >= var10.wid || y2 < 0 || y2 >= var10.hei || var10.collisions[x2 + y2 * var10.wid] & 1 != 0);
                 } else {
@@ -1061,14 +1002,19 @@ class Blueprint extends en.Loot {
             var dhElementsCount2: Int = dh.elementsCount;
             for (var136 in 0...dhElementsCount2) {
                 if (!dh.all[var136].out) {
+                    var item3: h2d.col.IPoint;
                     item3 = dh.all[var136].item;
+                    var var151: LevelMap;
                     if (this._level == null) {
                         var151 = null;
                     } else {
                         var151 = this._level.map;
                     }
+                    var x3: Int;
                     x3 = item3.x;
+                    var var156: Int;
                     var156 = item3.y + 1;
+                    var var159: tool.DecisionHelper.DecisionElement;
                     var159 = dh.all[var136];
                     var159.score += (x3 < 0 || x3 >= var151.wid || var156 < 0 || var156 >= var151.hei || var151.collisions[x3 + var156 * var151.wid] & 1 != 0 ? 5.0 : 0.0);
                 }
@@ -1076,16 +1022,22 @@ class Blueprint extends en.Loot {
             var dhElementsCount3: Int = dh.elementsCount;
             for (var183 in 0...dhElementsCount3) {
                 if (!dh.all[var183].out) {
+                    var item4: h2d.col.IPoint;
                     item4 = dh.all[var183].item;
+                    var var199: Float;
                     var199 = this.cx + this.xr;
                     var18 = this.cy;
                     var18 += this.yr;
                     var18 -= 0.020833333333333332 * this.hei;
+                    var x4: Int;
                     x4 = item4.x;
+                    var var206: Float;
                     var206 = item4.x + 0.5;
+                    var y3: Int;
                     y3 = item4.y;
                     var36 = item4.y;
                     var36 += 0.5;
+                    var var210: tool.DecisionHelper.DecisionElement;
                     var210 = dh.all[var183];
                     var210.score += -Math.sqrt((var199 - var206) * (var199 - var206) + (var18 - var36) * (var18 - var36));
                 }
@@ -1093,7 +1045,9 @@ class Blueprint extends en.Loot {
             var dhElementsCount4: Int = dh.elementsCount;
             for (var223 in 0...dhElementsCount4) {
                 if (!dh.all[var223].out) {
+                    var item5: h2d.col.IPoint;
                     item5 = dh.all[var223].item;
+                    var var239: tool.DecisionHelper.DecisionElement;
                     var239 = dh.all[var223];
                     var239.score += (this._level.game.hero != null && this._level.game.hero.sightCheckCase(item5.x, item5.y, false, null) ? 3.0 : 0.0);
                 }
@@ -1107,22 +1061,32 @@ class Blueprint extends en.Loot {
                 }
             }
         }
+        var var326: Bool;
         if (this._level != null) {
+            var var269: LevelMap;
             if (this._level == null) {
                 var269 = null;
             } else {
                 var269 = this._level.map;
             }
             if (var269 != null) {
+                var var272: LevelMap;
                 if (this._level == null) {
                     var272 = null;
                 } else {
                     var272 = this._level.map;
                 }
+                var cx3: Int;
                 cx3 = this.cx;
+                var var277: Int;
                 var277 = this.cy + 1;
+                var var306: LevelMap;
+                var var308: Int;
+                var var309: Int;
                 if (cx3 < 0 || cx3 >= var272.wid || var277 < 0 || var277 >= var272.hei || var272.collisions[cx3 + var277 * var272.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var34: LevelMap;
                     if (this._level == null) {
                         var34 = null;
                     } else {
@@ -1167,23 +1131,34 @@ class Blueprint extends en.Loot {
         }
         if (var326 && !this.cd._hasSetS(467664896, 0.35, false)) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47977) : Array<en.Interactive>)) {
+                var var439: Bool;
                 if (this.cx == e.cx && this.cy == e.cy) {
+                    var var438: Bool;
                     if (e._level != null) {
+                        var var376: LevelMap;
                         if (e._level == null) {
                             var376 = null;
                         } else {
                             var376 = e._level.map;
                         }
                         if (var376 != null) {
+                            var var379: LevelMap;
                             if (e._level == null) {
                                 var379 = null;
                             } else {
                                 var379 = e._level.map;
                             }
+                            var eCx: Int;
                             eCx = e.cx;
+                            var var384: Int;
                             var384 = e.cy + 1;
+                            var var418: LevelMap;
+                            var var420: Int;
+                            var var421: Int;
                             if (eCx < 0 || eCx >= var379.wid || var384 < 0 || var384 >= var379.hei || var379.collisions[eCx + var384 * var379.wid] & 1 != 0) {
+                                var eYr: Float;
                                 eYr = e.yr;
+                                var var404: LevelMap;
                                 if (e._level == null) {
                                     var404 = null;
                                 } else {
@@ -1237,8 +1212,11 @@ class Blueprint extends en.Loot {
                     }
                     super.bump(this.dir * 0.25 * (0.9 + Math.random() * 0.20000000000000007), -0.15, null);
                     e.cd._setS(467664896, 0.4, false);
+                    var cd4: tool.Cooldown;
                     cd4 = this.cd;
+                    var var497: Float;
                     var497 = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
+                    var get5: tool.Cooldown.CdInst;
                     get5 = cd4.fastCheck.get(467664896);
                     if (get5 != null && var497 < get5.frames && false) {
                         continue;
@@ -1253,6 +1231,7 @@ class Blueprint extends en.Loot {
                         if (get5 != null) {
                             get5.frames = var497;
                         } else {
+                            var cdInst4: tool.Cooldown.CdInst;
                             cdInst4 = new tool.Cooldown.CdInst(467664896, var497);
                             cd4.fastCheck.set(467664896, cdInst4);
                             cd4.cdList.push(cdInst4);
@@ -1261,17 +1240,20 @@ class Blueprint extends en.Loot {
                 }
             }
         }
+        var var518: LevelMap;
         if (this._level == null) {
             var518 = null;
         } else {
             var518 = this._level.map;
         }
         var var527: Int = this.cx + (this.cy - 8) * var518.wid;
+        var var530: Bool;
         if (var527 >= var518.fastSpots.length) {
             var530 = false;
         } else {
             var var56: SpotFlags = var518.fastSpots[var527];
             if (var56 != null) {
+                var var536: Int;
                 if (31 < 12) {
                     var536 = var56.high;
                 } else {
@@ -1286,14 +1268,19 @@ class Blueprint extends en.Loot {
             var dh1: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.lastStablePt.cx, this.lastStablePt.cy, 8) : Array<Dynamic>));
             var dh1ElementsCount: Int = dh1.elementsCount;
             for (var549 in 0...dh1ElementsCount) {
+                var var584: Bool;
                 if (!dh1.all[var549].out) {
+                    var item6: h2d.col.IPoint;
                     item6 = dh1.all[var549].item;
+                    var var564: LevelMap;
                     if (this._level == null) {
                         var564 = null;
                     } else {
                         var564 = this._level.map;
                     }
+                    var x5: Int;
                     x5 = item6.x;
+                    var y4: Int;
                     y4 = item6.y;
                     var584 = !!(x5 < 0 || x5 >= var564.wid || y4 < 0 || y4 >= var564.hei || var564.collisions[x5 + y4 * var564.wid] & 1 != 0);
                 } else {
@@ -1306,11 +1293,17 @@ class Blueprint extends en.Loot {
             var dh1ElementsCount2: Int = dh1.elementsCount;
             for (var593 in 0...dh1ElementsCount2) {
                 if (!dh1.all[var593].out) {
+                    var item7: h2d.col.IPoint;
                     item7 = dh1.all[var593].item;
+                    var var610: Float;
                     var610 = this.cx + this.xr;
+                    var var618: Float;
                     var618 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                    var var622: Float;
                     var622 = item7.x + 0.5;
+                    var var625: Float;
                     var625 = item7.y + 0.5;
+                    var var628: tool.DecisionHelper.DecisionElement;
                     var628 = dh1.all[var593];
                     var628.score += -Math.sqrt((var610 - var622) * (var610 - var622) + (var618 - var625) * (var618 - var625));
                 }
@@ -1318,14 +1311,19 @@ class Blueprint extends en.Loot {
             var dh1ElementsCount3: Int = dh1.elementsCount;
             for (var641 in 0...dh1ElementsCount3) {
                 if (!dh1.all[var641].out) {
+                    var item8: h2d.col.IPoint;
                     item8 = dh1.all[var641].item;
+                    var var656: LevelMap;
                     if (this._level == null) {
                         var656 = null;
                     } else {
                         var656 = this._level.map;
                     }
+                    var x6: Int;
                     x6 = item8.x;
+                    var var661: Int;
                     var661 = item8.y + 1;
+                    var var664: tool.DecisionHelper.DecisionElement;
                     var664 = dh1.all[var641];
                     var664.score += (x6 < 0 || x6 >= var656.wid || var661 < 0 || var661 >= var656.hei || var656.collisions[x6 + var661 * var656.wid] & 1 != 0 ? 10.0 : 0.0);
                 }
@@ -1334,12 +1332,14 @@ class Blueprint extends en.Loot {
             for (var689 in 0...dh1ElementsCount4) {
                 if (!dh1.all[var689].out) {
                     dh1.all[var689].item;
+                    var var705: tool.DecisionHelper.DecisionElement;
                     var705 = dh1.all[var689];
                     var705.score += Math.random() * 2.0;
                 }
             }
             pt = dh1.getBest();
             if (pt != null) {
+                var var718: Int;
                 var718 = (this.dir * -1 >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var718) {
                     this.onDirChange(var718);
@@ -1361,20 +1361,6 @@ class Blueprint extends en.Loot {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var itemId2: String = this.itemId;
         if (itemId2 == null) {
@@ -1390,23 +1376,30 @@ class Blueprint extends en.Loot {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(itemId2, null);
             var var18: Int = ofString2.length + 1;
             if (var18 >= 0 && var18 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var18;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -1430,23 +1423,30 @@ class Blueprint extends en.Loot {
             var ofString3: haxe.io.Bytes = haxe.io.Bytes.ofString(rarity2, null);
             var var66: Int = ofString3.length + 1;
             if (var66 >= 0 && var66 < 128) {
+                var out7: haxe.io.BytesBuffer;
                 out7 = __ctx.out;
                 if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                     (@:privateAccess out7.__expand(0));
                 }
+                var b6: hl.Bytes;
                 b6 = (@:privateAccess out7.b);
+                var pos6: Int;
                 pos6 = (@:privateAccess out7.pos);
                 @:privateAccess out7.pos = pos6 + 1;
                 b6[pos6] = var66;
             } else {
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                     (@:privateAccess out8.__expand(0));
                 }
+                var b7: hl.Bytes;
                 b7 = (@:privateAccess out8.b);
+                var pos7: Int;
                 pos7 = (@:privateAccess out8.pos);
                 @:privateAccess out8.pos = pos7 + 1;
                 b7[pos7] = 128;
+                var out9: haxe.io.BytesBuffer;
                 out9 = __ctx.out;
                 if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                     (@:privateAccess out9.__expand(0));
@@ -1474,13 +1474,13 @@ class Blueprint extends en.Loot {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var v0: String;
         super.unserialize(__ctx);
         var var11: Int = __ctx.input.get(__ctx.inPos++);
         if (var11 == 128) {
             var11 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var v0: String;
         if (var11 == 0) {
             v0 = null;
         } else {

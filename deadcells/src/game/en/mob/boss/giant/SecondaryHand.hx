@@ -56,9 +56,8 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
     }
 
     public override function canChooseAction(newAction: en.mob.boss.giant.GHAction): Bool {
-        var var6: en.mob.boss.giant.Hand;
-        var var13: en.mob.boss.giant.Hand;
         if (super.canChooseAction(newAction)) {
+            var var6: en.mob.boss.giant.Hand;
             if (newAction == en.mob.boss.giant.GHAction.GH_ChargeSuper) {
                 if (this.right) {
                     var6 = this.giant.rightHand;
@@ -69,6 +68,7 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
                 return true;
             }
             var superCharges: Int = var6.getSuperCharges();
+            var var13: en.mob.boss.giant.Hand;
             if (superCharges < 3) {
                 if (this.right) {
                     var13 = this.giant.rightHand;
@@ -150,9 +150,9 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
     }
 
     public override function chooseAction(): en.mob.boss.giant.GHAction {
-        var var8: en.mob.boss.giant.Hand;
         var newAction: en.mob.boss.giant.GHAction = en.mob.boss.giant.GHAction.GH_Idle;
         var nextActionDeck: RandDeck = new RandDeck(null);
+        var var8: en.mob.boss.giant.Hand;
         if (this.right) {
             var8 = this.giant.leftHand;
         } else {

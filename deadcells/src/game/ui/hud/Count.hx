@@ -59,17 +59,6 @@ class Count extends h2d.Flow {
     }
 
     public function setValue(v: Int, animated: Bool = true): Int {
-        var tw2: Tweenie;
-        var var17: (Void -> Dynamic);
-        var var18: (Void -> Float);
-        var var19: ((Dynamic) -> Void);
-        var var20: ((Float) -> Void);
-        var _tween: Tween;
-        var tw3: Tweenie;
-        var var45: (Void -> Dynamic);
-        var var46: (Void -> Float);
-        var var47: ((Dynamic) -> Void);
-        var var48: ((Float) -> Void);
         if (animated && v != this.value) {
             this.lerpTime = this.lerpFrom = 0.88;
             this.fromValue = this.value;
@@ -78,29 +67,40 @@ class Count extends h2d.Flow {
         }
         if (this.hideWhen0) {
             if (animated) {
+                var _tween: Tween;
                 if (this.value > 0 && v == 0) {
+                    var tw2: Tweenie;
                     tw2 = HUD.ME.tw;
+                    var var17: (Void -> Dynamic);
                     var17 = () -> this.alpha;
+                    var var18: (Void -> Float);
                     if (var17 == null) {
                         var18 = null;
                     } else {
                         var18 = () -> cast(var17(), Float);
                     }
+                    var var19: ((Dynamic) -> Void);
                     var19 = (_setV) -> this.alpha = cast(_setV, Float);
+                    var var20: ((Float) -> Void);
                     var20 = var19;
                     _tween = tw2.create_(var18, var20, cast 1, 0.0, TType.TEaseIn, 250.0);
                     _tween.end(() -> this.set_visible(false));
                 }
                 if (this.value == 0 && v > 0) {
                     super.set_visible(true);
+                    var tw3: Tweenie;
                     tw3 = HUD.ME.tw;
+                    var var45: (Void -> Dynamic);
                     var45 = () -> this.alpha;
+                    var var46: (Void -> Float);
                     if (var45 == null) {
                         var46 = null;
                     } else {
                         var46 = () -> cast(var45(), Float);
                     }
+                    var var47: ((Dynamic) -> Void);
                     var47 = (_setV) -> this.alpha = cast(_setV, Float);
+                    var var48: ((Float) -> Void);
                     var48 = var47;
                     _tween = tw3.create_(var46, var48, cast 0, 1.0, TType.TEaseOut, 250.0);
                 }
@@ -126,7 +126,6 @@ class Count extends h2d.Flow {
     }
 
     public override function sync(ctx: h2d.RenderContext): Void {
-        var var37: Float;
         var oldTime: Float = this.lerpTime;
         this.lerpTime -= ctx.elapsedTime;
         if (oldTime > 0.0 && this.lerpTime <= 0.0) {
@@ -141,6 +140,7 @@ class Count extends h2d.Flow {
         var fromValue2: Float = this.fromValue;
         var value2: Float = this.value;
         var var35: Float = 1.0 - this.lerpTime / this.lerpFrom;
+        var var37: Float;
         if (var35 <= 0.0001) {
             var37 = 0.0;
         } else {

@@ -14,7 +14,6 @@ class PrisonCourtyard extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var var215: Null<Int>;
         var addFlag2: RoomNode = super.createNode(null, "CEntrance", null, "start").addFlag(RoomFlag.Outside);
         var addFlag3: RoomNode = super.createExit("T_Roof", "CEndExit", null, "eRoof").addFlag(RoomFlag.Outside);
         addFlag3.set_parent(addFlag2);
@@ -49,6 +48,7 @@ class PrisonCourtyard extends level.LevelStruct {
         var e: RoomNode = super.createExit("T_PrisonDepths", null, null, null).branchBetween("cliff", "eRoof", null, null);
         super.createNode("WallJumpGate", null, null, null).addBefore(e, null);
         var userStory: tool.StoryManager = this.user.story;
+        var var215: Null<Int>;
         if (userStory.counters.exists("greenhouseReached")) {
             var215 = userStory.counters.get("greenhouseReached");
         } else {
@@ -165,7 +165,6 @@ class PrisonCourtyard extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
-        var var31: ((Dynamic, Dynamic) -> Int);
         var exit: RoomNode = super.getId("eRoof");
         var var4: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var12 in this.all) {
@@ -219,6 +218,7 @@ class PrisonCourtyard extends level.LevelStruct {
             }
         }
         var nodes: Array<RoomNode> = var184;
+        var var31: ((Dynamic, Dynamic) -> Int);
         if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
             var31 = null;
         } else {

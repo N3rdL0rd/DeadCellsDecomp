@@ -68,10 +68,6 @@ class BankMoneyCheckDoor extends en.inter.Door {
     }
 
     public override function onDie(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var53: LibGroup;
-        var var21: FrameData;
         super.onDie();
         var face2: HSprite = this.face;
         if (null != null) {
@@ -87,6 +83,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
             }
             var pivotIsUndefined: Bool = face2.pivot.isUndefined;
             if (pivotIsUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = face2.pivot;
                 pivot2.centerFactorX = face2.lib.defaultCenterX;
                 pivot2.centerFactorY = face2.lib.defaultCenterY;
@@ -100,6 +97,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
         if (!face2.destroyed && face2.lib != null && face2.groupName != null) {
             var lib3: SpriteLib = face2.lib;
             var groupName2: String = face2.groupName;
+            var var16: LibGroup;
             if (groupName2 == null) {
                 var16 = lib3.currentGroup;
             } else {
@@ -108,11 +106,13 @@ class BankMoneyCheckDoor extends en.inter.Door {
             face2.group = var16;
             var lib2: SpriteLib = face2.lib;
             var groupName3: String = face2.groupName;
+            var var53: LibGroup;
             if (groupName3 == null) {
                 var53 = lib2.currentGroup;
             } else {
                 var53 = lib2.groups.get(groupName3);
             }
+            var var21: FrameData;
             if (var53 == null) {
                 var21 = null;
             } else {
@@ -144,10 +144,6 @@ class BankMoneyCheckDoor extends en.inter.Door {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var fx2: Fx;
-        var get2: Int;
-        var var86: Null<Float>;
-        var var88: Null<Float>;
         var previousTotal: Int = this.totalRepaidAmount;
         var moneyLeftToPay: Int = this.takeMoneyBack();
         if (moneyLeftToPay > 0) {
@@ -159,9 +155,13 @@ class BankMoneyCheckDoor extends en.inter.Door {
                 audioRecv.playEventAt((cast loader.loadCache("sfx/inter/door_lock1.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 this._level.lAudio.playEvent(this.cantRepayedSound, null, null, null);
             } else {
+                var fx2: Fx;
                 fx2 = this._level.fx;
+                var get2: Int;
                 get2 = cast(Text.COLORS.get("GO"), Int);
+                var var86: Null<Float>;
                 var86 = 0.025;
+                var var88: Null<Float>;
                 var88 = 0.05;
                 if (var88 == null) {
                     var88 = 0.1;

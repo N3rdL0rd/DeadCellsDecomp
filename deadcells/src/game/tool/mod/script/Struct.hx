@@ -45,15 +45,15 @@ class Struct {
     }
 
     public static function applyDifficulty(): Void {
-        var var9: Null<Int>;
-        var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var var35: Bool;
-        var var81: Null<Int>;
-        var lInfosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var var96: Bool;
         if (tool.mod.script.Struct.p_LevelStruct.nodes.exists("Healing")) {
             var n: Pkg_level_RoomNode = tool.mod.script.Struct.p_LevelStruct.getId("Healing");
             var br_healFountainLockLevel2: Int = tool.mod.script.Struct.p_LevelStruct.user.br_healFountainLockLevel();
+            var var9: Null<Int>;
+            var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+            var var35: Bool;
+            var var81: Null<Int>;
+            var lInfosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
+            var var96: Bool;
             switch (br_healFountainLockLevel2) {
                 case 0:
                 case 1:
@@ -114,11 +114,11 @@ class Struct {
     }
 
     public static function p_RebuildAllRooms(): Void {
-        var roomNode: tool.mod.script.RoomNode;
         for (levelRoomNode in tool.mod.script.Struct.p_LevelStruct.all) {
             if (levelRoomNode == null) {
                 throw "A null room is present in struct.all";
             }
+            var roomNode: tool.mod.script.RoomNode;
             roomNode = tool.mod.script.RoomNode.p_RoomMap.get(levelRoomNode);
             if (roomNode == null) {
                 tool.mod.script.Struct.p_allRooms.push(new tool.mod.script.RoomNode(levelRoomNode));
@@ -176,8 +176,6 @@ class Struct {
     }
 
     public static function createAndAddRoomsBetween(_typeName: String, _groupName: String, _count: Int, _startName: String, _ends: Array<Dynamic>, _minSpawnDistance: Int): Array<tool.mod.script.RoomNode> {
-        var groupID: Int;
-        var roomsCreated: Array<Pkg_level_RoomNode>;
         var rooms: Array<{ var color: Int; var id: String; }> = ([] : Array<{ var color: Int; var id: String; }>);
         for (var18 in (cast (cast (Data.roomType.all)) : Array<{ var color: Int; var id: String; }>)) {
             if (var18.id == _typeName) {
@@ -187,6 +185,7 @@ class Struct {
         if (rooms == null || rooms.length == 0) {
             throw "createAndAddRoomsBetween : The room type called \"" + _typeName + "\"does not exist.";
         }
+        var groupID: Int;
         if (_groupName != "") {
             groupID = Data.room.sheet.props.separatorTitles.indexOf(_groupName, null);
             if (groupID == -1) {
@@ -195,6 +194,7 @@ class Struct {
         } else {
             groupID = -1;
         }
+        var roomsCreated: Array<Pkg_level_RoomNode>;
         if (groupID != -1) {
             roomsCreated = tool.mod.script.Struct.p_LevelStruct.addRooms(_typeName, null, groupID, _count, _startName, cast _ends, _minSpawnDistance);
         } else {
@@ -282,11 +282,11 @@ class Struct {
     }
 
     public static function createExitFromGroup(_targetLevelName: String, _exitGroupName: String): tool.mod.script.ExitNode {
-        var id: String;
         var whereIs: Int = Data.room.sheet.props.separatorTitles.indexOf(_exitGroupName, null);
         if (whereIs == -1) {
             throw "createExitFromGroup : The room group called \"" + _exitGroupName + "\" does not exist.";
         }
+        var id: String;
         var level_: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = Data.level.resolve(_targetLevelName, true);
         if (level_ == null) {
             id = "ModedLevel";

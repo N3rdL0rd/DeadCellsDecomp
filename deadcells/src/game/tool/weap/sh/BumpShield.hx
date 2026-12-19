@@ -9,13 +9,12 @@ class BumpShield extends tool.weap.BaseShield {
     }
 
     public override function onShieldCounterSuccessful(sourceAtk: tool.atk.AttackData, fullParry: Bool): Void {
-        var var11: Float;
-        var var27: String;
         super.onShieldCounterSuccessful(sourceAtk, fullParry);
         var sourceAtkSource: Entity = sourceAtk.source;
         var propsDuration: Float = cast(super.get_curSkillInf().props.duration, Float);
         sourceAtkSource.setAffectS(8, propsDuration * (fullParry ? 1.0 : 0.35));
         sourceAtk.source.setAffectS(17, 3.0);
+        var var11: Float;
         if (this.item.hasAffix("SuperBump")) {
             var sourceAtkSource2: Entity = sourceAtk.source;
             var ownerDir: Int = this.owner.dir;
@@ -34,6 +33,7 @@ class BumpShield extends tool.weap.BaseShield {
         if (item2._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item2.kind;
+            var var27: String;
             switch (kind2) {
                 case Weapon(enumParam100):
                     var27 = enumParam100;

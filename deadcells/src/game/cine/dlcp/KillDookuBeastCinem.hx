@@ -14,8 +14,6 @@ class KillDookuBeastCinem extends KeyframesCinematic {
     public var sfx: hxd.snd.Channel;
 
     public function new() {
-        var var24: (Void -> Float);
-        var var26: ((Float) -> Void);
         var var4: hl.NativeArray<String> = new hl.NativeArray<String>(5);
         var4[0] = "cinefinal.aep.comp-1-Composition 1";
         var4[1] = "cinefinal.aep.comp-54-Composition 2";
@@ -29,12 +27,14 @@ class KillDookuBeastCinem extends KeyframesCinematic {
         this.onResize();
         var tw2: Tweenie = this.tw;
         var var23: (Void -> Dynamic) = () -> this.endMask.alpha;
+        var var24: (Void -> Float);
         if (var23 == null) {
             var24 = null;
         } else {
             var24 = () -> cast(var23(), Float);
         }
         var var25: ((Dynamic) -> Void) = (_setV) -> this.endMask.alpha = cast(_setV, Float);
+        var var26: ((Float) -> Void);
         var26 = var25;
         var _tween: Tween = tw2.create_(var24, var26, cast 0, 1.0, null, 1000.0);
         _tween.end(function() {
@@ -59,19 +59,19 @@ class KillDookuBeastCinem extends KeyframesCinematic {
     }
 
     public override function onResize(): Void {
-        var var19: Int;
-        var var24: Int;
         super.onResize();
         if (this.endMask != null) {
             this.endMask.clear();
             this.endMask.beginFill(0, 1.0);
             var endMask2: h2d.Graphics = this.endMask;
+            var var19: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var19 = Process.CUSTOM_STAGE_WIDTH;
             } else {
                 var19 = hxd.Window.getInstance().get_width();
             }
             var var13: Float = var19;
+            var var24: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var24 = Process.CUSTOM_STAGE_HEIGHT;
             } else {

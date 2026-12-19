@@ -1324,26 +1324,15 @@ class Enforcer extends en.Mob {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var var95: Float;
-        var var27: Bool;
-        var var100: Null<Float>;
-        var play2: AnimManager;
-        var cd3: tool.Cooldown;
-        var var184: Float;
-        var var189: Int;
-        var var198: Float;
-        var var200: Float;
-        var var204: Float;
-        var var206: Int;
-        var pf: Platform;
-        var var213: Float;
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
             if (!this.cd._hasSetF(515899392, 0.2 * this.cd.baseFps, false)) {
                 this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 16777215, null);
             }
+            var var27: Bool;
             if (this.shielded) {
                 if (this.affects[28].length <= 0) {
+                    var var95: Float;
                     var95 = this.shieldHealth - a.finalMissedDmg;
                     this.shieldHealth = var95;
                     var27 = var95 <= 0.0;
@@ -1357,6 +1346,7 @@ class Enforcer extends en.Mob {
                 var audioTmp1 = this._level.lAudio;
                 var loaderTmp1 = hxd.Res.get_loader();
                 audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/enm/enm_enforcer_shield_break.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null);
+                var var100: Null<Float>;
                 var100 = 0.1;
                 if (var100 == null) {
                     var100 = 0.35;
@@ -1370,26 +1360,36 @@ class Enforcer extends en.Mob {
                 super.interruptSkills();
                 super.removeAllAffects(96);
                 super.lockAiS(0.5);
+                var play2: AnimManager;
                 play2 = this.spr.get_anim().play("hit", null, null);
                 if (!play2.destroyed && play2.stack.length > 0) {
                     play2.stack[play2.stack.length - 1].speed = 0.3;
                 }
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 cd3._unsetK(1944059904);
+                var var184: Float;
                 var184 = -this.dir * 0.5;
                 if (this.life > 0 && !this.destroyed) {
+                    var var189: Int;
                     var189 = (var184 > 0.0 ? 1 : -1);
+                    var var198: Float;
                     var198 = 0.5 + (this.dx + this.bdx + (var184 < 0.0 ? -var184 : var184)) * 5.0;
+                    var var200: Float;
                     if (super.get_pf() == null) {
                         var200 = 0.0;
                     } else {
+                        var var204: Float;
                         var204 = this.cx + this.xr;
+                        var var206: Int;
                         if (var189 == -1) {
                             var206 = super.get_pf().left;
                         } else {
+                            var pf: Platform;
                             pf = super.get_pf();
                             var206 = pf.left + pf.wid - 1 + 1;
                         }
+                        var var213: Float;
                         var213 = var204 - var206;
                         var200 = (var213 < 0.0 ? -var213 : var213);
                     }
@@ -1418,8 +1418,8 @@ class Enforcer extends en.Mob {
     }
 
     public override function getMoveSpeedMul(): Float {
-        var var9: Null<Float>;
         var moveSpeedMul: Float = super.getMoveSpeedMul();
+        var var9: Null<Float>;
         if (!this.shielded) {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -1442,42 +1442,40 @@ class Enforcer extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var4: LevelMap;
-        var var45: LevelMap;
-        var cx2: Int;
-        var var47: Int;
-        var yr2: Float;
-        var var9: LevelMap;
-        var groundYr: Float;
-        var var19: Bool;
-        var var71: LevelMap;
-        var var73: Int;
-        var var74: Int;
-        var var127: Bool;
-        var var152: Bool;
         super.fixedUpdate();
+        var var19: Bool;
         if (this.shielded) {
             if (this._level != null) {
+                var var4: LevelMap;
                 if (this._level == null) {
                     var4 = null;
                 } else {
                     var4 = this._level.map;
                 }
                 if (var4 != null) {
+                    var var45: LevelMap;
                     if (this._level == null) {
                         var45 = null;
                     } else {
                         var45 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var47: Int;
                     var47 = this.cy + 1;
+                    var var71: LevelMap;
+                    var var73: Int;
+                    var var74: Int;
                     if (cx2 < 0 || cx2 >= var45.wid || var47 < 0 || var47 >= var45.hei || var45.collisions[cx2 + var47 * var45.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var9: LevelMap;
                         if (this._level == null) {
                             var9 = null;
                         } else {
                             var9 = this._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
                             var19 = true;
@@ -1518,9 +1516,11 @@ class Enforcer extends en.Mob {
         } else {
             var19 = false;
         }
+        var var152: Bool;
         if ((var19 && !super.isUnconscious() && !super.moveBlocked() && (this.isHeroDirectAttacking() || this.isArrowIncoming() || this.isBarrelIncoming())) && !this.cd._hasSetF(1948254208, 2.0 * this.cd.baseFps, false)) {
             var cd3: tool.Cooldown = this.cd;
             var var123: Float = 0.6 * this.cd.baseFps;
+            var var127: Bool;
             if (cd3.fastCheck.exists(1944059904)) {
                 var127 = true;
             } else {
@@ -1551,15 +1551,6 @@ class Enforcer extends en.Mob {
 
     public function isHeroDirectAttacking(): Bool {
         var var33: Bool;
-        var var48: Int;
-        var aTarget2: Entity;
-        var var59: Float;
-        var var61: Float;
-        var var68: Float;
-        var var81: Float;
-        var var28: Bool;
-        var var94: Float;
-        var var96: Float;
         if (this.aTarget != null) {
             var aTarget3: Entity = this.aTarget;
             var33 = !(aTarget3.life > 0 && !aTarget3.destroyed);
@@ -1578,20 +1569,27 @@ class Enforcer extends en.Mob {
             }
             var aTarget4: Entity = this.aTarget;
             var dir2: Int = this.dir;
+            var var48: Int;
             if (aTarget4 == null) {
                 var48 = this.dir;
             } else {
                 var48 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
             }
+            var var28: Bool;
             if (dir2 == var48) {
+                var aTarget2: Entity;
                 aTarget2 = this.aTarget;
+                var var59: Float;
                 if (aTarget2 == null) {
                     var59 = 99999.0;
                 } else {
+                    var var61: Float;
                     if (aTarget2 == null) {
                         var61 = 99999.0;
                     } else {
+                        var var68: Float;
                         var68 = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
+                        var var81: Float;
                         var81 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei);
                         var61 = var68 * var68 + var81 * var81;
                     }
@@ -1604,7 +1602,9 @@ class Enforcer extends en.Mob {
             } else {
                 var28 = false;
             }
+            var var96: Float;
             if (var28) {
+                var var94: Float;
                 var94 = this.cy - this.aTarget.cy;
                 var96 = (var94 < 0.0 ? -var94 : var94);
             } else {
@@ -1616,20 +1616,18 @@ class Enforcer extends en.Mob {
     }
 
     public function isArrowIncoming(): Bool {
-        var dir2: Int;
-        var var26: Int;
-        var var44: Float;
-        var var19: Bool;
-        var var59: Float;
-        var var22: Bool;
         for (b in (cast pr.Level.inlineL41(this._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+            var dir2: Int;
             dir2 = this.dir;
+            var var26: Int;
             if (b == null) {
                 var26 = this.dir;
             } else {
                 var26 = ((b.cx + b.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
             }
+            var var19: Bool;
             if (dir2 == var26) {
+                var var44: Float;
                 var44 = b.cx + b.xr - (this.cx + this.xr);
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
@@ -1638,7 +1636,9 @@ class Enforcer extends en.Mob {
             } else {
                 var19 = false;
             }
+            var var22: Bool;
             if (var19) {
+                var var59: Float;
                 var59 = b.cy + b.yr - (this.cy + this.yr);
                 var22 = (var59 < 0.0 ? -var59 : var59) <= 2.0;
             } else {
@@ -1652,20 +1652,18 @@ class Enforcer extends en.Mob {
     }
 
     public function isBarrelIncoming(): Bool {
-        var dir2: Int;
-        var var26: Int;
-        var var44: Float;
-        var var19: Bool;
-        var var59: Float;
-        var var22: Bool;
         for (b in (cast pr.Level.inlineL41(this._level.entitiesByClass, 51275) : Array<en.inter.ExplosiveBarrel>)) {
+            var dir2: Int;
             dir2 = this.dir;
+            var var26: Int;
             if (b == null) {
                 var26 = this.dir;
             } else {
                 var26 = ((b.cx + b.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
             }
+            var var19: Bool;
             if (dir2 == var26) {
+                var var44: Float;
                 var44 = b.cx + b.xr - (this.cx + this.xr);
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
@@ -1674,7 +1672,9 @@ class Enforcer extends en.Mob {
             } else {
                 var19 = false;
             }
+            var var22: Bool;
             if (var19) {
+                var var59: Float;
                 var59 = b.cy + b.yr - (this.cy + this.yr);
                 var22 = (var59 < 0.0 ? -var59 : var59) <= 4.0;
             } else {
@@ -1763,103 +1763,12 @@ class Enforcer extends en.Mob {
     }
 
     public static function __anon_27896(bump: __ClosureCtx_12948, this_: Entity): Void {
-        var var14: Bool;
-        var var10: LevelMap;
-        var var97: Bool;
-        var var141: Int;
-        var var30: Int;
-        var var31: Int;
-        var var32: Int;
-        var var143: LevelMap;
-        var var17: LevelMap;
-        var var38: Bool;
-        var var229: LevelMap;
-        var var231: Int;
-        var var234: Int;
-        var var41: Bool;
-        var var42: SpotFlags;
-        var var239: Int;
-        var var245: LevelMap;
-        var var36: LevelMap;
-        var var45: Bool;
-        var var336: LevelMap;
-        var var338: Int;
-        var var341: Int;
-        var var46: Bool;
-        var var346: SpotFlags;
-        var var350: Int;
-        var var355: Bool;
-        var var358: Int;
-        var var359: Int;
-        var var361: Int;
-        var var363: Int;
-        var var364: Bool;
-        var var365: Int;
-        var var366: Int;
-        var var367: Int;
-        var var368: Int;
-        var var370: Int;
-        var var374: Int;
-        var var50: Int;
-        var var51: Int;
-        var var375: Bool;
-        var var53: Int;
-        var var378: LevelMap;
-        var wid2: Int;
-        var var397: Bool;
-        var wid3: Int;
-        var var411: LevelMap;
-        var var59: Bool;
-        var var465: LevelMap;
-        var var467: Int;
-        var wid4: Int;
-        var var470: Int;
-        var var61: Bool;
-        var var475: SpotFlags;
-        var var479: Int;
-        var var485: Int;
-        var var491: Int;
-        var var494: LevelMap;
-        var wid5: Int;
-        var var516: Bool;
-        var wid6: Int;
-        var var530: LevelMap;
-        var var585: Bool;
-        var var587: LevelMap;
-        var var589: Int;
-        var wid7: Int;
-        var var592: Int;
-        var var595: Bool;
-        var var598: SpotFlags;
-        var var602: Int;
-        var var608: Int;
-        var var612: Int;
-        var var613: Int;
-        var var614: Int;
-        var var615: Int;
-        var var62: ((Int, Int) -> Bool);
-        var var621: Int;
-        var var622: Int;
-        var var624: Int;
-        var var626: Int;
-        var var627: Bool;
-        var var628: Int;
-        var var629: Int;
-        var var630: Int;
-        var var631: Int;
-        var var635: Int;
-        var var639: Int;
-        var var640: Int;
-        var var641: Int;
-        var var642: Bool;
-        var var645: Int;
-        var var649: Int;
-        var var655: Int;
-        var var659: Int;
         var var6: Entity = (switch (bump) { case __ClosureCtx_12948.Ctx(_, __param, _): __param; });
+        var var14: Bool;
         if (!Std.is(this_, en.inter.Door) && !Std.is(this_, en.active.EtheralDoorSocle)) {
             var14 = false;
         } else {
+            var var10: LevelMap;
             if ((switch (bump) { case __ClosureCtx_12948.Ctx(_, __param, _): __param; })._level == null) {
                 var10 = null;
             } else {
@@ -1869,6 +1778,7 @@ class Enforcer extends en.Mob {
             var this_Cy: Int = this_.cy;
             var14 = this_Cx < 0 || this_Cx >= var10.wid || this_Cy < 0 || this_Cy >= var10.hei || var10.collisions[this_Cx + this_Cy * var10.wid] & 1 != 0;
         }
+        var var97: Bool;
         if (var14) {
             var97 = (switch (bump) { case __ClosureCtx_12948.Ctx(_, __param, _): __param; }).sightCheckCase(this_.cx - 1, this_.cy, false, null) || (switch (bump) { case __ClosureCtx_12948.Ctx(_, __param, _): __param; }).sightCheckCase(this_.cx + 1, this_.cy, false, null);
         } else {
@@ -1877,15 +1787,22 @@ class Enforcer extends en.Mob {
             var var129: Int = Std.int((this_.cx + this_.xr) * 24.0 / 24.0);
             var var140: Int = Std.int(((this_.cy + this_.yr) * 24.0 - this_.hei * 0.5) / 24.0);
             if (null != null) {
+                var var141: Int;
                 var141 = var106;
+                var var30: Int;
                 var30 = var120;
+                var var31: Int;
                 var31 = var129;
+                var var32: Int;
                 var32 = var140;
+                var var143: LevelMap;
                 if (var6._level == null) {
                     var143 = null;
                 } else {
                     var143 = var6._level.map;
                 }
+                var var17: LevelMap;
+                var var38: Bool;
                 if (var106 >= 0 && var106 < var143.wid && var120 >= 0 && var120 < var143.hei) {
                     if (var106 < 0 || var106 >= var143.wid || var120 < 0 || var120 >= var143.hei || var143.collisions[var106 + var120 * var143.wid] & 1 != 0 && var143.collisions[var106 + var120 * var143.wid] & 4 == 0) {
                         if (false) {
@@ -1937,19 +1854,25 @@ class Enforcer extends en.Mob {
                         var38 = false;
                     }
                 }
+                var var41: Bool;
                 if (!var38) {
+                    var var229: LevelMap;
                     if (var6._level == null) {
                         var229 = null;
                     } else {
                         var229 = var6._level.map;
                     }
+                    var var231: Int;
                     var231 = cast(null, Int);
+                    var var234: Int;
                     var234 = var106 + var120 * var229.wid;
                     if (var234 >= var229.fastSpots.length) {
                         var41 = false;
                     } else {
+                        var var42: SpotFlags;
                         var42 = var229.fastSpots[var234];
                         if (var42 != null) {
+                            var var239: Int;
                             if (var231 > 31) {
                                 var239 = var42.high;
                             } else {
@@ -1963,12 +1886,16 @@ class Enforcer extends en.Mob {
                 } else {
                     var41 = true;
                 }
+                var var355: Bool;
                 if (var41) {
+                    var var245: LevelMap;
                     if (var6._level == null) {
                         var245 = null;
                     } else {
                         var245 = var6._level.map;
                     }
+                    var var36: LevelMap;
+                    var var45: Bool;
                     if (var129 >= 0 && var129 < var245.wid && var140 >= 0 && var140 < var245.hei) {
                         if (var129 < 0 || var129 >= var245.wid || var140 < 0 || var140 >= var245.hei || var245.collisions[var129 + var140 * var245.wid] & 1 != 0 && var245.collisions[var129 + var140 * var245.wid] & 4 == 0) {
                             if (false) {
@@ -2020,19 +1947,25 @@ class Enforcer extends en.Mob {
                             var45 = false;
                         }
                     }
+                    var var46: Bool;
                     if (!var45) {
+                        var var336: LevelMap;
                         if (var6._level == null) {
                             var336 = null;
                         } else {
                             var336 = var6._level.map;
                         }
+                        var var338: Int;
                         var338 = cast(null, Int);
+                        var var341: Int;
                         var341 = var129 + var140 * var336.wid;
                         if (var341 >= var336.fastSpots.length) {
                             var46 = false;
                         } else {
+                            var var346: SpotFlags;
                             var346 = var336.fastSpots[var341];
                             if (var346 != null) {
+                                var var350: Int;
                                 if (var338 > 31) {
                                     var350 = var346.high;
                                 } else {
@@ -2053,10 +1986,15 @@ class Enforcer extends en.Mob {
                 if (var355) {
                     var97 = false;
                 } else {
+                    var var358: Int;
                     var358 = var140 - var120;
+                    var var359: Int;
                     var359 = var129 - var106;
+                    var var361: Int;
                     var361 = (var358 < 0 ? -var358 : var358);
+                    var var363: Int;
                     var363 = (var359 < 0 ? -var359 : var359);
+                    var var364: Bool;
                     var364 = var361 > var363;
                     if (var361 > var363) {
                         var141 = var120;
@@ -2065,36 +2003,52 @@ class Enforcer extends en.Mob {
                         var32 = var129;
                     }
                     if (var31 < var141) {
+                        var var365: Int;
                         var365 = var141;
                         var141 = var31;
                         var31 = var365;
+                        var var366: Int;
                         var366 = var30;
                         var30 = var32;
                         var32 = var366;
                     }
+                    var var367: Int;
                     var367 = var31 - var141;
+                    var var368: Int;
                     var368 = var32 - var30;
+                    var var370: Int;
                     var370 = Math.floor((var32 - var30 < 0 ? -var368 : var368));
+                    var var374: Int;
                     var374 = Math.floor(var367 / 2.0);
+                    var var50: Int;
                     var50 = var30;
+                    var var51: Int;
                     var51 = (var30 < var32 ? 1 : -1);
+                    var var375: Bool;
                     var375 = true;
                     if (var364) {
+                        var var53: Int;
                         var53 = var31 + 1;
                         for (var376 in var141...var53) {
+                            var var378: LevelMap;
                             if (var6._level == null) {
                                 var378 = null;
                             } else {
                                 var378 = var6._level.map;
                             }
+                            var var411: LevelMap;
+                            var var59: Bool;
                             if (var50 >= 0 && var50 < var378.wid && var376 >= 0 && var376 < var378.hei) {
+                                var var397: Bool;
                                 if (var50 >= 0 && var50 < var378.wid && var376 >= 0 && var376 < var378.hei) {
+                                    var wid2: Int;
                                     wid2 = var378.wid;
                                     var397 = var378.collisions[var50 + var376 * var378.wid] & 1 != 0;
                                 } else {
                                     var397 = true;
                                 }
                                 if (var397) {
+                                    var wid3: Int;
                                     wid3 = var378.wid;
                                     if (var378.collisions[var50 + var376 * var378.wid] & 4 == 0) {
                                         if (false) {
@@ -2149,20 +2103,27 @@ class Enforcer extends en.Mob {
                                     var59 = false;
                                 }
                             }
+                            var var61: Bool;
                             if (!var59) {
+                                var var465: LevelMap;
                                 if (var6._level == null) {
                                     var465 = null;
                                 } else {
                                     var465 = var6._level.map;
                                 }
+                                var var467: Int;
                                 var467 = cast(null, Int);
+                                var wid4: Int;
                                 wid4 = var465.wid;
+                                var var470: Int;
                                 var470 = var50 + var376 * var465.wid;
                                 if (var470 >= var465.fastSpots.length) {
                                     var61 = false;
                                 } else {
+                                    var var475: SpotFlags;
                                     var475 = var465.fastSpots[var470];
                                     if (var475 != null) {
+                                        var var479: Int;
                                         if (var467 > 31) {
                                             var479 = var475.high;
                                         } else {
@@ -2180,6 +2141,7 @@ class Enforcer extends en.Mob {
                                 var375 = false;
                                 break;
                             }
+                            var var485: Int;
                             var485 = var374 - var370;
                             var374 = var485;
                             if (var485 < 0) {
@@ -2188,21 +2150,28 @@ class Enforcer extends en.Mob {
                             }
                         }
                     } else {
+                        var var491: Int;
                         var491 = var31 + 1;
                         for (var492 in var141...var491) {
+                            var var494: LevelMap;
                             if (var6._level == null) {
                                 var494 = null;
                             } else {
                                 var494 = var6._level.map;
                             }
+                            var var530: LevelMap;
+                            var var585: Bool;
                             if (var492 >= 0 && var492 < var494.wid && var50 >= 0 && var50 < var494.hei) {
+                                var var516: Bool;
                                 if (var492 >= 0 && var492 < var494.wid && var50 >= 0 && var50 < var494.hei) {
+                                    var wid5: Int;
                                     wid5 = var494.wid;
                                     var516 = var494.collisions[var492 + var50 * var494.wid] & 1 != 0;
                                 } else {
                                     var516 = true;
                                 }
                                 if (var516) {
+                                    var wid6: Int;
                                     wid6 = var494.wid;
                                     if (var494.collisions[var492 + var50 * var494.wid] & 4 == 0) {
                                         if (false) {
@@ -2257,20 +2226,27 @@ class Enforcer extends en.Mob {
                                     var585 = false;
                                 }
                             }
+                            var var595: Bool;
                             if (!var585) {
+                                var var587: LevelMap;
                                 if (var6._level == null) {
                                     var587 = null;
                                 } else {
                                     var587 = var6._level.map;
                                 }
+                                var var589: Int;
                                 var589 = cast(null, Int);
+                                var wid7: Int;
                                 wid7 = var587.wid;
+                                var var592: Int;
                                 var592 = var492 + var50 * var587.wid;
                                 if (var592 >= var587.fastSpots.length) {
                                     var595 = false;
                                 } else {
+                                    var var598: SpotFlags;
                                     var598 = var587.fastSpots[var592];
                                     if (var598 != null) {
+                                        var var602: Int;
                                         if (var589 > 31) {
                                             var602 = var598.high;
                                         } else {
@@ -2288,6 +2264,7 @@ class Enforcer extends en.Mob {
                                 var375 = false;
                                 break;
                             }
+                            var var608: Int;
                             var608 = var374 - var370;
                             var374 = var608;
                             if (var608 < 0) {
@@ -2299,20 +2276,30 @@ class Enforcer extends en.Mob {
                     var97 = var375;
                 }
             } else {
+                var var612: Int;
                 var612 = var106;
+                var var613: Int;
                 var613 = var120;
+                var var614: Int;
                 var614 = var129;
+                var var615: Int;
                 var615 = var140;
+                var var62: ((Int, Int) -> Bool);
                 if (false) {
                     var62 = (switch (bump) { case __ClosureCtx_12948.Ctx(_, __param, _): __param; }).isPositionEmptyWithoutOneWay;
                 } else {
                     var62 = (switch (bump) { case __ClosureCtx_12948.Ctx(_, __param, _): __param; }).isPositionEmpty;
                 }
                 if (var62(var106, var120) && var62(var129, var140)) {
+                    var var621: Int;
                     var621 = var140 - var120;
+                    var var622: Int;
                     var622 = var129 - var106;
+                    var var624: Int;
                     var624 = (var621 < 0 ? -var621 : var621);
+                    var var626: Int;
                     var626 = (var622 < 0 ? -var622 : var622);
+                    var var627: Bool;
                     var627 = var624 > var626;
                     if (var624 > var626) {
                         var612 = var120;
@@ -2321,27 +2308,38 @@ class Enforcer extends en.Mob {
                         var615 = var129;
                     }
                     if (var614 < var612) {
+                        var var628: Int;
                         var628 = var612;
                         var612 = var614;
                         var614 = var628;
+                        var var629: Int;
                         var629 = var613;
                         var613 = var615;
                         var615 = var629;
                     }
+                    var var630: Int;
                     var630 = var614 - var612;
+                    var var631: Int;
                     var631 = var615 - var613;
+                    var var635: Int;
                     var635 = Math.floor((var615 - var613 < 0 ? -var631 : var631));
+                    var var639: Int;
                     var639 = Math.floor(var630 / 2.0);
+                    var var640: Int;
                     var640 = var613;
+                    var var641: Int;
                     var641 = (var613 < var615 ? 1 : -1);
+                    var var642: Bool;
                     var642 = true;
                     if (var627) {
+                        var var645: Int;
                         var645 = var614 + 1;
                         for (var646 in var612...var645) {
                             if (!var62(var640, var646)) {
                                 var642 = false;
                                 break;
                             }
+                            var var649: Int;
                             var649 = var639 - var635;
                             var639 = var649;
                             if (var649 < 0) {
@@ -2350,12 +2348,14 @@ class Enforcer extends en.Mob {
                             }
                         }
                     } else {
+                        var var655: Int;
                         var655 = var614 + 1;
                         for (var656 in var612...var655) {
                             if (!var62(var656, var640)) {
                                 var642 = false;
                                 break;
                             }
+                            var var659: Int;
                             var659 = var639 - var635;
                             var639 = var659;
                             if (var659 < 0) {

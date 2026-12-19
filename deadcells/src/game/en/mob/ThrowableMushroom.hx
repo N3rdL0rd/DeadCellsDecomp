@@ -34,10 +34,8 @@ class NunchuckThrowableMushroom extends en.mob.ThrowableMushroom {
     }
 
     public override function dropLoot(): Void {
-        var var4: User;
-        var var23: User;
-        var var30: User;
         super.dropLoot();
+        var var4: User;
         if (this._level == null) {
             var4 = null;
         } else {
@@ -45,12 +43,14 @@ class NunchuckThrowableMushroom extends en.mob.ThrowableMushroom {
         }
         var hasRevealedItem2: Bool = var4.itemMeta.hasRevealedItem("Bobby");
         if (!hasRevealedItem2) {
+            var var23: User;
             if (this._level == null) {
                 var23 = null;
             } else {
                 var23 = this._level.game.user;
             }
             var23.itemMeta.unlockItem("Bobby");
+            var var30: User;
             if (this._level == null) {
                 var30 = null;
             } else {
@@ -425,120 +425,20 @@ class ThrowableMushroom extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var var7: Float;
-        var var69: Float;
-        var var76: Float;
-        var var89: Float;
-        var var15: Bool;
-        var var21: Bool;
-        var var19: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var var123: Bool;
-        var var132: Int;
-        var var145: Int;
-        var var154: Int;
-        var var167: Int;
-        var var168: Int;
-        var var30: Int;
-        var var31: Int;
-        var var32: Int;
-        var var170: LevelMap;
-        var var23: LevelMap;
-        var var38: Bool;
-        var var256: LevelMap;
-        var var258: Int;
-        var var261: Int;
-        var var41: Bool;
-        var var42: SpotFlags;
-        var var266: Int;
-        var var272: LevelMap;
-        var var36: LevelMap;
-        var var45: Bool;
-        var var363: LevelMap;
-        var var365: Int;
-        var var368: Int;
-        var var46: Bool;
-        var var373: SpotFlags;
-        var var377: Int;
-        var var382: Bool;
-        var var385: Int;
-        var var386: Int;
-        var var388: Int;
-        var var390: Int;
-        var var391: Bool;
-        var var392: Int;
-        var var393: Int;
-        var var394: Int;
-        var var395: Int;
-        var var397: Int;
-        var var401: Int;
-        var var50: Int;
-        var var51: Int;
-        var var402: Bool;
-        var var53: Int;
-        var var405: LevelMap;
-        var wid2: Int;
-        var var424: Bool;
-        var wid3: Int;
-        var var438: LevelMap;
-        var var59: Bool;
-        var var492: LevelMap;
-        var var494: Int;
-        var wid4: Int;
-        var var497: Int;
-        var var61: Bool;
-        var var502: SpotFlags;
-        var var506: Int;
-        var var512: Int;
-        var var518: Int;
-        var var521: LevelMap;
-        var wid5: Int;
-        var var543: Bool;
-        var wid6: Int;
-        var var557: LevelMap;
-        var var612: Bool;
-        var var614: LevelMap;
-        var var616: Int;
-        var wid7: Int;
-        var var619: Int;
-        var var622: Bool;
-        var var625: SpotFlags;
-        var var629: Int;
-        var var635: Int;
-        var var639: Int;
-        var var640: Int;
-        var var641: Int;
-        var var642: Int;
-        var isPositionEmptyWithoutOneWay2: ((Int, Int) -> Bool);
-        var var646: Int;
-        var var647: Int;
-        var var649: Int;
-        var var651: Int;
-        var var652: Bool;
-        var var653: Int;
-        var var654: Int;
-        var var655: Int;
-        var var656: Int;
-        var var660: Int;
-        var var664: Int;
-        var var665: Int;
-        var var666: Int;
-        var var667: Bool;
-        var var670: Int;
-        var var674: Int;
-        var var680: Int;
-        var var684: Int;
-        var var690: LevelMap;
         var d: Float = cast 15;
+        var var15: Bool;
         if (e.cy >= this.cy - 2 && this.cy + 1 >= e.cy) {
+            var var7: Float;
             if (e == null) {
                 var7 = 99999.0;
             } else {
+                var var69: Float;
                 if (e == null) {
                     var69 = 99999.0;
                 } else {
+                    var var76: Float;
                     var76 = this.cx + this.xr - (e.cx + e.xr);
+                    var var89: Float;
                     var89 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     var69 = var76 * var76 + var89 * var89;
                 }
@@ -548,36 +448,52 @@ class ThrowableMushroom extends en.Mob {
         } else {
             var15 = false;
         }
+        var var123: Bool;
         if (var15) {
+            var var21: Bool;
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var21 = false;
             } else {
+                var var19: LevelMap;
                 if (this._level == null) {
                     var19 = null;
                 } else {
                     var19 = this._level.map;
                 }
+                var eCx: Int;
                 eCx = e.cx;
+                var eCy: Int;
                 eCy = e.cy;
                 var21 = eCx < 0 || eCx >= var19.wid || eCy < 0 || eCy >= var19.hei || var19.collisions[eCx + eCy * var19.wid] & 1 != 0;
             }
             if (var21) {
                 var123 = super.sightCheckCase(e.cx - 1, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
             } else {
+                var var132: Int;
                 var132 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var var145: Int;
                 var145 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var var154: Int;
                 var154 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                var var167: Int;
                 var167 = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                 if (null != null) {
+                    var var168: Int;
                     var168 = var132;
+                    var var30: Int;
                     var30 = var145;
+                    var var31: Int;
                     var31 = var154;
+                    var var32: Int;
                     var32 = var167;
+                    var var170: LevelMap;
                     if (this._level == null) {
                         var170 = null;
                     } else {
                         var170 = this._level.map;
                     }
+                    var var23: LevelMap;
+                    var var38: Bool;
                     if (var132 >= 0 && var132 < var170.wid && var145 >= 0 && var145 < var170.hei) {
                         if (var132 < 0 || var132 >= var170.wid || var145 < 0 || var145 >= var170.hei || var170.collisions[var132 + var145 * var170.wid] & 1 != 0 && var170.collisions[var132 + var145 * var170.wid] & 4 == 0) {
                             if (this._level == null) {
@@ -621,19 +537,25 @@ class ThrowableMushroom extends en.Mob {
                             var38 = false;
                         }
                     }
+                    var var41: Bool;
                     if (!var38) {
+                        var var256: LevelMap;
                         if (this._level == null) {
                             var256 = null;
                         } else {
                             var256 = this._level.map;
                         }
+                        var var258: Int;
                         var258 = cast(null, Int);
+                        var var261: Int;
                         var261 = var132 + var145 * var256.wid;
                         if (var261 >= var256.fastSpots.length) {
                             var41 = false;
                         } else {
+                            var var42: SpotFlags;
                             var42 = var256.fastSpots[var261];
                             if (var42 != null) {
+                                var var266: Int;
                                 if (var258 > 31) {
                                     var266 = var42.high;
                                 } else {
@@ -647,12 +569,16 @@ class ThrowableMushroom extends en.Mob {
                     } else {
                         var41 = true;
                     }
+                    var var382: Bool;
                     if (var41) {
+                        var var272: LevelMap;
                         if (this._level == null) {
                             var272 = null;
                         } else {
                             var272 = this._level.map;
                         }
+                        var var36: LevelMap;
+                        var var45: Bool;
                         if (var154 >= 0 && var154 < var272.wid && var167 >= 0 && var167 < var272.hei) {
                             if (var154 < 0 || var154 >= var272.wid || var167 < 0 || var167 >= var272.hei || var272.collisions[var154 + var167 * var272.wid] & 1 != 0 && var272.collisions[var154 + var167 * var272.wid] & 4 == 0) {
                                 if (this._level == null) {
@@ -696,19 +622,25 @@ class ThrowableMushroom extends en.Mob {
                                 var45 = false;
                             }
                         }
+                        var var46: Bool;
                         if (!var45) {
+                            var var363: LevelMap;
                             if (this._level == null) {
                                 var363 = null;
                             } else {
                                 var363 = this._level.map;
                             }
+                            var var365: Int;
                             var365 = cast(null, Int);
+                            var var368: Int;
                             var368 = var154 + var167 * var363.wid;
                             if (var368 >= var363.fastSpots.length) {
                                 var46 = false;
                             } else {
+                                var var373: SpotFlags;
                                 var373 = var363.fastSpots[var368];
                                 if (var373 != null) {
+                                    var var377: Int;
                                     if (var365 > 31) {
                                         var377 = var373.high;
                                     } else {
@@ -729,10 +661,15 @@ class ThrowableMushroom extends en.Mob {
                     if (var382) {
                         var123 = false;
                     } else {
+                        var var385: Int;
                         var385 = var167 - var145;
+                        var var386: Int;
                         var386 = var154 - var132;
+                        var var388: Int;
                         var388 = (var385 < 0 ? -var385 : var385);
+                        var var390: Int;
                         var390 = (var386 < 0 ? -var386 : var386);
+                        var var391: Bool;
                         var391 = var388 > var390;
                         if (var388 > var390) {
                             var168 = var145;
@@ -741,36 +678,52 @@ class ThrowableMushroom extends en.Mob {
                             var32 = var154;
                         }
                         if (var31 < var168) {
+                            var var392: Int;
                             var392 = var168;
                             var168 = var31;
                             var31 = var392;
+                            var var393: Int;
                             var393 = var30;
                             var30 = var32;
                             var32 = var393;
                         }
+                        var var394: Int;
                         var394 = var31 - var168;
+                        var var395: Int;
                         var395 = var32 - var30;
+                        var var397: Int;
                         var397 = Math.floor((var32 - var30 < 0 ? -var395 : var395));
+                        var var401: Int;
                         var401 = Math.floor(var394 / 2.0);
+                        var var50: Int;
                         var50 = var30;
+                        var var51: Int;
                         var51 = (var30 < var32 ? 1 : -1);
+                        var var402: Bool;
                         var402 = true;
                         if (var391) {
+                            var var53: Int;
                             var53 = var31 + 1;
                             for (var403 in var168...var53) {
+                                var var405: LevelMap;
                                 if (this._level == null) {
                                     var405 = null;
                                 } else {
                                     var405 = this._level.map;
                                 }
+                                var var438: LevelMap;
+                                var var59: Bool;
                                 if (var50 >= 0 && var50 < var405.wid && var403 >= 0 && var403 < var405.hei) {
+                                    var var424: Bool;
                                     if (var50 >= 0 && var50 < var405.wid && var403 >= 0 && var403 < var405.hei) {
+                                        var wid2: Int;
                                         wid2 = var405.wid;
                                         var424 = var405.collisions[var50 + var403 * var405.wid] & 1 != 0;
                                     } else {
                                         var424 = true;
                                     }
                                     if (var424) {
+                                        var wid3: Int;
                                         wid3 = var405.wid;
                                         if (var405.collisions[var50 + var403 * var405.wid] & 4 == 0) {
                                             if (this._level == null) {
@@ -817,20 +770,27 @@ class ThrowableMushroom extends en.Mob {
                                         var59 = false;
                                     }
                                 }
+                                var var61: Bool;
                                 if (!var59) {
+                                    var var492: LevelMap;
                                     if (this._level == null) {
                                         var492 = null;
                                     } else {
                                         var492 = this._level.map;
                                     }
+                                    var var494: Int;
                                     var494 = cast(null, Int);
+                                    var wid4: Int;
                                     wid4 = var492.wid;
+                                    var var497: Int;
                                     var497 = var50 + var403 * var492.wid;
                                     if (var497 >= var492.fastSpots.length) {
                                         var61 = false;
                                     } else {
+                                        var var502: SpotFlags;
                                         var502 = var492.fastSpots[var497];
                                         if (var502 != null) {
+                                            var var506: Int;
                                             if (var494 > 31) {
                                                 var506 = var502.high;
                                             } else {
@@ -848,6 +808,7 @@ class ThrowableMushroom extends en.Mob {
                                     var402 = false;
                                     break;
                                 }
+                                var var512: Int;
                                 var512 = var401 - var397;
                                 var401 = var512;
                                 if (var512 < 0) {
@@ -856,21 +817,28 @@ class ThrowableMushroom extends en.Mob {
                                 }
                             }
                         } else {
+                            var var518: Int;
                             var518 = var31 + 1;
                             for (var519 in var168...var518) {
+                                var var521: LevelMap;
                                 if (this._level == null) {
                                     var521 = null;
                                 } else {
                                     var521 = this._level.map;
                                 }
+                                var var557: LevelMap;
+                                var var612: Bool;
                                 if (var519 >= 0 && var519 < var521.wid && var50 >= 0 && var50 < var521.hei) {
+                                    var var543: Bool;
                                     if (var519 >= 0 && var519 < var521.wid && var50 >= 0 && var50 < var521.hei) {
+                                        var wid5: Int;
                                         wid5 = var521.wid;
                                         var543 = var521.collisions[var519 + var50 * var521.wid] & 1 != 0;
                                     } else {
                                         var543 = true;
                                     }
                                     if (var543) {
+                                        var wid6: Int;
                                         wid6 = var521.wid;
                                         if (var521.collisions[var519 + var50 * var521.wid] & 4 == 0) {
                                             if (this._level == null) {
@@ -917,20 +885,27 @@ class ThrowableMushroom extends en.Mob {
                                         var612 = false;
                                     }
                                 }
+                                var var622: Bool;
                                 if (!var612) {
+                                    var var614: LevelMap;
                                     if (this._level == null) {
                                         var614 = null;
                                     } else {
                                         var614 = this._level.map;
                                     }
+                                    var var616: Int;
                                     var616 = cast(null, Int);
+                                    var wid7: Int;
                                     wid7 = var614.wid;
+                                    var var619: Int;
                                     var619 = var519 + var50 * var614.wid;
                                     if (var619 >= var614.fastSpots.length) {
                                         var622 = false;
                                     } else {
+                                        var var625: SpotFlags;
                                         var625 = var614.fastSpots[var619];
                                         if (var625 != null) {
+                                            var var629: Int;
                                             if (var616 > 31) {
                                                 var629 = var625.high;
                                             } else {
@@ -948,6 +923,7 @@ class ThrowableMushroom extends en.Mob {
                                     var402 = false;
                                     break;
                                 }
+                                var var635: Int;
                                 var635 = var401 - var397;
                                 var401 = var635;
                                 if (var635 < 0) {
@@ -959,16 +935,26 @@ class ThrowableMushroom extends en.Mob {
                         var123 = var402;
                     }
                 } else {
+                    var var639: Int;
                     var639 = var132;
+                    var var640: Int;
                     var640 = var145;
+                    var var641: Int;
                     var641 = var154;
+                    var var642: Int;
                     var642 = var167;
+                    var isPositionEmptyWithoutOneWay2: ((Int, Int) -> Bool);
                     isPositionEmptyWithoutOneWay2 = this.isPositionEmptyWithoutOneWay;
                     if (isPositionEmptyWithoutOneWay2(var132, var145) && isPositionEmptyWithoutOneWay2(var154, var167)) {
+                        var var646: Int;
                         var646 = var167 - var145;
+                        var var647: Int;
                         var647 = var154 - var132;
+                        var var649: Int;
                         var649 = (var646 < 0 ? -var646 : var646);
+                        var var651: Int;
                         var651 = (var647 < 0 ? -var647 : var647);
+                        var var652: Bool;
                         var652 = var649 > var651;
                         if (var649 > var651) {
                             var639 = var145;
@@ -977,27 +963,38 @@ class ThrowableMushroom extends en.Mob {
                             var642 = var154;
                         }
                         if (var641 < var639) {
+                            var var653: Int;
                             var653 = var639;
                             var639 = var641;
                             var641 = var653;
+                            var var654: Int;
                             var654 = var640;
                             var640 = var642;
                             var642 = var654;
                         }
+                        var var655: Int;
                         var655 = var641 - var639;
+                        var var656: Int;
                         var656 = var642 - var640;
+                        var var660: Int;
                         var660 = Math.floor((var642 - var640 < 0 ? -var656 : var656));
+                        var var664: Int;
                         var664 = Math.floor(var655 / 2.0);
+                        var var665: Int;
                         var665 = var640;
+                        var var666: Int;
                         var666 = (var640 < var642 ? 1 : -1);
+                        var var667: Bool;
                         var667 = true;
                         if (var652) {
+                            var var670: Int;
                             var670 = var641 + 1;
                             for (var671 in var639...var670) {
                                 if (!isPositionEmptyWithoutOneWay2(var665, var671)) {
                                     var667 = false;
                                     break;
                                 }
+                                var var674: Int;
                                 var674 = var664 - var660;
                                 var664 = var674;
                                 if (var674 < 0) {
@@ -1006,12 +1003,14 @@ class ThrowableMushroom extends en.Mob {
                                 }
                             }
                         } else {
+                            var var680: Int;
                             var680 = var641 + 1;
                             for (var681 in var639...var680) {
                                 if (!isPositionEmptyWithoutOneWay2(var681, var665)) {
                                     var667 = false;
                                     break;
                                 }
+                                var var684: Int;
                                 var684 = var664 - var660;
                                 var664 = var684;
                                 if (var684 < 0) {
@@ -1029,6 +1028,7 @@ class ThrowableMushroom extends en.Mob {
         } else {
             var123 = false;
         }
+        var var690: LevelMap;
         if (var123) {
             if (this._level == null) {
                 var690 = null;
@@ -1044,10 +1044,9 @@ class ThrowableMushroom extends en.Mob {
     }
 
     public override function onTouch(e: Entity): Void {
-        var var29: Int;
-        var a: tool.atk.AttackData;
         super.onTouch(e);
         if (this.cd.fastCheck.exists(134217728) && e._targetable && super.isOpponent(e)) {
+            var var29: Int;
             if (e == null) {
                 var29 = this.dir;
             } else {
@@ -1055,6 +1054,7 @@ class ThrowableMushroom extends en.Mob {
             }
             if (var29 == this.dir) {
                 this.chargingSkill.playHitSfx(null, null, false, 0.0, null);
+                var a: tool.atk.AttackData;
                 a = tool.atk.AttackUtils.createFromMobAndHit(this, this.chargingSkillInf.power, null, e);
                 this._level.fx.playEnmAnim("fxPetHardyCharge/fxPetHardyCharge", (this.cx + this.xr) * 24.0 + this.dir * 24 * 1.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, null, null);
                 if (a.isSuccess()) {
@@ -1082,19 +1082,18 @@ class ThrowableMushroom extends en.Mob {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var aSource: Entity;
-        var fx2: Fx;
-        var var56: Float;
-        var var67: Float;
-        var var68: Int;
-        var var31: Null<Float>;
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
             if (!this.cd._hasSetF(515899392, 0.2 * this.cd.baseFps, false)) {
+                var aSource: Entity;
                 aSource = a.source;
+                var fx2: Fx;
                 fx2 = this._level.fx;
+                var var56: Float;
                 var56 = this.cx + this.xr;
+                var var67: Float;
                 var67 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var var68: Int;
                 if (aSource == null) {
                     var68 = this.dir;
                 } else {
@@ -1111,6 +1110,7 @@ class ThrowableMushroom extends en.Mob {
                     super.lockAiS(0.5);
                 }
             } else {
+                var var31: Null<Float>;
                 var31 = 0.1;
                 if (var31 == null) {
                     var31 = 0.35;
@@ -1123,19 +1123,13 @@ class ThrowableMushroom extends en.Mob {
     }
 
     public function isOnSamePf(aTarget: Entity): Bool {
-        var xmin: Int;
-        var xmax: Int;
-        var map2: LevelMap;
-        var cy2: Int;
-        var map3: LevelMap;
-        var var43: Int;
-        var var59: Bool;
         if (aTarget == null) {
             return false;
         }
         if (aTarget.get_pf() == super.get_pf()) {
             return true;
         }
+        var xmin: Int;
         if (aTarget.cy == this.cy) {
             var cx3: Int = this.cx;
             var aTargetCx2: Int = aTarget.cx;
@@ -1149,16 +1143,22 @@ class ThrowableMushroom extends en.Mob {
         }
         var cx2: Int = this.cx;
         var aTargetCx: Int = aTarget.cx;
+        var xmax: Int;
         if (aTargetCx < cx2) {
             xmax = cx2;
         } else {
             xmax = aTargetCx;
         }
         for (x in xmin...xmax) {
+            var map2: LevelMap;
             map2 = this._level.map;
+            var cy2: Int;
             cy2 = this.cy;
+            var var59: Bool;
             if (!(x < 0 || x >= map2.wid || cy2 < 0 || cy2 >= map2.hei || map2.collisions[x + cy2 * map2.wid] & 1 != 0)) {
+                var map3: LevelMap;
                 map3 = this._level.map;
+                var var43: Int;
                 var43 = this.cy + 1;
                 var59 = !(x < 0 || x >= map3.wid || var43 < 0 || var43 >= map3.hei || map3.collisions[x + var43 * map3.wid] & 1 != 0);
             } else {
@@ -1782,119 +1782,6 @@ class ThrowableMushroom extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var20: Bool;
-        var var18: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var129: Bool;
-        var var136: Int;
-        var var147: Int;
-        var var156: Int;
-        var var167: Int;
-        var var168: Int;
-        var var36: Int;
-        var var37: Int;
-        var var38: Int;
-        var var170: LevelMap;
-        var var23: LevelMap;
-        var var44: Bool;
-        var var256: LevelMap;
-        var var258: Int;
-        var var261: Int;
-        var var47: Bool;
-        var var48: SpotFlags;
-        var var266: Int;
-        var var272: LevelMap;
-        var var42: LevelMap;
-        var var50: Bool;
-        var var363: LevelMap;
-        var var365: Int;
-        var var368: Int;
-        var var51: Bool;
-        var var373: SpotFlags;
-        var var377: Int;
-        var var382: Bool;
-        var var385: Int;
-        var var386: Int;
-        var var388: Int;
-        var var390: Int;
-        var var391: Bool;
-        var var392: Int;
-        var var393: Int;
-        var var394: Int;
-        var var395: Int;
-        var var397: Int;
-        var var401: Int;
-        var var55: Int;
-        var var56: Int;
-        var var402: Bool;
-        var var58: Int;
-        var var405: LevelMap;
-        var wid2: Int;
-        var var424: Bool;
-        var wid3: Int;
-        var var438: LevelMap;
-        var var64: Bool;
-        var var492: LevelMap;
-        var var494: Int;
-        var wid4: Int;
-        var var497: Int;
-        var var66: Bool;
-        var var502: SpotFlags;
-        var var506: Int;
-        var var512: Int;
-        var var518: Int;
-        var var521: LevelMap;
-        var wid5: Int;
-        var var543: Bool;
-        var wid6: Int;
-        var var557: LevelMap;
-        var var612: Bool;
-        var var614: LevelMap;
-        var var616: Int;
-        var wid7: Int;
-        var var619: Int;
-        var var622: Bool;
-        var var625: SpotFlags;
-        var var629: Int;
-        var var635: Int;
-        var var639: Int;
-        var var640: Int;
-        var var641: Int;
-        var var642: Int;
-        var isPositionEmptyWithoutOneWay2: ((Int, Int) -> Bool);
-        var var646: Int;
-        var var647: Int;
-        var var649: Int;
-        var var651: Int;
-        var var652: Bool;
-        var var653: Int;
-        var var654: Int;
-        var var655: Int;
-        var var656: Int;
-        var var660: Int;
-        var var664: Int;
-        var var665: Int;
-        var var666: Int;
-        var var667: Bool;
-        var var670: Int;
-        var var674: Int;
-        var var680: Int;
-        var var684: Int;
-        var aTarget4: Entity;
-        var var709: Float;
-        var var711: Float;
-        var var721: Float;
-        var var734: Float;
-        var targetSeeMe: Bool;
-        var aTarget5: Entity;
-        var dir2: Int;
-        var var753: Int;
-        var var766: Bool;
-        var cd2: tool.Cooldown;
-        var cd4: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var var806: Float;
         if (this.launching) {
             return;
         }
@@ -1907,37 +1794,53 @@ class ThrowableMushroom extends en.Mob {
             this.finishedLaunchAt(this.cx, this.cy, false, null);
         }
         var seeTarget: Bool = this.aTarget != null && this.inDetectArea(this.aTarget) && this.aTarget.canBeDetected();
+        var var129: Bool;
         if (seeTarget) {
             var aTarget2: Entity = this.aTarget;
+            var var20: Bool;
             if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
                 var20 = false;
             } else {
+                var var18: LevelMap;
                 if (aTarget2._level == null) {
                     var18 = null;
                 } else {
                     var18 = aTarget2._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var cy2: Int;
                 cy2 = this.cy;
                 var20 = cx2 < 0 || cx2 >= var18.wid || cy2 < 0 || cy2 >= var18.hei || var18.collisions[cx2 + cy2 * var18.wid] & 1 != 0;
             }
             if (var20) {
                 var129 = aTarget2.sightCheckCase(this.cx - 1, this.cy, false, null) || aTarget2.sightCheckCase(this.cx + 1, this.cy, false, null);
             } else {
+                var var136: Int;
                 var136 = Std.int((aTarget2.cx + aTarget2.xr) * 24.0 / 24.0);
+                var var147: Int;
                 var147 = Std.int(((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5) / 24.0);
+                var var156: Int;
                 var156 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var var167: Int;
                 var167 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
                 if (null != null) {
+                    var var168: Int;
                     var168 = var136;
+                    var var36: Int;
                     var36 = var147;
+                    var var37: Int;
                     var37 = var156;
+                    var var38: Int;
                     var38 = var167;
+                    var var170: LevelMap;
                     if (aTarget2._level == null) {
                         var170 = null;
                     } else {
                         var170 = aTarget2._level.map;
                     }
+                    var var23: LevelMap;
+                    var var44: Bool;
                     if (var136 >= 0 && var136 < var170.wid && var147 >= 0 && var147 < var170.hei) {
                         if (var136 < 0 || var136 >= var170.wid || var147 < 0 || var147 >= var170.hei || var170.collisions[var136 + var147 * var170.wid] & 1 != 0 && var170.collisions[var136 + var147 * var170.wid] & 4 == 0) {
                             if (aTarget2._level == null) {
@@ -1981,19 +1884,25 @@ class ThrowableMushroom extends en.Mob {
                             var44 = false;
                         }
                     }
+                    var var47: Bool;
                     if (!var44) {
+                        var var256: LevelMap;
                         if (aTarget2._level == null) {
                             var256 = null;
                         } else {
                             var256 = aTarget2._level.map;
                         }
+                        var var258: Int;
                         var258 = cast(null, Int);
+                        var var261: Int;
                         var261 = var136 + var147 * var256.wid;
                         if (var261 >= var256.fastSpots.length) {
                             var47 = false;
                         } else {
+                            var var48: SpotFlags;
                             var48 = var256.fastSpots[var261];
                             if (var48 != null) {
+                                var var266: Int;
                                 if (var258 > 31) {
                                     var266 = var48.high;
                                 } else {
@@ -2007,12 +1916,16 @@ class ThrowableMushroom extends en.Mob {
                     } else {
                         var47 = true;
                     }
+                    var var382: Bool;
                     if (var47) {
+                        var var272: LevelMap;
                         if (aTarget2._level == null) {
                             var272 = null;
                         } else {
                             var272 = aTarget2._level.map;
                         }
+                        var var42: LevelMap;
+                        var var50: Bool;
                         if (var156 >= 0 && var156 < var272.wid && var167 >= 0 && var167 < var272.hei) {
                             if (var156 < 0 || var156 >= var272.wid || var167 < 0 || var167 >= var272.hei || var272.collisions[var156 + var167 * var272.wid] & 1 != 0 && var272.collisions[var156 + var167 * var272.wid] & 4 == 0) {
                                 if (aTarget2._level == null) {
@@ -2056,19 +1969,25 @@ class ThrowableMushroom extends en.Mob {
                                 var50 = false;
                             }
                         }
+                        var var51: Bool;
                         if (!var50) {
+                            var var363: LevelMap;
                             if (aTarget2._level == null) {
                                 var363 = null;
                             } else {
                                 var363 = aTarget2._level.map;
                             }
+                            var var365: Int;
                             var365 = cast(null, Int);
+                            var var368: Int;
                             var368 = var156 + var167 * var363.wid;
                             if (var368 >= var363.fastSpots.length) {
                                 var51 = false;
                             } else {
+                                var var373: SpotFlags;
                                 var373 = var363.fastSpots[var368];
                                 if (var373 != null) {
+                                    var var377: Int;
                                     if (var365 > 31) {
                                         var377 = var373.high;
                                     } else {
@@ -2089,10 +2008,15 @@ class ThrowableMushroom extends en.Mob {
                     if (var382) {
                         var129 = false;
                     } else {
+                        var var385: Int;
                         var385 = var167 - var147;
+                        var var386: Int;
                         var386 = var156 - var136;
+                        var var388: Int;
                         var388 = (var385 < 0 ? -var385 : var385);
+                        var var390: Int;
                         var390 = (var386 < 0 ? -var386 : var386);
+                        var var391: Bool;
                         var391 = var388 > var390;
                         if (var388 > var390) {
                             var168 = var147;
@@ -2101,36 +2025,52 @@ class ThrowableMushroom extends en.Mob {
                             var38 = var156;
                         }
                         if (var37 < var168) {
+                            var var392: Int;
                             var392 = var168;
                             var168 = var37;
                             var37 = var392;
+                            var var393: Int;
                             var393 = var36;
                             var36 = var38;
                             var38 = var393;
                         }
+                        var var394: Int;
                         var394 = var37 - var168;
+                        var var395: Int;
                         var395 = var38 - var36;
+                        var var397: Int;
                         var397 = Math.floor((var38 - var36 < 0 ? -var395 : var395));
+                        var var401: Int;
                         var401 = Math.floor(var394 / 2.0);
+                        var var55: Int;
                         var55 = var36;
+                        var var56: Int;
                         var56 = (var36 < var38 ? 1 : -1);
+                        var var402: Bool;
                         var402 = true;
                         if (var391) {
+                            var var58: Int;
                             var58 = var37 + 1;
                             for (var403 in var168...var58) {
+                                var var405: LevelMap;
                                 if (aTarget2._level == null) {
                                     var405 = null;
                                 } else {
                                     var405 = aTarget2._level.map;
                                 }
+                                var var438: LevelMap;
+                                var var64: Bool;
                                 if (var55 >= 0 && var55 < var405.wid && var403 >= 0 && var403 < var405.hei) {
+                                    var var424: Bool;
                                     if (var55 >= 0 && var55 < var405.wid && var403 >= 0 && var403 < var405.hei) {
+                                        var wid2: Int;
                                         wid2 = var405.wid;
                                         var424 = var405.collisions[var55 + var403 * var405.wid] & 1 != 0;
                                     } else {
                                         var424 = true;
                                     }
                                     if (var424) {
+                                        var wid3: Int;
                                         wid3 = var405.wid;
                                         if (var405.collisions[var55 + var403 * var405.wid] & 4 == 0) {
                                             if (aTarget2._level == null) {
@@ -2177,20 +2117,27 @@ class ThrowableMushroom extends en.Mob {
                                         var64 = false;
                                     }
                                 }
+                                var var66: Bool;
                                 if (!var64) {
+                                    var var492: LevelMap;
                                     if (aTarget2._level == null) {
                                         var492 = null;
                                     } else {
                                         var492 = aTarget2._level.map;
                                     }
+                                    var var494: Int;
                                     var494 = cast(null, Int);
+                                    var wid4: Int;
                                     wid4 = var492.wid;
+                                    var var497: Int;
                                     var497 = var55 + var403 * var492.wid;
                                     if (var497 >= var492.fastSpots.length) {
                                         var66 = false;
                                     } else {
+                                        var var502: SpotFlags;
                                         var502 = var492.fastSpots[var497];
                                         if (var502 != null) {
+                                            var var506: Int;
                                             if (var494 > 31) {
                                                 var506 = var502.high;
                                             } else {
@@ -2208,6 +2155,7 @@ class ThrowableMushroom extends en.Mob {
                                     var402 = false;
                                     break;
                                 }
+                                var var512: Int;
                                 var512 = var401 - var397;
                                 var401 = var512;
                                 if (var512 < 0) {
@@ -2216,21 +2164,28 @@ class ThrowableMushroom extends en.Mob {
                                 }
                             }
                         } else {
+                            var var518: Int;
                             var518 = var37 + 1;
                             for (var519 in var168...var518) {
+                                var var521: LevelMap;
                                 if (aTarget2._level == null) {
                                     var521 = null;
                                 } else {
                                     var521 = aTarget2._level.map;
                                 }
+                                var var557: LevelMap;
+                                var var612: Bool;
                                 if (var519 >= 0 && var519 < var521.wid && var55 >= 0 && var55 < var521.hei) {
+                                    var var543: Bool;
                                     if (var519 >= 0 && var519 < var521.wid && var55 >= 0 && var55 < var521.hei) {
+                                        var wid5: Int;
                                         wid5 = var521.wid;
                                         var543 = var521.collisions[var519 + var55 * var521.wid] & 1 != 0;
                                     } else {
                                         var543 = true;
                                     }
                                     if (var543) {
+                                        var wid6: Int;
                                         wid6 = var521.wid;
                                         if (var521.collisions[var519 + var55 * var521.wid] & 4 == 0) {
                                             if (aTarget2._level == null) {
@@ -2277,20 +2232,27 @@ class ThrowableMushroom extends en.Mob {
                                         var612 = false;
                                     }
                                 }
+                                var var622: Bool;
                                 if (!var612) {
+                                    var var614: LevelMap;
                                     if (aTarget2._level == null) {
                                         var614 = null;
                                     } else {
                                         var614 = aTarget2._level.map;
                                     }
+                                    var var616: Int;
                                     var616 = cast(null, Int);
+                                    var wid7: Int;
                                     wid7 = var614.wid;
+                                    var var619: Int;
                                     var619 = var519 + var55 * var614.wid;
                                     if (var619 >= var614.fastSpots.length) {
                                         var622 = false;
                                     } else {
+                                        var var625: SpotFlags;
                                         var625 = var614.fastSpots[var619];
                                         if (var625 != null) {
+                                            var var629: Int;
                                             if (var616 > 31) {
                                                 var629 = var625.high;
                                             } else {
@@ -2308,6 +2270,7 @@ class ThrowableMushroom extends en.Mob {
                                     var402 = false;
                                     break;
                                 }
+                                var var635: Int;
                                 var635 = var401 - var397;
                                 var401 = var635;
                                 if (var635 < 0) {
@@ -2319,16 +2282,26 @@ class ThrowableMushroom extends en.Mob {
                         var129 = var402;
                     }
                 } else {
+                    var var639: Int;
                     var639 = var136;
+                    var var640: Int;
                     var640 = var147;
+                    var var641: Int;
                     var641 = var156;
+                    var var642: Int;
                     var642 = var167;
+                    var isPositionEmptyWithoutOneWay2: ((Int, Int) -> Bool);
                     isPositionEmptyWithoutOneWay2 = aTarget2.isPositionEmptyWithoutOneWay;
                     if (isPositionEmptyWithoutOneWay2(var136, var147) && isPositionEmptyWithoutOneWay2(var156, var167)) {
+                        var var646: Int;
                         var646 = var167 - var147;
+                        var var647: Int;
                         var647 = var156 - var136;
+                        var var649: Int;
                         var649 = (var646 < 0 ? -var646 : var646);
+                        var var651: Int;
                         var651 = (var647 < 0 ? -var647 : var647);
+                        var var652: Bool;
                         var652 = var649 > var651;
                         if (var649 > var651) {
                             var639 = var147;
@@ -2337,27 +2310,38 @@ class ThrowableMushroom extends en.Mob {
                             var642 = var156;
                         }
                         if (var641 < var639) {
+                            var var653: Int;
                             var653 = var639;
                             var639 = var641;
                             var641 = var653;
+                            var var654: Int;
                             var654 = var640;
                             var640 = var642;
                             var642 = var654;
                         }
+                        var var655: Int;
                         var655 = var641 - var639;
+                        var var656: Int;
                         var656 = var642 - var640;
+                        var var660: Int;
                         var660 = Math.floor((var642 - var640 < 0 ? -var656 : var656));
+                        var var664: Int;
                         var664 = Math.floor(var655 / 2.0);
+                        var var665: Int;
                         var665 = var640;
+                        var var666: Int;
                         var666 = (var640 < var642 ? 1 : -1);
+                        var var667: Bool;
                         var667 = true;
                         if (var652) {
+                            var var670: Int;
                             var670 = var641 + 1;
                             for (var671 in var639...var670) {
                                 if (!isPositionEmptyWithoutOneWay2(var665, var671)) {
                                     var667 = false;
                                     break;
                                 }
+                                var var674: Int;
                                 var674 = var664 - var660;
                                 var664 = var674;
                                 if (var674 < 0) {
@@ -2366,12 +2350,14 @@ class ThrowableMushroom extends en.Mob {
                                 }
                             }
                         } else {
+                            var var680: Int;
                             var680 = var641 + 1;
                             for (var681 in var639...var680) {
                                 if (!isPositionEmptyWithoutOneWay2(var681, var665)) {
                                     var667 = false;
                                     break;
                                 }
+                                var var684: Int;
                                 var684 = var664 - var660;
                                 var664 = var684;
                                 if (var684 < 0) {
@@ -2389,18 +2375,24 @@ class ThrowableMushroom extends en.Mob {
         } else {
             var129 = false;
         }
+        var targetSeeMe: Bool;
         if (var129) {
             var aTarget3: Entity = this.aTarget;
             if (((this.cx + this.xr) * 24.0 < (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1) != this.aTarget.dir) {
                 if (!this.cd.fastCheck.exists(134217728)) {
+                    var aTarget4: Entity;
                     aTarget4 = this.aTarget;
+                    var var709: Float;
                     if (aTarget4 == null) {
                         var709 = 99999.0;
                     } else {
+                        var var711: Float;
                         if (aTarget4 == null) {
                             var711 = 99999.0;
                         } else {
+                            var var721: Float;
                             var721 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                            var var734: Float;
                             var734 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
                             var711 = var721 * var721 + var734 * var734;
                         }
@@ -2420,9 +2412,13 @@ class ThrowableMushroom extends en.Mob {
             targetSeeMe = false;
         }
         if (this.cd.fastCheck.exists(134217728)) {
+            var var766: Bool;
             if (seeTarget) {
+                var aTarget5: Entity;
                 aTarget5 = this.aTarget;
+                var dir2: Int;
                 dir2 = this.dir;
+                var var753: Int;
                 if (aTarget5 == null) {
                     var753 = this.dir;
                 } else {
@@ -2433,6 +2429,7 @@ class ThrowableMushroom extends en.Mob {
                 var766 = false;
             }
             if (var766) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._setF(134217728, cast(this.chargingSkillInf.props.duration, Float) * this.cd.baseFps, false);
             }
@@ -2442,11 +2439,14 @@ class ThrowableMushroom extends en.Mob {
             } else {
                 if (seeTarget && targetSeeMe) {
                     if (this.cd.fastCheck.exists(2065694720)) {
+                        var cd4: tool.Cooldown;
                         cd4 = this.cd;
                         cd4._unsetK(2065694720);
                     }
                 } else {
+                    var cd3: tool.Cooldown;
                     cd3 = this.cd;
+                    var var806: Float;
                     var806 = cast(this.hidingSkillInf.props.duration, Float) * this.cd.baseFps;
                     if (!cd3.fastCheck.exists(2065694720)) {
                         cd3._setF(2065694720, var806, false);
@@ -2460,8 +2460,8 @@ class ThrowableMushroom extends en.Mob {
     }
 
     public override function getMoveSpeedMul(): Float {
-        var var2: Null<Float>;
         var moveSpeedMul: Float = super.getMoveSpeedMul();
+        var var2: Null<Float>;
         if (!this.cd.fastCheck.exists(203423744) && (this.spr.groupName == null || this.spr.groupName.length < 7 || this.spr.groupName.substr(0, 6) != "shield")) {
             if (this.cd.fastCheck.exists(134217728)) {
                 var2 = this.chargingSkillInf.props.speed;
@@ -2603,7 +2603,6 @@ class ThrowableMushroom extends en.Mob {
     }
 
     public function finishedLaunchAt(cx: Int, cy: Int, succesful: Bool, target: Entity): Void {
-        var var44: Int;
         if (this.life <= 0 || this.destroyed || !this.launching && !this.inHand) {
             return;
         }
@@ -2624,6 +2623,7 @@ class ThrowableMushroom extends en.Mob {
         }
         super.removeAllAffects(5);
         if (target != null) {
+            var var44: Int;
             if (target == null) {
                 var44 = this.dir;
             } else {
@@ -2643,22 +2643,13 @@ class ThrowableMushroom extends en.Mob {
     }
 
     public function landExplosion(): Void {
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var var59: Float;
-        var var61: Float;
-        var var69: Float;
-        var var82: Float;
-        var var92: Float;
-        var var94: Float;
-        var var103: Float;
-        var var118: Float;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("landExplosion");
         var r: Float = inf.radius;
         this._level.fx.minorDeflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r * 24.0, 16711680, null);
         this._level.viewport.shakeS(0.15, 0.25, 0.25);
         this.landExplosionSkill.playChargeSfx(null, null, false, 0.0, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
+        var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
         } else {
@@ -2666,14 +2657,19 @@ class ThrowableMushroom extends en.Mob {
             e = var55.opponentsIterator.reset(var55);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
+            var var59: Float;
             if (e1 == null) {
                 var59 = 99999.0;
             } else {
+                var var61: Float;
                 if (e1 == null) {
                     var61 = 99999.0;
                 } else {
+                    var var69: Float;
                     var69 = this.cx + this.xr - (e1.cx + e1.xr);
+                    var var82: Float;
                     var82 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
                     var61 = var69 * var69 + var82 * var82;
                 }
@@ -2684,13 +2680,17 @@ class ThrowableMushroom extends en.Mob {
             }
         }
         for (entity in this._level.listCurrentQuadElements) {
+            var var92: Float;
             if (entity == null) {
                 var92 = 99999.0;
             } else {
+                var var94: Float;
                 if (entity == null) {
                     var94 = 99999.0;
                 } else {
+                    var var103: Float;
                     var103 = this.cx + this.xr - (entity.cx + entity.xr);
+                    var var118: Float;
                     var118 = this.cy + this.yr - 0.020833333333333332 * this.hei - (entity.cy + entity.yr - 0.020833333333333332 * entity.hei);
                     var94 = var103 * var103 + var118 * var118;
                 }
@@ -2706,31 +2706,6 @@ class ThrowableMushroom extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var dir2: Int;
-        var var45: Float;
-        var var49: Float;
-        var var51: Int;
-        var pf: Platform;
-        var var58: Float;
-        var var19: Bool;
-        var pf2: Platform;
-        var lMap2: LevelMap;
-        var var66: Int;
-        var walkY2: Int;
-        var lMap3: LevelMap;
-        var var84: Int;
-        var var87: Int;
-        var var102: Bool;
-        var lMap4: LevelMap;
-        var var110: Int;
-        var walkY3: Int;
-        var lMap5: LevelMap;
-        var var136: Int;
-        var var139: Int;
-        var map2: LevelMap;
-        var var163: Int;
-        var cy2: Int;
-        var var29: Bool;
         if (this.cd.fastCheck.exists(134217728)) {
             var var32: Int = (this.chargingDir >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != var32) {
@@ -2740,18 +2715,25 @@ class ThrowableMushroom extends en.Mob {
             if (!this.cd.fastCheck.exists(782237696)) {
                 this.dx += this.chargingDir * cast(this.chargingSkillInf.props.speed, Float);
             }
+            var var19: Bool;
             if (super.get_pf() != null) {
+                var dir2: Int;
                 dir2 = this.dir;
+                var var45: Float;
                 if (super.get_pf() == null) {
                     var45 = 0.0;
                 } else {
+                    var var49: Float;
                     var49 = this.cx + this.xr;
+                    var var51: Int;
                     if (dir2 == -1) {
                         var51 = super.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = super.get_pf();
                         var51 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var58: Float;
                     var58 = var49 - var51;
                     var45 = (var58 < 0.0 ? -var58 : var58);
                 }
@@ -2759,27 +2741,41 @@ class ThrowableMushroom extends en.Mob {
             } else {
                 var19 = false;
             }
+            var var102: Bool;
             if (var19) {
+                var pf2: Platform;
                 pf2 = super.get_pf();
                 if (this.dir == -1) {
+                    var lMap2: LevelMap;
                     lMap2 = pf2.lMap;
+                    var var66: Int;
                     var66 = pf2.left - 1;
+                    var walkY2: Int;
                     walkY2 = pf2.walkY;
                     if (!(var66 < 0 || var66 >= lMap2.wid || walkY2 < 0 || walkY2 >= lMap2.hei || lMap2.collisions[var66 + walkY2 * lMap2.wid] & 1 != 0)) {
+                        var lMap3: LevelMap;
                         lMap3 = pf2.lMap;
+                        var var84: Int;
                         var84 = pf2.left - 1;
+                        var var87: Int;
                         var87 = pf2.walkY + 1;
                         var102 = !(var84 < 0 || var84 >= lMap3.wid || var87 < 0 || var87 >= lMap3.hei || lMap3.collisions[var84 + var87 * lMap3.wid] & 1 != 0);
                     } else {
                         var102 = false;
                     }
                 } else {
+                    var lMap4: LevelMap;
                     lMap4 = pf2.lMap;
+                    var var110: Int;
                     var110 = pf2.left + pf2.wid - 1 + 1;
+                    var walkY3: Int;
                     walkY3 = pf2.walkY;
                     if (!(var110 < 0 || var110 >= lMap4.wid || walkY3 < 0 || walkY3 >= lMap4.hei || lMap4.collisions[var110 + walkY3 * lMap4.wid] & 1 != 0)) {
+                        var lMap5: LevelMap;
                         lMap5 = pf2.lMap;
+                        var var136: Int;
                         var136 = pf2.left + pf2.wid - 1 + 1;
+                        var var139: Int;
                         var139 = pf2.walkY + 1;
                         var102 = !(var136 < 0 || var136 >= lMap5.wid || var139 < 0 || var139 >= lMap5.hei || lMap5.collisions[var136 + var139 * lMap5.wid] & 1 != 0);
                     } else {
@@ -2789,9 +2785,13 @@ class ThrowableMushroom extends en.Mob {
             } else {
                 var102 = false;
             }
+            var var29: Bool;
             if (!var102) {
+                var map2: LevelMap;
                 map2 = this._level.map;
+                var var163: Int;
                 var163 = this.cx + this.dir * (this.fromBoss ? 2 : 1);
+                var cy2: Int;
                 cy2 = this.cy;
                 var29 = var163 < 0 || var163 >= map2.wid || cy2 < 0 || cy2 >= map2.hei || map2.collisions[var163 + cy2 * map2.wid] & 1 != 0;
             } else {
@@ -2805,11 +2805,11 @@ class ThrowableMushroom extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var6: String;
         if (this.launching) {
             return;
         }
         var anim: AnimManager = this.spr.get_anim();
+        var var6: String;
         if (!anim.destroyed && anim.stack.length > 0) {
             var6 = anim.stack[0].group;
         } else {

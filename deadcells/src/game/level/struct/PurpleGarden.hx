@@ -92,12 +92,12 @@ class PurpleGarden extends level.LevelStruct {
     }
 
     public function addSecondCombatPlateauAfter(startNode: RoomNode, number: Int): RoomNode {
-        var addAfter2: RoomNode;
-        var combatNode: RoomNode;
         var node: RoomNode = startNode;
         var placedFountain: Bool = false;
         for (i in 0...number) {
+            var addAfter2: RoomNode;
             addAfter2 = super.createNode("Combat", null, 115, null).addFlag(RoomFlag.Outside).addAfter(node, null);
+            var combatNode: RoomNode;
             combatNode = addAfter2.setConstraint(LinkConstraint.RightOnly);
             node = combatNode;
             if (!placedFountain && i >= number / 2.0 - 1.0) {
@@ -113,9 +113,9 @@ class PurpleGarden extends level.LevelStruct {
     }
 
     public function buildTowerAfter(startNode: RoomNode, stages: Int): RoomNode {
-        var addAfter2: RoomNode;
         var towerNode: RoomNode = super.createNode("Teleport", null, 116, "towerBase").addAfter(startNode, null).setConstraint(LinkConstraint.RightOnly);
         for (i in 0...stages) {
+            var addAfter2: RoomNode;
             addAfter2 = super.createNode("Combat", null, 116, null).addAfter(towerNode, null);
             towerNode = addAfter2;
             if (i % 2 == 0) {
@@ -185,9 +185,9 @@ class PurpleGarden extends level.LevelStruct {
     }
 
     public function addCursedChest(towerNodes: Array<RoomNode>): Void {
-        var towerNode: RoomNode;
         for (node in super.createCursedChestNodes(0.1)) {
             node.group = 1;
+            var towerNode: RoomNode;
             towerNode = this.rng.arraySplice((cast towerNodes : Array<Dynamic>));
             if (towerNode != null) {
                 node.branchTo(towerNode, null);
@@ -236,9 +236,6 @@ class PurpleGarden extends level.LevelStruct {
     }
 
     public function getAvailableUndergroundNode(prioritizeFarthest: Bool = false, getBest: Bool = false): RoomNode {
-        var item2: RoomNode;
-        var var73: tool.DecisionHelper.DecisionElement;
-        var var36: ((Float, Float, ?Null<Bool>) -> Float);
         var var5: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var17 in super.listBetween("towerTop", "exit", null)) {
             if (var17.rType == "Combat") {
@@ -262,7 +259,9 @@ class PurpleGarden extends level.LevelStruct {
         var dhElementsCount: Int = dh.elementsCount;
         for (var60 in 0...dhElementsCount) {
             if (!dh.all[var60].out) {
+                var item2: RoomNode;
                 item2 = dh.all[var60].item;
+                var var73: tool.DecisionHelper.DecisionElement;
                 var73 = dh.all[var60];
                 var73.score += distanceScoreMul * item2.spawnDistance - 2 * item2.children.length;
             }
@@ -271,6 +270,7 @@ class PurpleGarden extends level.LevelStruct {
             return dh.getBest();
         }
         var rngRange: ((Float, Float, Null<Bool>) -> Float) = this.rng.range;
+        var var36: ((Float, Float, ?Null<Bool>) -> Float);
         if (rngRange == null) {
             var36 = null;
         } else {

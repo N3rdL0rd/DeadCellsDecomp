@@ -230,17 +230,17 @@ class Pitcher extends en.Mob {
     }
 
     public function getSpikedSatyrNearby(pt: tool.CPoint): en.mob.SpikedSatyr {
-        var var28: Float;
-        var var34: Float;
-        var var38: Float;
-        var var41: Float;
-        var var18: Bool;
         var satyrs: Array<en.mob.SpikedSatyr> = ([] : Array<en.mob.SpikedSatyr>);
         for (var12 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 8361) : Array<en.mob.SpikedSatyr>)) {
+            var var18: Bool;
             if (var12.life > 0) {
+                var var28: Float;
                 var28 = var12.cx + var12.xr;
+                var var34: Float;
                 var34 = var12.cy + var12.yr - 0.020833333333333332 * var12.hei;
+                var var38: Float;
                 var38 = pt.cx + 0.5;
+                var var41: Float;
                 var41 = pt.cy + 0.5;
                 var18 = Math.sqrt((var28 - var38) * (var28 - var38) + (var34 - var41) * (var34 - var41)) <= 2.0;
             } else {
@@ -257,39 +257,6 @@ class Pitcher extends en.Mob {
     }
 
     public function chooseThrowingSpot(): tool.CPoint {
-        var propsHeight: Int;
-        var item2: tool.CPoint;
-        var var73: Int;
-        var var34: LevelMap;
-        var cx2: Int;
-        var cy3: Int;
-        var var36: Bool;
-        var item3: tool.CPoint;
-        var var143: LevelMap;
-        var var150: Int;
-        var var153: Bool;
-        var var41: SpotFlags;
-        var var159: Int;
-        var var164: Bool;
-        var item4: tool.CPoint;
-        var var192: Float;
-        var var198: Float;
-        var var202: Float;
-        var var205: Float;
-        var var215: Bool;
-        var item5: tool.CPoint;
-        var var247: Bool;
-        var var265: tool.DecisionHelper.DecisionElement;
-        var var289: tool.DecisionHelper.DecisionElement;
-        var var314: tool.DecisionHelper.DecisionElement;
-        var var339: tool.DecisionHelper.DecisionElement;
-        var var371: tool.DecisionHelper.DecisionElement;
-        var item6: tool.CPoint;
-        var var398: Float;
-        var var406: Float;
-        var var410: Float;
-        var var414: Float;
-        var var417: tool.DecisionHelper.DecisionElement;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("throw");
         var hasSpikes: ((tool.CPoint) -> Bool) = function(pt: tool.CPoint): Bool {
         var var4: LevelMap;
@@ -351,6 +318,8 @@ class Pitcher extends en.Mob {
         }
         return plants.length > 0;
     };
+        var propsHeight: Int;
+        var var34: LevelMap;
         var countEnnemiesNearby: ((tool.CPoint) -> Int) = (this_) -> {
         var o: tool.Team.TeamIterator;
         var var43: Float;
@@ -403,8 +372,11 @@ class Pitcher extends en.Mob {
         }
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast tiles : Array<Dynamic>));
         for (var61 in 0...(dh.elementsCount)) {
+            var var36: Bool;
             if (!dh.all[var61].out) {
+                var item2: tool.CPoint;
                 item2 = dh.all[var61].item;
+                var var73: Int;
                 var73 = item2.cx - this.cx;
                 if (!(cast(inf.props.distance, Float) >= (var73 < 0 ? -var73 : var73))) {
                     if (this._level == null) {
@@ -412,7 +384,9 @@ class Pitcher extends en.Mob {
                     } else {
                         var34 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = item2.cx;
+                    var cy3: Int;
                     cy3 = item2.cy;
                     var36 = cx2 < 0 || cx2 >= var34.wid || cy3 < 0 || cy3 >= var34.hei || var34.collisions[cx2 + cy3 * var34.wid] & 1 != 0;
                 } else {
@@ -449,20 +423,27 @@ class Pitcher extends en.Mob {
             }
         }
         for (var125 in 0...(dh.elementsCount)) {
+            var var164: Bool;
             if (!dh.all[var125].out) {
+                var item3: tool.CPoint;
                 item3 = dh.all[var125].item;
                 if (!hasSpikes(item3) && !hasPlant(item3) && !hasSpikerZone(item3) && this.getSpikedSatyrNearby(item3) == null) {
+                    var var143: LevelMap;
                     if (this._level == null) {
                         var143 = null;
                     } else {
                         var143 = this._level.map;
                     }
+                    var var150: Int;
                     var150 = item3.cx + item3.cy * var143.wid;
+                    var var153: Bool;
                     if (var150 >= var143.fastSpots.length) {
                         var153 = false;
                     } else {
+                        var var41: SpotFlags;
                         var41 = var143.fastSpots[var150];
                         if (var41 != null) {
+                            var var159: Int;
                             if (31 < 11) {
                                 var159 = var41.high;
                             } else {
@@ -485,11 +466,17 @@ class Pitcher extends en.Mob {
             }
         }
         for (var175 in 0...(dh.elementsCount)) {
+            var var215: Bool;
             if (!dh.all[var175].out) {
+                var item4: tool.CPoint;
                 item4 = dh.all[var175].item;
+                var var192: Float;
                 var192 = this.cx + this.xr;
+                var var198: Float;
                 var198 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                var var202: Float;
                 var202 = item4.cx + 0.5;
+                var var205: Float;
                 var205 = item4.cy + 0.5;
                 var215 = Math.sqrt((var192 - var202) * (var192 - var202) + (var198 - var205) * (var198 - var205)) < cast(inf.props.triggerDistance, Float);
             } else {
@@ -500,7 +487,9 @@ class Pitcher extends en.Mob {
             }
         }
         for (var224 in 0...(dh.elementsCount)) {
+            var var247: Bool;
             if (!dh.all[var224].out) {
+                var item5: tool.CPoint;
                 item5 = dh.all[var224].item;
                 var247 = !(this.cx < item5.cx && this.dir == 1 || item5.cx < this.cx && this.dir == -1);
             } else {
@@ -512,24 +501,28 @@ class Pitcher extends en.Mob {
         }
         for (var256 in 0...(dh.elementsCount)) {
             if (!dh.all[var256].out) {
+                var var265: tool.DecisionHelper.DecisionElement;
                 var265 = dh.all[var256];
                 var265.score += (hasPlant(dh.all[var256].item) ? 5.0 : 0.0);
             }
         }
         for (var280 in 0...(dh.elementsCount)) {
             if (!dh.all[var280].out) {
+                var var289: tool.DecisionHelper.DecisionElement;
                 var289 = dh.all[var280];
                 var289.score += (hasSpikerZone(dh.all[var280].item) ? 4.0 : 0.0);
             }
         }
         for (var305 in 0...(dh.elementsCount)) {
             if (!dh.all[var305].out) {
+                var var314: tool.DecisionHelper.DecisionElement;
                 var314 = dh.all[var305];
                 var314.score += (this.getSpikedSatyrNearby(dh.all[var305].item) != null ? 3.0 : 0.0);
             }
         }
         for (var330 in 0...(dh.elementsCount)) {
             if (!dh.all[var330].out) {
+                var var339: tool.DecisionHelper.DecisionElement;
                 var339 = dh.all[var330];
                 var339.score += (hasSpikes(dh.all[var330].item) ? 2.0 : 0.0);
             }
@@ -537,17 +530,24 @@ class Pitcher extends en.Mob {
         for (var355 in 0...(dh.elementsCount)) {
             if (!dh.all[var355].out) {
                 dh.all[var355].item;
+                var var371: tool.DecisionHelper.DecisionElement;
                 var371 = dh.all[var355];
                 var371.score += Math.random() * 3.0;
             }
         }
         for (var381 in 0...(dh.elementsCount)) {
             if (!dh.all[var381].out) {
+                var item6: tool.CPoint;
                 item6 = dh.all[var381].item;
+                var var398: Float;
                 var398 = this.cx + this.xr;
+                var var406: Float;
                 var406 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                var var410: Float;
                 var410 = item6.cx + 0.5;
+                var var414: Float;
                 var414 = item6.cy + 0.5;
+                var var417: tool.DecisionHelper.DecisionElement;
                 var417 = dh.all[var381];
                 var417.score += Math.sqrt((var398 - var410) * (var398 - var410) + (var406 - var414) * (var406 - var414)) * 0.1;
             }
@@ -1280,16 +1280,6 @@ class Pitcher extends en.Mob {
 
     public override function inDetectArea(e: Entity): Bool {
         var oldSkill: OldSkill;
-        var var9: Room;
-        var var11: LevelMap;
-        var var23: Room;
-        var var25: LevelMap;
-        var var14: Room;
-        var var31: LevelMap;
-        var var36: Room;
-        var var38: LevelMap;
-        var var43: Room;
-        var var45: LevelMap;
         if (!super.inDetectArea(e)) {
             oldSkill = super.getOldSkill("grabHardy");
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -1298,10 +1288,12 @@ class Pitcher extends en.Mob {
         } else {
             return true;
         }
+        var var9: Room;
         if (Std.downcast(oldSkill, tool.skill.OldMobSkill).getTouchingAreaFor(e) != null) {
             if (e._level == null) {
                 var9 = null;
             } else {
+                var var11: LevelMap;
                 if (e._level == null) {
                     var11 = null;
                 } else {
@@ -1312,10 +1304,12 @@ class Pitcher extends en.Mob {
         } else {
             return false;
         }
+        var var23: Room;
         if (var9 != null) {
             if (e._level == null) {
                 var23 = null;
             } else {
+                var var25: LevelMap;
                 if (e._level == null) {
                     var25 = null;
                 } else {
@@ -1326,9 +1320,11 @@ class Pitcher extends en.Mob {
         } else {
             return false;
         }
+        var var14: Room;
         if (this._level == null) {
             var14 = null;
         } else {
+            var var31: LevelMap;
             if (this._level == null) {
                 var31 = null;
             } else {
@@ -1336,10 +1332,12 @@ class Pitcher extends en.Mob {
             }
             var14 = var31.getRoomAt(this.cx, this.cy);
         }
+        var var36: Room;
         if (var23 != var14) {
             if (e._level == null) {
                 var36 = null;
             } else {
+                var var38: LevelMap;
                 if (e._level == null) {
                     var38 = null;
                 } else {
@@ -1350,9 +1348,11 @@ class Pitcher extends en.Mob {
         } else {
             return true;
         }
+        var var43: Room;
         if (this._level == null) {
             var43 = null;
         } else {
+            var var45: LevelMap;
             if (this._level == null) {
                 var45 = null;
             } else {
@@ -1373,8 +1373,8 @@ class Pitcher extends en.Mob {
     }
 
     public override function getMoveSpeedMul(): Float {
-        var var2: Null<Float>;
         var moveSpeedMul: Float = super.getMoveSpeedMul();
+        var var2: Null<Float>;
         if ((this.life > 0 && this.aTarget != null && this.aTarget.life > 0 && this.aTarget.get_pf() == super.get_pf() && this.oldSkills != null && super.getOldSkill("throw") != null && !(0.0 < super.getOldSkill("throw").coolDownF) || this.grabHardyAtk != null && this.grabHardyAtk.chargeF > 0.0) && this.oldSkills != null) {
             var2 = super.getOldSkillInfos("throw").props.speed;
         } else {
@@ -1384,56 +1384,44 @@ class Pitcher extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var8: LevelMap;
-        var var39: LevelMap;
-        var cx2: Int;
-        var var43: Int;
-        var yr2: Float;
-        var var11: LevelMap;
-        var groundYr: Float;
-        var var21: Bool;
-        var var66: LevelMap;
-        var var68: Int;
-        var var69: Int;
-        var var28: Bool;
-        var aTarget2: Entity;
-        var var89: LevelMap;
-        var var92: LevelMap;
-        var cx3: Int;
-        var var97: Int;
-        var yr3: Float;
-        var var117: LevelMap;
-        var groundYr2: Float;
-        var var129: LevelMap;
-        var var131: Int;
-        var var132: Int;
         if (this.nemesisTarget != null) {
             super.setAttackTarget(this.nemesisTarget);
             this.move.goto(this.nemesisTarget.cx, this.cy);
             return;
         }
         if (this.aTarget != null && this.aTarget.canBeDetected()) {
+            var var21: Bool;
             if (this._level != null) {
+                var var8: LevelMap;
                 if (this._level == null) {
                     var8 = null;
                 } else {
                     var8 = this._level.map;
                 }
                 if (var8 != null) {
+                    var var39: LevelMap;
                     if (this._level == null) {
                         var39 = null;
                     } else {
                         var39 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var43: Int;
                     var43 = this.cy + 1;
+                    var var66: LevelMap;
+                    var var68: Int;
+                    var var69: Int;
                     if (cx2 < 0 || cx2 >= var39.wid || var43 < 0 || var43 >= var39.hei || var39.collisions[cx2 + var43 * var39.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var11: LevelMap;
                         if (this._level == null) {
                             var11 = null;
                         } else {
                             var11 = this._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var11.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
                             var21 = true;
@@ -1471,31 +1459,43 @@ class Pitcher extends en.Mob {
             } else {
                 var21 = false;
             }
+            var var28: Bool;
             if (!var21 && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
                 var28 = false;
             } else {
+                var aTarget2: Entity;
                 aTarget2 = this.aTarget;
                 if (aTarget2._level != null) {
+                    var var89: LevelMap;
                     if (aTarget2._level == null) {
                         var89 = null;
                     } else {
                         var89 = aTarget2._level.map;
                     }
                     if (var89 != null) {
+                        var var92: LevelMap;
                         if (aTarget2._level == null) {
                             var92 = null;
                         } else {
                             var92 = aTarget2._level.map;
                         }
+                        var cx3: Int;
                         cx3 = aTarget2.cx;
+                        var var97: Int;
                         var97 = aTarget2.cy + 1;
+                        var var129: LevelMap;
+                        var var131: Int;
+                        var var132: Int;
                         if (cx3 < 0 || cx3 >= var92.wid || var97 < 0 || var97 >= var92.hei || var92.collisions[cx3 + var97 * var92.wid] & 1 != 0) {
+                            var yr3: Float;
                             yr3 = aTarget2.yr;
+                            var var117: LevelMap;
                             if (aTarget2._level == null) {
                                 var117 = null;
                             } else {
                                 var117 = aTarget2._level.map;
                             }
+                            var groundYr2: Float;
                             groundYr2 = var117.getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr);
                             if (yr3 >= groundYr2 && aTarget2.dy == 0.0) {
                                 var28 = true;

@@ -41,30 +41,24 @@ class LavaGiant extends en.LevelTrap {
     }
 
     public override function initGfx(): Void {
-        var var14: LevelMap;
-        var var34: LevelMap;
-        var var37: LevelMap;
-        var var41: Null<Int>;
-        var var43: LevelMap;
-        var var88: LevelMap;
-        var var91: LevelMap;
-        var var95: LevelMap;
-        var var100: Null<Int>;
-        var var102: LevelMap;
         super.initGfx();
         super.initSprite(Assets.gameElements, "lavaBg", cast 0, cast 0, Const.DP_FOREGROUND, null, null, null);
+        var var14: LevelMap;
         if (this._level == null) {
             var14 = null;
         } else {
             var14 = this._level.map;
         }
+        var var41: Null<Int>;
         if (var14 != null) {
+            var var34: LevelMap;
             if (this._level == null) {
                 var34 = null;
             } else {
                 var34 = this._level.map;
             }
             if (var34.biome != null) {
+                var var37: LevelMap;
                 if (this._level == null) {
                     var37 = null;
                 } else {
@@ -73,6 +67,7 @@ class LavaGiant extends en.LevelTrap {
                 if (var37.biome.lavaBg == null) {
                     var41 = 9115141;
                 } else {
+                    var var43: LevelMap;
                     if (this._level == null) {
                         var43 = null;
                     } else {
@@ -110,18 +105,22 @@ class LavaGiant extends en.LevelTrap {
         }
         this.surface = hSprite;
         this._level.scroller.addChildAt(this.surface, Const.DP_FOREGROUND);
+        var var88: LevelMap;
         if (this._level == null) {
             var88 = null;
         } else {
             var88 = this._level.map;
         }
+        var var100: Null<Int>;
         if (var88 != null) {
+            var var91: LevelMap;
             if (this._level == null) {
                 var91 = null;
             } else {
                 var91 = this._level.map;
             }
             if (var91.biome != null) {
+                var var95: LevelMap;
                 if (this._level == null) {
                     var95 = null;
                 } else {
@@ -130,6 +129,7 @@ class LavaGiant extends en.LevelTrap {
                 if (var95.biome.lavaBg == null) {
                     var100 = 16567075;
                 } else {
+                    var var102: LevelMap;
                     if (this._level == null) {
                         var102 = null;
                     } else {
@@ -169,17 +169,11 @@ class LavaGiant extends en.LevelTrap {
     }
 
     public override function postUpdate(): Void {
-        var var17: h2d.col.IPoint;
-        var var141: h2d.col.IPoint;
-        var var231: Float;
-        var var240: Float;
-        var var270: h2d.col.IPoint;
-        var var370: Float;
-        var var378: Float;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         var var37: Int = this.cwid * 24;
         var spr3: HSprite = this.spr;
+        var var17: h2d.col.IPoint;
         if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
             var frameData2: FrameData = spr3.frameData;
             spr3.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -219,6 +213,7 @@ class LavaGiant extends en.LevelTrap {
         var spr4: HSprite = this.spr;
         var var118: Float = this.chei + this.overflowTarget * this.overflowCoeff;
         var spr5: HSprite = this.spr;
+        var var141: h2d.col.IPoint;
         if (!spr5.destroyed && spr5.lib != null && spr5.groupName != null && spr5.frameData != null) {
             var frameData3: FrameData = spr5.frameData;
             spr5.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -262,6 +257,7 @@ class LavaGiant extends en.LevelTrap {
         spr6.y = (this.cy - this.overflowTarget * this.overflowCoeff) * 24.0;
         var surface2: HSprite = this.surface;
         surface2.posChanged = true;
+        var var231: Float;
         if (this.spr != null) {
             var231 = this.spr.x;
         } else {
@@ -269,6 +265,7 @@ class LavaGiant extends en.LevelTrap {
         }
         surface2.x = var231;
         surface2.posChanged = true;
+        var var240: Float;
         if (this.spr != null) {
             var240 = this.spr.y;
         } else {
@@ -278,6 +275,7 @@ class LavaGiant extends en.LevelTrap {
         var surface3: HSprite = this.surface;
         var var249: Int = this.cwid * 24;
         var surface4: HSprite = this.surface;
+        var var270: h2d.col.IPoint;
         if (!surface4.destroyed && surface4.lib != null && surface4.groupName != null && surface4.frameData != null) {
             var frameData4: FrameData = surface4.frameData;
             surface4.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -316,11 +314,13 @@ class LavaGiant extends en.LevelTrap {
         surface3.scaleX = var249 / surface4.rawTile.width;
         if (!this.cd._hasSetF(968884224, 0.06 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
+            var var370: Float;
             if (this.spr != null) {
                 var370 = this.spr.x;
             } else {
                 var370 = (this.cx + this.xr) * 24.0;
             }
+            var var378: Float;
             if (this.spr != null) {
                 var378 = this.spr.y;
             } else {
@@ -331,15 +331,15 @@ class LavaGiant extends en.LevelTrap {
     }
 
     public override function _isOnScreen(): Bool {
-        var viewport2: Viewport;
-        var var20: Float;
-        var var28: Float;
-        var onScreenPadding2: Int;
         if (pr.Game.ME.curLevel == this._level) {
             if (this._level.viewport != null) {
+                var viewport2: Viewport;
                 viewport2 = this._level.viewport;
+                var var20: Float;
                 var20 = (this.cx + this.xr) * 24.0;
+                var var28: Float;
                 var28 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var onScreenPadding2: Int;
                 onScreenPadding2 = this.onScreenPadding;
                 if (!(viewport2.x + (viewport2.wid >> 1) + onScreenPadding2 < var20) && !(var20 + this.cwid * 24 < viewport2.x - (viewport2.wid >> 1) - onScreenPadding2)) {
                     if (!(viewport2.y + (viewport2.hei >> 1) + onScreenPadding2 < var28) && !(var28 + this.chei * 24 < viewport2.y - (viewport2.hei >> 1) - onScreenPadding2)) {
@@ -356,16 +356,16 @@ class LavaGiant extends en.LevelTrap {
     }
 
     public override function fixedUpdate(): Void {
-        var overflowHei: Float;
-        var a: tool.atk.AttackData;
         super.cancelVelocities();
         super.fixedUpdate();
         if (!this.isOutOfGame) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38538) : Array<Entity>)) {
                 if (e != this && e.life > 0 && !e.destroyed && (Std.is(e, en.Hero) || Std.is(e, pow.PolloPower))) {
+                    var overflowHei: Float;
                     overflowHei = this.overflowTarget * this.overflowCoeff;
                     if (e.cx >= this.cx && e.cx < this.cx + this.cwid && (e.cy + e.yr) * 24.0 >= (this.cy - overflowHei) * 24.0 && (e.cy + e.yr) * 24.0 < (this.cy + this.chei + overflowHei) * 24.0) {
                         if (!e.cd._hasSetF(-1627389952, 0.8 * e.cd.baseFps, false)) {
+                            var a: tool.atk.AttackData;
                             a = tool.atk.AttackUtils.createFromMob(this, 8, null);
                             a.dmgType = DamageType.Fire;
                             a.addTag(7);

@@ -8,8 +8,6 @@ class GetText {
     }
 
     public static function checkSyntax(texts: haxe.ds.StringMap<String>, refTexts: haxe.ds.StringMap<String>): Array<String> {
-        var var19: Bool;
-        var var52: Bool;
         var warnings: Array<String> = ([] : Array<String>);
         var k: { function hasNext(): Bool; function next(): String; } = texts.keys();
         while (k.hasNext()) {
@@ -27,6 +25,7 @@ class GetText {
             var s: String = null;
             for (s_it in tRef.split("::")) {
                 s = s_it;
+                var var19: Bool;
                 var19 = !odd;
                 odd = var19;
                 if (!var19) {
@@ -35,6 +34,7 @@ class GetText {
             }
             odd = false;
             for (s in t.split("::")) {
+                var var52: Bool;
                 var52 = !odd;
                 odd = var52;
                 if (!var52 && !strVars.remove(s)) {
@@ -53,10 +53,6 @@ class GetText {
     }
 
     public function get(str: String, params: Dynamic): String {
-        var var44: String;
-        var var47: String;
-        var field2: Dynamic;
-        var var49: String;
         if (this.texts == null) {
             throw "no data in dictionnary";
         }
@@ -79,13 +75,17 @@ class GetText {
         var n: Int = 0;
         if (params != null) {
             for (k in Reflect.fields(params)) {
+                var var44: String;
                 if (k.charAt(0) == "_") {
                     var44 = k.substr(1, null);
                 } else {
                     var44 = k;
                 }
+                var var47: String;
                 var47 = "::" + var44 + "::";
+                var field2: Dynamic;
                 field2 = Reflect.field(params, k);
+                var var49: String;
                 if (field2 == null) {
                     var49 = null;
                 } else {
@@ -150,8 +150,6 @@ class MoReader {
     }
 
     public function parse(): haxe.ds.StringMap<String> {
-        var ori: String;
-        var trs: String;
         var d: haxe.io.BytesInput = this.data;
         var header: UInt = d.readInt32();
         if (header != libs.data.GetText.MoReader.MAGIC && header != libs.data.GetText.MoReader.MAGIC2) {
@@ -168,8 +166,10 @@ class MoReader {
         this.hash_offset = d.readInt32();
         var texts: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
         for (i in 0...num_strings) {
+            var ori: String;
             ori = this.getOriginalString(i);
             if (ori != null && ori != "") {
+                var trs: String;
                 trs = this.getTranslatedString(i);
                 if (trs != null && trs != "") {
                     texts.set(ori, trs);

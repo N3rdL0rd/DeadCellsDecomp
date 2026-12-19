@@ -27,7 +27,6 @@ class LevelTransition extends GameCinematic {
     public var playAfterZDoorCine: Bool;
 
     public function new(mainId: String, map: LevelMap, linkId: Null<Int>, heroPosAfterBossRuneReload: tool.CPoint, noLoadingData: Bool = false) {
-        var dispData: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; };
         this.playAfterZDoorCine = true;
         super();
         this.mainId = mainId;
@@ -45,6 +44,7 @@ class LevelTransition extends GameCinematic {
         pr.Game.ME.controller.manualLock = true;
         if (pr.Game.ME.curLevel != null) {
             pr.Game.ME.curLevel.pause();
+            var dispData: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; };
             if (noLoadingData) {
                 dispData = null;
             } else {
@@ -125,16 +125,6 @@ class LevelTransition extends GameCinematic {
     }
 
     public function afterTransitionCine(): Void {
-        var hero1: en.Hero;
-        var oldFrict: Float;
-        var hero1Cd: tool.Cooldown;
-        var var80: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var moonwalkEasterEgg: Bool;
-        var lastTw: Array<Tween>;
-        var setIsAlwaysUpdated: ((Bool) -> Void);
-        var hero2: en.Hero;
         if (this.walk != null) {
             var hero: en.Hero = pr.Game.ME.hero;
             hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
@@ -174,11 +164,16 @@ class LevelTransition extends GameCinematic {
     }, 0, null);
         } else {
             if (this.jump != null) {
+                var hero1: en.Hero;
                 hero1 = pr.Game.ME.hero;
                 hero1.onTeleportation();
+                var oldFrict: Float;
                 oldFrict = 0.0;
+                var hero1Cd: tool.Cooldown;
                 hero1Cd = hero1.cd;
+                var var80: Float;
                 var80 = Math.ffloor(99999.0 * hero1.cd.baseFps * 1000.0) / 1000.0;
+                var get2: tool.Cooldown.CdInst;
                 get2 = hero1Cd.fastCheck.get(815792128);
                 if (get2 != null && var80 < get2.frames && false) {
                 } else {
@@ -192,17 +187,21 @@ class LevelTransition extends GameCinematic {
                         if (get2 != null) {
                             get2.frames = var80;
                         } else {
+                            var cdInst: tool.Cooldown.CdInst;
                             cdInst = new tool.Cooldown.CdInst(815792128, var80);
                             hero1Cd.fastCheck.set(815792128, cdInst);
                             hero1Cd.cdList.push(cdInst);
                         }
                     }
                 }
+                var moonwalkEasterEgg: Bool;
                 moonwalkEasterEgg = false;
                 if (pr.Game.ME.user.userStats.hasSeenMob("Queen")) {
                     moonwalkEasterEgg = Std.random(1001) <= 0;
                 }
+                var lastTw: Array<Tween>;
                 lastTw = ([] : Array<Tween>);
+                var setIsAlwaysUpdated: ((Bool) -> Void);
                 setIsAlwaysUpdated = (value) -> hero1.isAlwaysUpdated = value;
                 this.cm.__beginNewQueue();
                 this.cm.__add(function(): Void {
@@ -483,6 +482,7 @@ class LevelTransition extends GameCinematic {
         }, 0, null);
             } else {
                 if (this.climb != null) {
+                    var hero2: en.Hero;
                     hero2 = pr.Game.ME.hero;
                     hero2.heroHead.cineHeadMode = tool.HeadMode.Normal;
                     hero2.onTeleportation();

@@ -428,12 +428,6 @@ class ShopMimic extends en.Mob {
     }
 
     public override function initSkills(): Void {
-        var key1: OldSkill;
-        var var342: tool.DecisionHelper.DecisionElement;
-        var var381: tool.DecisionHelper.DecisionElement;
-        var var422: tool.DecisionHelper.DecisionElement;
-        var var463: tool.DecisionHelper.DecisionElement;
-        var var505: tool.DecisionHelper.DecisionElement;
         super.initSkills();
         this.meleeInf = super.getOldSkillInfos("cc");
         this.melee = super.createOldMobSkill(this.meleeInf);
@@ -474,6 +468,7 @@ class ShopMimic extends en.Mob {
         }
         this.melee.playReleaseSfx(null, null, false, 0.0, null);
     };
+        var var505: tool.DecisionHelper.DecisionElement;
         this.melee.dynOnExecute = function(r: Float) {
         var o: tool.Team.TeamIterator;
         var o1: Entity;
@@ -1773,6 +1768,7 @@ class ShopMimic extends en.Mob {
         this.bAtkShield.playHitSfx(null, null, false, 0.0, null);
     };
         }
+        var var422: tool.DecisionHelper.DecisionElement;
         if (this.bonusAtkType == en.mob.BonusAttackType.Power || this.bonusAtkType == en.mob.BonusAttackType.All) {
             this.bAtkPowerInf = super.getOldSkillInfos("bAtkPower");
             this.bAtkPower = super.createOldMobSkill(this.bAtkPowerInf);
@@ -2169,6 +2165,7 @@ class ShopMimic extends en.Mob {
         }
         this.meleeDeck = ([] : Array<OldSkill>);
         var key: { function hasNext(): Bool; function next(): OldSkill; } = this.meleeDeckWeights.keys();
+        var key1: OldSkill;
         while (key.hasNext()) {
             key1 = key.next();
             this.meleeDeck.push(key1);
@@ -2177,6 +2174,7 @@ class ShopMimic extends en.Mob {
         var meleeDeckDh2: tool.DecisionHelper = this.meleeDeckDh;
         for (var335 in 0...(meleeDeckDh2.elementsCount)) {
             if (!meleeDeckDh2.all[var335].out) {
+                var var342: tool.DecisionHelper.DecisionElement;
                 var342 = meleeDeckDh2.all[var335];
                 var342.score += cast(this.meleeDeckWeights.get(meleeDeckDh2.all[var335].item), Int);
             }
@@ -2191,6 +2189,7 @@ class ShopMimic extends en.Mob {
         var midRangeDeckDh2: tool.DecisionHelper = this.midRangeDeckDh;
         for (var372 in 0...(midRangeDeckDh2.elementsCount)) {
             if (!midRangeDeckDh2.all[var372].out) {
+                var var381: tool.DecisionHelper.DecisionElement;
                 var381 = midRangeDeckDh2.all[var372];
                 var381.score += cast(this.midRangeDeckWeights.get(midRangeDeckDh2.all[var372].item), Int);
             }
@@ -2219,6 +2218,7 @@ class ShopMimic extends en.Mob {
         var afterHookDeckDh2: tool.DecisionHelper = this.afterHookDeckDh;
         for (var454 in 0...(afterHookDeckDh2.elementsCount)) {
             if (!afterHookDeckDh2.all[var454].out) {
+                var var463: tool.DecisionHelper.DecisionElement;
                 var463 = afterHookDeckDh2.all[var454];
                 var463.score += cast(this.afterHookDeckWeights.get(afterHookDeckDh2.all[var454].item), Int);
             }
@@ -2269,70 +2269,42 @@ class ShopMimic extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var8: LevelMap;
-        var var56: LevelMap;
-        var cx2: Int;
-        var var59: Int;
-        var yr2: Float;
-        var var12: LevelMap;
-        var groundYr: Float;
-        var var22: Bool;
-        var var82: LevelMap;
-        var var84: Int;
-        var var85: Int;
-        var aTarget2: Entity;
-        var var113: LevelMap;
-        var var116: LevelMap;
-        var cx3: Int;
-        var var121: Int;
-        var yr3: Float;
-        var var141: LevelMap;
-        var groundYr2: Float;
-        var var30: Bool;
-        var var153: LevelMap;
-        var var155: Int;
-        var var156: Int;
-        var var39: Bool;
-        var aTarget3: Entity;
-        var var176: Float;
-        var var177: Float;
-        var var184: Float;
-        var var197: Float;
-        var aTarget4: Entity;
-        var var210: Float;
-        var var212: Float;
-        var var222: Float;
-        var var237: Float;
-        var aTarget5: Entity;
-        var var254: Float;
-        var var256: Float;
-        var var266: Float;
-        var var280: Float;
         if (this.cd.fastCheck.exists(73400320) || this.cd.fastCheck.exists(492830720)) {
             return;
         }
         super.behaviourAi();
+        var var22: Bool;
         if (this._level != null) {
+            var var8: LevelMap;
             if (this._level == null) {
                 var8 = null;
             } else {
                 var8 = this._level.map;
             }
             if (var8 != null) {
+                var var56: LevelMap;
                 if (this._level == null) {
                     var56 = null;
                 } else {
                     var56 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var59: Int;
                 var59 = this.cy + 1;
+                var var82: LevelMap;
+                var var84: Int;
+                var var85: Int;
                 if (cx2 < 0 || cx2 >= var56.wid || var59 < 0 || var59 >= var56.hei || var56.collisions[cx2 + var59 * var56.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var12: LevelMap;
                     if (this._level == null) {
                         var12 = null;
                     } else {
                         var12 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var12.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var22 = true;
@@ -2371,29 +2343,41 @@ class ShopMimic extends en.Mob {
             var22 = false;
         }
         if (var22) {
+            var var30: Bool;
             if (this.aTarget != null && !super.moveBlocked() && !this.cd.fastCheck.exists(492830720) && !this.cd.fastCheck.exists(73400320) && this.teleJump.isReady()) {
+                var aTarget2: Entity;
                 aTarget2 = this.aTarget;
                 if (aTarget2._level != null) {
+                    var var113: LevelMap;
                     if (aTarget2._level == null) {
                         var113 = null;
                     } else {
                         var113 = aTarget2._level.map;
                     }
                     if (var113 != null) {
+                        var var116: LevelMap;
                         if (aTarget2._level == null) {
                             var116 = null;
                         } else {
                             var116 = aTarget2._level.map;
                         }
+                        var cx3: Int;
                         cx3 = aTarget2.cx;
+                        var var121: Int;
                         var121 = aTarget2.cy + 1;
+                        var var153: LevelMap;
+                        var var155: Int;
+                        var var156: Int;
                         if (cx3 < 0 || cx3 >= var116.wid || var121 < 0 || var121 >= var116.hei || var116.collisions[cx3 + var121 * var116.wid] & 1 != 0) {
+                            var yr3: Float;
                             yr3 = aTarget2.yr;
+                            var var141: LevelMap;
                             if (aTarget2._level == null) {
                                 var141 = null;
                             } else {
                                 var141 = aTarget2._level.map;
                             }
+                            var groundYr2: Float;
                             groundYr2 = var141.getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr);
                             if (yr3 >= groundYr2 && aTarget2.dy == 0.0) {
                                 var30 = true;
@@ -2434,17 +2418,23 @@ class ShopMimic extends en.Mob {
             } else {
                 var30 = false;
             }
+            var var39: Bool;
             if (var30 && this.aTarget.get_pf() != super.get_pf()) {
                 var39 = true;
             } else {
+                var aTarget3: Entity;
                 aTarget3 = this.aTarget;
+                var var176: Float;
                 if (aTarget3 == null) {
                     var176 = 99999.0;
                 } else {
+                    var var177: Float;
                     if (aTarget3 == null) {
                         var177 = 99999.0;
                     } else {
+                        var var184: Float;
                         var184 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                        var var197: Float;
                         var197 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
                         var177 = var184 * var184 + var197 * var197;
                     }
@@ -2456,14 +2446,19 @@ class ShopMimic extends en.Mob {
                 this.teleJump.prepare(null);
             }
             if (this.aTarget != null) {
+                var aTarget4: Entity;
                 aTarget4 = this.aTarget;
+                var var210: Float;
                 if (aTarget4 == null) {
                     var210 = 99999.0;
                 } else {
+                    var var212: Float;
                     if (aTarget4 == null) {
                         var212 = 99999.0;
                     } else {
+                        var var222: Float;
                         var222 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                        var var237: Float;
                         var237 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
                         var212 = var222 * var222 + var237 * var237;
                     }
@@ -2476,14 +2471,19 @@ class ShopMimic extends en.Mob {
                         (this.rangedDeckDh.getScoredRandom(Lib.rnd) : OldSkill).prepare(null);
                     }
                 } else {
+                    var aTarget5: Entity;
                     aTarget5 = this.aTarget;
+                    var var254: Float;
                     if (aTarget5 == null) {
                         var254 = 99999.0;
                     } else {
+                        var var256: Float;
                         if (aTarget5 == null) {
                             var256 = 99999.0;
                         } else {
+                            var var266: Float;
                             var266 = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
+                            var var280: Float;
                             var280 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget5.cy + aTarget5.yr - 0.020833333333333332 * aTarget5.hei);
                             var256 = var266 * var266 + var280 * var280;
                         }
@@ -2540,46 +2540,14 @@ class ShopMimic extends en.Mob {
 
     public function getJumpingSpot(): { var x: Int; var y: Int; } {
         var var40: Bool;
-        var var8: Array<{ var x: Int; var y: Int; }>;
-        var points: Array<tool.CPoint>;
-        var var69: Float;
-        var item2: { var x: Int; var y: Int; };
-        var viewport2: Viewport;
-        var var98: Float;
-        var var110: Float;
-        var var32: Bool;
-        var var119: tool.DecisionHelper.DecisionElement;
-        var item3: { var x: Int; var y: Int; };
-        var aTarget3: Entity;
-        var var145: Float;
-        var var153: Float;
-        var var157: Float;
-        var var160: Float;
-        var var163: tool.DecisionHelper.DecisionElement;
-        var var191: tool.DecisionHelper.DecisionElement;
-        var var220: Float;
-        var item4: { var x: Int; var y: Int; };
-        var viewport3: Viewport;
-        var var263: Float;
-        var var276: Float;
-        var var284: Bool;
-        var var287: tool.DecisionHelper.DecisionElement;
-        var var313: Float;
-        var var316: tool.DecisionHelper.DecisionElement;
-        var item5: { var x: Int; var y: Int; };
-        var aTarget4: Entity;
-        var var347: Float;
-        var var355: Float;
-        var var359: Float;
-        var var363: Float;
-        var var366: tool.DecisionHelper.DecisionElement;
-        var var397: tool.DecisionHelper.DecisionElement;
         if (this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
             var40 = aTarget2.life > 0 && !aTarget2.destroyed;
         } else {
             var40 = false;
         }
+        var var8: Array<{ var x: Int; var y: Int; }>;
+        var points: Array<tool.CPoint>;
         if (var40 && this.aTarget.get_pf() != null) {
             var8 = ([] : Array<{ var x: Int; var y: Int; }>);
             points = this.aTarget.get_pf().getPoints();
@@ -2593,6 +2561,7 @@ class ShopMimic extends en.Mob {
         if (this.cd.fastCheck.exists(1738539008)) {
             for (var55 in 0...(dh.elementsCount)) {
                 if (!dh.all[var55].out) {
+                    var var69: Float;
                     var69 = Math.abs(this.aTarget.cx - (cast dh.all[var55].item : { var x: Int; var y: Int; }).x);
                     if (!(cast(this.jumpAwayInf.props.distance, Float) >= var69)) {
                         dh.all[var55].out = true;
@@ -2601,27 +2570,40 @@ class ShopMimic extends en.Mob {
             }
             for (var78 in 0...(dh.elementsCount)) {
                 if (!dh.all[var78].out) {
+                    var item2: { var x: Int; var y: Int; };
                     item2 = dh.all[var78].item;
+                    var viewport2: Viewport;
                     viewport2 = this._level.viewport;
+                    var var98: Float;
                     var98 = item2.x * 24 - viewport2.x;
+                    var var32: Bool;
                     if (((viewport2.wid >> 1) + 100 : Float) >= (var98 < 0.0 ? -var98 : var98)) {
+                        var var110: Float;
                         var110 = item2.y * 24 - viewport2.y;
                         var32 = (var110 < 0.0 ? -var110 : var110) <= ((viewport2.hei >> 1) + 100 : Float);
                     } else {
                         var32 = false;
                     }
+                    var var119: tool.DecisionHelper.DecisionElement;
                     var119 = dh.all[var78];
                     var119.score += (var32 ? 2.0 : 0.0);
                 }
             }
             for (var127 in 0...(dh.elementsCount)) {
                 if (!dh.all[var127].out) {
+                    var item3: { var x: Int; var y: Int; };
                     item3 = dh.all[var127].item;
+                    var aTarget3: Entity;
                     aTarget3 = this.aTarget;
+                    var var145: Float;
                     var145 = aTarget3.cx + aTarget3.xr;
+                    var var153: Float;
                     var153 = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei;
+                    var var157: Float;
                     var157 = item3.x + 0.5;
+                    var var160: Float;
                     var160 = item3.y + 0.5;
+                    var var163: tool.DecisionHelper.DecisionElement;
                     var163 = dh.all[var127];
                     var163.score += Math.sqrt((var145 - var157) * (var145 - var157) + (var153 - var160) * (var153 - var160));
                 }
@@ -2629,6 +2611,7 @@ class ShopMimic extends en.Mob {
             for (var175 in 0...(dh.elementsCount)) {
                 if (!dh.all[var175].out) {
                     dh.all[var175].item;
+                    var var191: tool.DecisionHelper.DecisionElement;
                     var191 = dh.all[var175];
                     var191.score += Math.random() * 5.0;
                 }
@@ -2636,6 +2619,7 @@ class ShopMimic extends en.Mob {
         } else {
             for (var201 in 0...(dh.elementsCount)) {
                 if (!dh.all[var201].out) {
+                    var var220: Float;
                     var220 = Math.abs(this.aTarget.cx - (cast dh.all[var201].item : { var x: Int; var y: Int; }).x);
                     if (!(cast(this.teleJumpInf.props.range, Int) * (1.0 + Math.abs(this.aTarget.dx) * 2.0) >= var220)) {
                         dh.all[var201].out = true;
@@ -2644,34 +2628,49 @@ class ShopMimic extends en.Mob {
             }
             for (var241 in 0...(dh.elementsCount)) {
                 if (!dh.all[var241].out) {
+                    var item4: { var x: Int; var y: Int; };
                     item4 = dh.all[var241].item;
+                    var viewport3: Viewport;
                     viewport3 = this._level.viewport;
+                    var var263: Float;
                     var263 = item4.x * 24 - viewport3.x;
+                    var var284: Bool;
                     if (((viewport3.wid >> 1) + 100 : Float) >= (var263 < 0.0 ? -var263 : var263)) {
+                        var var276: Float;
                         var276 = item4.y * 24 - viewport3.y;
                         var284 = (var276 < 0.0 ? -var276 : var276) <= ((viewport3.hei >> 1) + 100 : Float);
                     } else {
                         var284 = false;
                     }
+                    var var287: tool.DecisionHelper.DecisionElement;
                     var287 = dh.all[var241];
                     var287.score += (var284 ? 2.0 : 0.0);
                 }
             }
             for (var295 in 0...(dh.elementsCount)) {
                 if (!dh.all[var295].out) {
+                    var var313: Float;
                     var313 = (cast dh.all[var295].item : { var x: Int; var y: Int; }).x - this.aTarget.cx;
+                    var var316: tool.DecisionHelper.DecisionElement;
                     var316 = dh.all[var295];
                     var316.score += ((var313 > 0.0 ? 1 : (var313 < 0.0 ? -1 : 0)) == this.aTarget.dir ? 10.0 : 0.0);
                 }
             }
             for (var329 in 0...(dh.elementsCount)) {
                 if (!dh.all[var329].out) {
+                    var item5: { var x: Int; var y: Int; };
                     item5 = dh.all[var329].item;
+                    var aTarget4: Entity;
                     aTarget4 = this.aTarget;
+                    var var347: Float;
                     var347 = aTarget4.cx + aTarget4.xr;
+                    var var355: Float;
                     var355 = aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei;
+                    var var359: Float;
                     var359 = item5.x + 0.5;
+                    var var363: Float;
                     var363 = item5.y + 0.5;
+                    var var366: tool.DecisionHelper.DecisionElement;
                     var366 = dh.all[var329];
                     var366.score += Math.sqrt((var347 - var359) * (var347 - var359) + (var355 - var363) * (var355 - var363));
                 }
@@ -2679,6 +2678,7 @@ class ShopMimic extends en.Mob {
             for (var381 in 0...(dh.elementsCount)) {
                 if (!dh.all[var381].out) {
                     dh.all[var381].item;
+                    var var397: tool.DecisionHelper.DecisionElement;
                     var397 = dh.all[var381];
                     var397.score += Math.random() * 5.0;
                 }
@@ -2688,10 +2688,8 @@ class ShopMimic extends en.Mob {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var var41: Bool;
-        var var51: Int;
-        var var85: Bool;
         super.applyAttackResult(a);
+        var var41: Bool;
         if (a.hitResult == HitResult.Block && super.isChargingSkill("bAtkShield") && !a.hasTag(7) && (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29))) {
             var aSource2: Entity = a.source;
             var41 = aSource2.life > 0 && !aSource2.destroyed;
@@ -2705,6 +2703,7 @@ class ShopMimic extends en.Mob {
             var aSource3: Entity = a.source;
             var aSource: Entity = a.source;
             var propsBump: Float = cast(this.bAtkShieldInf.props.bump, Float);
+            var var51: Int;
             if (aSource3 == null) {
                 var51 = this.dir;
             } else {
@@ -2712,6 +2711,7 @@ class ShopMimic extends en.Mob {
             }
             aSource.bump(propsBump * var51, -cast(this.bAtkShieldInf.props.bump, Float), null);
         }
+        var var85: Bool;
         if (super.isChargingSkill("bAtkFood") && (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29))) {
             var aSource4: Entity = a.source;
             var85 = aSource4.life > 0 && !aSource4.destroyed;
@@ -2880,11 +2880,11 @@ class ShopMimic extends en.Mob {
     }
 
     public static function __anon_28710(arg0: __ClosureCtx_14056, announced: Float): Void {
-        var var17: Float;
-        var var11: Bool;
         var var6: Bool = (switch (arg0) { case __ClosureCtx_14056.Ctx(_, __param): __param; })[0];
+        var var11: Bool;
         if (!var6) {
             var hook2: OldSkill = (switch (arg0) { case __ClosureCtx_14056.Ctx(__param, _): __param; }).hook;
+            var var17: Float;
             if (hook2.chargeF > 0.0) {
                 var17 = hook2.framesToSec(hook2.chargeF);
             } else {

@@ -81,26 +81,6 @@ class Maria extends en.inter.Npc {
     }
 
     public function talk(): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var37: Float;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
-        var var87: Float;
-        var cd6: tool.Cooldown;
-        var cd7: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
-        var var143: Float;
-        var cd8: tool.Cooldown;
-        var cd9: tool.Cooldown;
-        var get8: tool.Cooldown.CdInst;
-        var var199: Float;
-        var cd10: tool.Cooldown;
-        var cd11: tool.Cooldown;
-        var get10: tool.Cooldown.CdInst;
-        var var255: Float;
         var rseed2: Rand = this.rseed;
         var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
         rseed2.seed = var30;
@@ -111,9 +91,13 @@ class Maria extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var72, null, null, null);
                     if (this.lastSay != null) {
+                        var cd4: tool.Cooldown;
                         cd4 = this.cd;
+                        var cd5: tool.Cooldown;
                         cd5 = this.cd;
+                        var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
+                        var var87: Float;
                         if (get4 == null) {
                             var87 = 0.0;
                         } else {
@@ -129,9 +113,13 @@ class Maria extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var128, null, null, null);
                     if (this.lastSay != null) {
+                        var cd6: tool.Cooldown;
                         cd6 = this.cd;
+                        var cd7: tool.Cooldown;
                         cd7 = this.cd;
+                        var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
+                        var var143: Float;
                         if (get6 == null) {
                             var143 = 0.0;
                         } else {
@@ -147,9 +135,13 @@ class Maria extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var184, null, null, null);
                     if (this.lastSay != null) {
+                        var cd8: tool.Cooldown;
                         cd8 = this.cd;
+                        var cd9: tool.Cooldown;
                         cd9 = this.cd;
+                        var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
+                        var var199: Float;
                         if (get8 == null) {
                             var199 = 0.0;
                         } else {
@@ -165,9 +157,13 @@ class Maria extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var240, null, null, null);
                     if (this.lastSay != null) {
+                        var cd10: tool.Cooldown;
                         cd10 = this.cd;
+                        var cd11: tool.Cooldown;
                         cd11 = this.cd;
+                        var get10: tool.Cooldown.CdInst;
                         get10 = this.cd.fastCheck.get(226492416);
+                        var var255: Float;
                         if (get10 == null) {
                             var255 = 0.0;
                         } else {
@@ -183,9 +179,13 @@ class Maria extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var33, null, null, null);
                     if (this.lastSay != null) {
+                        var cd2: tool.Cooldown;
                         cd2 = this.cd;
+                        var cd3: tool.Cooldown;
                         cd3 = this.cd;
+                        var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
+                        var var37: Float;
                         if (get2 == null) {
                             var37 = 0.0;
                         } else {
@@ -201,22 +201,20 @@ class Maria extends en.inter.Npc {
 
     public function onEndCine(): Void {
         var var3: User;
-        var var24: User;
-        var var30: User;
-        var var34: User;
-        var var41: User;
         if (this._level == null) {
             var3 = null;
         } else {
             var3 = this._level.game.user;
         }
         var3.story.incNpcProgress(NpcId.Maria);
+        var var24: User;
         if (this._level == null) {
             var24 = null;
         } else {
             var24 = this._level.game.user;
         }
         this.progress = cast(var24.story.getNpcProgress(NpcId.Maria), Int);
+        var var30: User;
         if (this._level == null) {
             var30 = null;
         } else {
@@ -224,6 +222,7 @@ class Maria extends en.inter.Npc {
         }
         var hasRevealedItem2: Bool = var30.itemMeta.hasRevealedItem("Maria");
         if (!hasRevealedItem2) {
+            var var34: User;
             if (this._level == null) {
                 var34 = null;
             } else {
@@ -231,6 +230,7 @@ class Maria extends en.inter.Npc {
             }
             var hasUnlockedItem2: Bool = var34.itemMeta.hasUnlockedItem("Maria");
             if (!hasUnlockedItem2) {
+                var var41: User;
                 if (this._level == null) {
                     var41 = null;
                 } else {
@@ -248,18 +248,18 @@ class Maria extends en.inter.Npc {
     }
 
     public override function onGreet(h: en.Hero): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var19: Float;
         super.onGreet(h);
         var var26: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_GREET_1", null);
         if (this.life > 0 && !this.destroyed) {
             super.say(var26, null, null, null);
             if (this.lastSay != null) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
+                var var19: Float;
                 if (get2 == null) {
                     var19 = 0.0;
                 } else {
@@ -273,9 +273,9 @@ class Maria extends en.inter.Npc {
     }
 
     public override function fixedUpdate(): Void {
-        var var6: Int;
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
+        var var6: Int;
         if (gameHero == null) {
             var6 = this.dir;
         } else {

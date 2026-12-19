@@ -18,12 +18,6 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
     public var __uid: Int;
 
     public function new(mama: en.mob.boss.MamaTick, rx: Float, ry: Float, isBack: Bool = false) {
-        var img: hxd.res.Image;
-        var var61: Float;
-        var var90: Int;
-        var var95: Float;
-        var var96: Float;
-        var skin2: spine.Skin;
         var index3: Int = 0;
         var name5: String = null;
         var keyPool2: spine.support.utils.Pool = cast null;
@@ -360,6 +354,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
         this.mama = mama;
         this.rx = rx;
         this.ry = ry;
+        var img: hxd.res.Image;
         if (isBack) {
             img = (cast hxd.Res.get_loader().loadCache("anims/mama_arms_back/skeleton.png", hxd.res.Image) : hxd.res.Image);
         } else {
@@ -389,6 +384,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
             animData.imagesPath = get2.getString("images", null);
         }
         var var37: CrashlinkStructs.Rec14778 = parse2.getChild("bones");
+        var var61: Float;
         while (var37 != null) {
             var var44: spine.BoneData = null;
             var string2: String = var37.getString("parent", null);
@@ -597,6 +593,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
             var379 = var379.get_next();
         }
         var var426: CrashlinkStructs.Rec14778 = parse2.getChild("path");
+        var var90: Int;
         while (var426 != null) {
             var string16: String = var426.getString("name", null);
             var pathConstraintData: spine.PathConstraintData = new spine.PathConstraintData(string16);
@@ -648,6 +645,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
             var var93: Float = cast 0;
             var93 = var426.getFloat("position", var93);
             pathConstraintData.position = var93;
+            var var95: Float;
             if (pathConstraintData.positionMode == 0) {
                 var95 = pathConstraintData.position;
                 pathConstraintData.position *= scale2;
@@ -655,6 +653,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
             var95 = cast 0;
             var95 = var426.getFloat("spacing", var95);
             pathConstraintData.spacing = var95;
+            var var96: Float;
             if (pathConstraintData.spacingMode == 0 || pathConstraintData.spacingMode == 1) {
                 var96 = pathConstraintData.spacing;
                 pathConstraintData.spacing *= scale2;
@@ -672,6 +671,7 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
         var var515: CrashlinkStructs.Rec14778 = parse2.getChild("skins");
         while (var515 != null) {
             var name2: String = var515.get_name();
+            var skin2: spine.Skin;
             skin2 = new spine.Skin(name2);
             var var517: CrashlinkStructs.Rec14778 = var515.get_child();
             while (var517 != null) {
@@ -2223,8 +2223,8 @@ class TickArm implements hxbit.Serializable implements spine.AnimationStateListe
     }
 
     public function isPlayingAny(names: std.Array<String>): Bool {
-        var current: spine.AnimationState.TrackEntry;
         var state: spine.AnimationState = this.anim.state;
+        var current: spine.AnimationState.TrackEntry;
         if (state.tracks.length <= 0) {
             current = null;
         } else {

@@ -255,14 +255,13 @@ class Zombie extends en.Mob {
     }
 
     public override function onLand(floors: Float): Void {
-        var var24: Float;
-        var var49: Float;
         super.onLand(floors);
         if (this.cd.fastCheck.exists(1226833920)) {
             this.applyJumpHit();
             var cd2: tool.Cooldown = this.cd;
             cd2._unsetK(1226833920);
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(65011712);
+            var var24: Float;
             if (get3 == null) {
                 var24 = 0.0;
             } else {
@@ -274,6 +273,7 @@ class Zombie extends en.Mob {
             var cd3: tool.Cooldown = this.cd;
             cd3._unsetK(-2015363072);
             var get5: tool.Cooldown.CdInst = this.cd.fastCheck.get(65011712);
+            var var49: Float;
             if (get5 == null) {
                 var49 = 0.0;
             } else {
@@ -284,12 +284,11 @@ class Zombie extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var8: LevelMap;
-        var cd2: tool.Cooldown;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(1226833920)) {
             var lastStablePt2: tool.CPoint = this.lastStablePt;
             var cx2: Int = this.cx;
+            var var8: LevelMap;
             if (this._level == null) {
                 var8 = null;
             } else {
@@ -300,6 +299,7 @@ class Zombie extends en.Mob {
             lastStablePt2.cy = groundY;
             this._level.fx.tailLine(this, 16711680, 0.7, 3.0, null);
             if (super.isUnconscious() || super.moveBlocked()) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._unsetK(1226833920);
             }
@@ -308,60 +308,10 @@ class Zombie extends en.Mob {
     }
 
     public function applyJumpHit(): Void {
-        var e: tool.Team.TeamIterator;
-        var var14: Float;
-        var relativeTo2: Entity;
-        var var79: Float;
-        var relativeTo3: Entity;
-        var var19: Bool;
-        var var110: Float;
-        var relativeTo4: Entity;
-        var relativeTo5: Entity;
-        var var23: Bool;
-        var var167: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
-        var var49: Bool;
-        var var229: Float;
-        var relativeTo8: Entity;
-        var var255: Float;
-        var relativeTo9: Entity;
-        var var280: Bool;
-        var var282: Float;
-        var relativeTo10: Entity;
-        var relativeTo11: Entity;
-        var var335: Bool;
-        var var337: Float;
-        var relativeTo12: Entity;
-        var relativeTo13: Entity;
-        var var13: Float;
-        var relativeTo14: Entity;
-        var var410: Float;
-        var relativeTo15: Entity;
-        var relativeTo16: Entity;
-        var var452: Float;
-        var var462: Float;
-        var var490: Float;
-        var relativeTo17: Entity;
-        var var520: Float;
-        var relativeTo18: Entity;
-        var var548: Bool;
-        var var551: Float;
-        var relativeTo19: Entity;
-        var relativeTo20: Entity;
-        var var606: Bool;
-        var var609: Float;
-        var relativeTo21: Entity;
-        var relativeTo22: Entity;
-        var var673: Bool;
-        var var694: Bool;
-        var var698: Int;
-        var a: tool.atk.AttackData;
-        var cd3: tool.Cooldown;
-        var cd4: tool.Cooldown;
         if (this.jumpHit == null) {
             return;
         }
+        var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
         } else {
@@ -370,21 +320,27 @@ class Zombie extends en.Mob {
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
+            var var49: Bool;
             if (e1.life > 0 && !e1.destroyed) {
                 var jumpHit2: tool.Area = this.jumpHit;
                 if (e1.life > 0 && !e1.destroyed) {
                     if (e1.useRectHitbox) {
                         if (jumpHit2.isCircle) {
+                            var var14: Float;
                             if (jumpHit2.relativeTo == null) {
                                 var14 = jumpHit2.x;
                             } else {
+                                var relativeTo2: Entity;
                                 relativeTo2 = jumpHit2.relativeTo;
                                 var14 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + jumpHit2.x * jumpHit2.relativeTo.dir;
                             }
+                            var var19: Bool;
                             if (var14 >= (e1.cx + e1.xr) * 24.0 - e1.radius - jumpHit2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                var var79: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var79 = jumpHit2.x;
                                 } else {
+                                    var relativeTo3: Entity;
                                     relativeTo3 = jumpHit2.relativeTo;
                                     var79 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + jumpHit2.x * jumpHit2.relativeTo.dir;
                                 }
@@ -392,14 +348,18 @@ class Zombie extends en.Mob {
                             } else {
                                 var19 = false;
                             }
+                            var var23: Bool;
                             if (var19) {
+                                var var110: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var110 = jumpHit2.y;
                                 } else {
                                     if (jumpHit2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo4: Entity;
                                         relativeTo4 = jumpHit2.relativeTo;
                                         var110 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - jumpHit2.relativeTo.hei * 0.5 + jumpHit2.y;
                                     } else {
+                                        var relativeTo5: Entity;
                                         relativeTo5 = jumpHit2.relativeTo;
                                         var110 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + jumpHit2.y;
                                     }
@@ -409,13 +369,16 @@ class Zombie extends en.Mob {
                                 var23 = false;
                             }
                             if (var23) {
+                                var var167: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var167 = jumpHit2.y;
                                 } else {
                                     if (jumpHit2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo6: Entity;
                                         relativeTo6 = jumpHit2.relativeTo;
                                         var167 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - jumpHit2.relativeTo.hei * 0.5 + jumpHit2.y;
                                     } else {
+                                        var relativeTo7: Entity;
                                         relativeTo7 = jumpHit2.relativeTo;
                                         var167 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + jumpHit2.y;
                                     }
@@ -425,16 +388,21 @@ class Zombie extends en.Mob {
                                 var49 = false;
                             }
                         } else {
+                            var var229: Float;
                             if (jumpHit2.relativeTo == null) {
                                 var229 = jumpHit2.x;
                             } else {
+                                var relativeTo8: Entity;
                                 relativeTo8 = jumpHit2.relativeTo;
                                 var229 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + jumpHit2.x * jumpHit2.relativeTo.dir;
                             }
+                            var var280: Bool;
                             if (var229 >= (e1.cx + e1.xr) * 24.0 - e1.radius - jumpHit2.widPx * 0.5) {
+                                var var255: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var255 = jumpHit2.x;
                                 } else {
+                                    var relativeTo9: Entity;
                                     relativeTo9 = jumpHit2.relativeTo;
                                     var255 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + jumpHit2.x * jumpHit2.relativeTo.dir;
                                 }
@@ -442,14 +410,18 @@ class Zombie extends en.Mob {
                             } else {
                                 var280 = false;
                             }
+                            var var335: Bool;
                             if (var280) {
+                                var var282: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var282 = jumpHit2.y;
                                 } else {
                                     if (jumpHit2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo10: Entity;
                                         relativeTo10 = jumpHit2.relativeTo;
                                         var282 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - jumpHit2.relativeTo.hei * 0.5 + jumpHit2.y;
                                     } else {
+                                        var relativeTo11: Entity;
                                         relativeTo11 = jumpHit2.relativeTo;
                                         var282 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + jumpHit2.y;
                                     }
@@ -459,13 +431,16 @@ class Zombie extends en.Mob {
                                 var335 = false;
                             }
                             if (var335) {
+                                var var337: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var337 = jumpHit2.y;
                                 } else {
                                     if (jumpHit2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo12: Entity;
                                         relativeTo12 = jumpHit2.relativeTo;
                                         var337 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - jumpHit2.relativeTo.hei * 0.5 + jumpHit2.y;
                                     } else {
+                                        var relativeTo13: Entity;
                                         relativeTo13 = jumpHit2.relativeTo;
                                         var337 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + jumpHit2.y;
                                     }
@@ -477,37 +452,49 @@ class Zombie extends en.Mob {
                         }
                     } else {
                         if (jumpHit2.isCircle) {
+                            var var13: Float;
                             if (jumpHit2.relativeTo == null) {
                                 var13 = jumpHit2.x;
                             } else {
+                                var relativeTo14: Entity;
                                 relativeTo14 = jumpHit2.relativeTo;
                                 var13 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + jumpHit2.x * jumpHit2.relativeTo.dir;
                             }
+                            var var410: Float;
                             if (jumpHit2.relativeTo == null) {
                                 var410 = jumpHit2.y;
                             } else {
                                 if (jumpHit2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo15: Entity;
                                     relativeTo15 = jumpHit2.relativeTo;
                                     var410 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - jumpHit2.relativeTo.hei * 0.5 + jumpHit2.y;
                                 } else {
+                                    var relativeTo16: Entity;
                                     relativeTo16 = jumpHit2.relativeTo;
                                     var410 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + jumpHit2.y;
                                 }
                             }
+                            var var452: Float;
                             var452 = (e1.cx + e1.xr) * 24.0;
+                            var var462: Float;
                             var462 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
                             var49 = (var13 - var452) * (var13 - var452) + (var410 - var462) * (var410 - var462) <= (jumpHit2.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (jumpHit2.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
                         } else {
+                            var var490: Float;
                             if (jumpHit2.relativeTo == null) {
                                 var490 = jumpHit2.x;
                             } else {
+                                var relativeTo17: Entity;
                                 relativeTo17 = jumpHit2.relativeTo;
                                 var490 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + jumpHit2.x * jumpHit2.relativeTo.dir;
                             }
+                            var var548: Bool;
                             if ((e1.cx + e1.xr) * 24.0 >= var490 - jumpHit2.widPx * 0.5 - e1.radius * 0.75) {
+                                var var520: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var520 = jumpHit2.x;
                                 } else {
+                                    var relativeTo18: Entity;
                                     relativeTo18 = jumpHit2.relativeTo;
                                     var520 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + jumpHit2.x * jumpHit2.relativeTo.dir;
                                 }
@@ -515,14 +502,18 @@ class Zombie extends en.Mob {
                             } else {
                                 var548 = false;
                             }
+                            var var606: Bool;
                             if (var548) {
+                                var var551: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var551 = jumpHit2.y;
                                 } else {
                                     if (jumpHit2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo19: Entity;
                                         relativeTo19 = jumpHit2.relativeTo;
                                         var551 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - jumpHit2.relativeTo.hei * 0.5 + jumpHit2.y;
                                     } else {
+                                        var relativeTo20: Entity;
                                         relativeTo20 = jumpHit2.relativeTo;
                                         var551 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + jumpHit2.y;
                                     }
@@ -532,13 +523,16 @@ class Zombie extends en.Mob {
                                 var606 = false;
                             }
                             if (var606) {
+                                var var609: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var609 = jumpHit2.y;
                                 } else {
                                     if (jumpHit2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo21: Entity;
                                         relativeTo21 = jumpHit2.relativeTo;
                                         var609 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - jumpHit2.relativeTo.hei * 0.5 + jumpHit2.y;
                                     } else {
+                                        var relativeTo22: Entity;
                                         relativeTo22 = jumpHit2.relativeTo;
                                         var609 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + jumpHit2.y;
                                     }
@@ -555,10 +549,12 @@ class Zombie extends en.Mob {
             } else {
                 var49 = false;
             }
+            var var694: Bool;
             if (var49) {
                 var cd2: tool.Cooldown = this.cd;
                 var var670: Int = 1728053248 | (e1.__uid & 2097151);
                 var cdBaseFps: Float = this.cd.baseFps;
+                var var673: Bool;
                 if (cd2.fastCheck.exists(var670)) {
                     var673 = true;
                 } else {
@@ -571,21 +567,25 @@ class Zombie extends en.Mob {
             }
             if (var694 && !super.moveBlocked()) {
                 var dir2: Int = this.dir;
+                var var698: Int;
                 if (e1 == null) {
                     var698 = this.dir;
                 } else {
                     var698 = ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }
                 if (dir2 == var698) {
+                    var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("jump").power, null, e1);
                     if (a.isSuccess()) {
                         if (Std.is(e1, en.Hero)) {
+                            var cd3: tool.Cooldown;
                             cd3 = this.cd;
                             cd3._unsetK(1226833920);
                         }
                         e1.bump(this.dir * 0.6, -0.04, null);
                     } else {
                         if (a.hitResult == HitResult.Block) {
+                            var cd4: tool.Cooldown;
                             cd4 = this.cd;
                             cd4._unsetK(1226833920);
                             super.get_mvWalk().cancelJump();

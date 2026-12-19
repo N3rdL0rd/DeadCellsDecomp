@@ -53,14 +53,10 @@ class RootTrap extends en.Active {
     }
 
     public override function postUpdate(): Void {
-        var var8: Float;
-        var spr2: HSprite;
-        var var104: Float;
-        var spr3: HSprite;
-        var var148: Float;
         super.postUpdate();
         if (this.victim != null) {
             var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(132120576);
+            var var8: Float;
             if (get2 == null) {
                 var8 = 0.0;
             } else {
@@ -70,13 +66,17 @@ class RootTrap extends en.Active {
                 super.colorBlink(16711680, 0.5, 0.1);
             }
             if (!this.cd._hasSetS(-1889533952, Math.random() * 0.2, false)) {
+                var spr2: HSprite;
                 spr2 = this.spr;
+                var var104: Float;
                 var104 = spr2.x + Math.random() * (Std.random(2) * 2 - 1);
                 spr2.posChanged = true;
                 spr2.x = var104;
             }
             if (!this.cd._hasSetS(-1887436800, Math.random() * 0.2, false)) {
+                var spr3: HSprite;
                 spr3 = this.spr;
+                var var148: Float;
                 var148 = spr3.y + Math.random() * (Std.random(2) * 2 - 1);
                 spr3.posChanged = true;
                 spr3.y = var148;
@@ -85,181 +85,6 @@ class RootTrap extends en.Active {
     }
 
     public override function fixedUpdate(): Void {
-        var victim6: en.Mob;
-        var var139: Float;
-        var var140: Float;
-        var var145: Float;
-        var var15: Float;
-        var var19: Bool;
-        var var23: tool.Team.TeamMobIterator;
-        var var165: tool.Team;
-        var team2: tool.Team;
-        var team3: tool.Team;
-        var team4: tool.Team;
-        var teamOpposingTeams: Array<tool.Team>;
-        var teamIdx2: Int;
-        var team5: tool.Team;
-        var teamOpposingTeams2: Array<tool.Team>;
-        var teamIdx3: Int;
-        var e: en.Mob;
-        var activeCells2: haxe.ds.IntMap<Dynamic>;
-        var cx2: Int;
-        var var191: Int;
-        var cy2: Int;
-        var coordId2: Int;
-        var exists3: Bool;
-        var is2: Bool;
-        var var31: Bool;
-        var var29: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var wid2: Int;
-        var eCx2: Int;
-        var var219: Int;
-        var eCy2: Int;
-        var var229: Bool;
-        var cx3: Int;
-        var cx4: Float;
-        var xr2: Float;
-        var var238: Int;
-        var cy3: Int;
-        var cy4: Float;
-        var yr2: Float;
-        var var244: Float;
-        var hei2: Float;
-        var var251: Int;
-        var eCx3: Int;
-        var eCx4: Float;
-        var eXr: Float;
-        var var260: Int;
-        var eCy3: Int;
-        var eCy4: Float;
-        var var264: Float;
-        var var268: Int;
-        var var269: Int;
-        var var40: Int;
-        var var41: Int;
-        var var42: Int;
-        var var271: LevelMap;
-        var wid3: Int;
-        var var290: Bool;
-        var wid5: Int;
-        var var33: LevelMap;
-        var var309: Array<Int>;
-        var var310: Int;
-        var var312: Int;
-        var var314: Int;
-        var var48: Bool;
-        var var357: LevelMap;
-        var var359: Int;
-        var wid6: Int;
-        var var362: Int;
-        var var50: Bool;
-        var fastSpots2: Array<SpotFlags>;
-        var var51: SpotFlags;
-        var var370: Int;
-        var var376: LevelMap;
-        var wid7: Int;
-        var var398: Bool;
-        var wid8: Int;
-        var var46: LevelMap;
-        var var417: Array<Int>;
-        var var418: Int;
-        var var420: Int;
-        var var422: Int;
-        var var52: Bool;
-        var var467: LevelMap;
-        var var469: Int;
-        var wid9: Int;
-        var var472: Int;
-        var var53: Bool;
-        var fastSpots3: Array<SpotFlags>;
-        var var477: SpotFlags;
-        var var481: Int;
-        var var486: Bool;
-        var var489: Int;
-        var var490: Int;
-        var var492: Int;
-        var var494: Int;
-        var var495: Bool;
-        var var496: Int;
-        var var497: Int;
-        var var498: Int;
-        var var499: Int;
-        var var500: Int;
-        var var502: Int;
-        var var57: Int;
-        var var58: Int;
-        var var503: Bool;
-        var var60: Int;
-        var var506: LevelMap;
-        var wid4: Int;
-        var var525: Bool;
-        var wid10: Int;
-        var var539: LevelMap;
-        var var545: Array<Int>;
-        var var546: Int;
-        var var548: Int;
-        var var550: Int;
-        var var66: Bool;
-        var var593: LevelMap;
-        var var595: Int;
-        var wid11: Int;
-        var var598: Int;
-        var var68: Bool;
-        var fastSpots4: Array<SpotFlags>;
-        var var603: SpotFlags;
-        var var607: Int;
-        var var613: Int;
-        var var619: Int;
-        var var622: LevelMap;
-        var wid12: Int;
-        var var644: Bool;
-        var wid13: Int;
-        var var658: LevelMap;
-        var var664: Array<Int>;
-        var var665: Int;
-        var var667: Int;
-        var var669: Int;
-        var var713: Bool;
-        var var715: LevelMap;
-        var var717: Int;
-        var wid14: Int;
-        var var720: Int;
-        var var723: Bool;
-        var fastSpots5: Array<SpotFlags>;
-        var var726: SpotFlags;
-        var var730: Int;
-        var var736: Int;
-        var var740: Int;
-        var var741: Int;
-        var var742: Int;
-        var var743: Int;
-        var var69: ((Int, Int) -> Bool);
-        var var747: Int;
-        var var748: Int;
-        var var750: Int;
-        var var752: Int;
-        var var753: Bool;
-        var var754: Int;
-        var var755: Int;
-        var var756: Int;
-        var var757: Int;
-        var var760: Int;
-        var var762: Int;
-        var var763: Int;
-        var var764: Int;
-        var var765: Bool;
-        var var768: Int;
-        var var770: Bool;
-        var var772: Int;
-        var var778: Int;
-        var var780: Bool;
-        var var782: Int;
-        var spr2: HSprite;
-        var pivot2: SpritePivot;
-        var lib4: SpriteLib;
-        var lib5: SpriteLib;
         var var76: String = "";
         var lib6: SpriteLib;
         var groupName3: String;
@@ -346,6 +171,7 @@ class RootTrap extends en.Active {
         var var1115: Float;
         var victim3: en.Mob;
         super.fixedUpdate();
+        var var15: Float;
         if (this.victim != null) {
             var victim4: en.Mob = this.victim;
             if (victim4.life <= 0 || victim4.destroyed || !this.victim.canBeHitBy(this)) {
@@ -356,14 +182,19 @@ class RootTrap extends en.Active {
             }
             var victim5: en.Mob = this.victim;
             var exists2: Bool = this.activeCells.exists(Const.coordId(victim5.cx - this.cx, victim5.cy - this.cy));
+            var var19: Bool;
             if (!exists2) {
+                var victim6: en.Mob;
                 victim6 = this.victim;
+                var var139: Float;
                 if (victim6 == null) {
                     var139 = 99999.0;
                 } else {
+                    var var140: Float;
                     if (victim6 == null) {
                         var140 = 99999.0;
                     } else {
+                        var var145: Float;
                         var145 = this.cx + this.xr - (victim6.cx + victim6.xr);
                         var15 = this.cy + this.yr - 0.020833333333333332 * this.hei - (victim6.cy + victim6.yr - 0.020833333333333332 * victim6.hei);
                         var140 = var145 * var145 + var15 * var15;
@@ -386,51 +217,75 @@ class RootTrap extends en.Active {
             }
         }
         if (this.victim == null) {
+            var var23: tool.Team.TeamMobIterator;
             if (this._team == null) {
                 var23 = null;
             } else {
+                var var165: tool.Team;
                 var165 = this._team;
                 var23 = var165.opponentMobsIterator.reset(var165);
             }
             while (true) {
+                var team2: tool.Team;
                 team2 = var23.team;
                 if (var23.team.opposingTeams == null) {
                     break;
                 }
+                var team3: tool.Team;
                 team3 = var23.team;
                 if (var23.teamIdx >= var23.team.opposingTeams.length) {
                     break;
                 }
+                var team4: tool.Team;
                 team4 = var23.team;
+                var teamOpposingTeams: Array<tool.Team>;
                 teamOpposingTeams = cast var23.team.opposingTeams;
+                var teamIdx2: Int;
                 teamIdx2 = var23.teamIdx;
                 if (teamOpposingTeams[var23.teamIdx] != null) {
+                    var team5: tool.Team;
                     team5 = var23.team;
+                    var teamOpposingTeams2: Array<tool.Team>;
                     teamOpposingTeams2 = cast var23.team.opposingTeams;
+                    var teamIdx3: Int;
                     teamIdx3 = var23.teamIdx;
                     if (var23.memberIdx >= teamOpposingTeams2[var23.teamIdx].asMobs.length) {
                         break;
                     }
+                    var e: en.Mob;
                     e = var23.next();
+                    var activeCells2: haxe.ds.IntMap<Dynamic>;
                     activeCells2 = this.activeCells;
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var191: Int;
                     var191 = e.cx - this.cx;
+                    var cy2: Int;
                     cy2 = this.cy;
+                    var coordId2: Int;
                     coordId2 = Const.coordId(var191, e.cy - this.cy);
+                    var exists3: Bool;
                     exists3 = activeCells2.exists(coordId2);
+                    var var229: Bool;
                     if (exists3 && e.canBeHitBy(this)) {
+                        var is2: Bool;
                         is2 = Std.is(e, en.inter.Door);
+                        var var31: Bool;
                         if (!is2 && !Std.is(e, en.active.EtheralDoorSocle)) {
                             var31 = false;
                         } else {
+                            var var29: LevelMap;
                             if (this._level == null) {
                                 var29 = null;
                             } else {
                                 var29 = this._level.map;
                             }
+                            var eCx: Int;
                             eCx = e.cx;
+                            var eCy: Int;
                             eCy = e.cy;
                             if (eCx >= 0 && eCx < var29.wid && eCy >= 0 && eCy < var29.hei) {
+                                var wid2: Int;
                                 wid2 = var29.wid;
                                 var31 = var29.collisions[eCx + eCy * var29.wid] & 1 != 0;
                             } else {
@@ -438,50 +293,85 @@ class RootTrap extends en.Active {
                             }
                         }
                         if (var31) {
+                            var eCx2: Int;
                             eCx2 = e.cx;
+                            var var219: Int;
                             var219 = e.cx - 1;
+                            var eCy2: Int;
                             eCy2 = e.cy;
                             var229 = super.sightCheckCase(var219, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
                         } else {
+                            var cx3: Int;
                             cx3 = this.cx;
+                            var cx4: Float;
                             cx4 = this.cx;
+                            var xr2: Float;
                             xr2 = this.xr;
+                            var var238: Int;
                             var238 = Std.int((cx4 + this.xr) * 24.0 / 24.0);
+                            var cy3: Int;
                             cy3 = this.cy;
+                            var cy4: Float;
                             cy4 = this.cy;
+                            var yr2: Float;
                             yr2 = this.yr;
+                            var var244: Float;
                             var244 = (cy4 + this.yr) * 24.0;
+                            var hei2: Float;
                             hei2 = this.hei;
+                            var var251: Int;
                             var251 = Std.int((var244 - this.hei * 0.5) / 24.0);
+                            var eCx3: Int;
                             eCx3 = e.cx;
+                            var eCx4: Float;
                             eCx4 = e.cx;
+                            var eXr: Float;
                             eXr = e.xr;
+                            var var260: Int;
                             var260 = Std.int((eCx4 + e.xr) * 24.0 / 24.0);
+                            var eCy3: Int;
                             eCy3 = e.cy;
+                            var eCy4: Float;
                             eCy4 = e.cy;
                             var15 = e.yr;
+                            var var264: Float;
                             var264 = (eCy4 + var15) * 24.0;
                             var15 = e.hei;
                             var15 = e.hei * 0.5;
+                            var var268: Int;
                             var268 = Std.int((var264 - var15) / 24.0);
                             if (null != null) {
+                                var var269: Int;
                                 var269 = var238;
+                                var var40: Int;
                                 var40 = var251;
+                                var var41: Int;
                                 var41 = var260;
+                                var var42: Int;
                                 var42 = var268;
+                                var var271: LevelMap;
                                 if (this._level == null) {
                                     var271 = null;
                                 } else {
                                     var271 = this._level.map;
                                 }
+                                var var33: LevelMap;
+                                var var309: Array<Int>;
+                                var var310: Int;
+                                var var312: Int;
+                                var var314: Int;
+                                var var48: Bool;
                                 if (var238 >= 0 && var238 < var271.wid && var251 >= 0 && var251 < var271.hei) {
+                                    var var290: Bool;
                                     if (var238 >= 0 && var238 < var271.wid && var251 >= 0 && var251 < var271.hei) {
+                                        var wid3: Int;
                                         wid3 = var271.wid;
                                         var290 = var271.collisions[var238 + var251 * var271.wid] & 1 != 0;
                                     } else {
                                         var290 = true;
                                     }
                                     if (var290) {
+                                        var wid5: Int;
                                         wid5 = var271.wid;
                                         if (var271.collisions[var238 + var251 * var271.wid] & 4 == 0) {
                                             if (false) {
@@ -544,21 +434,29 @@ class RootTrap extends en.Active {
                                         var48 = false;
                                     }
                                 }
+                                var var50: Bool;
                                 if (!var48) {
+                                    var var357: LevelMap;
                                     if (this._level == null) {
                                         var357 = null;
                                     } else {
                                         var357 = this._level.map;
                                     }
+                                    var var359: Int;
                                     var359 = cast(null, Int);
+                                    var wid6: Int;
                                     wid6 = var357.wid;
+                                    var var362: Int;
                                     var362 = var238 + var251 * var357.wid;
                                     if (var362 >= var357.fastSpots.length) {
                                         var50 = false;
                                     } else {
+                                        var fastSpots2: Array<SpotFlags>;
                                         fastSpots2 = cast var357.fastSpots;
+                                        var var51: SpotFlags;
                                         var51 = var357.fastSpots[var362];
                                         if (var51 != null) {
+                                            var var370: Int;
                                             if (var359 > 31) {
                                                 var370 = var51.high;
                                             } else {
@@ -572,20 +470,31 @@ class RootTrap extends en.Active {
                                 } else {
                                     var50 = true;
                                 }
+                                var var486: Bool;
                                 if (var50) {
+                                    var var376: LevelMap;
                                     if (this._level == null) {
                                         var376 = null;
                                     } else {
                                         var376 = this._level.map;
                                     }
+                                    var var46: LevelMap;
+                                    var var417: Array<Int>;
+                                    var var418: Int;
+                                    var var420: Int;
+                                    var var422: Int;
+                                    var var52: Bool;
                                     if (var260 >= 0 && var260 < var376.wid && var268 >= 0 && var268 < var376.hei) {
+                                        var var398: Bool;
                                         if (var260 >= 0 && var260 < var376.wid && var268 >= 0 && var268 < var376.hei) {
+                                            var wid7: Int;
                                             wid7 = var376.wid;
                                             var398 = var376.collisions[var260 + var268 * var376.wid] & 1 != 0;
                                         } else {
                                             var398 = true;
                                         }
                                         if (var398) {
+                                            var wid8: Int;
                                             wid8 = var376.wid;
                                             if (var376.collisions[var260 + var268 * var376.wid] & 4 == 0) {
                                                 if (false) {
@@ -648,21 +557,29 @@ class RootTrap extends en.Active {
                                             var52 = false;
                                         }
                                     }
+                                    var var53: Bool;
                                     if (!var52) {
+                                        var var467: LevelMap;
                                         if (this._level == null) {
                                             var467 = null;
                                         } else {
                                             var467 = this._level.map;
                                         }
+                                        var var469: Int;
                                         var469 = cast(null, Int);
+                                        var wid9: Int;
                                         wid9 = var467.wid;
+                                        var var472: Int;
                                         var472 = var260 + var268 * var467.wid;
                                         if (var472 >= var467.fastSpots.length) {
                                             var53 = false;
                                         } else {
+                                            var fastSpots3: Array<SpotFlags>;
                                             fastSpots3 = cast var467.fastSpots;
+                                            var var477: SpotFlags;
                                             var477 = var467.fastSpots[var472];
                                             if (var477 != null) {
+                                                var var481: Int;
                                                 if (var469 > 31) {
                                                     var481 = var477.high;
                                                 } else {
@@ -683,10 +600,15 @@ class RootTrap extends en.Active {
                                 if (var486) {
                                     var229 = false;
                                 } else {
+                                    var var489: Int;
                                     var489 = var268 - var251;
+                                    var var490: Int;
                                     var490 = var260 - var238;
+                                    var var492: Int;
                                     var492 = (var489 < 0 ? -var489 : var489);
+                                    var var494: Int;
                                     var494 = (var490 < 0 ? -var490 : var490);
+                                    var var495: Bool;
                                     var495 = var492 > var494;
                                     if (var492 > var494) {
                                         var269 = var251;
@@ -695,39 +617,59 @@ class RootTrap extends en.Active {
                                         var42 = var260;
                                     }
                                     if (var41 < var269) {
+                                        var var496: Int;
                                         var496 = var269;
                                         var269 = var41;
                                         var41 = var496;
+                                        var var497: Int;
                                         var497 = var40;
                                         var40 = var42;
                                         var42 = var497;
                                     }
+                                    var var498: Int;
                                     var498 = var41 - var269;
+                                    var var499: Int;
                                     var499 = var42 - var40;
                                     var15 = (var42 - var40 < 0 ? -var499 : var499);
+                                    var var500: Int;
                                     var500 = Math.floor(var15);
                                     var15 = var498;
                                     var15 /= 2.0;
+                                    var var502: Int;
                                     var502 = Math.floor(var15);
+                                    var var57: Int;
                                     var57 = var40;
+                                    var var58: Int;
                                     var58 = (var40 < var42 ? 1 : -1);
+                                    var var503: Bool;
                                     var503 = true;
                                     if (var495) {
+                                        var var60: Int;
                                         var60 = var41 + 1;
                                         for (var504 in var269...var60) {
+                                            var var506: LevelMap;
                                             if (this._level == null) {
                                                 var506 = null;
                                             } else {
                                                 var506 = this._level.map;
                                             }
+                                            var var539: LevelMap;
+                                            var var545: Array<Int>;
+                                            var var546: Int;
+                                            var var548: Int;
+                                            var var550: Int;
+                                            var var66: Bool;
                                             if (var57 >= 0 && var57 < var506.wid && var504 >= 0 && var504 < var506.hei) {
+                                                var var525: Bool;
                                                 if (var57 >= 0 && var57 < var506.wid && var504 >= 0 && var504 < var506.hei) {
+                                                    var wid4: Int;
                                                     wid4 = var506.wid;
                                                     var525 = var506.collisions[var57 + var504 * var506.wid] & 1 != 0;
                                                 } else {
                                                     var525 = true;
                                                 }
                                                 if (var525) {
+                                                    var wid10: Int;
                                                     wid10 = var506.wid;
                                                     if (var506.collisions[var57 + var504 * var506.wid] & 4 == 0) {
                                                         if (false) {
@@ -790,21 +732,29 @@ class RootTrap extends en.Active {
                                                     var66 = false;
                                                 }
                                             }
+                                            var var68: Bool;
                                             if (!var66) {
+                                                var var593: LevelMap;
                                                 if (this._level == null) {
                                                     var593 = null;
                                                 } else {
                                                     var593 = this._level.map;
                                                 }
+                                                var var595: Int;
                                                 var595 = cast(null, Int);
+                                                var wid11: Int;
                                                 wid11 = var593.wid;
+                                                var var598: Int;
                                                 var598 = var57 + var504 * var593.wid;
                                                 if (var598 >= var593.fastSpots.length) {
                                                     var68 = false;
                                                 } else {
+                                                    var fastSpots4: Array<SpotFlags>;
                                                     fastSpots4 = cast var593.fastSpots;
+                                                    var var603: SpotFlags;
                                                     var603 = var593.fastSpots[var598];
                                                     if (var603 != null) {
+                                                        var var607: Int;
                                                         if (var595 > 31) {
                                                             var607 = var603.high;
                                                         } else {
@@ -822,6 +772,7 @@ class RootTrap extends en.Active {
                                                 var503 = false;
                                                 break;
                                             }
+                                            var var613: Int;
                                             var613 = var502 - var500;
                                             var502 = var613;
                                             if (var613 < 0) {
@@ -830,21 +781,32 @@ class RootTrap extends en.Active {
                                             }
                                         }
                                     } else {
+                                        var var619: Int;
                                         var619 = var41 + 1;
                                         for (var620 in var269...var619) {
+                                            var var622: LevelMap;
                                             if (this._level == null) {
                                                 var622 = null;
                                             } else {
                                                 var622 = this._level.map;
                                             }
+                                            var var658: LevelMap;
+                                            var var664: Array<Int>;
+                                            var var665: Int;
+                                            var var667: Int;
+                                            var var669: Int;
+                                            var var713: Bool;
                                             if (var620 >= 0 && var620 < var622.wid && var57 >= 0 && var57 < var622.hei) {
+                                                var var644: Bool;
                                                 if (var620 >= 0 && var620 < var622.wid && var57 >= 0 && var57 < var622.hei) {
+                                                    var wid12: Int;
                                                     wid12 = var622.wid;
                                                     var644 = var622.collisions[var620 + var57 * var622.wid] & 1 != 0;
                                                 } else {
                                                     var644 = true;
                                                 }
                                                 if (var644) {
+                                                    var wid13: Int;
                                                     wid13 = var622.wid;
                                                     if (var622.collisions[var620 + var57 * var622.wid] & 4 == 0) {
                                                         if (false) {
@@ -907,21 +869,29 @@ class RootTrap extends en.Active {
                                                     var713 = false;
                                                 }
                                             }
+                                            var var723: Bool;
                                             if (!var713) {
+                                                var var715: LevelMap;
                                                 if (this._level == null) {
                                                     var715 = null;
                                                 } else {
                                                     var715 = this._level.map;
                                                 }
+                                                var var717: Int;
                                                 var717 = cast(null, Int);
+                                                var wid14: Int;
                                                 wid14 = var715.wid;
+                                                var var720: Int;
                                                 var720 = var620 + var57 * var715.wid;
                                                 if (var720 >= var715.fastSpots.length) {
                                                     var723 = false;
                                                 } else {
+                                                    var fastSpots5: Array<SpotFlags>;
                                                     fastSpots5 = cast var715.fastSpots;
+                                                    var var726: SpotFlags;
                                                     var726 = var715.fastSpots[var720];
                                                     if (var726 != null) {
+                                                        var var730: Int;
                                                         if (var717 > 31) {
                                                             var730 = var726.high;
                                                         } else {
@@ -939,6 +909,7 @@ class RootTrap extends en.Active {
                                                 var503 = false;
                                                 break;
                                             }
+                                            var var736: Int;
                                             var736 = var502 - var500;
                                             var502 = var736;
                                             if (var736 < 0) {
@@ -950,20 +921,30 @@ class RootTrap extends en.Active {
                                     var229 = var503;
                                 }
                             } else {
+                                var var740: Int;
                                 var740 = var238;
+                                var var741: Int;
                                 var741 = var251;
+                                var var742: Int;
                                 var742 = var260;
+                                var var743: Int;
                                 var743 = var268;
+                                var var69: ((Int, Int) -> Bool);
                                 if (false) {
                                     var69 = this.isPositionEmptyWithoutOneWay;
                                 } else {
                                     var69 = this.isPositionEmpty;
                                 }
                                 if (var69(var238, var251) && var69(var260, var268)) {
+                                    var var747: Int;
                                     var747 = var268 - var251;
+                                    var var748: Int;
                                     var748 = var260 - var238;
+                                    var var750: Int;
                                     var750 = (var747 < 0 ? -var747 : var747);
+                                    var var752: Int;
                                     var752 = (var748 < 0 ? -var748 : var748);
+                                    var var753: Bool;
                                     var753 = var750 > var752;
                                     if (var750 > var752) {
                                         var740 = var251;
@@ -972,31 +953,43 @@ class RootTrap extends en.Active {
                                         var743 = var260;
                                     }
                                     if (var742 < var740) {
+                                        var var754: Int;
                                         var754 = var740;
                                         var740 = var742;
                                         var742 = var754;
+                                        var var755: Int;
                                         var755 = var741;
                                         var741 = var743;
                                         var743 = var755;
                                     }
+                                    var var756: Int;
                                     var756 = var742 - var740;
+                                    var var757: Int;
                                     var757 = var743 - var741;
                                     var15 = (var743 - var741 < 0 ? -var757 : var757);
+                                    var var760: Int;
                                     var760 = Math.floor(var15);
                                     var15 = var756;
                                     var15 /= 2.0;
+                                    var var762: Int;
                                     var762 = Math.floor(var15);
+                                    var var763: Int;
                                     var763 = var741;
+                                    var var764: Int;
                                     var764 = (var741 < var743 ? 1 : -1);
+                                    var var765: Bool;
                                     var765 = true;
                                     if (var753) {
+                                        var var768: Int;
                                         var768 = var742 + 1;
                                         for (var769 in var740...var768) {
+                                            var var770: Bool;
                                             var770 = var69(var763, var769);
                                             if (!var770) {
                                                 var765 = false;
                                                 break;
                                             }
+                                            var var772: Int;
                                             var772 = var762 - var760;
                                             var762 = var772;
                                             if (var772 < 0) {
@@ -1005,13 +998,16 @@ class RootTrap extends en.Active {
                                             }
                                         }
                                     } else {
+                                        var var778: Int;
                                         var778 = var742 + 1;
                                         for (var779 in var740...var778) {
+                                            var var780: Bool;
                                             var780 = var69(var779, var763);
                                             if (!var780) {
                                                 var765 = false;
                                                 break;
                                             }
+                                            var var782: Int;
                                             var782 = var762 - var760;
                                             var762 = var782;
                                             if (var782 < 0) {
@@ -1031,6 +1027,7 @@ class RootTrap extends en.Active {
                     }
                     if (var229) {
                         this.victim = e;
+                        var spr2: HSprite;
                         spr2 = this.spr;
                         if (null != null) {
                             if (null.pages == null || null.pages.length == 0) {
@@ -1044,9 +1041,12 @@ class RootTrap extends en.Active {
                                 spr2.lib.addChild(spr2);
                             }
                             if (spr2.pivot.isUndefined) {
+                                var pivot2: SpritePivot;
                                 pivot2 = spr2.pivot;
+                                var lib4: SpriteLib;
                                 lib4 = spr2.lib;
                                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
+                                var lib5: SpriteLib;
                                 lib5 = spr2.lib;
                                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
                                 pivot2.usingFactor = true;

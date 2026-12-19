@@ -113,14 +113,6 @@ class PetMob extends en.Mob {
     public function getJumpingSpot(): { var x: Int; var y: Int; } {
         var var5: Array<{ var x: Int; var y: Int; }>;
         var points: Array<tool.CPoint>;
-        var var54: Float;
-        var item2: { var x: Int; var y: Int; };
-        var viewport2: Viewport;
-        var var84: Float;
-        var var96: Float;
-        var var30: Bool;
-        var var105: tool.DecisionHelper.DecisionElement;
-        var var129: tool.DecisionHelper.DecisionElement;
         if (this.parent.get_pf() != null) {
             var5 = ([] : Array<{ var x: Int; var y: Int; }>);
             points = this.parent.get_pf().getPoints();
@@ -134,6 +126,7 @@ class PetMob extends en.Mob {
         var dhElementsCount: Int = dh.elementsCount;
         for (var41 in 0...dhElementsCount) {
             if (!dh.all[var41].out) {
+                var var54: Float;
                 var54 = Math.abs(this.parent.cx - (cast dh.all[var41].item : { var x: Int; var y: Int; }).x);
                 if (!(cast(this.teleJumpInf.props.range, Int) >= var54)) {
                     dh.all[var41].out = true;
@@ -143,15 +136,21 @@ class PetMob extends en.Mob {
         var dhElementsCount2: Int = dh.elementsCount;
         for (var64 in 0...dhElementsCount2) {
             if (!dh.all[var64].out) {
+                var item2: { var x: Int; var y: Int; };
                 item2 = dh.all[var64].item;
+                var viewport2: Viewport;
                 viewport2 = this._level.viewport;
+                var var84: Float;
                 var84 = item2.x * 24 - viewport2.x;
+                var var30: Bool;
                 if (((viewport2.wid >> 1) + 100 : Float) >= (var84 < 0.0 ? -var84 : var84)) {
+                    var var96: Float;
                     var96 = item2.y * 24 - viewport2.y;
                     var30 = (var96 < 0.0 ? -var96 : var96) <= ((viewport2.hei >> 1) + 100 : Float);
                 } else {
                     var30 = false;
                 }
+                var var105: tool.DecisionHelper.DecisionElement;
                 var105 = dh.all[var64];
                 var105.score += (var30 ? 2.0 : 0.0);
             }
@@ -160,6 +159,7 @@ class PetMob extends en.Mob {
         for (var113 in 0...dhElementsCount3) {
             if (!dh.all[var113].out) {
                 dh.all[var113].item;
+                var var129: tool.DecisionHelper.DecisionElement;
                 var129 = dh.all[var113];
                 var129.score += Math.random();
             }
@@ -270,23 +270,20 @@ class PetMob extends en.Mob {
     }
 
     public function moveSpeedDistMul(): Float {
-        var var2: Float;
-        var var23: Float;
-        var var31: Float;
-        var var37: Float;
-        var var45: Float;
         var distRatio: Float;
-        var var62: Float;
-        var var77: Float;
-        var var87: Float;
         if (this.parent != null) {
             var parent3: Entity = this.parent;
+            var var2: Float;
             if (parent3 == null) {
                 var2 = 99999.0;
             } else {
+                var var23: Float;
                 var23 = (this.cx + this.xr) * 24.0;
+                var var31: Float;
                 var31 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var var37: Float;
                 var37 = (parent3.cx + parent3.xr) * 24.0;
+                var var45: Float;
                 var45 = (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5;
                 var2 = Math.sqrt((var23 - var37) * (var23 - var37) + (var31 - var45) * (var31 - var45));
             }
@@ -298,18 +295,21 @@ class PetMob extends en.Mob {
         var speedComboRun2: Float = parent2.speedComboRun;
         var spdComboKills2: Float = parent2.spdComboKills;
         var props2: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = parent2.get_infos().props;
+        var var62: Float;
         if (spdComboKills2 >= props2.speedComboMaxMobs) {
             var62 = 1.0;
         } else {
             var62 = (parent2.spdComboKills >= parent2.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0);
         }
         var var71: Float = 1.0 + speedComboRun2 * var62;
+        var var77: Float;
         if (parent2.affects[116].length > 0) {
             var77 = parent2.getHighestAffectValue(116);
         } else {
             var77 = 0.0;
         }
         var var78: Float = var71 + var77;
+        var var87: Float;
         if (parent2.affects[72].length > 0) {
             var87 = parent2.runSpeedOnTrap;
         } else {
@@ -321,7 +321,6 @@ class PetMob extends en.Mob {
     }
 
     public function depop(): Void {
-        var var74: Bool;
         if (this._level != null) {
             this._level.lAudio.playEventAt(this.getDepopSound(), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
@@ -337,6 +336,7 @@ class PetMob extends en.Mob {
         }
         fx2.dirtExplosion(var44, var56, 24.0, cast(flesh12, Int), cast(this._infos.flesh2, Int));
         super.destroy();
+        var var74: Bool;
         if ((cast this.parent : en.Hero) != null) {
             var parent2: en.Hero = (cast this.parent : en.Hero);
             var74 = !(parent2.life > 0 && !parent2.destroyed);
@@ -357,21 +357,21 @@ class PetMob extends en.Mob {
     }
 
     public function restoreItem(): Void {
-        var oldSkill: OldSkill;
-        var oldCD: Float;
-        var rep: tool.InventItem;
-        var s: OldSkill;
         var heroParent: en.Hero = cast this.parent;
         for (i in (cast heroParent.inventory.items : Array<tool.InventItem>)) {
             if (i.hasTag("PetBuff") && i.permanentId == this.item.permanentId) {
+                var oldCD: Float;
                 if ((cast this.parent : en.Hero).activeSkillsManager.getOldSkill(i) != null) {
+                    var oldSkill: OldSkill;
                     oldSkill = (cast this.parent : en.Hero).activeSkillsManager.getOldSkill(i);
                     oldCD = oldSkill.framesToSec(oldSkill.coolDownF);
                 } else {
                     oldCD = 0.0;
                 }
+                var rep: tool.InventItem;
                 rep = (cast this.parent : en.Hero).transformInventoryItem(i, null);
                 if (rep != null) {
+                    var s: OldSkill;
                     s = (cast this.parent : en.Hero).activeSkillsManager.getOldSkill(rep);
                     if (s != null && oldCD < s.framesToSec(s.coolDownMaxF)) {
                         (cast this.parent : en.Hero).startCooldownForItem(rep, null);
@@ -386,10 +386,6 @@ class PetMob extends en.Mob {
     }
 
     public function buff(): Void {
-        var var28: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
-        var item3: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var12: String = "";
         var var15: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         var item5: tool.InventItem;
@@ -404,13 +400,17 @@ class PetMob extends en.Mob {
         var item7: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
+        var var28: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         if (this._buffedInfCache != null) {
             var28 = this._buffedInfCache;
         } else {
             if (this._baseInfCache == null) {
+                var item3: tool.InventItem;
                 item3 = this.item;
                 if (item3._itemData == null) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
+                    var kind2: tool.InventItemKind;
                     kind2 = item3.kind;
                     switch (kind2) {
                         case Weapon(enumParam115):
@@ -549,120 +549,20 @@ class PetMob extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var var7: Float;
-        var var69: Float;
-        var var76: Float;
-        var var89: Float;
-        var var15: Bool;
-        var var21: Bool;
-        var var19: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var var123: Bool;
-        var var132: Int;
-        var var145: Int;
-        var var154: Int;
-        var var167: Int;
-        var var168: Int;
-        var var30: Int;
-        var var31: Int;
-        var var32: Int;
-        var var170: LevelMap;
-        var var23: LevelMap;
-        var var38: Bool;
-        var var256: LevelMap;
-        var var258: Int;
-        var var261: Int;
-        var var41: Bool;
-        var var42: SpotFlags;
-        var var266: Int;
-        var var272: LevelMap;
-        var var36: LevelMap;
-        var var45: Bool;
-        var var363: LevelMap;
-        var var365: Int;
-        var var368: Int;
-        var var46: Bool;
-        var var373: SpotFlags;
-        var var377: Int;
-        var var382: Bool;
-        var var385: Int;
-        var var386: Int;
-        var var388: Int;
-        var var390: Int;
-        var var391: Bool;
-        var var392: Int;
-        var var393: Int;
-        var var394: Int;
-        var var395: Int;
-        var var397: Int;
-        var var401: Int;
-        var var50: Int;
-        var var51: Int;
-        var var402: Bool;
-        var var53: Int;
-        var var405: LevelMap;
-        var wid2: Int;
-        var var424: Bool;
-        var wid3: Int;
-        var var438: LevelMap;
-        var var59: Bool;
-        var var492: LevelMap;
-        var var494: Int;
-        var wid4: Int;
-        var var497: Int;
-        var var61: Bool;
-        var var502: SpotFlags;
-        var var506: Int;
-        var var512: Int;
-        var var518: Int;
-        var var521: LevelMap;
-        var wid5: Int;
-        var var543: Bool;
-        var wid6: Int;
-        var var557: LevelMap;
-        var var612: Bool;
-        var var614: LevelMap;
-        var var616: Int;
-        var wid7: Int;
-        var var619: Int;
-        var var622: Bool;
-        var var625: SpotFlags;
-        var var629: Int;
-        var var635: Int;
-        var var639: Int;
-        var var640: Int;
-        var var641: Int;
-        var var642: Int;
-        var isPositionEmptyWithoutOneWay2: ((Int, Int) -> Bool);
-        var var646: Int;
-        var var647: Int;
-        var var649: Int;
-        var var651: Int;
-        var var652: Bool;
-        var var653: Int;
-        var var654: Int;
-        var var655: Int;
-        var var656: Int;
-        var var660: Int;
-        var var664: Int;
-        var var665: Int;
-        var var666: Int;
-        var var667: Bool;
-        var var670: Int;
-        var var674: Int;
-        var var680: Int;
-        var var684: Int;
-        var var690: LevelMap;
         var d: Float = cast 15;
+        var var15: Bool;
         if (e.cy >= this.cy - 2 && this.cy + 1 >= e.cy) {
+            var var7: Float;
             if (e == null) {
                 var7 = 99999.0;
             } else {
+                var var69: Float;
                 if (e == null) {
                     var69 = 99999.0;
                 } else {
+                    var var76: Float;
                     var76 = this.cx + this.xr - (e.cx + e.xr);
+                    var var89: Float;
                     var89 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     var69 = var76 * var76 + var89 * var89;
                 }
@@ -672,36 +572,52 @@ class PetMob extends en.Mob {
         } else {
             var15 = false;
         }
+        var var123: Bool;
         if (var15) {
+            var var21: Bool;
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var21 = false;
             } else {
+                var var19: LevelMap;
                 if (this._level == null) {
                     var19 = null;
                 } else {
                     var19 = this._level.map;
                 }
+                var eCx: Int;
                 eCx = e.cx;
+                var eCy: Int;
                 eCy = e.cy;
                 var21 = eCx < 0 || eCx >= var19.wid || eCy < 0 || eCy >= var19.hei || var19.collisions[eCx + eCy * var19.wid] & 1 != 0;
             }
             if (var21) {
                 var123 = super.sightCheckCase(e.cx - 1, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
             } else {
+                var var132: Int;
                 var132 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var var145: Int;
                 var145 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var var154: Int;
                 var154 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                var var167: Int;
                 var167 = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                 if (null != null) {
+                    var var168: Int;
                     var168 = var132;
+                    var var30: Int;
                     var30 = var145;
+                    var var31: Int;
                     var31 = var154;
+                    var var32: Int;
                     var32 = var167;
+                    var var170: LevelMap;
                     if (this._level == null) {
                         var170 = null;
                     } else {
                         var170 = this._level.map;
                     }
+                    var var23: LevelMap;
+                    var var38: Bool;
                     if (var132 >= 0 && var132 < var170.wid && var145 >= 0 && var145 < var170.hei) {
                         if (var132 < 0 || var132 >= var170.wid || var145 < 0 || var145 >= var170.hei || var170.collisions[var132 + var145 * var170.wid] & 1 != 0 && var170.collisions[var132 + var145 * var170.wid] & 4 == 0) {
                             if (this._level == null) {
@@ -745,19 +661,25 @@ class PetMob extends en.Mob {
                             var38 = false;
                         }
                     }
+                    var var41: Bool;
                     if (!var38) {
+                        var var256: LevelMap;
                         if (this._level == null) {
                             var256 = null;
                         } else {
                             var256 = this._level.map;
                         }
+                        var var258: Int;
                         var258 = cast(null, Int);
+                        var var261: Int;
                         var261 = var132 + var145 * var256.wid;
                         if (var261 >= var256.fastSpots.length) {
                             var41 = false;
                         } else {
+                            var var42: SpotFlags;
                             var42 = var256.fastSpots[var261];
                             if (var42 != null) {
+                                var var266: Int;
                                 if (var258 > 31) {
                                     var266 = var42.high;
                                 } else {
@@ -771,12 +693,16 @@ class PetMob extends en.Mob {
                     } else {
                         var41 = true;
                     }
+                    var var382: Bool;
                     if (var41) {
+                        var var272: LevelMap;
                         if (this._level == null) {
                             var272 = null;
                         } else {
                             var272 = this._level.map;
                         }
+                        var var36: LevelMap;
+                        var var45: Bool;
                         if (var154 >= 0 && var154 < var272.wid && var167 >= 0 && var167 < var272.hei) {
                             if (var154 < 0 || var154 >= var272.wid || var167 < 0 || var167 >= var272.hei || var272.collisions[var154 + var167 * var272.wid] & 1 != 0 && var272.collisions[var154 + var167 * var272.wid] & 4 == 0) {
                                 if (this._level == null) {
@@ -820,19 +746,25 @@ class PetMob extends en.Mob {
                                 var45 = false;
                             }
                         }
+                        var var46: Bool;
                         if (!var45) {
+                            var var363: LevelMap;
                             if (this._level == null) {
                                 var363 = null;
                             } else {
                                 var363 = this._level.map;
                             }
+                            var var365: Int;
                             var365 = cast(null, Int);
+                            var var368: Int;
                             var368 = var154 + var167 * var363.wid;
                             if (var368 >= var363.fastSpots.length) {
                                 var46 = false;
                             } else {
+                                var var373: SpotFlags;
                                 var373 = var363.fastSpots[var368];
                                 if (var373 != null) {
+                                    var var377: Int;
                                     if (var365 > 31) {
                                         var377 = var373.high;
                                     } else {
@@ -853,10 +785,15 @@ class PetMob extends en.Mob {
                     if (var382) {
                         var123 = false;
                     } else {
+                        var var385: Int;
                         var385 = var167 - var145;
+                        var var386: Int;
                         var386 = var154 - var132;
+                        var var388: Int;
                         var388 = (var385 < 0 ? -var385 : var385);
+                        var var390: Int;
                         var390 = (var386 < 0 ? -var386 : var386);
+                        var var391: Bool;
                         var391 = var388 > var390;
                         if (var388 > var390) {
                             var168 = var145;
@@ -865,36 +802,52 @@ class PetMob extends en.Mob {
                             var32 = var154;
                         }
                         if (var31 < var168) {
+                            var var392: Int;
                             var392 = var168;
                             var168 = var31;
                             var31 = var392;
+                            var var393: Int;
                             var393 = var30;
                             var30 = var32;
                             var32 = var393;
                         }
+                        var var394: Int;
                         var394 = var31 - var168;
+                        var var395: Int;
                         var395 = var32 - var30;
+                        var var397: Int;
                         var397 = Math.floor((var32 - var30 < 0 ? -var395 : var395));
+                        var var401: Int;
                         var401 = Math.floor(var394 / 2.0);
+                        var var50: Int;
                         var50 = var30;
+                        var var51: Int;
                         var51 = (var30 < var32 ? 1 : -1);
+                        var var402: Bool;
                         var402 = true;
                         if (var391) {
+                            var var53: Int;
                             var53 = var31 + 1;
                             for (var403 in var168...var53) {
+                                var var405: LevelMap;
                                 if (this._level == null) {
                                     var405 = null;
                                 } else {
                                     var405 = this._level.map;
                                 }
+                                var var438: LevelMap;
+                                var var59: Bool;
                                 if (var50 >= 0 && var50 < var405.wid && var403 >= 0 && var403 < var405.hei) {
+                                    var var424: Bool;
                                     if (var50 >= 0 && var50 < var405.wid && var403 >= 0 && var403 < var405.hei) {
+                                        var wid2: Int;
                                         wid2 = var405.wid;
                                         var424 = var405.collisions[var50 + var403 * var405.wid] & 1 != 0;
                                     } else {
                                         var424 = true;
                                     }
                                     if (var424) {
+                                        var wid3: Int;
                                         wid3 = var405.wid;
                                         if (var405.collisions[var50 + var403 * var405.wid] & 4 == 0) {
                                             if (this._level == null) {
@@ -941,20 +894,27 @@ class PetMob extends en.Mob {
                                         var59 = false;
                                     }
                                 }
+                                var var61: Bool;
                                 if (!var59) {
+                                    var var492: LevelMap;
                                     if (this._level == null) {
                                         var492 = null;
                                     } else {
                                         var492 = this._level.map;
                                     }
+                                    var var494: Int;
                                     var494 = cast(null, Int);
+                                    var wid4: Int;
                                     wid4 = var492.wid;
+                                    var var497: Int;
                                     var497 = var50 + var403 * var492.wid;
                                     if (var497 >= var492.fastSpots.length) {
                                         var61 = false;
                                     } else {
+                                        var var502: SpotFlags;
                                         var502 = var492.fastSpots[var497];
                                         if (var502 != null) {
+                                            var var506: Int;
                                             if (var494 > 31) {
                                                 var506 = var502.high;
                                             } else {
@@ -972,6 +932,7 @@ class PetMob extends en.Mob {
                                     var402 = false;
                                     break;
                                 }
+                                var var512: Int;
                                 var512 = var401 - var397;
                                 var401 = var512;
                                 if (var512 < 0) {
@@ -980,21 +941,28 @@ class PetMob extends en.Mob {
                                 }
                             }
                         } else {
+                            var var518: Int;
                             var518 = var31 + 1;
                             for (var519 in var168...var518) {
+                                var var521: LevelMap;
                                 if (this._level == null) {
                                     var521 = null;
                                 } else {
                                     var521 = this._level.map;
                                 }
+                                var var557: LevelMap;
+                                var var612: Bool;
                                 if (var519 >= 0 && var519 < var521.wid && var50 >= 0 && var50 < var521.hei) {
+                                    var var543: Bool;
                                     if (var519 >= 0 && var519 < var521.wid && var50 >= 0 && var50 < var521.hei) {
+                                        var wid5: Int;
                                         wid5 = var521.wid;
                                         var543 = var521.collisions[var519 + var50 * var521.wid] & 1 != 0;
                                     } else {
                                         var543 = true;
                                     }
                                     if (var543) {
+                                        var wid6: Int;
                                         wid6 = var521.wid;
                                         if (var521.collisions[var519 + var50 * var521.wid] & 4 == 0) {
                                             if (this._level == null) {
@@ -1041,20 +1009,27 @@ class PetMob extends en.Mob {
                                         var612 = false;
                                     }
                                 }
+                                var var622: Bool;
                                 if (!var612) {
+                                    var var614: LevelMap;
                                     if (this._level == null) {
                                         var614 = null;
                                     } else {
                                         var614 = this._level.map;
                                     }
+                                    var var616: Int;
                                     var616 = cast(null, Int);
+                                    var wid7: Int;
                                     wid7 = var614.wid;
+                                    var var619: Int;
                                     var619 = var519 + var50 * var614.wid;
                                     if (var619 >= var614.fastSpots.length) {
                                         var622 = false;
                                     } else {
+                                        var var625: SpotFlags;
                                         var625 = var614.fastSpots[var619];
                                         if (var625 != null) {
+                                            var var629: Int;
                                             if (var616 > 31) {
                                                 var629 = var625.high;
                                             } else {
@@ -1072,6 +1047,7 @@ class PetMob extends en.Mob {
                                     var402 = false;
                                     break;
                                 }
+                                var var635: Int;
                                 var635 = var401 - var397;
                                 var401 = var635;
                                 if (var635 < 0) {
@@ -1083,16 +1059,26 @@ class PetMob extends en.Mob {
                         var123 = var402;
                     }
                 } else {
+                    var var639: Int;
                     var639 = var132;
+                    var var640: Int;
                     var640 = var145;
+                    var var641: Int;
                     var641 = var154;
+                    var var642: Int;
                     var642 = var167;
+                    var isPositionEmptyWithoutOneWay2: ((Int, Int) -> Bool);
                     isPositionEmptyWithoutOneWay2 = this.isPositionEmptyWithoutOneWay;
                     if (isPositionEmptyWithoutOneWay2(var132, var145) && isPositionEmptyWithoutOneWay2(var154, var167)) {
+                        var var646: Int;
                         var646 = var167 - var145;
+                        var var647: Int;
                         var647 = var154 - var132;
+                        var var649: Int;
                         var649 = (var646 < 0 ? -var646 : var646);
+                        var var651: Int;
                         var651 = (var647 < 0 ? -var647 : var647);
+                        var var652: Bool;
                         var652 = var649 > var651;
                         if (var649 > var651) {
                             var639 = var145;
@@ -1101,27 +1087,38 @@ class PetMob extends en.Mob {
                             var642 = var154;
                         }
                         if (var641 < var639) {
+                            var var653: Int;
                             var653 = var639;
                             var639 = var641;
                             var641 = var653;
+                            var var654: Int;
                             var654 = var640;
                             var640 = var642;
                             var642 = var654;
                         }
+                        var var655: Int;
                         var655 = var641 - var639;
+                        var var656: Int;
                         var656 = var642 - var640;
+                        var var660: Int;
                         var660 = Math.floor((var642 - var640 < 0 ? -var656 : var656));
+                        var var664: Int;
                         var664 = Math.floor(var655 / 2.0);
+                        var var665: Int;
                         var665 = var640;
+                        var var666: Int;
                         var666 = (var640 < var642 ? 1 : -1);
+                        var var667: Bool;
                         var667 = true;
                         if (var652) {
+                            var var670: Int;
                             var670 = var641 + 1;
                             for (var671 in var639...var670) {
                                 if (!isPositionEmptyWithoutOneWay2(var665, var671)) {
                                     var667 = false;
                                     break;
                                 }
+                                var var674: Int;
                                 var674 = var664 - var660;
                                 var664 = var674;
                                 if (var674 < 0) {
@@ -1130,12 +1127,14 @@ class PetMob extends en.Mob {
                                 }
                             }
                         } else {
+                            var var680: Int;
                             var680 = var641 + 1;
                             for (var681 in var639...var680) {
                                 if (!isPositionEmptyWithoutOneWay2(var681, var665)) {
                                     var667 = false;
                                     break;
                                 }
+                                var var684: Int;
                                 var684 = var664 - var660;
                                 var664 = var684;
                                 if (var684 < 0) {
@@ -1153,6 +1152,7 @@ class PetMob extends en.Mob {
         } else {
             var123 = false;
         }
+        var var690: LevelMap;
         if (var123) {
             if (this._level == null) {
                 var690 = null;
@@ -1196,18 +1196,18 @@ class PetMob extends en.Mob {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var aSource: Entity;
-        var fx2: Fx;
-        var var50: Float;
-        var var61: Float;
-        var var62: Int;
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
             if (!this.cd._hasSetF(515899392, 0.2 * this.cd.baseFps, false)) {
+                var aSource: Entity;
                 aSource = a.source;
+                var fx2: Fx;
                 fx2 = this._level.fx;
+                var var50: Float;
                 var50 = this.cx + this.xr;
+                var var61: Float;
                 var61 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var var62: Int;
                 if (aSource == null) {
                     var62 = this.dir;
                 } else {
@@ -1220,18 +1220,18 @@ class PetMob extends en.Mob {
     }
 
     public function shouldFollowParent(): Bool {
-        var var2: Float;
-        var var12: Float;
-        var var18: Float;
-        var var31: Float;
         var parent2: Entity = this.parent;
+        var var2: Float;
         if (parent2 == null) {
             var2 = 99999.0;
         } else {
+            var var12: Float;
             if (parent2 == null) {
                 var12 = 99999.0;
             } else {
+                var var18: Float;
                 var18 = this.cx + this.xr - (parent2.cx + parent2.xr);
+                var var31: Float;
                 var31 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent2.cy + parent2.yr - 0.020833333333333332 * parent2.hei);
                 var12 = var18 * var18 + var31 * var31;
             }
@@ -1241,8 +1241,6 @@ class PetMob extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var28: Bool;
-        var var20: Bool;
         super.fixedUpdate();
         var itemInParentInventory: Bool = false;
         var heroParent: en.Hero = cast this.parent;
@@ -1252,6 +1250,7 @@ class PetMob extends en.Mob {
                 break;
             }
         }
+        var var28: Bool;
         if (this.parent != null) {
             var parent2: Entity = this.parent;
             var28 = !(parent2.life > 0 && !parent2.destroyed);
@@ -1262,6 +1261,7 @@ class PetMob extends en.Mob {
             this.depop();
             return;
         }
+        var var20: Bool;
         var20 = this.item != null && Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0) != this.parent.getRelevantTierFor(this.item);
         if (var20) {
             var relevantTierFor: Int = this.parent.getRelevantTierFor(this.item);

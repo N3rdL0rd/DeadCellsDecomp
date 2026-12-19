@@ -9,15 +9,6 @@ class MachetePistol extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var44: Int;
-        var var52: Float;
-        var var54: Float;
-        var var58: Float;
-        var var60: Int;
-        var pf: Platform;
-        var var67: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         if (super.isLastCycle()) {
             this.owner._level.viewport.bumpDir(-this.owner.dir, 1.25);
@@ -25,18 +16,25 @@ class MachetePistol extends tool.Cooldown.Weapon {
             var owner2: en.Hero = this.owner;
             var var40: Float = 0.1 * -this.owner.dir;
             if (owner2.life > 0 && !owner2.destroyed) {
+                var var44: Int;
                 var44 = (var40 > 0.0 ? 1 : -1);
+                var var52: Float;
                 var52 = 0.5 + (owner2.dx + owner2.bdx + (var40 < 0.0 ? -var40 : var40)) * 5.0;
+                var var54: Float;
                 if (owner2.get_pf() == null) {
                     var54 = 0.0;
                 } else {
+                    var var58: Float;
                     var58 = owner2.cx + owner2.xr;
+                    var var60: Int;
                     if (var44 == -1) {
                         var60 = owner2.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = owner2.get_pf();
                         var60 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var67: Float;
                     var67 = var58 - var60;
                     var54 = (var67 < 0.0 ? -var67 : var67);
                 }
@@ -49,6 +47,7 @@ class MachetePistol extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner3: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner3._team == null) {
             e = null;
         } else {
@@ -56,6 +55,7 @@ class MachetePistol extends tool.Cooldown.Weapon {
             e = var80.opponentsIterator.reset(var80);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);

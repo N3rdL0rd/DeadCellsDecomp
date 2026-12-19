@@ -47,8 +47,6 @@ class JavelinAmmo extends Entity {
     }
 
     public function stickInWall(b: en.Bullet): Void {
-        var var11: LevelMap;
-        var var13: Bool;
         this.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         super.disableAllPhysics();
         super.cancelVelocities();
@@ -57,7 +55,9 @@ class JavelinAmmo extends Entity {
         while (true) {
             var var35: Int = tries;
             tries--;
+            var var13: Bool;
             if (var35 > 0) {
+                var var11: LevelMap;
                 if (this._level == null) {
                     var11 = null;
                 } else {
@@ -228,22 +228,6 @@ class JavelinAmmo extends Entity {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out7: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out9: haxe.io.BytesBuffer;
-        var out10: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var out11: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out12: haxe.io.BytesBuffer;
-        var bytesAlignBuffer5: hl.Bytes;
-        var bytesAlignBuffer6: hl.Bytes;
         super.serialize(__ctx);
         var dr2: Float = this.dr;
         var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -311,23 +295,30 @@ class JavelinAmmo extends Entity {
             var fbits: Int = 0;
             var var125: Int = fbits + 1;
             if (fbits + 1 >= 0 && fbits + 1 < 128) {
+                var out7: haxe.io.BytesBuffer;
                 out7 = __ctx.out;
                 if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                     (@:privateAccess out7.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out7.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out7.pos);
                 @:privateAccess out7.pos = pos3 + 1;
                 b3[pos3] = var125;
             } else {
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                     (@:privateAccess out8.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out8.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out8.pos);
                 @:privateAccess out8.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out9: haxe.io.BytesBuffer;
                 out9 = __ctx.out;
                 if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                     (@:privateAccess out9.__expand(0));
@@ -337,23 +328,30 @@ class JavelinAmmo extends Entity {
             }
             var vDir: Int = v.dir;
             if (vDir >= 0 && vDir < 128) {
+                var out10: haxe.io.BytesBuffer;
                 out10 = __ctx.out;
                 if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
                     (@:privateAccess out10.__expand(0));
                 }
+                var b5: hl.Bytes;
                 b5 = (@:privateAccess out10.b);
+                var pos5: Int;
                 pos5 = (@:privateAccess out10.pos);
                 @:privateAccess out10.pos = pos5 + 1;
                 b5[pos5] = vDir;
             } else {
+                var out11: haxe.io.BytesBuffer;
                 out11 = __ctx.out;
                 if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                     (@:privateAccess out11.__expand(0));
                 }
+                var b6: hl.Bytes;
                 b6 = (@:privateAccess out11.b);
+                var pos6: Int;
                 pos6 = (@:privateAccess out11.pos);
                 @:privateAccess out11.pos = pos6 + 1;
                 b6[pos6] = 128;
+                var out12: haxe.io.BytesBuffer;
                 out12 = __ctx.out;
                 if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
                     (@:privateAccess out12.__expand(0));
@@ -369,6 +367,7 @@ class JavelinAmmo extends Entity {
             if ((@:privateAccess out13.pos) & 3 == 0) {
                 (@:privateAccess out13.b).setF32((@:privateAccess out13.pos), vOx);
             } else {
+                var bytesAlignBuffer5: hl.Bytes;
                 bytesAlignBuffer5 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer5.setF32(0, vOx);
                 ((@:privateAccess out13.b)).blit((@:privateAccess out13.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -382,6 +381,7 @@ class JavelinAmmo extends Entity {
             if ((@:privateAccess out14.pos) & 3 == 0) {
                 (@:privateAccess out14.b).setF32((@:privateAccess out14.pos), vOy);
             } else {
+                var bytesAlignBuffer6: hl.Bytes;
                 bytesAlignBuffer6 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer6.setF32(0, vOy);
                 ((@:privateAccess out14.b)).blit((@:privateAccess out14.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);

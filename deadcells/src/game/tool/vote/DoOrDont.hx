@@ -49,66 +49,6 @@ class DoOrDont extends tool.Cooldown.TwitchVote {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out6: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var ofString2: haxe.io.Bytes;
-        var var78: Int;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
-        var get2: { var c: Int; var t: String; };
-        var out10: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var var122: Int;
-        var var126: Int;
-        var out11: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out12: haxe.io.BytesBuffer;
-        var b10: hl.Bytes;
-        var pos10: Int;
-        var out13: haxe.io.BytesBuffer;
-        var c2: Int;
-        var out14: haxe.io.BytesBuffer;
-        var b11: hl.Bytes;
-        var pos11: Int;
-        var out15: haxe.io.BytesBuffer;
-        var b12: hl.Bytes;
-        var pos12: Int;
-        var out16: haxe.io.BytesBuffer;
-        var t2: String;
-        var out17: haxe.io.BytesBuffer;
-        var b13: hl.Bytes;
-        var pos13: Int;
-        var ofString3: haxe.io.Bytes;
-        var var204: Int;
-        var out18: haxe.io.BytesBuffer;
-        var b14: hl.Bytes;
-        var pos14: Int;
-        var out19: haxe.io.BytesBuffer;
-        var b15: hl.Bytes;
-        var pos15: Int;
-        var out20: haxe.io.BytesBuffer;
-        var out22: haxe.io.BytesBuffer;
-        var b17: hl.Bytes;
-        var pos17: Int;
-        var out23: haxe.io.BytesBuffer;
-        var b18: hl.Bytes;
-        var pos18: Int;
-        var out24: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var words2: haxe.ds.StringMap<Dynamic> = this.words;
         if (words2 == null) {
@@ -128,23 +68,30 @@ class DoOrDont extends tool.Cooldown.TwitchVote {
             }
             var var32: Int = var9.length + 1;
             if (var32 >= 0 && var32 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var32;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -154,35 +101,47 @@ class DoOrDont extends tool.Cooldown.TwitchVote {
             }
             for (var65 in var9) {
                 if (var65 == null) {
+                    var out6: haxe.io.BytesBuffer;
                     out6 = __ctx.out;
                     if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                         (@:privateAccess out6.__expand(0));
                     }
+                    var b5: hl.Bytes;
                     b5 = (@:privateAccess out6.b);
+                    var pos5: Int;
                     pos5 = (@:privateAccess out6.pos);
                     @:privateAccess out6.pos = pos5 + 1;
                     b5[pos5] = 0;
                 } else {
+                    var ofString2: haxe.io.Bytes;
                     ofString2 = haxe.io.Bytes.ofString(var65, null);
+                    var var78: Int;
                     var78 = ofString2.length + 1;
                     if (var78 >= 0 && var78 < 128) {
+                        var out7: haxe.io.BytesBuffer;
                         out7 = __ctx.out;
                         if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                             (@:privateAccess out7.__expand(0));
                         }
+                        var b6: hl.Bytes;
                         b6 = (@:privateAccess out7.b);
+                        var pos6: Int;
                         pos6 = (@:privateAccess out7.pos);
                         @:privateAccess out7.pos = pos6 + 1;
                         b6[pos6] = var78;
                     } else {
+                        var out8: haxe.io.BytesBuffer;
                         out8 = __ctx.out;
                         if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                             (@:privateAccess out8.__expand(0));
                         }
+                        var b7: hl.Bytes;
                         b7 = (@:privateAccess out8.b);
+                        var pos7: Int;
                         pos7 = (@:privateAccess out8.pos);
                         @:privateAccess out8.pos = pos7 + 1;
                         b7[pos7] = 128;
+                        var out9: haxe.io.BytesBuffer;
                         out9 = __ctx.out;
                         if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                             (@:privateAccess out9.__expand(0));
@@ -192,40 +151,53 @@ class DoOrDont extends tool.Cooldown.TwitchVote {
                     }
                     (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
                 }
+                var get2: { var c: Int; var t: String; };
                 get2 = words2.get(var65);
                 if (get2 == null) {
+                    var out10: haxe.io.BytesBuffer;
                     out10 = __ctx.out;
                     if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
                         (@:privateAccess out10.__expand(0));
                     }
+                    var b8: hl.Bytes;
                     b8 = (@:privateAccess out10.b);
+                    var pos8: Int;
                     pos8 = (@:privateAccess out10.pos);
                     @:privateAccess out10.pos = pos8 + 1;
                     b8[pos8] = 0;
                 } else {
+                    var var122: Int;
                     var122 = 0;
                     if (get2.t != null) {
                         var122 = var122 | 1;
                     }
+                    var var126: Int;
                     var126 = var122 + 1;
                     if (var122 + 1 >= 0 && var122 + 1 < 128) {
+                        var out11: haxe.io.BytesBuffer;
                         out11 = __ctx.out;
                         if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                             (@:privateAccess out11.__expand(0));
                         }
+                        var b9: hl.Bytes;
                         b9 = (@:privateAccess out11.b);
+                        var pos9: Int;
                         pos9 = (@:privateAccess out11.pos);
                         @:privateAccess out11.pos = pos9 + 1;
                         b9[pos9] = var126;
                     } else {
+                        var out12: haxe.io.BytesBuffer;
                         out12 = __ctx.out;
                         if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
                             (@:privateAccess out12.__expand(0));
                         }
+                        var b10: hl.Bytes;
                         b10 = (@:privateAccess out12.b);
+                        var pos10: Int;
                         pos10 = (@:privateAccess out12.pos);
                         @:privateAccess out12.pos = pos10 + 1;
                         b10[pos10] = 128;
+                        var out13: haxe.io.BytesBuffer;
                         out13 = __ctx.out;
                         if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
                             (@:privateAccess out13.__expand(0));
@@ -233,25 +205,33 @@ class DoOrDont extends tool.Cooldown.TwitchVote {
                         (@:privateAccess out13.b).setI32((@:privateAccess out13.pos), var126);
                         @:privateAccess out13.pos += 4;
                     }
+                    var c2: Int;
                     c2 = get2.c;
                     if (c2 >= 0 && c2 < 128) {
+                        var out14: haxe.io.BytesBuffer;
                         out14 = __ctx.out;
                         if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
                             (@:privateAccess out14.__expand(0));
                         }
+                        var b11: hl.Bytes;
                         b11 = (@:privateAccess out14.b);
+                        var pos11: Int;
                         pos11 = (@:privateAccess out14.pos);
                         @:privateAccess out14.pos = pos11 + 1;
                         b11[pos11] = c2;
                     } else {
+                        var out15: haxe.io.BytesBuffer;
                         out15 = __ctx.out;
                         if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
                             (@:privateAccess out15.__expand(0));
                         }
+                        var b12: hl.Bytes;
                         b12 = (@:privateAccess out15.b);
+                        var pos12: Int;
                         pos12 = (@:privateAccess out15.pos);
                         @:privateAccess out15.pos = pos12 + 1;
                         b12[pos12] = 128;
+                        var out16: haxe.io.BytesBuffer;
                         out16 = __ctx.out;
                         if ((@:privateAccess out16.size) < (@:privateAccess out16.pos) + 4) {
                             (@:privateAccess out16.__expand(0));
@@ -260,37 +240,50 @@ class DoOrDont extends tool.Cooldown.TwitchVote {
                         @:privateAccess out16.pos += 4;
                     }
                     if (var122 & 1 != 0) {
+                        var t2: String;
                         t2 = get2.t;
                         if (t2 == null) {
+                            var out17: haxe.io.BytesBuffer;
                             out17 = __ctx.out;
                             if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
                                 (@:privateAccess out17.__expand(0));
                             }
+                            var b13: hl.Bytes;
                             b13 = (@:privateAccess out17.b);
+                            var pos13: Int;
                             pos13 = (@:privateAccess out17.pos);
                             @:privateAccess out17.pos = pos13 + 1;
                             b13[pos13] = 0;
                         } else {
+                            var ofString3: haxe.io.Bytes;
                             ofString3 = haxe.io.Bytes.ofString(t2, null);
+                            var var204: Int;
                             var204 = ofString3.length + 1;
                             if (var204 >= 0 && var204 < 128) {
+                                var out18: haxe.io.BytesBuffer;
                                 out18 = __ctx.out;
                                 if ((@:privateAccess out18.pos) == (@:privateAccess out18.size)) {
                                     (@:privateAccess out18.__expand(0));
                                 }
+                                var b14: hl.Bytes;
                                 b14 = (@:privateAccess out18.b);
+                                var pos14: Int;
                                 pos14 = (@:privateAccess out18.pos);
                                 @:privateAccess out18.pos = pos14 + 1;
                                 b14[pos14] = var204;
                             } else {
+                                var out19: haxe.io.BytesBuffer;
                                 out19 = __ctx.out;
                                 if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
                                     (@:privateAccess out19.__expand(0));
                                 }
+                                var b15: hl.Bytes;
                                 b15 = (@:privateAccess out19.b);
+                                var pos15: Int;
                                 pos15 = (@:privateAccess out19.pos);
                                 @:privateAccess out19.pos = pos15 + 1;
                                 b15[pos15] = 128;
+                                var out20: haxe.io.BytesBuffer;
                                 out20 = __ctx.out;
                                 if ((@:privateAccess out20.size) < (@:privateAccess out20.pos) + 4) {
                                     (@:privateAccess out20.__expand(0));
@@ -318,23 +311,30 @@ class DoOrDont extends tool.Cooldown.TwitchVote {
             var ofString4: haxe.io.Bytes = haxe.io.Bytes.ofString(reason2, null);
             var var253: Int = ofString4.length + 1;
             if (var253 >= 0 && var253 < 128) {
+                var out22: haxe.io.BytesBuffer;
                 out22 = __ctx.out;
                 if ((@:privateAccess out22.pos) == (@:privateAccess out22.size)) {
                     (@:privateAccess out22.__expand(0));
                 }
+                var b17: hl.Bytes;
                 b17 = (@:privateAccess out22.b);
+                var pos17: Int;
                 pos17 = (@:privateAccess out22.pos);
                 @:privateAccess out22.pos = pos17 + 1;
                 b17[pos17] = var253;
             } else {
+                var out23: haxe.io.BytesBuffer;
                 out23 = __ctx.out;
                 if ((@:privateAccess out23.pos) == (@:privateAccess out23.size)) {
                     (@:privateAccess out23.__expand(0));
                 }
+                var b18: hl.Bytes;
                 b18 = (@:privateAccess out23.b);
+                var pos18: Int;
                 pos18 = (@:privateAccess out23.pos);
                 @:privateAccess out23.pos = pos18 + 1;
                 b18[pos18] = 128;
+                var out24: haxe.io.BytesBuffer;
                 out24 = __ctx.out;
                 if ((@:privateAccess out24.size) < (@:privateAccess out24.pos) + 4) {
                     (@:privateAccess out24.__expand(0));

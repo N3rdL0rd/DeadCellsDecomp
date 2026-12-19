@@ -32,15 +32,6 @@ class PileOfGold extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var60: LibGroup;
-        var pivot2: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName3: String;
-        var var89: LibGroup;
-        var lib3: SpriteLib;
-        var groupName4: String;
-        var var93: LibGroup;
-        var var96: FrameData;
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var var4: Int = Const.DP_ROOM_MAIN;
@@ -54,6 +45,7 @@ class PileOfGold extends en.Interactive {
             if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName2;
             }
+            var var60: LibGroup;
             if (groupName2 == null) {
                 var60 = lib2.currentGroup;
             } else {
@@ -77,6 +69,7 @@ class PileOfGold extends en.Interactive {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = spr2.pivot;
                     pivot2.centerFactorX = spr2.lib.defaultCenterX;
                     pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -88,21 +81,28 @@ class PileOfGold extends en.Interactive {
                 spr2.groupName = groupName2;
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                var lib4: SpriteLib;
                 lib4 = spr2.lib;
+                var groupName3: String;
                 groupName3 = spr2.groupName;
+                var var89: LibGroup;
                 if (groupName3 == null) {
                     var89 = lib4.currentGroup;
                 } else {
                     var89 = lib4.groups.get(groupName3);
                 }
                 spr2.group = var89;
+                var lib3: SpriteLib;
                 lib3 = spr2.lib;
+                var groupName4: String;
                 groupName4 = spr2.groupName;
+                var var93: LibGroup;
                 if (groupName4 == null) {
                     var93 = lib3.currentGroup;
                 } else {
                     var93 = lib3.groups.get(groupName4);
                 }
+                var var96: FrameData;
                 if (var93 == null) {
                     var96 = null;
                 } else {
@@ -129,13 +129,13 @@ class PileOfGold extends en.Interactive {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var lAudio2: LevelAudio;
-        var random2: Int;
-        var var27: hxd.res.Sound;
         super.onDamage(a);
         super.colorBlink(16767334, cast 1, 0.25);
         if (a.source != null && Std.is(a.source, en.Hero)) {
             var life2: Int = this.life;
+            var lAudio2: LevelAudio;
+            var random2: Int;
+            var var27: hxd.res.Sound;
             switch (life2) {
                 case 1, 2, 3:
                     this.dropLoot(90, 10);

@@ -33,10 +33,6 @@ class StiltVillage extends BiomeDisp {
     public var glowShader: GlowKey;
 
     public function new(p: pr.Level, map: LevelMap) {
-        var var52: Int;
-        var var54: Int;
-        var var92: Int;
-        var var95: Int;
         super(p, map, null);
         var levelMap: LevelMap = this.level.map;
         var bounds: h2d.col.Bounds = new h2d.col.Bounds();
@@ -44,7 +40,9 @@ class StiltVillage extends BiomeDisp {
         for (var14 in levelMap.rooms) {
             for (var18 in (cast var14.markers : Array<Marker>)) {
                 if (var18.kind == "CustomDeco" && var18.customId == "floor") {
+                    var var52: Int;
                     var52 = var14.x + var18.cx;
+                    var var54: Int;
                     var54 = var14.y + var18.cy;
                     if (var8 || var52 < bounds.xMin) {
                         bounds.xMin = var52;
@@ -69,7 +67,9 @@ class StiltVillage extends BiomeDisp {
         for (var78 in levelMap2.rooms) {
             for (var85 in (cast var78.markers : Array<Marker>)) {
                 if (var85.kind == "ReflectWater") {
+                    var var92: Int;
                     var92 = var78.x + var85.cx;
+                    var var95: Int;
                     var95 = var78.y + var85.cy;
                     if (var73 || var92 < bounds2.xMin) {
                         bounds2.xMin = var92;
@@ -296,13 +296,13 @@ class StiltVillage extends BiomeDisp {
     }
 
     public override function decorateRoom(r: Room): Void {
-        var mcx: Int;
-        var mcy: Int;
-        var mCustomId: String;
         super.decorateRoom(r);
         for (m in r.getMarkersOfType("CustomDeco")) {
+            var mcx: Int;
             mcx = r.x + m.cx;
+            var mcy: Int;
             mcy = r.y + m.cy;
+            var mCustomId: String;
             mCustomId = m.customId;
             switch (mCustomId) {
                 case "wallTrSmall5", "wallTrSmallLeft5":
@@ -426,32 +426,6 @@ class StiltVillage extends BiomeDisp {
     }
 
     public override function decorateZone(z: DecoZone): Void {
-        var rng2: Rand;
-        var var75: Float;
-        var idoor: Int;
-        var rng3: Rand;
-        var var92: Float;
-        var dx: Float;
-        var hw: Int;
-        var ymin: Int;
-        var ymax: Int;
-        var px: Int;
-        var rng4: Rand;
-        var var16: Float;
-        var var130: Int;
-        var var131: Int;
-        var tileRandom: h2d.Tile;
-        var var30: Float;
-        var var37: Float;
-        var tileRandom2: h2d.Tile;
-        var var173: Float;
-        var rng5: Rand;
-        var var180: Float;
-        var var182: Null<Bool>;
-        var var188: Float;
-        var var197: Float;
-        var var202: Float;
-        var var211: Int;
         if (z.gFlags & 64 != 0) {
             return;
         }
@@ -459,29 +433,43 @@ class StiltVillage extends BiomeDisp {
         var sliceHei: Int = 4;
         var sliceSpace: Int = 1;
         if (z.hasGround && z.gFlags & 8 != 0 && z.flags & 16 == 0) {
+            var ymax: Int;
             var py: Int = z.ymax * 24;
             var nslices: Int = Math.floor((z.xmax - z.xmin - sliceWid) / (sliceWid + sliceSpace));
+            var ymin: Int;
             if (nslices > 0 && z.ymax - z.ymin >= sliceHei) {
+                var idoor: Int;
                 if (nslices > 1) {
+                    var rng2: Rand;
                     rng2 = this.rng;
+                    var var75: Float;
                     var75 = (rng2.seed * 16807.0) % 2147483647.0;
                     rng2.seed = var75;
                     idoor = (((Std.int(var75) & 1073741823) : Int) % 2 * 2 - 1 > 0 ? 0 : nslices - 1);
                 } else {
+                    var rng3: Rand;
                     rng3 = this.rng;
+                    var var92: Float;
                     var92 = (rng3.seed * 16807.0) % 2147483647.0;
                     rng3.seed = var92;
                     idoor = (((Std.int(var92) & 1073741823) : Int) % 10007 / 10007.0 < 0.4 ? -1 : 0);
                 }
+                var dx: Float;
                 dx = (z.xmax - z.xmin) * 24 / (nslices + 1);
+                var hw: Int;
                 hw = (sliceWid >> 1) * 24;
                 ymin = z.ymax - sliceHei;
                 ymax = z.ymax + 1;
                 for (i in 0...nslices) {
+                    var px: Int;
                     px = Std.int(z.xmin * 24 + dx * (i + 1));
                     if (i == idoor) {
+                        var var130: Int;
+                        var var131: Int;
                         if (nslices == 1) {
+                            var rng4: Rand;
                             rng4 = this.rng;
+                            var var16: Float;
                             var16 = rng4.seed;
                             var16 = rng4.seed * 16807.0;
                             var16 %= 2147483647.0;
@@ -492,13 +480,17 @@ class StiltVillage extends BiomeDisp {
                             var130 = (idoor == 0 ? -1 : 1);
                             var131 = var130;
                         }
+                        var tileRandom: h2d.Tile;
                         tileRandom = this.level.slib.getTileRandom("smallDoor", 0.5 + 0.25 * var130, 1.0, this.rng.random, null);
                         super.addPixelTile(this.groupBackWallProps, tileRandom, px, py, 262144, null, null, null, null, null);
+                        var var30: Float;
                         var30 = px + var131 * 24;
+                        var var37: Float;
                         var37 = py;
                         var37 -= 60.0;
                         super.addLantern(var30, var37);
                     } else {
+                        var tileRandom2: h2d.Tile;
                         tileRandom2 = this.level.slib.getTileRandom("windowLight", 0.5, 1.33, this.rng.random, null);
                         super.addPixelTile(this.groupBackWallProps, tileRandom2, px, py, 262144, null, null, null, null, null);
                         super.addDecoLight(px, py - 60.0, "StiltWindow");
@@ -506,17 +498,25 @@ class StiltVillage extends BiomeDisp {
                 }
             } else {
                 if (z.xmax - z.xmin > 2) {
+                    var var173: Float;
                     var173 = (z.xmax + z.xmin) * 0.5 * 24.0;
+                    var rng5: Rand;
                     rng5 = this.rng;
+                    var var180: Float;
                     var180 = (z.xmax - z.xmin) * 0.33;
+                    var var182: Null<Bool>;
                     var182 = true;
                     if (var182 == null) {
                         var182 = false;
                     }
+                    var var188: Float;
                     var188 = (rng5.seed * 16807.0) % 2147483647.0;
                     rng5.seed = var188;
+                    var var197: Float;
                     var197 = ((Std.int(var188) & 1073741823) : Int) % 10007 / 10007.0 * var180;
+                    var var211: Int;
                     if (cast(var182, Bool)) {
+                        var var202: Float;
                         var202 = (rng5.seed * 16807.0) % 2147483647.0;
                         rng5.seed = var202;
                         var211 = ((Std.int(var202) & 1073741823) : Int) % 2 * 2 - 1;
@@ -530,15 +530,15 @@ class StiltVillage extends BiomeDisp {
     }
 
     public function isTransparent(cx: Int, cy: Int, wid: Int, hei: Int, dir: Null<Int> = 1): Bool {
-        var tx: Int;
-        var ty: Int;
-        var lmap2: LevelMap;
-        var var28: Int;
         for (x in 0...wid) {
             for (y in 0...hei) {
+                var tx: Int;
                 tx = cx + x * cast(dir, Int);
+                var ty: Int;
                 ty = cy + y;
+                var lmap2: LevelMap;
                 lmap2 = this.lmap;
+                var var28: Int;
                 if (tx >= 0 && tx < lmap2.wid && ty >= 0 && ty < lmap2.hei) {
                     var28 = lmap2.decoGrid[tx + ty * lmap2.wid];
                 } else {
@@ -568,21 +568,21 @@ class StiltVillage extends BiomeDisp {
     }
 
     public function decorateInvisibleCollRoofs(): Void {
-        var remainingWid: Int;
-        var cx: Int;
-        var tsize: Int;
-        var tname: String;
         var list: Array<DecoPlatform> = this.lmap.listDecoPlatforms(4, 768, 0, 0, 163850);
         for (pf in list) {
+            var cx: Int;
             super.addTile(this.groupFrontWallProps, "roofLeft", pf.cx, pf.cy, cast 0, cast 1, cast 0, cast 1, null, null, null, null, null, null);
             super.addTile(this.groupFrontWallProps, "roofRight", pf.cx + pf.wid - 1, pf.cy, cast 1, cast 1, cast 1, cast 1, null, null, null, null, null, null);
+            var remainingWid: Int;
             remainingWid = pf.wid - 4;
             cx = pf.cx + 2;
             while (remainingWid > 0) {
+                var tsize: Int;
                 tsize = remainingWid;
                 if (remainingWid > 3) {
                     tsize = 3;
                 }
+                var tname: String;
                 tname = switch (tsize) {
                     case 2: "roofMedium";
                     case 3: "roofBig";
@@ -604,29 +604,15 @@ class StiltVillage extends BiomeDisp {
     }
 
     public override function postUpdate(): Void {
-        var var16: Float;
         super.postUpdate();
         for (b in this.boats) {
+            var var16: Float;
             var16 = Math.cos(this.ftime * b.r + b.s);
             b.e.scaleX = 1.0 + 0.12 * var16;
         }
     }
 
     public function renderBackground(): Void {
-        var var20: Float;
-        var var35: Float;
-        var var50: Int;
-        var scrollY: Float;
-        var l: ParallaxLayer;
-        var levelSlib: SpriteLib;
-        var var112: Array<h2d.Tile>;
-        var groups2: haxe.ds.StringMap<LibGroup>;
-        var get2: Dynamic;
-        var var56: LibGroup;
-        var var37: Float;
-        var rngRandom: ((Int) -> Int);
-        var var62: ((ParallaxElement, Int) -> Void);
-        var var179: Int;
         var atlas: SpriteLib = this.level.slib;
         if (atlas.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -636,6 +622,7 @@ class StiltVillage extends BiomeDisp {
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.25);
         var centerX: Float = 0.5;
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
+        var scrollY: Float;
         var centerY: Float = ((this.horizonY - 144.0) / (lmapBounds.yMax - lmapBounds.yMin) - 0.25) * p.scrollY + 0.25;
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
         var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
@@ -687,28 +674,40 @@ class StiltVillage extends BiomeDisp {
         return;
     };
         var var15: Float = this.horizonY * 0.33 / (nlayers + 1);
+        var l: ParallaxLayer;
         for (i in 0...nlayers) {
             var34 = i;
             var34 /= nlayers - 1;
+            var var20: Float;
             var20 = -0.19999999999999996 * var34;
             var20 += 0.6;
+            var var35: Float;
             var35 = i;
+            var var50: Int;
             var50 = 1;
             var35 /= nlayers - 1;
             var34 = -0.1499999999999999 * var35;
             scrollY = var34 + 0.95;
             l = p1.createLayer(i, var20, scrollY);
+            var levelSlib: SpriteLib;
             levelSlib = this.level.slib;
+            var var112: Array<h2d.Tile>;
             var112 = ([] : Array<h2d.Tile>);
+            var groups2: haxe.ds.StringMap<LibGroup>;
             groups2 = levelSlib.groups;
+            var get2: Dynamic;
             get2 = levelSlib.groups.get("bg/cloudBg");
+            var var56: LibGroup;
             var56 = get2;
             for (var50 in var56.anim) {
                 var112.push(this.level.slib.getTile("bg/cloudBg", var50, 0.0, 1.0, null));
             }
+            var var37: Float;
             var37 = this.horizonY;
             var37 = this.horizonY - var15 * (i + 1);
+            var rngRandom: ((Int) -> Int);
             rngRandom = this.rng.random;
+            var var62: ((ParallaxElement, Int) -> Void);
             var62 = onSkyCloudAdd;
             l.hfill(var112, var37, null, null, null, rngRandom, var62);
         }
@@ -746,6 +745,7 @@ class StiltVillage extends BiomeDisp {
         var anim2: Array<Int> = (levelSlib3.groups.get("bg/fog") : LibGroup).anim;
         while (var7 < anim2.length) {
             var length2: Int = anim2.length;
+            var var179: Int;
             if ((var7 : UInt) >= (length2 : UInt)) {
                 var179 = 0;
             } else {
@@ -819,12 +819,6 @@ class StiltVillage extends BiomeDisp {
     }
 
     public function renderForeground(): Void {
-        var y: Float;
-        var p: ParallaxBatch;
-        var sx: Float;
-        var onAdd: ((ParallaxElement, Int) -> Void);
-        var l: ParallaxLayer;
-        var var35: Array<h2d.Tile>;
         var atlas: SpriteLib = this.level.slib;
         if (atlas.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -844,14 +838,20 @@ class StiltVillage extends BiomeDisp {
         var rocksAndBoats: Array<h2d.Tile> = cast rocks.concat(var29);
         var nlayers: Int = 3;
         for (i in 0...nlayers) {
+            var y: Float;
             y = this.reflectY + (i + 1) * 24;
+            var p: ParallaxBatch;
             p = super.createParallaxBatch(t, Const.DP_FOREGROUND);
             (cast p.addShader(new Reflected(y)) : Reflected);
             p.blendMode = h2d.BlendMode.None;
             super.applyLayerConf(p, "MainFrontWalls");
+            var sx: Float;
             sx = 1.0 + i * 0.1;
+            var onAdd: ((ParallaxElement, Int) -> Void);
             onAdd = __anon_33326;
+            var l: ParallaxLayer;
             l = p.createLayer(0, sx, 1.0);
+            var var35: Array<h2d.Tile>;
             if (i > 0) {
                 var35 = rocksAndBoats;
             } else {
@@ -862,12 +862,12 @@ class StiltVillage extends BiomeDisp {
     }
 
     public override function reloadRenderConf(): Void {
-        var cbColor: h3d.Vector;
-        var cloudColor2: h3d.Vector;
         super.reloadRenderConf();
         if (this.cloudGroups != null) {
             for (cb in this.cloudGroups) {
+                var cbColor: h3d.Vector;
                 cbColor = cb.color;
+                var cloudColor2: h3d.Vector;
                 cloudColor2 = this.cloudColor;
                 cbColor.x = cloudColor2.x;
                 cbColor.y = cloudColor2.y;

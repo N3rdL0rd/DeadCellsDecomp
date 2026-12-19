@@ -286,12 +286,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function initGfx(): Void {
-        var var34: h2d.col.IPoint;
-        var var200: h2d.col.IPoint;
-        var var317: h2d.col.IPoint;
-        var arm: en.mob.boss.mamaTick.TickArm;
-        var armAnim: spine.SpineAnimation;
-        var var421: h2d.col.IPoint;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/mamaTick.atlas"), null, 0.5, 1.0, Const.DP_ROOM_BACK, null, null, null);
         this.rightArm = new en.mob.boss.mamaTick.TickArm(this, 0.0, 0.0, true);
@@ -322,6 +316,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         eyeSocketSpr2.posChanged = true;
         eyeSocketSpr2.y = socketOffset;
         var eyeSocketSpr3: HSprite = this.eyeSocketSpr;
+        var var34: h2d.col.IPoint;
         if (!eyeSocketSpr3.destroyed && eyeSocketSpr3.lib != null && eyeSocketSpr3.groupName != null && eyeSocketSpr3.frameData != null) {
             var frameData2: FrameData = eyeSocketSpr3.frameData;
             eyeSocketSpr3.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -383,6 +378,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         hitSocketSpr2.y = socketOffset;
         this.hitSocketSpr.set_visible(false);
         var backSpr3: HSprite = this.backSpr;
+        var var200: h2d.col.IPoint;
         if (!backSpr3.destroyed && backSpr3.lib != null && backSpr3.groupName != null && backSpr3.frameData != null) {
             var frameData3: FrameData = backSpr3.frameData;
             backSpr3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -447,6 +443,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.leftArm = new en.mob.boss.mamaTick.TickArm(this, 0.0, 0.0);
         this.leftArm.anim.set_visible(false);
         var frontSpr3: HSprite = this.frontSpr;
+        var var317: h2d.col.IPoint;
         if (!frontSpr3.destroyed && frontSpr3.lib != null && frontSpr3.groupName != null && frontSpr3.frameData != null) {
             var frameData4: FrameData = frontSpr3.frameData;
             frontSpr3.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -485,7 +482,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.frontSpr.smooth = true;
         var var372: Int = this.battleground.length + 1;
         for (i in -1...var372) {
+            var arm: en.mob.boss.mamaTick.TickArm;
             arm = new en.mob.boss.mamaTick.TickArm(this, (this.leftSide + i + 0.5) * 24.0, 0.0);
+            var armAnim: spine.SpineAnimation;
             armAnim = arm.anim;
             arm.anim.set_visible(false);
             this.furyArms.push(arm);
@@ -498,6 +497,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         mouthSprPivot.isUndefined = false;
         this.mouthSpr.set_visible(false);
         var mouthSpr2: HSprite = this.mouthSpr;
+        var var421: h2d.col.IPoint;
         if (!mouthSpr2.destroyed && mouthSpr2.lib != null && mouthSpr2.groupName != null && mouthSpr2.frameData != null) {
             var frameData5: FrameData = mouthSpr2.frameData;
             mouthSpr2.rawTile.setPosition(frameData5.x, frameData5.y);
@@ -553,10 +553,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function enableOutline(): Void {
+        super.enableOutline();
         var curPage: Int;
         var curTex: h3d.mat.Texture;
-        var outline1: Outline;
-        super.enableOutline();
         if (this.eyeSocketSpr != null) {
             if (this.eyeSocketSpr.frameData != null) {
                 curPage = this.eyeSocketSpr.frameData.page;
@@ -567,6 +566,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var outline: Outline = new Outline(curTex, this.outlineColor);
             (cast this.eyeSocketSpr.addShader(outline) : Outline);
         }
+        var outline1: Outline;
         if (this.blinkSocketSpr != null) {
             if (this.blinkSocketSpr.frameData != null) {
                 curPage = this.blinkSocketSpr.frameData.page;
@@ -600,8 +600,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function disableOutline(): Void {
-        var outline: Outline;
         super.disableOutline();
+        var outline: Outline;
         if (this.eyeSocketSpr != null) {
             outline = (cast this.eyeSocketSpr.getShader(Outline) : Outline);
             if (outline != null) {
@@ -629,8 +629,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function setOutlineColor(color: Int): Void {
-        var outline: Outline;
         super.setOutlineColor(color);
+        var outline: Outline;
         if (this.eyeSocketSpr != null) {
             outline = (cast this.eyeSocketSpr.getShader(Outline) : Outline);
             if (outline != null) {
@@ -705,89 +705,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
-        var var22: spine.AnimationState.TrackEntry;
-        var tracks2: Array<spine.AnimationState.TrackEntry>;
-        var length2: Int;
-        var queue2: spine.AnimationState.EventQueue;
-        var queue3: spine.AnimationState.EventQueue;
-        var var113: spine.AnimationState.TrackEntry;
-        var queue4: spine.AnimationState.EventQueue;
-        var var123: spine.AnimationState.TrackEntry;
-        var queue5: spine.AnimationState.EventQueue;
-        var var154: Float;
-        var data2: spine.AnimationStateData;
-        var animation2: spine.Animation;
-        var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey;
-        var defaultMix2: Float;
-        var get2: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>>;
-        var var41: Float;
-        var length3: Int;
-        var var42: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-        var var44: spine.AnimationState.TrackEntry;
-        var tracks3: Array<spine.AnimationState.TrackEntry>;
-        var length4: Int;
-        var queue6: spine.AnimationState.EventQueue;
-        var timelinesRotation2: Array<Float>;
-        var objects3: Array<Dynamic>;
-        var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
-        var var235: Int;
-        var dyn: Dynamic;
-        var var238: Int;
-        var dyn2: Dynamic;
-        var var242: spine.AnimationState.TrackEntry;
-        var var246: Int;
-        var var254: Int;
-        var var263: Int;
-        var var271: Int;
-        var var281: Int;
-        var var292: Int;
-        var var299: Int;
-        var dyn3: Dynamic;
-        var var53: spine.Event;
-        var var305: Int;
-        var objects2: Array<Dynamic>;
-        var var336: spine.AnimationState.TrackEntry;
-        var tracks4: Array<spine.AnimationState.TrackEntry>;
-        var length5: Int;
-        var queue9: spine.AnimationState.EventQueue;
-        var queue10: spine.AnimationState.EventQueue;
-        var var373: spine.AnimationState.TrackEntry;
-        var queue11: spine.AnimationState.EventQueue;
-        var var385: spine.AnimationState.TrackEntry;
-        var queue12: spine.AnimationState.EventQueue;
-        var var417: Float;
-        var data3: spine.AnimationStateData;
-        var animation3: spine.Animation;
-        var tempAnimationStateDataKey3: spine.AnimationStateData.AnimationStateDataKey;
-        var defaultMix3: Float;
-        var get3: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>>;
-        var var432: Float;
-        var length6: Int;
-        var var437: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-        var var451: spine.AnimationState.TrackEntry;
-        var tracks5: Array<spine.AnimationState.TrackEntry>;
-        var length7: Int;
-        var queue13: spine.AnimationState.EventQueue;
-        var timelinesRotation3: Array<Float>;
-        var objects4: Array<Dynamic>;
-        var listeners3: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
-        var var511: Int;
-        var dyn4: Dynamic;
-        var var514: Int;
-        var dyn5: Dynamic;
-        var var518: spine.AnimationState.TrackEntry;
-        var var523: Int;
-        var var532: Int;
-        var var541: Int;
-        var var549: Int;
-        var var560: Int;
-        var var571: Int;
-        var var578: Int;
-        var dyn6: Dynamic;
-        var var582: spine.Event;
-        var var585: Int;
-        var objects5: Array<Dynamic>;
         super.onCooldownEnd(k, idx);
+        var var22: spine.AnimationState.TrackEntry;
+        var var154: Float;
+        var var44: spine.AnimationState.TrackEntry;
+        var var336: spine.AnimationState.TrackEntry;
+        var var417: Float;
+        var var451: spine.AnimationState.TrackEntry;
         switch (k) {
             case "craycrayEyes":
                 this.breathIn();
@@ -806,7 +730,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (animState.tracks.length > 0) {
                     var22 = animState.tracks[0];
                 } else {
+                    var tracks2: Array<spine.AnimationState.TrackEntry>;
                     tracks2 = cast animState.tracks;
+                    var length2: Int;
                     length2 = tracks2.length;
                     if (length2 > 1) {
                         tracks2.splice(1, 1 - length2);
@@ -820,15 +746,19 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (var22 != null) {
                     if (var22.nextTrackLast == -1.0) {
                         animState.tracks[0] = var22.mixingFrom;
+                        var queue2: spine.AnimationState.EventQueue;
                         queue2 = animState.queue;
                         queue2.objects.push(1);
                         queue2.objects.push(var22);
+                        var queue3: spine.AnimationState.EventQueue;
                         queue3 = animState.queue;
                         queue3.objects.push(2);
                         queue3.objects.push(var22);
                         queue3.AnimationState_this.animationsChanged = true;
+                        var var113: spine.AnimationState.TrackEntry;
                         var113 = var22.next;
                         while (var113 != null) {
+                            var queue4: spine.AnimationState.EventQueue;
                             queue4 = animState.queue;
                             queue4.objects.push(3);
                             queue4.objects.push(var113);
@@ -838,8 +768,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var22 = var22.mixingFrom;
                         var20 = false;
                     } else {
+                        var var123: spine.AnimationState.TrackEntry;
                         var123 = var22.next;
                         while (var123 != null) {
+                            var queue5: spine.AnimationState.EventQueue;
                             queue5 = animState.queue;
                             queue5.objects.push(3);
                             queue5.objects.push(var123);
@@ -871,7 +803,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (var22 == null) {
                     var154 = 0.0;
                 } else {
+                    var data2: spine.AnimationStateData;
                     data2 = animState.data;
+                    var animation2: spine.Animation;
                     animation2 = var22.animation;
                     if (animation2 == null) {
                         throw new spine.support.error.IllegalArgumentException("from cannot be null.");
@@ -881,13 +815,19 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     data2.tempAnimationStateDataKey.a1 = animation2;
                     data2.tempAnimationStateDataKey.a2 = findAnimation2;
+                    var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey;
                     tempAnimationStateDataKey2 = data2.tempAnimationStateDataKey;
+                    var defaultMix2: Float;
                     defaultMix2 = data2.defaultMix;
+                    var get2: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>>;
                     get2 = cast data2.animationToMixTime.get(tempAnimationStateDataKey2.getHashCode());
+                    var var41: Float;
                     var41 = defaultMix2;
                     if (get2 != null) {
+                        var length3: Int;
                         length3 = get2.length;
                         for (var168 in 0...length3) {
+                            var var42: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
                             var42 = get2[var168];
                             if ((var42.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
                                 var41 = cast(var42.value, Float);
@@ -901,7 +841,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (animState.tracks.length > 0) {
                     var44 = animState.tracks[0];
                 } else {
+                    var tracks3: Array<spine.AnimationState.TrackEntry>;
                     tracks3 = cast animState.tracks;
+                    var length4: Int;
                     length4 = tracks3.length;
                     if (length4 > 1) {
                         tracks3.splice(1, 1 - length4);
@@ -915,6 +857,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 animState.tracks[0] = obtain2;
                 if (var44 != null) {
                     if (var20) {
+                        var queue6: spine.AnimationState.EventQueue;
                         queue6 = animState.queue;
                         queue6.objects.push(1);
                         queue6.objects.push(var44);
@@ -924,6 +867,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (var44.mixingFrom != null && var44.mixDuration > 0.0) {
                         obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(var44.mixTime / var44.mixDuration)));
                     }
+                    var timelinesRotation2: Array<Float>;
                     timelinesRotation2 = var44.timelinesRotation;
                     (cast timelinesRotation2.splice(0, timelinesRotation2.length) : Array<Float>);
                 }
@@ -934,15 +878,32 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var queue8: spine.AnimationState.EventQueue = animState.queue;
                 if (!queue8.drainDisabled) {
                     queue8.drainDisabled = true;
+                    var objects3: Array<Dynamic>;
                     objects3 = queue8.objects;
+                    var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
                     listeners2 = cast queue8.AnimationState_this.listeners;
+                    var var235: Int;
                     var235 = 0;
                     while (var235 < objects3.length) {
+                        var dyn: Dynamic;
                         dyn = objects3[var235];
+                        var var238: Int;
                         var238 = cast(dyn, Int);
+                        var dyn2: Dynamic;
                         dyn2 = objects3[var235 + 1];
+                        var var242: spine.AnimationState.TrackEntry;
                         var242 = dyn2;
                         if (true) {
+                            var var246: Int;
+                            var var254: Int;
+                            var var263: Int;
+                            var var271: Int;
+                            var var281: Int;
+                            var var292: Int;
+                            var var299: Int;
+                            var dyn3: Dynamic;
+                            var var53: spine.Event;
+                            var var305: Int;
                             switch (var238) {
                                 case 0:
                                     if (var242.listener != null) {
@@ -1037,6 +998,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         var235 += 2;
                     }
+                    var objects2: Array<Dynamic>;
                     objects2 = queue8.objects;
                     objects2.splice(0, objects2.length);
                     queue8.drainDisabled = false;
@@ -1053,7 +1015,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (animState2.tracks.length > 0) {
                     var336 = animState2.tracks[0];
                 } else {
+                    var tracks4: Array<spine.AnimationState.TrackEntry>;
                     tracks4 = cast animState2.tracks;
+                    var length5: Int;
                     length5 = tracks4.length;
                     if (length5 > 1) {
                         tracks4.splice(1, 1 - length5);
@@ -1067,15 +1031,19 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (var336 != null) {
                     if (var336.nextTrackLast == -1.0) {
                         animState2.tracks[0] = var336.mixingFrom;
+                        var queue9: spine.AnimationState.EventQueue;
                         queue9 = animState2.queue;
                         queue9.objects.push(1);
                         queue9.objects.push(var336);
+                        var queue10: spine.AnimationState.EventQueue;
                         queue10 = animState2.queue;
                         queue10.objects.push(2);
                         queue10.objects.push(var336);
                         queue10.AnimationState_this.animationsChanged = true;
+                        var var373: spine.AnimationState.TrackEntry;
                         var373 = var336.next;
                         while (var373 != null) {
+                            var queue11: spine.AnimationState.EventQueue;
                             queue11 = animState2.queue;
                             queue11.objects.push(3);
                             queue11.objects.push(var373);
@@ -1085,8 +1053,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var336 = var336.mixingFrom;
                         var329 = false;
                     } else {
+                        var var385: spine.AnimationState.TrackEntry;
                         var385 = var336.next;
                         while (var385 != null) {
+                            var queue12: spine.AnimationState.EventQueue;
                             queue12 = animState2.queue;
                             queue12.objects.push(3);
                             queue12.objects.push(var385);
@@ -1118,7 +1088,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (var336 == null) {
                     var417 = 0.0;
                 } else {
+                    var data3: spine.AnimationStateData;
                     data3 = animState2.data;
+                    var animation3: spine.Animation;
                     animation3 = var336.animation;
                     if (animation3 == null) {
                         throw new spine.support.error.IllegalArgumentException("from cannot be null.");
@@ -1128,13 +1100,19 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     data3.tempAnimationStateDataKey.a1 = animation3;
                     data3.tempAnimationStateDataKey.a2 = findAnimation3;
+                    var tempAnimationStateDataKey3: spine.AnimationStateData.AnimationStateDataKey;
                     tempAnimationStateDataKey3 = data3.tempAnimationStateDataKey;
+                    var defaultMix3: Float;
                     defaultMix3 = data3.defaultMix;
+                    var get3: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>>;
                     get3 = cast data3.animationToMixTime.get(tempAnimationStateDataKey3.getHashCode());
+                    var var432: Float;
                     var432 = defaultMix3;
                     if (get3 != null) {
+                        var length6: Int;
                         length6 = get3.length;
                         for (var435 in 0...length6) {
+                            var var437: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
                             var437 = get3[var435];
                             if ((var437.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey3)) {
                                 var432 = cast(var437.value, Float);
@@ -1148,7 +1126,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (animState2.tracks.length > 0) {
                     var451 = animState2.tracks[0];
                 } else {
+                    var tracks5: Array<spine.AnimationState.TrackEntry>;
                     tracks5 = cast animState2.tracks;
+                    var length7: Int;
                     length7 = tracks5.length;
                     if (length7 > 1) {
                         tracks5.splice(1, 1 - length7);
@@ -1162,6 +1142,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 animState2.tracks[0] = obtain3;
                 if (var451 != null) {
                     if (var329) {
+                        var queue13: spine.AnimationState.EventQueue;
                         queue13 = animState2.queue;
                         queue13.objects.push(1);
                         queue13.objects.push(var451);
@@ -1171,6 +1152,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (var451.mixingFrom != null && var451.mixDuration > 0.0) {
                         obtain3.interruptAlpha *= Std.int(Math.min(1.0, Std.int(var451.mixTime / var451.mixDuration)));
                     }
+                    var timelinesRotation3: Array<Float>;
                     timelinesRotation3 = var451.timelinesRotation;
                     (cast timelinesRotation3.splice(0, timelinesRotation3.length) : Array<Float>);
                 }
@@ -1181,15 +1163,32 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var queue15: spine.AnimationState.EventQueue = animState2.queue;
                 if (!queue15.drainDisabled) {
                     queue15.drainDisabled = true;
+                    var objects4: Array<Dynamic>;
                     objects4 = queue15.objects;
+                    var listeners3: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
                     listeners3 = cast queue15.AnimationState_this.listeners;
+                    var var511: Int;
                     var511 = 0;
                     while (var511 < objects4.length) {
+                        var dyn4: Dynamic;
                         dyn4 = objects4[var511];
+                        var var514: Int;
                         var514 = cast(dyn4, Int);
+                        var dyn5: Dynamic;
                         dyn5 = objects4[var511 + 1];
+                        var var518: spine.AnimationState.TrackEntry;
                         var518 = dyn5;
                         if (true) {
+                            var var523: Int;
+                            var var532: Int;
+                            var var541: Int;
+                            var var549: Int;
+                            var var560: Int;
+                            var var571: Int;
+                            var var578: Int;
+                            var dyn6: Dynamic;
+                            var var582: spine.Event;
+                            var var585: Int;
                             switch (var514) {
                                 case 0:
                                     if (var518.listener != null) {
@@ -1284,6 +1283,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         var511 += 2;
                     }
+                    var objects5: Array<Dynamic>;
                     objects5 = queue15.objects;
                     objects5.splice(0, objects5.length);
                     queue15.drainDisabled = false;
@@ -1298,15 +1298,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onScream(): Void {
-        var var5: LevelMap;
-        var var27: (Void -> Void);
-        var var61: (Void -> Void);
-        var var65: (Void -> Void);
-        var var74: (Void -> Void);
         super.onScream();
         if (super.isReady()) {
             return;
         }
+        var var5: LevelMap;
         if (this._level == null) {
             var5 = null;
         } else {
@@ -1332,6 +1328,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var _tween: Tween = arg0Tw.create_(var4, var6, null, 410.0, TType.TElasticEnd, 400.0);
         return _tween;
     };
+        var var27: (Void -> Void);
         var27 = var26;
         delayer2.addS(null, var27, 0.1);
         this.delayer.addS(null, () -> this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY), 0.2);
@@ -1343,6 +1340,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.eyeSocketSpr.set_visible(false);
         return this.blinkSocketSpr.set_visible(true);
     };
+        var var61: (Void -> Void);
         var61 = var28;
         delayer3.addS(null, var61, blinkT);
         var delayer4: Delayer = this.delayer;
@@ -1353,6 +1351,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         arg0SocketEye.sprBack.visible = arg0SocketEye.sprIris.visible = true;
         return this.eyeSocketSpr.set_visible(true);
     };
+        var var65: (Void -> Void);
         var65 = var64;
         delayer4.addS(null, var65, blinkT + 0.1);
         this.delayer.addS(null, function() {
@@ -1372,16 +1371,12 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }, 1.3);
         var delayer5: Delayer = this.delayer;
         var var29: (Void -> Event) = () -> this._level.lAudio.playEvent(this.changePosSfx, null, null, null);
+        var var74: (Void -> Void);
         var74 = var29;
         delayer5.addS(null, var74, 1.5);
     }
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
-        var var45: Float;
-        var var46: Float;
-        var var53: Float;
-        var var66: Float;
-        var var78: Int;
         super.tryToPreventDeath(a, prevLife);
         this.life = 1;
         this._level.viewport.track(this, null);
@@ -1391,13 +1386,17 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.setAffectS(5, 99999.0);
         Boot.ME.slowMo(1.5, 0.3, true, null);
         var gameHero: en.Hero = this._level.game.hero;
+        var var45: Float;
         if (gameHero == null) {
             var45 = 99999.0;
         } else {
+            var var46: Float;
             if (gameHero == null) {
                 var46 = 99999.0;
             } else {
+                var var53: Float;
                 var53 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var var66: Float;
                 var66 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
                 var46 = var53 * var53 + var66 * var66;
             }
@@ -1406,6 +1405,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var45 <= 5.0) {
             var gameHero2: Entity = this._level.game.hero;
             var gameHero3: en.Hero = this._level.game.hero;
+            var var78: Int;
             if (gameHero2 == null) {
                 var78 = this.dir;
             } else {
@@ -1429,10 +1429,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onDie(): Void {
-        var var84: Null<Float>;
-        var var101: Null<Float>;
-        var var122: Null<Float>;
-        var var143: Null<Float>;
         if (this._level.game.isBossRush()) {
             this._level.game.bossRush.onBossDeath(this);
         }
@@ -1448,6 +1444,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         cd3._unsetK(1807745024);
         this._level.fx.heavyMobDeath(this, 6785688);
         var var33: Array<Int> = [5063016];
+        var var84: Null<Float>;
         if (out) {
             var84 = cast 2;
         } else {
@@ -1455,6 +1452,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         en.BodyPart.fromEntity(this, var33, 2.0, var84, null, null, null, null, null);
         var var97: Array<Int> = [6898107];
+        var var101: Null<Float>;
         if (out) {
             var101 = cast 2;
         } else {
@@ -1463,6 +1461,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         en.BodyPart.fromEntity(this, var97, 2.0, var101, null, null, null, null, null);
         if (out) {
             var var118: Array<Int> = [5063016];
+            var var122: Null<Float>;
             if (out) {
                 var122 = cast 2;
             } else {
@@ -1470,6 +1469,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             en.BodyPart.fromEntity(this, var118, 2.0, var122, null, null, null, null, null);
             var var139: Array<Int> = [6898107];
+            var var143: Null<Float>;
             if (out) {
                 var143 = cast 2;
             } else {
@@ -2427,11 +2427,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function postUpdate(): Void {
-        var eyeSocketSpr2: HSprite;
-        var var16: h2d.col.IPoint;
-        var var195: h2d.col.IPoint;
-        var var32: Entity;
-        var var308: Entity;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -2447,6 +2442,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             spr4.scaleY = 1.0 + this.breathRatio * 0.02;
         } else {
             if (this.eyeSocketSpr.visible) {
+                var eyeSocketSpr2: HSprite;
                 eyeSocketSpr2 = this.eyeSocketSpr;
                 eyeSocketSpr2.posChanged = true;
                 eyeSocketSpr2.y = -345.0 + this.breathRatio * 24.0 * 0.1;
@@ -2454,6 +2450,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
         var frontSpr2: HSprite = this.frontSpr;
+        var var16: h2d.col.IPoint;
         if (!frontSpr2.destroyed && frontSpr2.lib != null && frontSpr2.groupName != null && frontSpr2.frameData != null) {
             var frameData2: FrameData = frontSpr2.frameData;
             frontSpr2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -2490,6 +2487,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         frontSpr2.rawTile.dy = var16.y;
         var baseX: Float = -frontSpr2.rawTile.width * this.spr.pivot.centerFactorX;
         var frontSpr3: HSprite = this.frontSpr;
+        var var195: h2d.col.IPoint;
         if (!frontSpr3.destroyed && frontSpr3.lib != null && frontSpr3.groupName != null && frontSpr3.frameData != null) {
             var frameData3: FrameData = frontSpr3.frameData;
             frontSpr3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -2531,6 +2529,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         eyeSB2.posChanged = true;
         eyeSB2.y = baseY;
         for (eye in this.eyes) {
+            var var32: Entity;
             if (this.cd.fastCheck.exists(1803550720)) {
                 var32 = null;
             } else {
@@ -2546,6 +2545,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var var306: Bool = !super.isReady() && !this.cd.fastCheck.exists(1803550720);
         var socketEye2: en.mob.boss.mamaTick.TickEye = this.socketEye;
+        var var308: Entity;
         if (var306) {
             var308 = pr.Game.ME.hero;
         } else {
@@ -2598,12 +2598,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var tw2: Tweenie;
-        var var35: (Void -> Dynamic);
-        var var36: (Void -> Float);
-        var var37: ((Dynamic) -> Void);
-        var var38: ((Float) -> Void);
-        var _tween: Tween;
         if (!super.isReady()) {
             if (!Std.is(a.source, en.Hero)) {
                 return;
@@ -2629,22 +2623,27 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 this.breathRatio = -1.0;
                 this.breathTween.endWithoutCallbacks();
+                var tw2: Tweenie;
                 tw2 = this.tw;
+                var var35: (Void -> Dynamic);
                 var35 = () -> this.breathRatio;
+                var var36: (Void -> Float);
                 if (var35 == null) {
                     var36 = null;
                 } else {
                     var36 = () -> cast(var35(), Float);
                 }
+                var var37: ((Dynamic) -> Void);
                 var37 = (_setV) -> this.breathRatio = cast(_setV, Float);
+                var var38: ((Float) -> Void);
                 var38 = var37;
+                var _tween: Tween;
                 _tween = tw2.create_(var36, var38, null, 1.0, TType.TEaseIn, 200.0);
             }
         }
     }
 
     public override function onAffectChange(x: Int, isActive: Bool): Void {
-        var cd2: tool.Cooldown;
         super.onAffectChange(x, isActive);
         if (x == 8 && isActive) {
             this.leftArm.stopAnnounce();
@@ -2652,6 +2651,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.onInterrupt();
             this.mouthSpr.set_visible(false);
             if (this.cd.fastCheck.exists(1814036480)) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._unsetK(1814036480);
                 this.cancelDelayers();
@@ -2671,14 +2671,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function colorBlink(c: Int, pow_: Null<Float> = 1.0, t: Null<Float> = 0.1): Void {
-        var blinkPow: Array<Null<Float>>;
-        var tw2: Tweenie;
-        var var24: (Void -> Dynamic);
-        var var25: (Void -> Float);
-        var var26: ((Dynamic) -> Void);
-        var var27: ((Float) -> Void);
-        var _tween: Tween;
-        var tween: Tween;
         if (this.destroyed) {
             return;
         }
@@ -2690,17 +2682,25 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (spr.get_colorMatrix() == null) {
                 spr.set_colorMatrix(h3d.Matrix.I());
             }
+            var blinkPow: Array<Null<Float>>;
             blinkPow = [pow_];
+            var tw2: Tweenie;
             tw2 = this.tw;
+            var var24: (Void -> Dynamic);
             var24 = () -> blinkPow[0];
+            var var25: (Void -> Float);
             if (var24 == null) {
                 var25 = null;
             } else {
                 var25 = () -> cast(var24(), Float);
             }
+            var var26: ((Dynamic) -> Void);
             var26 = (_setV) -> blinkPow[0] = _setV;
+            var var27: ((Float) -> Void);
             var27 = var26;
+            var _tween: Tween;
             _tween = Tweenie.inlineL357(tw2, var25, var27, null, 0.0, cast(t, Float) * 1000.0);
+            var tween: Tween;
             tween = _tween;
             _tween.onUpdate = () -> {
         if (this.destroyed) {
@@ -2722,173 +2722,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function submerge(t: Float): Void {
-        var var24: spine.AnimationState.TrackEntry;
-        var tracks2: Array<spine.AnimationState.TrackEntry>;
-        var length2: Int;
-        var queue2: spine.AnimationState.EventQueue;
-        var queue3: spine.AnimationState.EventQueue;
-        var var114: spine.AnimationState.TrackEntry;
-        var queue4: spine.AnimationState.EventQueue;
-        var objects3: Array<Dynamic>;
-        var var124: spine.AnimationState.TrackEntry;
-        var queue5: spine.AnimationState.EventQueue;
-        var objects4: Array<Dynamic>;
-        var var155: Float;
-        var data2: spine.AnimationStateData;
-        var animation2: spine.Animation;
-        var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey;
-        var defaultMix2: Float;
-        var get2: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>>;
-        var var42: Float;
-        var length3: Int;
-        var var43: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-        var key2: Dynamic;
-        var value2: Dynamic;
-        var var45: spine.AnimationState.TrackEntry;
-        var tracks3: Array<spine.AnimationState.TrackEntry>;
-        var length4: Int;
-        var queue6: spine.AnimationState.EventQueue;
-        var timelinesRotation2: Array<Float>;
-        var objects5: Array<Dynamic>;
-        var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
-        var var236: Int;
-        var dyn: Dynamic;
-        var var239: Int;
-        var dyn2: Dynamic;
-        var var243: spine.AnimationState.TrackEntry;
-        var var247: Int;
-        var var255: Int;
-        var var264: Int;
-        var var272: Int;
-        var var277: spine.AnimationState;
-        var var282: Int;
-        var var288: spine.AnimationState;
-        var var293: Int;
-        var var300: Int;
-        var dyn3: Dynamic;
-        var var54: spine.Event;
-        var var306: Int;
-        var objects2: Array<Dynamic>;
-        var var340: spine.AnimationState.TrackEntry;
-        var tracks4: Array<spine.AnimationState.TrackEntry>;
-        var length5: Int;
-        var queue9: spine.AnimationState.EventQueue;
-        var queue10: spine.AnimationState.EventQueue;
-        var var377: spine.AnimationState.TrackEntry;
-        var queue11: spine.AnimationState.EventQueue;
-        var objects6: Array<Dynamic>;
-        var var389: spine.AnimationState.TrackEntry;
-        var queue12: spine.AnimationState.EventQueue;
-        var objects7: Array<Dynamic>;
-        var var421: Float;
-        var data3: spine.AnimationStateData;
-        var animation3: spine.Animation;
-        var tempAnimationStateDataKey3: spine.AnimationStateData.AnimationStateDataKey;
-        var defaultMix3: Float;
-        var get3: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>>;
-        var var436: Float;
-        var length6: Int;
-        var var441: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-        var key3: Dynamic;
-        var value3: Dynamic;
-        var var455: spine.AnimationState.TrackEntry;
-        var tracks5: Array<spine.AnimationState.TrackEntry>;
-        var length7: Int;
-        var queue13: spine.AnimationState.EventQueue;
-        var timelinesRotation3: Array<Float>;
-        var objects8: Array<Dynamic>;
-        var listeners3: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
-        var var515: Int;
-        var dyn4: Dynamic;
-        var var518: Int;
-        var dyn5: Dynamic;
-        var var522: spine.AnimationState.TrackEntry;
-        var var527: Int;
-        var var536: Int;
-        var var545: Int;
-        var var553: Int;
-        var var559: spine.AnimationState;
-        var var564: Int;
-        var var570: spine.AnimationState;
-        var var575: Int;
-        var var582: Int;
-        var dyn6: Dynamic;
-        var var586: spine.Event;
-        var var589: Int;
-        var objects9: Array<Dynamic>;
-        var armAnim: spine.SpineAnimation;
-        var animState3: spine.AnimationState;
-        var data4: spine.AnimationStateData;
-        var findAnimation4: spine.Animation;
-        var var624: Bool;
-        var var631: spine.AnimationState.TrackEntry;
-        var tracks6: Array<spine.AnimationState.TrackEntry>;
-        var length8: Int;
-        var tracks7: Array<spine.AnimationState.TrackEntry>;
-        var mixingFrom2: spine.AnimationState.TrackEntry;
-        var queue16: spine.AnimationState.EventQueue;
-        var objects10: Array<Dynamic>;
-        var queue17: spine.AnimationState.EventQueue;
-        var objects11: Array<Dynamic>;
-        var var665: spine.AnimationState;
-        var var667: spine.AnimationState.TrackEntry;
-        var queue18: spine.AnimationState.EventQueue;
-        var objects12: Array<Dynamic>;
-        var mixingFrom3: spine.AnimationState.TrackEntry;
-        var var679: spine.AnimationState.TrackEntry;
-        var queue19: spine.AnimationState.EventQueue;
-        var objects13: Array<Dynamic>;
-        var trackEntryPool2: spine.support.utils.Pool;
-        var obtain4: spine.AnimationState.TrackEntry;
-        var var711: Float;
-        var data5: spine.AnimationStateData;
-        var animation4: spine.Animation;
-        var tempAnimationStateDataKey4: spine.AnimationStateData.AnimationStateDataKey;
-        var tempAnimationStateDataKey5: spine.AnimationStateData.AnimationStateDataKey;
-        var tempAnimationStateDataKey6: spine.AnimationStateData.AnimationStateDataKey;
-        var defaultMix4: Float;
-        var get4: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>>;
-        var var726: Float;
-        var length9: Int;
-        var var731: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-        var key4: Dynamic;
-        var value4: Dynamic;
-        var var745: spine.AnimationState.TrackEntry;
-        var tracks8: Array<spine.AnimationState.TrackEntry>;
-        var length10: Int;
-        var tracks9: Array<spine.AnimationState.TrackEntry>;
-        var queue20: spine.AnimationState.EventQueue;
-        var mixDuration2: Float;
-        var timelinesRotation4: Array<Float>;
-        var length11: Int;
-        var queue21: spine.AnimationState.EventQueue;
-        var objects14: Array<Dynamic>;
-        var var797: spine.AnimationState;
-        var queue22: spine.AnimationState.EventQueue;
-        var objects15: Array<Dynamic>;
-        var var803: spine.AnimationState;
-        var listeners4: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
-        var var805: Int;
-        var dyn7: Dynamic;
-        var var808: Int;
-        var dyn8: Dynamic;
-        var var812: spine.AnimationState.TrackEntry;
-        var var817: Int;
-        var var826: Int;
-        var var835: Int;
-        var var843: Int;
-        var var848: spine.AnimationState;
-        var var853: Int;
-        var var859: spine.AnimationState;
-        var var864: Int;
-        var var871: Int;
-        var dyn9: Dynamic;
-        var var875: spine.Event;
-        var var878: Int;
-        var objects16: Array<Dynamic>;
-        var var61: (Void -> Float);
-        var var63: ((Float) -> Void);
-        var var65: TType;
         this.isOnSide = false;
         super.set_targetable(false);
         this.cameraTrackingDisabled = true;
@@ -2906,10 +2739,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
             }
             var var85: Bool = true;
+            var var24: spine.AnimationState.TrackEntry;
             if (animState.tracks.length > 0) {
                 var24 = animState.tracks[0];
             } else {
+                var tracks2: Array<spine.AnimationState.TrackEntry>;
                 tracks2 = cast animState.tracks;
+                var length2: Int;
                 length2 = tracks2.length;
                 if (length2 > 1) {
                     tracks2.splice(1, 1 - length2);
@@ -2923,17 +2759,22 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (var24 != null) {
                 if (var24.nextTrackLast == -1.0) {
                     animState.tracks[0] = var24.mixingFrom;
+                    var queue2: spine.AnimationState.EventQueue;
                     queue2 = animState.queue;
                     queue2.objects.push(1);
                     queue2.objects.push(var24);
+                    var queue3: spine.AnimationState.EventQueue;
                     queue3 = animState.queue;
                     queue3.objects.push(2);
                     queue3.objects.push(var24);
                     queue3.AnimationState_this.animationsChanged = true;
+                    var var114: spine.AnimationState.TrackEntry;
                     var114 = var24.next;
                     while (var114 != null) {
+                        var queue4: spine.AnimationState.EventQueue;
                         queue4 = animState.queue;
                         queue4.objects.push(3);
+                        var objects3: Array<Dynamic>;
                         objects3 = queue4.objects;
                         queue4.objects.push(var114);
                         var114 = var114.next;
@@ -2942,10 +2783,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var24 = var24.mixingFrom;
                     var85 = false;
                 } else {
+                    var var124: spine.AnimationState.TrackEntry;
                     var124 = var24.next;
                     while (var124 != null) {
+                        var queue5: spine.AnimationState.EventQueue;
                         queue5 = animState.queue;
                         queue5.objects.push(3);
+                        var objects4: Array<Dynamic>;
                         objects4 = queue5.objects;
                         queue5.objects.push(var124);
                         var124 = var124.next;
@@ -2973,10 +2817,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             obtain2.alpha = 1.0;
             obtain2.interruptAlpha = 1.0;
             obtain2.mixTime = 0.0;
+            var var155: Float;
             if (var24 == null) {
                 var155 = 0.0;
             } else {
+                var data2: spine.AnimationStateData;
                 data2 = animState.data;
+                var animation2: spine.Animation;
                 animation2 = var24.animation;
                 if (animation2 == null) {
                     throw new spine.support.error.IllegalArgumentException("from cannot be null.");
@@ -2986,16 +2833,24 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 data2.tempAnimationStateDataKey.a1 = animation2;
                 data2.tempAnimationStateDataKey.a2 = findAnimation2;
+                var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey;
                 tempAnimationStateDataKey2 = data2.tempAnimationStateDataKey;
+                var defaultMix2: Float;
                 defaultMix2 = data2.defaultMix;
+                var get2: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>>;
                 get2 = cast data2.animationToMixTime.get(tempAnimationStateDataKey2.getHashCode());
+                var var42: Float;
                 var42 = defaultMix2;
                 if (get2 != null) {
+                    var length3: Int;
                     length3 = get2.length;
                     for (var169 in 0...length3) {
+                        var var43: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
                         var43 = get2[var169];
+                        var key2: Dynamic;
                         key2 = var43.key;
                         if ((var43.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
+                            var value2: Dynamic;
                             value2 = var43.value;
                             var42 = cast(var43.value, Float);
                             break;
@@ -3005,10 +2860,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var155 = var42;
             }
             obtain2.mixDuration = var155;
+            var var45: spine.AnimationState.TrackEntry;
             if (animState.tracks.length > 0) {
                 var45 = animState.tracks[0];
             } else {
+                var tracks3: Array<spine.AnimationState.TrackEntry>;
                 tracks3 = cast animState.tracks;
+                var length4: Int;
                 length4 = tracks3.length;
                 if (length4 > 1) {
                     tracks3.splice(1, 1 - length4);
@@ -3022,6 +2880,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             animState.tracks[0] = obtain2;
             if (var45 != null) {
                 if (var85) {
+                    var queue6: spine.AnimationState.EventQueue;
                     queue6 = animState.queue;
                     queue6.objects.push(1);
                     queue6.objects.push(var45);
@@ -3031,6 +2890,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (var45.mixingFrom != null && var45.mixDuration > 0.0) {
                     obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(var45.mixTime / var45.mixDuration)));
                 }
+                var timelinesRotation2: Array<Float>;
                 timelinesRotation2 = var45.timelinesRotation;
                 (cast timelinesRotation2.splice(0, timelinesRotation2.length) : Array<Float>);
             }
@@ -3041,15 +2901,34 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var queue8: spine.AnimationState.EventQueue = animState.queue;
             if (!queue8.drainDisabled) {
                 queue8.drainDisabled = true;
+                var objects5: Array<Dynamic>;
                 objects5 = queue8.objects;
+                var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
                 listeners2 = cast queue8.AnimationState_this.listeners;
+                var var236: Int;
                 var236 = 0;
                 while (var236 < objects5.length) {
+                    var dyn: Dynamic;
                     dyn = objects5[var236];
+                    var var239: Int;
                     var239 = cast(dyn, Int);
+                    var dyn2: Dynamic;
                     dyn2 = objects5[var236 + 1];
+                    var var243: spine.AnimationState.TrackEntry;
                     var243 = dyn2;
                     if (true) {
+                        var var247: Int;
+                        var var255: Int;
+                        var var264: Int;
+                        var var272: Int;
+                        var var277: spine.AnimationState;
+                        var var282: Int;
+                        var var288: spine.AnimationState;
+                        var var293: Int;
+                        var var300: Int;
+                        var dyn3: Dynamic;
+                        var var54: spine.Event;
+                        var var306: Int;
                         switch (var239) {
                             case 0:
                                 if (var243.listener != null) {
@@ -3125,6 +3004,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     var236 += 2;
                 }
+                var objects2: Array<Dynamic>;
                 objects2 = queue8.objects;
                 objects2.splice(0, objects2.length);
                 queue8.drainDisabled = false;
@@ -3140,10 +3020,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
             }
             var var333: Bool = true;
+            var var340: spine.AnimationState.TrackEntry;
             if (animState2.tracks.length > 0) {
                 var340 = animState2.tracks[0];
             } else {
+                var tracks4: Array<spine.AnimationState.TrackEntry>;
                 tracks4 = cast animState2.tracks;
+                var length5: Int;
                 length5 = tracks4.length;
                 if (length5 > 1) {
                     tracks4.splice(1, 1 - length5);
@@ -3157,17 +3040,22 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (var340 != null) {
                 if (var340.nextTrackLast == -1.0) {
                     animState2.tracks[0] = var340.mixingFrom;
+                    var queue9: spine.AnimationState.EventQueue;
                     queue9 = animState2.queue;
                     queue9.objects.push(1);
                     queue9.objects.push(var340);
+                    var queue10: spine.AnimationState.EventQueue;
                     queue10 = animState2.queue;
                     queue10.objects.push(2);
                     queue10.objects.push(var340);
                     queue10.AnimationState_this.animationsChanged = true;
+                    var var377: spine.AnimationState.TrackEntry;
                     var377 = var340.next;
                     while (var377 != null) {
+                        var queue11: spine.AnimationState.EventQueue;
                         queue11 = animState2.queue;
                         queue11.objects.push(3);
+                        var objects6: Array<Dynamic>;
                         objects6 = queue11.objects;
                         queue11.objects.push(var377);
                         var377 = var377.next;
@@ -3176,10 +3064,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var340 = var340.mixingFrom;
                     var333 = false;
                 } else {
+                    var var389: spine.AnimationState.TrackEntry;
                     var389 = var340.next;
                     while (var389 != null) {
+                        var queue12: spine.AnimationState.EventQueue;
                         queue12 = animState2.queue;
                         queue12.objects.push(3);
+                        var objects7: Array<Dynamic>;
                         objects7 = queue12.objects;
                         queue12.objects.push(var389);
                         var389 = var389.next;
@@ -3207,10 +3098,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             obtain3.alpha = 1.0;
             obtain3.interruptAlpha = 1.0;
             obtain3.mixTime = 0.0;
+            var var421: Float;
             if (var340 == null) {
                 var421 = 0.0;
             } else {
+                var data3: spine.AnimationStateData;
                 data3 = animState2.data;
+                var animation3: spine.Animation;
                 animation3 = var340.animation;
                 if (animation3 == null) {
                     throw new spine.support.error.IllegalArgumentException("from cannot be null.");
@@ -3220,16 +3114,24 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 data3.tempAnimationStateDataKey.a1 = animation3;
                 data3.tempAnimationStateDataKey.a2 = findAnimation3;
+                var tempAnimationStateDataKey3: spine.AnimationStateData.AnimationStateDataKey;
                 tempAnimationStateDataKey3 = data3.tempAnimationStateDataKey;
+                var defaultMix3: Float;
                 defaultMix3 = data3.defaultMix;
+                var get3: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>>;
                 get3 = cast data3.animationToMixTime.get(tempAnimationStateDataKey3.getHashCode());
+                var var436: Float;
                 var436 = defaultMix3;
                 if (get3 != null) {
+                    var length6: Int;
                     length6 = get3.length;
                     for (var439 in 0...length6) {
+                        var var441: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
                         var441 = get3[var439];
+                        var key3: Dynamic;
                         key3 = var441.key;
                         if ((var441.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey3)) {
+                            var value3: Dynamic;
                             value3 = var441.value;
                             var436 = cast(var441.value, Float);
                             break;
@@ -3239,10 +3141,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var421 = var436;
             }
             obtain3.mixDuration = var421;
+            var var455: spine.AnimationState.TrackEntry;
             if (animState2.tracks.length > 0) {
                 var455 = animState2.tracks[0];
             } else {
+                var tracks5: Array<spine.AnimationState.TrackEntry>;
                 tracks5 = cast animState2.tracks;
+                var length7: Int;
                 length7 = tracks5.length;
                 if (length7 > 1) {
                     tracks5.splice(1, 1 - length7);
@@ -3256,6 +3161,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             animState2.tracks[0] = obtain3;
             if (var455 != null) {
                 if (var333) {
+                    var queue13: spine.AnimationState.EventQueue;
                     queue13 = animState2.queue;
                     queue13.objects.push(1);
                     queue13.objects.push(var455);
@@ -3265,6 +3171,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (var455.mixingFrom != null && var455.mixDuration > 0.0) {
                     obtain3.interruptAlpha *= Std.int(Math.min(1.0, Std.int(var455.mixTime / var455.mixDuration)));
                 }
+                var timelinesRotation3: Array<Float>;
                 timelinesRotation3 = var455.timelinesRotation;
                 (cast timelinesRotation3.splice(0, timelinesRotation3.length) : Array<Float>);
             }
@@ -3275,15 +3182,34 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var queue15: spine.AnimationState.EventQueue = animState2.queue;
             if (!queue15.drainDisabled) {
                 queue15.drainDisabled = true;
+                var objects8: Array<Dynamic>;
                 objects8 = queue15.objects;
+                var listeners3: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
                 listeners3 = cast queue15.AnimationState_this.listeners;
+                var var515: Int;
                 var515 = 0;
                 while (var515 < objects8.length) {
+                    var dyn4: Dynamic;
                     dyn4 = objects8[var515];
+                    var var518: Int;
                     var518 = cast(dyn4, Int);
+                    var dyn5: Dynamic;
                     dyn5 = objects8[var515 + 1];
+                    var var522: spine.AnimationState.TrackEntry;
                     var522 = dyn5;
                     if (true) {
+                        var var527: Int;
+                        var var536: Int;
+                        var var545: Int;
+                        var var553: Int;
+                        var var559: spine.AnimationState;
+                        var var564: Int;
+                        var var570: spine.AnimationState;
+                        var var575: Int;
+                        var var582: Int;
+                        var dyn6: Dynamic;
+                        var var586: spine.Event;
+                        var var589: Int;
                         switch (var518) {
                             case 0:
                                 if (var522.listener != null) {
@@ -3359,6 +3285,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     var515 += 2;
                 }
+                var objects9: Array<Dynamic>;
                 objects9 = queue15.objects;
                 objects9.splice(0, objects9.length);
                 queue15.drainDisabled = false;
@@ -3368,9 +3295,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.rightArm.stopAnnounce();
         for (arm in this.furyArms) {
             if (arm.anim.visible) {
+                var armAnim: spine.SpineAnimation;
                 armAnim = arm.anim;
+                var animState3: spine.AnimationState;
                 animState3 = arm.anim.state;
+                var data4: spine.AnimationStateData;
                 data4 = animState3.data;
+                var findAnimation4: spine.Animation;
                 findAnimation4 = animState3.data.skeletonData.findAnimation("disappear");
                 if (findAnimation4 == null) {
                     throw new spine.support.error.IllegalArgumentException("Animation not found: " + "disappear");
@@ -3378,11 +3309,15 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (findAnimation4 == null) {
                     throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
                 }
+                var var624: Bool;
                 var624 = true;
+                var var631: spine.AnimationState.TrackEntry;
                 if (animState3.tracks.length > 0) {
                     var631 = animState3.tracks[0];
                 } else {
+                    var tracks6: Array<spine.AnimationState.TrackEntry>;
                     tracks6 = cast animState3.tracks;
+                    var length8: Int;
                     length8 = tracks6.length;
                     if (length8 > 1) {
                         tracks6.splice(1, 1 - length8);
@@ -3395,36 +3330,50 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 if (var631 != null) {
                     if (var631.nextTrackLast == -1.0) {
+                        var tracks7: Array<spine.AnimationState.TrackEntry>;
                         tracks7 = cast animState3.tracks;
+                        var mixingFrom2: spine.AnimationState.TrackEntry;
                         mixingFrom2 = var631.mixingFrom;
                         tracks7[0] = var631.mixingFrom;
+                        var queue16: spine.AnimationState.EventQueue;
                         queue16 = animState3.queue;
                         queue16.objects.push(1);
+                        var objects10: Array<Dynamic>;
                         objects10 = queue16.objects;
                         queue16.objects.push(var631);
+                        var queue17: spine.AnimationState.EventQueue;
                         queue17 = animState3.queue;
                         queue17.objects.push(2);
+                        var objects11: Array<Dynamic>;
                         objects11 = queue17.objects;
                         queue17.objects.push(var631);
+                        var var665: spine.AnimationState;
                         var665 = queue17.AnimationState_this;
                         queue17.AnimationState_this.animationsChanged = true;
+                        var var667: spine.AnimationState.TrackEntry;
                         var667 = var631.next;
                         while (var667 != null) {
+                            var queue18: spine.AnimationState.EventQueue;
                             queue18 = animState3.queue;
                             queue18.objects.push(3);
+                            var objects12: Array<Dynamic>;
                             objects12 = queue18.objects;
                             queue18.objects.push(var667);
                             var667 = var667.next;
                         }
                         var631.next = null;
+                        var mixingFrom3: spine.AnimationState.TrackEntry;
                         mixingFrom3 = var631.mixingFrom;
                         var631 = var631.mixingFrom;
                         var624 = false;
                     } else {
+                        var var679: spine.AnimationState.TrackEntry;
                         var679 = var631.next;
                         while (var679 != null) {
+                            var queue19: spine.AnimationState.EventQueue;
                             queue19 = animState3.queue;
                             queue19.objects.push(3);
+                            var objects13: Array<Dynamic>;
                             objects13 = queue19.objects;
                             queue19.objects.push(var679);
                             var679 = var679.next;
@@ -3432,7 +3381,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var631.next = null;
                     }
                 }
+                var trackEntryPool2: spine.support.utils.Pool;
                 trackEntryPool2 = animState3.trackEntryPool;
+                var obtain4: spine.AnimationState.TrackEntry;
                 obtain4 = animState3.trackEntryPool.obtain();
                 obtain4.trackIndex = 0;
                 obtain4.animation = findAnimation4;
@@ -3453,10 +3404,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 obtain4.alpha = 1.0;
                 obtain4.interruptAlpha = 1.0;
                 obtain4.mixTime = 0.0;
+                var var711: Float;
                 if (var631 == null) {
                     var711 = 0.0;
                 } else {
+                    var data5: spine.AnimationStateData;
                     data5 = animState3.data;
+                    var animation4: spine.Animation;
                     animation4 = var631.animation;
                     if (animation4 == null) {
                         throw new spine.support.error.IllegalArgumentException("from cannot be null.");
@@ -3464,20 +3418,30 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (findAnimation4 == null) {
                         throw new spine.support.error.IllegalArgumentException("to cannot be null.");
                     }
+                    var tempAnimationStateDataKey4: spine.AnimationStateData.AnimationStateDataKey;
                     tempAnimationStateDataKey4 = data5.tempAnimationStateDataKey;
                     data5.tempAnimationStateDataKey.a1 = animation4;
+                    var tempAnimationStateDataKey5: spine.AnimationStateData.AnimationStateDataKey;
                     tempAnimationStateDataKey5 = data5.tempAnimationStateDataKey;
                     data5.tempAnimationStateDataKey.a2 = findAnimation4;
+                    var tempAnimationStateDataKey6: spine.AnimationStateData.AnimationStateDataKey;
                     tempAnimationStateDataKey6 = data5.tempAnimationStateDataKey;
+                    var defaultMix4: Float;
                     defaultMix4 = data5.defaultMix;
+                    var get4: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>>;
                     get4 = cast data5.animationToMixTime.get(tempAnimationStateDataKey6.getHashCode());
+                    var var726: Float;
                     var726 = defaultMix4;
                     if (get4 != null) {
+                        var length9: Int;
                         length9 = get4.length;
                         for (var729 in 0...length9) {
+                            var var731: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
                             var731 = get4[var729];
+                            var key4: Dynamic;
                             key4 = var731.key;
                             if ((var731.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey6)) {
+                                var value4: Dynamic;
                                 value4 = var731.value;
                                 var726 = cast(var731.value, Float);
                                 break;
@@ -3487,10 +3451,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var711 = var726;
                 }
                 obtain4.mixDuration = var711;
+                var var745: spine.AnimationState.TrackEntry;
                 if (animState3.tracks.length > 0) {
                     var745 = animState3.tracks[0];
                 } else {
+                    var tracks8: Array<spine.AnimationState.TrackEntry>;
                     tracks8 = cast animState3.tracks;
+                    var length10: Int;
                     length10 = tracks8.length;
                     if (length10 > 1) {
                         tracks8.splice(1, 1 - length10);
@@ -3501,10 +3468,12 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     var745 = null;
                 }
+                var tracks9: Array<spine.AnimationState.TrackEntry>;
                 tracks9 = cast animState3.tracks;
                 animState3.tracks[0] = obtain4;
                 if (var745 != null) {
                     if (var624) {
+                        var queue20: spine.AnimationState.EventQueue;
                         queue20 = animState3.queue;
                         queue20.objects.push(1);
                         queue20.objects.push(var745);
@@ -3512,32 +3481,59 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     obtain4.mixingFrom = var745;
                     obtain4.mixTime = 0.0;
                     if (var745.mixingFrom != null && var745.mixDuration > 0.0) {
+                        var mixDuration2: Float;
                         mixDuration2 = var745.mixDuration;
                         obtain4.interruptAlpha *= Std.int(Math.min(1.0, Std.int(var745.mixTime / var745.mixDuration)));
                     }
+                    var timelinesRotation4: Array<Float>;
                     timelinesRotation4 = var745.timelinesRotation;
+                    var length11: Int;
                     length11 = timelinesRotation4.length;
                     (cast timelinesRotation4.splice(0, timelinesRotation4.length) : Array<Float>);
                 }
+                var queue21: spine.AnimationState.EventQueue;
                 queue21 = animState3.queue;
                 queue21.objects.push(0);
+                var objects14: Array<Dynamic>;
                 objects14 = queue21.objects;
                 queue21.objects.push(obtain4);
+                var var797: spine.AnimationState;
                 var797 = queue21.AnimationState_this;
                 queue21.AnimationState_this.animationsChanged = true;
+                var queue22: spine.AnimationState.EventQueue;
                 queue22 = animState3.queue;
                 if (!queue22.drainDisabled) {
                     queue22.drainDisabled = true;
+                    var objects15: Array<Dynamic>;
                     objects15 = queue22.objects;
+                    var var803: spine.AnimationState;
                     var803 = queue22.AnimationState_this;
+                    var listeners4: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }>;
                     listeners4 = cast queue22.AnimationState_this.listeners;
+                    var var805: Int;
                     var805 = 0;
                     while (var805 < objects15.length) {
+                        var dyn7: Dynamic;
                         dyn7 = objects15[var805];
+                        var var808: Int;
                         var808 = cast(dyn7, Int);
+                        var dyn8: Dynamic;
                         dyn8 = objects15[var805 + 1];
+                        var var812: spine.AnimationState.TrackEntry;
                         var812 = dyn8;
                         if (true) {
+                            var var817: Int;
+                            var var826: Int;
+                            var var835: Int;
+                            var var843: Int;
+                            var var848: spine.AnimationState;
+                            var var853: Int;
+                            var var859: spine.AnimationState;
+                            var var864: Int;
+                            var var871: Int;
+                            var dyn9: Dynamic;
+                            var var875: spine.Event;
+                            var var878: Int;
                             switch (var808) {
                                 case 0:
                                     if (var812.listener != null) {
@@ -3613,6 +3609,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                         var805 += 2;
                     }
+                    var objects16: Array<Dynamic>;
                     objects16 = queue22.objects;
                     objects16.splice(0, objects16.length);
                     queue22.drainDisabled = false;
@@ -3622,13 +3619,16 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var tw2: Tweenie = this.tw;
         var var60: (Void -> Dynamic) = () -> this.sprOffsetY;
+        var var61: (Void -> Float);
         if (var60 == null) {
             var61 = null;
         } else {
             var61 = () -> cast(var60(), Float);
         }
         var var62: ((Dynamic) -> Void) = (_setV) -> this.sprOffsetY = cast(_setV, Float);
+        var var63: ((Float) -> Void);
         var63 = var62;
+        var var65: TType;
         if (t == this.changePosInf.charge) {
             var65 = TType.TElasticStart;
         } else {
@@ -3646,11 +3646,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function emerge(t: Float, target: Float): Void {
-        var var12: TType;
-        var var19: (Void -> Void);
         super.lockAiS(t);
         this.hasEntityTouchChecks = true;
         super.set_targetable(true);
+        var var12: TType;
         if (target == 410.0) {
             var12 = TType.TElasticEnd;
         } else {
@@ -3666,6 +3665,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.cameraTrackingDisabled = false;
         return false;
     };
+        var var19: (Void -> Void);
         var19 = var18;
         _tween.end(var19);
     }
@@ -3689,25 +3689,21 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function initSkills(): Void {
-        var var36: Int;
-        var furies2: Array<(Void -> Void)>;
-        var initFury: (Void -> Void);
-        var var42: Int;
-        var furies3: Array<(Void -> Void)>;
-        var var54: Int;
-        var furies4: Array<(Void -> Void)>;
         super.initSkills();
         if (this.furies == null || this.furies.length == 0) {
             this.furies = [this.initPyramidFury, this.initReversePyramidFury, this.initLeftWaveFury, this.initRightWaveFury];
         }
         this.furiesAtk = ([] : Array<tool.skill.OldMobSkill>);
         var bossLevel2: Int = this.bossLevel;
+        var initFury: (Void -> Void);
         switch (bossLevel2) {
             case 1:
                 this.initChangePosition();
                 this.initImpale();
                 if (this.bossRushModifiers.furiesOnEveryPhase) {
+                    var var42: Int;
                     var42 = 0;
+                    var furies3: Array<(Void -> Void)>;
                     furies3 = cast this.furies;
                     while (true) {
                         if (var42 >= furies3.length) {
@@ -3727,7 +3723,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.initSlash(0, 2);
                 this.initSlash(2);
                 if (this.bossRushModifiers.furiesOnEveryPhase) {
+                    var var54: Int;
                     var54 = 0;
+                    var furies4: Array<(Void -> Void)>;
                     furies4 = cast this.furies;
                     while (true) {
                         if (var54 >= furies4.length) {
@@ -3749,7 +3747,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.initSlash(1, 2);
                 this.initSlash(2);
                 if (this.bossRushModifiers.furiesOnEveryPhase) {
+                    var var36: Int;
                     var36 = 0;
+                    var furies2: Array<(Void -> Void)>;
                     furies2 = cast this.furies;
                     while (true) {
                         if (var36 >= furies2.length) {
@@ -3780,35 +3780,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function goToSide(): Void {
-        var var114: Int;
-        var var33: spine.AnimationState.TrackEntry;
-        var queue9: spine.AnimationState.EventQueue;
-        var queue10: spine.AnimationState.EventQueue;
-        var var162: spine.AnimationState.TrackEntry;
-        var queue11: spine.AnimationState.EventQueue;
-        var var172: spine.AnimationState.TrackEntry;
-        var queue12: spine.AnimationState.EventQueue;
-        var var203: Float;
-        var length6: Int;
-        var var49: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-        var var51: spine.AnimationState.TrackEntry;
-        var queue13: spine.AnimationState.EventQueue;
-        var dyn4: Dynamic;
-        var var288: Int;
-        var dyn5: Dynamic;
-        var var292: spine.AnimationState.TrackEntry;
-        var var296: Int;
-        var var304: Int;
-        var var313: Int;
-        var var321: Int;
-        var var331: Int;
-        var var342: Int;
-        var var349: Int;
-        var dyn6: Dynamic;
-        var var60: spine.Event;
-        var var355: Int;
-        var var78: (Void -> Float);
-        var var80: ((Float) -> Void);
         var side: Int = this.dir;
         this.hei = 144.0;
         this.radius = 48.0;
@@ -3826,6 +3797,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.onDirChange(var110);
         }
         this.dir = var110;
+        var var114: Int;
         if (side == 1) {
             var114 = this.rightSide;
         } else {
@@ -3844,6 +3816,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
         }
         var var129: Bool = true;
+        var var33: spine.AnimationState.TrackEntry;
         if (animState2.tracks.length > 0) {
             var33 = animState2.tracks[0];
         } else {
@@ -3858,18 +3831,22 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             var33 = null;
         }
+        var queue9: spine.AnimationState.EventQueue;
         if (var33 != null) {
             if (var33.nextTrackLast == -1.0) {
                 animState2.tracks[0] = var33.mixingFrom;
                 queue9 = animState2.queue;
                 queue9.objects.push(1);
                 queue9.objects.push(var33);
+                var queue10: spine.AnimationState.EventQueue;
                 queue10 = animState2.queue;
                 queue10.objects.push(2);
                 queue10.objects.push(var33);
                 queue10.AnimationState_this.animationsChanged = true;
+                var var162: spine.AnimationState.TrackEntry;
                 var162 = var33.next;
                 while (var162 != null) {
+                    var queue11: spine.AnimationState.EventQueue;
                     queue11 = animState2.queue;
                     queue11.objects.push(3);
                     queue11.objects.push(var162);
@@ -3879,8 +3856,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var33 = var33.mixingFrom;
                 var129 = false;
             } else {
+                var var172: spine.AnimationState.TrackEntry;
                 var172 = var33.next;
                 while (var172 != null) {
+                    var queue12: spine.AnimationState.EventQueue;
                     queue12 = animState2.queue;
                     queue12.objects.push(3);
                     queue12.objects.push(var172);
@@ -3909,6 +3888,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         obtain3.alpha = 1.0;
         obtain3.interruptAlpha = 1.0;
         obtain3.mixTime = 0.0;
+        var var203: Float;
+        var var49: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
         if (var33 == null) {
             var203 = 0.0;
         } else {
@@ -3927,6 +3908,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var get5: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data3.animationToMixTime.get(tempAnimationStateDataKey3.getHashCode());
             var var48: Float = defaultMix3;
             if (get5 != null) {
+                var length6: Int;
                 length6 = get5.length;
                 for (var218 in 0...length6) {
                     var49 = get5[var218];
@@ -3939,6 +3921,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var203 = var48;
         }
         obtain3.mixDuration = var203;
+        var var51: spine.AnimationState.TrackEntry;
         if (animState2.tracks.length > 0) {
             var51 = animState2.tracks[0];
         } else {
@@ -3956,6 +3939,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         animState2.tracks[0] = obtain3;
         if (var51 != null) {
             if (var129) {
+                var queue13: spine.AnimationState.EventQueue;
                 queue13 = animState2.queue;
                 queue13.objects.push(1);
                 queue13.objects.push(var51);
@@ -3979,11 +3963,25 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var listeners3: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue15.AnimationState_this.listeners;
             var var285: Int = 0;
             while (var285 < objects5.length) {
+                var dyn4: Dynamic;
                 dyn4 = objects5[var285];
+                var var288: Int;
                 var288 = cast(dyn4, Int);
+                var dyn5: Dynamic;
                 dyn5 = objects5[var285 + 1];
+                var var292: spine.AnimationState.TrackEntry;
                 var292 = dyn5;
                 if (true) {
+                    var var296: Int;
+                    var var304: Int;
+                    var var313: Int;
+                    var var321: Int;
+                    var var331: Int;
+                    var var342: Int;
+                    var var349: Int;
+                    var dyn6: Dynamic;
+                    var var60: spine.Event;
+                    var var355: Int;
                     switch (var288) {
                         case 0:
                             if (var292.listener != null) {
@@ -4337,12 +4335,14 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var width: Int = 10;
         var tw2: Tweenie = this.tw;
         var var77: (Void -> Dynamic) = () -> offset[0];
+        var var78: (Void -> Float);
         if (var77 == null) {
             var78 = null;
         } else {
             var78 = () -> cast(var77(), Float);
         }
         var var79: ((Dynamic) -> Void) = (_setV) -> offset[0] = cast(_setV, Float);
+        var var80: ((Float) -> Void);
         var80 = var79;
         var _tween: Tween = tw2.create_(var78, var80, null, 1.0, TType.TEaseOut, this.changeSideInf.charge * 0.3 * 1000.0);
         _tween.update(() -> {
@@ -4454,58 +4454,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function onInterrupt(): Void {
-        var var18: spine.AnimationState.TrackEntry;
-        var queue2: spine.AnimationState.EventQueue;
-        var queue3: spine.AnimationState.EventQueue;
-        var var81: spine.AnimationState.TrackEntry;
-        var queue4: spine.AnimationState.EventQueue;
-        var var91: spine.AnimationState.TrackEntry;
-        var queue5: spine.AnimationState.EventQueue;
-        var var122: Float;
-        var length3: Int;
-        var var38: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-        var var40: spine.AnimationState.TrackEntry;
-        var queue6: spine.AnimationState.EventQueue;
-        var dyn: Dynamic;
-        var var206: Int;
-        var dyn2: Dynamic;
-        var var210: spine.AnimationState.TrackEntry;
-        var var214: Int;
-        var var222: Int;
-        var var231: Int;
-        var var239: Int;
-        var var249: Int;
-        var var260: Int;
-        var var267: Int;
-        var dyn3: Dynamic;
-        var var49: spine.Event;
-        var var273: Int;
-        var var304: spine.AnimationState.TrackEntry;
-        var queue9: spine.AnimationState.EventQueue;
-        var queue10: spine.AnimationState.EventQueue;
-        var var341: spine.AnimationState.TrackEntry;
-        var queue11: spine.AnimationState.EventQueue;
-        var var353: spine.AnimationState.TrackEntry;
-        var queue12: spine.AnimationState.EventQueue;
-        var var385: Float;
-        var length6: Int;
-        var var405: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-        var var419: spine.AnimationState.TrackEntry;
-        var queue13: spine.AnimationState.EventQueue;
-        var dyn4: Dynamic;
-        var var482: Int;
-        var dyn5: Dynamic;
-        var var486: spine.AnimationState.TrackEntry;
-        var var491: Int;
-        var var500: Int;
-        var var509: Int;
-        var var517: Int;
-        var var528: Int;
-        var var539: Int;
-        var var546: Int;
-        var dyn6: Dynamic;
-        var var550: spine.Event;
-        var var553: Int;
         var animState: spine.AnimationState = this.leftArm.anim.state;
         var findAnimation2: spine.Animation = animState.data.skeletonData.findAnimation("idle");
         if (findAnimation2 == null) {
@@ -4515,6 +4463,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
         }
         var var14: Bool = true;
+        var var18: spine.AnimationState.TrackEntry;
         if (animState.tracks.length > 0) {
             var18 = animState.tracks[0];
         } else {
@@ -4532,15 +4481,19 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var18 != null) {
             if (var18.nextTrackLast == -1.0) {
                 animState.tracks[0] = var18.mixingFrom;
+                var queue2: spine.AnimationState.EventQueue;
                 queue2 = animState.queue;
                 queue2.objects.push(1);
                 queue2.objects.push(var18);
+                var queue3: spine.AnimationState.EventQueue;
                 queue3 = animState.queue;
                 queue3.objects.push(2);
                 queue3.objects.push(var18);
                 queue3.AnimationState_this.animationsChanged = true;
+                var var81: spine.AnimationState.TrackEntry;
                 var81 = var18.next;
                 while (var81 != null) {
+                    var queue4: spine.AnimationState.EventQueue;
                     queue4 = animState.queue;
                     queue4.objects.push(3);
                     queue4.objects.push(var81);
@@ -4550,8 +4503,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var18 = var18.mixingFrom;
                 var14 = false;
             } else {
+                var var91: spine.AnimationState.TrackEntry;
                 var91 = var18.next;
                 while (var91 != null) {
+                    var queue5: spine.AnimationState.EventQueue;
                     queue5 = animState.queue;
                     queue5.objects.push(3);
                     queue5.objects.push(var91);
@@ -4580,6 +4535,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         obtain2.alpha = 1.0;
         obtain2.interruptAlpha = 1.0;
         obtain2.mixTime = 0.0;
+        var var122: Float;
         if (var18 == null) {
             var122 = 0.0;
         } else {
@@ -4598,8 +4554,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var get2: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data2.animationToMixTime.get(tempAnimationStateDataKey2.getHashCode());
             var var37: Float = defaultMix2;
             if (get2 != null) {
+                var length3: Int;
                 length3 = get2.length;
                 for (var136 in 0...length3) {
+                    var var38: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
                     var38 = get2[var136];
                     if ((var38.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
                         var37 = cast(var38.value, Float);
@@ -4610,6 +4568,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var122 = var37;
         }
         obtain2.mixDuration = var122;
+        var var40: spine.AnimationState.TrackEntry;
         if (animState.tracks.length > 0) {
             var40 = animState.tracks[0];
         } else {
@@ -4627,6 +4586,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         animState.tracks[0] = obtain2;
         if (var40 != null) {
             if (var14) {
+                var queue6: spine.AnimationState.EventQueue;
                 queue6 = animState.queue;
                 queue6.objects.push(1);
                 queue6.objects.push(var40);
@@ -4650,11 +4610,25 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue8.AnimationState_this.listeners;
             var var203: Int = 0;
             while (var203 < objects3.length) {
+                var dyn: Dynamic;
                 dyn = objects3[var203];
+                var var206: Int;
                 var206 = cast(dyn, Int);
+                var dyn2: Dynamic;
                 dyn2 = objects3[var203 + 1];
+                var var210: spine.AnimationState.TrackEntry;
                 var210 = dyn2;
                 if (true) {
+                    var var214: Int;
+                    var var222: Int;
+                    var var231: Int;
+                    var var239: Int;
+                    var var249: Int;
+                    var var260: Int;
+                    var var267: Int;
+                    var dyn3: Dynamic;
+                    var var49: spine.Event;
+                    var var273: Int;
                     switch (var206) {
                         case 0:
                             if (var210.listener != null) {
@@ -4741,6 +4715,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
         }
         var var297: Bool = true;
+        var var304: spine.AnimationState.TrackEntry;
         if (animState2.tracks.length > 0) {
             var304 = animState2.tracks[0];
         } else {
@@ -4758,15 +4733,19 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var304 != null) {
             if (var304.nextTrackLast == -1.0) {
                 animState2.tracks[0] = var304.mixingFrom;
+                var queue9: spine.AnimationState.EventQueue;
                 queue9 = animState2.queue;
                 queue9.objects.push(1);
                 queue9.objects.push(var304);
+                var queue10: spine.AnimationState.EventQueue;
                 queue10 = animState2.queue;
                 queue10.objects.push(2);
                 queue10.objects.push(var304);
                 queue10.AnimationState_this.animationsChanged = true;
+                var var341: spine.AnimationState.TrackEntry;
                 var341 = var304.next;
                 while (var341 != null) {
+                    var queue11: spine.AnimationState.EventQueue;
                     queue11 = animState2.queue;
                     queue11.objects.push(3);
                     queue11.objects.push(var341);
@@ -4776,8 +4755,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var304 = var304.mixingFrom;
                 var297 = false;
             } else {
+                var var353: spine.AnimationState.TrackEntry;
                 var353 = var304.next;
                 while (var353 != null) {
+                    var queue12: spine.AnimationState.EventQueue;
                     queue12 = animState2.queue;
                     queue12.objects.push(3);
                     queue12.objects.push(var353);
@@ -4806,6 +4787,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         obtain3.alpha = 1.0;
         obtain3.interruptAlpha = 1.0;
         obtain3.mixTime = 0.0;
+        var var385: Float;
         if (var304 == null) {
             var385 = 0.0;
         } else {
@@ -4824,8 +4806,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var get3: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data3.animationToMixTime.get(tempAnimationStateDataKey3.getHashCode());
             var var400: Float = defaultMix3;
             if (get3 != null) {
+                var length6: Int;
                 length6 = get3.length;
                 for (var403 in 0...length6) {
+                    var var405: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
                     var405 = get3[var403];
                     if ((var405.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey3)) {
                         var400 = cast(var405.value, Float);
@@ -4836,6 +4820,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var385 = var400;
         }
         obtain3.mixDuration = var385;
+        var var419: spine.AnimationState.TrackEntry;
         if (animState2.tracks.length > 0) {
             var419 = animState2.tracks[0];
         } else {
@@ -4853,6 +4838,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         animState2.tracks[0] = obtain3;
         if (var419 != null) {
             if (var297) {
+                var queue13: spine.AnimationState.EventQueue;
                 queue13 = animState2.queue;
                 queue13.objects.push(1);
                 queue13.objects.push(var419);
@@ -4876,11 +4862,25 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var listeners3: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue15.AnimationState_this.listeners;
             var var479: Int = 0;
             while (var479 < objects4.length) {
+                var dyn4: Dynamic;
                 dyn4 = objects4[var479];
+                var var482: Int;
                 var482 = cast(dyn4, Int);
+                var dyn5: Dynamic;
                 dyn5 = objects4[var479 + 1];
+                var var486: spine.AnimationState.TrackEntry;
                 var486 = dyn5;
                 if (true) {
+                    var var491: Int;
+                    var var500: Int;
+                    var var509: Int;
+                    var var517: Int;
+                    var var528: Int;
+                    var var539: Int;
+                    var var546: Int;
+                    var dyn6: Dynamic;
+                    var var550: spine.Event;
+                    var var553: Int;
                     switch (var482) {
                         case 0:
                             if (var486.listener != null) {
@@ -4961,307 +4961,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function impale(arm: en.mob.boss.mamaTick.TickArm, x: Float): Void {
-        var var26: spine.AnimationState.TrackEntry;
-        var queue2: spine.AnimationState.EventQueue;
-        var queue3: spine.AnimationState.EventQueue;
-        var var136: spine.AnimationState.TrackEntry;
-        var queue4: spine.AnimationState.EventQueue;
-        var objects3: Array<Dynamic>;
-        var var146: spine.AnimationState.TrackEntry;
-        var queue5: spine.AnimationState.EventQueue;
-        var objects4: Array<Dynamic>;
-        var var177: Float;
-        var length3: Int;
-        var var44: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-        var key2: Dynamic;
-        var value2: Dynamic;
-        var var46: spine.AnimationState.TrackEntry;
-        var queue6: spine.AnimationState.EventQueue;
-        var dyn: Dynamic;
-        var var261: Int;
-        var dyn2: Dynamic;
-        var var265: spine.AnimationState.TrackEntry;
-        var var269: Int;
-        var var277: Int;
-        var var286: Int;
-        var var294: Int;
-        var var299: spine.AnimationState;
-        var var304: Int;
-        var var310: spine.AnimationState;
-        var var315: Int;
-        var var322: Int;
-        var dyn3: Dynamic;
-        var var55: spine.Event;
-        var var328: Int;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var var377: Float;
-        var areaRelativeTo2: Entity;
-        var cx2: Int;
-        var cx3: Float;
-        var xr2: Float;
-        var var384: Float;
-        var areaRelativeTo: Entity;
-        var e1Cx: Int;
-        var e1Cx2: Float;
-        var e1Xr: Float;
-        var var394: Float;
-        var e1Radius: Float;
-        var var396: Float;
-        var areaWidPx: Float;
-        var var408: Float;
-        var areaRelativeTo3: Entity;
-        var cx4: Int;
-        var cx5: Float;
-        var xr3: Float;
-        var var415: Float;
-        var areaRelativeTo4: Entity;
-        var e1Cx3: Int;
-        var e1Cx4: Float;
-        var e1Xr2: Float;
-        var var426: Float;
-        var e1Radius2: Float;
-        var var428: Float;
-        var areaWidPx2: Float;
-        var var73: Bool;
-        var var439: Float;
-        var areaRelativeTo5: Entity;
-        var areaRelativeTo6: Entity;
-        var cy2: Int;
-        var cy3: Float;
-        var yr2: Float;
-        var var455: Float;
-        var areaRelativeTo7: Entity;
-        var areaRelativeTo8: Entity;
-        var cy4: Int;
-        var cy5: Float;
-        var yr3: Float;
-        var var468: Float;
-        var hei2: Float;
-        var e1Cy: Int;
-        var e1Cy2: Float;
-        var e1Yr: Float;
-        var var479: Float;
-        var e1Hei: Float;
-        var var483: Float;
-        var e1Hei2: Float;
-        var var487: Float;
-        var areaWidPx3: Float;
-        var var75: Bool;
-        var var499: Float;
-        var areaRelativeTo9: Entity;
-        var areaRelativeTo10: Entity;
-        var cy6: Int;
-        var cy7: Float;
-        var yr4: Float;
-        var var515: Float;
-        var areaRelativeTo11: Entity;
-        var areaRelativeTo12: Entity;
-        var cy8: Int;
-        var cy9: Float;
-        var yr5: Float;
-        var var528: Float;
-        var hei3: Float;
-        var e1Cy3: Int;
-        var e1Cy4: Float;
-        var e1Yr2: Float;
-        var var539: Float;
-        var e1Hei3: Float;
-        var var543: Float;
-        var e1Hei4: Float;
-        var var547: Float;
-        var areaWidPx4: Float;
-        var var374: Bool;
-        var var561: Float;
-        var areaRelativeTo13: Entity;
-        var cx6: Int;
-        var cx7: Float;
-        var xr4: Float;
-        var var568: Float;
-        var areaRelativeTo14: Entity;
-        var e1Cx5: Int;
-        var e1Cx6: Float;
-        var e1Xr3: Float;
-        var var579: Float;
-        var e1Radius3: Float;
-        var var581: Float;
-        var areaWidPx5: Float;
-        var var587: Float;
-        var areaRelativeTo15: Entity;
-        var cx8: Int;
-        var cx9: Float;
-        var xr5: Float;
-        var var594: Float;
-        var areaRelativeTo16: Entity;
-        var e1Cx7: Int;
-        var e1Cx8: Float;
-        var e1Xr4: Float;
-        var var605: Float;
-        var e1Radius4: Float;
-        var var607: Float;
-        var areaWidPx6: Float;
-        var var612: Bool;
-        var var614: Float;
-        var areaRelativeTo17: Entity;
-        var areaRelativeTo18: Entity;
-        var cy10: Int;
-        var cy11: Float;
-        var yr6: Float;
-        var var630: Float;
-        var areaRelativeTo19: Entity;
-        var areaRelativeTo20: Entity;
-        var cy12: Int;
-        var cy13: Float;
-        var yr7: Float;
-        var var643: Float;
-        var hei4: Float;
-        var e1Cy5: Int;
-        var e1Cy6: Float;
-        var e1Yr3: Float;
-        var var654: Float;
-        var e1Hei5: Float;
-        var var658: Float;
-        var e1Hei6: Float;
-        var var662: Float;
-        var areaHeiPx: Float;
-        var var667: Bool;
-        var var669: Float;
-        var areaRelativeTo21: Entity;
-        var areaRelativeTo22: Entity;
-        var cy14: Int;
-        var cy15: Float;
-        var yr8: Float;
-        var var685: Float;
-        var areaRelativeTo23: Entity;
-        var areaRelativeTo24: Entity;
-        var cy16: Int;
-        var cy17: Float;
-        var yr9: Float;
-        var var698: Float;
-        var hei5: Float;
-        var e1Cy7: Int;
-        var e1Cy8: Float;
-        var e1Yr4: Float;
-        var var709: Float;
-        var e1Hei7: Float;
-        var var713: Float;
-        var e1Hei8: Float;
-        var var717: Float;
-        var areaHeiPx2: Float;
-        var var727: Float;
-        var areaRelativeTo25: Entity;
-        var cx10: Int;
-        var cx11: Float;
-        var xr6: Float;
-        var var732: Float;
-        var areaRelativeTo26: Entity;
-        var var743: Float;
-        var areaRelativeTo27: Entity;
-        var areaRelativeTo28: Entity;
-        var cy18: Int;
-        var cy19: Float;
-        var yr10: Float;
-        var var757: Float;
-        var areaRelativeTo29: Entity;
-        var areaRelativeTo30: Entity;
-        var cy20: Int;
-        var cy21: Float;
-        var yr11: Float;
-        var var771: Float;
-        var hei6: Float;
-        var e1Cx9: Int;
-        var e1Cx10: Float;
-        var e1Xr5: Float;
-        var var785: Float;
-        var e1Cy9: Int;
-        var e1Cy10: Float;
-        var e1Yr5: Float;
-        var var791: Float;
-        var e1Hei9: Float;
-        var var795: Float;
-        var areaWidPx7: Float;
-        var var808: Float;
-        var e1Radius5: Float;
-        var var810: Float;
-        var areaWidPx8: Float;
-        var var812: Float;
-        var e1Radius6: Float;
-        var var823: Float;
-        var areaRelativeTo31: Entity;
-        var cx12: Int;
-        var cx13: Float;
-        var xr7: Float;
-        var var828: Float;
-        var areaRelativeTo32: Entity;
-        var e1Cx11: Int;
-        var e1Cx12: Float;
-        var e1Xr6: Float;
-        var var842: Float;
-        var areaWidPx9: Float;
-        var var846: Float;
-        var e1Radius7: Float;
-        var var853: Float;
-        var areaRelativeTo33: Entity;
-        var cx14: Int;
-        var cx15: Float;
-        var xr8: Float;
-        var var858: Float;
-        var areaRelativeTo34: Entity;
-        var e1Cx13: Int;
-        var e1Cx14: Float;
-        var e1Xr7: Float;
-        var var870: Float;
-        var areaWidPx10: Float;
-        var var876: Float;
-        var e1Radius8: Float;
-        var var881: Bool;
-        var var884: Float;
-        var areaRelativeTo35: Entity;
-        var areaRelativeTo36: Entity;
-        var cy22: Int;
-        var cy23: Float;
-        var yr12: Float;
-        var var898: Float;
-        var areaRelativeTo37: Entity;
-        var areaRelativeTo38: Entity;
-        var cy24: Int;
-        var cy25: Float;
-        var yr13: Float;
-        var var912: Float;
-        var hei7: Float;
-        var e1Cy11: Int;
-        var e1Cy12: Float;
-        var e1Yr6: Float;
-        var var926: Float;
-        var e1Hei10: Float;
-        var var930: Float;
-        var areaHeiPx3: Float;
-        var var934: Float;
-        var e1Radius9: Float;
-        var var939: Bool;
-        var var942: Float;
-        var areaRelativeTo39: Entity;
-        var areaRelativeTo40: Entity;
-        var cy26: Int;
-        var cy27: Float;
-        var yr14: Float;
-        var var956: Float;
-        var areaRelativeTo41: Entity;
-        var areaRelativeTo42: Entity;
-        var cy28: Int;
-        var cy29: Float;
-        var yr15: Float;
-        var var970: Float;
-        var hei8: Float;
-        var e1Cy13: Int;
-        var e1Cy14: Float;
-        var e1Yr7: Float;
-        var var984: Float;
-        var e1Hei11: Float;
-        var var988: Float;
-        var areaHeiPx4: Float;
-        var var992: Float;
-        var e1Radius10: Float;
         var area: tool.Area = new tool.Area(36.0, cast(this.impaleInf.props.height, Float) * 24.0);
         var y: Float = (this.cy + this.yr) * 24.0 - cast(this.impaleInf.props.height, Float) * 0.5 * 24.0;
         area.setAbsolutePos(x, y);
@@ -5276,6 +4975,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
         }
         var var106: Bool = true;
+        var var26: spine.AnimationState.TrackEntry;
         if (animState.tracks.length > 0) {
             var26 = animState.tracks[0];
         } else {
@@ -5293,17 +4993,22 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var26 != null) {
             if (var26.nextTrackLast == -1.0) {
                 animState.tracks[0] = var26.mixingFrom;
+                var queue2: spine.AnimationState.EventQueue;
                 queue2 = animState.queue;
                 queue2.objects.push(1);
                 queue2.objects.push(var26);
+                var queue3: spine.AnimationState.EventQueue;
                 queue3 = animState.queue;
                 queue3.objects.push(2);
                 queue3.objects.push(var26);
                 queue3.AnimationState_this.animationsChanged = true;
+                var var136: spine.AnimationState.TrackEntry;
                 var136 = var26.next;
                 while (var136 != null) {
+                    var queue4: spine.AnimationState.EventQueue;
                     queue4 = animState.queue;
                     queue4.objects.push(3);
+                    var objects3: Array<Dynamic>;
                     objects3 = queue4.objects;
                     queue4.objects.push(var136);
                     var136 = var136.next;
@@ -5312,10 +5017,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var26 = var26.mixingFrom;
                 var106 = false;
             } else {
+                var var146: spine.AnimationState.TrackEntry;
                 var146 = var26.next;
                 while (var146 != null) {
+                    var queue5: spine.AnimationState.EventQueue;
                     queue5 = animState.queue;
                     queue5.objects.push(3);
+                    var objects4: Array<Dynamic>;
                     objects4 = queue5.objects;
                     queue5.objects.push(var146);
                     var146 = var146.next;
@@ -5343,6 +5051,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         obtain2.alpha = 1.0;
         obtain2.interruptAlpha = 1.0;
         obtain2.mixTime = 0.0;
+        var var177: Float;
         if (var26 == null) {
             var177 = 0.0;
         } else {
@@ -5361,11 +5070,15 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var get2: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data2.animationToMixTime.get(tempAnimationStateDataKey2.getHashCode());
             var var43: Float = defaultMix2;
             if (get2 != null) {
+                var length3: Int;
                 length3 = get2.length;
                 for (var191 in 0...length3) {
+                    var var44: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
                     var44 = get2[var191];
+                    var key2: Dynamic;
                     key2 = var44.key;
                     if ((var44.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
+                        var value2: Dynamic;
                         value2 = var44.value;
                         var43 = cast(var44.value, Float);
                         break;
@@ -5375,6 +5088,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var177 = var43;
         }
         obtain2.mixDuration = var177;
+        var var46: spine.AnimationState.TrackEntry;
         if (animState.tracks.length > 0) {
             var46 = animState.tracks[0];
         } else {
@@ -5392,6 +5106,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         animState.tracks[0] = obtain2;
         if (var46 != null) {
             if (var106) {
+                var queue6: spine.AnimationState.EventQueue;
                 queue6 = animState.queue;
                 queue6.objects.push(1);
                 queue6.objects.push(var46);
@@ -5415,11 +5130,27 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue8.AnimationState_this.listeners;
             var var258: Int = 0;
             while (var258 < objects5.length) {
+                var dyn: Dynamic;
                 dyn = objects5[var258];
+                var var261: Int;
                 var261 = cast(dyn, Int);
+                var dyn2: Dynamic;
                 dyn2 = objects5[var258 + 1];
+                var var265: spine.AnimationState.TrackEntry;
                 var265 = dyn2;
                 if (true) {
+                    var var269: Int;
+                    var var277: Int;
+                    var var286: Int;
+                    var var294: Int;
+                    var var299: spine.AnimationState;
+                    var var304: Int;
+                    var var310: spine.AnimationState;
+                    var var315: Int;
+                    var var322: Int;
+                    var dyn3: Dynamic;
+                    var var55: spine.Event;
+                    var var328: Int;
                     switch (var261) {
                         case 0:
                             if (var265.listener != null) {
@@ -5505,6 +5236,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var lDisp2: LevelDisp = this._level.lDisp;
         fx2.playMamaAnim(Std.downcast(lDisp2, SwampHeart).mTickVfxTop, "fxMamaTickAtk1", x, this.lastWaterY + (cast(this.impaleInf.props.height, Float) - 2.5) * 24.0, this.dir, 0.7, null);
         this._level.viewport.shakeS(0.0, 0.6, 0.3);
+        var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
         } else {
@@ -5512,232 +5244,386 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             e = var366.opponentsIterator.reset(var366);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
+            var var374: Bool;
             if (e1.life > 0 && !e1.destroyed) {
                 if (e1.useRectHitbox) {
                     if (area.isCircle) {
+                        var var377: Float;
                         if (area.relativeTo == null) {
                             var377 = area.x;
                         } else {
+                            var areaRelativeTo2: Entity;
                             areaRelativeTo2 = area.relativeTo;
+                            var cx2: Int;
                             cx2 = areaRelativeTo2.cx;
+                            var cx3: Float;
                             cx3 = areaRelativeTo2.cx;
+                            var xr2: Float;
                             xr2 = areaRelativeTo2.xr;
+                            var var384: Float;
                             var384 = (cx3 + areaRelativeTo2.xr) * 24.0;
+                            var areaRelativeTo: Entity;
                             areaRelativeTo = area.relativeTo;
                             var377 = var384 + area.x * area.relativeTo.dir;
                         }
+                        var e1Cx: Int;
                         e1Cx = e1.cx;
+                        var e1Cx2: Float;
                         e1Cx2 = e1.cx;
+                        var e1Xr: Float;
                         e1Xr = e1.xr;
+                        var var394: Float;
                         var394 = (e1Cx2 + e1.xr) * 24.0;
+                        var e1Radius: Float;
                         e1Radius = e1.radius;
+                        var var396: Float;
                         var396 = var394 - e1.radius;
+                        var areaWidPx: Float;
                         areaWidPx = area.widPx;
+                        var var73: Bool;
                         if (var377 >= var396 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            var var408: Float;
                             if (area.relativeTo == null) {
                                 var408 = area.x;
                             } else {
+                                var areaRelativeTo3: Entity;
                                 areaRelativeTo3 = area.relativeTo;
+                                var cx4: Int;
                                 cx4 = areaRelativeTo3.cx;
+                                var cx5: Float;
                                 cx5 = areaRelativeTo3.cx;
+                                var xr3: Float;
                                 xr3 = areaRelativeTo3.xr;
+                                var var415: Float;
                                 var415 = (cx5 + areaRelativeTo3.xr) * 24.0;
+                                var areaRelativeTo4: Entity;
                                 areaRelativeTo4 = area.relativeTo;
                                 var408 = var415 + area.x * area.relativeTo.dir;
                             }
+                            var e1Cx3: Int;
                             e1Cx3 = e1.cx;
+                            var e1Cx4: Float;
                             e1Cx4 = e1.cx;
+                            var e1Xr2: Float;
                             e1Xr2 = e1.xr;
+                            var var426: Float;
                             var426 = (e1Cx4 + e1.xr) * 24.0;
+                            var e1Radius2: Float;
                             e1Radius2 = e1.radius;
+                            var var428: Float;
                             var428 = var426 + e1.radius;
+                            var areaWidPx2: Float;
                             areaWidPx2 = area.widPx;
                             var73 = var408 < var428 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             var73 = false;
                         }
+                        var var75: Bool;
                         if (var73) {
+                            var var439: Float;
                             if (area.relativeTo == null) {
                                 var439 = area.y;
                             } else {
+                                var areaRelativeTo5: Entity;
                                 areaRelativeTo5 = area.relativeTo;
                                 if (area.relativeTo.affects[0].length > 0) {
+                                    var areaRelativeTo6: Entity;
                                     areaRelativeTo6 = area.relativeTo;
+                                    var cy2: Int;
                                     cy2 = areaRelativeTo6.cy;
+                                    var cy3: Float;
                                     cy3 = areaRelativeTo6.cy;
+                                    var yr2: Float;
                                     yr2 = areaRelativeTo6.yr;
+                                    var var455: Float;
                                     var455 = (cy3 + areaRelativeTo6.yr) * 24.0;
+                                    var areaRelativeTo7: Entity;
                                     areaRelativeTo7 = area.relativeTo;
                                     var439 = var455 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
+                                    var areaRelativeTo8: Entity;
                                     areaRelativeTo8 = area.relativeTo;
+                                    var cy4: Int;
                                     cy4 = areaRelativeTo8.cy;
+                                    var cy5: Float;
                                     cy5 = areaRelativeTo8.cy;
+                                    var yr3: Float;
                                     yr3 = areaRelativeTo8.yr;
+                                    var var468: Float;
                                     var468 = (cy5 + areaRelativeTo8.yr) * 24.0;
+                                    var hei2: Float;
                                     hei2 = areaRelativeTo8.hei;
                                     var439 = var468 - areaRelativeTo8.hei * 0.5 + area.y;
                                 }
                             }
+                            var e1Cy: Int;
                             e1Cy = e1.cy;
+                            var e1Cy2: Float;
                             e1Cy2 = e1.cy;
+                            var e1Yr: Float;
                             e1Yr = e1.yr;
+                            var var479: Float;
                             var479 = (e1Cy2 + e1.yr) * 24.0;
+                            var e1Hei: Float;
                             e1Hei = e1.hei;
+                            var var483: Float;
                             var483 = var479 - e1.hei * 0.5;
+                            var e1Hei2: Float;
                             e1Hei2 = e1.hei;
+                            var var487: Float;
                             var487 = var483 - e1.hei * 0.5;
+                            var areaWidPx3: Float;
                             areaWidPx3 = area.widPx;
                             var75 = var439 >= var487 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             var75 = false;
                         }
                         if (var75) {
+                            var var499: Float;
                             if (area.relativeTo == null) {
                                 var499 = area.y;
                             } else {
+                                var areaRelativeTo9: Entity;
                                 areaRelativeTo9 = area.relativeTo;
                                 if (area.relativeTo.affects[0].length > 0) {
+                                    var areaRelativeTo10: Entity;
                                     areaRelativeTo10 = area.relativeTo;
+                                    var cy6: Int;
                                     cy6 = areaRelativeTo10.cy;
+                                    var cy7: Float;
                                     cy7 = areaRelativeTo10.cy;
+                                    var yr4: Float;
                                     yr4 = areaRelativeTo10.yr;
+                                    var var515: Float;
                                     var515 = (cy7 + areaRelativeTo10.yr) * 24.0;
+                                    var areaRelativeTo11: Entity;
                                     areaRelativeTo11 = area.relativeTo;
                                     var499 = var515 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
+                                    var areaRelativeTo12: Entity;
                                     areaRelativeTo12 = area.relativeTo;
+                                    var cy8: Int;
                                     cy8 = areaRelativeTo12.cy;
+                                    var cy9: Float;
                                     cy9 = areaRelativeTo12.cy;
+                                    var yr5: Float;
                                     yr5 = areaRelativeTo12.yr;
+                                    var var528: Float;
                                     var528 = (cy9 + areaRelativeTo12.yr) * 24.0;
+                                    var hei3: Float;
                                     hei3 = areaRelativeTo12.hei;
                                     var499 = var528 - areaRelativeTo12.hei * 0.5 + area.y;
                                 }
                             }
+                            var e1Cy3: Int;
                             e1Cy3 = e1.cy;
+                            var e1Cy4: Float;
                             e1Cy4 = e1.cy;
+                            var e1Yr2: Float;
                             e1Yr2 = e1.yr;
+                            var var539: Float;
                             var539 = (e1Cy4 + e1.yr) * 24.0;
+                            var e1Hei3: Float;
                             e1Hei3 = e1.hei;
+                            var var543: Float;
                             var543 = var539 - e1.hei * 0.5;
+                            var e1Hei4: Float;
                             e1Hei4 = e1.hei;
+                            var var547: Float;
                             var547 = var543 + e1.hei * 0.5;
+                            var areaWidPx4: Float;
                             areaWidPx4 = area.widPx;
                             var374 = var499 < var547 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             var374 = false;
                         }
                     } else {
+                        var var561: Float;
                         if (area.relativeTo == null) {
                             var561 = area.x;
                         } else {
+                            var areaRelativeTo13: Entity;
                             areaRelativeTo13 = area.relativeTo;
+                            var cx6: Int;
                             cx6 = areaRelativeTo13.cx;
+                            var cx7: Float;
                             cx7 = areaRelativeTo13.cx;
+                            var xr4: Float;
                             xr4 = areaRelativeTo13.xr;
+                            var var568: Float;
                             var568 = (cx7 + areaRelativeTo13.xr) * 24.0;
+                            var areaRelativeTo14: Entity;
                             areaRelativeTo14 = area.relativeTo;
                             var561 = var568 + area.x * area.relativeTo.dir;
                         }
+                        var e1Cx5: Int;
                         e1Cx5 = e1.cx;
+                        var e1Cx6: Float;
                         e1Cx6 = e1.cx;
+                        var e1Xr3: Float;
                         e1Xr3 = e1.xr;
+                        var var579: Float;
                         var579 = (e1Cx6 + e1.xr) * 24.0;
+                        var e1Radius3: Float;
                         e1Radius3 = e1.radius;
+                        var var581: Float;
                         var581 = var579 - e1.radius;
+                        var areaWidPx5: Float;
                         areaWidPx5 = area.widPx;
+                        var var612: Bool;
                         if (var561 >= var581 - area.widPx * 0.5) {
+                            var var587: Float;
                             if (area.relativeTo == null) {
                                 var587 = area.x;
                             } else {
+                                var areaRelativeTo15: Entity;
                                 areaRelativeTo15 = area.relativeTo;
+                                var cx8: Int;
                                 cx8 = areaRelativeTo15.cx;
+                                var cx9: Float;
                                 cx9 = areaRelativeTo15.cx;
+                                var xr5: Float;
                                 xr5 = areaRelativeTo15.xr;
+                                var var594: Float;
                                 var594 = (cx9 + areaRelativeTo15.xr) * 24.0;
+                                var areaRelativeTo16: Entity;
                                 areaRelativeTo16 = area.relativeTo;
                                 var587 = var594 + area.x * area.relativeTo.dir;
                             }
+                            var e1Cx7: Int;
                             e1Cx7 = e1.cx;
+                            var e1Cx8: Float;
                             e1Cx8 = e1.cx;
+                            var e1Xr4: Float;
                             e1Xr4 = e1.xr;
+                            var var605: Float;
                             var605 = (e1Cx8 + e1.xr) * 24.0;
+                            var e1Radius4: Float;
                             e1Radius4 = e1.radius;
+                            var var607: Float;
                             var607 = var605 + e1.radius;
+                            var areaWidPx6: Float;
                             areaWidPx6 = area.widPx;
                             var612 = var587 < var607 + area.widPx * 0.5;
                         } else {
                             var612 = false;
                         }
+                        var var667: Bool;
                         if (var612) {
+                            var var614: Float;
                             if (area.relativeTo == null) {
                                 var614 = area.y;
                             } else {
+                                var areaRelativeTo17: Entity;
                                 areaRelativeTo17 = area.relativeTo;
                                 if (area.relativeTo.affects[0].length > 0) {
+                                    var areaRelativeTo18: Entity;
                                     areaRelativeTo18 = area.relativeTo;
+                                    var cy10: Int;
                                     cy10 = areaRelativeTo18.cy;
+                                    var cy11: Float;
                                     cy11 = areaRelativeTo18.cy;
+                                    var yr6: Float;
                                     yr6 = areaRelativeTo18.yr;
+                                    var var630: Float;
                                     var630 = (cy11 + areaRelativeTo18.yr) * 24.0;
+                                    var areaRelativeTo19: Entity;
                                     areaRelativeTo19 = area.relativeTo;
                                     var614 = var630 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
+                                    var areaRelativeTo20: Entity;
                                     areaRelativeTo20 = area.relativeTo;
+                                    var cy12: Int;
                                     cy12 = areaRelativeTo20.cy;
+                                    var cy13: Float;
                                     cy13 = areaRelativeTo20.cy;
+                                    var yr7: Float;
                                     yr7 = areaRelativeTo20.yr;
+                                    var var643: Float;
                                     var643 = (cy13 + areaRelativeTo20.yr) * 24.0;
+                                    var hei4: Float;
                                     hei4 = areaRelativeTo20.hei;
                                     var614 = var643 - areaRelativeTo20.hei * 0.5 + area.y;
                                 }
                             }
+                            var e1Cy5: Int;
                             e1Cy5 = e1.cy;
+                            var e1Cy6: Float;
                             e1Cy6 = e1.cy;
+                            var e1Yr3: Float;
                             e1Yr3 = e1.yr;
+                            var var654: Float;
                             var654 = (e1Cy6 + e1.yr) * 24.0;
+                            var e1Hei5: Float;
                             e1Hei5 = e1.hei;
+                            var var658: Float;
                             var658 = var654 - e1.hei * 0.5;
+                            var e1Hei6: Float;
                             e1Hei6 = e1.hei;
+                            var var662: Float;
                             var662 = var658 - e1.hei * 0.5;
+                            var areaHeiPx: Float;
                             areaHeiPx = area.heiPx;
                             var667 = var614 >= var662 - area.heiPx * 0.5;
                         } else {
                             var667 = false;
                         }
                         if (var667) {
+                            var var669: Float;
                             if (area.relativeTo == null) {
                                 var669 = area.y;
                             } else {
+                                var areaRelativeTo21: Entity;
                                 areaRelativeTo21 = area.relativeTo;
                                 if (area.relativeTo.affects[0].length > 0) {
+                                    var areaRelativeTo22: Entity;
                                     areaRelativeTo22 = area.relativeTo;
+                                    var cy14: Int;
                                     cy14 = areaRelativeTo22.cy;
+                                    var cy15: Float;
                                     cy15 = areaRelativeTo22.cy;
+                                    var yr8: Float;
                                     yr8 = areaRelativeTo22.yr;
+                                    var var685: Float;
                                     var685 = (cy15 + areaRelativeTo22.yr) * 24.0;
+                                    var areaRelativeTo23: Entity;
                                     areaRelativeTo23 = area.relativeTo;
                                     var669 = var685 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
+                                    var areaRelativeTo24: Entity;
                                     areaRelativeTo24 = area.relativeTo;
+                                    var cy16: Int;
                                     cy16 = areaRelativeTo24.cy;
+                                    var cy17: Float;
                                     cy17 = areaRelativeTo24.cy;
+                                    var yr9: Float;
                                     yr9 = areaRelativeTo24.yr;
+                                    var var698: Float;
                                     var698 = (cy17 + areaRelativeTo24.yr) * 24.0;
+                                    var hei5: Float;
                                     hei5 = areaRelativeTo24.hei;
                                     var669 = var698 - areaRelativeTo24.hei * 0.5 + area.y;
                                 }
                             }
+                            var e1Cy7: Int;
                             e1Cy7 = e1.cy;
+                            var e1Cy8: Float;
                             e1Cy8 = e1.cy;
+                            var e1Yr4: Float;
                             e1Yr4 = e1.yr;
+                            var var709: Float;
                             var709 = (e1Cy8 + e1.yr) * 24.0;
+                            var e1Hei7: Float;
                             e1Hei7 = e1.hei;
+                            var var713: Float;
                             var713 = var709 - e1.hei * 0.5;
+                            var e1Hei8: Float;
                             e1Hei8 = e1.hei;
+                            var var717: Float;
                             var717 = var713 + e1.hei * 0.5;
+                            var areaHeiPx2: Float;
                             areaHeiPx2 = area.heiPx;
                             var374 = var669 < var717 + area.heiPx * 0.5;
                         } else {
@@ -5746,166 +5632,280 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 } else {
                     if (area.isCircle) {
+                        var var727: Float;
                         if (area.relativeTo == null) {
                             var727 = area.x;
                         } else {
+                            var areaRelativeTo25: Entity;
                             areaRelativeTo25 = area.relativeTo;
+                            var cx10: Int;
                             cx10 = areaRelativeTo25.cx;
+                            var cx11: Float;
                             cx11 = areaRelativeTo25.cx;
+                            var xr6: Float;
                             xr6 = areaRelativeTo25.xr;
+                            var var732: Float;
                             var732 = cx11 + areaRelativeTo25.xr;
+                            var areaRelativeTo26: Entity;
                             areaRelativeTo26 = area.relativeTo;
                             var727 = var732 * 24.0 + area.x * area.relativeTo.dir;
                         }
+                        var var743: Float;
                         if (area.relativeTo == null) {
                             var743 = area.y;
                         } else {
+                            var areaRelativeTo27: Entity;
                             areaRelativeTo27 = area.relativeTo;
                             if (area.relativeTo.affects[0].length > 0) {
+                                var areaRelativeTo28: Entity;
                                 areaRelativeTo28 = area.relativeTo;
+                                var cy18: Int;
                                 cy18 = areaRelativeTo28.cy;
+                                var cy19: Float;
                                 cy19 = areaRelativeTo28.cy;
+                                var yr10: Float;
                                 yr10 = areaRelativeTo28.yr;
+                                var var757: Float;
                                 var757 = cy19 + areaRelativeTo28.yr;
+                                var areaRelativeTo29: Entity;
                                 areaRelativeTo29 = area.relativeTo;
                                 var743 = var757 * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                             } else {
+                                var areaRelativeTo30: Entity;
                                 areaRelativeTo30 = area.relativeTo;
+                                var cy20: Int;
                                 cy20 = areaRelativeTo30.cy;
+                                var cy21: Float;
                                 cy21 = areaRelativeTo30.cy;
+                                var yr11: Float;
                                 yr11 = areaRelativeTo30.yr;
+                                var var771: Float;
                                 var771 = cy21 + areaRelativeTo30.yr;
+                                var hei6: Float;
                                 hei6 = areaRelativeTo30.hei;
                                 var743 = var771 * 24.0 - areaRelativeTo30.hei * 0.5 + area.y;
                             }
                         }
+                        var e1Cx9: Int;
                         e1Cx9 = e1.cx;
+                        var e1Cx10: Float;
                         e1Cx10 = e1.cx;
+                        var e1Xr5: Float;
                         e1Xr5 = e1.xr;
+                        var var785: Float;
                         var785 = (e1Cx10 + e1.xr) * 24.0;
+                        var e1Cy9: Int;
                         e1Cy9 = e1.cy;
+                        var e1Cy10: Float;
                         e1Cy10 = e1.cy;
+                        var e1Yr5: Float;
                         e1Yr5 = e1.yr;
+                        var var791: Float;
                         var791 = (e1Cy10 + e1.yr) * 24.0;
+                        var e1Hei9: Float;
                         e1Hei9 = e1.hei;
+                        var var795: Float;
                         var795 = var791 - e1.hei * 0.5;
+                        var areaWidPx7: Float;
                         areaWidPx7 = area.widPx;
+                        var var808: Float;
                         var808 = area.widPx / 24.0 * 24.0 * 0.5;
+                        var e1Radius5: Float;
                         e1Radius5 = e1.radius;
+                        var var810: Float;
                         var810 = var808 + e1.radius;
+                        var areaWidPx8: Float;
                         areaWidPx8 = area.widPx;
+                        var var812: Float;
                         var812 = area.widPx / 24.0;
+                        var e1Radius6: Float;
                         e1Radius6 = e1.radius;
                         var374 = (var727 - var785) * (var727 - var785) + (var743 - var795) * (var743 - var795) <= var810 * (var812 * 24.0 * 0.5 + e1.radius);
                     } else {
+                        var var823: Float;
                         if (area.relativeTo == null) {
                             var823 = area.x;
                         } else {
+                            var areaRelativeTo31: Entity;
                             areaRelativeTo31 = area.relativeTo;
+                            var cx12: Int;
                             cx12 = areaRelativeTo31.cx;
+                            var cx13: Float;
                             cx13 = areaRelativeTo31.cx;
+                            var xr7: Float;
                             xr7 = areaRelativeTo31.xr;
+                            var var828: Float;
                             var828 = cx13 + areaRelativeTo31.xr;
+                            var areaRelativeTo32: Entity;
                             areaRelativeTo32 = area.relativeTo;
                             var823 = var828 * 24.0 + area.x * area.relativeTo.dir;
                         }
+                        var e1Cx11: Int;
                         e1Cx11 = e1.cx;
+                        var e1Cx12: Float;
                         e1Cx12 = e1.cx;
+                        var e1Xr6: Float;
                         e1Xr6 = e1.xr;
+                        var var842: Float;
                         var842 = (e1Cx12 + e1.xr) * 24.0;
+                        var areaWidPx9: Float;
                         areaWidPx9 = area.widPx;
+                        var var846: Float;
                         var846 = var823 - area.widPx * 0.5;
+                        var e1Radius7: Float;
                         e1Radius7 = e1.radius;
+                        var var881: Bool;
                         if (var842 >= var846 - e1.radius * 0.75) {
+                            var var853: Float;
                             if (area.relativeTo == null) {
                                 var853 = area.x;
                             } else {
+                                var areaRelativeTo33: Entity;
                                 areaRelativeTo33 = area.relativeTo;
+                                var cx14: Int;
                                 cx14 = areaRelativeTo33.cx;
+                                var cx15: Float;
                                 cx15 = areaRelativeTo33.cx;
+                                var xr8: Float;
                                 xr8 = areaRelativeTo33.xr;
+                                var var858: Float;
                                 var858 = cx15 + areaRelativeTo33.xr;
+                                var areaRelativeTo34: Entity;
                                 areaRelativeTo34 = area.relativeTo;
                                 var853 = var858 * 24.0 + area.x * area.relativeTo.dir;
                             }
+                            var e1Cx13: Int;
                             e1Cx13 = e1.cx;
+                            var e1Cx14: Float;
                             e1Cx14 = e1.cx;
+                            var e1Xr7: Float;
                             e1Xr7 = e1.xr;
+                            var var870: Float;
                             var870 = e1Cx14 + e1.xr;
+                            var areaWidPx10: Float;
                             areaWidPx10 = area.widPx;
+                            var var876: Float;
                             var876 = var853 + area.widPx * 0.5;
+                            var e1Radius8: Float;
                             e1Radius8 = e1.radius;
                             var881 = var870 * 24.0 < var876 + e1.radius * 0.75;
                         } else {
                             var881 = false;
                         }
+                        var var939: Bool;
                         if (var881) {
+                            var var884: Float;
                             if (area.relativeTo == null) {
                                 var884 = area.y;
                             } else {
+                                var areaRelativeTo35: Entity;
                                 areaRelativeTo35 = area.relativeTo;
                                 if (area.relativeTo.affects[0].length > 0) {
+                                    var areaRelativeTo36: Entity;
                                     areaRelativeTo36 = area.relativeTo;
+                                    var cy22: Int;
                                     cy22 = areaRelativeTo36.cy;
+                                    var cy23: Float;
                                     cy23 = areaRelativeTo36.cy;
+                                    var yr12: Float;
                                     yr12 = areaRelativeTo36.yr;
+                                    var var898: Float;
                                     var898 = cy23 + areaRelativeTo36.yr;
+                                    var areaRelativeTo37: Entity;
                                     areaRelativeTo37 = area.relativeTo;
                                     var884 = var898 * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
+                                    var areaRelativeTo38: Entity;
                                     areaRelativeTo38 = area.relativeTo;
+                                    var cy24: Int;
                                     cy24 = areaRelativeTo38.cy;
+                                    var cy25: Float;
                                     cy25 = areaRelativeTo38.cy;
+                                    var yr13: Float;
                                     yr13 = areaRelativeTo38.yr;
+                                    var var912: Float;
                                     var912 = cy25 + areaRelativeTo38.yr;
+                                    var hei7: Float;
                                     hei7 = areaRelativeTo38.hei;
                                     var884 = var912 * 24.0 - areaRelativeTo38.hei * 0.5 + area.y;
                                 }
                             }
+                            var e1Cy11: Int;
                             e1Cy11 = e1.cy;
+                            var e1Cy12: Float;
                             e1Cy12 = e1.cy;
+                            var e1Yr6: Float;
                             e1Yr6 = e1.yr;
+                            var var926: Float;
                             var926 = (e1Cy12 + e1.yr) * 24.0;
+                            var e1Hei10: Float;
                             e1Hei10 = e1.hei;
+                            var var930: Float;
                             var930 = var926 - e1.hei * 0.5;
+                            var areaHeiPx3: Float;
                             areaHeiPx3 = area.heiPx;
+                            var var934: Float;
                             var934 = var884 - area.heiPx * 0.5;
+                            var e1Radius9: Float;
                             e1Radius9 = e1.radius;
                             var939 = var930 >= var934 - e1.radius * 0.75;
                         } else {
                             var939 = false;
                         }
                         if (var939) {
+                            var var942: Float;
                             if (area.relativeTo == null) {
                                 var942 = area.y;
                             } else {
+                                var areaRelativeTo39: Entity;
                                 areaRelativeTo39 = area.relativeTo;
                                 if (area.relativeTo.affects[0].length > 0) {
+                                    var areaRelativeTo40: Entity;
                                     areaRelativeTo40 = area.relativeTo;
+                                    var cy26: Int;
                                     cy26 = areaRelativeTo40.cy;
+                                    var cy27: Float;
                                     cy27 = areaRelativeTo40.cy;
+                                    var yr14: Float;
                                     yr14 = areaRelativeTo40.yr;
+                                    var var956: Float;
                                     var956 = cy27 + areaRelativeTo40.yr;
+                                    var areaRelativeTo41: Entity;
                                     areaRelativeTo41 = area.relativeTo;
                                     var942 = var956 * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
+                                    var areaRelativeTo42: Entity;
                                     areaRelativeTo42 = area.relativeTo;
+                                    var cy28: Int;
                                     cy28 = areaRelativeTo42.cy;
+                                    var cy29: Float;
                                     cy29 = areaRelativeTo42.cy;
+                                    var yr15: Float;
                                     yr15 = areaRelativeTo42.yr;
+                                    var var970: Float;
                                     var970 = cy29 + areaRelativeTo42.yr;
+                                    var hei8: Float;
                                     hei8 = areaRelativeTo42.hei;
                                     var942 = var970 * 24.0 - areaRelativeTo42.hei * 0.5 + area.y;
                                 }
                             }
+                            var e1Cy13: Int;
                             e1Cy13 = e1.cy;
+                            var e1Cy14: Float;
                             e1Cy14 = e1.cy;
+                            var e1Yr7: Float;
                             e1Yr7 = e1.yr;
+                            var var984: Float;
                             var984 = (e1Cy14 + e1.yr) * 24.0;
+                            var e1Hei11: Float;
                             e1Hei11 = e1.hei;
+                            var var988: Float;
                             var988 = var984 - e1.hei * 0.5;
+                            var areaHeiPx4: Float;
                             areaHeiPx4 = area.heiPx;
+                            var var992: Float;
                             var992 = var942 + area.heiPx * 0.5;
+                            var e1Radius10: Float;
                             e1Radius10 = e1.radius;
                             var374 = var988 < var992 + e1.radius * 0.75;
                         } else {
@@ -6032,7 +6032,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function initLeftWaveFury(): Void {
-        var var17: (Void -> Void);
         var duration: Float = 4.0;
         var delays: Array<Float> = ([] : Array<Float>);
         var furyArmsLength: Int = this.furyArms.length;
@@ -6047,13 +6046,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.dir = 1;
         return 1;
     };
+        var var17: (Void -> Void);
         var17 = var16;
         atk.dynOnChargeStart = var17;
         this.furiesAtk.push(atk);
     }
 
     public function initRightWaveFury(): Void {
-        var var18: (Void -> Void);
         var duration: Float = 4.0;
         var delays: Array<Float> = ([] : Array<Float>);
         var furyArmsLength: Int = this.furyArms.length;
@@ -6068,6 +6067,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.dir = -1;
         return -1;
     };
+        var var18: (Void -> Void);
         var18 = var17;
         atk.dynOnChargeStart = var18;
         this.furiesAtk.push(atk);
@@ -6715,7 +6715,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function spit(cx: Int, cy: Int): Void {
-        var var35: (Void -> Void);
         var g: en.gr.EnemyPoisonGrenade = new en.gr.EnemyPoisonGrenade(this, null);
         g.init();
         g.triggerOnGround = true;
@@ -6905,6 +6904,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         arg0MouthSpr2.y = var10;
         return var10;
     };
+        var var35: (Void -> Void);
         var35 = var14;
         delayer2.addS(null, var35, cast(this.spitInf.props.delay, Float) - 0.1);
         var oldSkill: OldSkill = super.getOldSkill("spit");
@@ -6923,10 +6923,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function initDiagonalSlash(): Void {
-        var var10: Null<Float>;
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(this.diagoSlashInf);
         var diagoSlashInfRadius: Float = this.diagoSlashInf.radius;
         var propsRange: Null<Int> = this.diagoSlashInf.props.range;
+        var var10: Null<Float>;
         if (propsRange != null) {
             var10 = (cast(propsRange, Int) : Float);
         } else {
@@ -8073,7 +8073,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function publicSubmerge(): Void {
-        var var39: (Void -> Void);
         if (!this.isEmerged) {
             return;
         }
@@ -8097,6 +8096,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.waterHeavyHit((this.cx + this.xr) * 24.0, this.lastWaterY);
         var delayer2: Delayer = this.delayer;
         var var26: (Void -> Event) = () -> this._level.lAudio.playEvent(this.changePosSfx, null, null, null);
+        var var39: (Void -> Void);
         var39 = var26;
         delayer2.addS(null, var39, 0.2);
     }
@@ -8115,13 +8115,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var v: { var enabled: Bool; var furiesOnEveryPhase: Bool; } = this.bossRushModifiers;
         if (v == null) {
@@ -8137,23 +8130,30 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var fbits: Int = 0;
             var var17: Int = fbits + 1;
             if (fbits + 1 >= 0 && fbits + 1 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var17;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -8234,8 +8234,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_29722(atk: __ClosureCtx_15003): Void {
-        var var3: Float;
         var var2: en.mob.boss.MamaTick = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; });
+        var var3: Float;
         if ((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).isOnSide) {
             var3 = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).changeSideInf.charge;
         } else {
@@ -8247,19 +8247,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_29724(atk: __ClosureCtx_15003): Void {
-        var item2: Int;
-        var gameHero: en.Hero;
-        var var136: Float;
-        var var146: Float;
-        var var156: Float;
-        var var160: Float;
-        var var33: Bool;
-        var gameHero2: en.Hero;
-        var var190: Float;
-        var var198: Float;
-        var var208: Float;
-        var var215: Float;
-        var var225: Bool;
         (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).hei = 48.0;
         (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).radius = 24.0;
         (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).eyeSocketSpr.set_visible(true);
@@ -8280,7 +8267,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var dhElementsCount: Int = dh.elementsCount;
         for (var23 in 0...dhElementsCount) {
             if (!dh.all[var23].out) {
+                var item2: Int;
                 item2 = cast(dh.all[var23].item, Int);
+                var gameHero: en.Hero;
                 gameHero = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; })._level.game.hero;
                 if (item2 == gameHero.cx) {
                     dh.all[var23].out = true;
@@ -8289,10 +8278,15 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var dhElementsCount2: Int = dh.elementsCount;
         for (var124 in 0...dhElementsCount2) {
+            var var33: Bool;
             if (!dh.all[var124].out) {
+                var var136: Float;
                 var136 = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cx + (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).xr;
+                var var146: Float;
                 var146 = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cy + (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).yr - 0.020833333333333332 * (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).hei;
+                var var156: Float;
                 var156 = cast(dh.all[var124].item, Int) + 0.5;
+                var var160: Float;
                 var160 = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cy + 0.5;
                 var33 = Math.sqrt((var136 - var156) * (var136 - var156) + (var146 - var160) * (var146 - var160)) <= 3.0;
             } else {
@@ -8304,11 +8298,17 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var dhElementsCount3: Int = dh.elementsCount;
         for (var176 in 0...dhElementsCount3) {
+            var var225: Bool;
             if (!dh.all[var176].out) {
+                var gameHero2: en.Hero;
                 gameHero2 = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; })._level.game.hero;
+                var var190: Float;
                 var190 = gameHero2.cx + gameHero2.xr;
+                var var198: Float;
                 var198 = gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei;
+                var var208: Float;
                 var208 = cast(dh.all[var176].item, Int) + 0.5;
+                var var215: Float;
                 var215 = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; })._level.game.hero.cy + 0.5;
                 var225 = Math.sqrt((var190 - var208) * (var190 - var208) + (var198 - var215) * (var198 - var215)) <= 3.0;
             } else {
@@ -8408,8 +8408,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_29765(atk: __ClosureCtx_15003): Void {
-        var var9: (Void -> Float);
-        var var11: ((Float) -> Void);
         (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).mouthSpr.set_visible(true);
         var mouthSpr3: HSprite = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).mouthSpr;
         mouthSpr3.posChanged = true;
@@ -8419,6 +8417,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         mouthSpr4.y = 200.0;
         var tw2: Tweenie = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).tw;
         var var8: (Void -> Dynamic) = () -> (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).mouthSpr.y;
+        var var9: (Void -> Float);
         if (var8 == null) {
             var9 = null;
         } else {
@@ -8429,21 +8428,16 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         mouthSpr2.posChanged = true;
         mouthSpr2.y = cast(this_, Float);
     };
+        var var11: ((Float) -> Void);
         var11 = var10;
         var _tween: Tween = tw2.create_(var9, var11, null, 24.0, TType.TElasticEnd, (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).spitInf.charge * 1000.0);
         (switch (atk) { case __ClosureCtx_15003.Ctx(__param, _): __param; }).playChargeSfx(null, null, false, 0.0, null);
     }
 
     public static function __anon_29768(wid: __ClosureCtx_15040, this_: Float): Void {
-        var var210: Null<Int>;
-        var delayer2: Delayer;
-        var var16: (Void -> Void);
-        var var29: en.mob.boss.MamaTick;
-        var spitInf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var spitInfProps: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
-        var delay2: Null<Float>;
         var count: Null<Int> = (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).spitInf.props.count;
         var bossLevel2: Int = (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).bossLevel;
+        var var210: Null<Int>;
         if (bossLevel2 >= 5) {
             var var21: Int = cast(count, Int);
             var210 = var21 + 1;
@@ -8452,15 +8446,21 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var dx: Int = Std.int((switch (wid) { case __ClosureCtx_15040.Ctx(__param, _): __param; }) / cast(var210, Int));
         for (i in 0...cast(var210, Int)) {
+            var delayer2: Delayer;
             delayer2 = (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).delayer;
+            var var16: (Void -> Void);
             var16 = () -> {
         var delayer2: Int = (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).cx + (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).dir * (dx * i + Std.int((switch (wid) { case __ClosureCtx_15040.Ctx(__param, _): __param; })));
         (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).spit(delayer2, (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).cy);
         return;
     };
+            var var29: en.mob.boss.MamaTick;
             var29 = (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; });
+            var spitInf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
             spitInf2 = var29.spitInf;
+            var spitInfProps: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
             spitInfProps = var29.spitInf.props;
+            var delay2: Null<Float>;
             delay2 = spitInfProps.delay;
             delayer2.addS(null, var16, cast(spitInfProps.delay, Float) * i);
         }
@@ -8769,61 +8769,34 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public static function __anon_29785(originalX: __ClosureCtx_15050, originalY: Float): Void {
-        var var7: (Void -> Float);
-        var var9: ((Float) -> Void);
-        var var27: (Void -> Float);
-        var var29: ((Float) -> Void);
         (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).onInterrupt();
         var tw2: Tweenie = (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).tw;
         var var6: (Void -> Dynamic) = () -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.rx;
+        var var7: (Void -> Float);
         if (var6 == null) {
             var7 = null;
         } else {
             var7 = () -> cast(var6(), Float);
         }
         var var8: ((Dynamic) -> Void) = (originalY) -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.rx = cast(originalY, Float);
+        var var9: ((Float) -> Void);
         var9 = var8;
         var _tween: Tween = tw2.create_(var7, var9, null, (switch (originalX) { case __ClosureCtx_15050.Ctx(__param, _, _): __param; })[0], TType.TEaseOut, 200.0);
         var tw3: Tweenie = (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).tw;
         var var26: (Void -> Dynamic) = () -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.ry;
+        var var27: (Void -> Float);
         if (var26 == null) {
             var27 = null;
         } else {
             var27 = () -> cast(var26(), Float);
         }
         var var28: ((Dynamic) -> Void) = (originalY) -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.ry = cast(originalY, Float);
+        var var29: ((Float) -> Void);
         var29 = var28;
         _tween = tw3.create_(var27, var29, null, (switch (originalX) { case __ClosureCtx_15050.Ctx(_, __param, _): __param; })[0], TType.TEaseOut, 200.0);
     }
 
     public static function __anon_29790(atk: __ClosureCtx_15003): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var var30: spine.AnimationState.TrackEntry;
-        var queue9: spine.AnimationState.EventQueue;
-        var queue10: spine.AnimationState.EventQueue;
-        var var126: spine.AnimationState.TrackEntry;
-        var queue11: spine.AnimationState.EventQueue;
-        var var136: spine.AnimationState.TrackEntry;
-        var queue12: spine.AnimationState.EventQueue;
-        var var167: Float;
-        var length6: Int;
-        var var46: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-        var var48: spine.AnimationState.TrackEntry;
-        var queue13: spine.AnimationState.EventQueue;
-        var dyn4: Dynamic;
-        var var253: Int;
-        var dyn5: Dynamic;
-        var var257: spine.AnimationState.TrackEntry;
-        var var261: Int;
-        var var269: Int;
-        var var278: Int;
-        var var286: Int;
-        var var296: Int;
-        var var307: Int;
-        var var314: Int;
-        var dyn6: Dynamic;
-        var var57: spine.Event;
-        var var320: Int;
         var cd2: tool.Cooldown = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cd;
         cd2._setF(1803550720, ((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).harvestInf.charge + cast((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).harvestInf.props.duration, Float)) * (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cd.baseFps, false);
         var animState2: spine.AnimationState = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).leftArm.anim.state;
@@ -8835,6 +8808,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
         }
         var var94: Bool = true;
+        var var30: spine.AnimationState.TrackEntry;
         if (animState2.tracks.length > 0) {
             var30 = animState2.tracks[0];
         } else {
@@ -8849,18 +8823,23 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             var30 = null;
         }
+        var queue9: spine.AnimationState.EventQueue;
+        var queue12: spine.AnimationState.EventQueue;
         if (var30 != null) {
             if (var30.nextTrackLast == -1.0) {
                 animState2.tracks[0] = var30.mixingFrom;
                 queue9 = animState2.queue;
                 queue9.objects.push(1);
                 queue9.objects.push(var30);
+                var queue10: spine.AnimationState.EventQueue;
                 queue10 = animState2.queue;
                 queue10.objects.push(2);
                 queue10.objects.push(var30);
                 queue10.AnimationState_this.animationsChanged = true;
+                var var126: spine.AnimationState.TrackEntry;
                 var126 = var30.next;
                 while (var126 != null) {
+                    var queue11: spine.AnimationState.EventQueue;
                     queue11 = animState2.queue;
                     queue11.objects.push(3);
                     queue11.objects.push(var126);
@@ -8870,6 +8849,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var30 = var30.mixingFrom;
                 var94 = false;
             } else {
+                var var136: spine.AnimationState.TrackEntry;
                 var136 = var30.next;
                 while (var136 != null) {
                     queue12 = animState2.queue;
@@ -8900,6 +8880,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         obtain3.alpha = 1.0;
         obtain3.interruptAlpha = 1.0;
         obtain3.mixTime = 0.0;
+        var var167: Float;
         if (var30 == null) {
             var167 = 0.0;
         } else {
@@ -8918,8 +8899,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var get4: Array<Dynamic> = data3.animationToMixTime.get(tempAnimationStateDataKey3.getHashCode());
             var var180: Float = defaultMix3;
             if (get4 != null) {
+                var length6: Int;
                 length6 = get4.length;
                 for (var183 in 0...length6) {
+                    var var46: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
                     var46 = get4[var183];
                     if ((var46.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey3)) {
                         var180 = cast(var46.value, Float);
@@ -8930,6 +8913,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var167 = var180;
         }
         obtain3.mixDuration = var167;
+        var var48: spine.AnimationState.TrackEntry;
         if (animState2.tracks.length > 0) {
             var48 = animState2.tracks[0];
         } else {
@@ -8947,6 +8931,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         animState2.tracks[0] = obtain3;
         if (var48 != null) {
             if (var94) {
+                var queue13: spine.AnimationState.EventQueue;
                 queue13 = animState2.queue;
                 queue13.objects.push(1);
                 queue13.objects.push(var48);
@@ -8964,17 +8949,31 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         queue14.objects.push(obtain3);
         queue14.AnimationState_this.animationsChanged = true;
         var queue15: spine.AnimationState.EventQueue = animState2.queue;
+        var var261: Int;
         if (!queue15.drainDisabled) {
             queue15.drainDisabled = true;
             var objects5: Array<Dynamic> = queue15.objects;
             var listeners3: Array<Dynamic> = queue15.AnimationState_this.listeners;
             var var250: Int = 0;
             while (var250 < objects5.length) {
+                var dyn4: Dynamic;
                 dyn4 = objects5[var250];
+                var var253: Int;
                 var253 = cast(dyn4, Int);
+                var dyn5: Dynamic;
                 dyn5 = objects5[var250 + 1];
+                var var257: spine.AnimationState.TrackEntry;
                 var257 = dyn5;
                 if (true) {
+                    var var269: Int;
+                    var var278: Int;
+                    var var286: Int;
+                    var var296: Int;
+                    var var307: Int;
+                    var var314: Int;
+                    var dyn6: Dynamic;
+                    var var57: spine.Event;
+                    var var320: Int;
                     switch (var253) {
                         case 0:
                             if (var257.listener != null) {
@@ -9087,6 +9086,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (findAnimation2 == null) {
             throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
         }
+        var cdInst: tool.Cooldown.CdInst;
         var cdInst: Bool = true;
         if (animState.tracks.length > 0) {
             var19 = animState.tracks[0];

@@ -15,7 +15,6 @@ class Tweenie {
     }
 
     public function terminate_(getter: (Void -> Float), setter: ((Float) -> Void), withCallbacks: Bool): Void {
-        var old: Float;
         if (this.tlist == null) {
             return;
         }
@@ -24,6 +23,7 @@ class Tweenie {
             if (t.done) {
                 continue;
             }
+            var old: Float;
             old = t.getter();
             t.setter(old + 1.0);
             if (getter() != v) {
@@ -41,7 +41,6 @@ class Tweenie {
     }
 
     public function create_(getter: (Void -> Float), setter: ((Float) -> Void), from: Null<Float>, to: Float, tp: TType, duration_ms: Null<Float>, allowDuplicates: Bool = false): Tween {
-        var var20: Float;
         if (duration_ms == null) {
             duration_ms = Tweenie.DEFAULT_DURATION;
         }
@@ -51,6 +50,7 @@ class Tweenie {
         var t: Tween = new Tween(this);
         t.getter = getter;
         t.setter = setter;
+        var var20: Float;
         if (from == null) {
             var20 = getter();
         } else {
@@ -131,8 +131,8 @@ class Tween {
     }
 
     public function set_type(t: TType): TType {
-        var var4: ((Float) -> Float);
         this.type = t;
+        var var4: ((Float) -> Float);
         switch (this.type) {
             case TLinear: var4 = (step) -> step;
             case TLoop: var4 = function(step) { var var6: Float = 1.0 - step; return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 1.33 + 3.0 * (step * step) * (1.0 - step) * 1.33 + step * step * step * 0.0; };
@@ -198,7 +198,6 @@ class Tween {
     }
 
     public function complete(fl_allowLoop: Bool = false): Void {
-        var tmp: Float;
         var v: Float = this.from + (this.to - this.from) * this.interpolate(1.0);
         if (this.pixelSnap) {
             var var19: Float = (v > 0.0 ? v + 0.5 : (v < 0.0 ? v - 0.5 : 0.0));
@@ -214,6 +213,7 @@ class Tween {
                 this.plays--;
             }
             if (this.backAndForth) {
+                var tmp: Float;
                 tmp = this.from;
                 this.from = this.to;
                 this.to = tmp;
@@ -225,12 +225,6 @@ class Tween {
     }
 
     public function internalUpdate(dt: Float): Bool {
-        var var33: Float;
-        var val: Float;
-        var from2: Float;
-        var random2: Float;
-        var var54: Float;
-        var var76: Float;
         if (this.done) {
             return true;
         }
@@ -249,6 +243,7 @@ class Tween {
         var dist: Float = this.to - this.from;
         if (this.type == TType.TRand) {
             var ln2: Float = this.ln;
+            var var33: Float;
             if (Std.random(100) < 33) {
                 var33 = this.speed * dt;
             } else {
@@ -260,12 +255,16 @@ class Tween {
         }
         this.n = this.interpolate(this.ln);
         if (this.ln < 1.0) {
+            var val: Float;
             if (this.type != TType.TShake && this.type != TType.TShakeBoth) {
                 val = this.from + this.n * dist;
             } else {
                 if (this.type == TType.TShake) {
+                    var from2: Float;
                     from2 = this.from;
+                    var random2: Float;
                     random2 = Math.random();
+                    var var54: Float;
                     var54 = this.n * dist;
                     val = from2 + random2 * (var54 < 0.0 ? -var54 : var54) * (dist > 0.0 ? 1 : -1);
                 } else {
@@ -273,6 +272,7 @@ class Tween {
                 }
             }
             if (this.pixelSnap) {
+                var var76: Float;
                 var76 = (val > 0.0 ? val + 0.5 : (val < 0.0 ? val - 0.5 : 0.0));
                 val = Std.int(var76);
             }

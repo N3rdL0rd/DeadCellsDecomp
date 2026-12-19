@@ -58,14 +58,14 @@ class Meta {
     }
 
     public static function hasDlc(cdbId: String): Bool {
-        var enumFromCdbId: tool.DLCId;
-        var var5: Int;
-        var var6: Int;
         var dlcKind: String = CdbKindsByName.getDlcKind(cdbId);
+        var enumFromCdbId: tool.DLCId;
         if (dlcKind != null) {
             enumFromCdbId = tool.DLC.getEnumFromCdbId(dlcKind);
             if (tool.DLC.installMaskCacheDirty) {
+                var var5: Int;
                 var5 = 0;
+                var var6: Int;
                 var6 = 1;
                 for (var13 in Type.allEnums(tool.DLCId)) {
                     if (Api.isDlcInstalled(tool.DLC.getSteamId(var13))) {

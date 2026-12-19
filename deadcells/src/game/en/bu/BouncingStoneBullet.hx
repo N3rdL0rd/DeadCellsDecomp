@@ -82,10 +82,6 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var58: LibGroup;
-        var var21: FrameData;
         super.initGfx();
         var spr2: HSprite = this.spr;
         var assetsGameElements: SpriteLib = Assets.gameElements;
@@ -101,6 +97,7 @@ class BouncingStoneBullet extends en.Bullet {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -114,6 +111,7 @@ class BouncingStoneBullet extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var16: LibGroup;
             if (groupName2 == null) {
                 var16 = lib3.currentGroup;
             } else {
@@ -122,11 +120,13 @@ class BouncingStoneBullet extends en.Bullet {
             spr2.group = var16;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var58: LibGroup;
             if (groupName3 == null) {
                 var58 = lib2.currentGroup;
             } else {
                 var58 = lib2.groups.get(groupName3);
             }
+            var var21: FrameData;
             if (var58 == null) {
                 var21 = null;
             } else {
@@ -162,9 +162,6 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public override function onTouchValidTarget(e: Entity): Void {
-        var var115: Null<Float>;
-        var var117: Null<Float>;
-        var a: en.loot.Ammo;
         if (this.cd.fastCheck.exists(956301312 | (e.__uid & 2097151)) || this.cd.fastCheck.exists(-1996488704)) {
             return;
         }
@@ -207,7 +204,9 @@ class BouncingStoneBullet extends en.Bullet {
                 if (e.spr != null) {
                     tool.OnionSkin.fromEntity(e, null, 13369344, 0.4, false);
                 }
+                var var115: Null<Float>;
                 var115 = 0.05;
+                var var117: Null<Float>;
                 var117 = 0.05;
                 if (var117 == null) {
                     var117 = 0.1;
@@ -218,6 +217,7 @@ class BouncingStoneBullet extends en.Bullet {
                 this._level.fx.customMask(16777215, cast(var115, Float), 0.04, cast(var117, Float), cast(var117, Float) * 1.5, null);
                 super.playHitSound();
                 if (!e.dontStopBullets && super.hasAmmoToRetrieve() && super.stickAmmoOnVictims()) {
+                    var a: en.loot.Ammo;
                     a = super.createAmmoDrop();
                     a.stickToEntity(this, e);
                 }
@@ -236,22 +236,10 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public function split(isTop: Bool): Void {
-        var var11: Float;
-        var var33: String;
-        var var21: Array<Float>;
-        var var60: Float;
-        var var25: Float;
-        var var70: Float;
-        var var82: Float;
-        var var95: Float;
-        var var113: Float;
-        var var129: Float;
-        var var137: Float;
-        var var249: Float;
-        var var257: Float;
         var parent2: Entity = this.parent;
         var baseInventItem2: tool.InventItem = this.baseInventItem;
         var propsPower: Dynamic = this.itemInf.props.power;
+        var var11: Float;
         if (propsPower == null) {
             var11 = 0.0;
         } else {
@@ -266,6 +254,7 @@ class BouncingStoneBullet extends en.Bullet {
                         if (var18 != String) {
                             var11 = 0.0;
                         } else {
+                            var var33: String;
                             if (propsPower == null) {
                                 var33 = null;
                             } else {
@@ -274,18 +263,24 @@ class BouncingStoneBullet extends en.Bullet {
                             var11 = cast(Std.parseInt("0x" + var33.substr(1, 999)), Int);
                         }
                     } else {
+                        var var21: Array<Float>;
                         var21 = propsPower;
                         if (var21.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var60: Float;
                                 var60 = var21[0];
+                                var var25: Float;
                                 if (null == null) {
                                     var25 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var70: Float;
                                     var70 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var70;
                                     var25 = 0.9 + ((Std.int(var70) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var82: Float;
                                 var82 = var60 * var25;
+                                var var95: Float;
                                 if (Type.typeof(var21[0]) == Type.ValueType.TInt) {
                                     var95 = Std.int((var82 > 0.0 ? var82 + 0.5 : (var82 < 0.0 ? var82 - 0.5 : 0.0)));
                                 } else {
@@ -300,10 +295,13 @@ class BouncingStoneBullet extends en.Bullet {
                                 var11 = (var21[0] + var21[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var113: Float;
                                     var113 = var21[0];
                                     var11 = var113 + Math.random() * (var21[1] - var113);
                                 } else {
+                                    var var129: Float;
                                     var129 = var21[0];
+                                    var var137: Float;
                                     var137 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var137;
                                     var11 = var129 + ((Std.int(var137) & 1073741823) : Int) % 10007 / 10007.0 * (var21[1] - var129);
@@ -342,11 +340,13 @@ class BouncingStoneBullet extends en.Bullet {
         bCd._setF(-1996488704, 0.5 * b.cd.baseFps, false);
         var bCd2: tool.Cooldown = b.cd;
         bCd2._setF(-1998585856, b.cd.baseFps, false);
+        var var249: Float;
         if (this.spr != null) {
             var249 = this.spr.x;
         } else {
             var249 = (this.cx + this.xr) * 24.0;
         }
+        var var257: Float;
         if (this.spr != null) {
             var257 = this.spr.y;
         } else {
@@ -371,12 +371,9 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public override function onTouchWall(wDir: Int): Void {
-        var var10: Bool;
-        var var68: Float;
-        var var77: Int;
-        var var90: Float;
         var cd2: tool.Cooldown = this.cd;
         var var27: Float = 0.1 * this.cd.baseFps;
+        var var10: Bool;
         if (cd2.fastCheck.exists(-1992294400)) {
             var10 = true;
         } else {
@@ -390,12 +387,14 @@ class BouncingStoneBullet extends en.Bullet {
         var fx2: Fx = this._level.fx;
         var var57: Float = (this.cx + 1) * 24;
         var var66: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var var68: Float;
         if (wDir == 1) {
             var68 = Math.PI;
         } else {
             var68 = 0.0;
         }
         fx2.bulletHit(var57, var66, var68, this.mainColor, this.hitLightIntensity * 0.5);
+        var var77: Int;
         if (wDir == -1) {
             var dy2: Float = this.dy;
             var77 = (dy2 > 0.0 ? 1 : (dy2 < 0.0 ? -1 : 0));
@@ -404,6 +403,7 @@ class BouncingStoneBullet extends en.Bullet {
             var77 = -(dy3 > 0.0 ? 1 : (dy3 < 0.0 ? -1 : 0));
         }
         var part: HParticle = this.playCollisionAnim(this.cx + (wDir == -1 ? 1 : 0), this.cy, var77);
+        var var90: Float;
         if (wDir == -1) {
             var90 = Math.PI * 2.5;
         } else {
@@ -431,19 +431,19 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public function delayedTouchCeil(): Void {
-        var var52: Float;
-        var var60: Float;
         if (this.cd._hasSetF(-1990197248, 0.1 * this.cd.baseFps, false)) {
             return;
         }
         this.cy += 1;
         this.yr = 1.0;
         this.dy *= -1.0;
+        var var52: Float;
         if (this.spr != null) {
             var52 = this.spr.x;
         } else {
             var52 = (this.cx + this.xr) * 24.0;
         }
+        var var60: Float;
         if (this.spr != null) {
             var60 = this.spr.y;
         } else {
@@ -463,8 +463,6 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public function onCollision(): Void {
-        var var56: Float;
-        var var64: Float;
         this.ignoreCeilingUntil = 99999;
         this.ceilingHitCy = 99999;
         this.colCount++;
@@ -477,11 +475,13 @@ class BouncingStoneBullet extends en.Bullet {
         }
         var lAudio2: LevelAudio = this._level.lAudio;
         var loadCache2: hxd.res.Sound = (cast hxd.Res.get_loader().loadCache("sfx/weapon/purpleDLC_boucingStone_hit.wav", hxd.res.Sound) : hxd.res.Sound);
+        var var56: Float;
         if (this.spr != null) {
             var56 = this.spr.x;
         } else {
             var56 = (this.cx + this.xr) * 24.0;
         }
+        var var64: Float;
         if (this.spr != null) {
             var64 = this.spr.y;
         } else {
@@ -492,11 +492,10 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public function accelerate(power: Int = 1): Void {
-        var var10: Float;
-        var var13: Float;
         var var15: Float = this.dx * (cast(this.itemInf.props.bonus, Float) * power);
         var var20: Float = -cast(this.itemInf.props.limit, Float);
         var propsLimit: Float = cast(this.itemInf.props.limit, Float);
+        var var10: Float;
         if (var15 < var20) {
             var10 = var20;
         } else {
@@ -510,6 +509,7 @@ class BouncingStoneBullet extends en.Bullet {
         var var30: Float = this.dy * (cast(this.itemInf.props.bonus, Float) * power);
         var var35: Float = -cast(this.itemInf.props.limit, Float);
         var propsLimit2: Float = cast(this.itemInf.props.limit, Float);
+        var var13: Float;
         if (var30 < var35) {
             var13 = var35;
         } else {
@@ -537,10 +537,6 @@ class BouncingStoneBullet extends en.Bullet {
 
     public function checkTouchParent(): Void {
         var var20: Bool;
-        var parent4: Entity;
-        var var43: Float;
-        var parent2: Entity;
-        var var62: Float;
         if (this.parent != null) {
             var parent3: Entity = this.parent;
             var20 = !(parent3.life > 0 && !parent3.destroyed);
@@ -549,9 +545,13 @@ class BouncingStoneBullet extends en.Bullet {
         }
         if (!var20 && !this.cd.fastCheck.exists(-1998585856) && !this.cd.fastCheck.exists(-1994391552)) {
             if (this.parent.affects[3].length <= 0) {
+                var parent4: Entity;
                 parent4 = this.parent;
+                var var43: Float;
                 var43 = (this.cx + this.xr) * 24.0 - (parent4.cx + parent4.xr) * 24.0;
+                var parent2: Entity;
                 parent2 = this.parent;
+                var var62: Float;
                 var62 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5);
                 if (Math.sqrt(var43 * var43 + var62 * var62) < this.parent.radius + this.pickupWidth) {
                     this.heroTouch();

@@ -30,7 +30,6 @@ class AttackSourceImpl<T:Entity> implements tool.atk.AttackSource {
     }
 
     public function computeBonusMul(atk: tool.atk.AttackData, target: Entity): Float {
-        var var16: Bool;
         var dmgBonusMul: Float = 0.0;
         if (atk.carrier != null || atk.hasTag(14)) {
             if (this.parent.affects[83].length > 0) {
@@ -38,6 +37,7 @@ class AttackSourceImpl<T:Entity> implements tool.atk.AttackSource {
                 (this.parent : Dynamic).removeAllAffects(83);
             }
         }
+        var var16: Bool;
         if (atk.hasAffix("FullLifeDamage")) {
             var parent2: Entity = this.parent;
             var16 = parent2.life >= parent2.maxLife;

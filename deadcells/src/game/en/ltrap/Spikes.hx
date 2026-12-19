@@ -24,7 +24,6 @@ class Spikes extends en.LevelTrap {
     public var spikeDirection: Int;
 
     public function new(l: pr.Level, x: Int, y: Int, ang: Float, spikeDirection: Int, natural: Null<Bool> = false, inGround: Null<Bool> = false, variant: String = "") {
-        var var16: LevelMap;
         this.natural = cast(natural, Bool);
         super(l, x, y);
         this.ang = ang;
@@ -35,6 +34,7 @@ class Spikes extends en.LevelTrap {
         this.hei = 24.0;
         this.radius = 6.0;
         this.blood = false;
+        var var16: LevelMap;
         if (this._level == null) {
             var16 = null;
         } else {
@@ -53,15 +53,11 @@ class Spikes extends en.LevelTrap {
     }
 
     public override function init(): Void {
-        var var3: LevelMap;
-        var var27: Bool;
-        var var11: LevelMap;
-        var var98: LevelMap;
-        var var108: LevelMap;
         if (this.variant == null) {
             this.variant = "";
         }
         super.init();
+        var var3: LevelMap;
         if (this._level == null) {
             var3 = null;
         } else {
@@ -94,6 +90,7 @@ class Spikes extends en.LevelTrap {
         while (var61 > 3.141592653589793) {
             var61 -= 6.283185307179586;
         }
+        var var27: Bool;
         if (!(0.2 >= (var61 < 0.0 ? -var61 : var61))) {
             var var22: Float = this.ang;
             while (var22 < -3.141592653589793) {
@@ -121,18 +118,21 @@ class Spikes extends en.LevelTrap {
             var27 = true;
         }
         if (var27) {
+            var var11: LevelMap;
             if (this._level == null) {
                 var11 = null;
             } else {
                 var11 = this._level.map;
             }
             var11.addSpot(21, this.cx, this.cy);
+            var var98: LevelMap;
             if (this._level == null) {
                 var98 = null;
             } else {
                 var98 = this._level.map;
             }
             var98.addSpot(21, this.cx, this.cy + 1);
+            var var108: LevelMap;
             if (this._level == null) {
                 var108 = null;
             } else {
@@ -143,18 +143,14 @@ class Spikes extends en.LevelTrap {
     }
 
     public override function initGfx(): Void {
-        var lib: SpriteLib;
-        var var50: String;
-        var var26: Float;
-        var var31: Float;
-        var var37: Float;
-        var var42: Float;
         super.initGfx();
+        var lib: SpriteLib;
         if (this.variant == "") {
             lib = Assets.gameElements;
         } else {
             lib = Assets.common;
         }
+        var var50: String;
         if (this.blood && Main.ME != null && Main.ME.options.noBlood == false) {
             var50 = this.get_bloodySprite();
         } else {
@@ -163,6 +159,7 @@ class Spikes extends en.LevelTrap {
         this.initSprite(lib, var50, 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         var scrollerFogColor: h3d.Vector = this._level.lDisp.level.scroller.fogColor;
         var w2: Float = scrollerFogColor.w;
+        var var26: Float;
         if (w2 < 0.0) {
             var26 = 0.0;
         } else {
@@ -174,6 +171,7 @@ class Spikes extends en.LevelTrap {
         }
         var var59: Int = Std.int(var26 * 255.0 + 0.499) << 24;
         var x2: Float = scrollerFogColor.x;
+        var var31: Float;
         if (x2 < 0.0) {
             var31 = 0.0;
         } else {
@@ -185,6 +183,7 @@ class Spikes extends en.LevelTrap {
         }
         var var65: Int = var59 | Std.int(var31 * 255.0 + 0.499) << 16;
         var y2: Float = scrollerFogColor.y;
+        var var37: Float;
         if (y2 < 0.0) {
             var37 = 0.0;
         } else {
@@ -196,6 +195,7 @@ class Spikes extends en.LevelTrap {
         }
         var var72: Int = var65 | Std.int(var37 * 255.0 + 0.499) << 8;
         var z2: Float = scrollerFogColor.z;
+        var var42: Float;
         if (z2 < 0.0) {
             var42 = 0.0;
         } else {
@@ -234,26 +234,26 @@ class Spikes extends en.LevelTrap {
     }
 
     public function goOut(instant: Bool, ignoreOnOut: Bool = false): Void {
-        var var10: (Void -> Float);
-        var var12: ((Float) -> Void);
-        var var23: Bool;
         if (instant) {
             this.sprScaleY = 1.0;
         } else {
             var tw2: Tweenie = this.tw;
             var var9: (Void -> Dynamic) = () -> this.sprScaleY;
+            var var10: (Void -> Float);
             if (var9 == null) {
                 var10 = null;
             } else {
                 var10 = () -> cast(var9(), Float);
             }
             var var11: ((Dynamic) -> Void) = (_setV) -> this.sprScaleY = cast(_setV, Float);
+            var var12: ((Float) -> Void);
             var12 = var11;
             var _tween: Tween = tw2.create_(var10, var12, null, 1.0, TType.TElasticEnd, 50.0);
         }
         this.inGround = false;
         var viewport2: Viewport = this._level.viewport;
         var var40: Float = (this.cx + this.xr) * 24.0 - viewport2.x;
+        var var23: Bool;
         if (((viewport2.wid >> 1) + 48 : Float) >= (var40 < 0.0 ? -var40 : var40)) {
             var var57: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport2.y;
             var23 = (var57 < 0.0 ? -var57 : var57) <= ((viewport2.hei >> 1) + 48 : Float);
@@ -589,13 +589,6 @@ class Spikes extends en.LevelTrap {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var var3: Int = (this.blood ? 1 : 0);
         var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -651,23 +644,30 @@ class Spikes extends en.LevelTrap {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(variant2, null);
             var var75: Int = ofString2.length + 1;
             if (var75 >= 0 && var75 < 128) {
+                var out7: haxe.io.BytesBuffer;
                 out7 = __ctx.out;
                 if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                     (@:privateAccess out7.__expand(0));
                 }
+                var b6: hl.Bytes;
                 b6 = (@:privateAccess out7.b);
+                var pos6: Int;
                 pos6 = (@:privateAccess out7.pos);
                 @:privateAccess out7.pos = pos6 + 1;
                 b6[pos6] = var75;
             } else {
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                     (@:privateAccess out8.__expand(0));
                 }
+                var b7: hl.Bytes;
                 b7 = (@:privateAccess out8.b);
+                var pos7: Int;
                 pos7 = (@:privateAccess out8.pos);
                 @:privateAccess out8.pos = pos7 + 1;
                 b7[pos7] = 128;
+                var out9: haxe.io.BytesBuffer;
                 out9 = __ctx.out;
                 if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                     (@:privateAccess out9.__expand(0));
@@ -724,7 +724,6 @@ class Spikes extends en.LevelTrap {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var10: String;
         super.unserialize(__ctx);
         this.blood = __ctx.input.get(__ctx.inPos++) != 0;
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
@@ -737,6 +736,7 @@ class Spikes extends en.LevelTrap {
             var39 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var10: String;
         if (var39 == 0) {
             var10 = null;
         } else {

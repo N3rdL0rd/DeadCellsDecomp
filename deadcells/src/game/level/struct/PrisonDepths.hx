@@ -24,8 +24,8 @@ class PrisonDepths extends CursedLevel {
     }
 
     public override function finalizeCursedLevel(): Void {
-        var var5: Null<Int>;
         var userStory: tool.StoryManager = this.user.story;
+        var var5: Null<Int>;
         if (userStory.counters.exists("greenhouseReached")) {
             var5 = userStory.counters.get("greenhouseReached");
         } else {

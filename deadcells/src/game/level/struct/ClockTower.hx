@@ -44,20 +44,17 @@ class ClockTower extends level.LevelStruct {
     }
 
     public function addInBranch(n: RoomNode): Void {
-        var var33: tool.DecisionHelper.DecisionElement;
-        var rng2: Rand;
-        var var43: Float;
-        var var64: tool.DecisionHelper.DecisionElement;
-        var rng3: Rand;
-        var var96: Float;
         var exit: RoomNode = super.getId("exit");
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.crosses : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var11 in 0...dhElementsCount) {
             if (!dh.all[var11].out) {
+                var var33: tool.DecisionHelper.DecisionElement;
                 var33 = dh.all[var11];
                 dh.all[var11].item;
+                var rng2: Rand;
                 rng2 = this.rng;
+                var var43: Float;
                 var43 = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var43;
                 var33.score += ((Std.int(var43) & 1073741823) : Int) % 10007 / 10007.0 * 2.0;
@@ -66,6 +63,7 @@ class ClockTower extends level.LevelStruct {
         var dhElementsCount2: Int = dh.elementsCount;
         for (var55 in 0...dhElementsCount2) {
             if (!dh.all[var55].out) {
+                var var64: tool.DecisionHelper.DecisionElement;
                 var64 = dh.all[var55];
                 var64.score += -(dh.all[var55].item : RoomNode).countChildrenRec((var1) -> !var1.isParentOf(exit, null));
             }
@@ -77,7 +75,9 @@ class ClockTower extends level.LevelStruct {
             var exit1: RoomNode = super.getId("exit");
             for (c in cross.children) {
                 if (c != exit1 && !c.isParentOf(exit1, null)) {
+                    var rng3: Rand;
                     rng3 = this.rng;
+                    var var96: Float;
                     var96 = (rng3.seed * 16807.0) % 2147483647.0;
                     rng3.seed = var96;
                     if (((Std.int(var96) & 1073741823) : Int) % 2 == 0) {
@@ -177,16 +177,6 @@ class ClockTower extends level.LevelStruct {
     }
 
     public override function finalize(): Void {
-        var targets: Array<RoomNode>;
-        var dh: tool.DecisionHelper;
-        var dhElementsCount: Int;
-        var var73: tool.DecisionHelper.DecisionElement;
-        var rng2: Rand;
-        var var84: Float;
-        var dhElementsCount2: Int;
-        var var110: Int;
-        var var112: tool.DecisionHelper.DecisionElement;
-        var r: RoomNode;
         var exit: RoomNode = super.getId("exit");
         var var5: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var13 in this.all) {
@@ -196,34 +186,44 @@ class ClockTower extends level.LevelStruct {
         }
         var teleports: Array<RoomNode> = var5;
         for (n in teleports) {
+            var targets: Array<RoomNode>;
             targets = ([] : Array<RoomNode>);
             for (var16 in this.all) {
                 if (!var16.isInZBranch() && var16.rType == "Combat" && var16.hasParent(n, null)) {
                     targets.push(var16);
                 }
             }
+            var dh: tool.DecisionHelper;
             dh = new tool.DecisionHelper((cast targets : Array<Dynamic>));
+            var dhElementsCount: Int;
             dhElementsCount = dh.elementsCount;
             for (var67 in 0...dhElementsCount) {
                 if (!dh.all[var67].out) {
+                    var var73: tool.DecisionHelper.DecisionElement;
                     var73 = dh.all[var67];
                     dh.all[var67].item;
+                    var rng2: Rand;
                     rng2 = this.rng;
+                    var var84: Float;
                     var84 = (rng2.seed * 16807.0) % 2147483647.0;
                     rng2.seed = var84;
                     var73.score += ((Std.int(var84) & 1073741823) : Int) % 10007 / 10007.0;
                 }
             }
+            var dhElementsCount2: Int;
             dhElementsCount2 = dh.elementsCount;
             for (var94 in 0...dhElementsCount2) {
                 if (!dh.all[var94].out) {
+                    var var110: Int;
                     var110 = (dh.all[var94].item : RoomNode).spawnDistance - n.spawnDistance;
+                    var var112: tool.DecisionHelper.DecisionElement;
                     var112 = dh.all[var94];
                     var112.score += (var110 >= 3 ? -10.0 : (var110 >= 2 ? 0.0 : 10.0));
                 }
             }
             n.subTeleportTo = dh.getBest();
         }
+        var r: RoomNode;
         var r: RoomNode = null;
         for (r_it in this.all) {
             r = r_it;

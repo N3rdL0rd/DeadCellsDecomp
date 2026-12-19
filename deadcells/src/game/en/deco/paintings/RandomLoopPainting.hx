@@ -21,7 +21,6 @@ class RandomLoopPainting extends en.deco.paintings.AnimatedPaintingBase {
     }
 
     public function randomAnimCheck(): Void {
-        var var22: Float;
         if (this.cd.fastCheck.exists(828375040)) {
             return;
         }
@@ -32,6 +31,7 @@ class RandomLoopPainting extends en.deco.paintings.AnimatedPaintingBase {
         }
         var minDelayS2: Float = this.minDelayS;
         var var39: Float = this.maxDelayS - minDelayS2;
+        var var22: Float;
         if (null == null) {
             var22 = Math.random();
         } else {

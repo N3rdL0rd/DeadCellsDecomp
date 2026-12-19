@@ -682,175 +682,7 @@ class CrossbowMan extends en.Mob {
     }
 
     public function explode(b: en.Bullet, ta: tool.atk.AttackData, te: Entity, isCritical: Null<Bool> = false): Void {
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var distCase: Float;
-        var var131: Float;
-        var bCx: Int;
-        var bCx2: Float;
-        var bXr: Float;
-        var var135: Float;
-        var e1Cx: Int;
-        var e1Cx2: Float;
-        var e1Xr: Float;
-        var var139: Float;
-        var bCy: Int;
-        var bCy2: Float;
-        var bYr: Float;
-        var var143: Float;
-        var bHei: Float;
-        var var145: Float;
-        var e1Cy: Int;
-        var e1Cy2: Float;
-        var e1Yr: Float;
-        var var149: Float;
-        var e1Hei: Float;
-        var var152: Float;
-        var canBeHitByThis: Bool;
         var range: Null<Int>;
-        var var48: Bool;
-        var var47: LevelMap;
-        var e1Cx3: Int;
-        var e1Cy3: Int;
-        var wid2: Int;
-        var e1Cx4: Int;
-        var var183: Int;
-        var e1Cy4: Int;
-        var var194: Bool;
-        var cx2: Int;
-        var cx3: Float;
-        var xr2: Float;
-        var var203: Int;
-        var cy2: Int;
-        var cy3: Float;
-        var yr2: Float;
-        var var209: Float;
-        var hei2: Float;
-        var var216: Int;
-        var e1Cx5: Int;
-        var e1Cx6: Float;
-        var e1Xr2: Float;
-        var var225: Int;
-        var e1Cy5: Int;
-        var e1Cy6: Float;
-        var e1Yr2: Float;
-        var var231: Float;
-        var e1Hei2: Float;
-        var var238: Int;
-        var var239: Int;
-        var var57: Int;
-        var var58: Int;
-        var var59: Int;
-        var var241: LevelMap;
-        var wid3: Int;
-        var var260: Bool;
-        var wid5: Int;
-        var var51: LevelMap;
-        var var65: Bool;
-        var var327: LevelMap;
-        var var329: Int;
-        var wid6: Int;
-        var var332: Int;
-        var var68: Bool;
-        var var69: SpotFlags;
-        var var337: Int;
-        var var343: LevelMap;
-        var wid7: Int;
-        var var365: Bool;
-        var wid8: Int;
-        var var63: LevelMap;
-        var var71: Bool;
-        var var434: LevelMap;
-        var var436: Int;
-        var wid9: Int;
-        var var439: Int;
-        var var72: Bool;
-        var var444: SpotFlags;
-        var var448: Int;
-        var var453: Bool;
-        var var456: Int;
-        var var457: Int;
-        var var459: Int;
-        var var461: Int;
-        var var462: Bool;
-        var var463: Int;
-        var var464: Int;
-        var var465: Int;
-        var var466: Int;
-        var var468: Int;
-        var var472: Int;
-        var var76: Int;
-        var var77: Int;
-        var var473: Bool;
-        var var79: Int;
-        var var476: LevelMap;
-        var wid4: Int;
-        var var495: Bool;
-        var wid10: Int;
-        var var509: LevelMap;
-        var var85: Bool;
-        var var563: LevelMap;
-        var var565: Int;
-        var wid11: Int;
-        var var568: Int;
-        var var87: Bool;
-        var var573: SpotFlags;
-        var var577: Int;
-        var var583: Int;
-        var var589: Int;
-        var var592: LevelMap;
-        var wid12: Int;
-        var var614: Bool;
-        var wid13: Int;
-        var var628: LevelMap;
-        var var683: Bool;
-        var var685: LevelMap;
-        var var687: Int;
-        var wid14: Int;
-        var var690: Int;
-        var var693: Bool;
-        var var696: SpotFlags;
-        var var700: Int;
-        var var706: Int;
-        var var710: Int;
-        var var711: Int;
-        var var712: Int;
-        var var713: Int;
-        var var88: ((Int, Int) -> Bool);
-        var var717: Int;
-        var var718: Int;
-        var var720: Int;
-        var var722: Int;
-        var var723: Bool;
-        var var724: Int;
-        var var725: Int;
-        var var726: Int;
-        var var727: Int;
-        var var731: Int;
-        var var735: Int;
-        var var736: Int;
-        var var737: Int;
-        var var738: Bool;
-        var var741: Int;
-        var var745: Int;
-        var var751: Int;
-        var var755: Int;
-        var var764: Null<Int>;
-        var var783: Int;
-        var bCx3: Int;
-        var bCx4: Float;
-        var bXr2: Float;
-        var var787: Float;
-        var e1Cx7: Int;
-        var e1Cx8: Float;
-        var e1Xr3: Float;
-        var var802: Float;
-        var oldSkillInfos2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var props3: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
-        var var808: Float;
-        var var814: Float;
-        var oldSkillInfos3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var props4: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
         this._level.fx.deflagration((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 24 * (cast(super.getOldSkillInfos("shoot").props.range, Int) : Int), 16701503, 9717936);
         this._level.viewport.shakeS(0.6, 0.2, 0.5);
         if (this.life > 0 && !this.destroyed && this.cd != null && this.cd.fastCheck.exists(-2046820352)) {
@@ -861,6 +693,7 @@ class CrossbowMan extends en.Mob {
             throw "Not a OldMobSkill: " + "shoot";
         }
         Std.downcast(oldSkill, tool.skill.OldMobSkill).playHitSfx(null, null, false, 0.0, null);
+        var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
         } else {
@@ -868,53 +701,83 @@ class CrossbowMan extends en.Mob {
             e = var125.opponentsIterator.reset(var125);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
+            var distCase: Float;
             if (e1 == null) {
                 distCase = 99999.0;
             } else {
+                var var131: Float;
                 if (e1 == null) {
                     var131 = 99999.0;
                 } else {
+                    var bCx: Int;
                     bCx = b.cx;
+                    var bCx2: Float;
                     bCx2 = b.cx;
+                    var bXr: Float;
                     bXr = b.xr;
+                    var var135: Float;
                     var135 = bCx2 + b.xr;
+                    var e1Cx: Int;
                     e1Cx = e1.cx;
+                    var e1Cx2: Float;
                     e1Cx2 = e1.cx;
+                    var e1Xr: Float;
                     e1Xr = e1.xr;
+                    var var139: Float;
                     var139 = var135 - (e1Cx2 + e1.xr);
+                    var bCy: Int;
                     bCy = b.cy;
+                    var bCy2: Float;
                     bCy2 = b.cy;
+                    var bYr: Float;
                     bYr = b.yr;
+                    var var143: Float;
                     var143 = bCy2 + b.yr;
+                    var bHei: Float;
                     bHei = b.hei;
+                    var var145: Float;
                     var145 = var143 - 0.020833333333333332 * b.hei;
+                    var e1Cy: Int;
                     e1Cy = e1.cy;
+                    var e1Cy2: Float;
                     e1Cy2 = e1.cy;
+                    var e1Yr: Float;
                     e1Yr = e1.yr;
+                    var var149: Float;
                     var149 = e1Cy2 + e1.yr;
+                    var e1Hei: Float;
                     e1Hei = e1.hei;
+                    var var152: Float;
                     var152 = var145 - (var149 - 0.020833333333333332 * e1.hei);
                     var131 = var139 * var139 + var152 * var152;
                 }
                 distCase = Math.sqrt(var131);
             }
+            var canBeHitByThis: Bool;
             canBeHitByThis = e1.canBeHitBy(this);
             var oldSkillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shoot");
             var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; } = oldSkillInfos.props;
             range = oldSkillInfos.props.range;
+            var var194: Bool;
             if (e1.life > 0 && !e1.destroyed && canBeHitByThis && cast(range, Int) >= distCase) {
+                var var48: Bool;
                 if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var48 = false;
                 } else {
+                    var var47: LevelMap;
                     if (this._level == null) {
                         var47 = null;
                     } else {
                         var47 = this._level.map;
                     }
+                    var e1Cx3: Int;
                     e1Cx3 = e1.cx;
+                    var e1Cy3: Int;
                     e1Cy3 = e1.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < var47.wid && e1Cy3 >= 0 && e1Cy3 < var47.hei) {
+                        var wid2: Int;
                         wid2 = var47.wid;
                         var48 = var47.collisions[e1Cx3 + e1Cy3 * var47.wid] & 1 != 0;
                     } else {
@@ -922,49 +785,82 @@ class CrossbowMan extends en.Mob {
                     }
                 }
                 if (var48) {
+                    var e1Cx4: Int;
                     e1Cx4 = e1.cx;
+                    var var183: Int;
                     var183 = e1.cx - 1;
+                    var e1Cy4: Int;
                     e1Cy4 = e1.cy;
                     var194 = super.sightCheckCase(var183, e1.cy, false, null) || super.sightCheckCase(e1.cx + 1, e1.cy, false, null);
                 } else {
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var cx3: Float;
                     cx3 = this.cx;
+                    var xr2: Float;
                     xr2 = this.xr;
+                    var var203: Int;
                     var203 = Std.int((cx3 + this.xr) * 24.0 / 24.0);
+                    var cy2: Int;
                     cy2 = this.cy;
+                    var cy3: Float;
                     cy3 = this.cy;
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var209: Float;
                     var209 = (cy3 + this.yr) * 24.0;
+                    var hei2: Float;
                     hei2 = this.hei;
+                    var var216: Int;
                     var216 = Std.int((var209 - this.hei * 0.5) / 24.0);
+                    var e1Cx5: Int;
                     e1Cx5 = e1.cx;
+                    var e1Cx6: Float;
                     e1Cx6 = e1.cx;
+                    var e1Xr2: Float;
                     e1Xr2 = e1.xr;
+                    var var225: Int;
                     var225 = Std.int((e1Cx6 + e1.xr) * 24.0 / 24.0);
+                    var e1Cy5: Int;
                     e1Cy5 = e1.cy;
+                    var e1Cy6: Float;
                     e1Cy6 = e1.cy;
+                    var e1Yr2: Float;
                     e1Yr2 = e1.yr;
+                    var var231: Float;
                     var231 = (e1Cy6 + e1.yr) * 24.0;
+                    var e1Hei2: Float;
                     e1Hei2 = e1.hei;
+                    var var238: Int;
                     var238 = Std.int((var231 - e1.hei * 0.5) / 24.0);
                     if (null != null) {
+                        var var239: Int;
                         var239 = var203;
+                        var var57: Int;
                         var57 = var216;
+                        var var58: Int;
                         var58 = var225;
+                        var var59: Int;
                         var59 = var238;
+                        var var241: LevelMap;
                         if (this._level == null) {
                             var241 = null;
                         } else {
                             var241 = this._level.map;
                         }
+                        var var51: LevelMap;
+                        var var65: Bool;
                         if (var203 >= 0 && var203 < var241.wid && var216 >= 0 && var216 < var241.hei) {
+                            var var260: Bool;
                             if (var203 >= 0 && var203 < var241.wid && var216 >= 0 && var216 < var241.hei) {
+                                var wid3: Int;
                                 wid3 = var241.wid;
                                 var260 = var241.collisions[var203 + var216 * var241.wid] & 1 != 0;
                             } else {
                                 var260 = true;
                             }
                             if (var260) {
+                                var wid5: Int;
                                 wid5 = var241.wid;
                                 if (var241.collisions[var203 + var216 * var241.wid] & 4 == 0) {
                                     if (false) {
@@ -1019,20 +915,27 @@ class CrossbowMan extends en.Mob {
                                 var65 = false;
                             }
                         }
+                        var var68: Bool;
                         if (!var65) {
+                            var var327: LevelMap;
                             if (this._level == null) {
                                 var327 = null;
                             } else {
                                 var327 = this._level.map;
                             }
+                            var var329: Int;
                             var329 = cast(null, Int);
+                            var wid6: Int;
                             wid6 = var327.wid;
+                            var var332: Int;
                             var332 = var203 + var216 * var327.wid;
                             if (var332 >= var327.fastSpots.length) {
                                 var68 = false;
                             } else {
+                                var var69: SpotFlags;
                                 var69 = var327.fastSpots[var332];
                                 if (var69 != null) {
+                                    var var337: Int;
                                     if (var329 > 31) {
                                         var337 = var69.high;
                                     } else {
@@ -1046,20 +949,27 @@ class CrossbowMan extends en.Mob {
                         } else {
                             var68 = true;
                         }
+                        var var453: Bool;
                         if (var68) {
+                            var var343: LevelMap;
                             if (this._level == null) {
                                 var343 = null;
                             } else {
                                 var343 = this._level.map;
                             }
+                            var var63: LevelMap;
+                            var var71: Bool;
                             if (var225 >= 0 && var225 < var343.wid && var238 >= 0 && var238 < var343.hei) {
+                                var var365: Bool;
                                 if (var225 >= 0 && var225 < var343.wid && var238 >= 0 && var238 < var343.hei) {
+                                    var wid7: Int;
                                     wid7 = var343.wid;
                                     var365 = var343.collisions[var225 + var238 * var343.wid] & 1 != 0;
                                 } else {
                                     var365 = true;
                                 }
                                 if (var365) {
+                                    var wid8: Int;
                                     wid8 = var343.wid;
                                     if (var343.collisions[var225 + var238 * var343.wid] & 4 == 0) {
                                         if (false) {
@@ -1114,20 +1024,27 @@ class CrossbowMan extends en.Mob {
                                     var71 = false;
                                 }
                             }
+                            var var72: Bool;
                             if (!var71) {
+                                var var434: LevelMap;
                                 if (this._level == null) {
                                     var434 = null;
                                 } else {
                                     var434 = this._level.map;
                                 }
+                                var var436: Int;
                                 var436 = cast(null, Int);
+                                var wid9: Int;
                                 wid9 = var434.wid;
+                                var var439: Int;
                                 var439 = var225 + var238 * var434.wid;
                                 if (var439 >= var434.fastSpots.length) {
                                     var72 = false;
                                 } else {
+                                    var var444: SpotFlags;
                                     var444 = var434.fastSpots[var439];
                                     if (var444 != null) {
+                                        var var448: Int;
                                         if (var436 > 31) {
                                             var448 = var444.high;
                                         } else {
@@ -1148,10 +1065,15 @@ class CrossbowMan extends en.Mob {
                         if (var453) {
                             var194 = false;
                         } else {
+                            var var456: Int;
                             var456 = var238 - var216;
+                            var var457: Int;
                             var457 = var225 - var203;
+                            var var459: Int;
                             var459 = (var456 < 0 ? -var456 : var456);
+                            var var461: Int;
                             var461 = (var457 < 0 ? -var457 : var457);
+                            var var462: Bool;
                             var462 = var459 > var461;
                             if (var459 > var461) {
                                 var239 = var216;
@@ -1160,36 +1082,52 @@ class CrossbowMan extends en.Mob {
                                 var59 = var225;
                             }
                             if (var58 < var239) {
+                                var var463: Int;
                                 var463 = var239;
                                 var239 = var58;
                                 var58 = var463;
+                                var var464: Int;
                                 var464 = var57;
                                 var57 = var59;
                                 var59 = var464;
                             }
+                            var var465: Int;
                             var465 = var58 - var239;
+                            var var466: Int;
                             var466 = var59 - var57;
+                            var var468: Int;
                             var468 = Math.floor((var59 - var57 < 0 ? -var466 : var466));
+                            var var472: Int;
                             var472 = Math.floor(var465 / 2.0);
+                            var var76: Int;
                             var76 = var57;
+                            var var77: Int;
                             var77 = (var57 < var59 ? 1 : -1);
+                            var var473: Bool;
                             var473 = true;
                             if (var462) {
+                                var var79: Int;
                                 var79 = var58 + 1;
                                 for (var474 in var239...var79) {
+                                    var var476: LevelMap;
                                     if (this._level == null) {
                                         var476 = null;
                                     } else {
                                         var476 = this._level.map;
                                     }
+                                    var var509: LevelMap;
+                                    var var85: Bool;
                                     if (var76 >= 0 && var76 < var476.wid && var474 >= 0 && var474 < var476.hei) {
+                                        var var495: Bool;
                                         if (var76 >= 0 && var76 < var476.wid && var474 >= 0 && var474 < var476.hei) {
+                                            var wid4: Int;
                                             wid4 = var476.wid;
                                             var495 = var476.collisions[var76 + var474 * var476.wid] & 1 != 0;
                                         } else {
                                             var495 = true;
                                         }
                                         if (var495) {
+                                            var wid10: Int;
                                             wid10 = var476.wid;
                                             if (var476.collisions[var76 + var474 * var476.wid] & 4 == 0) {
                                                 if (false) {
@@ -1244,20 +1182,27 @@ class CrossbowMan extends en.Mob {
                                             var85 = false;
                                         }
                                     }
+                                    var var87: Bool;
                                     if (!var85) {
+                                        var var563: LevelMap;
                                         if (this._level == null) {
                                             var563 = null;
                                         } else {
                                             var563 = this._level.map;
                                         }
+                                        var var565: Int;
                                         var565 = cast(null, Int);
+                                        var wid11: Int;
                                         wid11 = var563.wid;
+                                        var var568: Int;
                                         var568 = var76 + var474 * var563.wid;
                                         if (var568 >= var563.fastSpots.length) {
                                             var87 = false;
                                         } else {
+                                            var var573: SpotFlags;
                                             var573 = var563.fastSpots[var568];
                                             if (var573 != null) {
+                                                var var577: Int;
                                                 if (var565 > 31) {
                                                     var577 = var573.high;
                                                 } else {
@@ -1275,6 +1220,7 @@ class CrossbowMan extends en.Mob {
                                         var473 = false;
                                         break;
                                     }
+                                    var var583: Int;
                                     var583 = var472 - var468;
                                     var472 = var583;
                                     if (var583 < 0) {
@@ -1283,21 +1229,28 @@ class CrossbowMan extends en.Mob {
                                     }
                                 }
                             } else {
+                                var var589: Int;
                                 var589 = var58 + 1;
                                 for (var590 in var239...var589) {
+                                    var var592: LevelMap;
                                     if (this._level == null) {
                                         var592 = null;
                                     } else {
                                         var592 = this._level.map;
                                     }
+                                    var var628: LevelMap;
+                                    var var683: Bool;
                                     if (var590 >= 0 && var590 < var592.wid && var76 >= 0 && var76 < var592.hei) {
+                                        var var614: Bool;
                                         if (var590 >= 0 && var590 < var592.wid && var76 >= 0 && var76 < var592.hei) {
+                                            var wid12: Int;
                                             wid12 = var592.wid;
                                             var614 = var592.collisions[var590 + var76 * var592.wid] & 1 != 0;
                                         } else {
                                             var614 = true;
                                         }
                                         if (var614) {
+                                            var wid13: Int;
                                             wid13 = var592.wid;
                                             if (var592.collisions[var590 + var76 * var592.wid] & 4 == 0) {
                                                 if (false) {
@@ -1352,20 +1305,27 @@ class CrossbowMan extends en.Mob {
                                             var683 = false;
                                         }
                                     }
+                                    var var693: Bool;
                                     if (!var683) {
+                                        var var685: LevelMap;
                                         if (this._level == null) {
                                             var685 = null;
                                         } else {
                                             var685 = this._level.map;
                                         }
+                                        var var687: Int;
                                         var687 = cast(null, Int);
+                                        var wid14: Int;
                                         wid14 = var685.wid;
+                                        var var690: Int;
                                         var690 = var590 + var76 * var685.wid;
                                         if (var690 >= var685.fastSpots.length) {
                                             var693 = false;
                                         } else {
+                                            var var696: SpotFlags;
                                             var696 = var685.fastSpots[var690];
                                             if (var696 != null) {
+                                                var var700: Int;
                                                 if (var687 > 31) {
                                                     var700 = var696.high;
                                                 } else {
@@ -1383,6 +1343,7 @@ class CrossbowMan extends en.Mob {
                                         var473 = false;
                                         break;
                                     }
+                                    var var706: Int;
                                     var706 = var472 - var468;
                                     var472 = var706;
                                     if (var706 < 0) {
@@ -1394,20 +1355,30 @@ class CrossbowMan extends en.Mob {
                             var194 = var473;
                         }
                     } else {
+                        var var710: Int;
                         var710 = var203;
+                        var var711: Int;
                         var711 = var216;
+                        var var712: Int;
                         var712 = var225;
+                        var var713: Int;
                         var713 = var238;
+                        var var88: ((Int, Int) -> Bool);
                         if (false) {
                             var88 = this.isPositionEmptyWithoutOneWay;
                         } else {
                             var88 = this.isPositionEmpty;
                         }
                         if (var88(var203, var216) && var88(var225, var238)) {
+                            var var717: Int;
                             var717 = var238 - var216;
+                            var var718: Int;
                             var718 = var225 - var203;
+                            var var720: Int;
                             var720 = (var717 < 0 ? -var717 : var717);
+                            var var722: Int;
                             var722 = (var718 < 0 ? -var718 : var718);
+                            var var723: Bool;
                             var723 = var720 > var722;
                             if (var720 > var722) {
                                 var710 = var216;
@@ -1416,27 +1387,38 @@ class CrossbowMan extends en.Mob {
                                 var713 = var225;
                             }
                             if (var712 < var710) {
+                                var var724: Int;
                                 var724 = var710;
                                 var710 = var712;
                                 var712 = var724;
+                                var var725: Int;
                                 var725 = var711;
                                 var711 = var713;
                                 var713 = var725;
                             }
+                            var var726: Int;
                             var726 = var712 - var710;
+                            var var727: Int;
                             var727 = var713 - var711;
+                            var var731: Int;
                             var731 = Math.floor((var713 - var711 < 0 ? -var727 : var727));
+                            var var735: Int;
                             var735 = Math.floor(var726 / 2.0);
+                            var var736: Int;
                             var736 = var711;
+                            var var737: Int;
                             var737 = (var711 < var713 ? 1 : -1);
+                            var var738: Bool;
                             var738 = true;
                             if (var723) {
+                                var var741: Int;
                                 var741 = var712 + 1;
                                 for (var742 in var710...var741) {
                                     if (!var88(var736, var742)) {
                                         var738 = false;
                                         break;
                                     }
+                                    var var745: Int;
                                     var745 = var735 - var731;
                                     var735 = var745;
                                     if (var745 < 0) {
@@ -1445,12 +1427,14 @@ class CrossbowMan extends en.Mob {
                                     }
                                 }
                             } else {
+                                var var751: Int;
                                 var751 = var712 + 1;
                                 for (var752 in var710...var751) {
                                     if (!var88(var752, var736)) {
                                         var738 = false;
                                         break;
                                     }
+                                    var var755: Int;
                                     var755 = var735 - var731;
                                     var735 = var755;
                                     if (var755 < 0) {
@@ -1470,6 +1454,7 @@ class CrossbowMan extends en.Mob {
             }
             if (var194) {
                 ta.carrier = b;
+                var var764: Null<Int>;
                 if (cast(isCritical, Bool)) {
                     var764 = super.getOldSkillInfos("ark2").props.dps;
                 } else {
@@ -1483,24 +1468,39 @@ class CrossbowMan extends en.Mob {
                 }
                 Std.downcast(oldSkill2, tool.skill.OldMobSkill).playHitSfx(null, null, false, 0.0, null);
                 if (!Std.is(e1, en.Mob)) {
+                    var var783: Int;
                     if (e1 == null) {
                         var783 = b.dir;
                     } else {
+                        var bCx3: Int;
                         bCx3 = b.cx;
+                        var bCx4: Float;
                         bCx4 = b.cx;
+                        var bXr2: Float;
                         bXr2 = b.xr;
+                        var var787: Float;
                         var787 = bCx4 + b.xr;
+                        var e1Cx7: Int;
                         e1Cx7 = e1.cx;
+                        var e1Cx8: Float;
                         e1Cx8 = e1.cx;
+                        var e1Xr3: Float;
                         e1Xr3 = e1.xr;
                         var783 = ((e1Cx8 + e1.xr) * 24.0 < var787 * 24.0 ? -1 : 1);
                     }
+                    var var802: Float;
                     var802 = var783 * (0.4 + Math.random() * 0.19999999999999996);
+                    var oldSkillInfos2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                     oldSkillInfos2 = super.getOldSkillInfos("shoot");
+                    var props3: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
                     props3 = oldSkillInfos2.props;
+                    var var808: Float;
                     var808 = var802 * cast(oldSkillInfos2.props.bump, Float);
+                    var var814: Float;
                     var814 = -(0.1 + Math.random() * 0.1);
+                    var oldSkillInfos3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                     oldSkillInfos3 = super.getOldSkillInfos("shoot");
+                    var props4: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
                     props4 = oldSkillInfos3.props;
                     e1.bump(var808, var814 * cast(oldSkillInfos3.props.bump, Float), null);
                 }
@@ -1513,87 +1513,24 @@ class CrossbowMan extends en.Mob {
 
     public override function inDetectArea(e: Entity): Bool {
         var var3: Float;
-        var var62: Float;
-        var var68: Float;
-        var var81: Float;
-        var var16: LevelMap;
-        var var108: Bool;
-        var var109: Bool;
-        var var25: Null<Int>;
-        var var2: Entity;
-        var var29: Bool;
-        var var112: LevelMap;
-        var eCx2: Int;
-        var eCy2: Int;
-        var var191: LevelMap;
-        var var21: LevelMap;
-        var var40: Bool;
-        var var277: LevelMap;
-        var var279: Int;
-        var var282: Int;
-        var var42: Bool;
-        var var43: SpotFlags;
-        var var290: Int;
-        var var296: LevelMap;
-        var var38: LevelMap;
-        var var44: Bool;
-        var var387: LevelMap;
-        var var389: Int;
-        var var392: Int;
-        var var45: Bool;
-        var var397: SpotFlags;
-        var var401: Int;
-        var var406: Bool;
-        var var416: Int;
-        var var417: Int;
-        var var52: Int;
-        var var429: LevelMap;
-        var wid2: Int;
-        var var448: Bool;
-        var wid3: Int;
-        var var462: LevelMap;
-        var var58: Bool;
-        var var516: LevelMap;
-        var var518: Int;
-        var wid4: Int;
-        var var521: Int;
-        var var60: Bool;
-        var var526: SpotFlags;
-        var var530: Int;
-        var var536: Int;
-        var var542: Int;
-        var var545: LevelMap;
-        var wid5: Int;
-        var var567: Bool;
-        var wid6: Int;
-        var var581: LevelMap;
-        var var636: Bool;
-        var var638: LevelMap;
-        var var640: Int;
-        var wid7: Int;
-        var var643: Int;
-        var var646: Bool;
-        var var649: SpotFlags;
-        var var653: Int;
-        var var659: Int;
-        var var61: ((Int, Int) -> Bool);
-        var var671: Int;
-        var var673: Int;
-        var var698: Int;
-        var var708: Int;
         if (e == null) {
             var3 = 99999.0;
         } else {
+            var var62: Float;
             if (e == null) {
                 var62 = 99999.0;
             } else {
+                var var68: Float;
                 var68 = this.cx + this.xr - (e.cx + e.xr);
+                var var81: Float;
                 var81 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                 var62 = var68 * var68 + var81 * var81;
             }
             var3 = Math.sqrt(var62);
         }
+        var var108: Bool;
         if ((cast 15) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= var3) {
+            var var16: LevelMap;
             if (this._level == null) {
                 var16 = null;
             } else {
@@ -1605,6 +1542,10 @@ class CrossbowMan extends en.Mob {
         } else {
             var108 = false;
         }
+        var var109: Bool;
+        var var25: Null<Int>;
+        var var2: Entity;
+        var var29: Bool;
         if (var108) {
             var109 = false;
             var25 = null;
@@ -1612,12 +1553,15 @@ class CrossbowMan extends en.Mob {
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var29 = false;
             } else {
+                var var112: LevelMap;
                 if (this._level == null) {
                     var112 = null;
                 } else {
                     var112 = this._level.map;
                 }
+                var eCx2: Int;
                 eCx2 = e.cx;
+                var eCy2: Int;
                 eCy2 = e.cy;
                 var29 = eCx2 < 0 || eCx2 >= var112.wid || eCy2 < 0 || eCy2 >= var112.hei || var112.collisions[eCx2 + eCy2 * var112.wid] & 1 != 0;
             }
@@ -1639,11 +1583,14 @@ class CrossbowMan extends en.Mob {
             var var32: Int = var166;
             var var33: Int = var175;
             var var34: Int = var188;
+            var var191: LevelMap;
             if (this._level == null) {
                 var191 = null;
             } else {
                 var191 = this._level.map;
             }
+            var var21: LevelMap;
+            var var40: Bool;
             if (var153 >= 0 && var153 < var191.wid && var166 >= 0 && var166 < var191.hei) {
                 if (var153 < 0 || var153 >= var191.wid || var166 < 0 || var166 >= var191.hei || var191.collisions[var153 + var166 * var191.wid] & 1 != 0 && var191.collisions[var153 + var166 * var191.wid] & 4 == 0) {
                     if (var109) {
@@ -1695,19 +1642,25 @@ class CrossbowMan extends en.Mob {
                     var40 = false;
                 }
             }
+            var var42: Bool;
             if (!var40) {
+                var var277: LevelMap;
                 if (this._level == null) {
                     var277 = null;
                 } else {
                     var277 = this._level.map;
                 }
+                var var279: Int;
                 var279 = cast(var25, Int);
+                var var282: Int;
                 var282 = var153 + var166 * var277.wid;
                 if (var282 >= var277.fastSpots.length) {
                     var42 = false;
                 } else {
+                    var var43: SpotFlags;
                     var43 = var277.fastSpots[var282];
                     if (var43 != null) {
+                        var var290: Int;
                         if (var279 > 31) {
                             var290 = var43.high;
                         } else {
@@ -1721,12 +1674,16 @@ class CrossbowMan extends en.Mob {
             } else {
                 var42 = true;
             }
+            var var406: Bool;
             if (var42) {
+                var var296: LevelMap;
                 if (this._level == null) {
                     var296 = null;
                 } else {
                     var296 = this._level.map;
                 }
+                var var38: LevelMap;
+                var var44: Bool;
                 if (var175 >= 0 && var175 < var296.wid && var188 >= 0 && var188 < var296.hei) {
                     if (var175 < 0 || var175 >= var296.wid || var188 < 0 || var188 >= var296.hei || var296.collisions[var175 + var188 * var296.wid] & 1 != 0 && var296.collisions[var175 + var188 * var296.wid] & 4 == 0) {
                         if (var109) {
@@ -1778,19 +1735,25 @@ class CrossbowMan extends en.Mob {
                         var44 = false;
                     }
                 }
+                var var45: Bool;
                 if (!var44) {
+                    var var387: LevelMap;
                     if (this._level == null) {
                         var387 = null;
                     } else {
                         var387 = this._level.map;
                     }
+                    var var389: Int;
                     var389 = cast(var25, Int);
+                    var var392: Int;
                     var392 = var175 + var188 * var387.wid;
                     if (var392 >= var387.fastSpots.length) {
                         var45 = false;
                     } else {
+                        var var397: SpotFlags;
                         var397 = var387.fastSpots[var392];
                         if (var397 != null) {
+                            var var401: Int;
                             if (var389 > 31) {
                                 var401 = var397.high;
                             } else {
@@ -1823,9 +1786,11 @@ class CrossbowMan extends en.Mob {
                 var34 = var175;
             }
             if (var33 < var189) {
+                var var416: Int;
                 var416 = var189;
                 var189 = var33;
                 var33 = var416;
+                var var417: Int;
                 var417 = var32;
                 var32 = var34;
                 var34 = var417;
@@ -1838,21 +1803,28 @@ class CrossbowMan extends en.Mob {
             var var50: Int = (var32 < var34 ? 1 : -1);
             var var426: Bool = true;
             if (var415) {
+                var var52: Int;
                 var52 = var33 + 1;
                 for (var427 in var189...var52) {
+                    var var429: LevelMap;
                     if (var2._level == null) {
                         var429 = null;
                     } else {
                         var429 = var2._level.map;
                     }
+                    var var462: LevelMap;
+                    var var58: Bool;
                     if (var49 >= 0 && var49 < var429.wid && var427 >= 0 && var427 < var429.hei) {
+                        var var448: Bool;
                         if (var49 >= 0 && var49 < var429.wid && var427 >= 0 && var427 < var429.hei) {
+                            var wid2: Int;
                             wid2 = var429.wid;
                             var448 = var429.collisions[var49 + var427 * var429.wid] & 1 != 0;
                         } else {
                             var448 = true;
                         }
                         if (var448) {
+                            var wid3: Int;
                             wid3 = var429.wid;
                             if (var429.collisions[var49 + var427 * var429.wid] & 4 == 0) {
                                 if (var109) {
@@ -1907,20 +1879,27 @@ class CrossbowMan extends en.Mob {
                             var58 = false;
                         }
                     }
+                    var var60: Bool;
                     if (!var58) {
+                        var var516: LevelMap;
                         if (var2._level == null) {
                             var516 = null;
                         } else {
                             var516 = var2._level.map;
                         }
+                        var var518: Int;
                         var518 = cast(var25, Int);
+                        var wid4: Int;
                         wid4 = var516.wid;
+                        var var521: Int;
                         var521 = var49 + var427 * var516.wid;
                         if (var521 >= var516.fastSpots.length) {
                             var60 = false;
                         } else {
+                            var var526: SpotFlags;
                             var526 = var516.fastSpots[var521];
                             if (var526 != null) {
+                                var var530: Int;
                                 if (var518 > 31) {
                                     var530 = var526.high;
                                 } else {
@@ -1938,6 +1917,7 @@ class CrossbowMan extends en.Mob {
                         var426 = false;
                         break;
                     }
+                    var var536: Int;
                     var536 = var425 - var421;
                     var425 = var536;
                     if (var536 < 0) {
@@ -1946,21 +1926,28 @@ class CrossbowMan extends en.Mob {
                     }
                 }
             } else {
+                var var542: Int;
                 var542 = var33 + 1;
                 for (var543 in var189...var542) {
+                    var var545: LevelMap;
                     if (var2._level == null) {
                         var545 = null;
                     } else {
                         var545 = var2._level.map;
                     }
+                    var var581: LevelMap;
+                    var var636: Bool;
                     if (var543 >= 0 && var543 < var545.wid && var49 >= 0 && var49 < var545.hei) {
+                        var var567: Bool;
                         if (var543 >= 0 && var543 < var545.wid && var49 >= 0 && var49 < var545.hei) {
+                            var wid5: Int;
                             wid5 = var545.wid;
                             var567 = var545.collisions[var543 + var49 * var545.wid] & 1 != 0;
                         } else {
                             var567 = true;
                         }
                         if (var567) {
+                            var wid6: Int;
                             wid6 = var545.wid;
                             if (var545.collisions[var543 + var49 * var545.wid] & 4 == 0) {
                                 if (var109) {
@@ -2015,20 +2002,27 @@ class CrossbowMan extends en.Mob {
                             var636 = false;
                         }
                     }
+                    var var646: Bool;
                     if (!var636) {
+                        var var638: LevelMap;
                         if (var2._level == null) {
                             var638 = null;
                         } else {
                             var638 = var2._level.map;
                         }
+                        var var640: Int;
                         var640 = cast(var25, Int);
+                        var wid7: Int;
                         wid7 = var638.wid;
+                        var var643: Int;
                         var643 = var543 + var49 * var638.wid;
                         if (var643 >= var638.fastSpots.length) {
                             var646 = false;
                         } else {
+                            var var649: SpotFlags;
                             var649 = var638.fastSpots[var643];
                             if (var649 != null) {
+                                var var653: Int;
                                 if (var640 > 31) {
                                     var653 = var649.high;
                                 } else {
@@ -2046,6 +2040,7 @@ class CrossbowMan extends en.Mob {
                         var426 = false;
                         break;
                     }
+                    var var659: Int;
                     var659 = var425 - var421;
                     var425 = var659;
                     if (var659 < 0) {
@@ -2060,11 +2055,14 @@ class CrossbowMan extends en.Mob {
         var var664: Int = var166;
         var var665: Int = var175;
         var var666: Int = var188;
+        var var61: ((Int, Int) -> Bool);
         if (var109) {
             var61 = this.isPositionEmptyWithoutOneWay;
         } else {
             var61 = this.isPositionEmpty;
         }
+        var var671: Int;
+        var var673: Int;
         if (var61(var153, var166) && var61(var175, var188)) {
             var var670: Int = var188 - var166;
             var671 = var175 - var153;
@@ -2102,6 +2100,7 @@ class CrossbowMan extends en.Mob {
                     var691 = false;
                     break;
                 }
+                var var698: Int;
                 var698 = var688 - var684;
                 var688 = var698;
                 if (var698 < 0) {
@@ -2116,6 +2115,7 @@ class CrossbowMan extends en.Mob {
                     var691 = false;
                     break;
                 }
+                var var708: Int;
                 var708 = var688 - var684;
                 var688 = var708;
                 if (var708 < 0) {
@@ -2146,97 +2146,38 @@ class CrossbowMan extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var3: LevelMap;
-        var var63: LevelMap;
-        var cx2: Int;
-        var var65: Int;
-        var yr2: Float;
-        var var9: LevelMap;
-        var groundYr: Float;
         var var19: Bool;
-        var var88: LevelMap;
-        var var90: Int;
-        var var91: Int;
-        var aTarget3: Entity;
-        var dir2: Int;
-        var var109: Int;
-        var var24: Bool;
-        var var126: Float;
-        var var127: Float;
-        var var134: Float;
-        var var147: Float;
-        var oldSkill: OldSkill;
-        var aTarget5: Entity;
-        var var167: Float;
-        var var169: Float;
-        var var179: Float;
-        var var193: Float;
-        var aTarget6: Entity;
-        var var206: Int;
-        var var221: Float;
-        var var225: Float;
-        var var229: Int;
-        var pf: Platform;
-        var var238: Float;
-        var aTarget2: Entity;
-        var dodge2: OldSkill;
-        var var270: Int;
-        var aTarget7: Entity;
-        var var293: Int;
-        var var308: Float;
-        var var312: Float;
-        var var316: Int;
-        var pf2: Platform;
-        var var325: Float;
-        var var329: Bool;
-        var aTarget8: Entity;
-        var var332: Float;
-        var var334: Float;
-        var var344: Float;
-        var var357: Float;
-        var var56: Bool;
-        var aTarget9: Entity;
-        var swap2: OldSkill;
-        var var400: Int;
-        var aTarget10: Entity;
-        var var417: Float;
-        var var419: Float;
-        var var429: Float;
-        var var444: Float;
-        var aTarget11: Entity;
-        var var453: Int;
-        var var468: Float;
-        var var472: Float;
-        var var475: Int;
-        var pf3: Platform;
-        var var484: Float;
-        var move2: tool.AutoMove;
-        var pf4: Platform;
-        var aTarget12: Entity;
-        var var500: Int;
-        var var514: Int;
-        var pf5: Platform;
         if (this._level != null) {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {
                 var3 = this._level.map;
             }
             if (var3 != null) {
+                var var63: LevelMap;
                 if (this._level == null) {
                     var63 = null;
                 } else {
                     var63 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var65: Int;
                 var65 = this.cy + 1;
+                var var88: LevelMap;
+                var var90: Int;
+                var var91: Int;
                 if (cx2 < 0 || cx2 >= var63.wid || var65 < 0 || var65 >= var63.hei || var63.collisions[cx2 + var65 * var63.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var9: LevelMap;
                     if (this._level == null) {
                         var9 = null;
                     } else {
                         var9 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var19 = true;
@@ -2280,9 +2221,13 @@ class CrossbowMan extends en.Mob {
         if (this.aTarget == null) {
             super.behaviour_platformPatrol();
         } else {
+            var var24: Bool;
             if (super.moveBlocked()) {
+                var aTarget3: Entity;
                 aTarget3 = this.aTarget;
+                var dir2: Int;
                 dir2 = this.dir;
+                var var109: Int;
                 if (aTarget3 == null) {
                     var109 = this.dir;
                 } else {
@@ -2297,13 +2242,17 @@ class CrossbowMan extends en.Mob {
             }
             var d: Float = (cast 11) * 0.75;
             var aTarget4: Entity = this.aTarget;
+            var var126: Float;
             if (aTarget4 == null) {
                 var126 = 99999.0;
             } else {
+                var var127: Float;
                 if (aTarget4 == null) {
                     var127 = 99999.0;
                 } else {
+                    var var134: Float;
                     var134 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                    var var147: Float;
                     var147 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
                     var127 = var134 * var134 + var147 * var147;
                 }
@@ -2313,20 +2262,26 @@ class CrossbowMan extends en.Mob {
                 if (!super.moveBlocked()) {
                     super.lookAt(this.aTarget);
                 }
+                var oldSkill: OldSkill;
                 oldSkill = super.getOldSkill("atkMelee");
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "atkMelee";
                 }
                 Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
             } else {
+                var aTarget5: Entity;
                 aTarget5 = this.aTarget;
+                var var167: Float;
                 if (aTarget5 == null) {
                     var167 = 99999.0;
                 } else {
+                    var var169: Float;
                     if (aTarget5 == null) {
                         var169 = 99999.0;
                     } else {
+                        var var179: Float;
                         var179 = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
+                        var var193: Float;
                         var193 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget5.cy + aTarget5.yr - 0.020833333333333332 * aTarget5.hei);
                         var169 = var179 * var179 + var193 * var193;
                     }
@@ -2334,28 +2289,38 @@ class CrossbowMan extends en.Mob {
                 }
                 if ((cast 11) * 0.75 >= var167 && !super.hasSkillCharging()) {
                     if (super.lookAtDelayed(this.aTarget) && !super.moveBlocked()) {
+                        var aTarget6: Entity;
                         aTarget6 = this.aTarget;
+                        var var206: Int;
                         if (aTarget6 == null) {
                             var206 = this.dir;
                         } else {
                             var206 = ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                         }
+                        var var221: Float;
                         if (super.get_pf() == null) {
                             var221 = 0.0;
                         } else {
+                            var var225: Float;
                             var225 = this.cx + this.xr;
+                            var var229: Int;
                             if (-var206 == -1) {
                                 var229 = super.get_pf().left;
                             } else {
+                                var pf: Platform;
                                 pf = super.get_pf();
                                 var229 = pf.left + pf.wid - 1 + 1;
                             }
+                            var var238: Float;
                             var238 = var225 - var229;
                             var221 = (var238 < 0.0 ? -var238 : var238);
                         }
                         if (var221 >= 2.0 && !this.cd._hasSetF(-2120220672, 0.6 * this.cd.baseFps, false)) {
+                            var aTarget2: Entity;
                             aTarget2 = this.aTarget;
+                            var dodge2: OldSkill;
                             dodge2 = this.dodge;
+                            var var270: Int;
                             if (aTarget2 == null) {
                                 var270 = this.dir;
                             } else {
@@ -2363,23 +2328,31 @@ class CrossbowMan extends en.Mob {
                             }
                             dodge2.prepare(-var270);
                         } else {
+                            var var329: Bool;
                             if (this.swap.isReady() && super.get_pf() != null && super.get_pf().wid >= 6) {
+                                var aTarget7: Entity;
                                 aTarget7 = this.aTarget;
+                                var var293: Int;
                                 if (aTarget7 == null) {
                                     var293 = this.dir;
                                 } else {
                                     var293 = ((aTarget7.cx + aTarget7.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                                 }
+                                var var308: Float;
                                 if (super.get_pf() == null) {
                                     var308 = 0.0;
                                 } else {
+                                    var var312: Float;
                                     var312 = this.cx + this.xr;
+                                    var var316: Int;
                                     if (-var293 == -1) {
                                         var316 = super.get_pf().left;
                                     } else {
+                                        var pf2: Platform;
                                         pf2 = super.get_pf();
                                         var316 = pf2.left + pf2.wid - 1 + 1;
                                     }
+                                    var var325: Float;
                                     var325 = var312 - var316;
                                     var308 = (var325 < 0.0 ? -var325 : var325);
                                 }
@@ -2387,15 +2360,21 @@ class CrossbowMan extends en.Mob {
                             } else {
                                 var329 = false;
                             }
+                            var var56: Bool;
                             if (var329) {
+                                var aTarget8: Entity;
                                 aTarget8 = this.aTarget;
+                                var var332: Float;
                                 if (aTarget8 == null) {
                                     var332 = 99999.0;
                                 } else {
+                                    var var334: Float;
                                     if (aTarget8 == null) {
                                         var334 = 99999.0;
                                     } else {
+                                        var var344: Float;
                                         var344 = this.cx + this.xr - (aTarget8.cx + aTarget8.xr);
+                                        var var357: Float;
                                         var357 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget8.cy + aTarget8.yr - 0.020833333333333332 * aTarget8.hei);
                                         var334 = var344 * var344 + var357 * var357;
                                     }
@@ -2406,8 +2385,11 @@ class CrossbowMan extends en.Mob {
                                 var56 = false;
                             }
                             if (var56 && !this.cd._hasSetF(-2118123520, 3.5 * this.cd.baseFps, false) && !super.moveBlocked()) {
+                                var aTarget9: Entity;
                                 aTarget9 = this.aTarget;
+                                var swap2: OldSkill;
                                 swap2 = this.swap;
+                                var var400: Int;
                                 if (aTarget9 == null) {
                                     var400 = this.dir;
                                 } else {
@@ -2420,36 +2402,48 @@ class CrossbowMan extends en.Mob {
                         }
                     }
                 } else {
+                    var aTarget10: Entity;
                     aTarget10 = this.aTarget;
+                    var var417: Float;
                     if (aTarget10 == null) {
                         var417 = 99999.0;
                     } else {
+                        var var419: Float;
                         if (aTarget10 == null) {
                             var419 = 99999.0;
                         } else {
+                            var var429: Float;
                             var429 = this.cx + this.xr - (aTarget10.cx + aTarget10.xr);
+                            var var444: Float;
                             var444 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget10.cy + aTarget10.yr - 0.020833333333333332 * aTarget10.hei);
                             var419 = var429 * var429 + var444 * var444;
                         }
                         var417 = Math.sqrt(var419);
                     }
                     if ((cast 11) < var417 && !super.hasSkillCharging()) {
+                        var aTarget11: Entity;
                         aTarget11 = this.aTarget;
+                        var var453: Int;
                         if (aTarget11 == null) {
                             var453 = this.dir;
                         } else {
                             var453 = ((aTarget11.cx + aTarget11.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                         }
+                        var var468: Float;
                         if (super.get_pf() == null) {
                             var468 = 0.0;
                         } else {
+                            var var472: Float;
                             var472 = this.cx + this.xr;
+                            var var475: Int;
                             if (var453 == -1) {
                                 var475 = super.get_pf().left;
                             } else {
+                                var pf3: Platform;
                                 pf3 = super.get_pf();
                                 var475 = pf3.left + pf3.wid - 1 + 1;
                             }
+                            var var484: Float;
                             var484 = var472 - var475;
                             var468 = (var484 < 0.0 ? -var484 : var484);
                         }
@@ -2459,19 +2453,25 @@ class CrossbowMan extends en.Mob {
                             }
                             super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
                         } else {
+                            var move2: tool.AutoMove;
                             move2 = this.move;
+                            var pf4: Platform;
                             pf4 = super.get_pf();
+                            var aTarget12: Entity;
                             aTarget12 = this.aTarget;
+                            var var500: Int;
                             if (aTarget12 == null) {
                                 var500 = this.dir;
                             } else {
                                 var500 = ((aTarget12.cx + aTarget12.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                             }
+                            var var514: Int;
                             if (var500 == -1) {
                                 var514 = pf4.left;
                             } else {
                                 var514 = pf4.left + pf4.wid - 1;
                             }
+                            var pf5: Platform;
                             pf5 = super.get_pf();
                             move2.goto(var514, pf5.walkY);
                         }

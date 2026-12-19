@@ -19,13 +19,10 @@ class BG extends h2d.Layers {
     public var exceptionDeMerde: Bool;
 
     public function new(process: Process, lines: Bool = true, logoDC: Bool = false) {
-        var biome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<Dynamic>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<Dynamic>; @:optional var lightColors: Array<Dynamic>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; };
-        var var89: Float;
-        var var41: Float;
-        var var175: Float;
         super(null);
         this.process = process;
         this.exceptionDeMerde = false;
+        var biome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<Dynamic>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<Dynamic>; @:optional var lightColors: Array<Dynamic>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; };
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             biome = pr.Game.ME.curLevel.map.biome;
         } else {
@@ -56,6 +53,7 @@ class BG extends h2d.Layers {
         bgBlackColor.y = (var29 >> 8 & 255) / 255.0;
         bgBlackColor.z = (var29 & 255) / 255.0;
         bgBlackColor.w = (var29 >>> 24) / 255.0;
+        var var89: Float;
         if (biome != null) {
             var89 = biome.uiProps.alphaBlack;
         } else {
@@ -68,6 +66,7 @@ class BG extends h2d.Layers {
         this.bgBlack.alpha = var89;
         super.addChildAt(this.bgBlack, 0);
         this.bgColor = new h2d.Graphics(null);
+        var var41: Float;
         if (biome != null) {
             var41 = biome.uiProps.alphaBlue;
         } else {
@@ -148,6 +147,7 @@ class BG extends h2d.Layers {
         botGradientColor.z = (var32 & 255) / 255.0;
         botGradientColor.w = (var32 >>> 24) / 255.0;
         var botGradient3: HSprite = this.botGradient;
+        var var175: Float;
         if (biome != null) {
             var175 = biome.uiProps.alphaGradientBot;
         } else {
@@ -200,29 +200,9 @@ class BG extends h2d.Layers {
     }
 
     public function onResize(): Void {
-        var var68: Int;
-        var var75: Int;
-        var var115: Int;
-        var var129: Int;
-        var var141: Int;
-        var var147: Int;
-        var var158: Int;
-        var var164: Int;
-        var var174: Int;
-        var var182: Int;
-        var var193: Int;
-        var var205: Int;
-        var var220: Int;
-        var var230: Int;
-        var var246: Int;
-        var var62: h2d.col.IPoint;
-        var var357: Int;
-        var var371: Int;
-        var var398: Int;
-        var var420: Int;
-        var var430: Int;
         var bgBlack2: HSprite = this.bgBlack;
         var process2: Process = this.process;
+        var var68: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var68 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -232,6 +212,7 @@ class BG extends h2d.Layers {
         bgBlack2.scaleX = var68;
         var bgBlack3: HSprite = this.bgBlack;
         var process12: Process = this.process;
+        var var75: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var75 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -252,6 +233,7 @@ class BG extends h2d.Layers {
         this.bgColor.addVertex(0.0, 0.0, var102, var104, var106, 1.0);
         var process13: Process = this.process;
         var bgColor5: h2d.Graphics = this.bgColor;
+        var var115: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var115 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -260,6 +242,7 @@ class BG extends h2d.Layers {
         bgColor5.addVertex(var115 * 0.1, 0.0, var88, var90, var92, 1.0);
         var process3: Process = this.process;
         var bgColor6: h2d.Graphics = this.bgColor;
+        var var129: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var129 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -268,6 +251,7 @@ class BG extends h2d.Layers {
         bgColor6.addVertex(var129, 0.0, var88, var90, var92, 1.0);
         var bgColor7: h2d.Graphics = this.bgColor;
         var process4: Process = this.process;
+        var var141: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var141 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -275,6 +259,7 @@ class BG extends h2d.Layers {
         }
         var process5: Process = this.process;
         var var143: Float = var141;
+        var var147: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var147 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -283,6 +268,7 @@ class BG extends h2d.Layers {
         bgColor7.addVertex(var143, var147 * 0.9, var88, var90, var92, 1.0);
         var bgColor2: h2d.Graphics = this.bgColor;
         var process6: Process = this.process;
+        var var158: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var158 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -290,6 +276,7 @@ class BG extends h2d.Layers {
         }
         var process7: Process = this.process;
         var var160: Float = var158;
+        var var164: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var164 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -298,6 +285,7 @@ class BG extends h2d.Layers {
         bgColor2.addVertex(var160, var164, var102, var104, var106, 1.0);
         var bgColor3: h2d.Graphics = this.bgColor;
         var process8: Process = this.process;
+        var var174: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var174 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -305,6 +293,7 @@ class BG extends h2d.Layers {
         }
         var process9: Process = this.process;
         var var178: Float = var174 * 0.9;
+        var var182: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var182 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -313,6 +302,7 @@ class BG extends h2d.Layers {
         bgColor3.addVertex(var178, var182, var88, var90, var92, 1.0);
         var process10: Process = this.process;
         var bgColor4: h2d.Graphics = this.bgColor;
+        var var193: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var193 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -321,6 +311,7 @@ class BG extends h2d.Layers {
         bgColor4.addVertex(0.0, var193, var88, var90, var92, 1.0);
         var process11: Process = this.process;
         var bgColor8: h2d.Graphics = this.bgColor;
+        var var205: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var205 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -330,6 +321,7 @@ class BG extends h2d.Layers {
         this.bgColor.endFill();
         var botGradient3: HSprite = this.botGradient;
         var process14: Process = this.process;
+        var var220: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var220 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -341,6 +333,7 @@ class BG extends h2d.Layers {
             throw "Castle - GUI : there is no float value for " + var223;
         }
         var process15: Process = this.process;
+        var var230: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var230 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -350,12 +343,14 @@ class BG extends h2d.Layers {
         botGradient3.y = var220 - cast(v02, Float) * 0.01 * var230;
         var botGradient4: HSprite = this.botGradient;
         var process16: Process = this.process;
+        var var246: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var246 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
             var246 = hxd.Window.getInstance().get_width();
         }
         var botGradient2: HSprite = this.botGradient;
+        var var62: h2d.col.IPoint;
         if (!botGradient2.destroyed && botGradient2.lib != null && botGradient2.groupName != null && botGradient2.frameData != null) {
             var frameData2: FrameData = botGradient2.frameData;
             botGradient2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -408,6 +403,7 @@ class BG extends h2d.Layers {
                 throw "Castle - GUI : there is no float value for " + var343;
             }
             var process17: Process = this.process;
+            var var357: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var357 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -417,6 +413,7 @@ class BG extends h2d.Layers {
             topLine3.y = cast(v03, Float) * 0.01 * var357;
             var topLine4: HSprite = this.topLine;
             var process18: Process = this.process;
+            var var371: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                 var371 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -439,6 +436,7 @@ class BG extends h2d.Layers {
             botLine3.y = this.botGradient.y;
             var botLine4: HSprite = this.botLine;
             var process19: Process = this.process;
+            var var398: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                 var398 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -459,6 +457,7 @@ class BG extends h2d.Layers {
         logo2.scaleY = pixelScale4;
         var logo3: HSprite = this.logo;
         var process20: Process = this.process;
+        var var420: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var420 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -468,6 +467,7 @@ class BG extends h2d.Layers {
         logo3.x = var420;
         var logo4: HSprite = this.logo;
         var process21: Process = this.process;
+        var var430: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var430 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {

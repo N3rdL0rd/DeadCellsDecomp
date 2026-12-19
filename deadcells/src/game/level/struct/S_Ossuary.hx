@@ -10,10 +10,10 @@ class S_Ossuary extends Scoring {
     }
 
     public override function buildSecondaryRooms(): Void {
-        var var8: Null<Int>;
         var rng2: Rand = this.rng;
         var var16: Float = (rng2.seed * 16807.0) % 2147483647.0;
         rng2.seed = var16;
+        var var8: Null<Int>;
         if (((Std.int(var16) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
             var8 = 6;
         } else {

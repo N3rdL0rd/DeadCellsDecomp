@@ -29,10 +29,10 @@ class Selector {
     public var earlyFilter: ((Int) -> Bool);
 
     public function new(ref: Int, mask: Int, test: Compare, outsideValue: Null<Int>, earlyFilter: ((Int) -> Bool)) {
-        var var6: Int;
         this.ref = ref;
         this.mask = mask;
         this.test = test;
+        var var6: Int;
         if (outsideValue == null) {
             var6 = 0;
         } else {

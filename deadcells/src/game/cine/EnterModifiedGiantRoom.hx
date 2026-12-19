@@ -19,8 +19,6 @@ class EnterModifiedGiantRoom extends GameCinematic {
     public var nameBossTxt: Text;
 
     public function new(hero: en.Hero) {
-        var var81: Int;
-        var var96: Int;
         super();
         var game: pr.Game = pr.Game.ME;
         var boss3: en.mob.Boss = hero._level.boss;
@@ -42,6 +40,7 @@ class EnterModifiedGiantRoom extends GameCinematic {
             this.nameBossTxt = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(this.nameBossTxt, Const.ROOT_DP_CTX_UI);
             var nameBossTxt4: Text = this.nameBossTxt;
+            var var81: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var81 = Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -52,6 +51,7 @@ class EnterModifiedGiantRoom extends GameCinematic {
             nameBossTxt4.posChanged = true;
             nameBossTxt4.x = var89;
             var nameBossTxt5: Text = this.nameBossTxt;
+            var var96: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var96 = Process.CUSTOM_STAGE_HEIGHT;
             } else {

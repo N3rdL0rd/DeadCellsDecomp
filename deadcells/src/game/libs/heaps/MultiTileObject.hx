@@ -31,9 +31,9 @@ class MultiTileObject_libs_heaps_slib_HSpriteBatch {
     }
 
     public function remove(): Void {
-        var object1: HSpriteBatch;
         var object: { function hasNext(): Bool; function next(): HSpriteBatch; } = (cast this.objectsByTextureId : haxe.Constraints.IMap<Dynamic, Dynamic>).iterator();
         while (object.hasNext()) {
+            var object1: HSpriteBatch;
             object1 = object.next();
             if (object1 != null && object1 != null && object1.parent != null) {
                 object1.parent.removeChild(object1);
@@ -52,9 +52,7 @@ class MultiTileObject_libs_heaps_slib_HSpriteBatch {
     public function initObjects(tiles: Array<h2d.Tile>, normalTiles: Array<h2d.Tile>, parent: h2d.Object<Dynamic>): Void {
         var var29: Int;
         var tilesLength: Int;
-        var var16: h2d.Tile;
         var tile: h2d.Tile;
-        var object: HSpriteBatch;
         if (tiles != null && tiles.length != 0) {
             var29 = 0;
             tilesLength = tiles.length;
@@ -63,9 +61,11 @@ class MultiTileObject_libs_heaps_slib_HSpriteBatch {
             return;
         }
         for (i in var29...tilesLength) {
+            var var16: h2d.Tile;
             var16 = tiles[i];
             tile = var16;
             if (tile != null) {
+                var object: HSpriteBatch;
                 object = new HSpriteBatch(var16, parent);
                 object.blendMode = h2d.BlendMode.None;
                 if (normalTiles != null && i < normalTiles.length && normalTiles[i] != null) {
@@ -133,9 +133,7 @@ class MultiTileObject_h2d_TileGroup {
     public function initObjects(tiles: Array<h2d.Tile>, normalTiles: Array<h2d.Tile>, parent: h2d.Object<Dynamic>): Void {
         var var29: Int;
         var tilesLength: Int;
-        var var16: h2d.Tile;
         var tile: h2d.Tile;
-        var object: h2d.TileGroup;
         if (tiles != null && tiles.length != 0) {
             var29 = 0;
             tilesLength = tiles.length;
@@ -144,9 +142,11 @@ class MultiTileObject_h2d_TileGroup {
             return;
         }
         for (i in var29...tilesLength) {
+            var var16: h2d.Tile;
             var16 = tiles[i];
             tile = var16;
             if (tile != null) {
+                var object: h2d.TileGroup;
                 object = new h2d.TileGroup(var16, parent);
                 object.blendMode = h2d.BlendMode.None;
                 if (normalTiles != null && i < normalTiles.length && normalTiles[i] != null) {

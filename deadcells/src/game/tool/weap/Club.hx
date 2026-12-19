@@ -98,55 +98,13 @@ class Club extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var11: Float;
-        var var106: Int;
-        var var111: Float;
-        var var18: Float;
-        var var115: Int;
-        var pf: Platform;
-        var var122: Float;
-        var var26: LevelMap;
-        var var133: LevelMap;
-        var cx2: Int;
-        var var138: Int;
-        var yr2: Float;
-        var var27: LevelMap;
-        var var33: Bool;
-        var var164: LevelMap;
-        var var166: Int;
-        var var167: Int;
-        var var194: LevelMap;
-        var var197: LevelMap;
-        var cx3: Int;
-        var var202: Int;
-        var yr3: Float;
-        var var222: LevelMap;
-        var var41: Bool;
-        var var236: LevelMap;
-        var var238: Int;
-        var var239: Int;
-        var owner6: en.Hero;
-        var owner7: en.Hero;
-        var ownerCx2: Int;
-        var ownerDir4: Int;
-        var propsOffsetX3: Float;
-        var var50: Bool;
-        var var51: SpotFlags;
-        var var332: Int;
-        var var356: Bool;
-        var var359: SpotFlags;
-        var var363: Int;
-        var var392: Bool;
-        var var395: SpotFlags;
-        var var399: Int;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var var475: Int;
         super.onExecute();
         if ((super.get_cycle() : Int) % 2 == 0) {
             return false;
         }
         var isHeavyHit: Bool = this._isFullCharge;
+        var var11: Float;
+        var var18: Float;
         if (isHeavyHit) {
             this.owner._level.viewport.shakeS(0.3, 0.8, 0.4);
             this.owner._level.viewport.bumpAng(Math.PI * 0.5, cast 1);
@@ -159,18 +117,23 @@ class Club extends tool.Cooldown.Weapon {
             var11 = cast(super.get_curSkillInf().props.speed, Float);
             var var102: Float = ownerDir * var11;
             if (owner2.life > 0 && !owner2.destroyed) {
+                var var106: Int;
                 var106 = (var102 > 0.0 ? 1 : -1);
                 var11 = 0.5 + (owner2.dx + owner2.bdx + (var102 < 0.0 ? -var102 : var102)) * 5.0;
+                var var111: Float;
                 if (owner2.get_pf() == null) {
                     var111 = 0.0;
                 } else {
                     var18 = owner2.cx + owner2.xr;
+                    var var115: Int;
                     if (var106 == -1) {
                         var115 = owner2.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = owner2.get_pf();
                         var115 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var122: Float;
                     var122 = var18 - var115;
                     var111 = (var122 < 0.0 ? -var122 : var122);
                 }
@@ -179,24 +142,34 @@ class Club extends tool.Cooldown.Weapon {
                 }
             }
         }
+        var var33: Bool;
         if (super.get_cycle() != 1) {
             var owner3: en.Hero = this.owner;
             if (owner3._level != null) {
+                var var26: LevelMap;
                 if (owner3._level == null) {
                     var26 = null;
                 } else {
                     var26 = owner3._level.map;
                 }
                 if (var26 != null) {
+                    var var133: LevelMap;
                     if (owner3._level == null) {
                         var133 = null;
                     } else {
                         var133 = owner3._level.map;
                     }
+                    var cx2: Int;
                     cx2 = owner3.cx;
+                    var var138: Int;
                     var138 = owner3.cy + 1;
+                    var var164: LevelMap;
+                    var var166: Int;
+                    var var167: Int;
                     if (cx2 < 0 || cx2 >= var133.wid || var138 < 0 || var138 >= var133.hei || var133.collisions[cx2 + var138 * var133.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = owner3.yr;
+                        var var27: LevelMap;
                         if (owner3._level == null) {
                             var27 = null;
                         } else {
@@ -246,24 +219,34 @@ class Club extends tool.Cooldown.Weapon {
             this.owner._level.lAudio.playEventOn(this.touchGroundSfx, this.owner, 1.0, 1.0, null);
         }
         var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = super.get_curSkillInf().props;
+        var var41: Bool;
         if (props2.offsetX != null) {
             var owner4: en.Hero = this.owner;
             if (owner4._level != null) {
+                var var194: LevelMap;
                 if (owner4._level == null) {
                     var194 = null;
                 } else {
                     var194 = owner4._level.map;
                 }
                 if (var194 != null) {
+                    var var197: LevelMap;
                     if (owner4._level == null) {
                         var197 = null;
                     } else {
                         var197 = owner4._level.map;
                     }
+                    var cx3: Int;
                     cx3 = owner4.cx;
+                    var var202: Int;
                     var202 = owner4.cy + 1;
+                    var var236: LevelMap;
+                    var var238: Int;
+                    var var239: Int;
                     if (cx3 < 0 || cx3 >= var197.wid || var202 < 0 || var202 >= var197.hei || var197.collisions[cx3 + var202 * var197.wid] & 1 != 0) {
+                        var yr3: Float;
                         yr3 = owner4.yr;
+                        var var222: LevelMap;
                         if (owner4._level == null) {
                             var222 = null;
                         } else {
@@ -321,13 +304,18 @@ class Club extends tool.Cooldown.Weapon {
             var propsOffsetX: Float = cast(super.get_curSkillInf().props.offsetX, Float);
             var targetPX: Float = var272 * 24.0 + ownerDir3 * propsOffsetX * 24.0;
             if (this.owner.sightCheckCase(targetCX, this.owner.cy, false, null)) {
+                var owner6: en.Hero;
                 owner6 = this.owner;
                 this.owner._level.fx.groundStones(targetPX, (owner6.cy + owner6.yr) * 24.0, null, super.get_curSkillInf().props.scale);
             }
             if (isHeavyHit) {
+                var owner7: en.Hero;
                 owner7 = this.owner;
+                var ownerCx2: Int;
                 ownerCx2 = this.owner.cx;
+                var ownerDir4: Int;
                 ownerDir4 = this.owner.dir;
+                var propsOffsetX3: Float;
                 propsOffsetX3 = cast(super.get_curSkillInf().props.offsetX, Float);
                 owner7.breakBreakableGround(ownerCx2 + Std.int(ownerDir4 * propsOffsetX3), this.owner.cy);
             }
@@ -336,11 +324,14 @@ class Club extends tool.Cooldown.Weapon {
             var cy: Int = this.owner.cy;
             var map2: LevelMap = this.owner._level.map;
             var var327: Int = var319 + cy * map2.wid;
+            var var50: Bool;
             if (var327 >= map2.fastSpots.length) {
                 var50 = false;
             } else {
+                var var51: SpotFlags;
                 var51 = map2.fastSpots[var327];
                 if (var51 != null) {
+                    var var332: Int;
                     if (31 < 11) {
                         var332 = var51.high;
                     } else {
@@ -358,11 +349,14 @@ class Club extends tool.Cooldown.Weapon {
             cy = this.owner.cy;
             var map3: LevelMap = this.owner._level.map;
             var var353: Int = var345 + cy * map3.wid;
+            var var356: Bool;
             if (var353 >= map3.fastSpots.length) {
                 var356 = false;
             } else {
+                var var359: SpotFlags;
                 var359 = map3.fastSpots[var353];
                 if (var359 != null) {
+                    var var363: Int;
                     if (31 < 11) {
                         var363 = var359.high;
                     } else {
@@ -380,11 +374,14 @@ class Club extends tool.Cooldown.Weapon {
             cy = this.owner.cy;
             var map4: LevelMap = this.owner._level.map;
             var var389: Int = var381 + cy * map4.wid;
+            var var392: Bool;
             if (var389 >= map4.fastSpots.length) {
                 var392 = false;
             } else {
+                var var395: SpotFlags;
                 var395 = map4.fastSpots[var389];
                 if (var395 != null) {
+                    var var399: Int;
                     if (31 < 11) {
                         var399 = var395.high;
                     } else {
@@ -401,6 +398,7 @@ class Club extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner8: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner8._team == null) {
             e = null;
         } else {
@@ -408,6 +406,7 @@ class Club extends tool.Cooldown.Weapon {
             e = var412.opponentsIterator.reset(var412);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
@@ -427,6 +426,7 @@ class Club extends tool.Cooldown.Weapon {
             }
             var var468: Int = this.owner.spr.group.frames.length - var440;
             var framesLength: Int = this.owner.spr.group.frames.length;
+            var var475: Int;
             if (var468 < 0) {
                 var475 = 0;
             } else {
@@ -459,9 +459,6 @@ class Club extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var ownerDir: Int;
-        var propsBump2: Float;
-        var var68: Float;
         super.hitFromWeapon(e, _cycle);
         if ((super.get_cycle() : Int) % 2 == 0) {
             super.incrementCycle();
@@ -473,12 +470,15 @@ class Club extends tool.Cooldown.Weapon {
             this.owner._level.fx.wood((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 10, this.owner.dir);
             var propsBump: Null<Float> = super.get_curSkillInf().props.bump;
             if (propsBump != (cast 0)) {
+                var ownerDir: Int;
                 ownerDir = this.owner.dir;
+                var propsBump2: Float;
                 propsBump2 = cast(super.get_curSkillInf().props.bump, Float);
                 e.bump(ownerDir * propsBump2, -0.15, null);
             }
             var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = super.get_curSkillInf().props;
             if (props2.duration != null) {
+                var var68: Float;
                 var68 = e.getDiminishingFactor(68, 1, 3, null) * cast(super.get_curSkillInf().props.duration, Float);
                 e.setAffectS(8, var68);
             }
@@ -497,9 +497,6 @@ class Club extends tool.Cooldown.Weapon {
     }
 
     public static function __anon_36170(chainInf: __ClosureCtx_22773, skill: Float): Void {
-        var play2: AnimManager;
-        var preloadTime: Float;
-        var loop2: AnimManager;
         var var2: tool.weap.Club = (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; });
         var2.trueChargeF += (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, __param, _): __param; }).tmod * (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, __param, _): __param; }).getCastSpeed();
         if ((switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).getFullChargeRatio() < 1.0) {
@@ -516,13 +513,16 @@ class Club extends tool.Cooldown.Weapon {
             var sprGroupName2: String = (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).owner.spr.groupName;
             var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = (switch (chainInf) { case __ClosureCtx_22773.Ctx(__param, _, _): __param; }).props;
             if (sprGroupName2 != props2.altAnim) {
+                var play2: AnimManager;
                 play2 = (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).owner.spr.get_anim().play((switch (chainInf) { case __ClosureCtx_22773.Ctx(__param, _, _): __param; }).animId, null, null);
                 play2.play((switch (chainInf) { case __ClosureCtx_22773.Ctx(__param, _, _): __param; }).props.altAnim, 99999, true);
                 if (!play2.destroyed && play2.stack.length > 0) {
                     play2.stack[play2.stack.length - 1].speed = cast((switch (chainInf) { case __ClosureCtx_22773.Ctx(__param, _, _): __param; }).animSpd, Float);
                 }
+                var preloadTime: Float;
                 preloadTime = (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).owner.spr.group.frames.length / 30.0 * cast((switch (chainInf) { case __ClosureCtx_22773.Ctx(__param, _, _): __param; }).animSpd, Float);
                 if (preloadTime < (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).getTrueElapsedChargeS()) {
+                    var loop2: AnimManager;
                     loop2 = (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).owner.spr.get_anim().play((switch (chainInf) { case __ClosureCtx_22773.Ctx(__param, _, _): __param; }).props.altAnim, null, null).loop(null);
                     if (!loop2.destroyed && loop2.stack.length > 0) {
                         loop2.stack[loop2.stack.length - 1].speed = cast((switch (chainInf) { case __ClosureCtx_22773.Ctx(__param, _, _): __param; }).animSpd, Float);

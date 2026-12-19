@@ -577,11 +577,6 @@ class Screamer extends en.Mob {
 
     public override function behaviourAi(): Void {
         var var32: Bool;
-        var aTarget3: Entity;
-        var var44: Float;
-        var var57: Float;
-        var var61: Float;
-        var var21: Bool;
         if (!super.hasSkillCharging() && this.isAwake && this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
             var32 = aTarget2.life > 0 && !aTarget2.destroyed;
@@ -590,10 +585,15 @@ class Screamer extends en.Mob {
         }
         if (var32) {
             if (!this.elite) {
+                var var21: Bool;
                 if (this.tpCounter == 0 && !this.cd.fastCheck.exists(656408576)) {
+                    var aTarget3: Entity;
                     aTarget3 = this.aTarget;
+                    var var44: Float;
                     var44 = aTarget3.cx + aTarget3.xr - (this.cx + this.xr);
+                    var var57: Float;
                     var57 = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
+                    var var61: Float;
                     var61 = Math.sqrt(var44 * var44 + var57 * var57);
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
@@ -621,96 +621,59 @@ class Screamer extends en.Mob {
     }
 
     public function prepareTeleport(): Void {
-        var item2: h2d.col.IPoint;
-        var var22: LevelMap;
-        var x2: Int;
-        var y2: Int;
-        var var26: LevelMap;
-        var x3: Int;
-        var var83: Int;
-        var var98: Bool;
-        var var100: LevelMap;
-        var var107: Int;
-        var var110: Bool;
-        var var34: SpotFlags;
-        var var116: Int;
-        var var121: Bool;
-        var item3: h2d.col.IPoint;
-        var var147: LevelMap;
-        var var159: LevelMap;
-        var var173: Bool;
-        var item4: h2d.col.IPoint;
-        var var197: LevelMap;
-        var roomAt: Room;
-        var var206: Bool;
-        var var234: Bool;
-        var item5: h2d.col.IPoint;
-        var var258: LevelMap;
-        var var262: tool.DecisionHelper.DecisionElement;
-        var hElementsCount6: Int;
-        var item6: h2d.col.IPoint;
-        var x4: Float;
-        var y3: Float;
-        var vpCx: Float;
-        var vpCy: Float;
-        var var305: tool.DecisionHelper.DecisionElement;
-        var var327: tool.DecisionHelper.DecisionElement;
-        var score2: Float;
-        var item7: h2d.col.IPoint;
-        var var338: LevelMap;
-        var roomAt2: Room;
-        var item8: h2d.col.IPoint;
-        var var368: Float;
-        var var376: Float;
-        var var380: Float;
-        var var384: Float;
-        var var387: tool.DecisionHelper.DecisionElement;
-        var item9: h2d.col.IPoint;
-        var aTarget2: Entity;
-        var var420: Float;
-        var var428: Float;
-        var var432: Float;
-        var var436: Float;
-        var var439: tool.DecisionHelper.DecisionElement;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
         var path: tool.Path = new tool.Path();
         var pts: Array<h2d.col.IPoint> = Bresenham.getDisc(this.cx, this.cy, Std.int(inf.radius));
         var radiusCheck: Float = inf.radius;
         var h: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
         for (var57 in 0...(h.elementsCount)) {
+            var var110: Bool;
             if (!h.all[var57].out) {
+                var item2: h2d.col.IPoint;
                 item2 = h.all[var57].item;
+                var var22: LevelMap;
                 if (this._level == null) {
                     var22 = null;
                 } else {
                     var22 = this._level.map;
                 }
+                var x2: Int;
                 x2 = item2.x;
+                var y2: Int;
                 y2 = item2.y;
+                var var98: Bool;
                 if (!(x2 < 0 || x2 >= var22.wid || y2 < 0 || y2 >= var22.hei || var22.collisions[x2 + y2 * var22.wid] & 1 != 0)) {
+                    var var26: LevelMap;
                     if (this._level == null) {
                         var26 = null;
                     } else {
                         var26 = this._level.map;
                     }
+                    var x3: Int;
                     x3 = item2.x;
+                    var var83: Int;
                     var83 = item2.y + 1;
                     var98 = !(x3 < 0 || x3 >= var26.wid || var83 < 0 || var83 >= var26.hei || var26.collisions[x3 + var83 * var26.wid] & 1 != 0);
                 } else {
                     var98 = true;
                 }
                 if (!var98) {
+                    var var100: LevelMap;
                     if (this._level == null) {
                         var100 = null;
                     } else {
                         var100 = this._level.map;
                     }
+                    var var107: Int;
                     var107 = item2.x + item2.y * var100.wid;
                     if (var107 >= var100.fastSpots.length) {
                         var110 = false;
                     } else {
+                        var var34: SpotFlags;
                         var34 = var100.fastSpots[var107];
+                        var var121: Bool;
                         if (var34 != null) {
+                            var var116: Int;
                             if (31 < 17) {
                                 var116 = var34.high;
                             } else {
@@ -733,14 +696,18 @@ class Screamer extends en.Mob {
             }
         }
         for (var132 in 0...(h.elementsCount)) {
+            var var173: Bool;
             if (!h.all[var132].out) {
+                var item3: h2d.col.IPoint;
                 item3 = h.all[var132].item;
+                var var147: LevelMap;
                 if (this._level == null) {
                     var147 = null;
                 } else {
                     var147 = this._level.map;
                 }
                 if (var147.platformGrid[item3.x + item3.y * var147.wid] != null) {
+                    var var159: LevelMap;
                     if (this._level == null) {
                         var159 = null;
                     } else {
@@ -758,13 +725,17 @@ class Screamer extends en.Mob {
             }
         }
         for (var182 in 0...(h.elementsCount)) {
+            var var206: Bool;
             if (!h.all[var182].out) {
+                var item4: h2d.col.IPoint;
                 item4 = h.all[var182].item;
+                var var197: LevelMap;
                 if (this._level == null) {
                     var197 = null;
                 } else {
                     var197 = this._level.map;
                 }
+                var roomAt: Room;
                 roomAt = var197.getRoomAt(item4.x, item4.y);
                 var206 = roomAt != null && (roomAt.rType == "Trap_1" || roomAt.rType == "Trap_2" || roomAt.rType == "Trap_3");
             } else {
@@ -775,6 +746,7 @@ class Screamer extends en.Mob {
             }
         }
         for (var215 in 0...(h.elementsCount)) {
+            var var234: Bool;
             if (!h.all[var215].out) {
                 h.all[var215].item;
                 path.length = path.offset = 0;
@@ -788,25 +760,35 @@ class Screamer extends en.Mob {
         }
         for (var243 in 0...(h.elementsCount)) {
             if (!h.all[var243].out) {
+                var item5: h2d.col.IPoint;
                 item5 = h.all[var243].item;
+                var var258: LevelMap;
                 if (this._level == null) {
                     var258 = null;
                 } else {
                     var258 = this._level.map;
                 }
+                var var262: tool.DecisionHelper.DecisionElement;
                 var262 = h.all[var243];
                 var262.score += (var258.platformGrid[item5.x + item5.y * var258.wid] != this.aTarget.get_pf() ? 10.0 : 0.0);
             }
         }
         for (vp in this.visitedPoint) {
+            var hElementsCount6: Int;
             hElementsCount6 = h.elementsCount;
             for (var284 in 0...hElementsCount6) {
                 if (!h.all[var284].out) {
+                    var item6: h2d.col.IPoint;
                     item6 = h.all[var284].item;
+                    var x4: Float;
                     x4 = item6.x;
+                    var y3: Float;
                     y3 = item6.y;
+                    var vpCx: Float;
                     vpCx = vp.cx;
+                    var vpCy: Float;
                     vpCy = vp.cy;
+                    var var305: tool.DecisionHelper.DecisionElement;
                     var305 = h.all[var284];
                     var305.score += ((x4 - vpCx) * (x4 - vpCx) + (y3 - vpCy) * (y3 - vpCy) < radiusCheck * radiusCheck ? -15 : 0);
                 }
@@ -814,37 +796,55 @@ class Screamer extends en.Mob {
         }
         for (var318 in 0...(h.elementsCount)) {
             if (!h.all[var318].out) {
+                var var327: tool.DecisionHelper.DecisionElement;
                 var327 = h.all[var318];
+                var score2: Float;
                 score2 = var327.score;
+                var item7: h2d.col.IPoint;
                 item7 = h.all[var318].item;
+                var var338: LevelMap;
                 if (this._level == null) {
                     var338 = null;
                 } else {
                     var338 = this._level.map;
                 }
+                var roomAt2: Room;
                 roomAt2 = var338.getRoomAt(item7.x, item7.y);
                 var327.score = score2 + (roomAt2 != null && roomAt2.rType != "Combat" && roomAt2.rType != "Corridor" ? -100.0 : 0.0);
             }
         }
         for (var351 in 0...(h.elementsCount)) {
             if (!h.all[var351].out) {
+                var item8: h2d.col.IPoint;
                 item8 = h.all[var351].item;
+                var var368: Float;
                 var368 = this.cx + this.xr;
+                var var376: Float;
                 var376 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                var var380: Float;
                 var380 = item8.x + 0.5;
+                var var384: Float;
                 var384 = item8.y + 0.5;
+                var var387: tool.DecisionHelper.DecisionElement;
                 var387 = h.all[var351];
                 var387.score += Math.sqrt((var368 - var380) * (var368 - var380) + (var376 - var384) * (var376 - var384));
             }
         }
         for (var402 in 0...(h.elementsCount)) {
             if (!h.all[var402].out) {
+                var item9: h2d.col.IPoint;
                 item9 = h.all[var402].item;
+                var aTarget2: Entity;
                 aTarget2 = this.aTarget;
+                var var420: Float;
                 var420 = aTarget2.cx + aTarget2.xr;
+                var var428: Float;
                 var428 = aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei;
+                var var432: Float;
                 var432 = item9.x + 0.5;
+                var var436: Float;
                 var436 = item9.y + 0.5;
+                var var439: tool.DecisionHelper.DecisionElement;
                 var439 = h.all[var402];
                 var439.score += Math.sqrt((var420 - var432) * (var420 - var432) + (var428 - var436) * (var428 - var436));
             }
@@ -870,7 +870,6 @@ class Screamer extends en.Mob {
     }
 
     public override function onDamage(ad: tool.atk.AttackData): Void {
-        var cdInst: tool.Cooldown.CdInst;
         super.onDamage(ad);
         if (!this.isAwake && ad.finalDmg > 0) {
             var cd2: tool.Cooldown = this.cd;
@@ -888,6 +887,7 @@ class Screamer extends en.Mob {
                     if (get2 != null) {
                         get2.frames = var37;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(656408576, var37);
                         cd2.fastCheck.set(656408576, cdInst);
                         cd2.cdList.push(cdInst);
@@ -945,71 +945,6 @@ class Screamer extends en.Mob {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var out10: haxe.io.BytesBuffer;
-        var out13: haxe.io.BytesBuffer;
-        var b11: hl.Bytes;
-        var pos11: Int;
-        var out14: haxe.io.BytesBuffer;
-        var b12: hl.Bytes;
-        var pos12: Int;
-        var out15: haxe.io.BytesBuffer;
-        var out22: haxe.io.BytesBuffer;
-        var b17: hl.Bytes;
-        var pos17: Int;
-        var out23: haxe.io.BytesBuffer;
-        var b18: hl.Bytes;
-        var pos18: Int;
-        var out24: haxe.io.BytesBuffer;
-        var out25: haxe.io.BytesBuffer;
-        var b19: hl.Bytes;
-        var pos19: Int;
-        var var287: Int;
-        var out26: haxe.io.BytesBuffer;
-        var b20: hl.Bytes;
-        var pos20: Int;
-        var out27: haxe.io.BytesBuffer;
-        var b21: hl.Bytes;
-        var pos21: Int;
-        var out28: haxe.io.BytesBuffer;
-        var cx2: Int;
-        var out29: haxe.io.BytesBuffer;
-        var b22: hl.Bytes;
-        var pos22: Int;
-        var out30: haxe.io.BytesBuffer;
-        var b23: hl.Bytes;
-        var pos23: Int;
-        var out31: haxe.io.BytesBuffer;
-        var cy2: Int;
-        var out32: haxe.io.BytesBuffer;
-        var b24: hl.Bytes;
-        var pos24: Int;
-        var out33: haxe.io.BytesBuffer;
-        var b25: hl.Bytes;
-        var pos25: Int;
-        var out34: haxe.io.BytesBuffer;
-        var radius2: Float;
-        var out35: haxe.io.BytesBuffer;
-        var bytesAlignBuffer2: hl.Bytes;
-        var out37: haxe.io.BytesBuffer;
-        var b27: hl.Bytes;
-        var pos27: Int;
-        var out38: haxe.io.BytesBuffer;
-        var b28: hl.Bytes;
-        var pos28: Int;
-        var out39: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var birds2: Array<en.mob.Fly> = cast this.birds;
         if (birds2 == null) {
@@ -1024,23 +959,30 @@ class Screamer extends en.Mob {
         } else {
             var var31: Int = birds2.length + 1;
             if (var31 >= 0 && var31 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var31;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -1072,23 +1014,30 @@ class Screamer extends en.Mob {
             b6[pos6] = 1;
             var tcx2: Int = cast(this.tcx, Int);
             if (tcx2 >= 0 && tcx2 < 128) {
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                     (@:privateAccess out8.__expand(0));
                 }
+                var b7: hl.Bytes;
                 b7 = (@:privateAccess out8.b);
+                var pos7: Int;
                 pos7 = (@:privateAccess out8.pos);
                 @:privateAccess out8.pos = pos7 + 1;
                 b7[pos7] = tcx2;
             } else {
+                var out9: haxe.io.BytesBuffer;
                 out9 = __ctx.out;
                 if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
                     (@:privateAccess out9.__expand(0));
                 }
+                var b8: hl.Bytes;
                 b8 = (@:privateAccess out9.b);
+                var pos8: Int;
                 pos8 = (@:privateAccess out9.pos);
                 @:privateAccess out9.pos = pos8 + 1;
                 b8[pos8] = 128;
+                var out10: haxe.io.BytesBuffer;
                 out10 = __ctx.out;
                 if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
                     (@:privateAccess out10.__expand(0));
@@ -1117,23 +1066,30 @@ class Screamer extends en.Mob {
             b10[pos10] = 1;
             var tcy2: Int = cast(this.tcy, Int);
             if (tcy2 >= 0 && tcy2 < 128) {
+                var out13: haxe.io.BytesBuffer;
                 out13 = __ctx.out;
                 if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
                     (@:privateAccess out13.__expand(0));
                 }
+                var b11: hl.Bytes;
                 b11 = (@:privateAccess out13.b);
+                var pos11: Int;
                 pos11 = (@:privateAccess out13.pos);
                 @:privateAccess out13.pos = pos11 + 1;
                 b11[pos11] = tcy2;
             } else {
+                var out14: haxe.io.BytesBuffer;
                 out14 = __ctx.out;
                 if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
                     (@:privateAccess out14.__expand(0));
                 }
+                var b12: hl.Bytes;
                 b12 = (@:privateAccess out14.b);
+                var pos12: Int;
                 pos12 = (@:privateAccess out14.pos);
                 @:privateAccess out14.pos = pos12 + 1;
                 b12[pos12] = 128;
+                var out15: haxe.io.BytesBuffer;
                 out15 = __ctx.out;
                 if ((@:privateAccess out15.size) < (@:privateAccess out15.pos) + 4) {
                     (@:privateAccess out15.__expand(0));
@@ -1203,23 +1159,30 @@ class Screamer extends en.Mob {
         } else {
             var var240: Int = visitedPoint2.length + 1;
             if (var240 >= 0 && var240 < 128) {
+                var out22: haxe.io.BytesBuffer;
                 out22 = __ctx.out;
                 if ((@:privateAccess out22.pos) == (@:privateAccess out22.size)) {
                     (@:privateAccess out22.__expand(0));
                 }
+                var b17: hl.Bytes;
                 b17 = (@:privateAccess out22.b);
+                var pos17: Int;
                 pos17 = (@:privateAccess out22.pos);
                 @:privateAccess out22.pos = pos17 + 1;
                 b17[pos17] = var240;
             } else {
+                var out23: haxe.io.BytesBuffer;
                 out23 = __ctx.out;
                 if ((@:privateAccess out23.pos) == (@:privateAccess out23.size)) {
                     (@:privateAccess out23.__expand(0));
                 }
+                var b18: hl.Bytes;
                 b18 = (@:privateAccess out23.b);
+                var pos18: Int;
                 pos18 = (@:privateAccess out23.pos);
                 @:privateAccess out23.pos = pos18 + 1;
                 b18[pos18] = 128;
+                var out24: haxe.io.BytesBuffer;
                 out24 = __ctx.out;
                 if ((@:privateAccess out24.size) < (@:privateAccess out24.pos) + 4) {
                     (@:privateAccess out24.__expand(0));
@@ -1229,34 +1192,45 @@ class Screamer extends en.Mob {
             }
             for (var20 in visitedPoint2) {
                 if (var20 == null) {
+                    var out25: haxe.io.BytesBuffer;
                     out25 = __ctx.out;
                     if ((@:privateAccess out25.pos) == (@:privateAccess out25.size)) {
                         (@:privateAccess out25.__expand(0));
                     }
+                    var b19: hl.Bytes;
                     b19 = (@:privateAccess out25.b);
+                    var pos19: Int;
                     pos19 = (@:privateAccess out25.pos);
                     @:privateAccess out25.pos = pos19 + 1;
                     b19[pos19] = 0;
                 } else {
+                    var var287: Int;
                     var287 = 0 + 1;
                     if (0 + 1 >= 0 && 0 + 1 < 128) {
+                        var out26: haxe.io.BytesBuffer;
                         out26 = __ctx.out;
                         if ((@:privateAccess out26.pos) == (@:privateAccess out26.size)) {
                             (@:privateAccess out26.__expand(0));
                         }
+                        var b20: hl.Bytes;
                         b20 = (@:privateAccess out26.b);
+                        var pos20: Int;
                         pos20 = (@:privateAccess out26.pos);
                         @:privateAccess out26.pos = pos20 + 1;
                         b20[pos20] = var287;
                     } else {
+                        var out27: haxe.io.BytesBuffer;
                         out27 = __ctx.out;
                         if ((@:privateAccess out27.pos) == (@:privateAccess out27.size)) {
                             (@:privateAccess out27.__expand(0));
                         }
+                        var b21: hl.Bytes;
                         b21 = (@:privateAccess out27.b);
+                        var pos21: Int;
                         pos21 = (@:privateAccess out27.pos);
                         @:privateAccess out27.pos = pos21 + 1;
                         b21[pos21] = 128;
+                        var out28: haxe.io.BytesBuffer;
                         out28 = __ctx.out;
                         if ((@:privateAccess out28.size) < (@:privateAccess out28.pos) + 4) {
                             (@:privateAccess out28.__expand(0));
@@ -1264,25 +1238,33 @@ class Screamer extends en.Mob {
                         (@:privateAccess out28.b).setI32((@:privateAccess out28.pos), var287);
                         @:privateAccess out28.pos += 4;
                     }
+                    var cx2: Int;
                     cx2 = var20.cx;
                     if (cx2 >= 0 && cx2 < 128) {
+                        var out29: haxe.io.BytesBuffer;
                         out29 = __ctx.out;
                         if ((@:privateAccess out29.pos) == (@:privateAccess out29.size)) {
                             (@:privateAccess out29.__expand(0));
                         }
+                        var b22: hl.Bytes;
                         b22 = (@:privateAccess out29.b);
+                        var pos22: Int;
                         pos22 = (@:privateAccess out29.pos);
                         @:privateAccess out29.pos = pos22 + 1;
                         b22[pos22] = cx2;
                     } else {
+                        var out30: haxe.io.BytesBuffer;
                         out30 = __ctx.out;
                         if ((@:privateAccess out30.pos) == (@:privateAccess out30.size)) {
                             (@:privateAccess out30.__expand(0));
                         }
+                        var b23: hl.Bytes;
                         b23 = (@:privateAccess out30.b);
+                        var pos23: Int;
                         pos23 = (@:privateAccess out30.pos);
                         @:privateAccess out30.pos = pos23 + 1;
                         b23[pos23] = 128;
+                        var out31: haxe.io.BytesBuffer;
                         out31 = __ctx.out;
                         if ((@:privateAccess out31.size) < (@:privateAccess out31.pos) + 4) {
                             (@:privateAccess out31.__expand(0));
@@ -1290,25 +1272,33 @@ class Screamer extends en.Mob {
                         (@:privateAccess out31.b).setI32((@:privateAccess out31.pos), cx2);
                         @:privateAccess out31.pos += 4;
                     }
+                    var cy2: Int;
                     cy2 = var20.cy;
                     if (cy2 >= 0 && cy2 < 128) {
+                        var out32: haxe.io.BytesBuffer;
                         out32 = __ctx.out;
                         if ((@:privateAccess out32.pos) == (@:privateAccess out32.size)) {
                             (@:privateAccess out32.__expand(0));
                         }
+                        var b24: hl.Bytes;
                         b24 = (@:privateAccess out32.b);
+                        var pos24: Int;
                         pos24 = (@:privateAccess out32.pos);
                         @:privateAccess out32.pos = pos24 + 1;
                         b24[pos24] = cy2;
                     } else {
+                        var out33: haxe.io.BytesBuffer;
                         out33 = __ctx.out;
                         if ((@:privateAccess out33.pos) == (@:privateAccess out33.size)) {
                             (@:privateAccess out33.__expand(0));
                         }
+                        var b25: hl.Bytes;
                         b25 = (@:privateAccess out33.b);
+                        var pos25: Int;
                         pos25 = (@:privateAccess out33.pos);
                         @:privateAccess out33.pos = pos25 + 1;
                         b25[pos25] = 128;
+                        var out34: haxe.io.BytesBuffer;
                         out34 = __ctx.out;
                         if ((@:privateAccess out34.size) < (@:privateAccess out34.pos) + 4) {
                             (@:privateAccess out34.__expand(0));
@@ -1316,7 +1306,9 @@ class Screamer extends en.Mob {
                         (@:privateAccess out34.b).setI32((@:privateAccess out34.pos), cy2);
                         @:privateAccess out34.pos += 4;
                     }
+                    var radius2: Float;
                     radius2 = var20.radius;
+                    var out35: haxe.io.BytesBuffer;
                     out35 = __ctx.out;
                     if ((@:privateAccess out35.size) < (@:privateAccess out35.pos) + 4) {
                         (@:privateAccess out35.__expand(0));
@@ -1324,6 +1316,7 @@ class Screamer extends en.Mob {
                     if ((@:privateAccess out35.pos) & 3 == 0) {
                         (@:privateAccess out35.b).setF32((@:privateAccess out35.pos), radius2);
                     } else {
+                        var bytesAlignBuffer2: hl.Bytes;
                         bytesAlignBuffer2 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                         bytesAlignBuffer2.setF32(0, radius2);
                         ((@:privateAccess out35.b)).blit((@:privateAccess out35.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -1346,23 +1339,30 @@ class Screamer extends en.Mob {
         } else {
             var var418: Int = swords2.length + 1;
             if (var418 >= 0 && var418 < 128) {
+                var out37: haxe.io.BytesBuffer;
                 out37 = __ctx.out;
                 if ((@:privateAccess out37.pos) == (@:privateAccess out37.size)) {
                     (@:privateAccess out37.__expand(0));
                 }
+                var b27: hl.Bytes;
                 b27 = (@:privateAccess out37.b);
+                var pos27: Int;
                 pos27 = (@:privateAccess out37.pos);
                 @:privateAccess out37.pos = pos27 + 1;
                 b27[pos27] = var418;
             } else {
+                var out38: haxe.io.BytesBuffer;
                 out38 = __ctx.out;
                 if ((@:privateAccess out38.pos) == (@:privateAccess out38.size)) {
                     (@:privateAccess out38.__expand(0));
                 }
+                var b28: hl.Bytes;
                 b28 = (@:privateAccess out38.b);
+                var pos28: Int;
                 pos28 = (@:privateAccess out38.pos);
                 @:privateAccess out38.pos = pos28 + 1;
                 b28[pos28] = 128;
+                var out39: haxe.io.BytesBuffer;
                 out39 = __ctx.out;
                 if ((@:privateAccess out39.size) < (@:privateAccess out39.pos) + 4) {
                     (@:privateAccess out39.__expand(0));
@@ -1407,28 +1407,20 @@ class Screamer extends en.Mob {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: Array<en.mob.Fly>;
-        var e0: en.mob.Fly;
-        var var126: Array<{ var cx: Int; var cy: Int; var radius: Float; }>;
-        var var137: Int;
-        var e01: { var cx: Int; var cy: Int; var radius: Float; };
-        var var150: Int;
-        var var160: Int;
-        var float2: Float;
-        var var189: Array<en.mob.ScreamerSword>;
-        var e02: en.mob.ScreamerSword;
         super.unserialize(__ctx);
         var var37: Int = __ctx.input.get(__ctx.inPos++);
         if (var37 == 128) {
             var37 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var8: Array<en.mob.Fly>;
         if (var37 == 0) {
             var8 = null;
         } else {
             var8 = ([] : Array<en.mob.Fly>);
             var var48: Int = var37 - 1;
             for (var11 in 0...var48) {
+                var e0: en.mob.Fly;
                 e0 = (cast __ctx.getRef(en.mob.Fly, en.mob.Fly.__clid) : en.mob.Fly);
                 var8[var11] = e0;
             }
@@ -1471,30 +1463,36 @@ class Screamer extends en.Mob {
             var116 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var126: Array<{ var cx: Int; var cy: Int; var radius: Float; }>;
         if (var116 == 0) {
             var126 = null;
         } else {
             var126 = ([] : Array<{ var cx: Int; var cy: Int; var radius: Float; }>);
             var var132: Int = var116 - 1;
             for (var133 in 0...var132) {
+                var var137: Int;
                 var137 = __ctx.input.get(__ctx.inPos++);
                 if (var137 == 128) {
                     var137 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var e01: { var cx: Int; var cy: Int; var radius: Float; };
                 if (var137 == 0) {
                     e01 = null;
                 } else {
+                    var var150: Int;
                     var150 = __ctx.input.get(__ctx.inPos++);
                     if (var150 == 128) {
                         var150 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
+                    var var160: Int;
                     var160 = __ctx.input.get(__ctx.inPos++);
                     if (var160 == 128) {
                         var160 = __ctx.input.getInt32(__ctx.inPos);
                         __ctx.inPos += 4;
                     }
+                    var float2: Float;
                     float2 = __ctx.input.getFloat(__ctx.inPos);
                     __ctx.inPos += 4;
                     e01 = { cx: var150, cy: var160, radius: float2 };
@@ -1509,12 +1507,14 @@ class Screamer extends en.Mob {
             var179 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var189: Array<en.mob.ScreamerSword>;
         if (var179 == 0) {
             var189 = null;
         } else {
             var189 = ([] : Array<en.mob.ScreamerSword>);
             var var195: Int = var179 - 1;
             for (var196 in 0...var195) {
+                var e02: en.mob.ScreamerSword;
                 e02 = (cast __ctx.getRef(en.mob.ScreamerSword, en.mob.ScreamerSword.__clid) : en.mob.ScreamerSword);
                 var189[var196] = e02;
             }
@@ -1523,20 +1523,20 @@ class Screamer extends en.Mob {
     }
 
     public static function __anon_28635(left: __ClosureCtx_13957, right: Float): Void {
-        var var58: en.mob.Screamer;
-        var var24: pr.Level;
-        var fx2: Fx;
-        var var59: Float;
-        var var60: en.mob.Screamer;
-        var cy2: Int;
         if (!(switch (left) { case __ClosureCtx_13957.Ctx(_, _, __param): __param; }).cd._hasSetF(473956352, 0.06 * (switch (left) { case __ClosureCtx_13957.Ctx(_, _, __param): __param; }).cd.baseFps, false)) {
             var var57: Int = (switch (left) { case __ClosureCtx_13957.Ctx(_, __param, _): __param; })[0] + 1;
             for (i in (switch (left) { case __ClosureCtx_13957.Ctx(__param, _, _): __param; })[0]...var57) {
+                var var58: en.mob.Screamer;
                 var58 = (switch (left) { case __ClosureCtx_13957.Ctx(_, _, __param): __param; });
+                var var24: pr.Level;
                 var24 = var58._level;
+                var fx2: Fx;
                 fx2 = var58._level.fx;
+                var var59: Float;
                 var59 = i * 24;
+                var var60: en.mob.Screamer;
                 var60 = (switch (left) { case __ClosureCtx_13957.Ctx(_, _, __param): __param; });
+                var cy2: Int;
                 cy2 = var60.cy;
                 fx2.screamerSwordAnnounce(var59, (var60.cy + 1) * 24, right);
             }

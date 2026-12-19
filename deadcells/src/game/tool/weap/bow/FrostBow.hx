@@ -30,10 +30,6 @@ class FrostBow extends tool.weap.BaseBow {
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
-        var pivot2: SpritePivot;
-        var var31: LibGroup;
-        var var94: LibGroup;
-        var var36: FrameData;
         super.shoot(bulletsOut);
         var c: Int = 8747717;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -61,6 +57,7 @@ class FrostBow extends tool.weap.BaseBow {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = bSpr.pivot;
                 pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                 pivot2.centerFactorY = bSpr.lib.defaultCenterY;
@@ -74,6 +71,7 @@ class FrostBow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
+            var var31: LibGroup;
             if (groupName2 == null) {
                 var31 = lib3.currentGroup;
             } else {
@@ -82,11 +80,13 @@ class FrostBow extends tool.weap.BaseBow {
             bSpr.group = var31;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
+            var var94: LibGroup;
             if (groupName3 == null) {
                 var94 = lib2.currentGroup;
             } else {
                 var94 = lib2.groups.get(groupName3);
             }
+            var var36: FrameData;
             if (var94 == null) {
                 var36 = null;
             } else {
@@ -139,250 +139,115 @@ class FrostBow extends tool.weap.BaseBow {
     }
 
     public static function __anon_36324(b: __ClosureCtx_23366, this_: Entity, e: tool.atk.AttackData): Void {
-        var ee: tool.Team.TeamIterator;
-        var var144: tool.Team;
-        var ee1: Entity;
-        var var149: Float;
-        var var151: Float;
-        var var153: en.Bullet;
-        var cx2: Int;
-        var cx3: Float;
-        var var156: en.Bullet;
-        var xr2: Float;
-        var var157: Float;
-        var ee1Cx: Int;
-        var ee1Cx2: Float;
-        var ee1Xr: Float;
-        var var161: Float;
-        var var162: en.Bullet;
-        var cy2: Int;
-        var cy3: Float;
-        var var165: en.Bullet;
-        var yr2: Float;
-        var var167: Float;
-        var var168: en.Bullet;
-        var hei2: Float;
-        var var170: Float;
-        var ee1Cy: Int;
-        var ee1Cy2: Float;
-        var ee1Yr: Float;
-        var var174: Float;
-        var ee1Hei: Float;
-        var var177: Float;
-        var curSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-        var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
-        var var32: Bool;
-        var var27: Entity;
-        var var38: Bool;
-        var var37: LevelMap;
-        var ee1Cx3: Int;
-        var ee1Cy3: Int;
-        var wid2: Int;
-        var var208: en.Bullet;
-        var ee1Cx4: Int;
-        var var211: Int;
-        var ee1Cy4: Int;
-        var sightCheckCase2: Bool;
-        var var213: en.Bullet;
-        var ee1Cx5: Int;
-        var var216: Int;
-        var ee1Cy5: Int;
-        var var221: Bool;
-        var var222: Bool;
-        var var223: en.Bullet;
-        var cx4: Int;
-        var cx5: Float;
-        var var226: en.Bullet;
-        var xr3: Float;
-        var var233: Int;
-        var var234: en.Bullet;
-        var cy4: Int;
-        var cy5: Float;
-        var var237: en.Bullet;
-        var yr3: Float;
-        var var241: Float;
-        var var242: en.Bullet;
-        var hei3: Float;
-        var var249: Int;
-        var ee1Cx6: Int;
-        var ee1Cx7: Float;
-        var ee1Xr2: Float;
-        var var258: Int;
-        var ee1Cy6: Int;
-        var ee1Cy7: Float;
-        var ee1Yr2: Float;
-        var var264: Float;
-        var ee1Hei2: Float;
-        var var271: Int;
-        var var272: Int;
-        var var47: Int;
-        var var48: Int;
-        var var49: Int;
-        var var274: LevelMap;
-        var wid3: Int;
-        var var293: Bool;
-        var wid5: Int;
-        var var40: LevelMap;
-        var var55: Bool;
-        var var360: LevelMap;
-        var var362: Int;
-        var wid6: Int;
-        var var365: Int;
-        var var58: Bool;
-        var var59: SpotFlags;
-        var var370: Int;
-        var var376: LevelMap;
-        var wid7: Int;
-        var var398: Bool;
-        var wid8: Int;
-        var var53: LevelMap;
-        var var62: Bool;
-        var var467: LevelMap;
-        var var469: Int;
-        var wid9: Int;
-        var var472: Int;
-        var var63: Bool;
-        var var477: SpotFlags;
-        var var481: Int;
-        var var486: Bool;
-        var var489: Int;
-        var var490: Int;
-        var var492: Int;
-        var var494: Int;
-        var var495: Bool;
-        var var496: Int;
-        var var497: Int;
-        var var498: Int;
-        var var499: Int;
-        var var501: Int;
-        var var505: Int;
-        var var67: Int;
-        var var68: Int;
-        var var506: Bool;
-        var var70: Int;
-        var var509: LevelMap;
-        var wid4: Int;
-        var var528: Bool;
-        var wid10: Int;
-        var var542: LevelMap;
-        var var76: Bool;
-        var var596: LevelMap;
-        var var598: Int;
-        var wid11: Int;
-        var var601: Int;
-        var var78: Bool;
-        var var606: SpotFlags;
-        var var610: Int;
-        var var616: Int;
-        var var622: Int;
-        var var625: LevelMap;
-        var wid12: Int;
-        var var647: Bool;
-        var wid13: Int;
-        var var661: LevelMap;
-        var var716: Bool;
-        var var718: LevelMap;
-        var var720: Int;
-        var wid14: Int;
-        var var723: Int;
-        var var726: Bool;
-        var var729: SpotFlags;
-        var var733: Int;
-        var var739: Int;
-        var var743: Int;
-        var var744: Int;
-        var var745: Int;
-        var var746: Int;
-        var var79: ((Int, Int) -> Bool);
-        var var752: Int;
-        var var753: Int;
-        var var755: Int;
-        var var757: Int;
-        var var758: Bool;
-        var var759: Int;
-        var var760: Int;
-        var var761: Int;
-        var var762: Int;
-        var var766: Int;
-        var var770: Int;
-        var var771: Int;
-        var var772: Int;
-        var var773: Bool;
-        var var776: Int;
-        var var780: Int;
-        var var786: Int;
-        var var790: Int;
-        var curSkillInf2: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-        var props3: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
         (switch (b) { case __ClosureCtx_23366.Ctx(_, __param): __param; }).owner._level.fx.bulletHit(((switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).cx + (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).cy + (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).hei * 0.5, Math.atan2((switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).dy + (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).bdy, (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).dx + (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).bdx), (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).getTailColor(), null);
         (switch (b) { case __ClosureCtx_23366.Ctx(_, __param): __param; }).owner._level.fx.smallIceExplosion(((switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).cx + (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).cy + (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).hei * 0.5, (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).getTailColor());
         if (e.isSuccess()) {
             var f: Float = this_.getDiminishingFactor(27, 5, 30, null);
             this_.setAffectS(23, cast((switch (b) { case __ClosureCtx_23366.Ctx(_, __param): __param; }).get_curSkillInf().props.duration, Float) * f);
             var owner2: en.Hero = (switch (b) { case __ClosureCtx_23366.Ctx(_, __param): __param; }).owner;
+            var ee: tool.Team.TeamIterator;
             if (owner2._team == null) {
                 ee = null;
             } else {
+                var var144: tool.Team;
                 var144 = owner2._team;
                 ee = var144.opponentsIterator.reset(var144);
             }
             while (ee.hasNext()) {
+                var ee1: Entity;
                 ee1 = ee.next();
+                var var32: Bool;
                 if (ee1 != this_) {
+                    var var149: Float;
                     if (ee1 == null) {
                         var149 = 99999.0;
                     } else {
+                        var var151: Float;
                         if (ee1 == null) {
                             var151 = 99999.0;
                         } else {
+                            var var153: en.Bullet;
                             var153 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; });
+                            var cx2: Int;
                             cx2 = var153.cx;
+                            var cx3: Float;
                             cx3 = var153.cx;
+                            var var156: en.Bullet;
                             var156 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; });
+                            var xr2: Float;
                             xr2 = var156.xr;
+                            var var157: Float;
                             var157 = cx3 + var156.xr;
+                            var ee1Cx: Int;
                             ee1Cx = ee1.cx;
+                            var ee1Cx2: Float;
                             ee1Cx2 = ee1.cx;
+                            var ee1Xr: Float;
                             ee1Xr = ee1.xr;
+                            var var161: Float;
                             var161 = var157 - (ee1Cx2 + ee1.xr);
+                            var var162: en.Bullet;
                             var162 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; });
+                            var cy2: Int;
                             cy2 = var162.cy;
+                            var cy3: Float;
                             cy3 = var162.cy;
+                            var var165: en.Bullet;
                             var165 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; });
+                            var yr2: Float;
                             yr2 = var165.yr;
+                            var var167: Float;
                             var167 = cy3 + var165.yr;
+                            var var168: en.Bullet;
                             var168 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; });
+                            var hei2: Float;
                             hei2 = var168.hei;
+                            var var170: Float;
                             var170 = var167 - 0.020833333333333332 * var168.hei;
+                            var ee1Cy: Int;
                             ee1Cy = ee1.cy;
+                            var ee1Cy2: Float;
                             ee1Cy2 = ee1.cy;
+                            var ee1Yr: Float;
                             ee1Yr = ee1.yr;
+                            var var174: Float;
                             var174 = ee1Cy2 + ee1.yr;
+                            var ee1Hei: Float;
                             ee1Hei = ee1.hei;
+                            var var177: Float;
                             var177 = var170 - (var174 - 0.020833333333333332 * ee1.hei);
                             var151 = var161 * var161 + var177 * var177;
                         }
                         var149 = Math.sqrt(var151);
                     }
+                    var curSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
                     curSkillInf = (switch (b) { case __ClosureCtx_23366.Ctx(_, __param): __param; }).get_curSkillInf();
+                    var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
                     props2 = curSkillInf.props;
                     var32 = var149 <= cast(curSkillInf.props.range, Float);
                 } else {
                     var32 = false;
                 }
+                var var222: Bool;
                 if (var32) {
+                    var var27: Entity;
                     var27 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; });
+                    var var38: Bool;
                     if (!Std.is(ee1, en.inter.Door) && !Std.is(ee1, en.active.EtheralDoorSocle)) {
                         var38 = false;
                     } else {
+                        var var37: LevelMap;
                         if ((switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; })._level == null) {
                             var37 = null;
                         } else {
                             var37 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; })._level.map;
                         }
+                        var ee1Cx3: Int;
                         ee1Cx3 = ee1.cx;
+                        var ee1Cy3: Int;
                         ee1Cy3 = ee1.cy;
                         if (ee1Cx3 >= 0 && ee1Cx3 < var37.wid && ee1Cy3 >= 0 && ee1Cy3 < var37.hei) {
+                            var wid2: Int;
                             wid2 = var37.wid;
                             var38 = var37.collisions[ee1Cx3 + ee1Cy3 * var37.wid] & 1 != 0;
                         } else {
@@ -390,15 +255,25 @@ class FrostBow extends tool.weap.BaseBow {
                         }
                     }
                     if (var38) {
+                        var var208: en.Bullet;
                         var208 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; });
+                        var ee1Cx4: Int;
                         ee1Cx4 = ee1.cx;
+                        var var211: Int;
                         var211 = ee1.cx - 1;
+                        var ee1Cy4: Int;
                         ee1Cy4 = ee1.cy;
+                        var sightCheckCase2: Bool;
                         sightCheckCase2 = var208.sightCheckCase(var211, ee1.cy, false, null);
+                        var var221: Bool;
                         if (!sightCheckCase2) {
+                            var var213: en.Bullet;
                             var213 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; });
+                            var ee1Cx5: Int;
                             ee1Cx5 = ee1.cx;
+                            var var216: Int;
                             var216 = ee1.cx + 1;
+                            var ee1Cy5: Int;
                             ee1Cy5 = ee1.cy;
                             var221 = var213.sightCheckCase(var216, ee1.cy, false, null);
                         } else {
@@ -406,49 +281,84 @@ class FrostBow extends tool.weap.BaseBow {
                         }
                         var222 = var221;
                     } else {
+                        var var223: en.Bullet;
                         var223 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; });
+                        var cx4: Int;
                         cx4 = var223.cx;
+                        var cx5: Float;
                         cx5 = var223.cx;
+                        var var226: en.Bullet;
                         var226 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; });
+                        var xr3: Float;
                         xr3 = var226.xr;
+                        var var233: Int;
                         var233 = Std.int((cx5 + var226.xr) * 24.0 / 24.0);
+                        var var234: en.Bullet;
                         var234 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; });
+                        var cy4: Int;
                         cy4 = var234.cy;
+                        var cy5: Float;
                         cy5 = var234.cy;
+                        var var237: en.Bullet;
                         var237 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; });
+                        var yr3: Float;
                         yr3 = var237.yr;
+                        var var241: Float;
                         var241 = (cy5 + var237.yr) * 24.0;
+                        var var242: en.Bullet;
                         var242 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; });
+                        var hei3: Float;
                         hei3 = var242.hei;
+                        var var249: Int;
                         var249 = Std.int((var241 - var242.hei * 0.5) / 24.0);
+                        var ee1Cx6: Int;
                         ee1Cx6 = ee1.cx;
+                        var ee1Cx7: Float;
                         ee1Cx7 = ee1.cx;
+                        var ee1Xr2: Float;
                         ee1Xr2 = ee1.xr;
+                        var var258: Int;
                         var258 = Std.int((ee1Cx7 + ee1.xr) * 24.0 / 24.0);
+                        var ee1Cy6: Int;
                         ee1Cy6 = ee1.cy;
+                        var ee1Cy7: Float;
                         ee1Cy7 = ee1.cy;
+                        var ee1Yr2: Float;
                         ee1Yr2 = ee1.yr;
+                        var var264: Float;
                         var264 = (ee1Cy7 + ee1.yr) * 24.0;
+                        var ee1Hei2: Float;
                         ee1Hei2 = ee1.hei;
+                        var var271: Int;
                         var271 = Std.int((var264 - ee1.hei * 0.5) / 24.0);
                         if (null != null) {
+                            var var272: Int;
                             var272 = var233;
+                            var var47: Int;
                             var47 = var249;
+                            var var48: Int;
                             var48 = var258;
+                            var var49: Int;
                             var49 = var271;
+                            var var274: LevelMap;
                             if (var27._level == null) {
                                 var274 = null;
                             } else {
                                 var274 = var27._level.map;
                             }
+                            var var40: LevelMap;
+                            var var55: Bool;
                             if (var233 >= 0 && var233 < var274.wid && var249 >= 0 && var249 < var274.hei) {
+                                var var293: Bool;
                                 if (var233 >= 0 && var233 < var274.wid && var249 >= 0 && var249 < var274.hei) {
+                                    var wid3: Int;
                                     wid3 = var274.wid;
                                     var293 = var274.collisions[var233 + var249 * var274.wid] & 1 != 0;
                                 } else {
                                     var293 = true;
                                 }
                                 if (var293) {
+                                    var wid5: Int;
                                     wid5 = var274.wid;
                                     if (var274.collisions[var233 + var249 * var274.wid] & 4 == 0) {
                                         if (false) {
@@ -503,20 +413,27 @@ class FrostBow extends tool.weap.BaseBow {
                                     var55 = false;
                                 }
                             }
+                            var var58: Bool;
                             if (!var55) {
+                                var var360: LevelMap;
                                 if (var27._level == null) {
                                     var360 = null;
                                 } else {
                                     var360 = var27._level.map;
                                 }
+                                var var362: Int;
                                 var362 = cast(null, Int);
+                                var wid6: Int;
                                 wid6 = var360.wid;
+                                var var365: Int;
                                 var365 = var233 + var249 * var360.wid;
                                 if (var365 >= var360.fastSpots.length) {
                                     var58 = false;
                                 } else {
+                                    var var59: SpotFlags;
                                     var59 = var360.fastSpots[var365];
                                     if (var59 != null) {
+                                        var var370: Int;
                                         if (var362 > 31) {
                                             var370 = var59.high;
                                         } else {
@@ -530,20 +447,27 @@ class FrostBow extends tool.weap.BaseBow {
                             } else {
                                 var58 = true;
                             }
+                            var var486: Bool;
                             if (var58) {
+                                var var376: LevelMap;
                                 if (var27._level == null) {
                                     var376 = null;
                                 } else {
                                     var376 = var27._level.map;
                                 }
+                                var var53: LevelMap;
+                                var var62: Bool;
                                 if (var258 >= 0 && var258 < var376.wid && var271 >= 0 && var271 < var376.hei) {
+                                    var var398: Bool;
                                     if (var258 >= 0 && var258 < var376.wid && var271 >= 0 && var271 < var376.hei) {
+                                        var wid7: Int;
                                         wid7 = var376.wid;
                                         var398 = var376.collisions[var258 + var271 * var376.wid] & 1 != 0;
                                     } else {
                                         var398 = true;
                                     }
                                     if (var398) {
+                                        var wid8: Int;
                                         wid8 = var376.wid;
                                         if (var376.collisions[var258 + var271 * var376.wid] & 4 == 0) {
                                             if (false) {
@@ -598,20 +522,27 @@ class FrostBow extends tool.weap.BaseBow {
                                         var62 = false;
                                     }
                                 }
+                                var var63: Bool;
                                 if (!var62) {
+                                    var var467: LevelMap;
                                     if (var27._level == null) {
                                         var467 = null;
                                     } else {
                                         var467 = var27._level.map;
                                     }
+                                    var var469: Int;
                                     var469 = cast(null, Int);
+                                    var wid9: Int;
                                     wid9 = var467.wid;
+                                    var var472: Int;
                                     var472 = var258 + var271 * var467.wid;
                                     if (var472 >= var467.fastSpots.length) {
                                         var63 = false;
                                     } else {
+                                        var var477: SpotFlags;
                                         var477 = var467.fastSpots[var472];
                                         if (var477 != null) {
+                                            var var481: Int;
                                             if (var469 > 31) {
                                                 var481 = var477.high;
                                             } else {
@@ -632,10 +563,15 @@ class FrostBow extends tool.weap.BaseBow {
                             if (var486) {
                                 var222 = false;
                             } else {
+                                var var489: Int;
                                 var489 = var271 - var249;
+                                var var490: Int;
                                 var490 = var258 - var233;
+                                var var492: Int;
                                 var492 = (var489 < 0 ? -var489 : var489);
+                                var var494: Int;
                                 var494 = (var490 < 0 ? -var490 : var490);
+                                var var495: Bool;
                                 var495 = var492 > var494;
                                 if (var492 > var494) {
                                     var272 = var249;
@@ -644,36 +580,52 @@ class FrostBow extends tool.weap.BaseBow {
                                     var49 = var258;
                                 }
                                 if (var48 < var272) {
+                                    var var496: Int;
                                     var496 = var272;
                                     var272 = var48;
                                     var48 = var496;
+                                    var var497: Int;
                                     var497 = var47;
                                     var47 = var49;
                                     var49 = var497;
                                 }
+                                var var498: Int;
                                 var498 = var48 - var272;
+                                var var499: Int;
                                 var499 = var49 - var47;
+                                var var501: Int;
                                 var501 = Math.floor((var49 - var47 < 0 ? -var499 : var499));
+                                var var505: Int;
                                 var505 = Math.floor(var498 / 2.0);
+                                var var67: Int;
                                 var67 = var47;
+                                var var68: Int;
                                 var68 = (var47 < var49 ? 1 : -1);
+                                var var506: Bool;
                                 var506 = true;
                                 if (var495) {
+                                    var var70: Int;
                                     var70 = var48 + 1;
                                     for (var507 in var272...var70) {
+                                        var var509: LevelMap;
                                         if (var27._level == null) {
                                             var509 = null;
                                         } else {
                                             var509 = var27._level.map;
                                         }
+                                        var var542: LevelMap;
+                                        var var76: Bool;
                                         if (var67 >= 0 && var67 < var509.wid && var507 >= 0 && var507 < var509.hei) {
+                                            var var528: Bool;
                                             if (var67 >= 0 && var67 < var509.wid && var507 >= 0 && var507 < var509.hei) {
+                                                var wid4: Int;
                                                 wid4 = var509.wid;
                                                 var528 = var509.collisions[var67 + var507 * var509.wid] & 1 != 0;
                                             } else {
                                                 var528 = true;
                                             }
                                             if (var528) {
+                                                var wid10: Int;
                                                 wid10 = var509.wid;
                                                 if (var509.collisions[var67 + var507 * var509.wid] & 4 == 0) {
                                                     if (false) {
@@ -728,20 +680,27 @@ class FrostBow extends tool.weap.BaseBow {
                                                 var76 = false;
                                             }
                                         }
+                                        var var78: Bool;
                                         if (!var76) {
+                                            var var596: LevelMap;
                                             if (var27._level == null) {
                                                 var596 = null;
                                             } else {
                                                 var596 = var27._level.map;
                                             }
+                                            var var598: Int;
                                             var598 = cast(null, Int);
+                                            var wid11: Int;
                                             wid11 = var596.wid;
+                                            var var601: Int;
                                             var601 = var67 + var507 * var596.wid;
                                             if (var601 >= var596.fastSpots.length) {
                                                 var78 = false;
                                             } else {
+                                                var var606: SpotFlags;
                                                 var606 = var596.fastSpots[var601];
                                                 if (var606 != null) {
+                                                    var var610: Int;
                                                     if (var598 > 31) {
                                                         var610 = var606.high;
                                                     } else {
@@ -759,6 +718,7 @@ class FrostBow extends tool.weap.BaseBow {
                                             var506 = false;
                                             break;
                                         }
+                                        var var616: Int;
                                         var616 = var505 - var501;
                                         var505 = var616;
                                         if (var616 < 0) {
@@ -767,21 +727,28 @@ class FrostBow extends tool.weap.BaseBow {
                                         }
                                     }
                                 } else {
+                                    var var622: Int;
                                     var622 = var48 + 1;
                                     for (var623 in var272...var622) {
+                                        var var625: LevelMap;
                                         if (var27._level == null) {
                                             var625 = null;
                                         } else {
                                             var625 = var27._level.map;
                                         }
+                                        var var661: LevelMap;
+                                        var var716: Bool;
                                         if (var623 >= 0 && var623 < var625.wid && var67 >= 0 && var67 < var625.hei) {
+                                            var var647: Bool;
                                             if (var623 >= 0 && var623 < var625.wid && var67 >= 0 && var67 < var625.hei) {
+                                                var wid12: Int;
                                                 wid12 = var625.wid;
                                                 var647 = var625.collisions[var623 + var67 * var625.wid] & 1 != 0;
                                             } else {
                                                 var647 = true;
                                             }
                                             if (var647) {
+                                                var wid13: Int;
                                                 wid13 = var625.wid;
                                                 if (var625.collisions[var623 + var67 * var625.wid] & 4 == 0) {
                                                     if (false) {
@@ -836,20 +803,27 @@ class FrostBow extends tool.weap.BaseBow {
                                                 var716 = false;
                                             }
                                         }
+                                        var var726: Bool;
                                         if (!var716) {
+                                            var var718: LevelMap;
                                             if (var27._level == null) {
                                                 var718 = null;
                                             } else {
                                                 var718 = var27._level.map;
                                             }
+                                            var var720: Int;
                                             var720 = cast(null, Int);
+                                            var wid14: Int;
                                             wid14 = var718.wid;
+                                            var var723: Int;
                                             var723 = var623 + var67 * var718.wid;
                                             if (var723 >= var718.fastSpots.length) {
                                                 var726 = false;
                                             } else {
+                                                var var729: SpotFlags;
                                                 var729 = var718.fastSpots[var723];
                                                 if (var729 != null) {
+                                                    var var733: Int;
                                                     if (var720 > 31) {
                                                         var733 = var729.high;
                                                     } else {
@@ -867,6 +841,7 @@ class FrostBow extends tool.weap.BaseBow {
                                             var506 = false;
                                             break;
                                         }
+                                        var var739: Int;
                                         var739 = var505 - var501;
                                         var505 = var739;
                                         if (var739 < 0) {
@@ -878,20 +853,30 @@ class FrostBow extends tool.weap.BaseBow {
                                 var222 = var506;
                             }
                         } else {
+                            var var743: Int;
                             var743 = var233;
+                            var var744: Int;
                             var744 = var249;
+                            var var745: Int;
                             var745 = var258;
+                            var var746: Int;
                             var746 = var271;
+                            var var79: ((Int, Int) -> Bool);
                             if (false) {
                                 var79 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).isPositionEmptyWithoutOneWay;
                             } else {
                                 var79 = (switch (b) { case __ClosureCtx_23366.Ctx(__param, _): __param; }).isPositionEmpty;
                             }
                             if (var79(var233, var249) && var79(var258, var271)) {
+                                var var752: Int;
                                 var752 = var271 - var249;
+                                var var753: Int;
                                 var753 = var258 - var233;
+                                var var755: Int;
                                 var755 = (var752 < 0 ? -var752 : var752);
+                                var var757: Int;
                                 var757 = (var753 < 0 ? -var753 : var753);
+                                var var758: Bool;
                                 var758 = var755 > var757;
                                 if (var755 > var757) {
                                     var743 = var249;
@@ -900,27 +885,38 @@ class FrostBow extends tool.weap.BaseBow {
                                     var746 = var258;
                                 }
                                 if (var745 < var743) {
+                                    var var759: Int;
                                     var759 = var743;
                                     var743 = var745;
                                     var745 = var759;
+                                    var var760: Int;
                                     var760 = var744;
                                     var744 = var746;
                                     var746 = var760;
                                 }
+                                var var761: Int;
                                 var761 = var745 - var743;
+                                var var762: Int;
                                 var762 = var746 - var744;
+                                var var766: Int;
                                 var766 = Math.floor((var746 - var744 < 0 ? -var762 : var762));
+                                var var770: Int;
                                 var770 = Math.floor(var761 / 2.0);
+                                var var771: Int;
                                 var771 = var744;
+                                var var772: Int;
                                 var772 = (var744 < var746 ? 1 : -1);
+                                var var773: Bool;
                                 var773 = true;
                                 if (var758) {
+                                    var var776: Int;
                                     var776 = var745 + 1;
                                     for (var777 in var743...var776) {
                                         if (!var79(var771, var777)) {
                                             var773 = false;
                                             break;
                                         }
+                                        var var780: Int;
                                         var780 = var770 - var766;
                                         var770 = var780;
                                         if (var780 < 0) {
@@ -929,12 +925,14 @@ class FrostBow extends tool.weap.BaseBow {
                                         }
                                     }
                                 } else {
+                                    var var786: Int;
                                     var786 = var745 + 1;
                                     for (var787 in var743...var786) {
                                         if (!var79(var787, var771)) {
                                             var773 = false;
                                             break;
                                         }
+                                        var var790: Int;
                                         var790 = var770 - var766;
                                         var770 = var790;
                                         if (var790 < 0) {
@@ -954,7 +952,9 @@ class FrostBow extends tool.weap.BaseBow {
                 }
                 if (var222) {
                     f = ee1.getDiminishingFactor(27, 5, 30, null);
+                    var curSkillInf2: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
                     curSkillInf2 = (switch (b) { case __ClosureCtx_23366.Ctx(_, __param): __param; }).get_curSkillInf();
+                    var props3: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
                     props3 = curSkillInf2.props;
                     ee1.setAffectS(23, cast(curSkillInf2.props.duration, Float) * f);
                 }

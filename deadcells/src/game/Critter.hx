@@ -58,13 +58,12 @@ class Critter {
     }
 
     public function init(): Void {
-        var var13: Bool;
-        var var63: Int;
         var cd2: Cooldown = this.cd;
         cd2.cdList = new Array();
         cd2.fastCheck = new haxe.ds.IntMap<Dynamic>();
         var levelViewport: Viewport = this.level.viewport;
         var var28: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
+        var var13: Bool;
         if (((levelViewport.wid >> 1) + 100 : Float) >= (var28 < 0.0 ? -var28 : var28)) {
             var var41: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
             var13 = (var41 < 0.0 ? -var41 : var41) <= ((levelViewport.hei >> 1) + 100 : Float);
@@ -81,6 +80,7 @@ class Critter {
         this.invalidateBounds = true;
         this.radius = 6.0;
         var var62: Int = Std.random(2) * 2 - 1;
+        var var63: Int;
         if (var62 > 0) {
             var63 = 1;
         } else {
@@ -283,13 +283,6 @@ class Critter {
 
     public function fixedUpdate(): Void {
         var var9: Bool;
-        var var18: Bool;
-        var var169: Float;
-        var var21: Bool;
-        var cd2: Cooldown;
-        var var183: Float;
-        var var26: CdInst;
-        var var203: CdInst;
         if (this.yr == 1.0) {
             var levelMap: LevelMap = this.level.map;
             var cx2: Int = this.cx;
@@ -303,6 +296,7 @@ class Critter {
             this.pf = levelMap2.platformGrid[this.cx + this.cy * levelMap2.wid];
             this.lastPf = this.pf;
         }
+        var var18: Bool;
         if (this.yr == 1.0) {
             var levelMap3: LevelMap = this.level.map;
             var cx3: Int = this.cx;
@@ -353,15 +347,20 @@ class Critter {
         if (cx4 >= 0 && cx4 < levelMap4.wid && this.cy >= 0 && this.cy < levelMap4.hei) {
             var levelViewport: Viewport = this.level.viewport;
             var var154: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
+            var var21: Bool;
             if (((levelViewport.wid >> 1) + 100 : Float) >= (var154 < 0.0 ? -var154 : var154)) {
+                var var169: Float;
                 var169 = (this.cy + this.yr) * 24.0 - levelViewport.y;
                 var21 = (var169 < 0.0 ? -var169 : var169) <= ((levelViewport.hei >> 1) + 100 : Float);
             } else {
                 var21 = false;
             }
             if (var21) {
+                var cd2: Cooldown;
                 cd2 = this.cd;
+                var var183: Float;
                 var183 = Math.ffloor(this.onScreenPersistenceS * this.cd.baseFps * 1000.0) / 1000.0;
+                var var26: CdInst;
                 var26 = cd2._getCdObject(356515840);
                 if (var26 != null && var183 < var26.frames && false) {
                 } else {
@@ -384,6 +383,7 @@ class Critter {
                         if (var183 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
+                            var var203: CdInst;
                             var203 = cd2._getCdObject(356515840);
                             if (var203 == null) {
                                 throw 'cannot bind onComplete(${356515840}): cooldown ${356515840} isn\'t running';

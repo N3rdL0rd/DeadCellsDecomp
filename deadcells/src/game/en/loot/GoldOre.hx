@@ -38,15 +38,6 @@ class GoldOre extends en.Loot {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.GoldOre);
 
     public override function initGfx(): Void {
-        var var52: LibGroup;
-        var pivot2: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName3: String;
-        var var80: LibGroup;
-        var lib3: SpriteLib;
-        var groupName4: String;
-        var var84: LibGroup;
-        var var87: FrameData;
         super.initGfx();
         super.initSprite(Assets.common, "goldNugget", null, null, null, null, null, null);
         super.setDepth(Const.DP_ROOM_BACK);
@@ -58,6 +49,7 @@ class GoldOre extends en.Loot {
             if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName2;
             }
+            var var52: LibGroup;
             if (groupName2 == null) {
                 var52 = lib2.currentGroup;
             } else {
@@ -81,6 +73,7 @@ class GoldOre extends en.Loot {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = spr2.pivot;
                     pivot2.centerFactorX = spr2.lib.defaultCenterX;
                     pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -92,21 +85,28 @@ class GoldOre extends en.Loot {
                 spr2.groupName = groupName2;
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                var lib4: SpriteLib;
                 lib4 = spr2.lib;
+                var groupName3: String;
                 groupName3 = spr2.groupName;
+                var var80: LibGroup;
                 if (groupName3 == null) {
                     var80 = lib4.currentGroup;
                 } else {
                     var80 = lib4.groups.get(groupName3);
                 }
                 spr2.group = var80;
+                var lib3: SpriteLib;
                 lib3 = spr2.lib;
+                var groupName4: String;
                 groupName4 = spr2.groupName;
+                var var84: LibGroup;
                 if (groupName4 == null) {
                     var84 = lib3.currentGroup;
                 } else {
                     var84 = lib3.groups.get(groupName4);
                 }
+                var var87: FrameData;
                 if (var84 == null) {
                     var87 = null;
                 } else {
@@ -142,9 +142,9 @@ class GoldOre extends en.Loot {
     }
 
     public override function onDropAsLoot(): Void {
-        var var10: hxd.res.Sound;
         super.onDropAsLoot();
         var lAudio2: LevelAudio = this._level.lAudio;
+        var var10: hxd.res.Sound;
         if (Std.random(2) == 0) {
             var10 = (cast hxd.Res.get_loader().loadCache("sfx/inter/drop_gold_1.wav", hxd.res.Sound) : hxd.res.Sound);
         } else {

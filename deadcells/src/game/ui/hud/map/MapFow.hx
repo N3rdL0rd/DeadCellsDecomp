@@ -50,17 +50,17 @@ class MapFow extends h2d.Drawable {
     }
 
     public function getTile(): h2d.Tile {
-        var pngData: haxe.ds.List<Chunk>;
-        var h: { var colbits: Int; var color: Color; var height: Int; var interlaced: Bool; var width: Int; };
-        var px: hxd.Pixels;
         if (this.tile == null) {
             var tex: h3d.mat.Texture = new h3d.mat.Texture(this.width, this.height, [h3d.mat.TextureFlags.Target], null, null);
             tex.realloc = null;
             if (this.png == null) {
                 tex.clear(0, cast 1, null);
             } else {
+                var pngData: haxe.ds.List<Chunk>;
                 pngData = (new Reader(new haxe.io.BytesInput(this.png, null, null))).read();
+                var h: { var colbits: Int; var color: Color; var height: Int; var interlaced: Bool; var width: Int; };
                 h = Tools.getHeader(pngData);
+                var px: hxd.Pixels;
                 px = hxd.Pixels.alloc(h.width, h.height, hxd.PixelFormat.BGRA);
                 Tools.extract32(pngData, px.bytes, null);
                 tex.uploadPixels(px);

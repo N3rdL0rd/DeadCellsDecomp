@@ -23,9 +23,9 @@ class BankNpcDoor extends en.inter.Door {
     }
 
     public override function init(): Void {
-        var var2: en.inter.npc.Banker;
         super.init();
         var length2: Int = (pr.Level.inlineL41(this._level.entitiesByClass, 37380) : Array<en.inter.npc.Banker>).length;
+        var var2: en.inter.npc.Banker;
         if (length2 > 0) {
             var2 = (pr.Level.inlineL41(this._level.entitiesByClass, 37380) : Array<en.inter.npc.Banker>)[0];
         } else {

@@ -69,8 +69,8 @@ class CollectorFlask extends tool.mainSkills.Heal {
     }
 
     public override function onCancel(): Void {
-        var f: Int;
         super.onCancel();
+        var f: Int;
         if (this.hero.spr.groupName == "drink") {
             f = this.hero.spr.frame;
         } else {
@@ -118,8 +118,8 @@ class CollectorFlask extends tool.mainSkills.Heal {
     }
 
     public override function onFountainRefill(): Void {
-        var var5: Bool;
         super.onFountainRefill();
+        var var5: Bool;
         if (super.get_healings() < super.get_maxHealings()) {
             var hero2: en.Hero = this.hero;
             var5 = hero2.life < hero2.maxLife;
@@ -142,9 +142,9 @@ class CollectorFlask extends tool.mainSkills.Heal {
     }
 
     public override function onPickItem(from: Entity, i: tool.InventItem): Void {
-        var var7: String;
         super.onPickItem(from, i);
         var iKind: tool.InventItemKind = i.kind;
+        var var7: String;
         switch (iKind) {
             case Weapon(enumParam45):
                 var7 = enumParam45;

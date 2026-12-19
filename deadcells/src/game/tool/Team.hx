@@ -31,11 +31,11 @@ class Team implements hxbit.Serializable {
     }
 
     public function onReload(lvl: pr.Level): Void {
-        var lvlEntities: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; };
-        var var8: Entity;
         var i: Int = 0;
         while (i < this.members.length) {
+            var lvlEntities: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; };
             lvlEntities = lvl.entities;
+            var var8: Entity;
             var8 = this.members[i];
             if (Lambda.has(lvlEntities, var8)) {
                 i++;
@@ -47,12 +47,12 @@ class Team implements hxbit.Serializable {
     }
 
     public function init(): Void {
-        var m: en.Mob;
         this.teamSignals = new tool.signals.TeamSignals();
         this.opponentsIterator = new tool.Team.TeamIterator(this);
         this.opponentMobsIterator = new tool.Team.TeamMobIterator(this);
         this.asMobs = ([] : Array<en.Mob>);
         for (e in this.members) {
+            var m: en.Mob;
             m = Std.downcast(e, en.Mob);
             if (m != null) {
                 this.asMobs.push(m);
@@ -97,20 +97,6 @@ class Team implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
         var members2: Array<Entity> = cast this.members;
         if (members2 == null) {
             var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -124,23 +110,30 @@ class Team implements hxbit.Serializable {
         } else {
             var var21: Int = members2.length + 1;
             if (var21 >= 0 && var21 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var21;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -165,23 +158,30 @@ class Team implements hxbit.Serializable {
         } else {
             var var66: Int = opposingTeams2.length + 1;
             if (var66 >= 0 && var66 < 128) {
+                var out7: haxe.io.BytesBuffer;
                 out7 = __ctx.out;
                 if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                     (@:privateAccess out7.__expand(0));
                 }
+                var b6: hl.Bytes;
                 b6 = (@:privateAccess out7.b);
+                var pos6: Int;
                 pos6 = (@:privateAccess out7.pos);
                 @:privateAccess out7.pos = pos6 + 1;
                 b6[pos6] = var66;
             } else {
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                     (@:privateAccess out8.__expand(0));
                 }
+                var b7: hl.Bytes;
                 b7 = (@:privateAccess out8.b);
+                var pos7: Int;
                 pos7 = (@:privateAccess out8.pos);
                 @:privateAccess out8.pos = pos7 + 1;
                 b7[pos7] = 128;
+                var out9: haxe.io.BytesBuffer;
                 out9 = __ctx.out;
                 if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                     (@:privateAccess out9.__expand(0));
@@ -210,9 +210,7 @@ class Team implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: Array<Entity>;
-        var e0: Entity;
         var var49: Array<tool.Team>;
-        var e01: tool.Team;
                 var var22: Int = __ctx.input.get(__ctx.inPos++);
         if (var22 == 128) {
             var22 = __ctx.input.getInt32(__ctx.inPos);
@@ -224,6 +222,7 @@ class Team implements hxbit.Serializable {
             var8 = ([] : Array<Entity>);
             var var33: Int = var22 - 1;
             for (var11 in 0...var33) {
+                var e0: Entity;
                 e0 = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
                 var8[var11] = e0;
             }
@@ -240,6 +239,7 @@ class Team implements hxbit.Serializable {
             var49 = ([] : Array<tool.Team>);
             var var55: Int = var39 - 1;
             for (var56 in 0...var55) {
+                var e01: tool.Team;
                 e01 = (cast __ctx.getRef(tool.Team, tool.Team.__clid) : tool.Team);
                 var49[var56] = e01;
             }

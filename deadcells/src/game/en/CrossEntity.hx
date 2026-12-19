@@ -225,10 +225,10 @@ class CrossEntity extends Entity {
     }
 
     public function initFakeCross(i: Int): Void {
-        var color: Int;
         var fakeCross: en.CrossEntity.CrossFake = new en.CrossEntity.CrossFake();
         this.parent._level.scroller.addChildAt(fakeCross, Const.DP_ROOM_BACK_FX);
         fakeCross.init(this, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dx, cast(this.infos.props.speed2, Float), cast(this.infos.props.power[i], Float));
+        var color: Int;
         var propsColor: Null<Int> = this.infos.props.color;
         var propsColor2: Null<Int> = this.infos.props.color2;
         var var64: Float = i / en.CrossEntity.NB_ONION;
@@ -471,9 +471,6 @@ class CrossEntity extends Entity {
     }
 
     public function retrieve(): Void {
-        var var70: Bool;
-        var var28: Bool;
-        var kind2: tool.InventItemKind;
         var var26: String = "";
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
@@ -481,6 +478,7 @@ class CrossEntity extends Entity {
         var maxAmmo: Int;
         var var38: Int;
         var var37: Int;
+        var var70: Bool;
         if (this.item != null && !this.cd._hasSetF(1358954496, 99999.0 * this.cd.baseFps, false) && this.parent != null) {
             var parent2: Entity = this.parent;
             var70 = parent2.life > 0 && !parent2.destroyed;
@@ -490,9 +488,11 @@ class CrossEntity extends Entity {
         if (var70) {
             var item2: tool.InventItem = this.item;
             var var74: Int = item2.ammo + 1;
+            var var28: Bool;
             if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
                 var28 = false;
             } else {
+                var kind2: tool.InventItemKind;
                 kind2 = item2.kind;
                 switch (kind2) {
                     case Weapon(enumParam150):
@@ -590,7 +590,6 @@ class CrossEntity extends Entity {
     }
 
     public function onTouchOpponent(opponent: Entity): Void {
-        var var18: Bool;
         if (opponent == null || opponent.life <= 0 || opponent.destroyed || !opponent._targetable) {
             return;
         }
@@ -598,6 +597,7 @@ class CrossEntity extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var39: Int = 956301312 | (opponent.__uid & 2097151);
         var var44: Float = cast(this.infos.props.tick, Float) * this.cd.baseFps;
+        var var18: Bool;
         if (cd2.fastCheck.exists(var39)) {
             var18 = true;
         } else {

@@ -47,10 +47,10 @@ class EntranceTeleporter extends en.Interactive {
 
     public function getTargetRoom(): Room {
         var tr: Room;
-        var var3: LevelMap;
         if (this._level == null) {
             tr = null;
         } else {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {
@@ -98,17 +98,17 @@ class EntranceTeleporter extends en.Interactive {
     }
 
     public function failed(h: en.Hero): Void {
-        var hCd: tool.Cooldown;
-        var hCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var19: Float;
         var var26: String = GetText.inlineL113(Lang.t, "Ca ne semble pas fonctionner.", null);
         if (h.life > 0 && !h.destroyed) {
             h.say(var26, null, null, null);
             if (h.lastSay != null) {
+                var hCd: tool.Cooldown;
                 hCd = h.cd;
+                var hCd2: tool.Cooldown;
                 hCd2 = h.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = h.cd.fastCheck.get(226492416);
+                var var19: Float;
                 if (get2 == null) {
                     var19 = 0.0;
                 } else {

@@ -92,15 +92,6 @@ class CursedChest extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var129: LevelMap;
-        var pivot13: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var137: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var576: LibGroup;
-        var var142: FrameData;
         super.initGfx();
         var var3: hl.NativeArray<String> = new hl.NativeArray<String>(9);
         var langT: GetText = Lang.t;
@@ -462,6 +453,7 @@ class CursedChest extends en.Interactive {
         this.godRays = hSpriteBE;
         var headX3: Float = this.get_headX();
         this.godRays.x = headX3 + 10.0;
+        var var129: LevelMap;
         if (this._level == null) {
             var129 = null;
         } else {
@@ -484,6 +476,7 @@ class CursedChest extends en.Interactive {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
+                    var pivot13: SpritePivot;
                     pivot13 = spr2.pivot;
                     pivot13.centerFactorX = spr2.lib.defaultCenterX;
                     pivot13.centerFactorY = spr2.lib.defaultCenterY;
@@ -495,21 +488,28 @@ class CursedChest extends en.Interactive {
                 spr2.groupName = "chestOpen";
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                var lib3: SpriteLib;
                 lib3 = spr2.lib;
+                var groupName2: String;
                 groupName2 = spr2.groupName;
+                var var137: LibGroup;
                 if (groupName2 == null) {
                     var137 = lib3.currentGroup;
                 } else {
                     var137 = lib3.groups.get(groupName2);
                 }
                 spr2.group = var137;
+                var lib2: SpriteLib;
                 lib2 = spr2.lib;
+                var groupName3: String;
                 groupName3 = spr2.groupName;
+                var var576: LibGroup;
                 if (groupName3 == null) {
                     var576 = lib2.currentGroup;
                 } else {
                     var576 = lib2.groups.get(groupName3);
                 }
+                var var142: FrameData;
                 if (var576 == null) {
                     var142 = null;
                 } else {
@@ -628,12 +628,6 @@ class CursedChest extends en.Interactive {
     }
 
     public function reveal(by: en.Hero): Void {
-        var pivot2: SpritePivot;
-        var var41: LibGroup;
-        var var200: LibGroup;
-        var var46: FrameData;
-        var var55: LevelMap;
-        var var259: Bool;
         if (this.isOpen) {
             return;
         }
@@ -677,6 +671,7 @@ class CursedChest extends en.Interactive {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -690,6 +685,7 @@ class CursedChest extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var41: LibGroup;
             if (groupName2 == null) {
                 var41 = lib3.currentGroup;
             } else {
@@ -698,11 +694,13 @@ class CursedChest extends en.Interactive {
             spr2.group = var41;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var200: LibGroup;
             if (groupName3 == null) {
                 var200 = lib2.currentGroup;
             } else {
                 var200 = lib2.groups.get(groupName3);
             }
+            var var46: FrameData;
             if (var200 == null) {
                 var46 = null;
             } else {
@@ -727,6 +725,7 @@ class CursedChest extends en.Interactive {
         }
         this.top.set_visible(this.eye0.set_visible(this.eye1.set_visible(false)));
         this.headSurprise.set_visible(this.headTop.set_visible(this.headBot.set_visible(false)));
+        var var55: LevelMap;
         if (this._level == null) {
             var55 = null;
         } else {
@@ -734,6 +733,7 @@ class CursedChest extends en.Interactive {
         }
         var var58: Null<Int> = 3;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var55.infos.flagsProps;
+        var var259: Bool;
         if (null != null) {
             var259 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {
@@ -1213,372 +1213,21 @@ class CursedChest extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var13: Float;
-        var var126: Float;
-        var var139: Float;
-        var var20: Bool;
-        var var27: Bool;
-        var var26: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var176: Bool;
-        var var185: Int;
-        var var198: Int;
-        var var207: Int;
-        var var220: Int;
-        var var221: Int;
-        var var36: Int;
-        var var37: Int;
-        var var38: Int;
-        var var223: LevelMap;
-        var var29: LevelMap;
-        var var44: Bool;
-        var var309: LevelMap;
-        var var311: Int;
-        var var314: Int;
-        var var47: Bool;
-        var var48: SpotFlags;
-        var var319: Int;
-        var var325: LevelMap;
-        var var42: LevelMap;
-        var var51: Bool;
-        var var416: LevelMap;
-        var var418: Int;
-        var var421: Int;
-        var var52: Bool;
-        var var426: SpotFlags;
-        var var430: Int;
-        var var435: Bool;
-        var var438: Int;
-        var var439: Int;
-        var var441: Int;
-        var var443: Int;
-        var var444: Bool;
-        var var445: Int;
-        var var446: Int;
-        var var447: Int;
-        var var448: Int;
-        var var450: Int;
-        var var454: Int;
-        var var56: Int;
-        var var57: Int;
-        var var455: Bool;
-        var var59: Int;
-        var var458: LevelMap;
-        var wid2: Int;
-        var var477: Bool;
-        var wid3: Int;
-        var var491: LevelMap;
-        var var497: Array<Int>;
-        var var498: Int;
-        var var500: Int;
-        var var502: Int;
-        var var65: Bool;
-        var var545: LevelMap;
-        var var547: Int;
-        var wid4: Int;
-        var var550: Int;
-        var var67: Bool;
-        var fastSpots2: Array<SpotFlags>;
-        var var555: SpotFlags;
-        var var559: Int;
-        var var565: Int;
-        var var571: Int;
-        var var574: LevelMap;
-        var wid5: Int;
-        var var596: Bool;
-        var wid6: Int;
-        var var610: LevelMap;
-        var var616: Array<Int>;
-        var var617: Int;
-        var var619: Int;
-        var var621: Int;
-        var var665: Bool;
-        var var667: LevelMap;
-        var var669: Int;
-        var wid7: Int;
-        var var672: Int;
-        var var675: Bool;
-        var fastSpots3: Array<SpotFlags>;
-        var var678: SpotFlags;
-        var var682: Int;
-        var var688: Int;
-        var var692: Int;
-        var var693: Int;
-        var var694: Int;
-        var var695: Int;
-        var var68: ((Int, Int) -> Bool);
-        var var699: Int;
-        var var700: Int;
-        var var702: Int;
-        var var704: Int;
-        var var705: Bool;
-        var var706: Int;
-        var var707: Int;
-        var var708: Int;
-        var var709: Int;
-        var var713: Int;
-        var var717: Int;
-        var var718: Int;
-        var var719: Int;
-        var var720: Bool;
-        var var723: Int;
-        var var725: Bool;
-        var var727: Int;
-        var var733: Int;
-        var var735: Bool;
-        var var737: Int;
-        var var791: Float;
-        var var851: Bool;
-        var var831: LevelMap;
-        var cx3: Int;
-        var cy3: Int;
-        var var867: Bool;
-        var var876: Int;
-        var var889: Int;
-        var var898: Int;
-        var var911: Int;
-        var var912: Int;
-        var var913: Int;
-        var var914: Int;
-        var var915: Int;
-        var var917: LevelMap;
-        var var953: LevelMap;
-        var var1008: Bool;
-        var var1010: LevelMap;
-        var var1012: Int;
-        var var1015: Int;
-        var var1018: Bool;
-        var var1021: SpotFlags;
-        var var1025: Int;
-        var var1031: LevelMap;
-        var var1067: LevelMap;
-        var var1122: Bool;
-        var var1124: LevelMap;
-        var var1126: Int;
-        var var1129: Int;
-        var var1132: Bool;
-        var var1135: SpotFlags;
-        var var1139: Int;
-        var var1145: Bool;
-        var var1148: Int;
-        var var1149: Int;
-        var var1151: Int;
-        var var1153: Int;
-        var var1154: Bool;
-        var var1155: Int;
-        var var1156: Int;
-        var var1157: Int;
-        var var1158: Int;
-        var var1162: Int;
-        var var1166: Int;
-        var var1167: Int;
-        var var1168: Int;
-        var var1169: Bool;
-        var var1172: Int;
-        var var1175: LevelMap;
-        var wid8: Int;
-        var var1197: Bool;
-        var wid9: Int;
-        var var1211: LevelMap;
-        var var1217: Array<Int>;
-        var var1218: Int;
-        var var1220: Int;
-        var var1222: Int;
-        var var1266: Bool;
-        var var1268: LevelMap;
-        var var1270: Int;
-        var wid10: Int;
-        var var1273: Int;
-        var var99: Bool;
-        var fastSpots4: Array<SpotFlags>;
-        var var1278: SpotFlags;
-        var var1282: Int;
-        var var1288: Int;
-        var var1294: Int;
-        var var1297: LevelMap;
-        var wid11: Int;
-        var var1319: Bool;
-        var wid12: Int;
-        var var1333: LevelMap;
-        var var1339: Array<Int>;
-        var var1340: Int;
-        var var1342: Int;
-        var var1344: Int;
-        var var1388: Bool;
-        var var1390: LevelMap;
-        var var1392: Int;
-        var wid13: Int;
-        var var1395: Int;
-        var var1398: Bool;
-        var fastSpots5: Array<SpotFlags>;
-        var var1401: SpotFlags;
-        var var1405: Int;
-        var var1411: Int;
-        var var1415: Int;
-        var var1416: Int;
-        var var1417: Int;
-        var var1418: Int;
-        var var1419: ((Int, Int) -> Bool);
-        var var1423: Int;
-        var var1424: Int;
-        var var1426: Int;
-        var var1428: Int;
-        var var1429: Bool;
-        var var1430: Int;
-        var var1431: Int;
-        var var1432: Int;
-        var var1433: Int;
-        var var1437: Int;
-        var var1441: Int;
-        var var1442: Int;
-        var var1443: Int;
-        var var1444: Bool;
-        var var1447: Int;
-        var var1449: Bool;
-        var var1451: Int;
-        var var1457: Int;
-        var var1459: Bool;
-        var var1461: Int;
-        var var104: (Void -> Float);
-        var var106: ((Float) -> Void);
-        var var1478: Float;
-        var var1488: Float;
-        var var1502: Float;
-        var gameHero6: en.Hero;
-        var var1537: Bool;
-        var var1517: LevelMap;
-        var cx4: Int;
-        var cy4: Int;
-        var var1553: Bool;
-        var var1562: Int;
-        var var1575: Int;
-        var var1584: Int;
-        var var1597: Int;
-        var var1598: Int;
-        var var1599: Int;
-        var var1600: Int;
-        var var1601: Int;
-        var var1603: LevelMap;
-        var var1639: LevelMap;
-        var var1694: Bool;
-        var var1696: LevelMap;
-        var var1698: Int;
-        var var1701: Int;
-        var var1704: Bool;
-        var var1707: SpotFlags;
-        var var1711: Int;
-        var var1717: LevelMap;
-        var var1753: LevelMap;
-        var var1808: Bool;
-        var var1810: LevelMap;
-        var var1812: Int;
-        var var1815: Int;
-        var var1818: Bool;
-        var var1821: SpotFlags;
-        var var1825: Int;
-        var var1831: Bool;
-        var var1834: Int;
-        var var1835: Int;
-        var var1837: Int;
-        var var1839: Int;
-        var var1840: Bool;
-        var var1841: Int;
-        var var1842: Int;
-        var var1843: Int;
-        var var1844: Int;
-        var var1848: Int;
-        var var1852: Int;
-        var var1853: Int;
-        var var1854: Int;
-        var var1855: Bool;
-        var var1858: Int;
-        var var1861: LevelMap;
-        var wid14: Int;
-        var var1883: Bool;
-        var wid15: Int;
-        var var1897: LevelMap;
-        var var1903: Array<Int>;
-        var var1904: Int;
-        var var1906: Int;
-        var var1908: Int;
-        var var1952: Bool;
-        var var1954: LevelMap;
-        var var1956: Int;
-        var wid16: Int;
-        var var1959: Int;
-        var var112: Bool;
-        var fastSpots6: Array<SpotFlags>;
-        var var1964: SpotFlags;
-        var var1968: Int;
-        var var1974: Int;
-        var var1980: Int;
-        var var1983: LevelMap;
-        var wid17: Int;
-        var var2005: Bool;
-        var wid18: Int;
-        var var2019: LevelMap;
-        var var2025: Array<Int>;
-        var var2026: Int;
-        var var2028: Int;
-        var var2030: Int;
-        var var2074: Bool;
-        var var2076: LevelMap;
-        var var2078: Int;
-        var wid19: Int;
-        var var2081: Int;
-        var var2084: Bool;
-        var fastSpots7: Array<SpotFlags>;
-        var var2087: SpotFlags;
-        var var2091: Int;
-        var var2097: Int;
-        var var2101: Int;
-        var var2102: Int;
-        var var2103: Int;
-        var var2104: Int;
-        var var2105: ((Int, Int) -> Bool);
-        var var2109: Int;
-        var var2110: Int;
-        var var2112: Int;
-        var var2114: Int;
-        var var2115: Bool;
-        var var2116: Int;
-        var var2117: Int;
-        var var2118: Int;
-        var var2119: Int;
-        var var2123: Int;
-        var var2127: Int;
-        var var2128: Int;
-        var var2129: Int;
-        var var2130: Bool;
-        var var2133: Int;
-        var var2135: Bool;
-        var var2137: Int;
-        var var2143: Int;
-        var var2145: Bool;
-        var var2147: Int;
-        var var2152: Bool;
-        var viewport3: Viewport;
-        var tw3: Tweenie;
-        var var2158: (Void -> Dynamic);
-        var var2159: (Void -> Float);
-        var var2160: ((Dynamic) -> Void);
-        var var2161: ((Float) -> Void);
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
-        var var2232: Float;
         if (this.onDirChange != null && this.dir != 1) {
             this.onDirChange(1);
         }
         this.dir = 1;
         super.fixedUpdate();
+        var var20: Bool;
         if (!this.cd.fastCheck.exists(914358272)) {
             var gameHero: en.Hero = this._level.game.hero;
+            var var13: Float;
             if (gameHero == null) {
                 var13 = 99999.0;
             } else {
+                var var126: Float;
                 var126 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var var139: Float;
                 var139 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
                 var13 = var126 * var126 + var139 * var139;
             }
@@ -1586,37 +1235,53 @@ class CursedChest extends en.Interactive {
         } else {
             var20 = false;
         }
+        var var176: Bool;
         if (var20) {
             var gameHero2: en.Hero = this._level.game.hero;
+            var var27: Bool;
             if (!Std.is(gameHero2, en.inter.Door) && !Std.is(gameHero2, en.active.EtheralDoorSocle)) {
                 var27 = false;
             } else {
+                var var26: LevelMap;
                 if (this._level == null) {
                     var26 = null;
                 } else {
                     var26 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = gameHero2.cx;
+                var cy2: Int;
                 cy2 = gameHero2.cy;
                 var27 = cx2 < 0 || cx2 >= var26.wid || cy2 < 0 || cy2 >= var26.hei || var26.collisions[cx2 + cy2 * var26.wid] & 1 != 0;
             }
             if (var27) {
                 var176 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, false, null) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, false, null);
             } else {
+                var var185: Int;
                 var185 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var var198: Int;
                 var198 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var var207: Int;
                 var207 = Std.int((gameHero2.cx + gameHero2.xr) * 24.0 / 24.0);
+                var var220: Int;
                 var220 = Std.int(((gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5) / 24.0);
                 if (null != null) {
+                    var var221: Int;
                     var221 = var185;
+                    var var36: Int;
                     var36 = var198;
+                    var var37: Int;
                     var37 = var207;
+                    var var38: Int;
                     var38 = var220;
+                    var var223: LevelMap;
                     if (this._level == null) {
                         var223 = null;
                     } else {
                         var223 = this._level.map;
                     }
+                    var var29: LevelMap;
+                    var var44: Bool;
                     if (var185 >= 0 && var185 < var223.wid && var198 >= 0 && var198 < var223.hei) {
                         if (var185 < 0 || var185 >= var223.wid || var198 < 0 || var198 >= var223.hei || var223.collisions[var185 + var198 * var223.wid] & 1 != 0 && var223.collisions[var185 + var198 * var223.wid] & 4 == 0) {
                             if (false) {
@@ -1668,19 +1333,25 @@ class CursedChest extends en.Interactive {
                             var44 = false;
                         }
                     }
+                    var var47: Bool;
                     if (!var44) {
+                        var var309: LevelMap;
                         if (this._level == null) {
                             var309 = null;
                         } else {
                             var309 = this._level.map;
                         }
+                        var var311: Int;
                         var311 = cast(null, Int);
+                        var var314: Int;
                         var314 = var185 + var198 * var309.wid;
                         if (var314 >= var309.fastSpots.length) {
                             var47 = false;
                         } else {
+                            var var48: SpotFlags;
                             var48 = var309.fastSpots[var314];
                             if (var48 != null) {
+                                var var319: Int;
                                 if (var311 > 31) {
                                     var319 = var48.high;
                                 } else {
@@ -1694,12 +1365,16 @@ class CursedChest extends en.Interactive {
                     } else {
                         var47 = true;
                     }
+                    var var435: Bool;
                     if (var47) {
+                        var var325: LevelMap;
                         if (this._level == null) {
                             var325 = null;
                         } else {
                             var325 = this._level.map;
                         }
+                        var var42: LevelMap;
+                        var var51: Bool;
                         if (var207 >= 0 && var207 < var325.wid && var220 >= 0 && var220 < var325.hei) {
                             if (var207 < 0 || var207 >= var325.wid || var220 < 0 || var220 >= var325.hei || var325.collisions[var207 + var220 * var325.wid] & 1 != 0 && var325.collisions[var207 + var220 * var325.wid] & 4 == 0) {
                                 if (false) {
@@ -1751,19 +1426,25 @@ class CursedChest extends en.Interactive {
                                 var51 = false;
                             }
                         }
+                        var var52: Bool;
                         if (!var51) {
+                            var var416: LevelMap;
                             if (this._level == null) {
                                 var416 = null;
                             } else {
                                 var416 = this._level.map;
                             }
+                            var var418: Int;
                             var418 = cast(null, Int);
+                            var var421: Int;
                             var421 = var207 + var220 * var416.wid;
                             if (var421 >= var416.fastSpots.length) {
                                 var52 = false;
                             } else {
+                                var var426: SpotFlags;
                                 var426 = var416.fastSpots[var421];
                                 if (var426 != null) {
+                                    var var430: Int;
                                     if (var418 > 31) {
                                         var430 = var426.high;
                                     } else {
@@ -1784,10 +1465,15 @@ class CursedChest extends en.Interactive {
                     if (var435) {
                         var176 = false;
                     } else {
+                        var var438: Int;
                         var438 = var220 - var198;
+                        var var439: Int;
                         var439 = var207 - var185;
+                        var var441: Int;
                         var441 = (var438 < 0 ? -var438 : var438);
+                        var var443: Int;
                         var443 = (var439 < 0 ? -var439 : var439);
+                        var var444: Bool;
                         var444 = var441 > var443;
                         if (var441 > var443) {
                             var221 = var198;
@@ -1796,36 +1482,56 @@ class CursedChest extends en.Interactive {
                             var38 = var207;
                         }
                         if (var37 < var221) {
+                            var var445: Int;
                             var445 = var221;
                             var221 = var37;
                             var37 = var445;
+                            var var446: Int;
                             var446 = var36;
                             var36 = var38;
                             var38 = var446;
                         }
+                        var var447: Int;
                         var447 = var37 - var221;
+                        var var448: Int;
                         var448 = var38 - var36;
+                        var var450: Int;
                         var450 = Math.floor((var38 - var36 < 0 ? -var448 : var448));
+                        var var454: Int;
                         var454 = Math.floor(var447 / 2.0);
+                        var var56: Int;
                         var56 = var36;
+                        var var57: Int;
                         var57 = (var36 < var38 ? 1 : -1);
+                        var var455: Bool;
                         var455 = true;
                         if (var444) {
+                            var var59: Int;
                             var59 = var37 + 1;
                             for (var456 in var221...var59) {
+                                var var458: LevelMap;
                                 if (this._level == null) {
                                     var458 = null;
                                 } else {
                                     var458 = this._level.map;
                                 }
+                                var var491: LevelMap;
+                                var var497: Array<Int>;
+                                var var498: Int;
+                                var var500: Int;
+                                var var502: Int;
+                                var var65: Bool;
                                 if (var56 >= 0 && var56 < var458.wid && var456 >= 0 && var456 < var458.hei) {
+                                    var var477: Bool;
                                     if (var56 >= 0 && var56 < var458.wid && var456 >= 0 && var456 < var458.hei) {
+                                        var wid2: Int;
                                         wid2 = var458.wid;
                                         var477 = var458.collisions[var56 + var456 * var458.wid] & 1 != 0;
                                     } else {
                                         var477 = true;
                                     }
                                     if (var477) {
+                                        var wid3: Int;
                                         wid3 = var458.wid;
                                         if (var458.collisions[var56 + var456 * var458.wid] & 4 == 0) {
                                             if (false) {
@@ -1888,21 +1594,29 @@ class CursedChest extends en.Interactive {
                                         var65 = false;
                                     }
                                 }
+                                var var67: Bool;
                                 if (!var65) {
+                                    var var545: LevelMap;
                                     if (this._level == null) {
                                         var545 = null;
                                     } else {
                                         var545 = this._level.map;
                                     }
+                                    var var547: Int;
                                     var547 = cast(null, Int);
+                                    var wid4: Int;
                                     wid4 = var545.wid;
+                                    var var550: Int;
                                     var550 = var56 + var456 * var545.wid;
                                     if (var550 >= var545.fastSpots.length) {
                                         var67 = false;
                                     } else {
+                                        var fastSpots2: Array<SpotFlags>;
                                         fastSpots2 = cast var545.fastSpots;
+                                        var var555: SpotFlags;
                                         var555 = var545.fastSpots[var550];
                                         if (var555 != null) {
+                                            var var559: Int;
                                             if (var547 > 31) {
                                                 var559 = var555.high;
                                             } else {
@@ -1920,6 +1634,7 @@ class CursedChest extends en.Interactive {
                                     var455 = false;
                                     break;
                                 }
+                                var var565: Int;
                                 var565 = var454 - var450;
                                 var454 = var565;
                                 if (var565 < 0) {
@@ -1928,21 +1643,32 @@ class CursedChest extends en.Interactive {
                                 }
                             }
                         } else {
+                            var var571: Int;
                             var571 = var37 + 1;
                             for (var572 in var221...var571) {
+                                var var574: LevelMap;
                                 if (this._level == null) {
                                     var574 = null;
                                 } else {
                                     var574 = this._level.map;
                                 }
+                                var var610: LevelMap;
+                                var var616: Array<Int>;
+                                var var617: Int;
+                                var var619: Int;
+                                var var621: Int;
+                                var var665: Bool;
                                 if (var572 >= 0 && var572 < var574.wid && var56 >= 0 && var56 < var574.hei) {
+                                    var var596: Bool;
                                     if (var572 >= 0 && var572 < var574.wid && var56 >= 0 && var56 < var574.hei) {
+                                        var wid5: Int;
                                         wid5 = var574.wid;
                                         var596 = var574.collisions[var572 + var56 * var574.wid] & 1 != 0;
                                     } else {
                                         var596 = true;
                                     }
                                     if (var596) {
+                                        var wid6: Int;
                                         wid6 = var574.wid;
                                         if (var574.collisions[var572 + var56 * var574.wid] & 4 == 0) {
                                             if (false) {
@@ -2005,21 +1731,29 @@ class CursedChest extends en.Interactive {
                                         var665 = false;
                                     }
                                 }
+                                var var675: Bool;
                                 if (!var665) {
+                                    var var667: LevelMap;
                                     if (this._level == null) {
                                         var667 = null;
                                     } else {
                                         var667 = this._level.map;
                                     }
+                                    var var669: Int;
                                     var669 = cast(null, Int);
+                                    var wid7: Int;
                                     wid7 = var667.wid;
+                                    var var672: Int;
                                     var672 = var572 + var56 * var667.wid;
                                     if (var672 >= var667.fastSpots.length) {
                                         var675 = false;
                                     } else {
+                                        var fastSpots3: Array<SpotFlags>;
                                         fastSpots3 = cast var667.fastSpots;
+                                        var var678: SpotFlags;
                                         var678 = var667.fastSpots[var672];
                                         if (var678 != null) {
+                                            var var682: Int;
                                             if (var669 > 31) {
                                                 var682 = var678.high;
                                             } else {
@@ -2037,6 +1771,7 @@ class CursedChest extends en.Interactive {
                                     var455 = false;
                                     break;
                                 }
+                                var var688: Int;
                                 var688 = var454 - var450;
                                 var454 = var688;
                                 if (var688 < 0) {
@@ -2048,20 +1783,30 @@ class CursedChest extends en.Interactive {
                         var176 = var455;
                     }
                 } else {
+                    var var692: Int;
                     var692 = var185;
+                    var var693: Int;
                     var693 = var198;
+                    var var694: Int;
                     var694 = var207;
+                    var var695: Int;
                     var695 = var220;
+                    var var68: ((Int, Int) -> Bool);
                     if (false) {
                         var68 = this.isPositionEmptyWithoutOneWay;
                     } else {
                         var68 = this.isPositionEmpty;
                     }
                     if (var68(var185, var198) && var68(var207, var220)) {
+                        var var699: Int;
                         var699 = var220 - var198;
+                        var var700: Int;
                         var700 = var207 - var185;
+                        var var702: Int;
                         var702 = (var699 < 0 ? -var699 : var699);
+                        var var704: Int;
                         var704 = (var700 < 0 ? -var700 : var700);
+                        var var705: Bool;
                         var705 = var702 > var704;
                         if (var702 > var704) {
                             var692 = var198;
@@ -2070,28 +1815,40 @@ class CursedChest extends en.Interactive {
                             var695 = var207;
                         }
                         if (var694 < var692) {
+                            var var706: Int;
                             var706 = var692;
                             var692 = var694;
                             var694 = var706;
+                            var var707: Int;
                             var707 = var693;
                             var693 = var695;
                             var695 = var707;
                         }
+                        var var708: Int;
                         var708 = var694 - var692;
+                        var var709: Int;
                         var709 = var695 - var693;
+                        var var713: Int;
                         var713 = Math.floor((var695 - var693 < 0 ? -var709 : var709));
+                        var var717: Int;
                         var717 = Math.floor(var708 / 2.0);
+                        var var718: Int;
                         var718 = var693;
+                        var var719: Int;
                         var719 = (var693 < var695 ? 1 : -1);
+                        var var720: Bool;
                         var720 = true;
                         if (var705) {
+                            var var723: Int;
                             var723 = var694 + 1;
                             for (var724 in var692...var723) {
+                                var var725: Bool;
                                 var725 = var68(var718, var724);
                                 if (!var725) {
                                     var720 = false;
                                     break;
                                 }
+                                var var727: Int;
                                 var727 = var717 - var713;
                                 var717 = var727;
                                 if (var727 < 0) {
@@ -2100,13 +1857,16 @@ class CursedChest extends en.Interactive {
                                 }
                             }
                         } else {
+                            var var733: Int;
                             var733 = var694 + 1;
                             for (var734 in var692...var733) {
+                                var var735: Bool;
                                 var735 = var68(var734, var718);
                                 if (!var735) {
                                     var720 = false;
                                     break;
                                 }
+                                var var737: Int;
                                 var737 = var717 - var713;
                                 var717 = var737;
                                 if (var737 < 0) {
@@ -2135,6 +1895,7 @@ class CursedChest extends en.Interactive {
             audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/prison_chestroom1.wav", hxd.res.Sound) : hxd.res.Sound));
         }
         var gameHero3: en.Hero = this._level.game.hero;
+        var var791: Float;
         if (gameHero3 == null) {
             var791 = 99999.0;
         } else {
@@ -2142,37 +1903,53 @@ class CursedChest extends en.Interactive {
             var var816: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero3.cy + gameHero3.yr - 0.020833333333333332 * gameHero3.hei);
             var791 = var801 * var801 + var816 * var816;
         }
+        var var867: Bool;
         if (var791 <= 100.0) {
             var gameHero4: en.Hero = this._level.game.hero;
+            var var851: Bool;
             if (!Std.is(gameHero4, en.inter.Door) && !Std.is(gameHero4, en.active.EtheralDoorSocle)) {
                 var851 = false;
             } else {
+                var var831: LevelMap;
                 if (this._level == null) {
                     var831 = null;
                 } else {
                     var831 = this._level.map;
                 }
+                var cx3: Int;
                 cx3 = gameHero4.cx;
+                var cy3: Int;
                 cy3 = gameHero4.cy;
                 var851 = cx3 < 0 || cx3 >= var831.wid || cy3 < 0 || cy3 >= var831.hei || var831.collisions[cx3 + cy3 * var831.wid] & 1 != 0;
             }
             if (var851) {
                 var867 = super.sightCheckCase(gameHero4.cx - 1, gameHero4.cy, false, null) || super.sightCheckCase(gameHero4.cx + 1, gameHero4.cy, false, null);
             } else {
+                var var876: Int;
                 var876 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var var889: Int;
                 var889 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var var898: Int;
                 var898 = Std.int((gameHero4.cx + gameHero4.xr) * 24.0 / 24.0);
+                var var911: Int;
                 var911 = Std.int(((gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5) / 24.0);
                 if (null != null) {
+                    var var912: Int;
                     var912 = var876;
+                    var var913: Int;
                     var913 = var889;
+                    var var914: Int;
                     var914 = var898;
+                    var var915: Int;
                     var915 = var911;
+                    var var917: LevelMap;
                     if (this._level == null) {
                         var917 = null;
                     } else {
                         var917 = this._level.map;
                     }
+                    var var953: LevelMap;
+                    var var1008: Bool;
                     if (var876 >= 0 && var876 < var917.wid && var889 >= 0 && var889 < var917.hei) {
                         if (var876 < 0 || var876 >= var917.wid || var889 < 0 || var889 >= var917.hei || var917.collisions[var876 + var889 * var917.wid] & 1 != 0 && var917.collisions[var876 + var889 * var917.wid] & 4 == 0) {
                             if (false) {
@@ -2224,19 +2001,25 @@ class CursedChest extends en.Interactive {
                             var1008 = false;
                         }
                     }
+                    var var1018: Bool;
                     if (!var1008) {
+                        var var1010: LevelMap;
                         if (this._level == null) {
                             var1010 = null;
                         } else {
                             var1010 = this._level.map;
                         }
+                        var var1012: Int;
                         var1012 = cast(null, Int);
+                        var var1015: Int;
                         var1015 = var876 + var889 * var1010.wid;
                         if (var1015 >= var1010.fastSpots.length) {
                             var1018 = false;
                         } else {
+                            var var1021: SpotFlags;
                             var1021 = var1010.fastSpots[var1015];
                             if (var1021 != null) {
+                                var var1025: Int;
                                 if (var1012 > 31) {
                                     var1025 = var1021.high;
                                 } else {
@@ -2250,12 +2033,16 @@ class CursedChest extends en.Interactive {
                     } else {
                         var1018 = true;
                     }
+                    var var1145: Bool;
                     if (var1018) {
+                        var var1031: LevelMap;
                         if (this._level == null) {
                             var1031 = null;
                         } else {
                             var1031 = this._level.map;
                         }
+                        var var1067: LevelMap;
+                        var var1122: Bool;
                         if (var898 >= 0 && var898 < var1031.wid && var911 >= 0 && var911 < var1031.hei) {
                             if (var898 < 0 || var898 >= var1031.wid || var911 < 0 || var911 >= var1031.hei || var1031.collisions[var898 + var911 * var1031.wid] & 1 != 0 && var1031.collisions[var898 + var911 * var1031.wid] & 4 == 0) {
                                 if (false) {
@@ -2307,19 +2094,25 @@ class CursedChest extends en.Interactive {
                                 var1122 = false;
                             }
                         }
+                        var var1132: Bool;
                         if (!var1122) {
+                            var var1124: LevelMap;
                             if (this._level == null) {
                                 var1124 = null;
                             } else {
                                 var1124 = this._level.map;
                             }
+                            var var1126: Int;
                             var1126 = cast(null, Int);
+                            var var1129: Int;
                             var1129 = var898 + var911 * var1124.wid;
                             if (var1129 >= var1124.fastSpots.length) {
                                 var1132 = false;
                             } else {
+                                var var1135: SpotFlags;
                                 var1135 = var1124.fastSpots[var1129];
                                 if (var1135 != null) {
+                                    var var1139: Int;
                                     if (var1126 > 31) {
                                         var1139 = var1135.high;
                                     } else {
@@ -2340,10 +2133,15 @@ class CursedChest extends en.Interactive {
                     if (var1145) {
                         var867 = false;
                     } else {
+                        var var1148: Int;
                         var1148 = var911 - var889;
+                        var var1149: Int;
                         var1149 = var898 - var876;
+                        var var1151: Int;
                         var1151 = (var1148 < 0 ? -var1148 : var1148);
+                        var var1153: Int;
                         var1153 = (var1149 < 0 ? -var1149 : var1149);
+                        var var1154: Bool;
                         var1154 = var1151 > var1153;
                         if (var1151 > var1153) {
                             var912 = var889;
@@ -2352,36 +2150,56 @@ class CursedChest extends en.Interactive {
                             var915 = var898;
                         }
                         if (var914 < var912) {
+                            var var1155: Int;
                             var1155 = var912;
                             var912 = var914;
                             var914 = var1155;
+                            var var1156: Int;
                             var1156 = var913;
                             var913 = var915;
                             var915 = var1156;
                         }
+                        var var1157: Int;
                         var1157 = var914 - var912;
+                        var var1158: Int;
                         var1158 = var915 - var913;
+                        var var1162: Int;
                         var1162 = Math.floor((var915 - var913 < 0 ? -var1158 : var1158));
+                        var var1166: Int;
                         var1166 = Math.floor(var1157 / 2.0);
+                        var var1167: Int;
                         var1167 = var913;
+                        var var1168: Int;
                         var1168 = (var913 < var915 ? 1 : -1);
+                        var var1169: Bool;
                         var1169 = true;
                         if (var1154) {
+                            var var1172: Int;
                             var1172 = var914 + 1;
                             for (var1173 in var912...var1172) {
+                                var var1175: LevelMap;
                                 if (this._level == null) {
                                     var1175 = null;
                                 } else {
                                     var1175 = this._level.map;
                                 }
+                                var var1211: LevelMap;
+                                var var1217: Array<Int>;
+                                var var1218: Int;
+                                var var1220: Int;
+                                var var1222: Int;
+                                var var1266: Bool;
                                 if (var1167 >= 0 && var1167 < var1175.wid && var1173 >= 0 && var1173 < var1175.hei) {
+                                    var var1197: Bool;
                                     if (var1167 >= 0 && var1167 < var1175.wid && var1173 >= 0 && var1173 < var1175.hei) {
+                                        var wid8: Int;
                                         wid8 = var1175.wid;
                                         var1197 = var1175.collisions[var1167 + var1173 * var1175.wid] & 1 != 0;
                                     } else {
                                         var1197 = true;
                                     }
                                     if (var1197) {
+                                        var wid9: Int;
                                         wid9 = var1175.wid;
                                         if (var1175.collisions[var1167 + var1173 * var1175.wid] & 4 == 0) {
                                             if (false) {
@@ -2444,21 +2262,29 @@ class CursedChest extends en.Interactive {
                                         var1266 = false;
                                     }
                                 }
+                                var var99: Bool;
                                 if (!var1266) {
+                                    var var1268: LevelMap;
                                     if (this._level == null) {
                                         var1268 = null;
                                     } else {
                                         var1268 = this._level.map;
                                     }
+                                    var var1270: Int;
                                     var1270 = cast(null, Int);
+                                    var wid10: Int;
                                     wid10 = var1268.wid;
+                                    var var1273: Int;
                                     var1273 = var1167 + var1173 * var1268.wid;
                                     if (var1273 >= var1268.fastSpots.length) {
                                         var99 = false;
                                     } else {
+                                        var fastSpots4: Array<SpotFlags>;
                                         fastSpots4 = cast var1268.fastSpots;
+                                        var var1278: SpotFlags;
                                         var1278 = var1268.fastSpots[var1273];
                                         if (var1278 != null) {
+                                            var var1282: Int;
                                             if (var1270 > 31) {
                                                 var1282 = var1278.high;
                                             } else {
@@ -2476,6 +2302,7 @@ class CursedChest extends en.Interactive {
                                     var1169 = false;
                                     break;
                                 }
+                                var var1288: Int;
                                 var1288 = var1166 - var1162;
                                 var1166 = var1288;
                                 if (var1288 < 0) {
@@ -2484,21 +2311,32 @@ class CursedChest extends en.Interactive {
                                 }
                             }
                         } else {
+                            var var1294: Int;
                             var1294 = var914 + 1;
                             for (var1295 in var912...var1294) {
+                                var var1297: LevelMap;
                                 if (this._level == null) {
                                     var1297 = null;
                                 } else {
                                     var1297 = this._level.map;
                                 }
+                                var var1333: LevelMap;
+                                var var1339: Array<Int>;
+                                var var1340: Int;
+                                var var1342: Int;
+                                var var1344: Int;
+                                var var1388: Bool;
                                 if (var1295 >= 0 && var1295 < var1297.wid && var1167 >= 0 && var1167 < var1297.hei) {
+                                    var var1319: Bool;
                                     if (var1295 >= 0 && var1295 < var1297.wid && var1167 >= 0 && var1167 < var1297.hei) {
+                                        var wid11: Int;
                                         wid11 = var1297.wid;
                                         var1319 = var1297.collisions[var1295 + var1167 * var1297.wid] & 1 != 0;
                                     } else {
                                         var1319 = true;
                                     }
                                     if (var1319) {
+                                        var wid12: Int;
                                         wid12 = var1297.wid;
                                         if (var1297.collisions[var1295 + var1167 * var1297.wid] & 4 == 0) {
                                             if (false) {
@@ -2561,21 +2399,29 @@ class CursedChest extends en.Interactive {
                                         var1388 = false;
                                     }
                                 }
+                                var var1398: Bool;
                                 if (!var1388) {
+                                    var var1390: LevelMap;
                                     if (this._level == null) {
                                         var1390 = null;
                                     } else {
                                         var1390 = this._level.map;
                                     }
+                                    var var1392: Int;
                                     var1392 = cast(null, Int);
+                                    var wid13: Int;
                                     wid13 = var1390.wid;
+                                    var var1395: Int;
                                     var1395 = var1295 + var1167 * var1390.wid;
                                     if (var1395 >= var1390.fastSpots.length) {
                                         var1398 = false;
                                     } else {
+                                        var fastSpots5: Array<SpotFlags>;
                                         fastSpots5 = cast var1390.fastSpots;
+                                        var var1401: SpotFlags;
                                         var1401 = var1390.fastSpots[var1395];
                                         if (var1401 != null) {
+                                            var var1405: Int;
                                             if (var1392 > 31) {
                                                 var1405 = var1401.high;
                                             } else {
@@ -2593,6 +2439,7 @@ class CursedChest extends en.Interactive {
                                     var1169 = false;
                                     break;
                                 }
+                                var var1411: Int;
                                 var1411 = var1166 - var1162;
                                 var1166 = var1411;
                                 if (var1411 < 0) {
@@ -2604,20 +2451,30 @@ class CursedChest extends en.Interactive {
                         var867 = var1169;
                     }
                 } else {
+                    var var1415: Int;
                     var1415 = var876;
+                    var var1416: Int;
                     var1416 = var889;
+                    var var1417: Int;
                     var1417 = var898;
+                    var var1418: Int;
                     var1418 = var911;
+                    var var1419: ((Int, Int) -> Bool);
                     if (false) {
                         var1419 = this.isPositionEmptyWithoutOneWay;
                     } else {
                         var1419 = this.isPositionEmpty;
                     }
                     if (var1419(var876, var889) && var1419(var898, var911)) {
+                        var var1423: Int;
                         var1423 = var911 - var889;
+                        var var1424: Int;
                         var1424 = var898 - var876;
+                        var var1426: Int;
                         var1426 = (var1423 < 0 ? -var1423 : var1423);
+                        var var1428: Int;
                         var1428 = (var1424 < 0 ? -var1424 : var1424);
+                        var var1429: Bool;
                         var1429 = var1426 > var1428;
                         if (var1426 > var1428) {
                             var1415 = var889;
@@ -2626,28 +2483,40 @@ class CursedChest extends en.Interactive {
                             var1418 = var898;
                         }
                         if (var1417 < var1415) {
+                            var var1430: Int;
                             var1430 = var1415;
                             var1415 = var1417;
                             var1417 = var1430;
+                            var var1431: Int;
                             var1431 = var1416;
                             var1416 = var1418;
                             var1418 = var1431;
                         }
+                        var var1432: Int;
                         var1432 = var1417 - var1415;
+                        var var1433: Int;
                         var1433 = var1418 - var1416;
+                        var var1437: Int;
                         var1437 = Math.floor((var1418 - var1416 < 0 ? -var1433 : var1433));
+                        var var1441: Int;
                         var1441 = Math.floor(var1432 / 2.0);
+                        var var1442: Int;
                         var1442 = var1416;
+                        var var1443: Int;
                         var1443 = (var1416 < var1418 ? 1 : -1);
+                        var var1444: Bool;
                         var1444 = true;
                         if (var1429) {
+                            var var1447: Int;
                             var1447 = var1417 + 1;
                             for (var1448 in var1415...var1447) {
+                                var var1449: Bool;
                                 var1449 = var1419(var1442, var1448);
                                 if (!var1449) {
                                     var1444 = false;
                                     break;
                                 }
+                                var var1451: Int;
                                 var1451 = var1441 - var1437;
                                 var1441 = var1451;
                                 if (var1451 < 0) {
@@ -2656,13 +2525,16 @@ class CursedChest extends en.Interactive {
                                 }
                             }
                         } else {
+                            var var1457: Int;
                             var1457 = var1417 + 1;
                             for (var1458 in var1415...var1457) {
+                                var var1459: Bool;
                                 var1459 = var1419(var1458, var1442);
                                 if (!var1459) {
                                     var1444 = false;
                                     break;
                                 }
+                                var var1461: Int;
                                 var1461 = var1441 - var1437;
                                 var1441 = var1461;
                                 if (var1461 < 0) {
@@ -2684,55 +2556,78 @@ class CursedChest extends en.Interactive {
             var viewport2: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport2.tw;
             var var103: (Void -> Dynamic) = () -> viewport2.zoom;
+            var var104: (Void -> Float);
             if (var103 == null) {
                 var104 = null;
             } else {
                 var104 = () -> cast(var103(), Float);
             }
             var var105: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
+            var var106: ((Float) -> Void);
             var106 = var105;
             tw2.create_(var104, var106, null, 1.25, null, 500.0).update(viewport2.updateSizes);
             this.isFocused = true;
         } else {
             var gameHero5: en.Hero = this._level.game.hero;
+            var var1478: Float;
             if (gameHero5 == null) {
                 var1478 = 99999.0;
             } else {
+                var var1488: Float;
                 var1488 = this.cx + this.xr - (gameHero5.cx + gameHero5.xr);
+                var var1502: Float;
                 var1502 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero5.cy + gameHero5.yr - 0.020833333333333332 * gameHero5.hei);
                 var1478 = var1488 * var1488 + var1502 * var1502;
             }
+            var var2152: Bool;
             if (!(100.0 < var1478)) {
+                var gameHero6: en.Hero;
                 gameHero6 = this._level.game.hero;
+                var var1537: Bool;
                 if (!Std.is(gameHero6, en.inter.Door) && !Std.is(gameHero6, en.active.EtheralDoorSocle)) {
                     var1537 = false;
                 } else {
+                    var var1517: LevelMap;
                     if (this._level == null) {
                         var1517 = null;
                     } else {
                         var1517 = this._level.map;
                     }
+                    var cx4: Int;
                     cx4 = gameHero6.cx;
+                    var cy4: Int;
                     cy4 = gameHero6.cy;
                     var1537 = cx4 < 0 || cx4 >= var1517.wid || cy4 < 0 || cy4 >= var1517.hei || var1517.collisions[cx4 + cy4 * var1517.wid] & 1 != 0;
                 }
+                var var1553: Bool;
                 if (var1537) {
                     var1553 = super.sightCheckCase(gameHero6.cx - 1, gameHero6.cy, false, null) || super.sightCheckCase(gameHero6.cx + 1, gameHero6.cy, false, null);
                 } else {
+                    var var1562: Int;
                     var1562 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                    var var1575: Int;
                     var1575 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                    var var1584: Int;
                     var1584 = Std.int((gameHero6.cx + gameHero6.xr) * 24.0 / 24.0);
+                    var var1597: Int;
                     var1597 = Std.int(((gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5) / 24.0);
                     if (null != null) {
+                        var var1598: Int;
                         var1598 = var1562;
+                        var var1599: Int;
                         var1599 = var1575;
+                        var var1600: Int;
                         var1600 = var1584;
+                        var var1601: Int;
                         var1601 = var1597;
+                        var var1603: LevelMap;
                         if (this._level == null) {
                             var1603 = null;
                         } else {
                             var1603 = this._level.map;
                         }
+                        var var1639: LevelMap;
+                        var var1694: Bool;
                         if (var1562 >= 0 && var1562 < var1603.wid && var1575 >= 0 && var1575 < var1603.hei) {
                             if (var1562 < 0 || var1562 >= var1603.wid || var1575 < 0 || var1575 >= var1603.hei || var1603.collisions[var1562 + var1575 * var1603.wid] & 1 != 0 && var1603.collisions[var1562 + var1575 * var1603.wid] & 4 == 0) {
                                 if (false) {
@@ -2784,19 +2679,25 @@ class CursedChest extends en.Interactive {
                                 var1694 = false;
                             }
                         }
+                        var var1704: Bool;
                         if (!var1694) {
+                            var var1696: LevelMap;
                             if (this._level == null) {
                                 var1696 = null;
                             } else {
                                 var1696 = this._level.map;
                             }
+                            var var1698: Int;
                             var1698 = cast(null, Int);
+                            var var1701: Int;
                             var1701 = var1562 + var1575 * var1696.wid;
                             if (var1701 >= var1696.fastSpots.length) {
                                 var1704 = false;
                             } else {
+                                var var1707: SpotFlags;
                                 var1707 = var1696.fastSpots[var1701];
                                 if (var1707 != null) {
+                                    var var1711: Int;
                                     if (var1698 > 31) {
                                         var1711 = var1707.high;
                                     } else {
@@ -2810,12 +2711,16 @@ class CursedChest extends en.Interactive {
                         } else {
                             var1704 = true;
                         }
+                        var var1831: Bool;
                         if (var1704) {
+                            var var1717: LevelMap;
                             if (this._level == null) {
                                 var1717 = null;
                             } else {
                                 var1717 = this._level.map;
                             }
+                            var var1753: LevelMap;
+                            var var1808: Bool;
                             if (var1584 >= 0 && var1584 < var1717.wid && var1597 >= 0 && var1597 < var1717.hei) {
                                 if (var1584 < 0 || var1584 >= var1717.wid || var1597 < 0 || var1597 >= var1717.hei || var1717.collisions[var1584 + var1597 * var1717.wid] & 1 != 0 && var1717.collisions[var1584 + var1597 * var1717.wid] & 4 == 0) {
                                     if (false) {
@@ -2867,19 +2772,25 @@ class CursedChest extends en.Interactive {
                                     var1808 = false;
                                 }
                             }
+                            var var1818: Bool;
                             if (!var1808) {
+                                var var1810: LevelMap;
                                 if (this._level == null) {
                                     var1810 = null;
                                 } else {
                                     var1810 = this._level.map;
                                 }
+                                var var1812: Int;
                                 var1812 = cast(null, Int);
+                                var var1815: Int;
                                 var1815 = var1584 + var1597 * var1810.wid;
                                 if (var1815 >= var1810.fastSpots.length) {
                                     var1818 = false;
                                 } else {
+                                    var var1821: SpotFlags;
                                     var1821 = var1810.fastSpots[var1815];
                                     if (var1821 != null) {
+                                        var var1825: Int;
                                         if (var1812 > 31) {
                                             var1825 = var1821.high;
                                         } else {
@@ -2900,10 +2811,15 @@ class CursedChest extends en.Interactive {
                         if (var1831) {
                             var1553 = false;
                         } else {
+                            var var1834: Int;
                             var1834 = var1597 - var1575;
+                            var var1835: Int;
                             var1835 = var1584 - var1562;
+                            var var1837: Int;
                             var1837 = (var1834 < 0 ? -var1834 : var1834);
+                            var var1839: Int;
                             var1839 = (var1835 < 0 ? -var1835 : var1835);
+                            var var1840: Bool;
                             var1840 = var1837 > var1839;
                             if (var1837 > var1839) {
                                 var1598 = var1575;
@@ -2912,36 +2828,56 @@ class CursedChest extends en.Interactive {
                                 var1601 = var1584;
                             }
                             if (var1600 < var1598) {
+                                var var1841: Int;
                                 var1841 = var1598;
                                 var1598 = var1600;
                                 var1600 = var1841;
+                                var var1842: Int;
                                 var1842 = var1599;
                                 var1599 = var1601;
                                 var1601 = var1842;
                             }
+                            var var1843: Int;
                             var1843 = var1600 - var1598;
+                            var var1844: Int;
                             var1844 = var1601 - var1599;
+                            var var1848: Int;
                             var1848 = Math.floor((var1601 - var1599 < 0 ? -var1844 : var1844));
+                            var var1852: Int;
                             var1852 = Math.floor(var1843 / 2.0);
+                            var var1853: Int;
                             var1853 = var1599;
+                            var var1854: Int;
                             var1854 = (var1599 < var1601 ? 1 : -1);
+                            var var1855: Bool;
                             var1855 = true;
                             if (var1840) {
+                                var var1858: Int;
                                 var1858 = var1600 + 1;
                                 for (var1859 in var1598...var1858) {
+                                    var var1861: LevelMap;
                                     if (this._level == null) {
                                         var1861 = null;
                                     } else {
                                         var1861 = this._level.map;
                                     }
+                                    var var1897: LevelMap;
+                                    var var1903: Array<Int>;
+                                    var var1904: Int;
+                                    var var1906: Int;
+                                    var var1908: Int;
+                                    var var1952: Bool;
                                     if (var1853 >= 0 && var1853 < var1861.wid && var1859 >= 0 && var1859 < var1861.hei) {
+                                        var var1883: Bool;
                                         if (var1853 >= 0 && var1853 < var1861.wid && var1859 >= 0 && var1859 < var1861.hei) {
+                                            var wid14: Int;
                                             wid14 = var1861.wid;
                                             var1883 = var1861.collisions[var1853 + var1859 * var1861.wid] & 1 != 0;
                                         } else {
                                             var1883 = true;
                                         }
                                         if (var1883) {
+                                            var wid15: Int;
                                             wid15 = var1861.wid;
                                             if (var1861.collisions[var1853 + var1859 * var1861.wid] & 4 == 0) {
                                                 if (false) {
@@ -3004,21 +2940,29 @@ class CursedChest extends en.Interactive {
                                             var1952 = false;
                                         }
                                     }
+                                    var var112: Bool;
                                     if (!var1952) {
+                                        var var1954: LevelMap;
                                         if (this._level == null) {
                                             var1954 = null;
                                         } else {
                                             var1954 = this._level.map;
                                         }
+                                        var var1956: Int;
                                         var1956 = cast(null, Int);
+                                        var wid16: Int;
                                         wid16 = var1954.wid;
+                                        var var1959: Int;
                                         var1959 = var1853 + var1859 * var1954.wid;
                                         if (var1959 >= var1954.fastSpots.length) {
                                             var112 = false;
                                         } else {
+                                            var fastSpots6: Array<SpotFlags>;
                                             fastSpots6 = cast var1954.fastSpots;
+                                            var var1964: SpotFlags;
                                             var1964 = var1954.fastSpots[var1959];
                                             if (var1964 != null) {
+                                                var var1968: Int;
                                                 if (var1956 > 31) {
                                                     var1968 = var1964.high;
                                                 } else {
@@ -3036,6 +2980,7 @@ class CursedChest extends en.Interactive {
                                         var1855 = false;
                                         break;
                                     }
+                                    var var1974: Int;
                                     var1974 = var1852 - var1848;
                                     var1852 = var1974;
                                     if (var1974 < 0) {
@@ -3044,21 +2989,32 @@ class CursedChest extends en.Interactive {
                                     }
                                 }
                             } else {
+                                var var1980: Int;
                                 var1980 = var1600 + 1;
                                 for (var1981 in var1598...var1980) {
+                                    var var1983: LevelMap;
                                     if (this._level == null) {
                                         var1983 = null;
                                     } else {
                                         var1983 = this._level.map;
                                     }
+                                    var var2019: LevelMap;
+                                    var var2025: Array<Int>;
+                                    var var2026: Int;
+                                    var var2028: Int;
+                                    var var2030: Int;
+                                    var var2074: Bool;
                                     if (var1981 >= 0 && var1981 < var1983.wid && var1853 >= 0 && var1853 < var1983.hei) {
+                                        var var2005: Bool;
                                         if (var1981 >= 0 && var1981 < var1983.wid && var1853 >= 0 && var1853 < var1983.hei) {
+                                            var wid17: Int;
                                             wid17 = var1983.wid;
                                             var2005 = var1983.collisions[var1981 + var1853 * var1983.wid] & 1 != 0;
                                         } else {
                                             var2005 = true;
                                         }
                                         if (var2005) {
+                                            var wid18: Int;
                                             wid18 = var1983.wid;
                                             if (var1983.collisions[var1981 + var1853 * var1983.wid] & 4 == 0) {
                                                 if (false) {
@@ -3121,21 +3077,29 @@ class CursedChest extends en.Interactive {
                                             var2074 = false;
                                         }
                                     }
+                                    var var2084: Bool;
                                     if (!var2074) {
+                                        var var2076: LevelMap;
                                         if (this._level == null) {
                                             var2076 = null;
                                         } else {
                                             var2076 = this._level.map;
                                         }
+                                        var var2078: Int;
                                         var2078 = cast(null, Int);
+                                        var wid19: Int;
                                         wid19 = var2076.wid;
+                                        var var2081: Int;
                                         var2081 = var1981 + var1853 * var2076.wid;
                                         if (var2081 >= var2076.fastSpots.length) {
                                             var2084 = false;
                                         } else {
+                                            var fastSpots7: Array<SpotFlags>;
                                             fastSpots7 = cast var2076.fastSpots;
+                                            var var2087: SpotFlags;
                                             var2087 = var2076.fastSpots[var2081];
                                             if (var2087 != null) {
+                                                var var2091: Int;
                                                 if (var2078 > 31) {
                                                     var2091 = var2087.high;
                                                 } else {
@@ -3153,6 +3117,7 @@ class CursedChest extends en.Interactive {
                                         var1855 = false;
                                         break;
                                     }
+                                    var var2097: Int;
                                     var2097 = var1852 - var1848;
                                     var1852 = var2097;
                                     if (var2097 < 0) {
@@ -3164,20 +3129,30 @@ class CursedChest extends en.Interactive {
                             var1553 = var1855;
                         }
                     } else {
+                        var var2101: Int;
                         var2101 = var1562;
+                        var var2102: Int;
                         var2102 = var1575;
+                        var var2103: Int;
                         var2103 = var1584;
+                        var var2104: Int;
                         var2104 = var1597;
+                        var var2105: ((Int, Int) -> Bool);
                         if (false) {
                             var2105 = this.isPositionEmptyWithoutOneWay;
                         } else {
                             var2105 = this.isPositionEmpty;
                         }
                         if (var2105(var1562, var1575) && var2105(var1584, var1597)) {
+                            var var2109: Int;
                             var2109 = var1597 - var1575;
+                            var var2110: Int;
                             var2110 = var1584 - var1562;
+                            var var2112: Int;
                             var2112 = (var2109 < 0 ? -var2109 : var2109);
+                            var var2114: Int;
                             var2114 = (var2110 < 0 ? -var2110 : var2110);
+                            var var2115: Bool;
                             var2115 = var2112 > var2114;
                             if (var2112 > var2114) {
                                 var2101 = var1575;
@@ -3186,28 +3161,40 @@ class CursedChest extends en.Interactive {
                                 var2104 = var1584;
                             }
                             if (var2103 < var2101) {
+                                var var2116: Int;
                                 var2116 = var2101;
                                 var2101 = var2103;
                                 var2103 = var2116;
+                                var var2117: Int;
                                 var2117 = var2102;
                                 var2102 = var2104;
                                 var2104 = var2117;
                             }
+                            var var2118: Int;
                             var2118 = var2103 - var2101;
+                            var var2119: Int;
                             var2119 = var2104 - var2102;
+                            var var2123: Int;
                             var2123 = Math.floor((var2104 - var2102 < 0 ? -var2119 : var2119));
+                            var var2127: Int;
                             var2127 = Math.floor(var2118 / 2.0);
+                            var var2128: Int;
                             var2128 = var2102;
+                            var var2129: Int;
                             var2129 = (var2102 < var2104 ? 1 : -1);
+                            var var2130: Bool;
                             var2130 = true;
                             if (var2115) {
+                                var var2133: Int;
                                 var2133 = var2103 + 1;
                                 for (var2134 in var2101...var2133) {
+                                    var var2135: Bool;
                                     var2135 = var2105(var2128, var2134);
                                     if (!var2135) {
                                         var2130 = false;
                                         break;
                                     }
+                                    var var2137: Int;
                                     var2137 = var2127 - var2123;
                                     var2127 = var2137;
                                     if (var2137 < 0) {
@@ -3216,13 +3203,16 @@ class CursedChest extends en.Interactive {
                                     }
                                 }
                             } else {
+                                var var2143: Int;
                                 var2143 = var2103 + 1;
                                 for (var2144 in var2101...var2143) {
+                                    var var2145: Bool;
                                     var2145 = var2105(var2144, var2128);
                                     if (!var2145) {
                                         var2130 = false;
                                         break;
                                     }
+                                    var var2147: Int;
                                     var2147 = var2127 - var2123;
                                     var2127 = var2147;
                                     if (var2147 < 0) {
@@ -3242,15 +3232,21 @@ class CursedChest extends en.Interactive {
                 var2152 = true;
             }
             if (var2152 && this.isFocused) {
+                var viewport3: Viewport;
                 viewport3 = this._level.viewport;
+                var tw3: Tweenie;
                 tw3 = viewport3.tw;
+                var var2158: (Void -> Dynamic);
                 var2158 = () -> viewport3.zoom;
+                var var2159: (Void -> Float);
                 if (var2158 == null) {
                     var2159 = null;
                 } else {
                     var2159 = () -> cast(var2158(), Float);
                 }
+                var var2160: ((Dynamic) -> Void);
                 var2160 = (var1) -> viewport3.set_zoom(cast(var1, Float));
+                var var2161: ((Float) -> Void);
                 var2161 = var2160;
                 tw3.create_(var2159, var2161, null, 1.0, null, 500.0).update(viewport3.updateSizes);
                 this.isFocused = false;
@@ -3262,9 +3258,13 @@ class CursedChest extends en.Interactive {
             if (this.life > 0 && !this.destroyed) {
                 super.say(var2218, null, null, null);
                 if (this.lastSay != null) {
+                    var cd4: tool.Cooldown;
                     cd4 = this.cd;
+                    var cd5: tool.Cooldown;
                     cd5 = this.cd;
+                    var get4: tool.Cooldown.CdInst;
                     get4 = this.cd.fastCheck.get(226492416);
+                    var var2232: Float;
                     if (get4 == null) {
                         var2232 = 0.0;
                     } else {
@@ -3279,10 +3279,6 @@ class CursedChest extends en.Interactive {
     }
 
     public override function onAttackMissedEarly(atk: tool.atk.AttackData): Void {
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
-        var var100: Float;
         var atkSource: Entity = atk.source;
         if (Std.downcast(atkSource, en.mob.S_Cat) != null && !this.cd._hasSetS(1201668096, 8.0, false)) {
             this.cd._setS(1115684864, (4.3 + Math.random() * 0.2999999999999998), false);
@@ -3290,9 +3286,13 @@ class CursedChest extends en.Interactive {
             if (this.life > 0 && !this.destroyed) {
                 super.say(var24, null, null, null);
                 if (this.lastSay != null) {
+                    var cd4: tool.Cooldown;
                     cd4 = this.cd;
+                    var cd5: tool.Cooldown;
                     cd5 = this.cd;
+                    var get4: tool.Cooldown.CdInst;
                     get4 = this.cd.fastCheck.get(226492416);
+                    var var100: Float;
                     if (get4 == null) {
                         var100 = 0.0;
                     } else {
@@ -3315,13 +3315,6 @@ class CursedChest extends en.Interactive {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var out6: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var var3: Int = (this.isOpen ? 1 : 0);
         var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -3346,23 +3339,30 @@ class CursedChest extends en.Interactive {
         } else {
             var var35: Int = contents2.length + 1;
             if (var35 >= 0 && var35 < 128) {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = var35;
             } else {
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
                     (@:privateAccess out5.__expand(0));
                 }
+                var b5: hl.Bytes;
                 b5 = (@:privateAccess out5.b);
+                var pos5: Int;
                 pos5 = (@:privateAccess out5.pos);
                 @:privateAccess out5.pos = pos5 + 1;
                 b5[pos5] = 128;
+                var out6: haxe.io.BytesBuffer;
                 out6 = __ctx.out;
                 if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
                     (@:privateAccess out6.__expand(0));
@@ -3508,8 +3508,6 @@ class CursedChest extends en.Interactive {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var13: Array<tool.InventItem>;
-        var e0: tool.InventItem;
         super.unserialize(__ctx);
         this.isOpen = __ctx.input.get(__ctx.inPos++) != 0;
         this.opener = (cast __ctx.getRef(en.Hero, en.Hero.__clid) : en.Hero);
@@ -3518,12 +3516,14 @@ class CursedChest extends en.Interactive {
             var33 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var13: Array<tool.InventItem>;
         if (var33 == 0) {
             var13 = null;
         } else {
             var13 = ([] : Array<tool.InventItem>);
             var var44: Int = var33 - 1;
             for (var16 in 0...var44) {
+                var e0: tool.InventItem;
                 e0 = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
                 var13[var16] = e0;
             }

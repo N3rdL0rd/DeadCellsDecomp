@@ -405,28 +405,15 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public function getDangerousMobs(): Array<en.Mob> {
-        var var11: tool.Team.TeamMobIterator;
-        var var33: tool.Team;
-        var e: en.Mob;
-        var var20: Float;
-        var var75: Float;
-        var var82: Float;
-        var var95: Float;
-        var var28: Bool;
-        var var106: tool.Team.TeamMobIterator;
-        var var107: tool.Team;
-        var parent4: Entity;
-        var var158: Float;
-        var var160: Float;
-        var var170: Float;
-        var var185: Float;
-        var var195: Bool;
         var ret: Array<en.Mob> = ([] : Array<en.Mob>);
+        var e: en.Mob;
         if (this.cd.fastCheck.exists(1551892480)) {
             var parent2: Entity = this.parent;
+            var var11: tool.Team.TeamMobIterator;
             if (parent2._team == null) {
                 var11 = null;
             } else {
+                var var33: tool.Team;
                 var33 = parent2._team;
                 var11 = var33.opponentMobsIterator.reset(var33);
             }
@@ -439,16 +426,21 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                         break;
                     }
                     e = var11.next();
+                    var var28: Bool;
                     if (e.get_pf() == super.get_pf() && e.life > 0 && !e.destroyed) {
                         if (e.affects[5].length <= 0) {
                             if (e.affects[76].length <= 0 && this.parent.isOpponent(e)) {
+                                var var20: Float;
                                 if (e == null) {
                                     var20 = 99999.0;
                                 } else {
+                                    var var75: Float;
                                     if (e == null) {
                                         var75 = 99999.0;
                                     } else {
+                                        var var82: Float;
                                         var82 = this.cx + this.xr - (e.cx + e.xr);
+                                        var var95: Float;
                                         var95 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                                         var75 = var82 * var82 + var95 * var95;
                                     }
@@ -473,9 +465,11 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             }
         } else {
             var parent3: Entity = this.parent;
+            var var106: tool.Team.TeamMobIterator;
             if (parent3._team == null) {
                 var106 = null;
             } else {
+                var var107: tool.Team;
                 var107 = parent3._team;
                 var106 = var107.opponentMobsIterator.reset(var107);
             }
@@ -488,17 +482,23 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                         break;
                     }
                     e = var106.next();
+                    var var195: Bool;
                     if (e.get_pf() == super.get_pf() && e.life > 0 && !e.destroyed) {
                         if (e.affects[5].length <= 0) {
                             if (e.affects[76].length <= 0 && this.parent.isOpponent(e)) {
+                                var parent4: Entity;
                                 parent4 = this.parent;
+                                var var158: Float;
                                 if (parent4 == null) {
                                     var158 = 99999.0;
                                 } else {
+                                    var var160: Float;
                                     if (parent4 == null) {
                                         var160 = 99999.0;
                                     } else {
+                                        var var170: Float;
                                         var170 = e.cx + e.xr - (parent4.cx + parent4.xr);
+                                        var var185: Float;
                                         var185 = e.cy + e.yr - 0.020833333333333332 * e.hei - (parent4.cy + parent4.yr - 0.020833333333333332 * parent4.hei);
                                         var160 = var170 * var170 + var185 * var185;
                                     }
@@ -2073,14 +2073,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public function mushExplose(range: Float): Void {
-        var ang: Float;
-        var var109: pr.Level;
-        var var114: Float;
-        var var115: Float;
-        var var118: Float;
-        var var127: Float;
-        var var128: Float;
-        var var147: Float;
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 11141120, range * 24.0 * 1.3, 2.5, 1.5, null);
         this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, range * 24.0, 11141120, 12277077);
         this._level.fx.bloodHitFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 1);
@@ -2088,14 +2080,22 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var n: Int = 12;
         var dist: Int = 12;
         for (x in 0...n) {
+            var ang: Float;
             ang = Math.PI * 2.0 / n * x;
+            var var109: pr.Level;
             var109 = this._level;
+            var var114: Float;
             var114 = (this.cx + this.xr) * 24.0;
+            var var115: Float;
             var115 = Math.cos(ang);
+            var var118: Float;
             var118 = var114 + var115 * dist;
+            var var127: Float;
             var127 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var var128: Float;
             var128 = Math.sin(ang);
             Splatter.directionalThin(var109, var118, var127 + var128 * dist, ang, 100.0 + Math.random() * 50.0);
+            var var147: Float;
             var147 = ang + (0.1 + Math.random() * 0.4) * (Std.random(2) * 2 - 1);
             ang = var147;
             Splatter.directionalThin(this._level, (this.cx + this.xr) * 24.0 + Math.cos(ang) * dist * (1.5 + Math.random() * 0.5), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(ang) * dist * (1.5 + Math.random() * 0.5), ang, 100.0 + Math.random() * 50.0);
@@ -2223,22 +2223,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public override function onTouch(e: Entity): Void {
-        var a: tool.atk.AttackData;
-        var factor: Float;
-        var nnFactor: Float;
-        var propsPower2: Dynamic;
-        var var106: Float;
-        var typeof2: Type.ValueType;
-        var var50: String;
-        var var42: Array<Float>;
-        var var122: Float;
-        var var32: Float;
-        var var45: Float;
-        var var152: Float;
-        var var170: Float;
-        var var185: Float;
-        var var191: Float;
-        var eCd: tool.Cooldown;
         super.onTouch(e);
         if (this.cd.fastCheck.exists(134217728) && e == this.chargingTarget) {
             if (Std.is(this.parent, en.Hero)) {
@@ -2247,18 +2231,25 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             if (this.cd.fastCheck.exists(1551892480)) {
                 this.explosion.prepare(null);
             } else {
+                var a: tool.atk.AttackData;
                 a = tool.atk.AttackUtils.createFromHeroItem(this, this.item, this.chargingSkillInf.power);
                 tool.atk.AttackUtils.hit(a, e);
                 this._level.fx.playEnmAnim("fxPetHardyCharge/fxPetHardyCharge", (this.cx + this.xr) * 24.0 + this.dir * 24 * 0.5, (this.cy + this.yr) * 24.0, this.dir, 0.75, null, null);
                 if (a.isSuccess()) {
+                    var factor: Float;
                     factor = e.getDiminishingFactor(58, 1, 3, null);
+                    var nnFactor: Float;
                     nnFactor = Math.max(0.25, factor);
                     e.bump(cast(this.chargingSkillInf.props.x, Float) * this.dir * nnFactor, cast(this.chargingSkillInf.props.y, Float) * nnFactor, null);
                     e.setAffectS(8, factor * 0.5);
+                    var propsPower2: Dynamic;
                     propsPower2 = this.chargingSkillInf.props.power2;
+                    var var106: Float;
+                    var var45: Float;
                     if (propsPower2 == null) {
                         var106 = 0.0;
                     } else {
+                        var typeof2: Type.ValueType;
                         typeof2 = Type.typeof(propsPower2);
                         switch (typeof2) {
                             case TInt, TFloat:
@@ -2270,6 +2261,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                     if (var39 != String) {
                                         var106 = 0.0;
                                     } else {
+                                        var var50: String;
                                         if (propsPower2 == null) {
                                             var50 = null;
                                         } else {
@@ -2278,10 +2270,13 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                         var106 = cast(Std.parseInt("0x" + var50.substr(1, 999)), Int);
                                     }
                                 } else {
+                                    var var42: Array<Float>;
                                     var42 = propsPower2;
                                     if (var42.length == 1) {
                                         if (!false && !Cdb.NO_RANDOM) {
+                                            var var122: Float;
                                             var122 = var42[0];
+                                            var var32: Float;
                                             if (null == null) {
                                                 var32 = 0.9 + Math.random() * 0.20000000000000007;
                                             } else {
@@ -2290,6 +2285,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                                 var32 = 0.9 + ((Std.int(var45) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                             }
                                             var45 = var122 * var32;
+                                            var var152: Float;
                                             if (Type.typeof(var42[0]) == Type.ValueType.TInt) {
                                                 var152 = Std.int((var45 > 0.0 ? var45 + 0.5 : (var45 < 0.0 ? var45 - 0.5 : 0.0)));
                                             } else {
@@ -2304,10 +2300,13 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                                             var106 = (var42[0] + var42[1]) * 0.5;
                                         } else {
                                             if (null == null) {
+                                                var var170: Float;
                                                 var170 = var42[0];
                                                 var106 = var170 + Math.random() * (var42[1] - var170);
                                             } else {
+                                                var var185: Float;
                                                 var185 = var42[0];
+                                                var var191: Float;
                                                 var191 = (null.seed * 16807.0) % 2147483647.0;
                                                 null.seed = var191;
                                                 var106 = var185 + ((Std.int(var191) & 1073741823) : Int) % 10007 / 10007.0 * (var42[1] - var185);
@@ -2323,6 +2322,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     var45 *= 1.0 + this.item.getDamageBonus();
                     var45 *= nnFactor;
                     e.setAffectS(104, 0.66, var45, null);
+                    var eCd: tool.Cooldown;
                     eCd = e.cd;
                     eCd._setF(1553989632, cast(this.chargingSkillInf.props.delay, Float) * e.cd.baseFps, false);
                 }
@@ -2345,15 +2345,14 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public override function behaviourAi(): Void {
-        var chargingTarget2: en.Mob;
-        var var41: Bool;
-        var var48: Bool;
-        var length2: Int;
         if (this.parent.life <= 0 || this.cd.fastCheck.exists(73400320) || this.explosion.chargeF > 0.0 || this.chargingSkill.chargeF > 0.0) {
             return;
         }
+        var var48: Bool;
         if (this.cd.fastCheck.exists(134217728)) {
+            var var41: Bool;
             if (this.parent.affects[48].length <= 0 && this.chargingTarget != null) {
+                var chargingTarget2: en.Mob;
                 chargingTarget2 = this.chargingTarget;
                 var41 = !(chargingTarget2.life > 0 && !chargingTarget2.destroyed);
             } else {
@@ -2377,6 +2376,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     } else {
                         if (this.affects[23].length <= 0) {
                             if (!this.cd.fastCheck.exists(134217728)) {
+                                var length2: Int;
                                 length2 = this.getDangerousMobs().length;
                                 if (length2 > 0 && this.chargingSkill.canUse()) {
                                     this.chargingSkill.prepare(null);
@@ -2420,8 +2420,8 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public override function getMoveSpeedMul(): Float {
-        var var2: Null<Float>;
         var moveSpeedMul: Float = super.getMoveSpeedMul();
+        var var2: Null<Float>;
         if (this.cd.fastCheck.exists(134217728)) {
             var2 = this.chargingSkillInf.props.speed;
         } else {
@@ -2466,8 +2466,8 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public override function postUpdate(): Void {
-        var var4: String;
         var anim: AnimManager = this.spr.get_anim();
+        var var4: String;
         if (!anim.destroyed && anim.stack.length > 0) {
             var4 = anim.stack[0].group;
         } else {
@@ -2480,17 +2480,17 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public override function noPetReaction(): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var18: Float;
         var var25: String = GetText.inlineL113(Lang.t, "U30_HARDY_NOPAT", null);
         if (this.life > 0 && !this.destroyed) {
             super.say(var25, null, null, null);
             if (this.lastSay != null) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
+                var var18: Float;
                 if (get2 == null) {
                     var18 = 0.0;
                 } else {
@@ -2504,17 +2504,17 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     }
 
     public override function petReaction(): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var18: Float;
         var var25: String = GetText.inlineL113(Lang.t, "U30_HARDY_PAT", null);
         if (this.life > 0 && !this.destroyed) {
             super.say(var25, null, null, null);
             if (this.lastSay != null) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
+                var var18: Float;
                 if (get2 == null) {
                     var18 = 0.0;
                 } else {

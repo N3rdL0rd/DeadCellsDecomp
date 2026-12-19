@@ -141,7 +141,6 @@ class BossRushMode {
     }
 
     public function onBossDeath(boss: en.interfaces.BossRushEntity, canBeLastBoss: Bool = true): Void {
-        var currentBossArray2: Array<{ var type: String; function isAlive(): Bool; function applyBossRushModifier(a0: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }): Void; }>;
         tool.log.LogUtils.logInformation("Boss " + boss.type + " died", cast { fileName: "src/tool/bossRush/BossRushMode.hx", lineNumber: 155, className: "tool.bossRush.BossRushMode", methodName: "onBossDeath" });
         if (!this.hasBossRemaining(boss) && canBeLastBoss) {
             tool.log.LogUtils.logInformation("All bosses dead, open doors", cast { fileName: "src/tool/bossRush/BossRushMode.hx", lineNumber: 158, className: "tool.bossRush.BossRushMode", methodName: "onBossDeath" });
@@ -157,6 +156,7 @@ class BossRushMode {
             if (this.isLastBossOfStage()) {
                 tool.log.LogUtils.logInformation("Stage completed, increment stage", cast { fileName: "src/tool/bossRush/BossRushMode.hx", lineNumber: 172, className: "tool.bossRush.BossRushMode", methodName: "onBossDeath" });
                 this.incrementStage();
+                var currentBossArray2: Array<{ var type: String; function isAlive(): Bool; function applyBossRushModifier(a0: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }): Void; }>;
                 currentBossArray2 = cast this.currentBossArray;
                 currentBossArray2.splice(0, currentBossArray2.length);
             }
@@ -168,15 +168,15 @@ class BossRushMode {
     }
 
     public function extractLootsFromMob(mob: en.Mob): Void {
-        var loot: LootType;
-        var doDrop: Bool;
-        var var13: Bool;
         var isLastBoss: Bool = this.isOver();
         var i: Int = 0;
+        var loot: LootType;
         while (i < mob.loots.length) {
             loot = mob.loots[i];
+            var doDrop: Bool;
             doDrop = false;
             var keep: Bool = false;
+            var var13: Bool;
             switch (loot) {
                 case MoneyGold(_):
                     var13 = true;
@@ -450,16 +450,13 @@ class BossRushMode {
     }
 
     public function getScrollRepartition(): haxe.Constraints.IMap<Dynamic, Dynamic> {
-        var var12: Int;
-        var var25: Int;
-        var var70: Int;
-        var var109: Int;
         var currentRepartition: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
         var countBrutalityUp2: Int = this.game.hero.inventory.countBrutalityUp(false);
         currentRepartition.set("Brutality", countBrutalityUp2);
         currentRepartition.set("Tactic", this.game.hero.inventory.countTacticUp(false));
         currentRepartition.set("Survival", this.game.hero.inventory.countSurvivalUp(false));
         var currentStage2: Int = this.currentStage;
+        var var12: Int;
         if (this.get_isCustomRoute()) {
             var12 = this.skippedStage;
         } else {
@@ -476,11 +473,13 @@ class BossRushMode {
         var targetRepartition: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
         var mainTier2: String = this.mainTier;
         var var63: Float = targetTotalScrolls * mainTierRatio;
+        var var25: Int;
         if (var63 > 0.0) {
             var var65: Int = Std.int(var63 + 0.5);
             var25 = (var65 < var63 ? var65 + 1 : var65);
         } else {
             if (var63 < 0.0) {
+                var var70: Int;
                 var70 = Std.int(var63 - 0.5);
                 var25 = (var70 < var63 ? var70 + 1 : var70);
             } else {
@@ -502,6 +501,7 @@ class BossRushMode {
         }
         var diffRepartition: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
         for (tier in allTiers) {
+            var var109: Int;
             var109 = (cast(targetRepartition.get(tier), Int) : Int) - (cast(currentRepartition.get(tier), Int) : Int);
             diffRepartition.set(tier, (var109 < 0 ? 0 : var109));
         }
@@ -549,17 +549,17 @@ class BossRushMode {
     }
 
     public function onLevelActivated(): Void {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var20: String;
         if (this.game.hero != null) {
             this.game.hero.interruptHeroSkills();
             this.game.hero.reduceAllActiveCooldowns(99999.0);
             var var5: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
             for (var13 in this.game.hero.inventory.items) {
                 if (var13._itemData == null) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
+                    var kind2: tool.InventItemKind;
                     kind2 = var13.kind;
+                    var var20: String;
                     switch (kind2) {
                         case Weapon(enumParam78):
                             var20 = enumParam78;

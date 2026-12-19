@@ -11,15 +11,15 @@ class PurpleTeleportLevelTransition extends cine.LevelTransition {
     public var mask: h2d.Bitmap;
 
     public function new(mainId: String, map: LevelMap, linkId: Null<Int>) {
-        var var27: Int;
-        var var32: Int;
         super(mainId, map, linkId, null);
+        var var27: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var27 = Process.CUSTOM_STAGE_WIDTH;
         } else {
             var27 = hxd.Window.getInstance().get_width();
         }
         var var5: Null<Int> = var27;
+        var var32: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var32 = Process.CUSTOM_STAGE_HEIGHT;
         } else {

@@ -15,33 +15,31 @@ class HandHook extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var49: Int;
-        var var57: Float;
-        var var59: Float;
-        var var63: Float;
-        var var65: Int;
-        var pf: Platform;
-        var var72: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
         if (super.get_cycle() < 1) {
             var owner2: en.Hero = this.owner;
             var var45: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
             if (owner2.life > 0 && !owner2.destroyed) {
+                var var49: Int;
                 var49 = (var45 > 0.0 ? 1 : -1);
+                var var57: Float;
                 var57 = 0.5 + (owner2.dx + owner2.bdx + (var45 < 0.0 ? -var45 : var45)) * 5.0;
+                var var59: Float;
                 if (owner2.get_pf() == null) {
                     var59 = 0.0;
                 } else {
+                    var var63: Float;
                     var63 = owner2.cx + owner2.xr;
+                    var var65: Int;
                     if (var49 == -1) {
                         var65 = owner2.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = owner2.get_pf();
                         var65 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var72: Float;
                     var72 = var63 - var65;
                     var59 = (var72 < 0.0 ? -var72 : var72);
                 }
@@ -54,6 +52,7 @@ class HandHook extends tool.Cooldown.Weapon {
         enemiesToDrag2.splice(0, enemiesToDrag2.length);
         var anyHit: Bool = false;
         var owner3: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner3._team == null) {
             e = null;
         } else {
@@ -61,6 +60,7 @@ class HandHook extends tool.Cooldown.Weapon {
             e = var79.opponentsIterator.reset(var79);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1, this._cycle);
@@ -102,16 +102,6 @@ class HandHook extends tool.Cooldown.Weapon {
     }
 
     public override function fixedUpdate(): Void {
-        var item2: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var27: String;
-        var var29: Float;
-        var var90: Float;
-        var eCd: tool.Cooldown;
-        var var162: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.fixedUpdate();
         if (this.shouldDrag && !this.owner.cd.fastCheck.exists(1398800384)) {
             this.shouldDrag = false;
@@ -119,10 +109,14 @@ class HandHook extends tool.Cooldown.Weapon {
             for (e in this.enemiesToDrag) {
                 if (e.life > 0 && !e.destroyed) {
                     e.setAffectS(74, 0.1);
+                    var item2: tool.InventItem;
                     item2 = this.item;
                     if (item2._itemData == null) {
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                         dataItem = Data.item;
+                        var kind2: tool.InventItemKind;
                         kind2 = item2.kind;
+                        var var27: String;
                         switch (kind2) {
                             case Weapon(enumParam185):
                                 var27 = enumParam185;
@@ -153,15 +147,20 @@ class HandHook extends tool.Cooldown.Weapon {
                         }
                         item2._itemData = dataItem.byId.get(var27);
                     }
+                    var var29: Float;
                     var29 = Const.scaleHeroValueToTier(item2._itemData.props.power2, this.owner.getRelevantTierFor(this.item));
                     var29 *= 1.0 + this.item.getDamageBonus();
                     e.setAffectS(104, 0.66, var29, null);
+                    var var90: Float;
                     var90 = cast(super.get_curSkillInf().props.duration2, Float) * e.getDiminishingFactor(70, 1, 8, null);
                     e.setAffectS(8, var90);
                     e.bump(-this.owner.dir * cast(this.wInfos.strikeChain[1].props.bump, Float), -0.4, null);
                     this.owner._level.fx.tailLineFree((e.cx + e.xr) * 24.0 - this.owner.dir * 24, (e.cy + e.yr) * 24.0 - e.hei * 0.5, (e.cx + e.xr) * 24.0 - this.owner.dir * 206, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 16717848, 0.6, 1.5, 0.6);
+                    var eCd: tool.Cooldown;
                     eCd = e.cd;
+                    var var162: Float;
                     var162 = Math.ffloor(0.5 * e.cd.baseFps * 1000.0) / 1000.0;
+                    var get2: tool.Cooldown.CdInst;
                     get2 = eCd.fastCheck.get(593494016);
                     if (get2 != null && var162 < get2.frames && false) {
                         continue;
@@ -176,6 +175,7 @@ class HandHook extends tool.Cooldown.Weapon {
                         if (get2 != null) {
                             get2.frames = var162;
                         } else {
+                            var cdInst: tool.Cooldown.CdInst;
                             cdInst = new tool.Cooldown.CdInst(593494016, var162);
                             eCd.fastCheck.set(593494016, cdInst);
                             eCd.cdList.push(cdInst);

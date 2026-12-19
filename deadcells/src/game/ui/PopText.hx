@@ -15,12 +15,6 @@ class PopText extends Process {
     public var startIGY: Float;
 
     public function new(e: Entity, str: String, col: Int, textIdx: Int, isTracked: Bool) {
-        var var58: (Void -> Float);
-        var var31: ((Float) -> Void);
-        var var74: (Void -> Float);
-        var var76: ((Float) -> Void);
-        var var86: (Void -> Float);
-        var var88: ((Float) -> Void);
         super(e._level);
         this.level = e._level;
         this.level.uiProcesses.push(this);
@@ -42,6 +36,7 @@ class PopText extends Process {
             default: 15.0;
         }
         var var29: (Void -> Dynamic) = () -> this.text.x;
+        var var58: (Void -> Float);
         if (var29 == null) {
             var58 = null;
         } else {
@@ -52,6 +47,7 @@ class PopText extends Process {
         arg0Text.posChanged = true;
         arg0Text.x = cast(_setV, Float);
     };
+        var var31: ((Float) -> Void);
         var31 = var30;
         var _tween: Tween = Tweenie.inlineL357(tw2, var58, var31, null, textX + Std.int(pixelScale * var26), 200.0);
         var tw3: Tweenie = this.tw;
@@ -59,6 +55,7 @@ class PopText extends Process {
         var random2: Int = Std.random(11);
         var var72: Float = this.get_pixelScale() * (25 + random2);
         var var73: (Void -> Dynamic) = () -> this.text.y;
+        var var74: (Void -> Float);
         if (var73 == null) {
             var74 = null;
         } else {
@@ -69,16 +66,19 @@ class PopText extends Process {
         arg0Text.posChanged = true;
         arg0Text.y = cast(_setV, Float);
     };
+        var var76: ((Float) -> Void);
         var76 = var75;
         _tween = Tweenie.inlineL357(tw3, var74, var76, null, textY - Std.int(var72), 200.0);
         var tw4: Tweenie = this.tw;
         var var85: (Void -> Dynamic) = () -> this.text.alpha;
+        var var86: (Void -> Float);
         if (var85 == null) {
             var86 = null;
         } else {
             var86 = () -> cast(var85(), Float);
         }
         var var87: ((Dynamic) -> Void) = (_setV) -> this.text.alpha = cast(_setV, Float);
+        var var88: ((Float) -> Void);
         var88 = var87;
         _tween = tw4.create_(var86, var88, cast 1, 0.0, null, cast 500);
         _tween.delayMs(1200 + str.length * 50);

@@ -768,10 +768,6 @@ class Stuff extends en.Bullet {
     }
 
     public function generateOnionSkinBetween(e: Entity, ox: Float, tx: Float, onionDist: Float): Void {
-        var var7: Float;
-        var var9: Float;
-        var var21: h2d.col.IPoint;
-        var var100: Int;
         if (onionDist <= 0.0) {
             return;
         }
@@ -779,6 +775,9 @@ class Stuff extends en.Bullet {
         var oDir: Int = (ox - tx > 0.0 ? 1 : -1);
         while (travDist < Math.abs(ox - tx)) {
             var eSpr: HSprite = e.spr;
+            var var7: Float;
+            var var9: Float;
+            var var21: h2d.col.IPoint;
             if (!eSpr.destroyed && eSpr.lib != null && eSpr.groupName != null && eSpr.frameData != null) {
                 var frameData2: FrameData = eSpr.frameData;
                 eSpr.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -817,6 +816,7 @@ class Stuff extends en.Bullet {
             eSpr.rawTile.dy = var21.y;
             var o: tool.OnionSkin = tool.OnionSkin.fromEntity(this, eSpr.rawTile.clone(), 11141323, 0.7, 0.3, true, true, 0.7);
             var parent2: Entity = this.parent;
+            var var100: Int;
             if (e == null) {
                 var100 = parent2.dir;
             } else {

@@ -67,24 +67,6 @@ class Lightning extends tool.Cooldown.Weapon {
     }
 
     public function tick(): Void {
-        var var14: Bool;
-        var c: Null<Int>;
-        var var195: Int;
-        var var30: String;
-        var var35: tool.Area;
-        var var229: tool.Area;
-        var dotDmg: Float;
-        var d1: Float;
-        var eCd: tool.Cooldown;
-        var map2: LevelMap;
-        var var379: Int;
-        var var383: Int;
-        var map3: LevelMap;
-        var var408: Int;
-        var var70: Bool;
-        var var71: SpotFlags;
-        var var416: Int;
-        var var45: Float;
         var var444: Float = 0.0;
         var var509: Float;
         var typeof2: Type.ValueType;
@@ -164,6 +146,7 @@ class Lightning extends tool.Cooldown.Weapon {
         var ownerCd: tool.Cooldown = this.owner.cd;
         var ownerCd2: tool.Cooldown = this.owner.cd;
         var var153: Float = cast(super.get_curSkillInf().props.tick, Float) * ownerCd2.baseFps;
+        var var14: Bool;
         if (ownerCd.fastCheck.exists(1281359872)) {
             var14 = true;
         } else {
@@ -180,10 +163,12 @@ class Lightning extends tool.Cooldown.Weapon {
         }
         this.ticks++;
         var propsThreshold2: Float = cast(super.get_curSkillInf().props.threshold, Float);
+        var c: Null<Int>;
         if (ratio < propsThreshold2) {
             c = super.get_curSkillInf().glowColor;
         } else {
             var propsScale: Float = cast(super.get_curSkillInf().props.scale, Float);
+            var var195: Int;
             if (propsScale >= ratio) {
                 var195 = 16762368;
             } else {
@@ -196,6 +181,7 @@ class Lightning extends tool.Cooldown.Weapon {
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item3.kind;
+            var var30: String;
             switch (kind2) {
                 case Weapon(enumParam931):
                     var30 = enumParam931;
@@ -229,6 +215,7 @@ class Lightning extends tool.Cooldown.Weapon {
         var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = item3._itemData;
         var owner12: en.Hero = this.owner;
         var th: tool.TargetHelper = owner12._team.get_targetHelper().init(owner12);
+        var var35: tool.Area;
         if (this.areas != null) {
             var35 = this.areas[super.get_cycle()];
         } else {
@@ -238,6 +225,7 @@ class Lightning extends tool.Cooldown.Weapon {
         th.filterBySight(null, 30);
         th.filterUntargetables();
         th.breakables(-10.0);
+        var var229: tool.Area;
         if (this.areas != null) {
             var229 = this.areas[super.get_cycle()];
         } else {
@@ -245,6 +233,7 @@ class Lightning extends tool.Cooldown.Weapon {
         }
         th.closestTo(th.owner, var229.widPx / 24.0, 1.0);
         var e: Entity = th.getBest();
+        var var45: Float;
         if (e != null) {
             this.owner._level.fx.lightningBolt(this.get_shootX(), this.get_shootY(), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, (8.0 + Math.random() * 7.0) * this.curveDir, cast(c, Int), cast(c, Int), null, null, null);
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -254,11 +243,14 @@ class Lightning extends tool.Cooldown.Weapon {
             a.setTag(1, !(this.ticks >= cast(super.get_curSkillInf().props.limit, Float)));
             tool.atk.AttackUtils.hit(a, e);
             if (a.isSuccess()) {
+                var dotDmg: Float;
                 dotDmg = this.owner.getDoTValue(this.item, this.itemInf.props.dps, e, this);
                 e.setAffectS(91, cast 3, dotDmg, null);
                 if (!e.cd.fastCheck.exists(1283457024)) {
+                    var d1: Float;
                     d1 = 0.1 + Math.random() * 0.19999999999999998;
                     e.setAffectS(16, d1);
+                    var eCd: tool.Cooldown;
                     eCd = e.cd;
                     eCd._setF(1283457024, (d1 + 0.2) * e.cd.baseFps, false);
                 }
@@ -270,18 +262,26 @@ class Lightning extends tool.Cooldown.Weapon {
         } else {
             var d: Int = 0;
             while (true) {
+                var var70: Bool;
                 if (d < range) {
+                    var map2: LevelMap;
                     map2 = this.owner._level.map;
+                    var var379: Int;
                     var379 = this.owner.cx + this.owner.dir * d;
+                    var var383: Int;
                     var383 = Std.int(this.get_shootY() / 24.0);
                     if (var379 < 0 || var379 >= map2.wid || var383 < 0 || var383 >= map2.hei || map2.collisions[var379 + var383 * map2.wid] & 1 != 0) {
+                        var map3: LevelMap;
                         map3 = this.owner._level.map;
+                        var var408: Int;
                         var408 = this.owner.cx + this.owner.dir * d + Std.int(this.get_shootY() / 24.0) * map3.wid;
                         if (var408 >= map3.fastSpots.length) {
                             var70 = false;
                         } else {
+                            var var71: SpotFlags;
                             var71 = map3.fastSpots[var408];
                             if (var71 != null) {
+                                var var416: Int;
                                 if (31 < 30) {
                                     var416 = var71.high;
                                 } else {

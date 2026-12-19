@@ -77,9 +77,8 @@ class Shielder extends en.Mob {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var var14: Entity;
-        var var23: Entity;
         super.onDamage(a);
+        var var14: Entity;
         if (a.carrier != null) {
             var14 = a.carrier;
         } else {
@@ -90,6 +89,7 @@ class Shielder extends en.Mob {
             var var20: Float = Std.int((aRawFinalDmg > 0.0 ? aRawFinalDmg + 0.5 : (aRawFinalDmg < 0.0 ? aRawFinalDmg - 0.5 : 0.0))) / 150.0;
             var p: Float = (var20 < 0.0 ? 0.0 : (var20 > 1.0 ? 1.0 : var20));
             var spr2: HSprite = this.spr;
+            var var23: Entity;
             if (a.carrier != null) {
                 var23 = a.carrier;
             } else {
@@ -110,8 +110,6 @@ class Shielder extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var50: Float;
-        var var59: Float;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         var sprScaleX: Float = this.spr.scaleX;
@@ -130,6 +128,7 @@ class Shielder extends en.Mob {
         this.da *= Math.pow(0.9, super.get_tmod());
         var addHS2: HSprite = this.addHS;
         addHS2.posChanged = true;
+        var var50: Float;
         if (this.spr != null) {
             var50 = this.spr.x;
         } else {
@@ -137,6 +136,7 @@ class Shielder extends en.Mob {
         }
         addHS2.x = var50;
         addHS2.posChanged = true;
+        var var59: Float;
         if (this.spr != null) {
             var59 = this.spr.y;
         } else {
@@ -157,24 +157,13 @@ class Shielder extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var77: Float;
-        var propsRange: Null<Float>;
-        var d2: Float;
-        var var190: Float;
-        var var197: Float;
-        var var210: Float;
-        var var38: Bool;
-        var var39: Room;
-        var var40: LevelMap;
-        var var41: Room;
-        var var221: LevelMap;
-        var e1: en.Mob;
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(721420288) && !this.cd.fastCheck.exists(2101346304)) {
             this.cd._setS(721420288, 4.0, false);
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(721420288);
+            var var77: Float;
             if (get3 == null) {
                 var77 = 0.0;
             } else {
@@ -192,20 +181,26 @@ class Shielder extends en.Mob {
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
+                    var propsRange: Null<Float>;
                     propsRange = this._infos.props.range;
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
+                    var d2: Float;
                     d2 = cast(propsRange, Float) * cast(this._infos.props.range, Float);
                     for (e in this._team.members) {
                         if (e == this) {
                             continue;
                         }
+                        var var38: Bool;
                         if (!super.isOpponent(e)) {
+                            var var190: Float;
                             if (e == null) {
                                 var190 = 99999.0;
                             } else {
+                                var var197: Float;
                                 var197 = this.cx + this.xr - (e.cx + e.xr);
+                                var var210: Float;
                                 var210 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                                 var190 = var197 * var197 + var210 * var210;
                             }
@@ -214,9 +209,11 @@ class Shielder extends en.Mob {
                             var38 = true;
                         }
                         if (!var38) {
+                            var var39: Room;
                             if (this._level == null) {
                                 var39 = null;
                             } else {
+                                var var40: LevelMap;
                                 if (this._level == null) {
                                     var40 = null;
                                 } else {
@@ -224,9 +221,11 @@ class Shielder extends en.Mob {
                                 }
                                 var39 = var40.getRoomAt(this.cx, this.cy);
                             }
+                            var var41: Room;
                             if (e._level == null) {
                                 var41 = null;
                             } else {
+                                var var221: LevelMap;
                                 if (e._level == null) {
                                     var221 = null;
                                 } else {
@@ -235,6 +234,7 @@ class Shielder extends en.Mob {
                                 var41 = var221.getRoomAt(e.cx, e.cy);
                             }
                             if (var39 == var41 && Std.is(e, en.Mob)) {
+                                var e1: en.Mob;
                                 e1 = (cast e : en.Mob);
                                 if (e1._infos == null) {
                                     e1._infos = Data.mob.byId.get(e1.type);

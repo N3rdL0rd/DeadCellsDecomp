@@ -3,8 +3,6 @@ package tool.twitch;
 
 class TwitchTools {
     public static function stringToTwitchMessage(data: String): tool.TwitchMessage {
-        var field2: Dynamic;
-        var d: String;
         var jsonObject: { var tags: Dynamic; } = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(data)).doParse());
         var castedObject: { var channel: String; var isWhisper: Bool; var msg: String; var tags: haxe.ds.StringMap<Dynamic>; var user: String; } = cast jsonObject;
         if (castedObject == null) {
@@ -12,7 +10,9 @@ class TwitchTools {
         }
         var tags: haxe.ds.StringMap<String> = new haxe.ds.StringMap<String>();
         for (field in Reflect.fields(jsonObject.tags)) {
+            var field2: Dynamic;
             field2 = Reflect.field(jsonObject.tags, field);
+            var d: String;
             if (field2 == null) {
                 d = null;
             } else {

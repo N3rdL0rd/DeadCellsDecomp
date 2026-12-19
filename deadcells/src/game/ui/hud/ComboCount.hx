@@ -134,26 +134,6 @@ class ComboCount extends h2d.Flow {
     }
 
     public function setValue(v: Int, mult: Float): Int {
-        var var58: Float;
-        var var68: Float;
-        var endColorS13: Int;
-        var endColorS22: Int;
-        var var136: Float;
-        var var139: Float;
-        var var145: Float;
-        var var150: Float;
-        var var158: Float;
-        var var161: Float;
-        var var167: Float;
-        var endColorS23: Int;
-        var endColorS32: Int;
-        var var200: Float;
-        var var203: Float;
-        var var209: Float;
-        var var214: Float;
-        var var222: Float;
-        var var225: Float;
-        var var231: Float;
         super.set_visible(true);
         this.value = v;
         if (this.maxCombo < this.value) {
@@ -172,6 +152,7 @@ class ComboCount extends h2d.Flow {
         }
         var var53: Float = this.sizePopLerp + this.sizePop;
         var var57: Float = this.maxSizeMult + this.sizePopLerpHoldTime - this.baseSize;
+        var var58: Float;
         if (var53 < 0.0) {
             var58 = 0.0;
         } else {
@@ -184,6 +165,7 @@ class ComboCount extends h2d.Flow {
         this.sizePopLerp = var58;
         var var62: Float = this.multSizePopLerp + this.sizePop / 2.0;
         var var67: Float = this.maxSizeMult + this.sizePopLerpHoldTime - this.multTextBaseSize;
+        var var68: Float;
         if (var62 < 0.0) {
             var68 = 0.0;
         } else {
@@ -210,26 +192,44 @@ class ComboCount extends h2d.Flow {
             this.text.set_textColor(Std.int((var22 > 0.0 ? var22 + 0.5 : (var22 < 0.0 ? var22 - 0.5 : 0.0))) << 16 | Std.int((var24 > 0.0 ? var24 + 0.5 : (var24 < 0.0 ? var24 - 0.5 : 0.0))) << 8 | Std.int((var26 > 0.0 ? var26 + 0.5 : (var26 < 0.0 ? var26 - 0.5 : 0.0))));
         } else {
             if (lerpPos > 0.33 && lerpPos <= 0.66) {
+                var endColorS13: Int;
                 endColorS13 = this.endColorS1;
+                var endColorS22: Int;
                 endColorS22 = this.endColorS2;
+                var var136: Float;
                 var136 = (lerpPos - 0.33) * 3.0;
+                var var139: Float;
                 var139 = endColorS13 >>> 16;
+                var var145: Float;
                 var145 = var139 + ((endColorS22 >>> 16) - var139) * var136;
+                var var150: Float;
                 var150 = endColorS13 >>> 8 & 255;
+                var var158: Float;
                 var158 = var150 + ((endColorS22 >>> 8 & 255) - var150) * var136;
+                var var161: Float;
                 var161 = endColorS13 & 255;
+                var var167: Float;
                 var167 = var161 + ((endColorS22 & 255) - var161) * var136;
                 this.text.set_textColor(Std.int((var145 > 0.0 ? var145 + 0.5 : (var145 < 0.0 ? var145 - 0.5 : 0.0))) << 16 | Std.int((var158 > 0.0 ? var158 + 0.5 : (var158 < 0.0 ? var158 - 0.5 : 0.0))) << 8 | Std.int((var167 > 0.0 ? var167 + 0.5 : (var167 < 0.0 ? var167 - 0.5 : 0.0))));
             } else {
                 if (lerpPos > 0.66) {
+                    var endColorS23: Int;
                     endColorS23 = this.endColorS2;
+                    var endColorS32: Int;
                     endColorS32 = this.endColorS3;
+                    var var200: Float;
                     var200 = (lerpPos - 0.66) * 3.0;
+                    var var203: Float;
                     var203 = endColorS23 >>> 16;
+                    var var209: Float;
                     var209 = var203 + ((endColorS32 >>> 16) - var203) * var200;
+                    var var214: Float;
                     var214 = endColorS23 >>> 8 & 255;
+                    var var222: Float;
                     var222 = var214 + ((endColorS32 >>> 8 & 255) - var214) * var200;
+                    var var225: Float;
                     var225 = endColorS23 & 255;
+                    var var231: Float;
                     var231 = var225 + ((endColorS32 & 255) - var225) * var200;
                     this.text.set_textColor(Std.int((var209 > 0.0 ? var209 + 0.5 : (var209 < 0.0 ? var209 - 0.5 : 0.0))) << 16 | Std.int((var222 > 0.0 ? var222 + 0.5 : (var222 < 0.0 ? var222 - 0.5 : 0.0))) << 8 | Std.int((var231 > 0.0 ? var231 + 0.5 : (var231 < 0.0 ? var231 - 0.5 : 0.0))));
                 }
@@ -248,24 +248,19 @@ class ComboCount extends h2d.Flow {
     }
 
     public override function sync(ctx: h2d.RenderContext): Void {
-        var var38: Float;
-        var baseSize2: Float;
-        var maxSizeMult3: Float;
-        var text2: Text;
-        var var10: Float;
-        var var42: Float;
-        var multTextBaseSize2: Float;
-        var maxSizeMult2: Float;
-        var multText2: Text;
-        var var13: Float;
         if (pr.Game.ME != null && this.visible && (pr.Game.ME == null || !pr.Game.ME.paused)) {
             if (this.sizePopLerp > 0.0) {
                 this.sizePopLerp -= ctx.elapsedTime * this.sizePopLerpSpeed * pr.Game.ME.tmod;
                 this.multSizePopLerp -= ctx.elapsedTime * this.sizePopLerpSpeed * pr.Game.ME.tmod;
+                var var38: Float;
                 var38 = this.baseSize + this.sizePopLerp;
+                var baseSize2: Float;
                 baseSize2 = this.baseSize;
+                var maxSizeMult3: Float;
                 maxSizeMult3 = this.maxSizeMult;
+                var text2: Text;
                 text2 = this.text;
+                var var10: Float;
                 if (var38 < baseSize2) {
                     var10 = baseSize2;
                 } else {
@@ -276,10 +271,15 @@ class ComboCount extends h2d.Flow {
                     }
                 }
                 text2.customScale = var10;
+                var var42: Float;
                 var42 = this.multTextBaseSize + this.multSizePopLerp;
+                var multTextBaseSize2: Float;
                 multTextBaseSize2 = this.multTextBaseSize;
+                var maxSizeMult2: Float;
                 maxSizeMult2 = this.maxSizeMult;
+                var multText2: Text;
                 multText2 = this.multText;
+                var var13: Float;
                 if (var42 < multTextBaseSize2) {
                     var13 = multTextBaseSize2;
                 } else {

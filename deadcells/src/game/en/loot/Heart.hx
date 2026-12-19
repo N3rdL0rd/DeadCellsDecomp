@@ -94,209 +94,54 @@ class Heart extends en.Loot {
     }
 
     public override function pickUpdate(): Void {
-        var spr2: HSprite;
-        var sprX: Float;
-        var radius2: Float;
-        var var85: Float;
-        var var86: Float;
-        var hXr: Float;
-        var var87: Float;
-        var hRadius: Float;
-        var collideWithHero: Bool;
-        var hActiveSkillsManager: tool.hero.HeroActiveSkillsManager;
-        var rSkillManager: tool.hero.activeSkills.RichterActiveSkillsManager;
-        var var27: Bool;
-        var var26: LevelMap;
-        var hCy: Int;
-        var collisions2: Array<Int>;
-        var wid2: Int;
-        var var28: Int;
-        var hCy2: Int;
-        var sightCheckCase2: Bool;
-        var var159: Bool;
-        var var160: Float;
-        var xr2: Float;
-        var cy2: Int;
-        var cy3: Float;
-        var yr2: Float;
-        var var172: Float;
-        var hei2: Float;
-        var var179: Int;
-        var hCx: Int;
-        var hCx2: Float;
-        var hXr2: Float;
-        var var188: Int;
-        var hCy3: Int;
-        var hCy4: Float;
-        var hYr: Float;
-        var var193: Float;
-        var hHei: Float;
-        var var199: Int;
-        var var200: Int;
-        var var39: Int;
-        var var40: Int;
-        var var41: Int;
-        var var202: LevelMap;
-        var collisions3: Array<Int>;
-        var wid3: Int;
-        var var42: Int;
-        var var221: Bool;
-        var collisions4: Array<Int>;
-        var wid5: Int;
-        var var225: Int;
-        var var30: LevelMap;
-        var var240: Array<Int>;
-        var var243: Int;
-        var var245: Int;
-        var var258: Array<Int>;
-        var var260: Int;
-        var var269: Bool;
-        var var276: Array<Int>;
-        var var278: Int;
-        var var47: Bool;
-        var var288: LevelMap;
-        var var290: Int;
-        var wid6: Int;
-        var var293: Int;
-        var var49: Bool;
-        var var50: SpotFlags;
-        var var300: Int;
-        var var306: LevelMap;
-        var wid7: Int;
-        var var328: Bool;
-        var wid8: Int;
-        var var45: LevelMap;
-        var var51: Bool;
-        var var397: LevelMap;
-        var var399: Int;
-        var wid9: Int;
-        var var402: Int;
-        var var52: Bool;
-        var var407: SpotFlags;
-        var var411: Int;
-        var var416: Bool;
-        var var419: Int;
-        var var420: Int;
-        var var422: Int;
-        var var424: Int;
-        var var425: Bool;
-        var var426: Int;
-        var var427: Int;
-        var var428: Int;
-        var var429: Int;
-        var var431: Int;
-        var var435: Int;
-        var var56: Int;
-        var var57: Int;
-        var var436: Bool;
-        var var59: Int;
-        var var439: LevelMap;
-        var wid4: Int;
-        var var458: Bool;
-        var wid10: Int;
-        var var472: LevelMap;
-        var var65: Bool;
-        var var526: LevelMap;
-        var var528: Int;
-        var wid11: Int;
-        var var531: Int;
-        var var67: Bool;
-        var var536: SpotFlags;
-        var var540: Int;
-        var var546: Int;
-        var var552: Int;
-        var var555: LevelMap;
-        var wid12: Int;
-        var var577: Bool;
-        var wid13: Int;
-        var var591: LevelMap;
-        var var646: Bool;
-        var var648: LevelMap;
-        var var650: Int;
-        var wid14: Int;
-        var var653: Int;
-        var var656: Bool;
-        var var659: SpotFlags;
-        var var663: Int;
-        var var669: Int;
-        var var673: Int;
-        var var674: Int;
-        var var675: Int;
-        var var676: Int;
-        var var68: ((Int, Int) -> Bool);
-        var var677: Bool;
-        var var680: Int;
-        var var681: Int;
-        var var683: Int;
-        var var685: Int;
-        var var686: Bool;
-        var var687: Int;
-        var var688: Int;
-        var var689: Int;
-        var var690: Int;
-        var var694: Int;
-        var var698: Int;
-        var var699: Int;
-        var var700: Int;
-        var var701: Bool;
-        var var704: Int;
-        var var708: Int;
-        var var714: Int;
-        var var718: Int;
-        var forbiddenFx2: HSprite;
-        var cd2: Cooldown;
-        var var732: HUD;
-        var cd3: Cooldown;
-        var var734: Float;
-        var fastCheck2: haxe.ds.IntMap<Dynamic>;
-        var exists2: Bool;
-        var var737: Bool;
-        var var742: Float;
-        var var76: CdInst;
-        var cdList2: Array<CdInst>;
-        var fastCheck3: haxe.ds.IntMap<Dynamic>;
-        var fastCheck4: haxe.ds.IntMap<Dynamic>;
-        var cdList3: Array<CdInst>;
-        var cdInst: CdInst;
-        var var757: CdInst;
-        var var80: hl.Ref<Int>;
-        var var758: hl.Bytes;
-        var var759: String;
-        var var761: String;
-        var var762: hl.Ref<Int>;
-        var var763: hl.Bytes;
-        var var769: Bool;
-        var heartCounter2: HeartCounter;
         var entitiesByClass2: haxe.ds.IntMap<Dynamic> = this._level.entitiesByClass;
         var var6: Int = 60929;
         var var3: Dynamic = pr.Level.inlineL41(entitiesByClass2, var6);
         for (h in (cast var3 : Array<en.Hero>)) {
+            var spr2: HSprite;
             spr2 = this.spr;
+            var sprX: Float;
             sprX = this.spr.x;
+            var radius2: Float;
             radius2 = this.radius;
+            var var85: Float;
             var85 = sprX + this.radius;
             var6 = h.cx;
+            var var86: Float;
             var86 = var6;
+            var hXr: Float;
             hXr = h.xr;
+            var var87: Float;
             var87 = var86 + h.xr;
+            var hRadius: Float;
             hRadius = h.radius;
+            var collideWithHero: Bool;
             collideWithHero = var85 >= var87 * 24.0 - h.radius && (h.cx + h.xr) * 24.0 + h.radius >= this.spr.x - this.radius && this.spr.y + this.radius >= (h.cy + h.yr) * 24.0 - h.hei * 0.5 - h.hei * 0.5 && this.spr.y - this.radius < (h.cy + h.yr) * 24.0 - h.hei * 0.5 + h.hei * 0.5;
+            var hActiveSkillsManager: tool.hero.HeroActiveSkillsManager;
             hActiveSkillsManager = h.activeSkillsManager;
+            var rSkillManager: tool.hero.activeSkills.RichterActiveSkillsManager;
             rSkillManager = (cast h.activeSkillsManager : tool.hero.activeSkills.RichterActiveSkillsManager);
+            var var159: Bool;
             if (collideWithHero) {
+                var var27: Bool;
                 if (!Std.is(h, en.inter.Door) && !Std.is(h, en.active.EtheralDoorSocle)) {
                     var27 = false;
                 } else {
+                    var var26: LevelMap;
                     if (this._level == null) {
                         var26 = null;
                     } else {
                         var26 = this._level.map;
                     }
                     var6 = h.cx;
+                    var hCy: Int;
                     hCy = h.cy;
                     if (var6 >= 0 && var6 < var26.wid && hCy >= 0 && hCy < var26.hei) {
+                        var collisions2: Array<Int>;
                         collisions2 = var26.collisions;
+                        var wid2: Int;
                         wid2 = var26.wid;
+                        var var28: Int;
                         var28 = var6 + hCy * var26.wid;
                         var27 = collisions2[var28] & 1 != 0;
                     } else {
@@ -306,52 +151,94 @@ class Heart extends en.Loot {
                 if (var27) {
                     var6 = h.cx;
                     var6 -= 1;
+                    var hCy2: Int;
                     hCy2 = h.cy;
+                    var sightCheckCase2: Bool;
                     sightCheckCase2 = super.sightCheckCase(var6, h.cy, false, null);
                     var159 = sightCheckCase2 || super.sightCheckCase(h.cx + 1, h.cy, false, null);
                 } else {
                     var6 = this.cx;
+                    var var160: Float;
                     var160 = var6;
+                    var xr2: Float;
                     xr2 = this.xr;
                     var6 = Std.int((var160 + this.xr) * 24.0 / 24.0);
+                    var cy2: Int;
                     cy2 = this.cy;
+                    var cy3: Float;
                     cy3 = this.cy;
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var172: Float;
                     var172 = (cy3 + this.yr) * 24.0;
+                    var hei2: Float;
                     hei2 = this.hei;
+                    var var179: Int;
                     var179 = Std.int((var172 - this.hei * 0.5) / 24.0);
+                    var hCx: Int;
                     hCx = h.cx;
+                    var hCx2: Float;
                     hCx2 = h.cx;
+                    var hXr2: Float;
                     hXr2 = h.xr;
+                    var var188: Int;
                     var188 = Std.int((hCx2 + h.xr) * 24.0 / 24.0);
+                    var hCy3: Int;
                     hCy3 = h.cy;
+                    var hCy4: Float;
                     hCy4 = h.cy;
+                    var hYr: Float;
                     hYr = h.yr;
+                    var var193: Float;
                     var193 = (hCy4 + h.yr) * 24.0;
+                    var hHei: Float;
                     hHei = h.hei;
+                    var var199: Int;
                     var199 = Std.int((var193 - h.hei * 0.5) / 24.0);
                     if (null != null) {
+                        var var200: Int;
                         var200 = var6;
+                        var var39: Int;
                         var39 = var179;
+                        var var40: Int;
                         var40 = var188;
+                        var var41: Int;
                         var41 = var199;
+                        var var202: LevelMap;
                         if (this._level == null) {
                             var202 = null;
                         } else {
                             var202 = this._level.map;
                         }
+                        var var30: LevelMap;
+                        var var240: Array<Int>;
+                        var var243: Int;
+                        var var245: Int;
+                        var var258: Array<Int>;
+                        var var260: Int;
+                        var var269: Bool;
+                        var var276: Array<Int>;
+                        var var278: Int;
+                        var var47: Bool;
                         if (var6 >= 0 && var6 < var202.wid && var179 >= 0 && var179 < var202.hei) {
+                            var var221: Bool;
                             if (var6 >= 0 && var6 < var202.wid && var179 >= 0 && var179 < var202.hei) {
+                                var collisions3: Array<Int>;
                                 collisions3 = var202.collisions;
+                                var wid3: Int;
                                 wid3 = var202.wid;
+                                var var42: Int;
                                 var42 = var6 + var179 * var202.wid;
                                 var221 = collisions3[var42] & 1 != 0;
                             } else {
                                 var221 = true;
                             }
                             if (var221) {
+                                var collisions4: Array<Int>;
                                 collisions4 = var202.collisions;
+                                var wid5: Int;
                                 wid5 = var202.wid;
+                                var var225: Int;
                                 var225 = var6 + var179 * var202.wid;
                                 if (collisions4[var225] & 4 == 0) {
                                     if (false) {
@@ -438,20 +325,27 @@ class Heart extends en.Loot {
                                 var47 = false;
                             }
                         }
+                        var var49: Bool;
                         if (!var47) {
+                            var var288: LevelMap;
                             if (this._level == null) {
                                 var288 = null;
                             } else {
                                 var288 = this._level.map;
                             }
+                            var var290: Int;
                             var290 = cast(null, Int);
+                            var wid6: Int;
                             wid6 = var288.wid;
+                            var var293: Int;
                             var293 = var6 + var179 * var288.wid;
                             if (var293 >= var288.fastSpots.length) {
                                 var49 = false;
                             } else {
+                                var var50: SpotFlags;
                                 var50 = var288.fastSpots[var293];
                                 if (var50 != null) {
+                                    var var300: Int;
                                     if (var290 > 31) {
                                         var300 = var50.high;
                                     } else {
@@ -465,20 +359,27 @@ class Heart extends en.Loot {
                         } else {
                             var49 = true;
                         }
+                        var var416: Bool;
                         if (var49) {
+                            var var306: LevelMap;
                             if (this._level == null) {
                                 var306 = null;
                             } else {
                                 var306 = this._level.map;
                             }
+                            var var45: LevelMap;
+                            var var51: Bool;
                             if (var188 >= 0 && var188 < var306.wid && var199 >= 0 && var199 < var306.hei) {
+                                var var328: Bool;
                                 if (var188 >= 0 && var188 < var306.wid && var199 >= 0 && var199 < var306.hei) {
+                                    var wid7: Int;
                                     wid7 = var306.wid;
                                     var328 = var306.collisions[var188 + var199 * var306.wid] & 1 != 0;
                                 } else {
                                     var328 = true;
                                 }
                                 if (var328) {
+                                    var wid8: Int;
                                     wid8 = var306.wid;
                                     if (var306.collisions[var188 + var199 * var306.wid] & 4 == 0) {
                                         if (false) {
@@ -533,20 +434,27 @@ class Heart extends en.Loot {
                                     var51 = false;
                                 }
                             }
+                            var var52: Bool;
                             if (!var51) {
+                                var var397: LevelMap;
                                 if (this._level == null) {
                                     var397 = null;
                                 } else {
                                     var397 = this._level.map;
                                 }
+                                var var399: Int;
                                 var399 = cast(null, Int);
+                                var wid9: Int;
                                 wid9 = var397.wid;
+                                var var402: Int;
                                 var402 = var188 + var199 * var397.wid;
                                 if (var402 >= var397.fastSpots.length) {
                                     var52 = false;
                                 } else {
+                                    var var407: SpotFlags;
                                     var407 = var397.fastSpots[var402];
                                     if (var407 != null) {
+                                        var var411: Int;
                                         if (var399 > 31) {
                                             var411 = var407.high;
                                         } else {
@@ -567,10 +475,15 @@ class Heart extends en.Loot {
                         if (var416) {
                             var159 = false;
                         } else {
+                            var var419: Int;
                             var419 = var199 - var179;
+                            var var420: Int;
                             var420 = var188 - var6;
+                            var var422: Int;
                             var422 = (var419 < 0 ? -var419 : var419);
+                            var var424: Int;
                             var424 = (var420 < 0 ? -var420 : var420);
+                            var var425: Bool;
                             var425 = var422 > var424;
                             if (var422 > var424) {
                                 var200 = var179;
@@ -579,36 +492,52 @@ class Heart extends en.Loot {
                                 var41 = var188;
                             }
                             if (var40 < var200) {
+                                var var426: Int;
                                 var426 = var200;
                                 var200 = var40;
                                 var40 = var426;
+                                var var427: Int;
                                 var427 = var39;
                                 var39 = var41;
                                 var41 = var427;
                             }
+                            var var428: Int;
                             var428 = var40 - var200;
+                            var var429: Int;
                             var429 = var41 - var39;
+                            var var431: Int;
                             var431 = Math.floor((var41 - var39 < 0 ? -var429 : var429));
+                            var var435: Int;
                             var435 = Math.floor(var428 / 2.0);
+                            var var56: Int;
                             var56 = var39;
+                            var var57: Int;
                             var57 = (var39 < var41 ? 1 : -1);
+                            var var436: Bool;
                             var436 = true;
                             if (var425) {
+                                var var59: Int;
                                 var59 = var40 + 1;
                                 for (var437 in var200...var59) {
+                                    var var439: LevelMap;
                                     if (this._level == null) {
                                         var439 = null;
                                     } else {
                                         var439 = this._level.map;
                                     }
+                                    var var472: LevelMap;
+                                    var var65: Bool;
                                     if (var56 >= 0 && var56 < var439.wid && var437 >= 0 && var437 < var439.hei) {
+                                        var var458: Bool;
                                         if (var56 >= 0 && var56 < var439.wid && var437 >= 0 && var437 < var439.hei) {
+                                            var wid4: Int;
                                             wid4 = var439.wid;
                                             var458 = var439.collisions[var56 + var437 * var439.wid] & 1 != 0;
                                         } else {
                                             var458 = true;
                                         }
                                         if (var458) {
+                                            var wid10: Int;
                                             wid10 = var439.wid;
                                             if (var439.collisions[var56 + var437 * var439.wid] & 4 == 0) {
                                                 if (false) {
@@ -663,20 +592,27 @@ class Heart extends en.Loot {
                                             var65 = false;
                                         }
                                     }
+                                    var var67: Bool;
                                     if (!var65) {
+                                        var var526: LevelMap;
                                         if (this._level == null) {
                                             var526 = null;
                                         } else {
                                             var526 = this._level.map;
                                         }
+                                        var var528: Int;
                                         var528 = cast(null, Int);
+                                        var wid11: Int;
                                         wid11 = var526.wid;
+                                        var var531: Int;
                                         var531 = var56 + var437 * var526.wid;
                                         if (var531 >= var526.fastSpots.length) {
                                             var67 = false;
                                         } else {
+                                            var var536: SpotFlags;
                                             var536 = var526.fastSpots[var531];
                                             if (var536 != null) {
+                                                var var540: Int;
                                                 if (var528 > 31) {
                                                     var540 = var536.high;
                                                 } else {
@@ -694,6 +630,7 @@ class Heart extends en.Loot {
                                         var436 = false;
                                         break;
                                     }
+                                    var var546: Int;
                                     var546 = var435 - var431;
                                     var435 = var546;
                                     if (var546 < 0) {
@@ -702,21 +639,28 @@ class Heart extends en.Loot {
                                     }
                                 }
                             } else {
+                                var var552: Int;
                                 var552 = var40 + 1;
                                 for (var553 in var200...var552) {
+                                    var var555: LevelMap;
                                     if (this._level == null) {
                                         var555 = null;
                                     } else {
                                         var555 = this._level.map;
                                     }
+                                    var var591: LevelMap;
+                                    var var646: Bool;
                                     if (var553 >= 0 && var553 < var555.wid && var56 >= 0 && var56 < var555.hei) {
+                                        var var577: Bool;
                                         if (var553 >= 0 && var553 < var555.wid && var56 >= 0 && var56 < var555.hei) {
+                                            var wid12: Int;
                                             wid12 = var555.wid;
                                             var577 = var555.collisions[var553 + var56 * var555.wid] & 1 != 0;
                                         } else {
                                             var577 = true;
                                         }
                                         if (var577) {
+                                            var wid13: Int;
                                             wid13 = var555.wid;
                                             if (var555.collisions[var553 + var56 * var555.wid] & 4 == 0) {
                                                 if (false) {
@@ -771,20 +715,27 @@ class Heart extends en.Loot {
                                             var646 = false;
                                         }
                                     }
+                                    var var656: Bool;
                                     if (!var646) {
+                                        var var648: LevelMap;
                                         if (this._level == null) {
                                             var648 = null;
                                         } else {
                                             var648 = this._level.map;
                                         }
+                                        var var650: Int;
                                         var650 = cast(null, Int);
+                                        var wid14: Int;
                                         wid14 = var648.wid;
+                                        var var653: Int;
                                         var653 = var553 + var56 * var648.wid;
                                         if (var653 >= var648.fastSpots.length) {
                                             var656 = false;
                                         } else {
+                                            var var659: SpotFlags;
                                             var659 = var648.fastSpots[var653];
                                             if (var659 != null) {
+                                                var var663: Int;
                                                 if (var650 > 31) {
                                                     var663 = var659.high;
                                                 } else {
@@ -802,6 +753,7 @@ class Heart extends en.Loot {
                                         var436 = false;
                                         break;
                                     }
+                                    var var669: Int;
                                     var669 = var435 - var431;
                                     var435 = var669;
                                     if (var669 < 0) {
@@ -813,21 +765,32 @@ class Heart extends en.Loot {
                             var159 = var436;
                         }
                     } else {
+                        var var673: Int;
                         var673 = var6;
+                        var var674: Int;
                         var674 = var179;
+                        var var675: Int;
                         var675 = var188;
+                        var var676: Int;
                         var676 = var199;
+                        var var68: ((Int, Int) -> Bool);
                         if (false) {
                             var68 = this.isPositionEmptyWithoutOneWay;
                         } else {
                             var68 = this.isPositionEmpty;
                         }
+                        var var677: Bool;
                         var677 = var68(var6, var179);
                         if (var677 && var68(var188, var199)) {
+                            var var680: Int;
                             var680 = var199 - var179;
+                            var var681: Int;
                             var681 = var188 - var6;
+                            var var683: Int;
                             var683 = (var680 < 0 ? -var680 : var680);
+                            var var685: Int;
                             var685 = (var681 < 0 ? -var681 : var681);
+                            var var686: Bool;
                             var686 = var683 > var685;
                             if (var683 > var685) {
                                 var673 = var179;
@@ -836,27 +799,38 @@ class Heart extends en.Loot {
                                 var676 = var188;
                             }
                             if (var675 < var673) {
+                                var var687: Int;
                                 var687 = var673;
                                 var673 = var675;
                                 var675 = var687;
+                                var var688: Int;
                                 var688 = var674;
                                 var674 = var676;
                                 var676 = var688;
                             }
+                            var var689: Int;
                             var689 = var675 - var673;
+                            var var690: Int;
                             var690 = var676 - var674;
+                            var var694: Int;
                             var694 = Math.floor((var676 - var674 < 0 ? -var690 : var690));
+                            var var698: Int;
                             var698 = Math.floor(var689 / 2.0);
+                            var var699: Int;
                             var699 = var674;
+                            var var700: Int;
                             var700 = (var674 < var676 ? 1 : -1);
+                            var var701: Bool;
                             var701 = true;
                             if (var686) {
+                                var var704: Int;
                                 var704 = var675 + 1;
                                 for (var705 in var673...var704) {
                                     if (!var68(var699, var705)) {
                                         var701 = false;
                                         break;
                                     }
+                                    var var708: Int;
                                     var708 = var698 - var694;
                                     var698 = var708;
                                     if (var708 < 0) {
@@ -865,12 +839,14 @@ class Heart extends en.Loot {
                                     }
                                 }
                             } else {
+                                var var714: Int;
                                 var714 = var675 + 1;
                                 for (var715 in var673...var714) {
                                     if (!var68(var715, var699)) {
                                         var701 = false;
                                         break;
                                     }
+                                    var var718: Int;
                                     var718 = var698 - var694;
                                     var698 = var718;
                                     if (var718 < 0) {
@@ -893,42 +869,58 @@ class Heart extends en.Loot {
                     this.pickUp(h);
                     super.destroy();
                 } else {
+                    var forbiddenFx2: HSprite;
                     forbiddenFx2 = this.forbiddenFx;
                     this.forbiddenFx.set_visible(true);
+                    var var769: Bool;
                     if (HUD.ME.heartCounter != null) {
+                        var cd2: Cooldown;
                         cd2 = HUD.ME.cd;
+                        var var732: HUD;
                         var732 = HUD.ME;
+                        var cd3: Cooldown;
                         cd3 = var732.cd;
+                        var var734: Float;
                         var734 = 2.0 * var732.cd.baseFps;
+                        var fastCheck2: haxe.ds.IntMap<Dynamic>;
                         fastCheck2 = cd2.fastCheck;
                         var6 = 121634816;
+                        var exists2: Bool;
                         exists2 = fastCheck2.exists(var6);
+                        var var737: Bool;
                         if (exists2) {
                             var737 = true;
                         } else {
+                            var var742: Float;
                             var742 = Math.ffloor(var734 * 1000.0) / 1000.0;
                             var6 = 121634816;
+                            var var76: CdInst;
                             var76 = cd2._getCdObject(var6);
                             if (var76 == null || !(var742 < var76.frames) || !false) {
                                 if (var742 <= 0.0) {
                                     if (var76 != null) {
+                                        var cdList2: Array<CdInst>;
                                         cdList2 = cast cd2.cdList;
                                         cd2.cdList.remove(var76);
                                         var76.frames = 0.0;
                                         var76.cb = null;
+                                        var fastCheck3: haxe.ds.IntMap<Dynamic>;
                                         fastCheck3 = cd2.fastCheck;
                                         var6 = var76.k;
                                         fastCheck3.remove(var6);
                                     }
                                 } else {
+                                    var fastCheck4: haxe.ds.IntMap<Dynamic>;
                                     fastCheck4 = cd2.fastCheck;
                                     var6 = 121634816;
                                     fastCheck4.set(var6, true);
                                     if (var76 != null) {
                                         var76.frames = var742;
                                     } else {
+                                        var cdList3: Array<CdInst>;
                                         cdList3 = cast cd2.cdList;
                                         var6 = 121634816;
+                                        var cdInst: CdInst;
                                         cdInst = new CdInst(var6, var742);
                                         var6 = cdList3.push(cdInst);
                                     }
@@ -938,15 +930,22 @@ class Heart extends en.Loot {
                                         (null : () -> Dynamic)();
                                     } else {
                                         var6 = 121634816;
+                                        var var757: CdInst;
                                         var757 = cd2._getCdObject(var6);
                                         if (var757 == null) {
                                             var6 = 121634816;
+                                            var var80: hl.Ref<Int>;
                                             var80 = new hl.Ref(var6);
+                                            var var758: hl.Bytes;
                                             var758 = Native.n6267_itos(var6, var80);
+                                            var var759: String;
                                             var759 = "cannot bind onComplete(" + (@:privateAccess String.__alloc__(var758, var6));
+                                            var var761: String;
                                             var761 = var759 + "): cooldown ";
                                             var6 = 121634816;
+                                            var var762: hl.Ref<Int>;
                                             var762 = new hl.Ref(var6);
+                                            var var763: hl.Bytes;
                                             var763 = Native.n6267_itos(var6, var762);
                                             throw var761 + (@:privateAccess String.__alloc__(var763, var6)) + " isn't running";
                                         }
@@ -961,6 +960,7 @@ class Heart extends en.Loot {
                         var769 = false;
                     }
                     if (var769) {
+                        var heartCounter2: HeartCounter;
                         heartCounter2 = HUD.ME.heartCounter;
                         var6 = 16711680;
                         heartCounter2.highlight(var6, 0.5);

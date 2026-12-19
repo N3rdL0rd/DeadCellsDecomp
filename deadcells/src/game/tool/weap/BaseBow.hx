@@ -476,24 +476,11 @@ class BaseBow extends tool.Cooldown.Weapon {
     }
 
     public function shoot(bulletsOut: Array<en.Bullet>): Void {
-        var var46: Bool;
-        var area: tool.Area;
-        var owner3: en.Hero;
-        var owner2: en.Hero;
-        var cx2: Int;
-        var cx3: Float;
-        var xr2: Float;
-        var var91: Float;
-        var cy2: Int;
-        var cy3: Float;
-        var yr2: Float;
-        var var95: Float;
-        var hei2: Float;
-        var a: tool.atk.AttackData;
         this.consumeAmmo();
         this.owner._level.viewport.bumpDir(-this.owner.dir, cast 1);
         var var13: Null<Int> = 5;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
+        var var46: Bool;
         if (null != null) {
             var46 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {
@@ -516,20 +503,33 @@ class BaseBow extends tool.Cooldown.Weapon {
                 if (!entity.isBreakableByHero() && this.owner._team == this.owner._level.teamHero) {
                     continue;
                 }
+                var area: tool.Area;
                 area = new tool.Area(48.0, null);
+                var owner3: en.Hero;
                 owner3 = this.owner;
+                var owner2: en.Hero;
                 owner2 = this.owner;
+                var cx2: Int;
                 cx2 = owner3.cx;
+                var cx3: Float;
                 cx3 = owner3.cx;
+                var xr2: Float;
                 xr2 = owner3.xr;
+                var var91: Float;
                 var91 = (cx3 + owner3.xr) * 24.0 + 12.0 * this.owner.dir;
+                var cy2: Int;
                 cy2 = owner2.cy;
+                var cy3: Float;
                 cy3 = owner2.cy;
+                var yr2: Float;
                 yr2 = owner2.yr;
+                var var95: Float;
                 var95 = cy3 + owner2.yr;
+                var hei2: Float;
                 hei2 = owner2.hei;
                 area.setAbsolutePos(var91, var95 * 24.0 - owner2.hei * 0.5);
                 if (super.canHit(entity, area)) {
+                    var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromHero(this.owner, 10, this.owner.getRelevantTierFor(this.item));
                     tool.atk.AttackUtils.hit(a, entity);
                 }

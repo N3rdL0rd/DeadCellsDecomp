@@ -89,9 +89,9 @@ class UpgradeShrine extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var k: String;
         var var6: String = "";
         super.initGfx();
+        var k: String;
         if (this.item == null) {
             k = this.brokenId;
         } else {
@@ -720,9 +720,6 @@ class UpgradeShrine extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var e: HSprite;
-        var var78: Float;
-        var var99: Float;
         super.postUpdate();
         this.floatCpt += super.get_tmod();
         if (this.icon != null) {
@@ -752,11 +749,14 @@ class UpgradeShrine extends en.Interactive {
         }
         var glowsLength: Int = this.glows.length;
         for (i in 0...glowsLength) {
+            var e: HSprite;
             e = this.glows[i];
             if (this.item != null) {
+                var var78: Float;
                 var78 = 0.7 + 0.2 * Math.sin(6.28 * i / this.glows.length + pr.Game.ME.ftime * 0.04);
                 e.posChanged = true;
                 e.scaleX = var78;
+                var var99: Float;
                 var99 = 0.8 + 0.3 * Math.sin(0.5 + 3.14 * i / this.glows.length + pr.Game.ME.ftime * 0.04);
                 e.posChanged = true;
                 e.scaleY = var99;
@@ -777,10 +777,6 @@ class UpgradeShrine extends en.Interactive {
     }
 
     public function breakIt(): Void {
-        var pivot2: SpritePivot;
-        var var91: LibGroup;
-        var var93: LibGroup;
-        var var96: FrameData;
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_scroll_breakglass.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
@@ -810,6 +806,7 @@ class UpgradeShrine extends en.Interactive {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -823,6 +820,7 @@ class UpgradeShrine extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var91: LibGroup;
             if (groupName2 == null) {
                 var91 = lib3.currentGroup;
             } else {
@@ -831,11 +829,13 @@ class UpgradeShrine extends en.Interactive {
             spr2.group = var91;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var93: LibGroup;
             if (groupName3 == null) {
                 var93 = lib2.currentGroup;
             } else {
                 var93 = lib2.groups.get(groupName3);
             }
+            var var96: FrameData;
             if (var93 == null) {
                 var96 = null;
             } else {
@@ -1835,15 +1835,6 @@ class UpgradeShrine extends en.Interactive {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var bytesAlignBuffer4: hl.Bytes;
-        var bytesAlignBuffer5: hl.Bytes;
-        var out13: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var out14: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out15: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         __ctx.addKnownRef(this.item);
         var floatCpt2: Float = this.floatCpt;
@@ -1920,6 +1911,7 @@ class UpgradeShrine extends en.Interactive {
             if ((@:privateAccess out8.pos) & 3 == 0) {
                 (@:privateAccess out8.b).setF32((@:privateAccess out8.pos), dxAfterFloat2);
             } else {
+                var bytesAlignBuffer4: hl.Bytes;
                 bytesAlignBuffer4 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer4.setF32(0, dxAfterFloat2);
                 ((@:privateAccess out8.b)).blit((@:privateAccess out8.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -1952,6 +1944,7 @@ class UpgradeShrine extends en.Interactive {
             if ((@:privateAccess out11.pos) & 3 == 0) {
                 (@:privateAccess out11.b).setF32((@:privateAccess out11.pos), dyAfterFloat2);
             } else {
+                var bytesAlignBuffer5: hl.Bytes;
                 bytesAlignBuffer5 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer5.setF32(0, dyAfterFloat2);
                 ((@:privateAccess out11.b)).blit((@:privateAccess out11.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -1972,23 +1965,30 @@ class UpgradeShrine extends en.Interactive {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(brokenId2, null);
             var var205: Int = ofString2.length + 1;
             if (var205 >= 0 && var205 < 128) {
+                var out13: haxe.io.BytesBuffer;
                 out13 = __ctx.out;
                 if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
                     (@:privateAccess out13.__expand(0));
                 }
+                var b8: hl.Bytes;
                 b8 = (@:privateAccess out13.b);
+                var pos8: Int;
                 pos8 = (@:privateAccess out13.pos);
                 @:privateAccess out13.pos = pos8 + 1;
                 b8[pos8] = var205;
             } else {
+                var out14: haxe.io.BytesBuffer;
                 out14 = __ctx.out;
                 if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
                     (@:privateAccess out14.__expand(0));
                 }
+                var b9: hl.Bytes;
                 b9 = (@:privateAccess out14.b);
+                var pos9: Int;
                 pos9 = (@:privateAccess out14.pos);
                 @:privateAccess out14.pos = pos9 + 1;
                 b9[pos9] = 128;
+                var out15: haxe.io.BytesBuffer;
                 out15 = __ctx.out;
                 if ((@:privateAccess out15.size) < (@:privateAccess out15.pos) + 4) {
                     (@:privateAccess out15.__expand(0));
@@ -2029,7 +2029,6 @@ class UpgradeShrine extends en.Interactive {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var18: String;
         super.unserialize(__ctx);
         this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
@@ -2061,6 +2060,7 @@ class UpgradeShrine extends en.Interactive {
             var69 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var18: String;
         if (var69 == 0) {
             var18 = null;
         } else {

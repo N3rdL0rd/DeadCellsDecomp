@@ -13,20 +13,20 @@ class ForceField extends en.Interactive {
     public var cHei: Int;
 
     public function new(lvl: pr.Level, x: Int, y: Int, startClosed: Bool) {
-        var var11: LevelMap;
-        var cx2: Int;
-        var var23: Int;
         super(lvl, x, y);
         this.closed = false;
         this.radius = 12.0;
         this.cHei = 1;
         while (true) {
+            var var11: LevelMap;
             if (this._level == null) {
                 var11 = null;
             } else {
                 var11 = this._level.map;
             }
+            var cx2: Int;
             cx2 = this.cx;
+            var var23: Int;
             var23 = this.cy - this.cHei;
             if (cx2 < 0 || cx2 >= var11.wid || var23 < 0 || var23 >= var11.hei || var11.collisions[cx2 + var23 * var11.wid] & 225 == 1 || this.cy - this.cHei <= 0) {
                 break;
@@ -44,13 +44,13 @@ class ForceField extends en.Interactive {
     }
 
     public override function minimapTracking(): Void {
-        var var6: Room;
-        var var7: LevelMap;
         super.minimapTracking();
         if (this._level.game.isScoring()) {
+            var var6: Room;
             if (this._level == null) {
                 var6 = null;
             } else {
+                var var7: LevelMap;
                 if (this._level == null) {
                     var7 = null;
                 } else {
@@ -74,21 +74,21 @@ class ForceField extends en.Interactive {
     }
 
     public function applyCollisions(): Void {
-        var var6: LevelMap;
-        var c: Int;
-        var var9: LevelMap;
         var cHei2: Int = this.cHei;
         for (d in 0...cHei2) {
+            var var6: LevelMap;
             if (this._level == null) {
                 var6 = null;
             } else {
                 var6 = this._level.map;
             }
+            var c: Int;
             c = var6.collisions[this.cx + (this.cy - d) * var6.wid];
             c = c & -3;
             c = (this.closed ? c | 1 : c & -2);
             c = c & -5;
             c = c | 32;
+            var var9: LevelMap;
             if (this._level == null) {
                 var9 = null;
             } else {
@@ -99,8 +99,6 @@ class ForceField extends en.Interactive {
     }
 
     public function open(): Void {
-        var var16: Room;
-        var var17: LevelMap;
         if (!this.closed) {
             return;
         }
@@ -112,9 +110,11 @@ class ForceField extends en.Interactive {
             this._level.fx.columnWallOpening((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - (0.5 + d) * 24.0, 5988300);
         }
         if (this._level.game.isScoring()) {
+            var var16: Room;
             if (this._level == null) {
                 var16 = null;
             } else {
+                var var17: LevelMap;
                 if (this._level == null) {
                     var17 = null;
                 } else {
@@ -144,33 +144,24 @@ class ForceField extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var89: Float;
-        var var91: Float;
-        var var99: Float;
-        var var112: Float;
-        var var118: Bool;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
-        var var167: Float;
-        var var206: Float;
-        var var208: Float;
-        var var218: Float;
-        var var233: Float;
-        var cd6: tool.Cooldown;
         super.fixedUpdate();
         if (this.closed && !this.cd._hasSetS(1006632960, 0.06, false)) {
             this._level.fx.columnWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cHei * 24, 5098971, 4542635);
         }
+        var var118: Bool;
         if (this._level.game.isScoring() && !this._level.game.scoring.endOpened && !this._level.game.hasCinematic()) {
             var gameHero: en.Hero = this._level.game.hero;
+            var var89: Float;
             if (gameHero == null) {
                 var89 = 99999.0;
             } else {
+                var var91: Float;
                 if (gameHero == null) {
                     var91 = 99999.0;
                 } else {
+                    var var99: Float;
                     var99 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var var112: Float;
                     var112 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
                     var91 = var99 * var99 + var112 * var112;
                 }
@@ -186,9 +177,13 @@ class ForceField extends en.Interactive {
             if (gameHero2.life > 0 && !gameHero2.destroyed) {
                 gameHero2.say(var157, null, null, null);
                 if (gameHero2.lastSay != null) {
+                    var cd4: tool.Cooldown;
                     cd4 = gameHero2.cd;
+                    var cd5: tool.Cooldown;
                     cd5 = gameHero2.cd;
+                    var get4: tool.Cooldown.CdInst;
                     get4 = gameHero2.cd.fastCheck.get(226492416);
+                    var var167: Float;
                     if (get4 == null) {
                         var167 = 0.0;
                     } else {
@@ -201,19 +196,24 @@ class ForceField extends en.Interactive {
             }
         } else {
             var gameHero3: en.Hero = this._level.game.hero;
+            var var206: Float;
             if (gameHero3 == null) {
                 var206 = 99999.0;
             } else {
+                var var208: Float;
                 if (gameHero3 == null) {
                     var208 = 99999.0;
                 } else {
+                    var var218: Float;
                     var218 = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
+                    var var233: Float;
                     var233 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero3.cy + gameHero3.yr - 0.020833333333333332 * gameHero3.hei);
                     var208 = var218 * var218 + var233 * var233;
                 }
                 var206 = Math.sqrt(var208);
             }
             if (var206 > 4.0) {
+                var cd6: tool.Cooldown;
                 cd6 = this.cd;
                 cd6._unsetK(520093696);
             }

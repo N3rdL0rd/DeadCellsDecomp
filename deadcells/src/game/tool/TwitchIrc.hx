@@ -235,20 +235,20 @@ class TwitchIrc {
     }
 
     public function send(cmd: String, params: Array<String>): Void {
-        var isLast: Bool;
-        var p: String;
-        var hasSpace: Bool;
         if (!tool.TwitchIrc.REG_CMD.match(cmd)) {
             throw "Invalid command";
         }
         var msg: String = cmd;
         var paramsLength: Int = params.length;
         for (i in 0...paramsLength) {
+            var isLast: Bool;
             isLast = i == params.length - 1;
+            var p: String;
             p = params[i];
             if (p.indexOf("\r\n", null) >= 0) {
                 throw "Invalid character sequence in param";
             }
+            var hasSpace: Bool;
             hasSpace = p.indexOf(" ", null) >= 0;
             if (hasSpace && !isLast) {
                 throw "Error: only last command param can contains space!";
@@ -264,26 +264,19 @@ class TwitchIrc {
     }
 
     public function readData(): Bool {
-        var p1: Int;
-        var msg: String;
-        var found: Bool;
-        var j: Int;
-        var kp: Int;
-        var k: String;
-        var vp: Int;
-        var v: String;
-        var substr2: String;
-        var p: String;
         if (this.buf == null || this.sock == null) {
             return false;
         }
+        var p1: Int;
         if (this.bufpos < this.buf.length) {
             p1 = this.sock.input.readBytes(this.buf, this.bufpos, this.buf.length - this.bufpos);
             this.bufpos += p1;
         }
         var ret: Bool = false;
         while (this.bufpos > 0) {
+            var msg: String;
             msg = null;
+            var found: Bool;
             found = false;
             var var44: Int = this.bufpos - 1;
             for (i in 0...var44) {
@@ -291,6 +284,7 @@ class TwitchIrc {
                     if (i > 0) {
                         msg = this.buf.sub(0, i).toString();
                     }
+                    var j: Int;
                     j = i + 2;
                     this.buf.blit(0, this.buf, j, this.bufpos - j);
                     this.bufpos -= j;
@@ -313,12 +307,16 @@ class TwitchIrc {
                     tags = new haxe.ds.StringMap<String>();
                     p1 = 1;
                     while (true) {
+                        var kp: Int;
                         kp = cmd.indexOf("=", p1);
                         if (p1 >= kp) {
                             break;
                         }
+                        var k: String;
                         k = cmd.substr(p1, kp - p1);
+                        var vp: Int;
                         vp = cmd.indexOf(";", kp);
+                        var v: String;
                         if (vp < 0) {
                             v = cmd.substr(kp + 1, null);
                         } else {
@@ -334,12 +332,14 @@ class TwitchIrc {
                 }
                 var charCodeAt3: Null<Int> = cmd.charCodeAt(0);
                 if (charCodeAt3 == 58) {
+                    var substr2: String;
                     substr2 = cmd.substr(1, null);
                     prefix = substr2;
                     cmd = parts.shift();
                 }
                 var params: Array<String> = ([] : Array<String>);
                 while (parts.length > 0) {
+                    var p: String;
                     p = parts[0];
                     if (p.charCodeAt(0) == 58) {
                         params.push(parts.join(" ").substr(1, null));
@@ -354,7 +354,6 @@ class TwitchIrc {
     }
 
     public function onData(prefix: String, tags: haxe.ds.StringMap<String>, cmd: String, params: Array<String>): Void {
-        var p: { var joined: Bool; var queue: Array<String>; };
         var from: String;
         switch (cmd) {
             case "001", "002", "003", "004":
@@ -370,6 +369,7 @@ class TwitchIrc {
             case "JOIN":
                 var chan: String = params[0];
                 if (this.channels.exists(chan)) {
+                    var p: { var joined: Bool; var queue: Array<String>; };
                     p = this.channels.get(chan);
                     p.joined = true;
                     while (true) {
@@ -426,11 +426,11 @@ class TwitchIrc {
     }
 
     public function countRecentActiveUsers(): Int {
-        var k1: String;
         var n: Int = 0;
         var t: Float = Sys.time() - (cast 60);
         var k: { function hasNext(): Bool; function next(): String; } = this.recentMessages.keys();
         while (k.hasNext()) {
+            var k1: String;
             k1 = k.next();
             if (cast(this.recentMessages.get(k1), Float) >= t) {
                 n++;

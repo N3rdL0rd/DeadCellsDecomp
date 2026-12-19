@@ -13,7 +13,6 @@ class CollectorEnergyBall extends Entity {
     public var inWall: Bool;
 
     public function new(coll: en.mob.boss.Collector, cx: Int, cy: Int) {
-        var var14: LevelMap;
         super(coll._level, cx, cy);
         this.coll = coll;
         this.inf = coll.getOldSkillInfos("energyBall");
@@ -23,6 +22,7 @@ class CollectorEnergyBall extends Entity {
         this.radius = this.inf.radius * 24.0;
         this.hei = this.radius * 2.0;
         this.frict = 1.0;
+        var var14: LevelMap;
         if (this._level == null) {
             var14 = null;
         } else {
@@ -51,13 +51,13 @@ class CollectorEnergyBall extends Entity {
 
     public function launchTo(e: Entity): Void {
         var var2: Float;
-        var var44: Float;
         if (e == null) {
             var2 = 0.0;
         } else {
             var2 = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0);
         }
         this.dx = Math.cos(var2) * cast(this.inf.props.speed, Float);
+        var var44: Float;
         if (e == null) {
             var44 = 0.0;
         } else {
@@ -79,10 +79,10 @@ class CollectorEnergyBall extends Entity {
     }
 
     public override function onTouch(e: Entity): Void {
-        var ad: tool.atk.AttackData;
         super.onTouch(e);
         if (e._targetable && super.isOpponent(e)) {
             if (e.affects[3].length <= 0) {
+                var ad: tool.atk.AttackData;
                 ad = tool.atk.AttackUtils.createFromCollector(this.coll, this.inf.power, null);
                 ad.addTag(14);
                 tool.atk.AttackUtils.hit(ad, e);
@@ -105,9 +105,9 @@ class CollectorEnergyBall extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var var3: LevelMap;
         var var25: Bool;
         if (this.inWall) {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {
@@ -126,10 +126,10 @@ class CollectorEnergyBall extends Entity {
     }
 
     public override function postUpdate(): Void {
-        var var4: Float;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
+        var var4: Float;
         if (this.spr != null) {
             var4 = this.spr.y;
         } else {

@@ -243,31 +243,6 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     }
 
     public override function initTitleScreen(): Void {
-        var var103: Int;
-        var var29: h2d.col.IPoint;
-        var var184: Int;
-        var var204: h2d.col.IPoint;
-        var var276: Float;
-        var var282: Int;
-        var var304: h2d.col.IPoint;
-        var var380: Int;
-        var var402: h2d.col.IPoint;
-        var var475: Float;
-        var titleLib2: SpriteLib;
-        var sb_frontGrass2: HSpriteBatch;
-        var var52: ((Int) -> Int);
-        var groups2: haxe.ds.StringMap<LibGroup>;
-        var get2: LibGroup;
-        var frames2: Array<Dynamic>;
-        var var47: Int;
-        var var53: Null<Int>;
-        var tile2: h2d.Tile;
-        var hSpriteBE: HSpriteBE;
-        var pivot2: SpritePivot;
-        var pivot3: SpritePivot;
-        var grass2: Array<{ var alpha: Float; var dr: Float; var e: HSpriteBE; var ox: Float; var oy: Float; var r: Float; var s: Float; }>;
-        var var58: { var alpha: Float; var dr: Float; var e: HSpriteBE; var ox: Float; var oy: Float; var r: Float; var s: Float; };
-        var a2: Float;
         var grassCount: Int = 30;
         this.grass = ([] : Array<{ var alpha: Float; var dr: Float; var e: HSpriteBE; var ox: Float; var oy: Float; var r: Float; var s: Float; }>);
         this.windInfluenceObj = ([] : Array<{ var e: HSprite; var r: Float; var rotPow: Float; var sXPow: Float; var sYPow: Float; }>);
@@ -292,12 +267,14 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         sb_bats3.posChanged = true;
         sb_bats3.y = this.wrapper.y;
         var sb_bats4: HSpriteBatch = this.sb_bats;
+        var var103: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var103 = Process.CUSTOM_STAGE_WIDTH;
         } else {
             var103 = hxd.Window.getInstance().get_width();
         }
         var bg2: HSprite = this.bg;
+        var var29: h2d.col.IPoint;
         if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
             var frameData2: FrameData = bg2.frameData;
             bg2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -333,12 +310,14 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg2.rawTile.dx = var29.x;
         bg2.rawTile.dy = var29.y;
         var var179: Float = var103 / bg2.rawTile.width;
+        var var184: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var184 = Process.CUSTOM_STAGE_HEIGHT;
         } else {
             var184 = hxd.Window.getInstance().get_height();
         }
         var bg3: HSprite = this.bg;
+        var var204: h2d.col.IPoint;
         if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
             var frameData3: FrameData = bg3.frameData;
             bg3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -375,6 +354,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg3.rawTile.dy = var204.y;
         var var274: Float = var184 / bg3.rawTile.height;
         sb_bats4.posChanged = true;
+        var var276: Float;
         if (var274 < var179) {
             var276 = var179;
         } else {
@@ -382,12 +362,14 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }
         sb_bats4.scaleX = var276;
         var sb_bats5: HSpriteBatch = this.sb_bats;
+        var var282: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var282 = Process.CUSTOM_STAGE_WIDTH;
         } else {
             var282 = hxd.Window.getInstance().get_width();
         }
         var bg4: HSprite = this.bg;
+        var var304: h2d.col.IPoint;
         if (!bg4.destroyed && bg4.lib != null && bg4.groupName != null && bg4.frameData != null) {
             var frameData4: FrameData = bg4.frameData;
             bg4.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -423,12 +405,14 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg4.rawTile.dx = var304.x;
         bg4.rawTile.dy = var304.y;
         var var375: Float = var282 / bg4.rawTile.width;
+        var var380: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var380 = Process.CUSTOM_STAGE_HEIGHT;
         } else {
             var380 = hxd.Window.getInstance().get_height();
         }
         var bg5: HSprite = this.bg;
+        var var402: h2d.col.IPoint;
         if (!bg5.destroyed && bg5.lib != null && bg5.groupName != null && bg5.frameData != null) {
             var frameData5: FrameData = bg5.frameData;
             bg5.rawTile.setPosition(frameData5.x, frameData5.y);
@@ -465,6 +449,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg5.rawTile.dy = var402.y;
         var var473: Float = var380 / bg5.rawTile.height;
         sb_bats5.posChanged = true;
+        var var475: Float;
         if (var473 < var375) {
             var475 = var375;
         } else {
@@ -571,32 +556,44 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             this.birds.push(cast { e: this.makeBird("bat", 7538696), x: cast 382, y: cast 200, ox: -50.0 + Math.random() * 80.0, oy: -30.0 + Math.random() * 75.0 });
         }
         for (i in 0...grassCount) {
+            var titleLib2: SpriteLib;
             titleLib2 = this.titleLib;
+            var sb_frontGrass2: HSpriteBatch;
             sb_frontGrass2 = this.sb_frontGrass;
             if (0 < 0 || !titleLib2.groups.exists("DLCP_titleFrontGrass") || (titleLib2.groups.get("DLCP_titleFrontGrass") : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + "DLCP_titleFrontGrass";
             }
+            var var52: ((Int) -> Int);
             var52 = (null == null ? Std.random : null);
+            var groups2: haxe.ds.StringMap<LibGroup>;
             groups2 = titleLib2.groups;
+            var get2: LibGroup;
             get2 = titleLib2.groups.get("DLCP_titleFrontGrass");
+            var frames2: Array<Dynamic>;
             frames2 = get2.frames;
+            var var47: Int;
             var47 = get2.frames.length;
             var47 = var52(get2.frames.length);
+            var var53: Null<Int>;
             var53 = var47;
             if (var53 == null) {
                 var53 = 0;
             }
+            var tile2: h2d.Tile;
             tile2 = sb_frontGrass2.tile;
             if (sb_frontGrass2.tile.isDisposed() && titleLib2.pages.length == 1) {
                 sb_frontGrass2.tile.setTexture(titleLib2.pages[0].innerTex);
             }
+            var hSpriteBE: HSpriteBE;
             hSpriteBE = new HSpriteBE(sb_frontGrass2, titleLib2, "DLCP_titleFrontGrass", var53);
+            var pivot2: SpritePivot;
             pivot2 = hSpriteBE.pivot;
             pivot2.centerFactorX = 0.0;
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
             hSpriteBE.updateTile();
+            var pivot3: SpritePivot;
             pivot3 = hSpriteBE.pivot;
             pivot3.centerFactorX = 0.5;
             pivot3.centerFactorY = 0.5;
@@ -604,7 +601,9 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             pivot3.isUndefined = false;
             hSpriteBE.updateTile();
             hSpriteBE.a = 0.9 + Math.random() * 0.09999999999999998;
+            var grass2: Array<{ var alpha: Float; var dr: Float; var e: HSpriteBE; var ox: Float; var oy: Float; var r: Float; var s: Float; }>;
             grass2 = cast this.grass;
+            var var58: { var alpha: Float; var dr: Float; var e: HSpriteBE; var ox: Float; var oy: Float; var r: Float; var s: Float; };
             var58 = cast {};
             var58.e = hSpriteBE;
             var58.ox = Math.random() * 25.0 * (Std.random(2) * 2 - 1) + 300 * i / grassCount;
@@ -612,6 +611,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var58.s = (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1);
             var58.r = Math.random() * 0.3 * (Std.random(2) * 2 - 1);
             var58.dr = 0.04 + Math.random() * 0.07999999999999999;
+            var a2: Float;
             a2 = hSpriteBE.a;
             var58.alpha = hSpriteBE.a;
             grass2.push(var58);
@@ -683,112 +683,10 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     }
 
     public override function updateTitleScreen(): Void {
-        var var15: h2d.col.IPoint;
-        var var150: h2d.col.IPoint;
-        var var244: h2d.col.IPoint;
-        var var340: h2d.col.IPoint;
-        var var434: h2d.col.IPoint;
-        var var528: h2d.col.IPoint;
-        var var622: h2d.col.IPoint;
-        var var716: h2d.col.IPoint;
-        var var817: h2d.col.IPoint;
-        var var911: h2d.col.IPoint;
-        var var1005: h2d.col.IPoint;
-        var var1099: h2d.col.IPoint;
-        var off: Int;
-        var bE: HSprite;
-        var bOx: Float;
-        var var1183: Float;
-        var ftime2: Float;
-        var var1190: Float;
-        var bE2: HSprite;
-        var bOy: Float;
-        var var1197: Float;
-        var ftime3: Float;
-        var var1206: Float;
-        var pow_: Float;
-        var lE: HSprite;
-        var lRotPow: Float;
-        var var1218: Float;
-        var ftime4: Float;
-        var var1223: Float;
-        var ftime5: Float;
-        var var1229: Float;
-        var lE2: HSprite;
-        var lSXPow: Float;
-        var var1237: Float;
-        var ftime6: Float;
-        var var1241: Float;
-        var lE3: HSprite;
-        var lSYPow: Float;
-        var var1248: Float;
-        var ftime7: Float;
-        var var1252: Float;
-        var var1262: Float;
-        var grass2: Array<{ var alpha: Float; var dr: Float; var e: HSpriteBE; var ox: Float; var oy: Float; var r: Float; var s: Float; }>;
-        var var1265: Float;
-        var eR: Float;
-        var eDr: Float;
-        var ftime8: Float;
-        var var1272: Float;
-        var var1274: Float;
-        var ftime9: Float;
-        var var1280: Float;
-        var eE: HSpriteBE;
-        var eS: Float;
-        var var1288: Float;
-        var ftime10: Float;
-        var var1292: Float;
-        var eE2: HSpriteBE;
-        var eS2: Float;
-        var var1302: Float;
-        var ftime11: Float;
-        var var1306: Float;
-        var eOx: Float;
-        var ftime12: Float;
-        var var1322: Float;
-        var eE3: HSpriteBE;
-        var bg14: HSprite;
-        var frameData14: FrameData;
-        var y2: Int;
-        var hei2: Int;
-        var realX14: Int;
-        var realX15: Float;
-        var realY14: Int;
-        var realY15: Float;
-        var realWid14: Int;
-        var realWid15: Float;
-        var realHei15: Int;
-        var realHei3: Float;
-        var var1345: h2d.col.IPoint;
-        var pivot2: SpritePivot;
-        var pivot3: SpritePivot;
-        var pivot4: SpritePivot;
-        var pivot5: SpritePivot;
-        var rawTile2: h2d.Tile;
-        var rawTileWidth13: Float;
-        var rawTile3: h2d.Tile;
-        var rawTileHeight13: Float;
-        var pivot6: SpritePivot;
-        var pivot7: SpritePivot;
-        var pivot8: SpritePivot;
-        var pivot9: SpritePivot;
-        var rawTile4: h2d.Tile;
-        var x2: Int;
-        var rawTile5: h2d.Tile;
-        var y3: Int;
-        var eE4: HSpriteBE;
-        var rawTile6: h2d.Tile;
-        var rawTileHeight14: Float;
-        var eOy: Float;
-        var var47: Bool;
-        var var1428: Float;
-        var var49: CdInst;
-        var var1443: CdInst;
-        var var1455: Bool;
         super.updateTitleScreen();
         var front2: HSprite = this.front;
         var bg2: HSprite = this.bg;
+        var var15: h2d.col.IPoint;
         if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
             var frameData2: FrameData = bg2.frameData;
             bg2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -829,6 +727,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         front2.y = bg2.rawTile.height + 5.0;
         var frontRock2: HSprite = this.frontRock;
         var bg3: HSprite = this.bg;
+        var var150: h2d.col.IPoint;
         if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
             var frameData3: FrameData = bg3.frameData;
             bg3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -869,6 +768,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         frontRock2.y = bg3.rawTile.height;
         var pineTreeFront12: HSprite = this.pineTreeFront1;
         var bg4: HSprite = this.bg;
+        var var244: h2d.col.IPoint;
         if (!bg4.destroyed && bg4.lib != null && bg4.groupName != null && bg4.frameData != null) {
             var frameData4: FrameData = bg4.frameData;
             bg4.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -909,6 +809,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         pineTreeFront12.y = bg4.rawTile.height + 5.0;
         var pineTreeFront22: HSprite = this.pineTreeFront2;
         var bg5: HSprite = this.bg;
+        var var340: h2d.col.IPoint;
         if (!bg5.destroyed && bg5.lib != null && bg5.groupName != null && bg5.frameData != null) {
             var frameData5: FrameData = bg5.frameData;
             bg5.rawTile.setPosition(frameData5.x, frameData5.y);
@@ -949,6 +850,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         pineTreeFront22.y = bg5.rawTile.height;
         var pineTreeFront32: HSprite = this.pineTreeFront3;
         var bg6: HSprite = this.bg;
+        var var434: h2d.col.IPoint;
         if (!bg6.destroyed && bg6.lib != null && bg6.groupName != null && bg6.frameData != null) {
             var frameData6: FrameData = bg6.frameData;
             bg6.rawTile.setPosition(frameData6.x, frameData6.y);
@@ -989,6 +891,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         pineTreeFront32.y = bg6.rawTile.height;
         var pineTreeMid12: HSprite = this.pineTreeMid1;
         var bg7: HSprite = this.bg;
+        var var528: h2d.col.IPoint;
         if (!bg7.destroyed && bg7.lib != null && bg7.groupName != null && bg7.frameData != null) {
             var frameData7: FrameData = bg7.frameData;
             bg7.rawTile.setPosition(frameData7.x, frameData7.y);
@@ -1029,6 +932,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         pineTreeMid12.y = bg7.rawTile.height;
         var pineTreeMid22: HSprite = this.pineTreeMid2;
         var bg8: HSprite = this.bg;
+        var var622: h2d.col.IPoint;
         if (!bg8.destroyed && bg8.lib != null && bg8.groupName != null && bg8.frameData != null) {
             var frameData8: FrameData = bg8.frameData;
             bg8.rawTile.setPosition(frameData8.x, frameData8.y);
@@ -1069,6 +973,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         pineTreeMid22.y = bg8.rawTile.height;
         var pineTreeBack12: HSprite = this.pineTreeBack1;
         var bg9: HSprite = this.bg;
+        var var716: h2d.col.IPoint;
         if (!bg9.destroyed && bg9.lib != null && bg9.groupName != null && bg9.frameData != null) {
             var frameData9: FrameData = bg9.frameData;
             bg9.rawTile.setPosition(frameData9.x, frameData9.y);
@@ -1114,6 +1019,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         lightWindow2.y = 151.0;
         var castle2: HSprite = this.castle;
         var bg10: HSprite = this.bg;
+        var var817: h2d.col.IPoint;
         if (!bg10.destroyed && bg10.lib != null && bg10.groupName != null && bg10.frameData != null) {
             var frameData10: FrameData = bg10.frameData;
             bg10.rawTile.setPosition(frameData10.x, frameData10.y);
@@ -1154,6 +1060,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         castle2.y = bg10.rawTile.height;
         var mountainBG2: HSprite = this.mountainBG;
         var bg11: HSprite = this.bg;
+        var var911: h2d.col.IPoint;
         if (!bg11.destroyed && bg11.lib != null && bg11.groupName != null && bg11.frameData != null) {
             var frameData11: FrameData = bg11.frameData;
             bg11.rawTile.setPosition(frameData11.x, frameData11.y);
@@ -1194,6 +1101,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         mountainBG2.y = bg11.rawTile.height;
         var lowCloudsFront2: HSprite = this.lowCloudsFront;
         var bg12: HSprite = this.bg;
+        var var1005: h2d.col.IPoint;
         if (!bg12.destroyed && bg12.lib != null && bg12.groupName != null && bg12.frameData != null) {
             var frameData12: FrameData = bg12.frameData;
             bg12.rawTile.setPosition(frameData12.x, frameData12.y);
@@ -1234,6 +1142,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         lowCloudsFront2.y = bg12.rawTile.height;
         var lowCloudsBack2: HSprite = this.lowCloudsBack;
         var bg13: HSprite = this.bg;
+        var var1099: h2d.col.IPoint;
         if (!bg13.destroyed && bg13.lib != null && bg13.groupName != null && bg13.frameData != null) {
             var frameData13: FrameData = bg13.frameData;
             bg13.rawTile.setPosition(frameData13.x, frameData13.y);
@@ -1279,148 +1188,238 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         topClouds2.y = 0.0;
         var i: Int = 0;
         for (b in this.birds) {
+            var off: Int;
             off = i * 2;
+            var bE: HSprite;
             bE = b.e;
+            var bOx: Float;
             bOx = b.ox;
+            var var1183: Float;
             var1183 = b.x + b.ox;
+            var ftime2: Float;
             ftime2 = this.ftime;
+            var var1190: Float;
             var1190 = Math.cos(off + this.ftime * 0.016);
             bE.posChanged = true;
             bE.x = var1183 + 8.0 * var1190;
+            var bE2: HSprite;
             bE2 = b.e;
+            var bOy: Float;
             bOy = b.oy;
+            var var1197: Float;
             var1197 = b.y + b.oy;
+            var ftime3: Float;
             ftime3 = this.ftime;
+            var var1206: Float;
             var1206 = Math.sin(off + this.ftime * 0.009);
             bE2.posChanged = true;
             bE2.y = var1197 + (2 + i) * var1206;
             i++;
         }
         for (l in this.windInfluenceObj) {
+            var pow_: Float;
             pow_ = l.r;
+            var lE: HSprite;
             lE = l.e;
+            var lRotPow: Float;
             lRotPow = l.rotPow;
+            var var1218: Float;
             var1218 = l.rotPow * pow_;
+            var ftime4: Float;
             ftime4 = this.ftime;
+            var var1223: Float;
             var1223 = Math.cos(this.ftime * 0.04);
+            var ftime5: Float;
             ftime5 = this.ftime;
+            var var1229: Float;
             var1229 = Math.sin(this.ftime * 0.01);
             lE.posChanged = true;
             lE.rotation = var1218 * (0.06 * var1223 + 0.1 * var1229);
+            var lE2: HSprite;
             lE2 = l.e;
+            var lSXPow: Float;
             lSXPow = l.sXPow;
+            var var1237: Float;
             var1237 = l.sXPow * pow_;
+            var ftime6: Float;
             ftime6 = this.ftime;
+            var var1241: Float;
             var1241 = Math.cos(this.ftime * 0.1);
             lE2.posChanged = true;
             lE2.scaleX = 1.0 + var1237 * var1241;
+            var lE3: HSprite;
             lE3 = l.e;
+            var lSYPow: Float;
             lSYPow = l.sYPow;
+            var var1248: Float;
             var1248 = l.sYPow * pow_;
+            var ftime7: Float;
             ftime7 = this.ftime;
+            var var1252: Float;
             var1252 = Math.sin(this.ftime * 0.12);
             lE3.posChanged = true;
             lE3.scaleY = 1.0 + var1248 * var1252;
         }
         i = 0;
         for (e in this.grass) {
+            var var1262: Float;
             var1262 = 6.28 * i;
+            var grass2: Array<{ var alpha: Float; var dr: Float; var e: HSpriteBE; var ox: Float; var oy: Float; var r: Float; var s: Float; }>;
             grass2 = cast this.grass;
+            var var1265: Float;
             var1265 = var1262 / this.grass.length;
+            var eR: Float;
             eR = e.r;
+            var eDr: Float;
             eDr = e.dr;
+            var ftime8: Float;
             ftime8 = this.ftime;
+            var var1272: Float;
             var1272 = Math.cos(var1265 + this.ftime * 0.04);
+            var var1274: Float;
             var1274 = eR + eDr * var1272;
+            var ftime9: Float;
             ftime9 = this.ftime;
+            var var1280: Float;
             var1280 = Math.sin(var1265 + this.ftime * 0.01);
+            var eE: HSpriteBE;
             eE = e.e;
             e.e.rotation = var1274 + 0.1 * var1280;
+            var eS: Float;
             eS = e.s;
+            var var1288: Float;
             var1288 = i * 0.3 + var1265;
+            var ftime10: Float;
             ftime10 = this.ftime;
+            var var1292: Float;
             var1292 = Math.cos(var1288 + this.ftime * 0.1);
+            var eE2: HSpriteBE;
             eE2 = e.e;
             e.e.scaleX = eS * (1.0 + 0.03 * var1292);
+            var eS2: Float;
             eS2 = e.s;
+            var var1302: Float;
             var1302 = i * 0.3 + var1265;
+            var ftime11: Float;
             ftime11 = this.ftime;
+            var var1306: Float;
             var1306 = Math.sin(var1302 + this.ftime * 0.12);
             e.e.scaleY = (eS2 < 0.0 ? -eS2 : eS2) * (1.0 + 0.015 * var1306);
+            var eOx: Float;
             eOx = e.ox;
+            var ftime12: Float;
             ftime12 = this.ftime;
+            var var1322: Float;
             var1322 = Math.cos(var1265 + this.ftime * 0.1 + i * 0.2);
+            var eE3: HSpriteBE;
             eE3 = e.e;
             e.e.x = eOx + 0.66 * var1322;
+            var bg14: HSprite;
             bg14 = this.bg;
+            var var1345: h2d.col.IPoint;
             if (!bg14.destroyed && bg14.lib != null && bg14.groupName != null && bg14.frameData != null) {
+                var frameData14: FrameData;
                 frameData14 = bg14.frameData;
+                var y2: Int;
                 y2 = frameData14.y;
                 bg14.rawTile.setPosition(frameData14.x, frameData14.y);
+                var hei2: Int;
                 hei2 = frameData14.hei;
                 bg14.rawTile.setSize(frameData14.wid, frameData14.hei);
+                var realX14: Int;
                 realX14 = frameData14.realX;
+                var realX15: Float;
                 realX15 = frameData14.realX;
+                var realY14: Int;
                 realY14 = frameData14.realY;
+                var realY15: Float;
                 realY15 = frameData14.realY;
+                var realWid14: Int;
                 realWid14 = frameData14.realWid;
+                var realWid15: Float;
                 realWid15 = frameData14.realWid;
+                var realHei15: Int;
                 realHei15 = frameData14.realHei;
+                var realHei3: Float;
                 realHei3 = frameData14.realHei;
                 var1345 = new h2d.col.IPoint();
                 if (!bg14.pivot.isUndefined && !bg14.pivot.usingFactor) {
+                    var pivot2: SpritePivot;
                     pivot2 = bg14.pivot;
                     var1345.x = -Std.int(bg14.pivot.coordX + realX15);
+                    var pivot3: SpritePivot;
                     pivot3 = bg14.pivot;
                     var1345.y = -Std.int(bg14.pivot.coordY + realY15);
                 } else {
                     if (!bg14.pivot.isUndefined && bg14.pivot.usingFactor) {
+                        var pivot4: SpritePivot;
                         pivot4 = bg14.pivot;
                         var1345.x = -Std.int(realWid15 * bg14.pivot.centerFactorX + realX15);
+                        var pivot5: SpritePivot;
                         pivot5 = bg14.pivot;
                         var1345.y = -Std.int(realHei3 * bg14.pivot.centerFactorY + realY15);
                     }
                 }
             } else {
+                var rawTile2: h2d.Tile;
                 rawTile2 = bg14.rawTile;
+                var rawTileWidth13: Float;
                 rawTileWidth13 = bg14.rawTile.width;
+                var rawTile3: h2d.Tile;
                 rawTile3 = bg14.rawTile;
+                var rawTileHeight13: Float;
                 rawTileHeight13 = bg14.rawTile.height;
                 var1345 = new h2d.col.IPoint();
                 if (!bg14.pivot.isUndefined && !bg14.pivot.usingFactor) {
+                    var pivot6: SpritePivot;
                     pivot6 = bg14.pivot;
                     var1345.x = -Std.int(bg14.pivot.coordX);
+                    var pivot7: SpritePivot;
                     pivot7 = bg14.pivot;
                     var1345.y = -Std.int(bg14.pivot.coordY);
                 } else {
                     if (!bg14.pivot.isUndefined && bg14.pivot.usingFactor) {
+                        var pivot8: SpritePivot;
                         pivot8 = bg14.pivot;
                         var1345.x = -Std.int(rawTileWidth13 * bg14.pivot.centerFactorX);
+                        var pivot9: SpritePivot;
                         pivot9 = bg14.pivot;
                         var1345.y = -Std.int(rawTileHeight13 * bg14.pivot.centerFactorY);
                     }
                 }
             }
+            var rawTile4: h2d.Tile;
             rawTile4 = bg14.rawTile;
+            var x2: Int;
             x2 = var1345.x;
             rawTile4.dx = var1345.x;
+            var rawTile5: h2d.Tile;
             rawTile5 = bg14.rawTile;
+            var y3: Int;
             y3 = var1345.y;
             rawTile5.dy = var1345.y;
+            var eE4: HSpriteBE;
             eE4 = e.e;
+            var rawTile6: h2d.Tile;
             rawTile6 = bg14.rawTile;
+            var rawTileHeight14: Float;
             rawTileHeight14 = bg14.rawTile.height;
+            var eOy: Float;
             eOy = e.oy;
             eE4.y = rawTileHeight14 + e.oy;
             i++;
         }
+        var var1455: Bool;
         if (!this.gameOverVersion) {
             var cd2: Cooldown = this.cd;
             var var1422: Float = (4.0 + Math.random() * 6.0) * this.cd.baseFps;
+            var var47: Bool;
             if (cd2.fastCheck.exists(314572800)) {
                 var47 = true;
             } else {
+                var var1428: Float;
                 var1428 = Math.ffloor(var1422 * 1000.0) / 1000.0;
+                var var49: CdInst;
                 var49 = cd2._getCdObject(314572800);
                 if (var49 != null && var1428 < var49.frames && false) {
                 } else {
@@ -1443,6 +1442,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                         if (var1428 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
+                            var var1443: CdInst;
                             var1443 = cd2._getCdObject(314572800);
                             if (var1443 == null) {
                                 throw 'cannot bind onComplete(${314572800}): cooldown ${314572800} isn\'t running';
@@ -1484,9 +1484,8 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     }
 
     public function doBatWave(): Void {
-        var var15: h2d.col.IPoint;
-        var var119: h2d.col.IPoint;
         var bg2: HSprite = this.bg;
+        var var15: h2d.col.IPoint;
         if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
             var frameData2: FrameData = bg2.frameData;
             bg2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -1523,6 +1522,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg2.rawTile.dy = var15.y;
         var x: Float = bg2.rawTile.width;
         var bg3: HSprite = this.bg;
+        var var119: h2d.col.IPoint;
         if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
             var frameData3: FrameData = bg3.frameData;
             bg3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -1579,12 +1579,11 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     }
 
     public function createBatPack(baseX: Float, baseY: Float, count: Int): Void {
-        var var20: h2d.col.IPoint;
-        var var123: h2d.col.IPoint;
         var i: Int = 0;
         while (i < count) {
             i++;
             var bg2: HSprite = this.bg;
+            var var20: h2d.col.IPoint;
             if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
                 var frameData2: FrameData = bg2.frameData;
                 bg2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -1625,6 +1624,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth2: Float = bg2.rawTile.width;
             var var103: Float = Math.random() * (rawTileWidth2 * 1.5);
             var bg3: HSprite = this.bg;
+            var var123: h2d.col.IPoint;
             if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
                 var frameData3: FrameData = bg3.frameData;
                 bg3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -1754,16 +1754,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     }
 
     public override function addFx(): Void {
-        var var9: Bool;
-        var var49: CdInst;
-        var var25: Bool;
-        var var124: CdInst;
         super.addFx();
         this.fogFx();
         this.godLights();
         this.dustFx();
         var cd2: Cooldown = this.cd;
         var var27: Float = 0.1 * this.cd.baseFps;
+        var var9: Bool;
         if (cd2.fastCheck.exists(318767104)) {
             var9 = true;
         } else {
@@ -1790,6 +1787,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                     if (var30 <= 0.0) {
                         (null : () -> Dynamic)();
                     } else {
+                        var var49: CdInst;
                         var49 = cd2._getCdObject(318767104);
                         if (var49 == null) {
                             throw 'cannot bind onComplete(${318767104}): cooldown ${318767104} isn\'t running';
@@ -1809,6 +1807,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }
         var cd3: Cooldown = this.cd;
         var var91: Float = (0.05 + Math.random() * 0.05) * this.cd.baseFps;
+        var var25: Bool;
         if (cd3.fastCheck.exists(322961408)) {
             var25 = true;
         } else {
@@ -1835,6 +1834,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                     if (var100 <= 0.0) {
                         (null : () -> Dynamic)();
                     } else {
+                        var var124: CdInst;
                         var124 = cd3._getCdObject(322961408);
                         if (var124 == null) {
                             throw 'cannot bind onComplete(${322961408}): cooldown ${322961408} isn\'t running';
@@ -1852,11 +1852,8 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     }
 
     public function fogFx(): Void {
-        var var15: h2d.col.IPoint;
-        var var133: h2d.col.IPoint;
-        var var339: h2d.col.IPoint;
-        var var431: h2d.col.IPoint;
         var bg2: HSprite = this.bg;
+        var var15: h2d.col.IPoint;
         if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
             var frameData2: FrameData = bg2.frameData;
             bg2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -1894,6 +1891,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         var rawTileWidth2: Int = bg2.rawTile.width;
         var var113: Float = Math.random() * rawTileWidth2;
         var bg3: HSprite = this.bg;
+        var var133: h2d.col.IPoint;
         if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
             var frameData3: FrameData = bg3.frameData;
             bg3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -1950,6 +1948,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         p.scaleMul = 0.99 + Math.random() * 0.010000000000000009;
         p.set_lifeS(1.0 + Math.random());
         var bg4: HSprite = this.bg;
+        var var339: h2d.col.IPoint;
         if (!bg4.destroyed && bg4.lib != null && bg4.groupName != null && bg4.frameData != null) {
             var frameData4: FrameData = bg4.frameData;
             bg4.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -1987,6 +1986,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         var rawTileWidth5: Int = bg4.rawTile.width;
         var var410: Float = Math.random() * rawTileWidth5;
         var bg5: HSprite = this.bg;
+        var var431: h2d.col.IPoint;
         if (!bg5.destroyed && bg5.lib != null && bg5.groupName != null && bg5.frameData != null) {
             var frameData5: FrameData = bg5.frameData;
             bg5.rawTile.setPosition(frameData5.x, frameData5.y);
@@ -2045,10 +2045,9 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     }
 
     public function godLights(): Void {
-        var var15: h2d.col.IPoint;
-        var var125: Float;
         var var43: Float = Math.random() * 17.0;
         var bg2: HSprite = this.bg;
+        var var15: h2d.col.IPoint;
         if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
             var frameData2: FrameData = bg2.frameData;
             bg2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -2086,6 +2085,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         var var114: Float = var43 + bg2.rawTile.width;
         var var119: Float = -67.0 + Math.random() * 234.0;
         var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxWhiteRay", 0.0, 0.0, null, null)), var114, var119, false, null, null);
+        var var125: Float;
         if (this.gameOverVersion) {
             var125 = 1.0;
         } else {
@@ -2110,14 +2110,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     }
 
     public function dustFx(): Void {
-        var var18: h2d.col.IPoint;
-        var var140: h2d.col.IPoint;
         var i: Int = 0;
         while (i < 3) {
             i++;
             var z: Float = Math.random() * 0.7;
             var iz: Float = 1.0 - z;
             var bg2: HSprite = this.bg;
+            var var18: h2d.col.IPoint;
             if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
                 var frameData2: FrameData = bg2.frameData;
                 bg2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -2158,6 +2157,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth2: Float = bg2.rawTile.width;
             var var120: Float = Math.random() * rawTileWidth2;
             var bg3: HSprite = this.bg;
+            var var140: h2d.col.IPoint;
             if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
                 var frameData3: FrameData = bg3.frameData;
                 bg3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -2227,51 +2227,25 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     public function dustParticlesFX(bigDustColor: Int, bigDustAlpha: Float, smallDustColor: Int, smallDustAlpha: Float): Void {
         var padding: Int;
         var z: Float;
-        var frameData2: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var22: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var frameData3: FrameData;
-        var realX3: Float;
-        var realY3: Float;
-        var realWid3: Float;
-        var realHei3: Float;
-        var var153: h2d.col.IPoint;
-        var rawTileWidth2: Float;
-        var rawTileHeight2: Float;
         var p: HParticle;
-        var frameData4: FrameData;
-        var realX4: Float;
-        var realY4: Float;
-        var realWid4: Float;
-        var realHei4: Float;
-        var var362: h2d.col.IPoint;
-        var rawTileWidth3: Float;
-        var rawTileHeight3: Float;
-        var frameData5: FrameData;
-        var realX5: Float;
-        var realY5: Float;
-        var realWid5: Float;
-        var realHei5: Float;
-        var var460: h2d.col.IPoint;
-        var rawTileWidth4: Float;
-        var rawTileHeight4: Float;
         if (bigDustAlpha > 0.0) {
             padding = 100;
             z = 0.5 + Math.random() * 0.5;
             var var54: Float = -padding;
             var bg2: HSprite = this.bg;
+            var var22: h2d.col.IPoint;
             if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
+                var frameData2: FrameData;
                 frameData2 = bg2.frameData;
                 bg2.rawTile.setPosition(frameData2.x, frameData2.y);
                 bg2.rawTile.setSize(frameData2.wid, frameData2.hei);
+                var realX2: Float;
                 realX2 = frameData2.realX;
+                var realY2: Float;
                 realY2 = frameData2.realY;
+                var realWid2: Float;
                 realWid2 = frameData2.realWid;
+                var realHei2: Float;
                 realHei2 = frameData2.realHei;
                 var22 = new h2d.col.IPoint();
                 if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
@@ -2284,7 +2258,9 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                     }
                 }
             } else {
+                var rawTileWidth: Float;
                 rawTileWidth = bg2.rawTile.width;
+                var rawTileHeight: Float;
                 rawTileHeight = bg2.rawTile.height;
                 var22 = new h2d.col.IPoint();
                 if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
@@ -2303,13 +2279,19 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var var131: Float = var54 + Math.random() * (var127 - var54);
             var var133: Float = -padding;
             var bg3: HSprite = this.bg;
+            var var153: h2d.col.IPoint;
             if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
+                var frameData3: FrameData;
                 frameData3 = bg3.frameData;
                 bg3.rawTile.setPosition(frameData3.x, frameData3.y);
                 bg3.rawTile.setSize(frameData3.wid, frameData3.hei);
+                var realX3: Float;
                 realX3 = frameData3.realX;
+                var realY3: Float;
                 realY3 = frameData3.realY;
+                var realWid3: Float;
                 realWid3 = frameData3.realWid;
+                var realHei3: Float;
                 realHei3 = frameData3.realHei;
                 var153 = new h2d.col.IPoint();
                 if (!bg3.pivot.isUndefined && !bg3.pivot.usingFactor) {
@@ -2322,7 +2304,9 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                     }
                 }
             } else {
+                var rawTileWidth2: Float;
                 rawTileWidth2 = bg3.rawTile.width;
+                var rawTileHeight2: Float;
                 rawTileHeight2 = bg3.rawTile.height;
                 var153 = new h2d.col.IPoint();
                 if (!bg3.pivot.isUndefined && !bg3.pivot.usingFactor) {
@@ -2361,13 +2345,19 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             z = Math.random() * 0.9;
             var var341: Float = -padding;
             var bg4: HSprite = this.bg;
+            var var362: h2d.col.IPoint;
             if (!bg4.destroyed && bg4.lib != null && bg4.groupName != null && bg4.frameData != null) {
+                var frameData4: FrameData;
                 frameData4 = bg4.frameData;
                 bg4.rawTile.setPosition(frameData4.x, frameData4.y);
                 bg4.rawTile.setSize(frameData4.wid, frameData4.hei);
+                var realX4: Float;
                 realX4 = frameData4.realX;
+                var realY4: Float;
                 realY4 = frameData4.realY;
+                var realWid4: Float;
                 realWid4 = frameData4.realWid;
+                var realHei4: Float;
                 realHei4 = frameData4.realHei;
                 var362 = new h2d.col.IPoint();
                 if (!bg4.pivot.isUndefined && !bg4.pivot.usingFactor) {
@@ -2380,7 +2370,9 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                     }
                 }
             } else {
+                var rawTileWidth3: Float;
                 rawTileWidth3 = bg4.rawTile.width;
+                var rawTileHeight3: Float;
                 rawTileHeight3 = bg4.rawTile.height;
                 var362 = new h2d.col.IPoint();
                 if (!bg4.pivot.isUndefined && !bg4.pivot.usingFactor) {
@@ -2399,13 +2391,19 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var var437: Float = var341 + Math.random() * (var433 - var341);
             var var439: Float = -padding;
             var bg5: HSprite = this.bg;
+            var var460: h2d.col.IPoint;
             if (!bg5.destroyed && bg5.lib != null && bg5.groupName != null && bg5.frameData != null) {
+                var frameData5: FrameData;
                 frameData5 = bg5.frameData;
                 bg5.rawTile.setPosition(frameData5.x, frameData5.y);
                 bg5.rawTile.setSize(frameData5.wid, frameData5.hei);
+                var realX5: Float;
                 realX5 = frameData5.realX;
+                var realY5: Float;
                 realY5 = frameData5.realY;
+                var realWid5: Float;
                 realWid5 = frameData5.realWid;
+                var realHei5: Float;
                 realHei5 = frameData5.realHei;
                 var460 = new h2d.col.IPoint();
                 if (!bg5.pivot.isUndefined && !bg5.pivot.usingFactor) {
@@ -2418,7 +2416,9 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                     }
                 }
             } else {
+                var rawTileWidth4: Float;
                 rawTileWidth4 = bg5.rawTile.width;
+                var rawTileHeight4: Float;
                 rawTileHeight4 = bg5.rawTile.height;
                 var460 = new h2d.col.IPoint();
                 if (!bg5.pivot.isUndefined && !bg5.pivot.usingFactor) {

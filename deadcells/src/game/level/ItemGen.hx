@@ -44,8 +44,6 @@ class ItemGen {
     }
 
     public function generateStats(i: tool.InventItem, u: User, realUpLevel: Int = 0, legendary: Bool = false, colorless: Bool = false, forceAdvanced: Bool = false, retry: Int = 0, keptAffixes: Array<String>): Bool {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind: tool.InventItemKind;
         var var31: String = "";
         var kept: Bool;
         var var40: Bool;
@@ -70,7 +68,9 @@ class ItemGen {
         }
         if (legendary) {
             if (i._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var iKind: tool.InventItemKind;
                 iKind = i.kind;
                 switch (iKind) {
                     case Weapon(enumParam115):
@@ -157,12 +157,12 @@ class ItemGen {
     }
 
     public function tryAddAffixes(i: tool.InventItem, miscAffixes: Int, legendary: Bool, forceAdvanced: Null<Bool> = false, ignoreAdvanced: Null<Bool> = false): Bool {
-        var rseed2: Rand;
-        var var28: Float;
-        var var34: Bool;
         if (pr.Game.ME == null || pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.affixesDisabled) {
+            var var34: Bool;
             if (miscAffixes > 0) {
+                var rseed2: Rand;
                 rseed2 = this.rseed;
+                var var28: Float;
                 var28 = (rseed2.seed * 16807.0) % 2147483647.0;
                 rseed2.seed = var28;
                 var34 = ((Std.int(var28) & 1073741823) : Int) % 100 < 17 || cast(forceAdvanced, Bool);
@@ -188,14 +188,14 @@ class ItemGen {
     }
 
     public function rerollAndReplaceTierAffix(i: tool.InventItem, tierKind: String): Bool {
-        var var7: String;
-        var affKind: String;
         if (tierKind == null) {
             return false;
         }
         i.removeAllAffixes("BrutalityUp");
         i.removeAllAffixes("TacticUp");
         i.removeAllAffixes("SurvivalUp");
+        var var7: String;
+        var affKind: String;
         if (tierKind == null) {
             var7 = "SurvivalUp";
             affKind = "SurvivalUp";

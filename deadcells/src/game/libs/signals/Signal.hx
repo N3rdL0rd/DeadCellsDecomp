@@ -244,12 +244,12 @@ class BaseSignal {
     }
 
     public function remove(callback: Dynamic = false): Void {
-        var var11: CrashlinkStructs.Rec149;
         if (callback == true) {
             this.callbacks = ([] : Array<CrashlinkStructs.Rec149>);
         } else {
             var j: Int = 0;
             while (j < this.callbacks.length) {
+                var var11: CrashlinkStructs.Rec149;
                 var11 = this.callbacks[j];
                 if (var11.callback == callback) {
                     this.callbacks.splice(j, 1);

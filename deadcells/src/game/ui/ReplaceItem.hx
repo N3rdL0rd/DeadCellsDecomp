@@ -481,11 +481,6 @@ class ReplaceItem extends Process {
     }
 
     public function onValidate(): Void {
-        var var39: (Void -> Float);
-        var var41: ((Float) -> Void);
-        var var149: (Void -> Float);
-        var var151: ((Float) -> Void);
-        var var157: Int;
         var cd2: Cooldown = this.cd;
         cd2._setCd(33554432, 0.3 * this.cd.baseFps, null);
         this.select(this.curDesc, true);
@@ -500,16 +495,19 @@ class ReplaceItem extends Process {
         cd3._setCd(33554432, 0.3 * this.cd.baseFps, null);
         var tw2: Tweenie = this.tw;
         var var38: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
+        var var39: (Void -> Float);
         if (var38 == null) {
             var39 = null;
         } else {
             var39 = () -> cast(var38(), Float);
         }
         var var40: ((Dynamic) -> Void) = (cd2) -> this.fControlLabel.alpha = cast(cd2, Float);
+        var var41: ((Float) -> Void);
         var41 = var40;
         tw2.create_(var39, var41, null, 0.0, null, 100.0);
         var tw3: Tweenie = this.tw;
         var var148: (Void -> Dynamic) = () -> this.fb.y;
+        var var149: (Void -> Float);
         if (var148 == null) {
             var149 = null;
         } else {
@@ -520,8 +518,10 @@ class ReplaceItem extends Process {
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(cd2, Float);
     };
+        var var151: ((Float) -> Void);
         var151 = var150;
         var fbY: Float = this.fb.y;
+        var var157: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var157 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -539,10 +539,6 @@ class ReplaceItem extends Process {
     }
 
     public function onSwap(): Void {
-        var var25: (Void -> Float);
-        var var27: ((Float) -> Void);
-        var var98: (Void -> Float);
-        var var100: ((Float) -> Void);
         var var19: String = "";
         var var135: NewItemDesc;
         var var148: (Void -> Float);
@@ -559,6 +555,7 @@ class ReplaceItem extends Process {
         this.riDesc = t;
         var tw2: Tweenie = this.tw;
         var var24: (Void -> Dynamic) = () -> this.liDesc.x;
+        var var25: (Void -> Float);
         if (var24 == null) {
             var25 = null;
         } else {
@@ -569,10 +566,12 @@ class ReplaceItem extends Process {
         arg0LiDesc.posChanged = true;
         arg0LiDesc.x = cast(_setV, Float);
     };
+        var var27: ((Float) -> Void);
         var27 = var26;
         var _tween: Tween = Tweenie.inlineL357(tw2, var25, var27, null, xLeft, 200.0);
         var tw3: Tweenie = this.tw;
         var var97: (Void -> Dynamic) = () -> this.riDesc.x;
+        var var98: (Void -> Float);
         if (var97 == null) {
             var98 = null;
         } else {
@@ -583,6 +582,7 @@ class ReplaceItem extends Process {
         arg0RiDesc.posChanged = true;
         arg0RiDesc.x = cast(_setV, Float);
     };
+        var var100: ((Float) -> Void);
         var100 = var99;
         _tween = Tweenie.inlineL357(tw3, var98, var100, null, xRight, 200.0);
         var heroInventory: tool.Inventory = pr.Game.ME.hero.inventory;
@@ -665,12 +665,6 @@ class ReplaceItem extends Process {
     }
 
     public function select(newDesc: NewItemDesc, instant: Bool): Void {
-        var nextSelX: Float;
-        var nextSelY: Float;
-        var var214: (Void -> Float);
-        var var52: ((Float) -> Void);
-        var var230: (Void -> Float);
-        var var232: ((Float) -> Void);
         var var46: String = "";
         var var253: (Void -> Float);
         var var255: ((Float) -> Void);
@@ -685,6 +679,8 @@ class ReplaceItem extends Process {
             Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
         }
         this.tw.completeAll();
+        var nextSelX: Float;
+        var nextSelY: Float;
         if (this.curDesc == null) {
             nextSelX = this.selection.parent.globalToLocal(this.niDesc.localToGlobal(null)).x;
             nextSelY = this.selection.parent.globalToLocal(this.niDesc.localToGlobal(null)).y;
@@ -754,6 +750,7 @@ class ReplaceItem extends Process {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var50: (Void -> Dynamic) = () -> this.niDesc.x;
+            var var214: (Void -> Float);
             if (var50 == null) {
                 var214 = null;
             } else {
@@ -764,6 +761,7 @@ class ReplaceItem extends Process {
         arg0NiDesc.posChanged = true;
         arg0NiDesc.x = cast(_setV, Float);
     };
+            var var52: ((Float) -> Void);
             var52 = var51;
             var _tween: Tween = Tweenie.inlineL357(tw2, var214, var52, null, curDescX, cast(v02, Float) * 1000.0);
             var tw3: Tweenie = this.tw;
@@ -773,12 +771,14 @@ class ReplaceItem extends Process {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
             var var229: (Void -> Dynamic) = () -> this.liDesc.alpha;
+            var var230: (Void -> Float);
             if (var229 == null) {
                 var230 = null;
             } else {
                 var230 = () -> cast(var229(), Float);
             }
             var var231: ((Dynamic) -> Void) = (_setV) -> this.liDesc.alpha = cast(_setV, Float);
+            var var232: ((Float) -> Void);
             var232 = var231;
             _tween = Tweenie.inlineL357(tw3, var230, var232, null, var219, cast(v03, Float) * 1000.0);
             var tw4: Tweenie = this.tw;
@@ -856,10 +856,6 @@ class ReplaceItem extends Process {
     }
 
     public function showArrow(): Void {
-        var var94: (Void -> Float);
-        var var33: ((Float) -> Void);
-        var var102: (Void -> Float);
-        var var104: ((Float) -> Void);
         if (this.curDesc == null) {
             return;
         }
@@ -874,6 +870,7 @@ class ReplaceItem extends Process {
         var var89: Int = this.fb.get_innerHeight() >> 1;
         var var93: Float = this.get_pixelScale() * m;
         var var31: (Void -> Dynamic) = () -> this.arrowDown.y;
+        var var94: (Void -> Float);
         if (var31 == null) {
             var94 = null;
         } else {
@@ -884,6 +881,7 @@ class ReplaceItem extends Process {
         arg0ArrowDown.posChanged = true;
         arg0ArrowDown.y = cast(_setV, Float);
     };
+        var var33: ((Float) -> Void);
         var33 = var32;
         var var34: Null<Float> = (var86 : Float);
         var var35: Int = Std.int(var93);
@@ -891,20 +889,22 @@ class ReplaceItem extends Process {
         var _tween: Tween = tw2.create_(var94, var33, var34, var89 + var35, var36, ReplaceItem.tArrow * 1000.0);
         var tw3: Tweenie = this.tw;
         var var101: (Void -> Dynamic) = () -> this.arrowDown.alpha;
+        var var102: (Void -> Float);
         if (var101 == null) {
             var102 = null;
         } else {
             var102 = () -> cast(var101(), Float);
         }
         var var103: ((Dynamic) -> Void) = (_setV) -> this.arrowDown.alpha = cast(_setV, Float);
+        var var104: ((Float) -> Void);
         var104 = var103;
         _tween = tw3.create_(var102, var104, cast 0, 1.0, TType.TLinear, ReplaceItem.tArrow * 1000.0);
     }
 
     public function noValidationFeedback(): Void {
-        var var10: Bool;
         var cd2: Cooldown = this.cd;
         var var26: Float = 0.5 * this.cd.baseFps;
+        var var10: Bool;
         if (cd2.fastCheck.exists(201326592)) {
             var10 = true;
         } else {
@@ -1009,8 +1009,6 @@ class ReplaceItem extends Process {
     }
 
     public override function onResize(): Void {
-        var var27: h2d.col.IPoint;
-        var var338: Int;
         super.onResize();
         this.fControlLabel.reflow();
         var wid: Int = Std.int(this.liDesc.wid + this.riDesc.wid + Std.int(this.get_pixelScale() * 10.0));
@@ -1024,6 +1022,7 @@ class ReplaceItem extends Process {
         line4.scaleY = pixelScale;
         var line5: HSprite = this.line;
         var line3: HSprite = this.line;
+        var var27: h2d.col.IPoint;
         if (!line3.destroyed && line3.lib != null && line3.groupName != null && line3.frameData != null) {
             var frameData2: FrameData = line3.frameData;
             line3.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -1152,6 +1151,7 @@ class ReplaceItem extends Process {
         this.select(this.curDesc, true);
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
+        var var338: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var338 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -1166,205 +1166,6 @@ class ReplaceItem extends Process {
     }
 
     public override function update(): Void {
-        var var124: tool.Controller;
-        var var147: Int;
-        var var155: Bool;
-        var var159: Int;
-        var var22: Bool;
-        var var171: Int;
-        var var24: Bool;
-        var var181: Bool;
-        var controller2: tool.Controller.ControllerAccess;
-        var var196: tool.Controller;
-        var var224: Int;
-        var var234: Bool;
-        var var238: Int;
-        var var247: Bool;
-        var var251: Int;
-        var var27: Bool;
-        var var261: Bool;
-        var controller8: tool.Controller.ControllerAccess;
-        var var268: Int;
-        var cameraSticks: Array<Int>;
-        var rightDeadZone2: Null<Float>;
-        var var284: Float;
-        var var285: tool.Controller;
-        var var288: Int;
-        var var297: Bool;
-        var var301: Int;
-        var var310: Bool;
-        var var314: Int;
-        var var36: Bool;
-        var var13: tool.Controller;
-        var var353: Int;
-        var var363: Bool;
-        var var367: Int;
-        var var38: Bool;
-        var var379: Int;
-        var var40: Bool;
-        var var417: Float;
-        var var425: tool.Controller;
-        var var426: GamePad;
-        var var427: Float;
-        var var428: Float;
-        var var430: Array<Int>;
-        var var431: Int;
-        var var440: Float;
-        var var445: Float;
-        var var446: Float;
-        var device2: hxd.Pad;
-        var var452: Bool;
-        var niDesc2: NewItemDesc;
-        var var453: Bool;
-        var scrollableContent2: h2d.Layers;
-        var var464: Float;
-        var scrollableContentY: Float;
-        var scrollableContent3: h2d.Layers;
-        var var475: Float;
-        var scrollableContent4: h2d.Layers;
-        var liDesc2: NewItemDesc;
-        var var488: Bool;
-        var scrollableContent5: h2d.Layers;
-        var var500: Float;
-        var scrollableContentY2: Float;
-        var scrollableContent6: h2d.Layers;
-        var var511: Float;
-        var scrollableContent7: h2d.Layers;
-        var riDesc2: NewItemDesc;
-        var var524: Bool;
-        var scrollableContent8: h2d.Layers;
-        var var536: Float;
-        var scrollableContentY3: Float;
-        var scrollableContent9: h2d.Layers;
-        var var547: Float;
-        var scrollableContent10: h2d.Layers;
-        var var570: tool.Controller;
-        var var598: Int;
-        var var608: Bool;
-        var var612: Int;
-        var var622: Bool;
-        var var626: Int;
-        var var636: Bool;
-        var var637: Bool;
-        var controller3: tool.Controller.ControllerAccess;
-        var var652: tool.Controller;
-        var var680: Int;
-        var var690: Bool;
-        var var694: Int;
-        var var704: Bool;
-        var var708: Int;
-        var var718: Bool;
-        var var719: Bool;
-        var controller10: tool.Controller.ControllerAccess;
-        var var729: Int;
-        var cameraSticks2: Array<Int>;
-        var rightDeadZone3: Null<Float>;
-        var var747: Float;
-        var var748: tool.Controller;
-        var var752: Int;
-        var var762: Bool;
-        var var766: Int;
-        var var776: Bool;
-        var var780: Int;
-        var var58: Bool;
-        var var817: tool.Controller;
-        var var821: Int;
-        var var831: Bool;
-        var var835: Int;
-        var var59: Bool;
-        var var848: Int;
-        var var60: Bool;
-        var var888: Float;
-        var var896: tool.Controller;
-        var var897: GamePad;
-        var var899: Float;
-        var var900: Float;
-        var var906: Array<Int>;
-        var var908: Int;
-        var var918: Float;
-        var var923: Float;
-        var var926: Float;
-        var device3: hxd.Pad;
-        var var932: Bool;
-        var niDesc3: NewItemDesc;
-        var var935: Bool;
-        var scrollableContent11: h2d.Layers;
-        var var947: Float;
-        var scrollableContentY4: Float;
-        var scrollableContent12: h2d.Layers;
-        var var958: Float;
-        var scrollableContent13: h2d.Layers;
-        var liDesc3: NewItemDesc;
-        var var971: Bool;
-        var scrollableContent14: h2d.Layers;
-        var var983: Float;
-        var scrollableContentY5: Float;
-        var scrollableContent15: h2d.Layers;
-        var var994: Float;
-        var scrollableContent16: h2d.Layers;
-        var riDesc3: NewItemDesc;
-        var var1007: Bool;
-        var scrollableContent17: h2d.Layers;
-        var var1019: Float;
-        var scrollableContentY6: Float;
-        var scrollableContent18: h2d.Layers;
-        var var1030: Float;
-        var scrollableContent19: h2d.Layers;
-        var var1053: tool.Controller;
-        var var1081: Int;
-        var var1091: Bool;
-        var var1095: Int;
-        var var1105: Bool;
-        var var1109: Int;
-        var var1119: Bool;
-        var var1135: Bool;
-        var controller4: tool.Controller.ControllerAccess;
-        var var1148: tool.Controller;
-        var var1176: Int;
-        var var1186: Bool;
-        var var1190: Int;
-        var var1203: Int;
-        var var1213: Bool;
-        var var1233: Bool;
-        var controller12: tool.Controller.ControllerAccess;
-        var parent2: tool.Controller;
-        var var1274: Int;
-        var var1287: Int;
-        var var1297: Bool;
-        var var1301: Int;
-        var var70: Bool;
-        var var1311: Bool;
-        var var1331: NewItemDesc;
-        var controller13: tool.Controller.ControllerAccess;
-        var parent3: tool.Controller;
-        var var1370: Int;
-        var var1383: Int;
-        var var1393: Bool;
-        var var1397: Int;
-        var var1407: Bool;
-        var var1408: Bool;
-        var controller14: tool.Controller.ControllerAccess;
-        var parent4: tool.Controller;
-        var var1474: Int;
-        var var1484: Bool;
-        var var1488: Int;
-        var var1498: Bool;
-        var var1502: Int;
-        var var71: Bool;
-        var var1512: Bool;
-        var var1532: Bool;
-        var controller15: tool.Controller.ControllerAccess;
-        var var1547: tool.Controller;
-        var var1572: Int;
-        var var1585: Int;
-        var var1595: Bool;
-        var var1599: Int;
-        var var1609: Bool;
-        var var1610: Bool;
-        var controller5: tool.Controller.ControllerAccess;
-        var item3: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var10: String = "";
         var var1628: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         var var1635: Int;
@@ -1425,7 +1226,15 @@ class ReplaceItem extends Process {
         super.update();
         if (!this.cd.fastCheck.exists(33554432) && this.controller != null) {
             var controller7: tool.Controller.ControllerAccess = this.controller;
+            var var181: Bool;
             if (!controller7.manualLock && !controller7.parent.isLocked) {
+                var var124: tool.Controller;
+                var var147: Int;
+                var var155: Bool;
+                var var159: Int;
+                var var22: Bool;
+                var var171: Int;
+                var var24: Bool;
                 if (controller7.parent.exclusiveId != null) {
                     if (controller7.parent.exclusiveId == controller7.id && !(Sys.time() < controller7.parent.suspendTimer)) {
                         var124 = controller7.parent;
@@ -1504,9 +1313,18 @@ class ReplaceItem extends Process {
             } else {
                 var181 = false;
             }
+            var var261: Bool;
             if (!var181) {
+                var controller2: tool.Controller.ControllerAccess;
                 controller2 = this.controller;
                 if (!controller2.manualLock && !controller2.parent.isLocked) {
+                    var var196: tool.Controller;
+                    var var224: Int;
+                    var var234: Bool;
+                    var var238: Int;
+                    var var247: Bool;
+                    var var251: Int;
+                    var var27: Bool;
                     if (controller2.parent.exclusiveId != null) {
                         if (controller2.parent.exclusiveId == controller2.id && !(Sys.time() < controller2.parent.suspendTimer)) {
                             var196 = controller2.parent;
@@ -1588,12 +1406,42 @@ class ReplaceItem extends Process {
             } else {
                 var261 = true;
             }
+            var var452: Bool;
             if (!var261) {
+                var controller8: tool.Controller.ControllerAccess;
                 controller8 = this.controller;
+                var var268: Int;
                 var268 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks: Array<Int>;
                 cameraSticks = controller8.getCameraSticks(true);
+                var rightDeadZone2: Null<Float>;
                 rightDeadZone2 = controller8.rightDeadZone;
+                var var284: Float;
                 if (!controller8.manualLock && !controller8.parent.isLocked) {
+                    var var285: tool.Controller;
+                    var var288: Int;
+                    var var297: Bool;
+                    var var301: Int;
+                    var var310: Bool;
+                    var var314: Int;
+                    var var36: Bool;
+                    var var13: tool.Controller;
+                    var var353: Int;
+                    var var363: Bool;
+                    var var367: Int;
+                    var var38: Bool;
+                    var var379: Int;
+                    var var40: Bool;
+                    var var417: Float;
+                    var var425: tool.Controller;
+                    var var426: GamePad;
+                    var var427: Float;
+                    var var428: Float;
+                    var var430: Array<Int>;
+                    var var431: Int;
+                    var var440: Float;
+                    var var445: Float;
+                    var var446: Float;
                     if (controller8.parent.exclusiveId != null) {
                         if (controller8.parent.exclusiveId != controller8.id || Sys.time() < controller8.parent.suspendTimer) {
                             var284 = 0.0;
@@ -1776,6 +1624,7 @@ class ReplaceItem extends Process {
                                                 var430 = GamePad.MAPPING;
                                                 var431 = var430[var421];
                                                 if (var431 > -1 && var431 < var426.device.values.length) {
+                                                    var device2: hxd.Pad;
                                                     device2 = var426.device;
                                                     var440 = var426.device.values[var431];
                                                 } else {
@@ -1806,73 +1655,97 @@ class ReplaceItem extends Process {
                 var452 = true;
             }
             if (var452) {
+                var niDesc2: NewItemDesc;
                 niDesc2 = this.niDesc;
+                var var453: Bool;
                 if (niDesc2.scrollableMask == null) {
                     var453 = false;
                 } else {
                     var453 = niDesc2.scrollableContentHeight > niDesc2.scrollableMask.height;
                 }
                 if (var453) {
+                    var scrollableContent2: h2d.Layers;
                     scrollableContent2 = niDesc2.scrollableContent;
+                    var var464: Float;
                     var464 = scrollableContent2.y - Std.int(niDesc2.get_pixelScale() * 5.0);
                     scrollableContent2.posChanged = true;
                     scrollableContent2.y = var464;
+                    var scrollableContentY: Float;
                     scrollableContentY = niDesc2.scrollableContent.y;
                     if (scrollableContentY > 0.0) {
+                        var scrollableContent3: h2d.Layers;
                         scrollableContent3 = niDesc2.scrollableContent;
                         scrollableContent3.posChanged = true;
                         scrollableContent3.y = 0.0;
                     }
+                    var var475: Float;
                     var475 = niDesc2.scrollableContent.y + niDesc2.scrollableContentHeight;
                     if (var475 < niDesc2.scrollableMask.height) {
+                        var scrollableContent4: h2d.Layers;
                         scrollableContent4 = niDesc2.scrollableContent;
                         scrollableContent4.posChanged = true;
                         scrollableContent4.y = niDesc2.scrollableMask.height - niDesc2.scrollableContentHeight;
                     }
                 }
+                var liDesc2: NewItemDesc;
                 liDesc2 = this.liDesc;
+                var var488: Bool;
                 if (liDesc2.scrollableMask == null) {
                     var488 = false;
                 } else {
                     var488 = liDesc2.scrollableContentHeight > liDesc2.scrollableMask.height;
                 }
                 if (var488) {
+                    var scrollableContent5: h2d.Layers;
                     scrollableContent5 = liDesc2.scrollableContent;
+                    var var500: Float;
                     var500 = scrollableContent5.y - Std.int(liDesc2.get_pixelScale() * 5.0);
                     scrollableContent5.posChanged = true;
                     scrollableContent5.y = var500;
+                    var scrollableContentY2: Float;
                     scrollableContentY2 = liDesc2.scrollableContent.y;
                     if (scrollableContentY2 > 0.0) {
+                        var scrollableContent6: h2d.Layers;
                         scrollableContent6 = liDesc2.scrollableContent;
                         scrollableContent6.posChanged = true;
                         scrollableContent6.y = 0.0;
                     }
+                    var var511: Float;
                     var511 = liDesc2.scrollableContent.y + liDesc2.scrollableContentHeight;
                     if (var511 < liDesc2.scrollableMask.height) {
+                        var scrollableContent7: h2d.Layers;
                         scrollableContent7 = liDesc2.scrollableContent;
                         scrollableContent7.posChanged = true;
                         scrollableContent7.y = liDesc2.scrollableMask.height - liDesc2.scrollableContentHeight;
                     }
                 }
+                var riDesc2: NewItemDesc;
                 riDesc2 = this.riDesc;
+                var var524: Bool;
                 if (riDesc2.scrollableMask == null) {
                     var524 = false;
                 } else {
                     var524 = riDesc2.scrollableContentHeight > riDesc2.scrollableMask.height;
                 }
                 if (var524) {
+                    var scrollableContent8: h2d.Layers;
                     scrollableContent8 = riDesc2.scrollableContent;
+                    var var536: Float;
                     var536 = scrollableContent8.y - Std.int(riDesc2.get_pixelScale() * 5.0);
                     scrollableContent8.posChanged = true;
                     scrollableContent8.y = var536;
+                    var scrollableContentY3: Float;
                     scrollableContentY3 = riDesc2.scrollableContent.y;
                     if (scrollableContentY3 > 0.0) {
+                        var scrollableContent9: h2d.Layers;
                         scrollableContent9 = riDesc2.scrollableContent;
                         scrollableContent9.posChanged = true;
                         scrollableContent9.y = 0.0;
                     }
+                    var var547: Float;
                     var547 = riDesc2.scrollableContent.y + riDesc2.scrollableContentHeight;
                     if (var547 < riDesc2.scrollableMask.height) {
+                        var scrollableContent10: h2d.Layers;
                         scrollableContent10 = riDesc2.scrollableContent;
                         scrollableContent10.posChanged = true;
                         scrollableContent10.y = riDesc2.scrollableMask.height - riDesc2.scrollableContentHeight;
@@ -1880,7 +1753,15 @@ class ReplaceItem extends Process {
                 }
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
+            var var637: Bool;
             if (!controller9.manualLock && !controller9.parent.isLocked) {
+                var var570: tool.Controller;
+                var var598: Int;
+                var var608: Bool;
+                var var612: Int;
+                var var622: Bool;
+                var var626: Int;
+                var var636: Bool;
                 if (controller9.parent.exclusiveId != null) {
                     if (controller9.parent.exclusiveId == controller9.id && !(Sys.time() < controller9.parent.suspendTimer)) {
                         var570 = controller9.parent;
@@ -1959,9 +1840,18 @@ class ReplaceItem extends Process {
             } else {
                 var637 = false;
             }
+            var var719: Bool;
             if (!var637) {
+                var controller3: tool.Controller.ControllerAccess;
                 controller3 = this.controller;
                 if (!controller3.manualLock && !controller3.parent.isLocked) {
+                    var var652: tool.Controller;
+                    var var680: Int;
+                    var var690: Bool;
+                    var var694: Int;
+                    var var704: Bool;
+                    var var708: Int;
+                    var var718: Bool;
                     if (controller3.parent.exclusiveId != null) {
                         if (controller3.parent.exclusiveId == controller3.id && !(Sys.time() < controller3.parent.suspendTimer)) {
                             var652 = controller3.parent;
@@ -2043,12 +1933,42 @@ class ReplaceItem extends Process {
             } else {
                 var719 = true;
             }
+            var var59: Bool;
+            var var932: Bool;
             if (!var719) {
+                var controller10: tool.Controller.ControllerAccess;
                 controller10 = this.controller;
+                var var729: Int;
                 var729 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks2: Array<Int>;
                 cameraSticks2 = controller10.getCameraSticks(true);
+                var rightDeadZone3: Null<Float>;
                 rightDeadZone3 = controller10.rightDeadZone;
+                var var747: Float;
                 if (!controller10.manualLock && !controller10.parent.isLocked) {
+                    var var748: tool.Controller;
+                    var var752: Int;
+                    var var762: Bool;
+                    var var766: Int;
+                    var var776: Bool;
+                    var var780: Int;
+                    var var58: Bool;
+                    var var817: tool.Controller;
+                    var var821: Int;
+                    var var831: Bool;
+                    var var835: Int;
+                    var var848: Int;
+                    var var60: Bool;
+                    var var888: Float;
+                    var var896: tool.Controller;
+                    var var897: GamePad;
+                    var var899: Float;
+                    var var900: Float;
+                    var var906: Array<Int>;
+                    var var908: Int;
+                    var var918: Float;
+                    var var923: Float;
+                    var var926: Float;
                     if (controller10.parent.exclusiveId != null) {
                         if (controller10.parent.exclusiveId != controller10.id || Sys.time() < controller10.parent.suspendTimer) {
                             var747 = 0.0;
@@ -2231,6 +2151,7 @@ class ReplaceItem extends Process {
                                                 var906 = GamePad.MAPPING;
                                                 var908 = var906[var892];
                                                 if (var908 > -1 && var908 < var897.device.values.length) {
+                                                    var device3: hxd.Pad;
                                                     device3 = var897.device;
                                                     var918 = var897.device.values[var908];
                                                 } else {
@@ -2261,73 +2182,97 @@ class ReplaceItem extends Process {
                 var932 = true;
             }
             if (var932) {
+                var niDesc3: NewItemDesc;
                 niDesc3 = this.niDesc;
+                var var935: Bool;
                 if (niDesc3.scrollableMask == null) {
                     var935 = false;
                 } else {
                     var935 = niDesc3.scrollableContentHeight > niDesc3.scrollableMask.height;
                 }
                 if (var935) {
+                    var scrollableContent11: h2d.Layers;
                     scrollableContent11 = niDesc3.scrollableContent;
+                    var var947: Float;
                     var947 = scrollableContent11.y + Std.int(niDesc3.get_pixelScale() * 5.0);
                     scrollableContent11.posChanged = true;
                     scrollableContent11.y = var947;
+                    var scrollableContentY4: Float;
                     scrollableContentY4 = niDesc3.scrollableContent.y;
                     if (scrollableContentY4 > 0.0) {
+                        var scrollableContent12: h2d.Layers;
                         scrollableContent12 = niDesc3.scrollableContent;
                         scrollableContent12.posChanged = true;
                         scrollableContent12.y = 0.0;
                     }
+                    var var958: Float;
                     var958 = niDesc3.scrollableContent.y + niDesc3.scrollableContentHeight;
                     if (var958 < niDesc3.scrollableMask.height) {
+                        var scrollableContent13: h2d.Layers;
                         scrollableContent13 = niDesc3.scrollableContent;
                         scrollableContent13.posChanged = true;
                         scrollableContent13.y = niDesc3.scrollableMask.height - niDesc3.scrollableContentHeight;
                     }
                 }
+                var liDesc3: NewItemDesc;
                 liDesc3 = this.liDesc;
+                var var971: Bool;
                 if (liDesc3.scrollableMask == null) {
                     var971 = false;
                 } else {
                     var971 = liDesc3.scrollableContentHeight > liDesc3.scrollableMask.height;
                 }
                 if (var971) {
+                    var scrollableContent14: h2d.Layers;
                     scrollableContent14 = liDesc3.scrollableContent;
+                    var var983: Float;
                     var983 = scrollableContent14.y + Std.int(liDesc3.get_pixelScale() * 5.0);
                     scrollableContent14.posChanged = true;
                     scrollableContent14.y = var983;
+                    var scrollableContentY5: Float;
                     scrollableContentY5 = liDesc3.scrollableContent.y;
                     if (scrollableContentY5 > 0.0) {
+                        var scrollableContent15: h2d.Layers;
                         scrollableContent15 = liDesc3.scrollableContent;
                         scrollableContent15.posChanged = true;
                         scrollableContent15.y = 0.0;
                     }
+                    var var994: Float;
                     var994 = liDesc3.scrollableContent.y + liDesc3.scrollableContentHeight;
                     if (var994 < liDesc3.scrollableMask.height) {
+                        var scrollableContent16: h2d.Layers;
                         scrollableContent16 = liDesc3.scrollableContent;
                         scrollableContent16.posChanged = true;
                         scrollableContent16.y = liDesc3.scrollableMask.height - liDesc3.scrollableContentHeight;
                     }
                 }
+                var riDesc3: NewItemDesc;
                 riDesc3 = this.riDesc;
+                var var1007: Bool;
                 if (riDesc3.scrollableMask == null) {
                     var1007 = false;
                 } else {
                     var1007 = riDesc3.scrollableContentHeight > riDesc3.scrollableMask.height;
                 }
                 if (var1007) {
+                    var scrollableContent17: h2d.Layers;
                     scrollableContent17 = riDesc3.scrollableContent;
+                    var var1019: Float;
                     var1019 = scrollableContent17.y + Std.int(riDesc3.get_pixelScale() * 5.0);
                     scrollableContent17.posChanged = true;
                     scrollableContent17.y = var1019;
+                    var scrollableContentY6: Float;
                     scrollableContentY6 = riDesc3.scrollableContent.y;
                     if (scrollableContentY6 > 0.0) {
+                        var scrollableContent18: h2d.Layers;
                         scrollableContent18 = riDesc3.scrollableContent;
                         scrollableContent18.posChanged = true;
                         scrollableContent18.y = 0.0;
                     }
+                    var var1030: Float;
                     var1030 = riDesc3.scrollableContent.y + riDesc3.scrollableContentHeight;
                     if (var1030 < riDesc3.scrollableMask.height) {
+                        var scrollableContent19: h2d.Layers;
                         scrollableContent19 = riDesc3.scrollableContent;
                         scrollableContent19.posChanged = true;
                         scrollableContent19.y = riDesc3.scrollableMask.height - riDesc3.scrollableContentHeight;
@@ -2335,7 +2280,15 @@ class ReplaceItem extends Process {
                 }
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
+            var var1135: Bool;
             if (!controller11.manualLock && !controller11.parent.isLocked) {
+                var var1053: tool.Controller;
+                var var1081: Int;
+                var var1091: Bool;
+                var var1095: Int;
+                var var1105: Bool;
+                var var1109: Int;
+                var var1119: Bool;
                 if (controller11.parent.exclusiveId != null) {
                     if (controller11.parent.exclusiveId == controller11.id && !(Sys.time() < controller11.parent.suspendTimer)) {
                         var1053 = controller11.parent;
@@ -2436,9 +2389,17 @@ class ReplaceItem extends Process {
             } else {
                 var1135 = false;
             }
+            var var1233: Bool;
             if (!var1135) {
+                var controller4: tool.Controller.ControllerAccess;
                 controller4 = this.controller;
                 if (!controller4.manualLock && !controller4.parent.isLocked) {
+                    var var1148: tool.Controller;
+                    var var1176: Int;
+                    var var1186: Bool;
+                    var var1190: Int;
+                    var var1203: Int;
+                    var var1213: Bool;
                     if (controller4.parent.exclusiveId != null) {
                         if (controller4.parent.exclusiveId == controller4.id && !(Sys.time() < controller4.parent.suspendTimer)) {
                             var1148 = controller4.parent;
@@ -2525,23 +2486,29 @@ class ReplaceItem extends Process {
             if (var1233) {
                 Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
                 if (this.curDesc == null) {
+                    var controller12: tool.Controller.ControllerAccess;
                     controller12 = this.controller;
                     var59 = controller12.manualLock;
                     if (!var59 && !controller12.parent.isLocked && (controller12.parent.exclusiveId == null || controller12.parent.exclusiveId == controller12.id) && !(Sys.time() < controller12.parent.suspendTimer)) {
+                        var parent2: tool.Controller;
                         parent2 = controller12.parent;
                         var59 = parent2.padIsPressed(parent2.get_bindings().padA[11]);
+                        var var1311: Bool;
                         if (!var59) {
                             var59 = parent2.padIsPressed(parent2.get_bindings().padB[11]);
                             if (!var59) {
                                 var59 = parent2.padIsPressed(parent2.get_bindings().padC[11]);
                                 if (!var59) {
+                                    var var1274: Int;
                                     var1274 = parent2.get_bindings().primary[11];
                                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1274 >= 0) {
                                         var59 = hxd.Key.isPressed(var1274);
                                     } else {
                                         var59 = false;
                                     }
+                                    var var1297: Bool;
                                     if (!var59) {
+                                        var var1287: Int;
                                         var1287 = parent2.get_bindings().secondary[11];
                                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1287 >= 0) {
                                             var1297 = hxd.Key.isPressed(var1287);
@@ -2552,7 +2519,9 @@ class ReplaceItem extends Process {
                                         var1297 = true;
                                     }
                                     if (!var1297) {
+                                        var var1301: Int;
                                         var1301 = parent2.get_bindings().third[11];
+                                        var var70: Bool;
                                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1301 >= 0) {
                                             var70 = hxd.Key.isPressed(var1301);
                                         } else {
@@ -2575,6 +2544,7 @@ class ReplaceItem extends Process {
                     } else {
                         var59 = false;
                     }
+                    var var1331: NewItemDesc;
                     if (var59) {
                         var1331 = this.liDesc;
                     } else {
@@ -2583,23 +2553,29 @@ class ReplaceItem extends Process {
                     this.select(var1331, false);
                 } else {
                     if (this.curDesc == this.liDesc) {
+                        var controller13: tool.Controller.ControllerAccess;
                         controller13 = this.controller;
                         var59 = controller13.manualLock;
                         if (!var59 && !controller13.parent.isLocked && (controller13.parent.exclusiveId == null || controller13.parent.exclusiveId == controller13.id) && !(Sys.time() < controller13.parent.suspendTimer)) {
+                            var parent3: tool.Controller;
                             parent3 = controller13.parent;
                             var59 = parent3.padIsPressed(parent3.get_bindings().padA[13]);
+                            var var1408: Bool;
                             if (!var59) {
                                 var59 = parent3.padIsPressed(parent3.get_bindings().padB[13]);
                                 if (!var59) {
                                     var59 = parent3.padIsPressed(parent3.get_bindings().padC[13]);
                                     if (!var59) {
+                                        var var1370: Int;
                                         var1370 = parent3.get_bindings().primary[13];
                                         if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var1370 >= 0) {
                                             var59 = hxd.Key.isPressed(var1370);
                                         } else {
                                             var59 = false;
                                         }
+                                        var var1393: Bool;
                                         if (!var59) {
+                                            var var1383: Int;
                                             var1383 = parent3.get_bindings().secondary[13];
                                             if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var1383 >= 0) {
                                                 var1393 = hxd.Key.isPressed(var1383);
@@ -2610,7 +2586,9 @@ class ReplaceItem extends Process {
                                             var1393 = true;
                                         }
                                         if (!var1393) {
+                                            var var1397: Int;
                                             var1397 = parent3.get_bindings().third[13];
+                                            var var1407: Bool;
                                             if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var1397 >= 0) {
                                                 var1407 = hxd.Key.isPressed(var1397);
                                             } else {
@@ -2639,18 +2617,26 @@ class ReplaceItem extends Process {
                     if (var59) {
                         this.select(this.riDesc, false);
                     } else {
+                        var var1532: Bool;
                         if (this.curDesc == this.riDesc) {
+                            var controller14: tool.Controller.ControllerAccess;
                             controller14 = this.controller;
                             if (!controller14.manualLock && !controller14.parent.isLocked && (controller14.parent.exclusiveId == null || controller14.parent.exclusiveId == controller14.id) && !(Sys.time() < controller14.parent.suspendTimer)) {
+                                var parent4: tool.Controller;
                                 parent4 = controller14.parent;
+                                var var1512: Bool;
                                 if (!parent4.padIsPressed(parent4.get_bindings().padA[11]) && !parent4.padIsPressed(parent4.get_bindings().padB[11]) && !parent4.padIsPressed(parent4.get_bindings().padC[11])) {
+                                    var var1474: Int;
                                     var1474 = parent4.get_bindings().primary[11];
+                                    var var1484: Bool;
                                     if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var1474 >= 0) {
                                         var1484 = hxd.Key.isPressed(var1474);
                                     } else {
                                         var1484 = false;
                                     }
+                                    var var1498: Bool;
                                     if (!var1484) {
+                                        var var1488: Int;
                                         var1488 = parent4.get_bindings().secondary[11];
                                         if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var1488 >= 0) {
                                             var1498 = hxd.Key.isPressed(var1488);
@@ -2661,7 +2647,9 @@ class ReplaceItem extends Process {
                                         var1498 = true;
                                     }
                                     if (!var1498) {
+                                        var var1502: Int;
                                         var1502 = parent4.get_bindings().third[11];
+                                        var var71: Bool;
                                         if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var1502 >= 0) {
                                             var71 = hxd.Key.isPressed(var1502);
                                         } else {
@@ -2687,9 +2675,17 @@ class ReplaceItem extends Process {
                     }
                 }
             } else {
+                var controller15: tool.Controller.ControllerAccess;
                 controller15 = this.controller;
                 var59 = controller15.manualLock;
+                var var1610: Bool;
                 if (!var59 && !controller15.parent.isLocked) {
+                    var var1547: tool.Controller;
+                    var var1572: Int;
+                    var var1585: Int;
+                    var var1595: Bool;
+                    var var1599: Int;
+                    var var1609: Bool;
                     if (controller15.parent.exclusiveId != null) {
                         if (controller15.parent.exclusiveId == controller15.id && !(Sys.time() < controller15.parent.suspendTimer)) {
                             var1547 = controller15.parent;
@@ -2797,10 +2793,14 @@ class ReplaceItem extends Process {
                         this.noValidationFeedback();
                     }
                 } else {
+                    var controller5: tool.Controller.ControllerAccess;
                     controller5 = this.controller;
+                    var item3: tool.InventItem;
                     item3 = this.item;
                     if (item3._itemData == null) {
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                         dataItem = Data.item;
+                        var kind2: tool.InventItemKind;
                         kind2 = item3.kind;
                         switch (kind2) {
                             case Weapon(enumParam2099):

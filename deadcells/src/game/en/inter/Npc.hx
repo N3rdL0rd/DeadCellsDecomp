@@ -20,10 +20,10 @@ class Npc extends en.Interactive {
     public var requireNoMobAround: Bool;
 
     public function new(lvl: pr.Level, id: NpcId) {
-        var var11: User;
         super(lvl, 0, 0);
         this.requireNoMobAround = true;
         this.npcId = id;
+        var var11: User;
         if (this._level == null) {
             var11 = null;
         } else {
@@ -51,17 +51,6 @@ class Npc extends en.Interactive {
     }
 
     public function autoPlace(r: Room, npcMarkerId: String, dir: Null<Int>): Void {
-        var var72: Int;
-        var var74: Int;
-        var pfLeft: Int;
-        var rX: Int;
-        var var27: Int;
-        var var93: Int;
-        var var95: Int;
-        var var96: Int;
-        var var32: Int;
-        var var101: Int;
-        var var102: Int;
         if (dir != null) {
             var var38: Int = (cast(dir, Int) >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != var38) {
@@ -83,11 +72,13 @@ class Npc extends en.Interactive {
         if (m != null) {
             super.setPosCase(r.x + m.cx, r.y + m.cy, null, null);
             if (m.dir != 0) {
+                var var72: Int;
                 if (r.flags.value & 4 != 0) {
                     var72 = -m.dir;
                 } else {
                     var72 = m.dir;
                 }
+                var var74: Int;
                 var74 = (var72 >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var74) {
                     this.onDirChange(var74);
@@ -101,23 +92,32 @@ class Npc extends en.Interactive {
                 if (pf.wid <= 3) {
                     continue;
                 }
+                var pfLeft: Int;
                 pfLeft = pf.left;
+                var rX: Int;
                 rX = r.x;
+                var var27: Int;
                 if (rX < pfLeft) {
                     var27 = pfLeft;
                 } else {
                     var27 = rX;
                 }
+                var var93: Int;
                 var93 = pf.left + pf.wid - 1;
+                var var95: Int;
                 var95 = r.x + r.wid;
+                var var96: Int;
                 if (var93 < var95) {
                     var96 = var93;
                 } else {
                     var96 = var95;
                 }
                 for (cx in var27...var96) {
+                    var var32: Int;
                     var32 = cx - pf.left;
+                    var var101: Int;
                     var101 = pf.left + pf.wid - 1 - cx;
+                    var var102: Int;
                     if (var32 < var101) {
                         var102 = var32;
                     } else {
@@ -183,119 +183,20 @@ class Npc extends en.Interactive {
     }
 
     public function checkCanGreet(): Void {
-        var var7: Float;
-        var var73: Float;
-        var var79: Float;
-        var var92: Float;
         var var16: Bool;
-        var var23: Bool;
-        var var21: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var130: Bool;
-        var var139: Int;
-        var var152: Int;
-        var var161: Int;
-        var var174: Int;
-        var var175: Int;
-        var var33: Int;
-        var var34: Int;
-        var var35: Int;
-        var var177: LevelMap;
-        var var26: LevelMap;
-        var var41: Bool;
-        var var263: LevelMap;
-        var var265: Int;
-        var var268: Int;
-        var var44: Bool;
-        var var45: SpotFlags;
-        var var273: Int;
-        var var279: LevelMap;
-        var var39: LevelMap;
-        var var48: Bool;
-        var var370: LevelMap;
-        var var372: Int;
-        var var375: Int;
-        var var49: Bool;
-        var var380: SpotFlags;
-        var var384: Int;
-        var var389: Bool;
-        var var392: Int;
-        var var393: Int;
-        var var395: Int;
-        var var397: Int;
-        var var398: Bool;
-        var var399: Int;
-        var var400: Int;
-        var var401: Int;
-        var var402: Int;
-        var var404: Int;
-        var var408: Int;
-        var var53: Int;
-        var var54: Int;
-        var var409: Bool;
-        var var56: Int;
-        var var412: LevelMap;
-        var wid2: Int;
-        var var431: Bool;
-        var wid3: Int;
-        var var445: LevelMap;
-        var var62: Bool;
-        var var499: LevelMap;
-        var var501: Int;
-        var wid4: Int;
-        var var504: Int;
-        var var64: Bool;
-        var var509: SpotFlags;
-        var var513: Int;
-        var var519: Int;
-        var var525: Int;
-        var var528: LevelMap;
-        var wid5: Int;
-        var var550: Bool;
-        var wid6: Int;
-        var var564: LevelMap;
-        var var619: Bool;
-        var var621: LevelMap;
-        var var623: Int;
-        var wid7: Int;
-        var var626: Int;
-        var var629: Bool;
-        var var632: SpotFlags;
-        var var636: Int;
-        var var642: Int;
-        var var646: Int;
-        var var647: Int;
-        var var648: Int;
-        var var649: Int;
-        var var65: ((Int, Int) -> Bool);
-        var var653: Int;
-        var var654: Int;
-        var var656: Int;
-        var var658: Int;
-        var var659: Bool;
-        var var660: Int;
-        var var661: Int;
-        var var662: Int;
-        var var663: Int;
-        var var667: Int;
-        var var671: Int;
-        var var672: Int;
-        var var673: Int;
-        var var674: Bool;
-        var var677: Int;
-        var var681: Int;
-        var var687: Int;
-        var var691: Int;
         if (!this._level.game.hasCinematic()) {
             var gameHero: en.Hero = this._level.game.hero;
+            var var7: Float;
             if (gameHero == null) {
                 var7 = 99999.0;
             } else {
+                var var73: Float;
                 if (gameHero == null) {
                     var73 = 99999.0;
                 } else {
+                    var var79: Float;
                     var79 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var var92: Float;
                     var92 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
                     var73 = var79 * var79 + var92 * var92;
                 }
@@ -305,37 +206,53 @@ class Npc extends en.Interactive {
         } else {
             var16 = false;
         }
+        var var130: Bool;
         if (var16) {
             var gameHero2: en.Hero = this._level.game.hero;
+            var var23: Bool;
             if (!Std.is(gameHero2, en.inter.Door) && !Std.is(gameHero2, en.active.EtheralDoorSocle)) {
                 var23 = false;
             } else {
+                var var21: LevelMap;
                 if (this._level == null) {
                     var21 = null;
                 } else {
                     var21 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = gameHero2.cx;
+                var cy2: Int;
                 cy2 = gameHero2.cy;
                 var23 = cx2 < 0 || cx2 >= var21.wid || cy2 < 0 || cy2 >= var21.hei || var21.collisions[cx2 + cy2 * var21.wid] & 1 != 0;
             }
             if (var23) {
                 var130 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, false, null) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, false, null);
             } else {
+                var var139: Int;
                 var139 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var var152: Int;
                 var152 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var var161: Int;
                 var161 = Std.int((gameHero2.cx + gameHero2.xr) * 24.0 / 24.0);
+                var var174: Int;
                 var174 = Std.int(((gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5) / 24.0);
                 if (null != null) {
+                    var var175: Int;
                     var175 = var139;
+                    var var33: Int;
                     var33 = var152;
+                    var var34: Int;
                     var34 = var161;
+                    var var35: Int;
                     var35 = var174;
+                    var var177: LevelMap;
                     if (this._level == null) {
                         var177 = null;
                     } else {
                         var177 = this._level.map;
                     }
+                    var var26: LevelMap;
+                    var var41: Bool;
                     if (var139 >= 0 && var139 < var177.wid && var152 >= 0 && var152 < var177.hei) {
                         if (var139 < 0 || var139 >= var177.wid || var152 < 0 || var152 >= var177.hei || var177.collisions[var139 + var152 * var177.wid] & 1 != 0 && var177.collisions[var139 + var152 * var177.wid] & 4 == 0) {
                             if (false) {
@@ -387,19 +304,25 @@ class Npc extends en.Interactive {
                             var41 = false;
                         }
                     }
+                    var var44: Bool;
                     if (!var41) {
+                        var var263: LevelMap;
                         if (this._level == null) {
                             var263 = null;
                         } else {
                             var263 = this._level.map;
                         }
+                        var var265: Int;
                         var265 = cast(null, Int);
+                        var var268: Int;
                         var268 = var139 + var152 * var263.wid;
                         if (var268 >= var263.fastSpots.length) {
                             var44 = false;
                         } else {
+                            var var45: SpotFlags;
                             var45 = var263.fastSpots[var268];
                             if (var45 != null) {
+                                var var273: Int;
                                 if (var265 > 31) {
                                     var273 = var45.high;
                                 } else {
@@ -413,12 +336,16 @@ class Npc extends en.Interactive {
                     } else {
                         var44 = true;
                     }
+                    var var389: Bool;
                     if (var44) {
+                        var var279: LevelMap;
                         if (this._level == null) {
                             var279 = null;
                         } else {
                             var279 = this._level.map;
                         }
+                        var var39: LevelMap;
+                        var var48: Bool;
                         if (var161 >= 0 && var161 < var279.wid && var174 >= 0 && var174 < var279.hei) {
                             if (var161 < 0 || var161 >= var279.wid || var174 < 0 || var174 >= var279.hei || var279.collisions[var161 + var174 * var279.wid] & 1 != 0 && var279.collisions[var161 + var174 * var279.wid] & 4 == 0) {
                                 if (false) {
@@ -470,19 +397,25 @@ class Npc extends en.Interactive {
                                 var48 = false;
                             }
                         }
+                        var var49: Bool;
                         if (!var48) {
+                            var var370: LevelMap;
                             if (this._level == null) {
                                 var370 = null;
                             } else {
                                 var370 = this._level.map;
                             }
+                            var var372: Int;
                             var372 = cast(null, Int);
+                            var var375: Int;
                             var375 = var161 + var174 * var370.wid;
                             if (var375 >= var370.fastSpots.length) {
                                 var49 = false;
                             } else {
+                                var var380: SpotFlags;
                                 var380 = var370.fastSpots[var375];
                                 if (var380 != null) {
+                                    var var384: Int;
                                     if (var372 > 31) {
                                         var384 = var380.high;
                                     } else {
@@ -503,10 +436,15 @@ class Npc extends en.Interactive {
                     if (var389) {
                         var130 = false;
                     } else {
+                        var var392: Int;
                         var392 = var174 - var152;
+                        var var393: Int;
                         var393 = var161 - var139;
+                        var var395: Int;
                         var395 = (var392 < 0 ? -var392 : var392);
+                        var var397: Int;
                         var397 = (var393 < 0 ? -var393 : var393);
+                        var var398: Bool;
                         var398 = var395 > var397;
                         if (var395 > var397) {
                             var175 = var152;
@@ -515,36 +453,52 @@ class Npc extends en.Interactive {
                             var35 = var161;
                         }
                         if (var34 < var175) {
+                            var var399: Int;
                             var399 = var175;
                             var175 = var34;
                             var34 = var399;
+                            var var400: Int;
                             var400 = var33;
                             var33 = var35;
                             var35 = var400;
                         }
+                        var var401: Int;
                         var401 = var34 - var175;
+                        var var402: Int;
                         var402 = var35 - var33;
+                        var var404: Int;
                         var404 = Math.floor((var35 - var33 < 0 ? -var402 : var402));
+                        var var408: Int;
                         var408 = Math.floor(var401 / 2.0);
+                        var var53: Int;
                         var53 = var33;
+                        var var54: Int;
                         var54 = (var33 < var35 ? 1 : -1);
+                        var var409: Bool;
                         var409 = true;
                         if (var398) {
+                            var var56: Int;
                             var56 = var34 + 1;
                             for (var410 in var175...var56) {
+                                var var412: LevelMap;
                                 if (this._level == null) {
                                     var412 = null;
                                 } else {
                                     var412 = this._level.map;
                                 }
+                                var var445: LevelMap;
+                                var var62: Bool;
                                 if (var53 >= 0 && var53 < var412.wid && var410 >= 0 && var410 < var412.hei) {
+                                    var var431: Bool;
                                     if (var53 >= 0 && var53 < var412.wid && var410 >= 0 && var410 < var412.hei) {
+                                        var wid2: Int;
                                         wid2 = var412.wid;
                                         var431 = var412.collisions[var53 + var410 * var412.wid] & 1 != 0;
                                     } else {
                                         var431 = true;
                                     }
                                     if (var431) {
+                                        var wid3: Int;
                                         wid3 = var412.wid;
                                         if (var412.collisions[var53 + var410 * var412.wid] & 4 == 0) {
                                             if (false) {
@@ -599,20 +553,27 @@ class Npc extends en.Interactive {
                                         var62 = false;
                                     }
                                 }
+                                var var64: Bool;
                                 if (!var62) {
+                                    var var499: LevelMap;
                                     if (this._level == null) {
                                         var499 = null;
                                     } else {
                                         var499 = this._level.map;
                                     }
+                                    var var501: Int;
                                     var501 = cast(null, Int);
+                                    var wid4: Int;
                                     wid4 = var499.wid;
+                                    var var504: Int;
                                     var504 = var53 + var410 * var499.wid;
                                     if (var504 >= var499.fastSpots.length) {
                                         var64 = false;
                                     } else {
+                                        var var509: SpotFlags;
                                         var509 = var499.fastSpots[var504];
                                         if (var509 != null) {
+                                            var var513: Int;
                                             if (var501 > 31) {
                                                 var513 = var509.high;
                                             } else {
@@ -630,6 +591,7 @@ class Npc extends en.Interactive {
                                     var409 = false;
                                     break;
                                 }
+                                var var519: Int;
                                 var519 = var408 - var404;
                                 var408 = var519;
                                 if (var519 < 0) {
@@ -638,21 +600,28 @@ class Npc extends en.Interactive {
                                 }
                             }
                         } else {
+                            var var525: Int;
                             var525 = var34 + 1;
                             for (var526 in var175...var525) {
+                                var var528: LevelMap;
                                 if (this._level == null) {
                                     var528 = null;
                                 } else {
                                     var528 = this._level.map;
                                 }
+                                var var564: LevelMap;
+                                var var619: Bool;
                                 if (var526 >= 0 && var526 < var528.wid && var53 >= 0 && var53 < var528.hei) {
+                                    var var550: Bool;
                                     if (var526 >= 0 && var526 < var528.wid && var53 >= 0 && var53 < var528.hei) {
+                                        var wid5: Int;
                                         wid5 = var528.wid;
                                         var550 = var528.collisions[var526 + var53 * var528.wid] & 1 != 0;
                                     } else {
                                         var550 = true;
                                     }
                                     if (var550) {
+                                        var wid6: Int;
                                         wid6 = var528.wid;
                                         if (var528.collisions[var526 + var53 * var528.wid] & 4 == 0) {
                                             if (false) {
@@ -707,20 +676,27 @@ class Npc extends en.Interactive {
                                         var619 = false;
                                     }
                                 }
+                                var var629: Bool;
                                 if (!var619) {
+                                    var var621: LevelMap;
                                     if (this._level == null) {
                                         var621 = null;
                                     } else {
                                         var621 = this._level.map;
                                     }
+                                    var var623: Int;
                                     var623 = cast(null, Int);
+                                    var wid7: Int;
                                     wid7 = var621.wid;
+                                    var var626: Int;
                                     var626 = var526 + var53 * var621.wid;
                                     if (var626 >= var621.fastSpots.length) {
                                         var629 = false;
                                     } else {
+                                        var var632: SpotFlags;
                                         var632 = var621.fastSpots[var626];
                                         if (var632 != null) {
+                                            var var636: Int;
                                             if (var623 > 31) {
                                                 var636 = var632.high;
                                             } else {
@@ -738,6 +714,7 @@ class Npc extends en.Interactive {
                                     var409 = false;
                                     break;
                                 }
+                                var var642: Int;
                                 var642 = var408 - var404;
                                 var408 = var642;
                                 if (var642 < 0) {
@@ -749,20 +726,30 @@ class Npc extends en.Interactive {
                         var130 = var409;
                     }
                 } else {
+                    var var646: Int;
                     var646 = var139;
+                    var var647: Int;
                     var647 = var152;
+                    var var648: Int;
                     var648 = var161;
+                    var var649: Int;
                     var649 = var174;
+                    var var65: ((Int, Int) -> Bool);
                     if (false) {
                         var65 = this.isPositionEmptyWithoutOneWay;
                     } else {
                         var65 = this.isPositionEmpty;
                     }
                     if (var65(var139, var152) && var65(var161, var174)) {
+                        var var653: Int;
                         var653 = var174 - var152;
+                        var var654: Int;
                         var654 = var161 - var139;
+                        var var656: Int;
                         var656 = (var653 < 0 ? -var653 : var653);
+                        var var658: Int;
                         var658 = (var654 < 0 ? -var654 : var654);
+                        var var659: Bool;
                         var659 = var656 > var658;
                         if (var656 > var658) {
                             var646 = var152;
@@ -771,27 +758,38 @@ class Npc extends en.Interactive {
                             var649 = var161;
                         }
                         if (var648 < var646) {
+                            var var660: Int;
                             var660 = var646;
                             var646 = var648;
                             var648 = var660;
+                            var var661: Int;
                             var661 = var647;
                             var647 = var649;
                             var649 = var661;
                         }
+                        var var662: Int;
                         var662 = var648 - var646;
+                        var var663: Int;
                         var663 = var649 - var647;
+                        var var667: Int;
                         var667 = Math.floor((var649 - var647 < 0 ? -var663 : var663));
+                        var var671: Int;
                         var671 = Math.floor(var662 / 2.0);
+                        var var672: Int;
                         var672 = var647;
+                        var var673: Int;
                         var673 = (var647 < var649 ? 1 : -1);
+                        var var674: Bool;
                         var674 = true;
                         if (var659) {
+                            var var677: Int;
                             var677 = var648 + 1;
                             for (var678 in var646...var677) {
                                 if (!var65(var672, var678)) {
                                     var674 = false;
                                     break;
                                 }
+                                var var681: Int;
                                 var681 = var671 - var667;
                                 var671 = var681;
                                 if (var681 < 0) {
@@ -800,12 +798,14 @@ class Npc extends en.Interactive {
                                 }
                             }
                         } else {
+                            var var687: Int;
                             var687 = var648 + 1;
                             for (var688 in var646...var687) {
                                 if (!var65(var688, var672)) {
                                     var674 = false;
                                     break;
                                 }
+                                var var691: Int;
                                 var691 = var671 - var667;
                                 var671 = var691;
                                 if (var691 < 0) {
@@ -837,120 +837,21 @@ class Npc extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var7: Float;
-        var var73: Float;
-        var var79: Float;
-        var var92: Float;
-        var var16: Bool;
-        var var23: Bool;
-        var var21: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var130: Bool;
-        var var139: Int;
-        var var152: Int;
-        var var161: Int;
-        var var174: Int;
-        var var175: Int;
-        var var33: Int;
-        var var34: Int;
-        var var35: Int;
-        var var177: LevelMap;
-        var var26: LevelMap;
-        var var41: Bool;
-        var var263: LevelMap;
-        var var265: Int;
-        var var268: Int;
-        var var44: Bool;
-        var var45: SpotFlags;
-        var var273: Int;
-        var var279: LevelMap;
-        var var39: LevelMap;
-        var var48: Bool;
-        var var370: LevelMap;
-        var var372: Int;
-        var var375: Int;
-        var var49: Bool;
-        var var380: SpotFlags;
-        var var384: Int;
-        var var389: Bool;
-        var var392: Int;
-        var var393: Int;
-        var var395: Int;
-        var var397: Int;
-        var var398: Bool;
-        var var399: Int;
-        var var400: Int;
-        var var401: Int;
-        var var402: Int;
-        var var404: Int;
-        var var408: Int;
-        var var53: Int;
-        var var54: Int;
-        var var409: Bool;
-        var var56: Int;
-        var var412: LevelMap;
-        var wid2: Int;
-        var var431: Bool;
-        var wid3: Int;
-        var var445: LevelMap;
-        var var62: Bool;
-        var var499: LevelMap;
-        var var501: Int;
-        var wid4: Int;
-        var var504: Int;
-        var var64: Bool;
-        var var509: SpotFlags;
-        var var513: Int;
-        var var519: Int;
-        var var525: Int;
-        var var528: LevelMap;
-        var wid5: Int;
-        var var550: Bool;
-        var wid6: Int;
-        var var564: LevelMap;
-        var var619: Bool;
-        var var621: LevelMap;
-        var var623: Int;
-        var wid7: Int;
-        var var626: Int;
-        var var629: Bool;
-        var var632: SpotFlags;
-        var var636: Int;
-        var var642: Int;
-        var var646: Int;
-        var var647: Int;
-        var var648: Int;
-        var var649: Int;
-        var var65: ((Int, Int) -> Bool);
-        var var653: Int;
-        var var654: Int;
-        var var656: Int;
-        var var658: Int;
-        var var659: Bool;
-        var var660: Int;
-        var var661: Int;
-        var var662: Int;
-        var var663: Int;
-        var var667: Int;
-        var var671: Int;
-        var var672: Int;
-        var var673: Int;
-        var var674: Bool;
-        var var677: Int;
-        var var681: Int;
-        var var687: Int;
-        var var691: Int;
         super.fixedUpdate();
+        var var16: Bool;
         if (!this._level.game.hasCinematic()) {
             var gameHero: en.Hero = this._level.game.hero;
+            var var7: Float;
             if (gameHero == null) {
                 var7 = 99999.0;
             } else {
+                var var73: Float;
                 if (gameHero == null) {
                     var73 = 99999.0;
                 } else {
+                    var var79: Float;
                     var79 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var var92: Float;
                     var92 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
                     var73 = var79 * var79 + var92 * var92;
                 }
@@ -960,37 +861,53 @@ class Npc extends en.Interactive {
         } else {
             var16 = false;
         }
+        var var130: Bool;
         if (var16) {
             var gameHero2: en.Hero = this._level.game.hero;
+            var var23: Bool;
             if (!Std.is(gameHero2, en.inter.Door) && !Std.is(gameHero2, en.active.EtheralDoorSocle)) {
                 var23 = false;
             } else {
+                var var21: LevelMap;
                 if (this._level == null) {
                     var21 = null;
                 } else {
                     var21 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = gameHero2.cx;
+                var cy2: Int;
                 cy2 = gameHero2.cy;
                 var23 = cx2 < 0 || cx2 >= var21.wid || cy2 < 0 || cy2 >= var21.hei || var21.collisions[cx2 + cy2 * var21.wid] & 1 != 0;
             }
             if (var23) {
                 var130 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, false, null) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, false, null);
             } else {
+                var var139: Int;
                 var139 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var var152: Int;
                 var152 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var var161: Int;
                 var161 = Std.int((gameHero2.cx + gameHero2.xr) * 24.0 / 24.0);
+                var var174: Int;
                 var174 = Std.int(((gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5) / 24.0);
                 if (null != null) {
+                    var var175: Int;
                     var175 = var139;
+                    var var33: Int;
                     var33 = var152;
+                    var var34: Int;
                     var34 = var161;
+                    var var35: Int;
                     var35 = var174;
+                    var var177: LevelMap;
                     if (this._level == null) {
                         var177 = null;
                     } else {
                         var177 = this._level.map;
                     }
+                    var var26: LevelMap;
+                    var var41: Bool;
                     if (var139 >= 0 && var139 < var177.wid && var152 >= 0 && var152 < var177.hei) {
                         if (var139 < 0 || var139 >= var177.wid || var152 < 0 || var152 >= var177.hei || var177.collisions[var139 + var152 * var177.wid] & 1 != 0 && var177.collisions[var139 + var152 * var177.wid] & 4 == 0) {
                             if (false) {
@@ -1042,19 +959,25 @@ class Npc extends en.Interactive {
                             var41 = false;
                         }
                     }
+                    var var44: Bool;
                     if (!var41) {
+                        var var263: LevelMap;
                         if (this._level == null) {
                             var263 = null;
                         } else {
                             var263 = this._level.map;
                         }
+                        var var265: Int;
                         var265 = cast(null, Int);
+                        var var268: Int;
                         var268 = var139 + var152 * var263.wid;
                         if (var268 >= var263.fastSpots.length) {
                             var44 = false;
                         } else {
+                            var var45: SpotFlags;
                             var45 = var263.fastSpots[var268];
                             if (var45 != null) {
+                                var var273: Int;
                                 if (var265 > 31) {
                                     var273 = var45.high;
                                 } else {
@@ -1068,12 +991,16 @@ class Npc extends en.Interactive {
                     } else {
                         var44 = true;
                     }
+                    var var389: Bool;
                     if (var44) {
+                        var var279: LevelMap;
                         if (this._level == null) {
                             var279 = null;
                         } else {
                             var279 = this._level.map;
                         }
+                        var var39: LevelMap;
+                        var var48: Bool;
                         if (var161 >= 0 && var161 < var279.wid && var174 >= 0 && var174 < var279.hei) {
                             if (var161 < 0 || var161 >= var279.wid || var174 < 0 || var174 >= var279.hei || var279.collisions[var161 + var174 * var279.wid] & 1 != 0 && var279.collisions[var161 + var174 * var279.wid] & 4 == 0) {
                                 if (false) {
@@ -1125,19 +1052,25 @@ class Npc extends en.Interactive {
                                 var48 = false;
                             }
                         }
+                        var var49: Bool;
                         if (!var48) {
+                            var var370: LevelMap;
                             if (this._level == null) {
                                 var370 = null;
                             } else {
                                 var370 = this._level.map;
                             }
+                            var var372: Int;
                             var372 = cast(null, Int);
+                            var var375: Int;
                             var375 = var161 + var174 * var370.wid;
                             if (var375 >= var370.fastSpots.length) {
                                 var49 = false;
                             } else {
+                                var var380: SpotFlags;
                                 var380 = var370.fastSpots[var375];
                                 if (var380 != null) {
+                                    var var384: Int;
                                     if (var372 > 31) {
                                         var384 = var380.high;
                                     } else {
@@ -1158,10 +1091,15 @@ class Npc extends en.Interactive {
                     if (var389) {
                         var130 = false;
                     } else {
+                        var var392: Int;
                         var392 = var174 - var152;
+                        var var393: Int;
                         var393 = var161 - var139;
+                        var var395: Int;
                         var395 = (var392 < 0 ? -var392 : var392);
+                        var var397: Int;
                         var397 = (var393 < 0 ? -var393 : var393);
+                        var var398: Bool;
                         var398 = var395 > var397;
                         if (var395 > var397) {
                             var175 = var152;
@@ -1170,36 +1108,52 @@ class Npc extends en.Interactive {
                             var35 = var161;
                         }
                         if (var34 < var175) {
+                            var var399: Int;
                             var399 = var175;
                             var175 = var34;
                             var34 = var399;
+                            var var400: Int;
                             var400 = var33;
                             var33 = var35;
                             var35 = var400;
                         }
+                        var var401: Int;
                         var401 = var34 - var175;
+                        var var402: Int;
                         var402 = var35 - var33;
+                        var var404: Int;
                         var404 = Math.floor((var35 - var33 < 0 ? -var402 : var402));
+                        var var408: Int;
                         var408 = Math.floor(var401 / 2.0);
+                        var var53: Int;
                         var53 = var33;
+                        var var54: Int;
                         var54 = (var33 < var35 ? 1 : -1);
+                        var var409: Bool;
                         var409 = true;
                         if (var398) {
+                            var var56: Int;
                             var56 = var34 + 1;
                             for (var410 in var175...var56) {
+                                var var412: LevelMap;
                                 if (this._level == null) {
                                     var412 = null;
                                 } else {
                                     var412 = this._level.map;
                                 }
+                                var var445: LevelMap;
+                                var var62: Bool;
                                 if (var53 >= 0 && var53 < var412.wid && var410 >= 0 && var410 < var412.hei) {
+                                    var var431: Bool;
                                     if (var53 >= 0 && var53 < var412.wid && var410 >= 0 && var410 < var412.hei) {
+                                        var wid2: Int;
                                         wid2 = var412.wid;
                                         var431 = var412.collisions[var53 + var410 * var412.wid] & 1 != 0;
                                     } else {
                                         var431 = true;
                                     }
                                     if (var431) {
+                                        var wid3: Int;
                                         wid3 = var412.wid;
                                         if (var412.collisions[var53 + var410 * var412.wid] & 4 == 0) {
                                             if (false) {
@@ -1254,20 +1208,27 @@ class Npc extends en.Interactive {
                                         var62 = false;
                                     }
                                 }
+                                var var64: Bool;
                                 if (!var62) {
+                                    var var499: LevelMap;
                                     if (this._level == null) {
                                         var499 = null;
                                     } else {
                                         var499 = this._level.map;
                                     }
+                                    var var501: Int;
                                     var501 = cast(null, Int);
+                                    var wid4: Int;
                                     wid4 = var499.wid;
+                                    var var504: Int;
                                     var504 = var53 + var410 * var499.wid;
                                     if (var504 >= var499.fastSpots.length) {
                                         var64 = false;
                                     } else {
+                                        var var509: SpotFlags;
                                         var509 = var499.fastSpots[var504];
                                         if (var509 != null) {
+                                            var var513: Int;
                                             if (var501 > 31) {
                                                 var513 = var509.high;
                                             } else {
@@ -1285,6 +1246,7 @@ class Npc extends en.Interactive {
                                     var409 = false;
                                     break;
                                 }
+                                var var519: Int;
                                 var519 = var408 - var404;
                                 var408 = var519;
                                 if (var519 < 0) {
@@ -1293,21 +1255,28 @@ class Npc extends en.Interactive {
                                 }
                             }
                         } else {
+                            var var525: Int;
                             var525 = var34 + 1;
                             for (var526 in var175...var525) {
+                                var var528: LevelMap;
                                 if (this._level == null) {
                                     var528 = null;
                                 } else {
                                     var528 = this._level.map;
                                 }
+                                var var564: LevelMap;
+                                var var619: Bool;
                                 if (var526 >= 0 && var526 < var528.wid && var53 >= 0 && var53 < var528.hei) {
+                                    var var550: Bool;
                                     if (var526 >= 0 && var526 < var528.wid && var53 >= 0 && var53 < var528.hei) {
+                                        var wid5: Int;
                                         wid5 = var528.wid;
                                         var550 = var528.collisions[var526 + var53 * var528.wid] & 1 != 0;
                                     } else {
                                         var550 = true;
                                     }
                                     if (var550) {
+                                        var wid6: Int;
                                         wid6 = var528.wid;
                                         if (var528.collisions[var526 + var53 * var528.wid] & 4 == 0) {
                                             if (false) {
@@ -1362,20 +1331,27 @@ class Npc extends en.Interactive {
                                         var619 = false;
                                     }
                                 }
+                                var var629: Bool;
                                 if (!var619) {
+                                    var var621: LevelMap;
                                     if (this._level == null) {
                                         var621 = null;
                                     } else {
                                         var621 = this._level.map;
                                     }
+                                    var var623: Int;
                                     var623 = cast(null, Int);
+                                    var wid7: Int;
                                     wid7 = var621.wid;
+                                    var var626: Int;
                                     var626 = var526 + var53 * var621.wid;
                                     if (var626 >= var621.fastSpots.length) {
                                         var629 = false;
                                     } else {
+                                        var var632: SpotFlags;
                                         var632 = var621.fastSpots[var626];
                                         if (var632 != null) {
+                                            var var636: Int;
                                             if (var623 > 31) {
                                                 var636 = var632.high;
                                             } else {
@@ -1393,6 +1369,7 @@ class Npc extends en.Interactive {
                                     var409 = false;
                                     break;
                                 }
+                                var var642: Int;
                                 var642 = var408 - var404;
                                 var408 = var642;
                                 if (var642 < 0) {
@@ -1404,20 +1381,30 @@ class Npc extends en.Interactive {
                         var130 = var409;
                     }
                 } else {
+                    var var646: Int;
                     var646 = var139;
+                    var var647: Int;
                     var647 = var152;
+                    var var648: Int;
                     var648 = var161;
+                    var var649: Int;
                     var649 = var174;
+                    var var65: ((Int, Int) -> Bool);
                     if (false) {
                         var65 = this.isPositionEmptyWithoutOneWay;
                     } else {
                         var65 = this.isPositionEmpty;
                     }
                     if (var65(var139, var152) && var65(var161, var174)) {
+                        var var653: Int;
                         var653 = var174 - var152;
+                        var var654: Int;
                         var654 = var161 - var139;
+                        var var656: Int;
                         var656 = (var653 < 0 ? -var653 : var653);
+                        var var658: Int;
                         var658 = (var654 < 0 ? -var654 : var654);
+                        var var659: Bool;
                         var659 = var656 > var658;
                         if (var656 > var658) {
                             var646 = var152;
@@ -1426,27 +1413,38 @@ class Npc extends en.Interactive {
                             var649 = var161;
                         }
                         if (var648 < var646) {
+                            var var660: Int;
                             var660 = var646;
                             var646 = var648;
                             var648 = var660;
+                            var var661: Int;
                             var661 = var647;
                             var647 = var649;
                             var649 = var661;
                         }
+                        var var662: Int;
                         var662 = var648 - var646;
+                        var var663: Int;
                         var663 = var649 - var647;
+                        var var667: Int;
                         var667 = Math.floor((var649 - var647 < 0 ? -var663 : var663));
+                        var var671: Int;
                         var671 = Math.floor(var662 / 2.0);
+                        var var672: Int;
                         var672 = var647;
+                        var var673: Int;
                         var673 = (var647 < var649 ? 1 : -1);
+                        var var674: Bool;
                         var674 = true;
                         if (var659) {
+                            var var677: Int;
                             var677 = var648 + 1;
                             for (var678 in var646...var677) {
                                 if (!var65(var672, var678)) {
                                     var674 = false;
                                     break;
                                 }
+                                var var681: Int;
                                 var681 = var671 - var667;
                                 var671 = var681;
                                 if (var681 < 0) {
@@ -1455,12 +1453,14 @@ class Npc extends en.Interactive {
                                 }
                             }
                         } else {
+                            var var687: Int;
                             var687 = var648 + 1;
                             for (var688 in var646...var687) {
                                 if (!var65(var688, var672)) {
                                     var674 = false;
                                     break;
                                 }
+                                var var691: Int;
                                 var691 = var671 - var667;
                                 var671 = var691;
                                 if (var691 < 0) {

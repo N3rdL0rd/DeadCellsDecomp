@@ -37,10 +37,6 @@ class SonicCrossbow extends tool.weap.BaseBow {
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
-        var pivot2: SpritePivot;
-        var var33: LibGroup;
-        var var107: LibGroup;
-        var var38: FrameData;
         super.shoot(bulletsOut);
         var var4: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
         var var8: Float = Math.random() * 0.01;
@@ -65,6 +61,7 @@ class SonicCrossbow extends tool.weap.BaseBow {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = bSpr.pivot;
                 pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                 pivot2.centerFactorY = bSpr.lib.defaultCenterY;
@@ -78,6 +75,7 @@ class SonicCrossbow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
+            var var33: LibGroup;
             if (groupName2 == null) {
                 var33 = lib3.currentGroup;
             } else {
@@ -86,11 +84,13 @@ class SonicCrossbow extends tool.weap.BaseBow {
             bSpr.group = var33;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
+            var var107: LibGroup;
             if (groupName3 == null) {
                 var107 = lib2.currentGroup;
             } else {
                 var107 = lib2.groups.get(groupName3);
             }
+            var var38: FrameData;
             if (var107 == null) {
                 var38 = null;
             } else {

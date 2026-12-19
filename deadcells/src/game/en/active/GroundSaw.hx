@@ -22,9 +22,6 @@ class GroundSaw extends en.Active {
     public var right: Int;
 
     public function new(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem) {
-        var var15: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var20: String = "";
         this.sawSprites = ([] : Array<HSprite>);
         this.saws = ([] : Array<{ var dr: Float; var s: Float; var x: Float; }>);
@@ -32,12 +29,15 @@ class GroundSaw extends en.Active {
         this.hasSound = false;
         this.powerDistMul = 1.5;
         super.setAffectS(26, 99999.0);
+        var var15: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         if (this.item == null) {
             var15 = null;
         } else {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var kind2: tool.InventItemKind;
                 kind2 = item3.kind;
                 switch (kind2) {
                     case Weapon(enumParam51):
@@ -77,12 +77,6 @@ class GroundSaw extends en.Active {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.active.GroundSaw);
 
     public override function initGfx(): Void {
-        var var39: Null<Int>;
-        var var41: Null<Float>;
-        var var43: Null<Float>;
-        var e: HSprite;
-        var ePivot: SpritePivot;
-        var sS: Float;
         super.initGfx();
         super.initSprite(Assets.gameElements, "sawBase", cast 0, null, null, null, null, null);
         var sprPivot: SpritePivot = this.spr.pivot;
@@ -92,8 +86,11 @@ class GroundSaw extends en.Active {
         sprPivot.isUndefined = false;
         this.sawSprites = ([] : Array<HSprite>);
         for (s in this.saws) {
+            var var39: Null<Int>;
             var39 = 0;
+            var var41: Null<Float>;
             var41 = 0.5;
+            var var43: Null<Float>;
             var43 = 0.5;
             if (var43 == null) {
                 var43 = 0.0;
@@ -104,10 +101,12 @@ class GroundSaw extends en.Active {
             if (var39 == null) {
                 var39 = 0;
             }
+            var e: HSprite;
             e = new HSprite(Assets.gameElements, "saw", var39, null);
             if (null != null) {
                 null.addChild(e);
             }
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = cast(var41, Float);
             ePivot.centerFactorY = cast(var43, Float);
@@ -118,6 +117,7 @@ class GroundSaw extends en.Active {
             }
             this.sawSprites.push(e);
             this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
+            var sS: Float;
             sS = s.s;
             e.posChanged = true;
             e.scaleX = sS;
@@ -285,11 +285,6 @@ class GroundSaw extends en.Active {
     }
 
     public override function postUpdate(): Void {
-        var var17: h2d.col.IPoint;
-        var sp: HSprite;
-        var sX: Float;
-        var var150: Float;
-        var var157: Float;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -297,6 +292,7 @@ class GroundSaw extends en.Active {
         var spr4: HSprite = this.spr;
         var var42: Int = (this.right - this.left + 1) * 24;
         var spr3: HSprite = this.spr;
+        var var17: h2d.col.IPoint;
         if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
             var frameData2: FrameData = spr3.frameData;
             spr3.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -335,6 +331,7 @@ class GroundSaw extends en.Active {
         spr4.scaleX = var42 / spr3.rawTile.width;
         var i: Int = 0;
         for (s in this.saws) {
+            var sp: HSprite;
             sp = this.sawSprites[i];
             if (this.affects[37].length > 0) {
                 sp.posChanged = true;
@@ -342,12 +339,15 @@ class GroundSaw extends en.Active {
                 sp.posChanged = true;
                 sp.y = this.spr.y - 4.0;
             } else {
+                var sX: Float;
                 sX = s.x;
+                var var150: Float;
                 var150 = this.spr.y - 4.0 + 2.0 * Math.cos(i + pr.Game.ME.ftime * 0.2);
                 sp.posChanged = true;
                 sp.x = sX;
                 sp.posChanged = true;
                 sp.y = var150;
+                var var157: Float;
                 var157 = sp.rotation + s.dr * super.get_tmod();
                 sp.posChanged = true;
                 sp.rotation = var157;
@@ -372,12 +372,6 @@ class GroundSaw extends en.Active {
     }
 
     public override function fixedUpdate(): Void {
-        var cd3: tool.Cooldown;
-        var cd2: tool.Cooldown;
-        var var13: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
-        var item3: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var19: String = "";
         var var21: Float;
         var tf: tool.TargetHelper;
@@ -417,14 +411,20 @@ class GroundSaw extends en.Active {
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(1463812096)) {
             if (this.affects[37].length <= 0) {
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var var13: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
                 if (this.item == null) {
                     var13 = null;
                 } else {
+                    var item3: tool.InventItem;
                     item3 = this.item;
                     if (item3._itemData == null) {
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                         dataItem = Data.item;
+                        var kind2: tool.InventItemKind;
                         kind2 = item3.kind;
                         switch (kind2) {
                             case Weapon(enumParam397):
@@ -737,33 +737,6 @@ class GroundSaw extends en.Active {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out6: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var var70: Int;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
-        var dr2: Float;
-        var out10: haxe.io.BytesBuffer;
-        var bytesAlignBuffer: hl.Bytes;
-        var s2: Float;
-        var out11: haxe.io.BytesBuffer;
-        var bytesAlignBuffer2: hl.Bytes;
-        var x2: Float;
-        var out12: haxe.io.BytesBuffer;
-        var bytesAlignBuffer3: hl.Bytes;
         super.serialize(__ctx);
         var saws2: Array<{ var dr: Float; var s: Float; var x: Float; }> = cast this.saws;
         if (saws2 == null) {
@@ -778,23 +751,30 @@ class GroundSaw extends en.Active {
         } else {
             var var26: Int = saws2.length + 1;
             if (var26 >= 0 && var26 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var26;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -804,34 +784,45 @@ class GroundSaw extends en.Active {
             }
             for (var11 in saws2) {
                 if (var11 == null) {
+                    var out6: haxe.io.BytesBuffer;
                     out6 = __ctx.out;
                     if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                         (@:privateAccess out6.__expand(0));
                     }
+                    var b5: hl.Bytes;
                     b5 = (@:privateAccess out6.b);
+                    var pos5: Int;
                     pos5 = (@:privateAccess out6.pos);
                     @:privateAccess out6.pos = pos5 + 1;
                     b5[pos5] = 0;
                 } else {
+                    var var70: Int;
                     var70 = 0 + 1;
                     if (0 + 1 >= 0 && 0 + 1 < 128) {
+                        var out7: haxe.io.BytesBuffer;
                         out7 = __ctx.out;
                         if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                             (@:privateAccess out7.__expand(0));
                         }
+                        var b6: hl.Bytes;
                         b6 = (@:privateAccess out7.b);
+                        var pos6: Int;
                         pos6 = (@:privateAccess out7.pos);
                         @:privateAccess out7.pos = pos6 + 1;
                         b6[pos6] = var70;
                     } else {
+                        var out8: haxe.io.BytesBuffer;
                         out8 = __ctx.out;
                         if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                             (@:privateAccess out8.__expand(0));
                         }
+                        var b7: hl.Bytes;
                         b7 = (@:privateAccess out8.b);
+                        var pos7: Int;
                         pos7 = (@:privateAccess out8.pos);
                         @:privateAccess out8.pos = pos7 + 1;
                         b7[pos7] = 128;
+                        var out9: haxe.io.BytesBuffer;
                         out9 = __ctx.out;
                         if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                             (@:privateAccess out9.__expand(0));
@@ -839,7 +830,9 @@ class GroundSaw extends en.Active {
                         (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), var70);
                         @:privateAccess out9.pos += 4;
                     }
+                    var dr2: Float;
                     dr2 = var11.dr;
+                    var out10: haxe.io.BytesBuffer;
                     out10 = __ctx.out;
                     if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
                         (@:privateAccess out10.__expand(0));
@@ -847,12 +840,15 @@ class GroundSaw extends en.Active {
                     if ((@:privateAccess out10.pos) & 3 == 0) {
                         (@:privateAccess out10.b).setF32((@:privateAccess out10.pos), dr2);
                     } else {
+                        var bytesAlignBuffer: hl.Bytes;
                         bytesAlignBuffer = (@:privateAccess haxe.io.Bytes.alignBuffer);
                         bytesAlignBuffer.setF32(0, dr2);
                         ((@:privateAccess out10.b)).blit((@:privateAccess out10.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                     }
                     @:privateAccess out10.pos += 4;
+                    var s2: Float;
                     s2 = var11.s;
+                    var out11: haxe.io.BytesBuffer;
                     out11 = __ctx.out;
                     if ((@:privateAccess out11.size) < (@:privateAccess out11.pos) + 4) {
                         (@:privateAccess out11.__expand(0));
@@ -860,12 +856,15 @@ class GroundSaw extends en.Active {
                     if ((@:privateAccess out11.pos) & 3 == 0) {
                         (@:privateAccess out11.b).setF32((@:privateAccess out11.pos), s2);
                     } else {
+                        var bytesAlignBuffer2: hl.Bytes;
                         bytesAlignBuffer2 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                         bytesAlignBuffer2.setF32(0, s2);
                         ((@:privateAccess out11.b)).blit((@:privateAccess out11.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                     }
                     @:privateAccess out11.pos += 4;
+                    var x2: Float;
                     x2 = var11.x;
+                    var out12: haxe.io.BytesBuffer;
                     out12 = __ctx.out;
                     if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
                         (@:privateAccess out12.__expand(0));
@@ -873,6 +872,7 @@ class GroundSaw extends en.Active {
                     if ((@:privateAccess out12.pos) & 3 == 0) {
                         (@:privateAccess out12.b).setF32((@:privateAccess out12.pos), x2);
                     } else {
+                        var bytesAlignBuffer3: hl.Bytes;
                         bytesAlignBuffer3 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                         bytesAlignBuffer3.setF32(0, x2);
                         ((@:privateAccess out12.b)).blit((@:privateAccess out12.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -970,36 +970,36 @@ class GroundSaw extends en.Active {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: Array<{ var dr: Float; var s: Float; var x: Float; }>;
-        var var36: Int;
-        var e0: { var dr: Float; var s: Float; var x: Float; };
-        var float: Float;
-        var float2: Float;
-        var float3: Float;
         super.unserialize(__ctx);
         var var22: Int = __ctx.input.get(__ctx.inPos++);
         if (var22 == 128) {
             var22 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var8: Array<{ var dr: Float; var s: Float; var x: Float; }>;
         if (var22 == 0) {
             var8 = null;
         } else {
             var8 = ([] : Array<{ var dr: Float; var s: Float; var x: Float; }>);
             var var33: Int = var22 - 1;
             for (var11 in 0...var33) {
+                var var36: Int;
                 var36 = __ctx.input.get(__ctx.inPos++);
                 if (var36 == 128) {
                     var36 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var e0: { var dr: Float; var s: Float; var x: Float; };
                 if (var36 == 0) {
                     e0 = null;
                 } else {
+                    var float: Float;
                     float = __ctx.input.getFloat(__ctx.inPos);
                     __ctx.inPos += 4;
+                    var float2: Float;
                     float2 = __ctx.input.getFloat(__ctx.inPos);
                     __ctx.inPos += 4;
+                    var float3: Float;
                     float3 = __ctx.input.getFloat(__ctx.inPos);
                     __ctx.inPos += 4;
                     e0 = { dr: float, s: float2, x: float3 };

@@ -30,10 +30,6 @@ class RepeledGrenade extends en.Grenade {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
         super.initGfx();
         var spr2: HSprite = this.spr;
         if (null != null) {
@@ -48,6 +44,7 @@ class RepeledGrenade extends en.Grenade {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -61,6 +58,7 @@ class RepeledGrenade extends en.Grenade {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var16: LibGroup;
             if (groupName2 == null) {
                 var16 = lib3.currentGroup;
             } else {
@@ -69,11 +67,13 @@ class RepeledGrenade extends en.Grenade {
             spr2.group = var16;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var50: LibGroup;
             if (groupName3 == null) {
                 var50 = lib2.currentGroup;
             } else {
                 var50 = lib2.groups.get(groupName3);
             }
+            var var21: FrameData;
             if (var50 == null) {
                 var21 = null;
             } else {
@@ -140,20 +140,6 @@ class RepeledGrenade extends en.Grenade {
     }
 
     public override dynamic function onTrigger(): Void {
-        var ratio: Float;
-        var item2: tool.InventItem;
-        var var21: Array<Float>;
-        var var68: Float;
-        var var71: Float;
-        var var27: Float;
-        var var81: Float;
-        var var93: Float;
-        var var107: Float;
-        var var110: Float;
-        var var126: Float;
-        var var134: Float;
-        var atk: tool.atk.AttackData;
-        var var156: Int;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         var range: Float = cast 5;
         th.filterUntargetables();
@@ -167,22 +153,31 @@ class RepeledGrenade extends en.Grenade {
         }
         var targets: Array<Entity> = var11;
         for (e in targets) {
+            var ratio: Float;
             ratio = super.getIntensityFromDist(e, range);
+            var item2: tool.InventItem;
             item2 = this.item;
+            var var21: Array<Float>;
             var21 = [90.0];
+            var var68: Float;
             if (var21.length == 1) {
                 if (Cdb.NO_RANDOM) {
                     var68 = var21[0];
                 } else {
+                    var var71: Float;
                     var71 = var21[0];
+                    var var27: Float;
                     if (null == null) {
                         var27 = 0.9 + Math.random() * 0.20000000000000007;
                     } else {
+                        var var81: Float;
                         var81 = (null.seed * 16807.0) % 2147483647.0;
                         null.seed = var81;
                         var27 = 0.9 + ((Std.int(var81) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                     }
+                    var var93: Float;
                     var93 = var71 * var27;
+                    var var107: Float;
                     if (Type.typeof(var21[0]) == Type.ValueType.TInt) {
                         var107 = Std.int((var93 > 0.0 ? var93 + 0.5 : (var93 < 0.0 ? var93 - 0.5 : 0.0)));
                     } else {
@@ -192,19 +187,24 @@ class RepeledGrenade extends en.Grenade {
                 }
             } else {
                 if (null == null) {
+                    var var110: Float;
                     var110 = var21[0];
                     var68 = var110 + Math.random() * (var21[1] - var110);
                 } else {
+                    var var126: Float;
                     var126 = var21[0];
+                    var var134: Float;
                     var134 = (null.seed * 16807.0) % 2147483647.0;
                     null.seed = var134;
                     var68 = var126 + ((Std.int(var134) & 1073741823) : Int) % 10007 / 10007.0 * (var21[1] - var126);
                 }
             }
+            var atk: tool.atk.AttackData;
             atk = tool.atk.AttackUtils.createFromHeroItem(this, item2, var68 * ratio);
             this.onBeforeHit(e, atk);
             tool.atk.AttackUtils.hit(atk, e);
             if (atk.isSuccess()) {
+                var var156: Int;
                 if (e == null) {
                     var156 = this.dir;
                 } else {

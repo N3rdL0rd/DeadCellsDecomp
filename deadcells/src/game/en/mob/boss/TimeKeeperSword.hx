@@ -102,64 +102,8 @@ class TimeKeeperSword extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var o: tool.Team.TeamIterator;
-        var var13: Float;
-        var relativeTo2: Entity;
-        var var85: Float;
-        var relativeTo3: Entity;
-        var var18: Bool;
-        var var116: Float;
-        var relativeTo4: Entity;
-        var relativeTo5: Entity;
-        var var23: Bool;
-        var var173: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
-        var var55: Bool;
-        var var235: Float;
-        var relativeTo8: Entity;
-        var var261: Float;
-        var relativeTo9: Entity;
-        var var286: Bool;
-        var var288: Float;
-        var relativeTo10: Entity;
-        var relativeTo11: Entity;
-        var var341: Bool;
-        var var343: Float;
-        var relativeTo12: Entity;
-        var relativeTo13: Entity;
-        var var12: Float;
-        var relativeTo14: Entity;
-        var var416: Float;
-        var relativeTo15: Entity;
-        var relativeTo16: Entity;
-        var var458: Float;
-        var var468: Float;
-        var var496: Float;
-        var relativeTo17: Entity;
-        var var526: Float;
-        var relativeTo18: Entity;
-        var var554: Bool;
-        var var557: Float;
-        var relativeTo19: Entity;
-        var relativeTo20: Entity;
-        var var612: Bool;
-        var var615: Float;
-        var relativeTo21: Entity;
-        var relativeTo22: Entity;
-        var var710: Float;
-        var typeof2: Type.ValueType;
-        var var47: String;
-        var var42: Array<Float>;
-        var var727: Float;
-        var var736: Float;
-        var var741: Float;
-        var var754: Float;
-        var var767: Float;
-        var var785: Float;
-        var var801: Float;
-        var var809: Float;
         super.fixedUpdate();
+        var o: tool.Team.TeamIterator;
         if (this._team == null) {
             o = null;
         } else {
@@ -169,19 +113,25 @@ class TimeKeeperSword extends Entity {
         while (o.hasNext()) {
             var o1: Entity = o.next();
             var area2: tool.Area = this.area;
+            var var55: Bool;
             if (o1.life > 0 && !o1.destroyed) {
                 if (o1.useRectHitbox) {
                     if (area2.isCircle) {
+                        var var13: Float;
                         if (area2.relativeTo == null) {
                             var13 = area2.x;
                         } else {
+                            var relativeTo2: Entity;
                             relativeTo2 = area2.relativeTo;
                             var13 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
+                        var var18: Bool;
                         if (var13 >= (o1.cx + o1.xr) * 24.0 - o1.radius - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            var var85: Float;
                             if (area2.relativeTo == null) {
                                 var85 = area2.x;
                             } else {
+                                var relativeTo3: Entity;
                                 relativeTo3 = area2.relativeTo;
                                 var85 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
@@ -189,14 +139,18 @@ class TimeKeeperSword extends Entity {
                         } else {
                             var18 = false;
                         }
+                        var var23: Bool;
                         if (var18) {
+                            var var116: Float;
                             if (area2.relativeTo == null) {
                                 var116 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo4: Entity;
                                     relativeTo4 = area2.relativeTo;
                                     var116 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo5: Entity;
                                     relativeTo5 = area2.relativeTo;
                                     var116 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + area2.y;
                                 }
@@ -206,13 +160,16 @@ class TimeKeeperSword extends Entity {
                             var23 = false;
                         }
                         if (var23) {
+                            var var173: Float;
                             if (area2.relativeTo == null) {
                                 var173 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo6: Entity;
                                     relativeTo6 = area2.relativeTo;
                                     var173 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo7: Entity;
                                     relativeTo7 = area2.relativeTo;
                                     var173 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + area2.y;
                                 }
@@ -222,16 +179,21 @@ class TimeKeeperSword extends Entity {
                             var55 = false;
                         }
                     } else {
+                        var var235: Float;
                         if (area2.relativeTo == null) {
                             var235 = area2.x;
                         } else {
+                            var relativeTo8: Entity;
                             relativeTo8 = area2.relativeTo;
                             var235 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
+                        var var286: Bool;
                         if (var235 >= (o1.cx + o1.xr) * 24.0 - o1.radius - area2.widPx * 0.5) {
+                            var var261: Float;
                             if (area2.relativeTo == null) {
                                 var261 = area2.x;
                             } else {
+                                var relativeTo9: Entity;
                                 relativeTo9 = area2.relativeTo;
                                 var261 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
@@ -239,14 +201,18 @@ class TimeKeeperSword extends Entity {
                         } else {
                             var286 = false;
                         }
+                        var var341: Bool;
                         if (var286) {
+                            var var288: Float;
                             if (area2.relativeTo == null) {
                                 var288 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo10: Entity;
                                     relativeTo10 = area2.relativeTo;
                                     var288 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo11: Entity;
                                     relativeTo11 = area2.relativeTo;
                                     var288 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + area2.y;
                                 }
@@ -256,13 +222,16 @@ class TimeKeeperSword extends Entity {
                             var341 = false;
                         }
                         if (var341) {
+                            var var343: Float;
                             if (area2.relativeTo == null) {
                                 var343 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo12: Entity;
                                     relativeTo12 = area2.relativeTo;
                                     var343 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo13: Entity;
                                     relativeTo13 = area2.relativeTo;
                                     var343 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + area2.y;
                                 }
@@ -274,37 +243,49 @@ class TimeKeeperSword extends Entity {
                     }
                 } else {
                     if (area2.isCircle) {
+                        var var12: Float;
                         if (area2.relativeTo == null) {
                             var12 = area2.x;
                         } else {
+                            var relativeTo14: Entity;
                             relativeTo14 = area2.relativeTo;
                             var12 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
+                        var var416: Float;
                         if (area2.relativeTo == null) {
                             var416 = area2.y;
                         } else {
                             if (area2.relativeTo.affects[0].length > 0) {
+                                var relativeTo15: Entity;
                                 relativeTo15 = area2.relativeTo;
                                 var416 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                             } else {
+                                var relativeTo16: Entity;
                                 relativeTo16 = area2.relativeTo;
                                 var416 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area2.y;
                             }
                         }
+                        var var458: Float;
                         var458 = (o1.cx + o1.xr) * 24.0;
+                        var var468: Float;
                         var468 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
                         var55 = (var12 - var458) * (var12 - var458) + (var416 - var468) * (var416 - var468) <= (area2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (area2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
                     } else {
+                        var var496: Float;
                         if (area2.relativeTo == null) {
                             var496 = area2.x;
                         } else {
+                            var relativeTo17: Entity;
                             relativeTo17 = area2.relativeTo;
                             var496 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
+                        var var554: Bool;
                         if ((o1.cx + o1.xr) * 24.0 >= var496 - area2.widPx * 0.5 - o1.radius * 0.75) {
+                            var var526: Float;
                             if (area2.relativeTo == null) {
                                 var526 = area2.x;
                             } else {
+                                var relativeTo18: Entity;
                                 relativeTo18 = area2.relativeTo;
                                 var526 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
@@ -312,14 +293,18 @@ class TimeKeeperSword extends Entity {
                         } else {
                             var554 = false;
                         }
+                        var var612: Bool;
                         if (var554) {
+                            var var557: Float;
                             if (area2.relativeTo == null) {
                                 var557 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo19: Entity;
                                     relativeTo19 = area2.relativeTo;
                                     var557 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo20: Entity;
                                     relativeTo20 = area2.relativeTo;
                                     var557 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + area2.y;
                                 }
@@ -329,13 +314,16 @@ class TimeKeeperSword extends Entity {
                             var612 = false;
                         }
                         if (var612) {
+                            var var615: Float;
                             if (area2.relativeTo == null) {
                                 var615 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo21: Entity;
                                     relativeTo21 = area2.relativeTo;
                                     var615 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo22: Entity;
                                     relativeTo22 = area2.relativeTo;
                                     var615 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + area2.y;
                                 }
@@ -351,9 +339,11 @@ class TimeKeeperSword extends Entity {
             }
             if (var55 && !this.cd.fastCheck.exists(1780482048) && !o1.cd._hasSetF(1782579200, 0.5 * o1.cd.baseFps, false)) {
                 var power2: Dynamic = this.be.getOldSkillInfos("swordRain").power;
+                var var710: Float;
                 if (power2 == null) {
                     var710 = 0.0;
                 } else {
+                    var typeof2: Type.ValueType;
                     typeof2 = Type.typeof(power2);
                     switch (typeof2) {
                         case TInt, TFloat:
@@ -365,6 +355,7 @@ class TimeKeeperSword extends Entity {
                                 if (var39 != String) {
                                     var710 = 0.0;
                                 } else {
+                                    var var47: String;
                                     if (power2 == null) {
                                         var47 = null;
                                     } else {
@@ -373,18 +364,24 @@ class TimeKeeperSword extends Entity {
                                     var710 = cast(Std.parseInt("0x" + var47.substr(1, 999)), Int);
                                 }
                             } else {
+                                var var42: Array<Float>;
                                 var42 = power2;
                                 if (var42.length == 1) {
                                     if (!false && !Cdb.NO_RANDOM) {
+                                        var var727: Float;
                                         var727 = var42[0];
+                                        var var736: Float;
                                         if (null == null) {
                                             var736 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
+                                            var var741: Float;
                                             var741 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var741;
                                             var736 = 0.9 + ((Std.int(var741) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
+                                        var var754: Float;
                                         var754 = var727 * var736;
+                                        var var767: Float;
                                         if (Type.typeof(var42[0]) == Type.ValueType.TInt) {
                                             var767 = Std.int((var754 > 0.0 ? var754 + 0.5 : (var754 < 0.0 ? var754 - 0.5 : 0.0)));
                                         } else {
@@ -399,10 +396,13 @@ class TimeKeeperSword extends Entity {
                                         var710 = (var42[0] + var42[1]) * 0.5;
                                     } else {
                                         if (null == null) {
+                                            var var785: Float;
                                             var785 = var42[0];
                                             var710 = var785 + Math.random() * (var42[1] - var785);
                                         } else {
+                                            var var801: Float;
                                             var801 = var42[0];
+                                            var var809: Float;
                                             var809 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var809;
                                             var710 = var801 + ((Std.int(var809) & 1073741823) : Int) % 10007 / 10007.0 * (var42[1] - var801);
@@ -429,18 +429,10 @@ class TimeKeeperSword extends Entity {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
-        var spPivot: SpritePivot;
-        var be2: en.mob.boss.TimeKeeper;
-        var be3: en.mob.boss.TimeKeeper;
-        var glowInnerColor2: Null<Int>;
-        var be4: en.mob.boss.TimeKeeper;
-        var var122: Float;
-        var var130: Float;
-        var var43: LevelMap;
         super.postUpdate();
         var cd2: tool.Cooldown = this.cd;
         var var44: Float = 0.05 * this.cd.baseFps;
+        var var9: Bool;
         if (cd2.fastCheck.exists(1769996288)) {
             var9 = true;
         } else {
@@ -457,17 +449,22 @@ class TimeKeeperSword extends Entity {
             }
             if (sp == null) {
                 sp = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame, null);
+                var spPivot: SpritePivot;
                 spPivot = sp.pivot;
                 spPivot.centerFactorX = 0.5;
                 spPivot.centerFactorY = 0.0;
                 spPivot.usingFactor = true;
                 spPivot.isUndefined = false;
+                var be2: en.mob.boss.TimeKeeper;
                 be2 = this.be;
+                var be3: en.mob.boss.TimeKeeper;
                 be3 = this.be;
                 if (be3._infos == null) {
                     be3._infos = Data.mob.byId.get(be3.type);
                 }
+                var glowInnerColor2: Null<Int>;
                 glowInnerColor2 = be3._infos.glowInnerColor;
+                var be4: en.mob.boss.TimeKeeper;
                 be4 = this.be;
                 if (be4._infos == null) {
                     be4._infos = Data.mob.byId.get(be4.type);
@@ -493,16 +490,19 @@ class TimeKeeperSword extends Entity {
         if (this.cd.fastCheck.exists(1778384896)) {
             var fx2: Fx = this._level.fx;
             var var120: Float = this.cd._getRatio(1778384896);
+            var var122: Float;
             if (this.spr != null) {
                 var122 = this.spr.x;
             } else {
                 var122 = (this.cx + this.xr) * 24.0;
             }
+            var var130: Float;
             if (this.spr != null) {
                 var130 = this.spr.y;
             } else {
                 var130 = (this.cy + this.yr) * 24.0;
             }
+            var var43: LevelMap;
             if (this._level == null) {
                 var43 = null;
             } else {

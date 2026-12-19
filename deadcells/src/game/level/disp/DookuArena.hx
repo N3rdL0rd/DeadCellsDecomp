@@ -188,13 +188,13 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public function getParallax(id: String): Parallax {
-        var var21: { var inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }; var p: Parallax; var pg: ParallaxGroup; };
         var filteredParallaxes: Array<{ var inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }; var p: Parallax; var pg: ParallaxGroup; }> = ([] : Array<{ var inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }; var p: Parallax; var pg: ParallaxGroup; }>);
         for (var9 in this.allParallaxes) {
             if (var9.inf.name == id) {
                 filteredParallaxes.push(var9);
             }
         }
+        var var21: { var inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }; var p: Parallax; var pg: ParallaxGroup; };
         if (filteredParallaxes.length > 0) {
             var21 = filteredParallaxes[0];
         } else {
@@ -255,35 +255,35 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public function renderFrise(): Void {
-        var lmapWid: Int;
-        var lmap5: LevelMap;
-        var df: Int;
-        var lmap2: LevelMap;
-        var tileToAdd: String;
-        var lmap3: LevelMap;
-        var var67: Int;
-        var lmap4: LevelMap;
-        var var86: Int;
         var lmapHei: Int = this.lmap.hei;
         for (cy in 0...lmapHei) {
+            var lmapWid: Int;
             lmapWid = this.lmap.wid;
             for (cx in 0...lmapWid) {
+                var lmap5: LevelMap;
                 lmap5 = this.lmap;
+                var df: Int;
                 if (cx >= 0 && cx < lmap5.wid && cy >= 0 && cy < lmap5.hei) {
                     df = lmap5.decoGrid[cx + cy * lmap5.wid];
                 } else {
                     df = 0;
                 }
                 if (df & 24 == 8) {
+                    var lmap2: LevelMap;
                     lmap2 = this.lmap;
                     if (cx < 0 || cx >= lmap2.wid || cy + 1 < 0 || cy + 1 >= lmap2.hei || lmap2.collisions[cx + (cy + 1) * lmap2.wid] & 225 == 1) {
+                        var tileToAdd: String;
                         tileToAdd = "frieze";
+                        var lmap3: LevelMap;
                         lmap3 = this.lmap;
+                        var var67: Int;
                         var67 = cx + 1;
                         if (!(var67 < 0 || var67 >= lmap3.wid || cy + 1 < 0 || cy + 1 >= lmap3.hei || lmap3.collisions[var67 + (cy + 1) * lmap3.wid] & 225 == 1)) {
                             tileToAdd = "friezecornerRight";
                         } else {
+                            var lmap4: LevelMap;
                             lmap4 = this.lmap;
+                            var var86: Int;
                             var86 = cx - 1;
                             if (!(var86 < 0 || var86 >= lmap4.wid || cy + 1 < 0 || cy + 1 >= lmap4.hei || lmap4.collisions[var86 + (cy + 1) * lmap4.wid] & 225 == 1)) {
                                 tileToAdd = "friezecornerLeft";
@@ -338,13 +338,12 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public function incDestroyPhase(): Void {
-        var p: Parallax;
-        var pDest: Parallax;
-        var bmpChild: h2d.Bitmap;
         this.destroyPhase++;
         for (par in this.destroyedParralaxesPerPhase) {
             if (!par.destroyed && this.destroyPhase >= par.phase) {
+                var p: Parallax;
                 p = this.getParallax(par.pClean);
+                var pDest: Parallax;
                 pDest = null;
                 for (pInf in this.parallaxInfo) {
                     if (pInf.name == par.pDestroy) {
@@ -353,6 +352,7 @@ class DookuArena extends DynamicBiomeDisp {
                     }
                 }
                 if (pDest != null) {
+                    var bmpChild: h2d.Bitmap;
                     bmpChild = this.getBmpChild(p);
                     if (bmpChild != null && bmpChild.parent != null) {
                         bmpChild.parent.removeChild(bmpChild);
@@ -370,15 +370,6 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public function renderParallaxesPhase(): Void {
-        var delayer2: Delayer;
-        var rng2: Rand;
-        var var31: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var35: Array<Float>;
-        var var111: Float;
-        var var36: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var122: Array<Float>;
-        var var126: Float;
-        var var133: Float;
         this.destroyAllParallaxes();
         if (this.phase == 0) {
             for (p in this.parralaxesPhase1) {
@@ -396,30 +387,39 @@ class DookuArena extends DynamicBiomeDisp {
             }
             var86.cb = (__anon_32937).bind(this.initFallingObject);
             if (Main.ME.options.lightFlashes) {
+                var delayer2: Delayer;
                 delayer2 = this.delayer;
+                var rng2: Rand;
                 rng2 = this.rng;
+                var var31: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
                 if (Data.truelle == null) {
                     var31 = null;
                 } else {
                     var31 = Data.truelle.byId.get("DookuParallaxLightningDelay");
                 }
+                var var35: Array<Float>;
                 if (var31 == null) {
                     var35 = null;
                 } else {
                     var35 = var31.value0;
                 }
+                var var111: Float;
                 var111 = var35[0];
+                var var36: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
                 if (Data.truelle == null) {
                     var36 = null;
                 } else {
                     var36 = Data.truelle.byId.get("DookuParallaxLightningDelay");
                 }
+                var var122: Array<Float>;
                 if (var36 == null) {
                     var122 = null;
                 } else {
                     var122 = var36.value0;
                 }
+                var var126: Float;
                 var126 = var122[1];
+                var var133: Float;
                 var133 = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var133;
                 delayer2.addS("initThunderLoop", () -> this.initThunderLoop(), var111 + ((Std.int(var133) & 1073741823) : Int) % 10007 / 10007.0 * (var126 - var111));
@@ -435,16 +435,16 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public function destroyAllParallaxes(): Void {
-        var pP: Parallax;
-        var pPg: ParallaxGroup;
         for (p in this.allParallaxes) {
             if (p.p != null) {
+                var pP: Parallax;
                 pP = p.p;
                 if (pP != null && pP.parent != null) {
                     pP.parent.removeChild(pP);
                 }
             } else {
                 if (p.pg != null) {
+                    var pPg: ParallaxGroup;
                     pPg = p.pg;
                     if (pPg != null && pPg.parent != null) {
                         pPg.parent.removeChild(pPg);
@@ -464,21 +464,6 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public function initThunderLoop(): Void {
-        var var14: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var20: Array<Float>;
-        var var21: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var59: Array<Float>;
-        var var24: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var74: Array<Float>;
-        var var27: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var90: Array<Float>;
-        var var30: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var105: Array<Float>;
-        var var32: Float;
-        var var128: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var134: Array<Float>;
-        var var144: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var150: Array<Float>;
         var isLastThunder: Bool = false;
         var time: Float = 0.0;
         var thunderCount: Int = 0;
@@ -488,34 +473,40 @@ class DookuArena extends DynamicBiomeDisp {
             var var37: Float = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var37;
             var var42: Float = ((Std.int(var37) & 1073741823) : Int) % 10007 / 10007.0;
+            var var14: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
             if (Data.truelle == null) {
                 var14 = null;
             } else {
                 var14 = Data.truelle.byId.get("DookuLightningFlashes");
             }
             var var45: Float = thunderCount;
+            var var20: Array<Float>;
             if (var14 == null) {
                 var20 = null;
             } else {
                 var20 = var14.value0;
             }
             var var51: Float = var45 - var20[0];
+            var var21: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
             if (Data.truelle == null) {
                 var21 = null;
             } else {
                 var21 = Data.truelle.byId.get("DookuLightningFlashes");
             }
+            var var59: Array<Float>;
             if (var21 == null) {
                 var59 = null;
             } else {
                 var59 = var21.value0;
             }
             var var63: Float = var59[1];
+            var var24: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
             if (Data.truelle == null) {
                 var24 = null;
             } else {
                 var24 = Data.truelle.byId.get("DookuLightningFlashes");
             }
+            var var74: Array<Float>;
             if (var24 == null) {
                 var74 = null;
             } else {
@@ -523,24 +514,29 @@ class DookuArena extends DynamicBiomeDisp {
             }
             var var25: Float = var51 / (var63 - var74[0]);
             isLastThunder = var42 < (var25 < 0.0 ? 0.0 : (var25 > 1.0 ? 1.0 : var25));
+            var var32: Float;
             if (isLastThunder) {
                 var rng3: Rand = this.rng;
+                var var27: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
                 if (Data.truelle == null) {
                     var27 = null;
                 } else {
                     var27 = Data.truelle.byId.get("DookuParallaxLightningDelay");
                 }
+                var var90: Array<Float>;
                 if (var27 == null) {
                     var90 = null;
                 } else {
                     var90 = var27.value0;
                 }
                 var var94: Float = var90[0];
+                var var30: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
                 if (Data.truelle == null) {
                     var30 = null;
                 } else {
                     var30 = Data.truelle.byId.get("DookuParallaxLightningDelay");
                 }
+                var var105: Array<Float>;
                 if (var30 == null) {
                     var105 = null;
                 } else {
@@ -552,22 +548,26 @@ class DookuArena extends DynamicBiomeDisp {
                 var32 = var94 + ((Std.int(var116) & 1073741823) : Int) % 10007 / 10007.0 * (var109 - var94);
             } else {
                 var rng4: Rand = this.rng;
+                var var128: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
                 if (Data.truelle == null) {
                     var128 = null;
                 } else {
                     var128 = Data.truelle.byId.get("DookuParallaxLightningDelay");
                 }
+                var var134: Array<Float>;
                 if (var128 == null) {
                     var134 = null;
                 } else {
                     var134 = var128.value1;
                 }
                 var var138: Float = var134[0];
+                var var144: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
                 if (Data.truelle == null) {
                     var144 = null;
                 } else {
                     var144 = Data.truelle.byId.get("DookuParallaxLightningDelay");
                 }
+                var var150: Array<Float>;
                 if (var144 == null) {
                     var150 = null;
                 } else {
@@ -597,38 +597,38 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public function thunder(thunderDepth: Int, time: Float): Void {
-        var var15: (Void -> Float);
-        var var17: ((Float) -> Void);
-        var _tween: Tween;
-        var var49: (Void -> Float);
-        var var51: ((Float) -> Void);
         if (!Main.ME.options.lightFlashes) {
             return;
         }
         this.level.scroller.lightningShadowIntensity = 0.3;
+        var _tween: Tween;
         if (this.intensityTween != null) {
             this.intensityTween.endWithoutCallbacks();
             var baseIntensity: Float = this.level.scroller.lightningAmount;
             var tw2: Tweenie = this.tw;
             var var14: (Void -> Dynamic) = () -> this.level.scroller.lightningAmount;
+            var var15: (Void -> Float);
             if (var14 == null) {
                 var15 = null;
             } else {
                 var15 = () -> cast(var14(), Float);
             }
             var var16: ((Dynamic) -> Void) = (_setV) -> this.level.scroller.lightningAmount = cast(_setV, Float);
+            var var17: ((Float) -> Void);
             var17 = var16;
             _tween = Tweenie.inlineL357(tw2, var15, var17, baseIntensity, 1.0, 0.2 * (1.0 - baseIntensity) * 1000.0);
             this.intensityTween = _tween;
         } else {
             var tw3: Tweenie = this.tw;
             var var48: (Void -> Dynamic) = () -> this.level.scroller.lightningAmount;
+            var var49: (Void -> Float);
             if (var48 == null) {
                 var49 = null;
             } else {
                 var49 = () -> cast(var48(), Float);
             }
             var var50: ((Dynamic) -> Void) = (_setV) -> this.level.scroller.lightningAmount = cast(_setV, Float);
+            var var51: ((Float) -> Void);
             var51 = var50;
             _tween = Tweenie.inlineL357(tw3, var49, var51, cast 0, 1.0, 200.0);
             this.intensityTween = _tween;
@@ -718,12 +718,6 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public function thunderSoundDelay(thunderDepth: Int): Void {
-        var var63: Float;
-        var arrayPick2: hxd.res.Sound;
-        var playEvent2: Event;
-        var var30: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var34: Array<Float>;
-        var var77: CdInst;
         var cd2: Cooldown = this.cd;
         var var38: Int = 654311424 | (thunderDepth & 4194303);
         var var43: Float = (thunderDepth + 1) * 0.6 * this.cd.baseFps;
@@ -770,15 +764,20 @@ class DookuArena extends DynamicBiomeDisp {
             }
             if (var10 != null) {
                 if (var48 <= 0.0) {
+                    var var63: Float;
                     var63 = 1.0 - thunderDepth * 0.1;
                     if (var63 > 0.0) {
+                        var arrayPick2: hxd.res.Sound;
                         arrayPick2 = this.rng.arrayPick((cast this.thunderSoundsDeck : Array<Dynamic>));
+                        var playEvent2: Event;
                         playEvent2 = this.level.lAudio.playEvent(arrayPick2, var63, null, null);
+                        var var30: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
                         if (Data.truelle == null) {
                             var30 = null;
                         } else {
                             var30 = Data.truelle.byId.get("DookuParallaxThunderLowPass");
                         }
+                        var var34: Array<Float>;
                         if (var30 == null) {
                             var34 = null;
                         } else {
@@ -787,6 +786,7 @@ class DookuArena extends DynamicBiomeDisp {
                         playEvent2.lowPass = var34[thunderDepth];
                     }
                 } else {
+                    var var77: CdInst;
                     var77 = cd2._getCdObject(var38);
                     if (var77 == null) {
                         throw 'cannot bind onComplete($var38): cooldown $var38 isn\'t running';
@@ -798,8 +798,6 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public function stopThunder(): Void {
-        var var15: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var20: Array<Float>;
         var cd2: Cooldown = this.cd;
         for (var8 in cd2.cdList) {
             if (var8.k == 654311424) {
@@ -810,11 +808,13 @@ class DookuArena extends DynamicBiomeDisp {
                 break;
             }
         }
+        var var15: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
         if (Data.truelle == null) {
             var15 = null;
         } else {
             var15 = Data.truelle.byId.get("DookuLightningFlashes");
         }
+        var var20: Array<Float>;
         if (var15 == null) {
             var20 = null;
         } else {
@@ -854,32 +854,6 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public override function onAddParallax(inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, p: Parallax, pg: ParallaxGroup): Void {
-        var depthFactor: Float;
-        var color2: h3d.Vector;
-        var color3: h3d.Vector;
-        var var85: Float;
-        var x2: Float;
-        var y2: Float;
-        var z2: Float;
-        var w2: Float;
-        var color4: h3d.Vector;
-        var color5: h3d.Vector;
-        var var101: Float;
-        var x3: Float;
-        var y3: Float;
-        var z3: Float;
-        var w3: Float;
-        var pX: Float;
-        var propsRange: Dynamic;
-        var random2: Float;
-        var rng2: Rand;
-        var var126: Float;
-        var var135: Float;
-        var sp: ScrollingParallax;
-        var hSprite: HSprite;
-        var pivot2: SpritePivot;
-        var anim: AnimManager;
-        var var191: Float;
         this.allParallaxes.push({ inf: inf, p: p, pg: pg });
         if (inf.props.scrollY != null) {
             var fallingObjFilter: Array<{ var dissolve: Bool; var kind: String; var randDepth: Bool; }> = ([] : Array<{ var dissolve: Bool; var kind: String; var randDepth: Bool; }>);
@@ -890,6 +864,7 @@ class DookuArena extends DynamicBiomeDisp {
             }
             var fallingObjFilterLength: Int = fallingObjFilter.length;
             if (fallingObjFilterLength > 0) {
+                var depthFactor: Float;
                 depthFactor = 1.0;
                 if (fallingObjFilter[0].randDepth) {
                     depthFactor = 0.45 + Math.random() * 0.6500000000000001;
@@ -898,24 +873,38 @@ class DookuArena extends DynamicBiomeDisp {
                     p.posChanged = true;
                     p.scaleY = depthFactor;
                     if (depthFactor <= 1.0) {
+                        var color2: h3d.Vector;
                         color2 = this.getBmpChild(p).color;
+                        var color3: h3d.Vector;
                         color3 = this.getBmpChild(p).color;
+                        var var85: Float;
                         var85 = 1.0 - depthFactor;
+                        var x2: Float;
                         x2 = color3.x;
+                        var y2: Float;
                         y2 = color3.y;
+                        var z2: Float;
                         z2 = color3.z;
+                        var w2: Float;
                         w2 = color3.w;
                         color2.x = x2 + var85 * (0.0 - x2);
                         color2.y = y2 + var85 * (0.0 - y2);
                         color2.z = z2 + var85 * (0.0 - z2);
                         color2.w = w2 + var85 * (1.0 - w2);
                     } else {
+                        var color4: h3d.Vector;
                         color4 = this.getBmpChild(p).color;
+                        var color5: h3d.Vector;
                         color5 = this.getBmpChild(p).color;
+                        var var101: Float;
                         var101 = 1.0 - depthFactor;
+                        var x3: Float;
                         x3 = color5.x;
+                        var y3: Float;
                         y3 = color5.y;
+                        var z3: Float;
                         z3 = color5.z;
+                        var w3: Float;
                         w3 = color5.w;
                         color4.x = x3 + var101 * (1.0 - x3);
                         color4.y = y3 + var101 * (1.0 - y3);
@@ -923,12 +912,18 @@ class DookuArena extends DynamicBiomeDisp {
                         color4.w = w3 + var101 * (1.0 - w3);
                     }
                 }
+                var pX: Float;
                 pX = p.x;
+                var propsRange: Dynamic;
                 propsRange = inf.props.range;
+                var random2: Float;
                 random2 = Math.random();
+                var rng2: Rand;
                 rng2 = this.rng;
+                var var126: Float;
                 var126 = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var126;
+                var var135: Float;
                 var135 = pX + cast(propsRange, Float) * random2 * (((Std.int(var126) & 1073741823) : Int) % 2 * 2 - 1);
                 p.posChanged = true;
                 p.x = var135;
@@ -939,6 +934,7 @@ class DookuArena extends DynamicBiomeDisp {
                         return;
                     }
                     this.columnSize = this.getBmpChild(p).tile.height;
+                    var sp: ScrollingParallax;
                     sp = new ScrollingParallax(this.level, ScrollingDir.BottomToTop, p, inf, p.bounds.yMax - this.columnSize * 4, 4);
                 }
             }
@@ -947,10 +943,12 @@ class DookuArena extends DynamicBiomeDisp {
             for (r in this.lmap.rooms) {
                 for (m in (cast r.markers : Array<Marker>)) {
                     if (m.kind == "CustomDeco" && m.customId == "chandelier") {
+                        var hSprite: HSprite;
                         hSprite = new HSprite(this.level.slib, "hotelFx", 0, null);
                         if (null != null) {
                             null.addChild(hSprite);
                         }
+                        var pivot2: SpritePivot;
                         pivot2 = hSprite.pivot;
                         pivot2.centerFactorX = 0.0;
                         pivot2.centerFactorY = 0.0;
@@ -961,7 +959,9 @@ class DookuArena extends DynamicBiomeDisp {
                         }
                         hSprite.get_anim().play("hotelFx", 99999, null);
                         this.dookuCandle = hSprite;
+                        var anim: AnimManager;
                         anim = this.dookuCandle.get_anim();
+                        var var191: Float;
                         var191 = 0.13 + Math.random() * 0.04999999999999999;
                         if (!anim.destroyed && anim.stack.length > 0) {
                             anim.stack[anim.stack.length - 1].speed = var191;
@@ -981,8 +981,6 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public function dissolveAllFallingObj(forS: Float = 10.0): Void {
-        var bmp: h2d.Bitmap;
-        var shader_: Dissolve;
         var cd2: Cooldown = this.cd;
         cd2._setCd(650117120, forS * this.cd.baseFps, null);
         var var76: CdInst = this.cd._getCdObject(650117120);
@@ -995,7 +993,9 @@ class DookuArena extends DynamicBiomeDisp {
         noiseTex.set_filter(h3d.mat.Filter.Nearest);
         for (p in this.fallingObject) {
             if (p.data.dissolve == true) {
+                var bmp: h2d.Bitmap;
                 bmp = (cast p.p.children[0] : h2d.Bitmap);
+                var shader_: Dissolve;
                 shader_ = new Dissolve(noiseTex);
                 (cast bmp.addShader(shader_) : Dissolve);
             }
@@ -1003,18 +1003,12 @@ class DookuArena extends DynamicBiomeDisp {
     }
 
     public override function postUpdate(): Void {
-        var toRotateP: Parallax;
-        var rotation2: Float;
-        var toScrollP: Parallax;
-        var pY: Float;
-        var pBounds: h2d.col.Bounds;
-        var yMin2: Float;
-        var toScrollP2: Parallax;
-        var shader_: Dissolve;
         super.postUpdate();
         for (toRotate in this.parallaxToRotate) {
+            var toRotateP: Parallax;
             toRotateP = toRotate.p;
             toRotateP.posChanged = true;
+            var rotation2: Float;
             rotation2 = toRotateP.rotation;
             toRotateP.rotation += this.tmod * toRotate.speed;
         }
@@ -1024,15 +1018,20 @@ class DookuArena extends DynamicBiomeDisp {
         super.updateAmbianceBlends();
         for (toScroll in this.fallingObject) {
             if (toScroll.p != null) {
+                var toScrollP: Parallax;
                 toScrollP = toScroll.p;
                 toScrollP.posChanged = true;
                 toScrollP.y += this.tmod * toScroll.speed;
             }
+            var pY: Float;
             pY = toScroll.p.y;
+            var pBounds: h2d.col.Bounds;
             pBounds = toScroll.p.bounds;
+            var yMin2: Float;
             yMin2 = pBounds.yMin;
             if (pY < pBounds.yMin * 1.5) {
                 this.fallingObject.remove(toScroll);
+                var toScrollP2: Parallax;
                 toScrollP2 = toScroll.p;
                 if (toScrollP2 != null && toScrollP2.parent != null) {
                     toScrollP2.parent.removeChild(toScrollP2);
@@ -1042,6 +1041,7 @@ class DookuArena extends DynamicBiomeDisp {
         if (this.cd.fastCheck.exists(650117120) && this.fallingObject.length > 0) {
             var fallingObjectLength: Int = this.fallingObject.length;
             for (i in 0...fallingObjectLength) {
+                var shader_: Dissolve;
                 shader_ = (cast ((cast this.fallingObject[i].p.children[0] : h2d.Bitmap).getShader(Dissolve)) : Dissolve);
                 if (shader_ != null) {
                     shader_.sTime__ += this.foDissolveSpeed * this.tmod;

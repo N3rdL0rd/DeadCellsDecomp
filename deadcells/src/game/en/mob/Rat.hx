@@ -215,29 +215,25 @@ class Rat extends en.Mob {
     }
 
     public function safeToDash(): Bool {
-        var var5: Int;
-        var var31: Int;
-        var var36: Int;
-        var var12: Int;
-        var var63: Int;
-        var var14: LevelMap;
-        var var78: Int;
         if (this.aTarget == null || super.get_pf() == null) {
             return false;
         }
         var pf2: Platform = super.get_pf();
         var aTarget4: Entity = this.aTarget;
         var aTarget2: Entity = this.aTarget;
+        var var5: Int;
         if (aTarget4 == null) {
             var5 = this.dir;
         } else {
             var5 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
         }
+        var var31: Int;
         if (var5 == -1) {
             var31 = pf2.left;
         } else {
             var31 = pf2.left + pf2.wid - 1;
         }
+        var var36: Int;
         if (aTarget2 == null) {
             var36 = this.dir;
         } else {
@@ -247,16 +243,19 @@ class Rat extends en.Mob {
         var pf: Platform = super.get_pf();
         var cx2: Int = this.cx;
         var aTarget3: Entity = this.aTarget;
+        var var12: Int;
         if (aTarget3 == null) {
             var12 = this.dir;
         } else {
             var12 = ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
         }
+        var var63: Int;
         if (var12 == -1) {
             var63 = cx2 - pf.left;
         } else {
             var63 = pf.left + pf.wid - 1 - cx2;
         }
+        var var14: LevelMap;
         if (var63 <= 2) {
             if (this._level == null) {
                 var14 = null;
@@ -267,6 +266,7 @@ class Rat extends en.Mob {
             return true;
         }
         var cy2: Int = this.cy;
+        var var78: Int;
         if (cxEnd >= 0 && cxEnd < var14.wid && cy2 >= 0 && cy2 < var14.hei) {
             var78 = var14.collisions[cxEnd + cy2 * var14.wid];
         } else {
@@ -359,51 +359,38 @@ class Rat extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var3: LevelMap;
-        var var46: LevelMap;
-        var cx2: Int;
-        var var48: Int;
-        var yr2: Float;
-        var var9: LevelMap;
-        var groundYr: Float;
         var var19: Bool;
-        var var71: LevelMap;
-        var var73: Int;
-        var var74: Int;
-        var var99: Bool;
-        var aTarget2: Entity;
-        var var108: Float;
-        var tooClose: Bool;
-        var aTarget3: Entity;
-        var var119: Int;
-        var dirTo: Int;
-        var var146: Float;
-        var propsFar: Float;
-        var pf: Platform;
-        var cx3: Int;
-        var var165: Int;
-        var dist: Float;
         if (this._level != null) {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {
                 var3 = this._level.map;
             }
             if (var3 != null) {
+                var var46: LevelMap;
                 if (this._level == null) {
                     var46 = null;
                 } else {
                     var46 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var48: Int;
                 var48 = this.cy + 1;
+                var var71: LevelMap;
+                var var73: Int;
+                var var74: Int;
                 if (cx2 < 0 || cx2 >= var46.wid || var48 < 0 || var48 >= var46.hei || var46.collisions[cx2 + var48 * var46.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var9: LevelMap;
                     if (this._level == null) {
                         var9 = null;
                     } else {
                         var9 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var19 = true;
@@ -441,6 +428,7 @@ class Rat extends en.Mob {
         } else {
             var19 = false;
         }
+        var var99: Bool;
         if (var19 && super.get_pf() != null && super.get_pf().wid >= 6) {
             var oldSkill: OldSkill = super.getOldSkill("nibble");
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -451,8 +439,11 @@ class Rat extends en.Mob {
             var99 = false;
         }
         if (var99) {
+            var tooClose: Bool;
             if (this.aTarget != null) {
+                var aTarget2: Entity;
                 aTarget2 = this.aTarget;
+                var var108: Float;
                 var108 = aTarget2.cx + aTarget2.xr - (this.cx + this.xr);
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
@@ -462,8 +453,11 @@ class Rat extends en.Mob {
                 tooClose = false;
             }
             if (!this.move.hasTarget() || tooClose) {
+                var dirTo: Int;
                 if (this.aTarget != null && tooClose) {
+                    var aTarget3: Entity;
                     aTarget3 = this.aTarget;
+                    var var119: Int;
                     if (aTarget3 == null) {
                         var119 = this.dir;
                     } else {
@@ -473,6 +467,7 @@ class Rat extends en.Mob {
                 } else {
                     dirTo = -this.dir;
                 }
+                var var146: Float;
                 if (tooClose) {
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
@@ -482,16 +477,21 @@ class Rat extends en.Mob {
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
+                    var propsFar: Float;
                     propsFar = cast(this._infos.props.far, Float);
                     var146 = 3.0 + Math.random() * (propsFar - 3.0);
                 }
+                var pf: Platform;
                 pf = super.get_pf();
+                var cx3: Int;
                 cx3 = this.cx;
+                var var165: Int;
                 if (dirTo == -1) {
                     var165 = cx3 - pf.left;
                 } else {
                     var165 = pf.left + pf.wid - 1 - cx3;
                 }
+                var dist: Float;
                 dist = Math.min(var146, var165);
                 if (dirTo != this.dir) {
                     super.setDirDelayed(dirTo);
@@ -516,32 +516,32 @@ class Rat extends en.Mob {
     }
 
     public override function canHaveRepellingWith(e: Entity): Bool {
-        var var10: Float;
-        var var32: Float;
-        var var37: Float;
-        var var41: Float;
-        var pf: Platform;
-        var var49: Float;
-        var var17: Bool;
         if (this.cd.fastCheck.exists(1226833920)) {
             return false;
         }
+        var var10: Float;
         if (Std.is(e, en.mob.Rat) && this._team == e._team) {
             if (super.get_pf() == null) {
                 var10 = 0.0;
             } else {
+                var var32: Float;
                 var32 = this.cx + this.xr - super.get_pf().left;
                 var10 = (var32 < 0.0 ? -var32 : var32);
             }
         } else {
             return super.canHaveRepellingWith(e);
         }
+        var var17: Bool;
         if (!(1.0 >= var10)) {
+            var var37: Float;
             if (super.get_pf() == null) {
                 var37 = 0.0;
             } else {
+                var var41: Float;
                 var41 = this.cx + this.xr;
+                var pf: Platform;
                 pf = super.get_pf();
+                var var49: Float;
                 var49 = var41 - (pf.left + pf.wid - 1 + 1);
                 var37 = (var49 < 0.0 ? -var49 : var49);
             }
@@ -574,13 +574,13 @@ class Rat extends en.Mob {
     }
 
     public override function onLand(floors: Float): Void {
-        var var24: Float;
         super.onLand(floors);
         if (this.cd.fastCheck.exists(1226833920)) {
             this.applyJumpHit();
             var cd2: tool.Cooldown = this.cd;
             cd2._unsetK(1226833920);
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(65011712);
+            var var24: Float;
             if (get3 == null) {
                 var24 = 0.0;
             } else {
@@ -591,12 +591,11 @@ class Rat extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var8: LevelMap;
-        var cd2: tool.Cooldown;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(1226833920)) {
             var lastStablePt2: tool.CPoint = this.lastStablePt;
             var cx2: Int = this.cx;
+            var var8: LevelMap;
             if (this._level == null) {
                 var8 = null;
             } else {
@@ -607,6 +606,7 @@ class Rat extends en.Mob {
             lastStablePt2.cy = groundY;
             this._level.fx.tailLine(this, 16735022, 0.5, 2.0, null);
             if (super.isUnconscious() || super.moveBlocked()) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._unsetK(1226833920);
             }
@@ -624,56 +624,6 @@ class Rat extends en.Mob {
 
     public function applyJumpHit(): Void {
         var e: tool.Team.TeamIterator;
-        var var13: Float;
-        var relativeTo2: Entity;
-        var var78: Float;
-        var relativeTo3: Entity;
-        var var18: Bool;
-        var var109: Float;
-        var relativeTo4: Entity;
-        var relativeTo5: Entity;
-        var var23: Bool;
-        var var166: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
-        var var48: Bool;
-        var var228: Float;
-        var relativeTo8: Entity;
-        var var254: Float;
-        var relativeTo9: Entity;
-        var var279: Bool;
-        var var281: Float;
-        var relativeTo10: Entity;
-        var relativeTo11: Entity;
-        var var334: Bool;
-        var var336: Float;
-        var relativeTo12: Entity;
-        var relativeTo13: Entity;
-        var var12: Float;
-        var relativeTo14: Entity;
-        var var409: Float;
-        var relativeTo15: Entity;
-        var relativeTo16: Entity;
-        var var451: Float;
-        var var461: Float;
-        var var489: Float;
-        var relativeTo17: Entity;
-        var var519: Float;
-        var relativeTo18: Entity;
-        var var547: Bool;
-        var var550: Float;
-        var relativeTo19: Entity;
-        var relativeTo20: Entity;
-        var var605: Bool;
-        var var608: Float;
-        var relativeTo21: Entity;
-        var relativeTo22: Entity;
-        var var672: Bool;
-        var var693: Bool;
-        var var697: Int;
-        var a: tool.atk.AttackData;
-        var cd3: tool.Cooldown;
-        var cd4: tool.Cooldown;
         if (this._team == null) {
             e = null;
         } else {
@@ -682,21 +632,27 @@ class Rat extends en.Mob {
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
+            var var48: Bool;
             if (e1.life > 0 && !e1.destroyed) {
                 var jumpHit2: tool.Area = this.jumpHit;
                 if (e1.life > 0 && !e1.destroyed) {
                     if (e1.useRectHitbox) {
                         if (jumpHit2.isCircle) {
+                            var var13: Float;
                             if (jumpHit2.relativeTo == null) {
                                 var13 = jumpHit2.x;
                             } else {
+                                var relativeTo2: Entity;
                                 relativeTo2 = jumpHit2.relativeTo;
                                 var13 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + jumpHit2.x * jumpHit2.relativeTo.dir;
                             }
+                            var var18: Bool;
                             if (var13 >= (e1.cx + e1.xr) * 24.0 - e1.radius - jumpHit2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                var var78: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var78 = jumpHit2.x;
                                 } else {
+                                    var relativeTo3: Entity;
                                     relativeTo3 = jumpHit2.relativeTo;
                                     var78 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + jumpHit2.x * jumpHit2.relativeTo.dir;
                                 }
@@ -704,14 +660,18 @@ class Rat extends en.Mob {
                             } else {
                                 var18 = false;
                             }
+                            var var23: Bool;
                             if (var18) {
+                                var var109: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var109 = jumpHit2.y;
                                 } else {
                                     if (jumpHit2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo4: Entity;
                                         relativeTo4 = jumpHit2.relativeTo;
                                         var109 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - jumpHit2.relativeTo.hei * 0.5 + jumpHit2.y;
                                     } else {
+                                        var relativeTo5: Entity;
                                         relativeTo5 = jumpHit2.relativeTo;
                                         var109 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + jumpHit2.y;
                                     }
@@ -721,13 +681,16 @@ class Rat extends en.Mob {
                                 var23 = false;
                             }
                             if (var23) {
+                                var var166: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var166 = jumpHit2.y;
                                 } else {
                                     if (jumpHit2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo6: Entity;
                                         relativeTo6 = jumpHit2.relativeTo;
                                         var166 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - jumpHit2.relativeTo.hei * 0.5 + jumpHit2.y;
                                     } else {
+                                        var relativeTo7: Entity;
                                         relativeTo7 = jumpHit2.relativeTo;
                                         var166 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + jumpHit2.y;
                                     }
@@ -737,16 +700,21 @@ class Rat extends en.Mob {
                                 var48 = false;
                             }
                         } else {
+                            var var228: Float;
                             if (jumpHit2.relativeTo == null) {
                                 var228 = jumpHit2.x;
                             } else {
+                                var relativeTo8: Entity;
                                 relativeTo8 = jumpHit2.relativeTo;
                                 var228 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + jumpHit2.x * jumpHit2.relativeTo.dir;
                             }
+                            var var279: Bool;
                             if (var228 >= (e1.cx + e1.xr) * 24.0 - e1.radius - jumpHit2.widPx * 0.5) {
+                                var var254: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var254 = jumpHit2.x;
                                 } else {
+                                    var relativeTo9: Entity;
                                     relativeTo9 = jumpHit2.relativeTo;
                                     var254 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + jumpHit2.x * jumpHit2.relativeTo.dir;
                                 }
@@ -754,14 +722,18 @@ class Rat extends en.Mob {
                             } else {
                                 var279 = false;
                             }
+                            var var334: Bool;
                             if (var279) {
+                                var var281: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var281 = jumpHit2.y;
                                 } else {
                                     if (jumpHit2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo10: Entity;
                                         relativeTo10 = jumpHit2.relativeTo;
                                         var281 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - jumpHit2.relativeTo.hei * 0.5 + jumpHit2.y;
                                     } else {
+                                        var relativeTo11: Entity;
                                         relativeTo11 = jumpHit2.relativeTo;
                                         var281 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + jumpHit2.y;
                                     }
@@ -771,13 +743,16 @@ class Rat extends en.Mob {
                                 var334 = false;
                             }
                             if (var334) {
+                                var var336: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var336 = jumpHit2.y;
                                 } else {
                                     if (jumpHit2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo12: Entity;
                                         relativeTo12 = jumpHit2.relativeTo;
                                         var336 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - jumpHit2.relativeTo.hei * 0.5 + jumpHit2.y;
                                     } else {
+                                        var relativeTo13: Entity;
                                         relativeTo13 = jumpHit2.relativeTo;
                                         var336 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + jumpHit2.y;
                                     }
@@ -789,37 +764,49 @@ class Rat extends en.Mob {
                         }
                     } else {
                         if (jumpHit2.isCircle) {
+                            var var12: Float;
                             if (jumpHit2.relativeTo == null) {
                                 var12 = jumpHit2.x;
                             } else {
+                                var relativeTo14: Entity;
                                 relativeTo14 = jumpHit2.relativeTo;
                                 var12 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + jumpHit2.x * jumpHit2.relativeTo.dir;
                             }
+                            var var409: Float;
                             if (jumpHit2.relativeTo == null) {
                                 var409 = jumpHit2.y;
                             } else {
                                 if (jumpHit2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo15: Entity;
                                     relativeTo15 = jumpHit2.relativeTo;
                                     var409 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - jumpHit2.relativeTo.hei * 0.5 + jumpHit2.y;
                                 } else {
+                                    var relativeTo16: Entity;
                                     relativeTo16 = jumpHit2.relativeTo;
                                     var409 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + jumpHit2.y;
                                 }
                             }
+                            var var451: Float;
                             var451 = (e1.cx + e1.xr) * 24.0;
+                            var var461: Float;
                             var461 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
                             var48 = (var12 - var451) * (var12 - var451) + (var409 - var461) * (var409 - var461) <= (jumpHit2.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (jumpHit2.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
                         } else {
+                            var var489: Float;
                             if (jumpHit2.relativeTo == null) {
                                 var489 = jumpHit2.x;
                             } else {
+                                var relativeTo17: Entity;
                                 relativeTo17 = jumpHit2.relativeTo;
                                 var489 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + jumpHit2.x * jumpHit2.relativeTo.dir;
                             }
+                            var var547: Bool;
                             if ((e1.cx + e1.xr) * 24.0 >= var489 - jumpHit2.widPx * 0.5 - e1.radius * 0.75) {
+                                var var519: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var519 = jumpHit2.x;
                                 } else {
+                                    var relativeTo18: Entity;
                                     relativeTo18 = jumpHit2.relativeTo;
                                     var519 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + jumpHit2.x * jumpHit2.relativeTo.dir;
                                 }
@@ -827,14 +814,18 @@ class Rat extends en.Mob {
                             } else {
                                 var547 = false;
                             }
+                            var var605: Bool;
                             if (var547) {
+                                var var550: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var550 = jumpHit2.y;
                                 } else {
                                     if (jumpHit2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo19: Entity;
                                         relativeTo19 = jumpHit2.relativeTo;
                                         var550 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - jumpHit2.relativeTo.hei * 0.5 + jumpHit2.y;
                                     } else {
+                                        var relativeTo20: Entity;
                                         relativeTo20 = jumpHit2.relativeTo;
                                         var550 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + jumpHit2.y;
                                     }
@@ -844,13 +835,16 @@ class Rat extends en.Mob {
                                 var605 = false;
                             }
                             if (var605) {
+                                var var608: Float;
                                 if (jumpHit2.relativeTo == null) {
                                     var608 = jumpHit2.y;
                                 } else {
                                     if (jumpHit2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo21: Entity;
                                         relativeTo21 = jumpHit2.relativeTo;
                                         var608 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - jumpHit2.relativeTo.hei * 0.5 + jumpHit2.y;
                                     } else {
+                                        var relativeTo22: Entity;
                                         relativeTo22 = jumpHit2.relativeTo;
                                         var608 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + jumpHit2.y;
                                     }
@@ -867,10 +861,12 @@ class Rat extends en.Mob {
             } else {
                 var48 = false;
             }
+            var var693: Bool;
             if (var48) {
                 var cd2: tool.Cooldown = this.cd;
                 var var669: Int = 1728053248 | (e1.__uid & 2097151);
                 var cdBaseFps: Float = this.cd.baseFps;
+                var var672: Bool;
                 if (cd2.fastCheck.exists(var669)) {
                     var672 = true;
                 } else {
@@ -883,21 +879,25 @@ class Rat extends en.Mob {
             }
             if (var693 && !super.moveBlocked()) {
                 var dir2: Int = this.dir;
+                var var697: Int;
                 if (e1 == null) {
                     var697 = this.dir;
                 } else {
                     var697 = ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }
                 if (dir2 == var697) {
+                    var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("nibble").power, null, e1);
                     if (a.isSuccess()) {
                         if (Std.is(e1, en.Hero)) {
+                            var cd3: tool.Cooldown;
                             cd3 = this.cd;
                             cd3._unsetK(1226833920);
                         }
                         e1.bump(this.dir * 0.3, -0.04, null);
                     } else {
                         if (a.hitResult == HitResult.Block) {
+                            var cd4: tool.Cooldown;
                             cd4 = this.cd;
                             cd4._unsetK(1226833920);
                             super.get_mvWalk().cancelJump();

@@ -39,12 +39,12 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
     }
 
     public override function initGfx(): Void {
-        var var40: Null<Int>;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/collector.atlas"), "npcCollectorIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         this.spr.get_anim().registerStateAnim("npcCollectorIdle", 0, 0.2, null);
         super.createConfLight("Collector");
         var userStory: tool.StoryManager = this._level.game.user.story;
+        var var40: Null<Int>;
         if (userStory.counters.exists("kickedBackByBerserk")) {
             var40 = userStory.counters.get("kickedBackByBerserk");
         } else {
@@ -61,10 +61,6 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
     }
 
     public override function onGreet(h: en.Hero): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var20: Float;
         super.onGreet(h);
         super.lookAt(h);
         if (this.progress == 0) {
@@ -74,9 +70,13 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
             if (this.life > 0 && !this.destroyed) {
                 super.say(var27, null, null, null);
                 if (this.lastSay != null) {
+                    var cd2: tool.Cooldown;
                     cd2 = this.cd;
+                    var cd3: tool.Cooldown;
                     cd3 = this.cd;
+                    var get2: tool.Cooldown.CdInst;
                     get2 = this.cd.fastCheck.get(226492416);
+                    var var20: Float;
                     if (get2 == null) {
                         var20 = 0.0;
                     } else {
@@ -91,16 +91,16 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
     }
 
     public override function fixedUpdate(): Void {
-        var var10: User;
-        var cd2: tool.Cooldown;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(524288000) && !this._level.game.hasCinematic()) {
+            var var10: User;
             if (this._level == null) {
                 var10 = null;
             } else {
                 var10 = this._level.game.user;
             }
             if (var10.story.getNpcProgress(this.npcId) == 1) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._unsetK(524288000);
                 new LeaveCollector(this._level.game.hero, this);

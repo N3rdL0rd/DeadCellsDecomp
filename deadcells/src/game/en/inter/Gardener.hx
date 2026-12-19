@@ -12,24 +12,24 @@ class Gardener extends en.Interactive {
     public var isGone: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        var var9: User;
-        var var11: Null<Int>;
-        var var23: User;
-        var var28: Bool;
         this.hasBeenActivated = false;
         super(lvl, x, y);
+        var var9: User;
         if (this._level == null) {
             var9 = null;
         } else {
             var9 = this._level.game.user;
         }
         var story2: tool.StoryManager = var9.story;
+        var var11: Null<Int>;
         if (story2.counters.exists("greenhouseReached")) {
             var11 = story2.counters.get("greenhouseReached");
         } else {
             var11 = 0;
         }
+        var var28: Bool;
         if (var11 == 1) {
+            var var23: User;
             if (this._level == null) {
                 var23 = null;
             } else {
@@ -65,19 +65,19 @@ class Gardener extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var28: User;
-        var var16: Null<Int>;
         super.onActivate(by, lp);
         this.hasBeenActivated = true;
         HUD.ME.minimap.stopTracking(this);
         var itemMeta: tool.ItemMetaManager = pr.Game.ME.user.itemMeta;
         var hasBP: Bool = itemMeta.hasUnlockedItem("RoyalGardener") || itemMeta.hasRevealedItem("RoyalGardener");
+        var var28: User;
         if (this._level == null) {
             var28 = null;
         } else {
             var28 = this._level.game.user;
         }
         var story2: tool.StoryManager = var28.story;
+        var var16: Null<Int>;
         if (story2.counters.exists("greenhouseReached")) {
             var16 = story2.counters.get("greenhouseReached");
         } else {

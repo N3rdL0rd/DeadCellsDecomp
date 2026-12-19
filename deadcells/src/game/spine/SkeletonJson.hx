@@ -16,149 +16,15 @@ class SkeletonJson {
     }
 
     public function readAttachment(map: CrashlinkStructs.Rec14778, skin: spine.Skin, slotIndex: Int, name: String, skeletonData: spine.SkeletonData): spine.attachments.Attachment {
-        var path1: String;
-        var region: spine.attachments.RegionAttachment;
-        var color: String;
-        var regionColor: spine.support.graphics.Color;
-        var valueOf2: spine.support.graphics.Color;
-        var var30: Float;
-        var var31: Float;
-        var var34: Float;
-        var var35: Float;
-        var var36: Float;
-        var var37: Float;
-        var regionRegion: spine.support.graphics.TextureAtlas.AtlasRegion;
-        var var41: Float;
-        var regionScaleY: Float;
-        var regionRotation: Float;
-        var var218: Float;
-        var var221: Float;
-        var regionX: Float;
-        var regionY: Float;
-        var var222: Float;
-        var var50: Float;
-        var var223: Float;
-        var var52: Float;
-        var var224: Float;
-        var var54: Float;
-        var var225: Float;
-        var var56: Float;
-        var regionOffset: Array<Float>;
-        var box: spine.attachments.BoundingBoxAttachment;
-        var var279: Int;
-        var asFloatArray2: Array<Float>;
-        var var282: Int;
-        var length2: Int;
-        var var65: Array<Float>;
-        var var67: Array<Int>;
-        var var295: Int;
-        var length3: Int;
-        var var63: Int;
-        var var301: Int;
-        var var303: Int;
-        var boxColor: spine.support.graphics.Color;
-        var valueOf3: spine.support.graphics.Color;
-        var mesh: spine.attachments.MeshAttachment;
-        var meshColor: spine.support.graphics.Color;
-        var valueOf4: spine.support.graphics.Color;
-        var parent: String;
-        var uvs: Array<Float>;
-        var uvsLength: Int;
-        var asFloatArray3: Array<Float>;
-        var var363: Int;
-        var length4: Int;
-        var var68: Array<Float>;
-        var var379: Array<Int>;
-        var var380: Int;
-        var length5: Int;
-        var var382: Int;
-        var var387: Int;
-        var var391: Int;
-        var meshRegionUVs: Array<Float>;
-        var var435: Int;
-        var var440: Array<Float>;
-        var var443: Int;
-        var meshUvs: Array<Float>;
-        var var452: Int;
-        var length6: Int;
-        var var469: Float;
-        var var480: Int;
-        var length7: Int;
-        var var497: Float;
-        var meshColor2: spine.support.graphics.Color;
-        var valueOf5: spine.support.graphics.Color;
-        var uvsLength2: Int;
-        var asFloatArray4: Array<Float>;
-        var var549: Int;
-        var length8: Int;
-        var var560: Array<Float>;
-        var var566: Array<Int>;
-        var var567: Int;
-        var length9: Int;
-        var var569: Int;
-        var var574: Int;
-        var var578: Int;
-        var var615: Float;
-        var meshRegionUVs2: Array<Float>;
-        var length10: Float;
-        var var633: Int;
-        var var638: Array<Float>;
-        var var641: Int;
-        var meshUvs2: Array<Float>;
-        var var652: Int;
-        var length11: Int;
-        var var683: Int;
-        var length12: Int;
-        var path: spine.attachments.PathAttachment;
-        var vertexCount: Int;
-        var var733: Int;
-        var asFloatArray5: Array<Float>;
-        var var738: Int;
-        var length13: Int;
-        var var749: Array<Float>;
-        var var755: Array<Int>;
-        var var756: Int;
-        var length14: Int;
-        var var758: Int;
-        var var763: Int;
-        var var766: Int;
-        var var796: Int;
-        var var801: Array<Float>;
-        var var803: Int;
-        var lengths: Array<Float>;
-        var i: Int;
-        var curves: CrashlinkStructs.Rec14778;
-        var var810: Int;
-        var pathColor: spine.support.graphics.Color;
-        var valueOf6: spine.support.graphics.Color;
-        var point: spine.attachments.PointAttachment;
-        var pointColor: spine.support.graphics.Color;
-        var valueOf7: spine.support.graphics.Color;
-        var clip: spine.attachments.ClippingAttachment;
-        var end: String;
-        var slot: spine.SlotData;
-        var var850: Int;
-        var asFloatArray6: Array<Float>;
-        var var857: Int;
-        var length15: Int;
-        var scale2: Float;
-        var var871: Array<Float>;
-        var var877: Array<Int>;
-        var var878: Int;
-        var length16: Int;
-        var var880: Int;
-        var var882: Float;
-        var var886: Int;
-        var var890: Int;
-        var scale3: Float;
-        var scale4: Float;
-        var clipColor: spine.support.graphics.Color;
-        var valueOf8: spine.support.graphics.Color;
         var scale: Float = this.scale;
         name = map.getString("name", name);
+        var region: spine.attachments.RegionAttachment;
         var type: String = map.getString("type", "region");
         var _continueAfterSwitch0: Bool = false;
         if (true) {
+            var mesh: spine.attachments.MeshAttachment;
+            var path: spine.attachments.PathAttachment;
+            var point: spine.attachments.PointAttachment;
             var _switchCond0: Int = switch (type) {
                 case "boundingbox": 1;
                 case "clipping": 6;
@@ -169,6 +35,15 @@ class SkeletonJson {
                 case "region": 0;
                 default: 0;
             }
+            var path1: String;
+            var color: String;
+            var var30: Float;
+            var var31: Float;
+            var var34: Float;
+            var var35: Float;
+            var var36: Float;
+            var var37: Float;
+            var var41: Float;
             if (_switchCond0 == 0) {
                 path1 = map.getString("path", name);
                 region = this.attachmentLoader.newRegionAttachment(skin, name, path1);
@@ -185,7 +60,9 @@ class SkeletonJson {
                 region.height = map.getFloat("height") * scale;
                 color = map.getString("color", null);
                 if (color != null) {
+                    var regionColor: spine.support.graphics.Color;
                     regionColor = region.color;
+                    var valueOf2: spine.support.graphics.Color;
                     valueOf2 = spine.support.graphics.Color.valueOf(color);
                     regionColor.r = valueOf2.r;
                     regionColor.g = valueOf2.g;
@@ -199,6 +76,7 @@ class SkeletonJson {
                 var36 = -var34;
                 var37 = -var35;
                 if (Std.is(region.region, spine.support.graphics.TextureAtlas.AtlasRegion)) {
+                    var regionRegion: spine.support.graphics.TextureAtlas.AtlasRegion;
                     regionRegion = (cast region.region : spine.support.graphics.TextureAtlas.AtlasRegion);
                     if (regionRegion.rotate) {
                         var36 += regionRegion.offsetX / regionRegion.originalWidth * var30;
@@ -213,24 +91,39 @@ class SkeletonJson {
                     }
                 }
                 var41 = region.scaleX;
+                var regionScaleY: Float;
                 regionScaleY = region.scaleY;
                 var36 *= var41;
                 var37 *= regionScaleY;
                 var34 *= var41;
                 var35 *= regionScaleY;
+                var regionRotation: Float;
                 regionRotation = region.rotation;
+                var var218: Float;
                 var218 = Math.cos(spine.support.math.MathUtils.degRad * regionRotation);
+                var var221: Float;
                 var221 = Math.sin(spine.support.math.MathUtils.degRad * regionRotation);
+                var regionX: Float;
                 regionX = region.x;
+                var regionY: Float;
                 regionY = region.y;
+                var var222: Float;
                 var222 = var36 * var218 + regionX;
+                var var50: Float;
                 var50 = var36 * var221;
+                var var223: Float;
                 var223 = var37 * var218 + regionY;
+                var var52: Float;
                 var52 = var37 * var221;
+                var var224: Float;
                 var224 = var34 * var218 + regionX;
+                var var54: Float;
                 var54 = var34 * var221;
+                var var225: Float;
                 var225 = var35 * var218 + regionY;
+                var var56: Float;
                 var56 = var35 * var221;
+                var regionOffset: Array<Float>;
                 regionOffset = region.offset;
                 regionOffset[0] = var222 - var52;
                 regionOffset[1] = var223 + var50;
@@ -242,18 +135,24 @@ class SkeletonJson {
                 regionOffset[7] = var223 + var54;
                 return region;
             }
+            var vertexCount: Int;
             if (_switchCond0 == 1) {
+                var box: spine.attachments.BoundingBoxAttachment;
                 box = this.attachmentLoader.newBoundingBoxAttachment(skin, name);
                 if (box == null) {
                     return null;
                 }
+                var var279: Int;
                 var279 = map.getInt("vertexCount") << 1;
                 box.worldVerticesLength = var279;
+                var asFloatArray2: Array<Float>;
                 asFloatArray2 = map.require("vertices").asFloatArray();
                 if (var279 == asFloatArray2.length) {
                     var30 = this.scale;
                     if (var30 != 1.0) {
+                        var var282: Int;
                         var282 = 0;
+                        var length2: Int;
                         length2 = asFloatArray2.length;
                         while (var282 < length2) {
                             var30 = asFloatArray2[var282];
@@ -264,16 +163,23 @@ class SkeletonJson {
                     }
                     box.vertices = asFloatArray2;
                 } else {
+                    var var65: Array<Float>;
                     var65 = ([] : Array<Float>);
+                    var var67: Array<Int>;
                     var67 = ([] : Array<Int>);
+                    var var295: Int;
                     var295 = 0;
+                    var length3: Int;
                     length3 = asFloatArray2.length;
                     while (var295 < length3) {
+                        var var63: Int;
                         var63 = var295;
                         var295++;
                         var30 = asFloatArray2[var63];
+                        var var301: Int;
                         var301 = Std.int(var30);
                         var67.push(var301);
+                        var var303: Int;
                         var303 = var295 + var301 * 4;
                         while (var295 < var303) {
                             var31 = asFloatArray2[var295];
@@ -294,7 +200,9 @@ class SkeletonJson {
                 }
                 color = map.getString("color", null);
                 if (color != null) {
+                    var boxColor: spine.support.graphics.Color;
                     boxColor = box.color;
+                    var valueOf3: spine.support.graphics.Color;
                     valueOf3 = spine.support.graphics.Color.valueOf(color);
                     boxColor.r = valueOf3.r;
                     boxColor.g = valueOf3.g;
@@ -303,6 +211,8 @@ class SkeletonJson {
                 }
                 return box;
             }
+            var parent: String;
+            var uvs: Array<Float>;
             if (_switchCond0 == 2) {
                 path1 = map.getString("path", name);
                 mesh = this.attachmentLoader.newMeshAttachment(skin, name, path1);
@@ -312,7 +222,9 @@ class SkeletonJson {
                 mesh.path = path1;
                 color = map.getString("color", null);
                 if (color != null) {
+                    var meshColor: spine.support.graphics.Color;
                     meshColor = mesh.color;
+                    var valueOf4: spine.support.graphics.Color;
                     valueOf4 = spine.support.graphics.Color.valueOf(color);
                     meshColor.r = valueOf4.r;
                     meshColor.g = valueOf4.g;
@@ -328,14 +240,18 @@ class SkeletonJson {
                     return mesh;
                 }
                 uvs = map.require("uvs").asFloatArray();
+                var uvsLength: Int;
                 uvsLength = uvs.length;
                 mesh.worldVerticesLength = uvsLength;
+                var asFloatArray3: Array<Float>;
                 asFloatArray3 = map.require("vertices").asFloatArray();
                 if (uvsLength == asFloatArray3.length) {
                     var34 = this.scale;
                     var35 = 1.0;
                     if (var34 != 1.0) {
+                        var var363: Int;
                         var363 = 0;
+                        var length4: Int;
                         length4 = asFloatArray3.length;
                         while (var363 < length4) {
                             var34 = asFloatArray3[var363];
@@ -346,16 +262,23 @@ class SkeletonJson {
                     }
                     mesh.vertices = asFloatArray3;
                 } else {
+                    var var68: Array<Float>;
                     var68 = ([] : Array<Float>);
+                    var var379: Array<Int>;
                     var379 = ([] : Array<Int>);
+                    var var380: Int;
                     var380 = 0;
+                    var length5: Int;
                     length5 = asFloatArray3.length;
                     while (var380 < length5) {
+                        var var382: Int;
                         var382 = var380;
                         var380++;
                         var34 = asFloatArray3[var382];
+                        var var387: Int;
                         var387 = Std.int(var34);
                         var379.push(var387);
+                        var var391: Int;
                         var391 = var380 + var387 * 4;
                         while (var380 < var391) {
                             var35 = asFloatArray3[var380];
@@ -387,12 +310,16 @@ class SkeletonJson {
                     var36 = mesh.region.u2 - var34;
                     var37 = mesh.region.v2 - var35;
                 }
+                var meshRegionUVs: Array<Float>;
                 meshRegionUVs = mesh.regionUVs;
                 if (mesh.uvs == null || mesh.uvs.length != meshRegionUVs.length) {
                     var41 = meshRegionUVs.length;
+                    var var435: Int;
                     var435 = Std.int(var41);
+                    var var440: Array<Float>;
                     var440 = ([] : Array<Float>);
                     if (var41 > 0.0) {
+                        var var443: Int;
                         var443 = var440.length;
                         if (var435 < var443) {
                             (cast var440.splice(var435, var435 - var443) : Array<Float>);
@@ -407,22 +334,29 @@ class SkeletonJson {
                     }
                     mesh.uvs = var440;
                 }
+                var meshUvs: Array<Float>;
                 meshUvs = mesh.uvs;
                 if (Std.is(mesh.region, spine.support.graphics.TextureAtlas.AtlasRegion) && (cast mesh.region : spine.support.graphics.TextureAtlas.AtlasRegion).rotate) {
+                    var var452: Int;
                     var452 = 0;
+                    var length6: Int;
                     length6 = meshUvs.length;
                     while (var452 < length6) {
                         meshUvs[var452] = var34 + meshRegionUVs[var452 + 1] * var36;
+                        var var469: Float;
                         var469 = meshRegionUVs[var452];
                         var41 = var35 + var37 - var469 * var37;
                         meshUvs[var452 + 1] = var35 + var37 - var469 * var37;
                         var452 += 2;
                     }
                 } else {
+                    var var480: Int;
                     var480 = 0;
+                    var length7: Int;
                     length7 = meshUvs.length;
                     while (var480 < length7) {
                         meshUvs[var480] = var34 + meshRegionUVs[var480] * var36;
+                        var var497: Float;
                         var497 = meshRegionUVs[var480 + 1];
                         var41 = var35 + var497 * var37;
                         meshUvs[var480 + 1] = var35 + var497 * var37;
@@ -446,7 +380,9 @@ class SkeletonJson {
                 mesh.path = path1;
                 color = map.getString("color", null);
                 if (color != null) {
+                    var meshColor2: spine.support.graphics.Color;
                     meshColor2 = mesh.color;
+                    var valueOf5: spine.support.graphics.Color;
                     valueOf5 = spine.support.graphics.Color.valueOf(color);
                     meshColor2.r = valueOf5.r;
                     meshColor2.g = valueOf5.g;
@@ -462,14 +398,18 @@ class SkeletonJson {
                     return mesh;
                 }
                 uvs = map.require("uvs").asFloatArray();
+                var uvsLength2: Int;
                 uvsLength2 = uvs.length;
                 mesh.worldVerticesLength = uvsLength2;
+                var asFloatArray4: Array<Float>;
                 asFloatArray4 = map.require("vertices").asFloatArray();
                 if (uvsLength2 == asFloatArray4.length) {
                     var36 = this.scale;
                     var37 = 1.0;
                     if (var36 != 1.0) {
+                        var var549: Int;
                         var549 = 0;
+                        var length8: Int;
                         length8 = asFloatArray4.length;
                         while (var549 < length8) {
                             var36 = asFloatArray4[var549];
@@ -480,16 +420,23 @@ class SkeletonJson {
                     }
                     mesh.vertices = asFloatArray4;
                 } else {
+                    var var560: Array<Float>;
                     var560 = ([] : Array<Float>);
+                    var var566: Array<Int>;
                     var566 = ([] : Array<Int>);
+                    var var567: Int;
                     var567 = 0;
+                    var length9: Int;
                     length9 = asFloatArray4.length;
                     while (var567 < length9) {
+                        var var569: Int;
                         var569 = var567;
                         var567++;
                         var36 = asFloatArray4[var569];
+                        var var574: Int;
                         var574 = Std.int(var36);
                         var566.push(var574);
+                        var var578: Int;
                         var578 = var567 + var574 * 4;
                         while (var567 < var578) {
                             var37 = asFloatArray4[var567];
@@ -510,6 +457,7 @@ class SkeletonJson {
                 }
                 mesh.triangles = map.require("triangles").asShortArray();
                 mesh.regionUVs = uvs;
+                var var615: Float;
                 if (mesh.region == null) {
                     var37 = 0.0;
                     var36 = 0.0;
@@ -521,12 +469,17 @@ class SkeletonJson {
                     var41 = mesh.region.u2 - var36;
                     var615 = mesh.region.v2 - var37;
                 }
+                var meshRegionUVs2: Array<Float>;
                 meshRegionUVs2 = mesh.regionUVs;
                 if (mesh.uvs == null || mesh.uvs.length != meshRegionUVs2.length) {
+                    var length10: Float;
                     length10 = meshRegionUVs2.length;
+                    var var633: Int;
                     var633 = Std.int(length10);
+                    var var638: Array<Float>;
                     var638 = ([] : Array<Float>);
                     if (length10 > 0.0) {
+                        var var641: Int;
                         var641 = var638.length;
                         if (var633 < var641) {
                             (cast var638.splice(var633, var633 - var641) : Array<Float>);
@@ -541,9 +494,12 @@ class SkeletonJson {
                     }
                     mesh.uvs = var638;
                 }
+                var meshUvs2: Array<Float>;
                 meshUvs2 = mesh.uvs;
                 if (Std.is(mesh.region, spine.support.graphics.TextureAtlas.AtlasRegion) && (cast mesh.region : spine.support.graphics.TextureAtlas.AtlasRegion).rotate) {
+                    var var652: Int;
                     var652 = 0;
+                    var length11: Int;
                     length11 = meshUvs2.length;
                     while (var652 < length11) {
                         meshUvs2[var652] = var36 + meshRegionUVs2[var652 + 1] * var41;
@@ -551,7 +507,9 @@ class SkeletonJson {
                         var652 += 2;
                     }
                 } else {
+                    var var683: Int;
                     var683 = 0;
+                    var length12: Int;
                     length12 = meshUvs2.length;
                     while (var683 < length12) {
                         meshUvs2[var683] = var36 + meshRegionUVs2[var683] * var41;
@@ -575,13 +533,17 @@ class SkeletonJson {
                 path.closed = map.getBoolean("closed", false);
                 path.constantSpeed = map.getBoolean("constantSpeed", true);
                 vertexCount = map.getInt("vertexCount");
+                var var733: Int;
                 var733 = vertexCount << 1;
                 path.worldVerticesLength = vertexCount << 1;
+                var asFloatArray5: Array<Float>;
                 asFloatArray5 = map.require("vertices").asFloatArray();
                 if (var733 == asFloatArray5.length) {
                     var36 = this.scale;
                     if (var36 != 1.0) {
+                        var var738: Int;
                         var738 = 0;
+                        var length13: Int;
                         length13 = asFloatArray5.length;
                         while (var738 < length13) {
                             var36 = asFloatArray5[var738];
@@ -592,16 +554,23 @@ class SkeletonJson {
                     }
                     path.vertices = asFloatArray5;
                 } else {
+                    var var749: Array<Float>;
                     var749 = ([] : Array<Float>);
+                    var var755: Array<Int>;
                     var755 = ([] : Array<Int>);
+                    var var756: Int;
                     var756 = 0;
+                    var length14: Int;
                     length14 = asFloatArray5.length;
                     while (var756 < length14) {
+                        var var758: Int;
                         var758 = var756;
                         var756++;
                         var36 = asFloatArray5[var758];
+                        var var763: Int;
                         var763 = Std.int(var36);
                         var755.push(var763);
+                        var var766: Int;
                         var766 = var756 + var763 * 4;
                         while (var756 < var766) {
                             var37 = asFloatArray5[var756];
@@ -621,9 +590,12 @@ class SkeletonJson {
                     path.vertices = var749;
                 }
                 var36 = vertexCount / 3.0;
+                var var796: Int;
                 var796 = Std.int(var36);
+                var var801: Array<Float>;
                 var801 = ([] : Array<Float>);
                 if (var36 > 0.0) {
+                    var var803: Int;
                     var803 = var801.length;
                     if (var796 < var803) {
                         (cast var801.splice(var796, var796 - var803) : Array<Float>);
@@ -636,10 +608,14 @@ class SkeletonJson {
                         }
                     }
                 }
+                var lengths: Array<Float>;
                 lengths = var801;
+                var i: Int;
                 i = 0;
+                var curves: CrashlinkStructs.Rec14778;
                 curves = map.require("lengths").get_child();
                 while (curves != null) {
+                    var var810: Int;
                     var810 = i;
                     i++;
                     var37 = curves.asFloat();
@@ -650,7 +626,9 @@ class SkeletonJson {
                 path.lengths = lengths;
                 color = map.getString("color", null);
                 if (color != null) {
+                    var pathColor: spine.support.graphics.Color;
                     pathColor = path.color;
+                    var valueOf6: spine.support.graphics.Color;
                     valueOf6 = spine.support.graphics.Color.valueOf(color);
                     pathColor.r = valueOf6.r;
                     pathColor.g = valueOf6.g;
@@ -659,6 +637,10 @@ class SkeletonJson {
                 }
                 return path;
             }
+            var clip: spine.attachments.ClippingAttachment;
+            var end: String;
+            var var850: Int;
+            var asFloatArray6: Array<Float>;
             switch (_switchCond0) {
                 case 5:
                     point = this.attachmentLoader.newPointAttachment(skin, name);
@@ -670,7 +652,9 @@ class SkeletonJson {
                     point.rotation = map.getFloat("rotation", cast 0);
                     color = map.getString("color", null);
                     if (color != null) {
+                        var pointColor: spine.support.graphics.Color;
                         pointColor = point.color;
+                        var valueOf7: spine.support.graphics.Color;
                         valueOf7 = spine.support.graphics.Color.valueOf(color);
                         pointColor.r = valueOf7.r;
                         pointColor.g = valueOf7.g;
@@ -685,6 +669,7 @@ class SkeletonJson {
                     }
                     end = map.getString("end", null);
                     if (end != null) {
+                        var slot: spine.SlotData;
                         slot = skeletonData.findSlot(end);
                         if (slot == null) {
                             throw new spine.support.utils.SerializationException("Clipping end slot not found: " + end, null);
@@ -696,9 +681,12 @@ class SkeletonJson {
                     asFloatArray6 = map.require("vertices").asFloatArray();
                     if (var850 == asFloatArray6.length) {
                         if (this.scale != 1.0) {
+                            var var857: Int;
                             var857 = 0;
+                            var length15: Int;
                             length15 = asFloatArray6.length;
                             while (var857 < length15) {
+                                var scale2: Float;
                                 scale2 = this.scale;
                                 asFloatArray6[var857] = asFloatArray6[var857] * this.scale;
                                 var857++;
@@ -706,21 +694,31 @@ class SkeletonJson {
                         }
                         clip.vertices = asFloatArray6;
                     } else {
+                        var var871: Array<Float>;
                         var871 = ([] : Array<Float>);
+                        var var877: Array<Int>;
                         var877 = ([] : Array<Int>);
+                        var var878: Int;
                         var878 = 0;
+                        var length16: Int;
                         length16 = asFloatArray6.length;
                         while (var878 < length16) {
+                            var var880: Int;
                             var880 = var878;
                             var878++;
+                            var var882: Float;
                             var882 = asFloatArray6[var880];
+                            var var886: Int;
                             var886 = Std.int(var882);
                             var877.push(var886);
+                            var var890: Int;
                             var890 = var878 + var886 * 4;
                             while (var878 < var890) {
                                 var877.push(Std.int(asFloatArray6[var878]));
+                                var scale3: Float;
                                 scale3 = this.scale;
                                 var871.push(asFloatArray6[var878 + 1] * this.scale);
+                                var scale4: Float;
                                 scale4 = this.scale;
                                 var871.push(asFloatArray6[var878 + 2] * this.scale);
                                 var871.push(asFloatArray6[var878 + 3]);
@@ -732,7 +730,9 @@ class SkeletonJson {
                     }
                     color = map.getString("color", null);
                     if (color != null) {
+                        var clipColor: spine.support.graphics.Color;
                         clipColor = clip.color;
+                        var valueOf8: spine.support.graphics.Color;
                         valueOf8 = spine.support.graphics.Color.valueOf(color);
                         clipColor.r = valueOf8.r;
                         clipColor.g = valueOf8.g;

@@ -82,39 +82,15 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
     }
 
     public override function initGfx(): Void {
-        var dirX: Int;
-        var dirY: Int;
-        var var120: Int;
-        var var124: Int;
-        var assetsGameElements: SpriteLib;
-        var var40: ((Int) -> Int);
-        var groups2: haxe.ds.StringMap<LibGroup>;
-        var get3: LibGroup;
-        var frames2: Array<Dynamic>;
-        var var33: Int;
-        var var41: Null<Int>;
-        var e: HSprite;
-        var ePivot: SpritePivot;
-        var var161: Int;
-        var tile: h2d.Tile;
-        var width2: Int;
-        var var175: Float;
-        var var178: Int;
-        var tile2: h2d.Tile;
-        var width3: Int;
-        var var191: Float;
-        var loop2: AnimManager;
-        var var219: Float;
-        var var222: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-        var glow: GlowKey;
         super.initGfx();
+        var dirX: Int;
         if (this.rot != 1 && this.rot != 3) {
             dirX = 0;
         } else {
             var var73: Float = (this.cx - super.getEndX() / 24.0) * -1.0;
             dirX = (var73 > 0.0 ? 1 : (var73 < 0.0 ? -1 : 0));
         }
+        var dirY: Int;
         if (this.rot != 0 && this.rot != 2) {
             dirY = 0;
         } else {
@@ -127,11 +103,13 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         var var104: Float = super.getEndY() / 24.0;
         var chainDistance: Float = Math.sqrt((var95 - var102) * (var95 - var102) + (var100 - var104) * (var100 - var104));
         var var113: Float = chainDistance / (Assets.gameElements.getTile("chainBank", 0, (null : libs.heaps.slib.TileFlipMode)).width / 24.0);
+        var var120: Int;
         if (var113 > 0.0) {
             var var117: Int = Std.int(var113 + 0.5);
             var120 = (var117 < var113 ? var117 + 1 : var117);
         } else {
             if (var113 < 0.0) {
+                var var124: Int;
                 var124 = Std.int(var113 - 0.5);
                 var120 = (var124 < var113 ? var124 + 1 : var124);
             } else {
@@ -145,24 +123,33 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         this.chains = var24;
         var chainsLength: Int = this.chains.length;
         for (i in 0...chainsLength) {
+            var assetsGameElements: SpriteLib;
             assetsGameElements = Assets.gameElements;
             if (0 < 0 || !assetsGameElements.groups.exists("chainBank") || (assetsGameElements.groups.get("chainBank") : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + "chainBank";
             }
+            var var40: ((Int) -> Int);
             var40 = (null == null ? Std.random : null);
+            var groups2: haxe.ds.StringMap<LibGroup>;
             groups2 = assetsGameElements.groups;
+            var get3: LibGroup;
             get3 = assetsGameElements.groups.get("chainBank");
+            var frames2: Array<Dynamic>;
             frames2 = get3.frames;
+            var var33: Int;
             var33 = get3.frames.length;
             var33 = var40(get3.frames.length);
+            var var41: Null<Int>;
             var41 = var33;
             if (var41 == null) {
                 var41 = 0;
             }
+            var e: HSprite;
             e = new HSprite(assetsGameElements, "chainBank", var41, null);
             if (null != null) {
                 null.addChild(e);
             }
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = 0.0;
             ePivot.centerFactorY = 0.0;
@@ -171,33 +158,46 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             if (null != null) {
                 e.smooth = null;
             }
+            var var161: Int;
             var161 = this.cx + (this.rot != 0 && this.rot != 2 ? 0 : 1);
+            var tile: h2d.Tile;
             tile = Assets.gameElements.getTile("chainBank", 0, (null : libs.heaps.slib.TileFlipMode));
+            var width2: Int;
             width2 = tile.width;
+            var var175: Float;
             var175 = var161 * 24 + tile.width * i * dirX;
+            var var178: Int;
             var178 = this.cy * 24;
+            var tile2: h2d.Tile;
             tile2 = Assets.gameElements.getTile("chainBank", 0, (null : libs.heaps.slib.TileFlipMode));
+            var width3: Int;
             width3 = tile2.width;
+            var var191: Float;
             var191 = var178 + tile2.width * i * dirY;
             e.posChanged = true;
             e.x = var175;
             e.posChanged = true;
             e.y = var191;
             e.alpha = this.baseAlpha;
+            var loop2: AnimManager;
             loop2 = e.get_anim().play("chainBank", null, null).loop(null);
             if (!loop2.destroyed && loop2.stack.length > 0) {
                 loop2.stack[loop2.stack.length - 1].speed = 0.25;
             }
             e.posChanged = true;
+            var var219: Float;
             if (this.rot != 0 && this.rot != 2) {
                 var219 = 0.0;
             } else {
                 var219 = Math.PI / 2.0;
             }
             e.rotation = var219;
+            var var222: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
             var222 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
             var222[0] = cast { inner: 6619114 };
+            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
             colorsData = cast hl.types.ArrayObj.alloc(var222);
+            var glow: GlowKey;
             glow = new GlowKey(colorsData);
             (cast e.addShader(glow) : GlowKey);
             this._level.scroller.addChildAt(e, Const.DP_FOREGROUND_BG);
@@ -209,22 +209,11 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
     }
 
     public override function fixedUpdate(): Void {
-        var var16: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-        var previousGlowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; };
-        var previousGlowDataInner: Int;
-        var var79: Float;
-        var var87: Float;
-        var var92: Float;
-        var var100: Float;
-        var var103: Float;
-        var var109: Float;
-        var var112: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-        var var129: Int;
-        var var132: Float;
         super.fixedUpdate();
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
         if (this.cd.fastCheck.exists(983564288)) {
             if (!this.cd._hasSetF(985661440, 0.03 * this.cd.baseFps, false)) {
+                var var16: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
                 var16 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
                 var16[0] = cast { inner: this.previewBaseColor };
                 colorsData = cast hl.types.ArrayObj.alloc(var16);
@@ -238,16 +227,27 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         }
         if (this.retractable && this.alive) {
             for (glow in this.glowShaders) {
+                var previousGlowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; };
                 previousGlowData = glow.getGlowData(0);
+                var previousGlowDataInner: Int;
                 previousGlowDataInner = previousGlowData.inner;
+                var var79: Float;
                 var79 = previousGlowDataInner >>> 16;
+                var var87: Float;
                 var87 = var79 + ((16004662 >>> 16) - var79) * 0.05;
+                var var92: Float;
                 var92 = previousGlowDataInner >>> 8 & 255;
+                var var100: Float;
                 var100 = var92 + ((16004662 >>> 8 & 255) - var92) * 0.05;
+                var var103: Float;
                 var103 = previousGlowDataInner & 255;
+                var var109: Float;
                 var109 = var103 + ((16004662 & 255) - var103) * 0.05;
+                var var112: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
                 var112 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
+                var var129: Int;
                 var129 = Std.int((var87 > 0.0 ? var87 + 0.5 : (var87 < 0.0 ? var87 - 0.5 : 0.0))) << 16 | Std.int((var100 > 0.0 ? var100 + 0.5 : (var100 < 0.0 ? var100 - 0.5 : 0.0))) << 8;
+                var var132: Float;
                 var132 = (var109 > 0.0 ? var109 + 0.5 : (var109 < 0.0 ? var109 - 0.5 : 0.0));
                 var112[0] = cast { inner: var129 | Std.int(var132) };
                 colorsData = cast hl.types.ArrayObj.alloc(var112);
@@ -260,26 +260,26 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
     }
 
     public override function updateLightning(): Void {
-        var var79: Int;
-        var var83: Int;
-        var var25: LevelMap;
         if (this.cd.fastCheck.exists(721420288) && !this.cd._hasSetF(954204160, 0.03 * this.cd.baseFps, false) && this.canBeActive()) {
             var fx2: Fx = this._level.fx;
             var var60: Float = this.cx + this.xr;
             var var72: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var endX: Float = super.getEndX();
             var endY: Float = super.getEndY();
+            var var79: Int;
             if (this.cd.fastCheck.exists(952107008)) {
                 var79 = 16776960;
             } else {
                 var79 = this.lightningMainColor;
             }
+            var var83: Int;
             if (this.cd.fastCheck.exists(952107008)) {
                 var83 = 16721408;
             } else {
                 var83 = this.lightningSecColor;
             }
             fx2.lightningWall(var60 * 24.0, var72, endX, endY, 0.0, 0.0, var79, var83, true, true);
+            var var25: LevelMap;
             if (this._level == null) {
                 var25 = null;
             } else {
@@ -305,11 +305,6 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
-        var cd5: tool.Cooldown;
-        var var154: Float;
-        var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
         super.onCooldownEnd(k, subIndex);
         if (k == "startCyclePreview") {
             this.cd._setS(983564288, this.previewTime, false);
@@ -336,9 +331,13 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         if (k == "changeChainFrame") {
             for (c in this.chains) {
                 c.get_anim().setFrame(Std.random(5));
+                var cd5: tool.Cooldown;
                 cd5 = this.cd;
+                var var154: Float;
                 var154 = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
+                var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
                 fastCheck2 = cd5.fastCheck;
+                var get5: tool.Cooldown.CdInst;
                 get5 = cd5.fastCheck.get(979369984);
                 if (get5 != null && var154 < get5.frames && false) {
                     continue;
@@ -353,6 +352,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
                     if (get5 != null) {
                         get5.frames = var154;
                     } else {
+                        var cdInst4: tool.Cooldown.CdInst;
                         cdInst4 = new tool.Cooldown.CdInst(979369984, var154);
                         cd5.fastCheck.set(979369984, cdInst4);
                         cd5.cdList.push(cdInst4);
@@ -373,11 +373,11 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
     }
 
     public override function setLenght(): Void {
-        var var5: LevelMap;
         this.len = 0;
         var x: Int = this.cx;
         var y: Int = this.cy;
         while (true) {
+            var var5: LevelMap;
             if (this._level == null) {
                 var5 = null;
             } else {

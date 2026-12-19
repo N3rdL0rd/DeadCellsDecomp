@@ -196,11 +196,9 @@ class RotateTimeline extends spine.Animation.CurveTimeline {
     }
 
     public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
-        var r: Float;
-        var var43: Int;
-        var var90: Int;
         var bone: spine.Bone = skeleton.bones[this.boneIndex];
         var frames: Array<Float> = this.frames;
+        var r: Float;
         if (time < frames[0]) {
             var _continueAfterSwitch0: Bool = false;
             while (true) {
@@ -210,6 +208,7 @@ class RotateTimeline extends spine.Animation.CurveTimeline {
                 }
                 if (pose == 1) {
                     r = bone.data.rotation - bone.rotation;
+                    var var43: Int;
                     var43 = (16384 - Std.int(16384.499999999996 - r / 360.0)) * 360;
                     r -= var43;
                     bone.rotation += r * alpha;
@@ -223,6 +222,7 @@ class RotateTimeline extends spine.Animation.CurveTimeline {
                 bone.rotation = bone.data.rotation + frames[frames.length + -1] * alpha;
             } else {
                 r = bone.data.rotation + frames[frames.length + -1] - bone.rotation;
+                var var90: Int;
                 var90 = (16384 - Std.int(16384.499999999996 - r / 360.0)) * 360;
                 r -= var90;
                 bone.rotation += r * alpha;
@@ -281,10 +281,6 @@ class TranslateTimeline extends spine.Animation.CurveTimeline {
     }
 
     public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
-        var boneX: Float;
-        var var39: Float;
-        var boneY: Float;
-        var var46: Float;
         var bone: spine.Bone = skeleton.bones[this.boneIndex];
         var frames: Array<Float> = this.frames;
         if (time < frames[0]) {
@@ -296,10 +292,14 @@ class TranslateTimeline extends spine.Animation.CurveTimeline {
                     return;
                 }
                 if (pose == 1) {
+                    var boneX: Float;
                     boneX = bone.x;
+                    var var39: Float;
                     var39 = (bone.data.x - bone.x) * alpha;
                     bone.x = boneX + var39;
+                    var boneY: Float;
                     boneY = bone.y;
+                    var var46: Float;
                     var46 = (bone.data.y - bone.y) * alpha;
                     bone.y = boneY + var46;
                 }
@@ -347,14 +347,6 @@ class ScaleTimeline extends spine.Animation.TranslateTimeline {
     }
 
     public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
-        var boneScaleX: Float;
-        var var40: Float;
-        var boneScaleY: Float;
-        var var47: Float;
-        var var147: Float;
-        var var152: Float;
-        var var158: Float;
-        var var164: Float;
         var bone: spine.Bone = skeleton.bones[this.boneIndex];
         var frames: Array<Float> = this.frames;
         if (time < frames[0]) {
@@ -366,10 +358,14 @@ class ScaleTimeline extends spine.Animation.TranslateTimeline {
                     return;
                 }
                 if (pose == 1) {
+                    var boneScaleX: Float;
                     boneScaleX = bone.scaleX;
+                    var var40: Float;
                     var40 = (bone.data.scaleX - bone.scaleX) * alpha;
                     bone.scaleX = boneScaleX + var40;
+                    var boneScaleY: Float;
                     boneScaleY = bone.scaleY;
+                    var var47: Float;
                     var47 = (bone.data.scaleY - bone.scaleY) * alpha;
                     bone.scaleY = boneScaleY + var47;
                 }
@@ -407,13 +403,17 @@ class ScaleTimeline extends spine.Animation.TranslateTimeline {
                 by = bone.scaleY;
             }
             if (direction == 1) {
+                var var147: Float;
                 var147 = Math.abs(x);
                 x = var147 * (bx > 0.0 ? 1 : (bx < 0.0 ? -1 : 0));
+                var var152: Float;
                 var152 = Math.abs(y);
                 y = var152 * (by > 0.0 ? 1 : (by < 0.0 ? -1 : 0));
             } else {
+                var var158: Float;
                 var158 = Math.abs(bx);
                 bx = var158 * (x > 0.0 ? 1 : (x < 0.0 ? -1 : 0));
+                var var164: Float;
                 var164 = Math.abs(by);
                 by = var164 * (y > 0.0 ? 1 : (y < 0.0 ? -1 : 0));
             }
@@ -433,10 +433,6 @@ class ShearTimeline extends spine.Animation.TranslateTimeline {
     }
 
     public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
-        var boneShearX: Float;
-        var var39: Float;
-        var boneShearY: Float;
-        var var46: Float;
         var bone: spine.Bone = skeleton.bones[this.boneIndex];
         var frames: Array<Float> = this.frames;
         if (time < frames[0]) {
@@ -448,10 +444,14 @@ class ShearTimeline extends spine.Animation.TranslateTimeline {
                     return;
                 }
                 if (pose == 1) {
+                    var boneShearX: Float;
                     boneShearX = bone.shearX;
+                    var var39: Float;
                     var39 = (bone.data.shearX - bone.shearX) * alpha;
                     bone.shearX = boneShearX + var39;
+                    var boneShearY: Float;
                     boneShearY = bone.shearY;
+                    var var46: Float;
                     var46 = (bone.data.shearY - bone.shearY) * alpha;
                     bone.shearY = boneShearY + var46;
                 }
@@ -520,26 +520,16 @@ class ColorTimeline extends spine.Animation.CurveTimeline {
     }
 
     public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
-        var slotColor: spine.support.graphics.Color;
-        var dataColor: spine.support.graphics.Color;
-        var color: spine.support.graphics.Color;
-        var setup: spine.support.graphics.Color;
-        var colorR: Float;
-        var var44: Float;
-        var colorG: Float;
-        var var50: Float;
-        var colorB: Float;
-        var var56: Float;
-        var colorA: Float;
-        var var62: Float;
-        var dataColor2: spine.support.graphics.Color;
         var slot: spine.Slot = skeleton.slots[this.slotIndex];
         var frames: Array<Float> = this.frames;
+        var color: spine.support.graphics.Color;
         if (time < frames[0]) {
             var _continueAfterSwitch4: Bool = false;
             while (true) {
                 if (pose == 0) {
+                    var slotColor: spine.support.graphics.Color;
                     slotColor = slot.color;
+                    var dataColor: spine.support.graphics.Color;
                     dataColor = slot.data.color;
                     slotColor.r = dataColor.r;
                     slotColor.g = dataColor.g;
@@ -549,17 +539,26 @@ class ColorTimeline extends spine.Animation.CurveTimeline {
                 }
                 if (pose == 1) {
                     color = slot.color;
+                    var setup: spine.support.graphics.Color;
                     setup = slot.data.color;
+                    var colorR: Float;
                     colorR = color.r;
+                    var var44: Float;
                     var44 = (setup.r - color.r) * alpha;
                     color.r = colorR + var44;
+                    var colorG: Float;
                     colorG = color.g;
+                    var var50: Float;
                     var50 = (setup.g - color.g) * alpha;
                     color.g = colorG + var50;
+                    var colorB: Float;
                     colorB = color.b;
+                    var var56: Float;
                     var56 = (setup.b - color.b) * alpha;
                     color.b = colorB + var56;
+                    var colorA: Float;
                     colorA = color.a;
+                    var var62: Float;
                     var62 = (setup.a - color.a) * alpha;
                     color.a = colorA + var62;
                 }
@@ -605,6 +604,7 @@ class ColorTimeline extends spine.Animation.CurveTimeline {
         } else {
             color = slot.color;
             if (pose == 0) {
+                var dataColor2: spine.support.graphics.Color;
                 dataColor2 = slot.data.color;
                 color.r = dataColor2.r;
                 color.g = dataColor2.g;
@@ -658,43 +658,25 @@ class TwoColorTimeline extends spine.Animation.CurveTimeline {
     }
 
     public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
-        var slotColor: spine.support.graphics.Color;
-        var dataColor: spine.support.graphics.Color;
-        var slotDarkColor: spine.support.graphics.Color;
-        var dataDarkColor: spine.support.graphics.Color;
-        var light_: spine.support.graphics.Color;
-        var dark: spine.support.graphics.Color;
-        var setupLight: spine.support.graphics.Color;
-        var setupDark: spine.support.graphics.Color;
-        var light_R: Float;
-        var var57: Float;
-        var light_G: Float;
-        var var63: Float;
-        var light_B: Float;
-        var var69: Float;
-        var light_A: Float;
-        var var75: Float;
-        var darkR: Float;
-        var var81: Float;
-        var darkG: Float;
-        var var87: Float;
-        var darkB: Float;
-        var var93: Float;
-        var dataColor2: spine.support.graphics.Color;
-        var dataDarkColor2: spine.support.graphics.Color;
         var slot: spine.Slot = skeleton.slots[this.slotIndex];
         var frames: Array<Float> = this.frames;
+        var light_: spine.support.graphics.Color;
+        var dark: spine.support.graphics.Color;
         if (time < frames[0]) {
             var _continueAfterSwitch5: Bool = false;
             while (true) {
                 if (pose == 0) {
+                    var slotColor: spine.support.graphics.Color;
                     slotColor = slot.color;
+                    var dataColor: spine.support.graphics.Color;
                     dataColor = slot.data.color;
                     slotColor.r = dataColor.r;
                     slotColor.g = dataColor.g;
                     slotColor.b = dataColor.b;
                     slotColor.a = dataColor.a;
+                    var slotDarkColor: spine.support.graphics.Color;
                     slotDarkColor = slot.darkColor;
+                    var dataDarkColor: spine.support.graphics.Color;
                     dataDarkColor = slot.data.darkColor;
                     slotDarkColor.r = dataDarkColor.r;
                     slotDarkColor.g = dataDarkColor.g;
@@ -705,27 +687,43 @@ class TwoColorTimeline extends spine.Animation.CurveTimeline {
                 if (pose == 1) {
                     light_ = slot.color;
                     dark = slot.darkColor;
+                    var setupLight: spine.support.graphics.Color;
                     setupLight = slot.data.color;
+                    var setupDark: spine.support.graphics.Color;
                     setupDark = slot.data.darkColor;
+                    var light_R: Float;
                     light_R = light_.r;
+                    var var57: Float;
                     var57 = (setupLight.r - light_.r) * alpha;
                     light_.r = light_R + var57;
+                    var light_G: Float;
                     light_G = light_.g;
+                    var var63: Float;
                     var63 = (setupLight.g - light_.g) * alpha;
                     light_.g = light_G + var63;
+                    var light_B: Float;
                     light_B = light_.b;
+                    var var69: Float;
                     var69 = (setupLight.b - light_.b) * alpha;
                     light_.b = light_B + var69;
+                    var light_A: Float;
                     light_A = light_.a;
+                    var var75: Float;
                     var75 = (setupLight.a - light_.a) * alpha;
                     light_.a = light_A + var75;
+                    var darkR: Float;
                     darkR = dark.r;
+                    var var81: Float;
                     var81 = (setupDark.r - dark.r) * alpha;
                     dark.r = darkR + var81;
+                    var darkG: Float;
                     darkG = dark.g;
+                    var var87: Float;
                     var87 = (setupDark.g - dark.g) * alpha;
                     dark.g = darkG + var87;
+                    var darkB: Float;
                     darkB = dark.b;
+                    var var93: Float;
                     var93 = (setupDark.b - dark.b) * alpha;
                     dark.b = darkB + var93;
                     dark.a += 0.0;
@@ -793,11 +791,13 @@ class TwoColorTimeline extends spine.Animation.CurveTimeline {
             light_ = slot.color;
             dark = slot.darkColor;
             if (pose == 0) {
+                var dataColor2: spine.support.graphics.Color;
                 dataColor2 = slot.data.color;
                 light_.r = dataColor2.r;
                 light_.g = dataColor2.g;
                 light_.b = dataColor2.b;
                 light_.a = dataColor2.a;
+                var dataDarkColor2: spine.support.graphics.Color;
                 dataDarkColor2 = slot.data.darkColor;
                 dark.r = dataDarkColor2.r;
                 dark.g = dataDarkColor2.g;
@@ -873,15 +873,11 @@ class AttachmentTimeline implements spine.Timeline {
     }
 
     public function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
-        var attachmentName: String;
-        var var18: spine.attachments.Attachment;
-        var slotAttachmentVertices: Array<Float>;
-        var var40: spine.attachments.Attachment;
-        var slotAttachmentVertices2: Array<Float>;
-        var var65: spine.attachments.Attachment;
         var slot: spine.Slot = skeleton.slots[this.slotIndex];
+        var attachmentName: String;
         if (direction == 1 && pose == 0) {
             attachmentName = slot.data.attachmentName;
+            var var18: spine.attachments.Attachment;
             if (attachmentName == null) {
                 var18 = null;
             } else {
@@ -890,6 +886,7 @@ class AttachmentTimeline implements spine.Timeline {
             if (slot.attachment != var18) {
                 slot.attachment = var18;
                 slot.attachmentTime = slot.bone.skeleton.time;
+                var slotAttachmentVertices: Array<Float>;
                 slotAttachmentVertices = slot.attachmentVertices;
                 (cast slotAttachmentVertices.splice(0, slotAttachmentVertices.length) : Array<Float>);
             }
@@ -899,6 +896,7 @@ class AttachmentTimeline implements spine.Timeline {
         if (time < frames[0]) {
             if (pose == 0) {
                 attachmentName = slot.data.attachmentName;
+                var var40: spine.attachments.Attachment;
                 if (attachmentName == null) {
                     var40 = null;
                 } else {
@@ -907,6 +905,7 @@ class AttachmentTimeline implements spine.Timeline {
                 if (slot.attachment != var40) {
                     slot.attachment = var40;
                     slot.attachmentTime = slot.bone.skeleton.time;
+                    var slotAttachmentVertices2: Array<Float>;
                     slotAttachmentVertices2 = slot.attachmentVertices;
                     (cast slotAttachmentVertices2.splice(0, slotAttachmentVertices2.length) : Array<Float>);
                 }
@@ -920,6 +919,7 @@ class AttachmentTimeline implements spine.Timeline {
             frameIndex = spine.Animation.binarySearch(frames, time) - 1;
         }
         attachmentName = this.attachmentNames[frameIndex];
+        var var65: spine.attachments.Attachment;
         if (attachmentName == null) {
             var65 = null;
         } else {
@@ -941,7 +941,6 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
     public var frameVertices: Array<Array<Float>>;
 
     public function new(frameCount: Int) {
-        var var44: Array<Float>;
         this.slotIndex = 0;
         super(frameCount);
         var var23: Int = Std.int(frameCount);
@@ -973,6 +972,7 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
             }
         }
         for (var40 in 0...frameCount) {
+            var var44: Array<Float>;
             var44 = ([] : Array<Float>);
             var14[var40] = var44;
         }
@@ -984,14 +984,6 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
     }
 
     public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
-        var vertexAttachment: spine.attachments.VertexAttachment;
-        var var62: Int;
-        var vertices: Array<Float>;
-        var setupVertices: Array<Float>;
-        var i: Int;
-        var var87: Float;
-        var setup: Float;
-        var prev: Float;
         var slot: spine.Slot = skeleton.slots[this.slotIndex];
         var slotAttachment: spine.attachments.Attachment = slot.attachment;
         if (!Std.is(slotAttachment, spine.attachments.VertexAttachment) || !(cast slotAttachment : spine.attachments.VertexAttachment).applyDeform(this.attachment)) {
@@ -1004,6 +996,10 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
         var frameVertices: Array<Array<Float>> = cast this.frameVertices;
         var vertexCount: Int = frameVertices[0].length;
         var frames: Array<Float> = this.frames;
+        var vertexAttachment: spine.attachments.VertexAttachment;
+        var vertices: Array<Float>;
+        var setupVertices: Array<Float>;
+        var i: Int;
         if (time < frames[0]) {
             vertexAttachment = (cast slotAttachment : spine.attachments.VertexAttachment);
             var _continueAfterSwitch6: Bool = false;
@@ -1017,6 +1013,7 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
                         (cast verticesArray.splice(0, verticesArray.length) : Array<Float>);
                         return;
                     }
+                    var var62: Int;
                     var62 = verticesArray.length;
                     if (vertexCount < var62) {
                         (cast verticesArray.splice(vertexCount, vertexCount - var62) : Array<Float>);
@@ -1040,6 +1037,7 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
                         alpha = 1.0 - alpha;
                         i = 0;
                         while (i < vertexCount) {
+                            var var87: Float;
                             var87 = vertices[i];
                             vertices[i] = vertices[i] * alpha;
                             i++;
@@ -1062,6 +1060,7 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
             }
         }
         vertices = verticesArray;
+        var setup: Float;
         if (time >= frames[frames.length - 1]) {
             var lastVertices: Array<Float> = frameVertices[frames.length - 1];
             if (alpha == 1.0) {
@@ -1099,6 +1098,7 @@ class DeformTimeline extends spine.Animation.CurveTimeline {
         var nextVertices: Array<Float> = frameVertices[frame];
         var frameTime: Float = frames[frame];
         var percent: Float = super.getCurvePercent(frame - 1, 1.0 - (time - frameTime) / (frames[frame - 1] - frameTime));
+        var prev: Float;
         if (alpha == 1.0) {
             i = 0;
             while (i < vertexCount) {
@@ -1179,8 +1179,6 @@ class EventTimeline implements spine.Timeline {
     }
 
     public function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, firedEvents: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
-        var frameTime: Float;
-        var var44: Int;
         if (firedEvents == null) {
             return;
         }
@@ -1203,8 +1201,10 @@ class EventTimeline implements spine.Timeline {
         } else {
             var binarySearch2: Int = spine.Animation.binarySearch(frames, lastTime);
             frame = binarySearch2;
+            var frameTime: Float;
             frameTime = frames[binarySearch2];
             while (frame > 0) {
+                var var44: Int;
                 var44 = frame - 1;
                 if (frames[var44] != frameTime) {
                     break;
@@ -1227,7 +1227,6 @@ class DrawOrderTimeline implements spine.Timeline {
     public var drawOrders: Array<Array<Int>>;
 
     public function new(frameCount: Int) {
-        var var43: Array<Int>;
         var var2: Int = Std.int(frameCount);
         var var4: Array<Float> = ([] : Array<Float>);
         if (frameCount > 0) {
@@ -1257,6 +1256,7 @@ class DrawOrderTimeline implements spine.Timeline {
             }
         }
         for (var39 in 0...frameCount) {
+            var var43: Array<Int>;
             var43 = ([] : Array<Int>);
             var14[var39] = var43;
         }
@@ -1332,8 +1332,6 @@ class IkConstraintTimeline extends spine.Animation.CurveTimeline {
     }
 
     public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
-        var var69: Int;
-        var var146: Int;
         var constraint: spine.IkConstraint = skeleton.ikConstraints[this.ikConstraintIndex];
         var frames: Array<Float> = this.frames;
         if (time < frames[0]) {
@@ -1355,6 +1353,7 @@ class IkConstraintTimeline extends spine.Animation.CurveTimeline {
         if (time >= frames[frames.length - 3]) {
             if (pose == 0) {
                 constraint.mix = constraint.data.mix + (frames[frames.length + -2] - constraint.data.mix) * alpha;
+                var var69: Int;
                 if (direction == 1) {
                     var69 = constraint.data.bendDirection;
                 } else {
@@ -1375,6 +1374,7 @@ class IkConstraintTimeline extends spine.Animation.CurveTimeline {
         var percent: Float = super.getCurvePercent(Std.int(frame / 3.0 - 1.0), 1.0 - (time - frameTime) / (frames[frame + -3] - frameTime));
         if (pose == 0) {
             constraint.mix = constraint.data.mix + (mix + (frames[frame + 1] - mix) * percent - constraint.data.mix) * alpha;
+            var var146: Int;
             if (direction == 1) {
                 var146 = constraint.data.bendDirection;
             } else {
@@ -1421,17 +1421,9 @@ class TransformConstraintTimeline extends spine.Animation.CurveTimeline {
     }
 
     public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
-        var data: spine.TransformConstraintData;
-        var constraintRotateMix: Float;
-        var var41: Float;
-        var constraintTranslateMix: Float;
-        var var47: Float;
-        var constraintScaleMix: Float;
-        var var53: Float;
-        var constraintShearMix: Float;
-        var var59: Float;
         var constraint: spine.TransformConstraint = skeleton.transformConstraints[this.transformConstraintIndex];
         var frames: Array<Float> = this.frames;
+        var data: spine.TransformConstraintData;
         if (time < frames[0]) {
             data = constraint.data;
             var _continueAfterSwitch8: Bool = false;
@@ -1444,16 +1436,24 @@ class TransformConstraintTimeline extends spine.Animation.CurveTimeline {
                     return;
                 }
                 if (pose == 1) {
+                    var constraintRotateMix: Float;
                     constraintRotateMix = constraint.rotateMix;
+                    var var41: Float;
                     var41 = (data.rotateMix - constraint.rotateMix) * alpha;
                     constraint.rotateMix = constraintRotateMix + var41;
+                    var constraintTranslateMix: Float;
                     constraintTranslateMix = constraint.translateMix;
+                    var var47: Float;
                     var47 = (data.translateMix - constraint.translateMix) * alpha;
                     constraint.translateMix = constraintTranslateMix + var47;
+                    var constraintScaleMix: Float;
                     constraintScaleMix = constraint.scaleMix;
+                    var var53: Float;
                     var53 = (data.scaleMix - constraint.scaleMix) * alpha;
                     constraint.scaleMix = constraintScaleMix + var53;
+                    var constraintShearMix: Float;
                     constraintShearMix = constraint.shearMix;
+                    var var59: Float;
                     var59 = (data.shearMix - constraint.shearMix) * alpha;
                     constraint.shearMix = constraintShearMix + var59;
                 }
@@ -1550,8 +1550,6 @@ class PathConstraintPositionTimeline extends spine.Animation.CurveTimeline {
     }
 
     public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
-        var constraintPosition: Float;
-        var var36: Float;
         var constraint: spine.PathConstraint = skeleton.pathConstraints[this.pathConstraintIndex];
         var frames: Array<Float> = this.frames;
         if (time < frames[0]) {
@@ -1562,7 +1560,9 @@ class PathConstraintPositionTimeline extends spine.Animation.CurveTimeline {
                     return;
                 }
                 if (pose == 1) {
+                    var constraintPosition: Float;
                     constraintPosition = constraint.position;
+                    var var36: Float;
                     var36 = (constraint.data.position - constraint.position) * alpha;
                     constraint.position = constraintPosition + var36;
                 }
@@ -1603,8 +1603,6 @@ class PathConstraintSpacingTimeline extends spine.Animation.PathConstraintPositi
     }
 
     public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
-        var constraintSpacing: Float;
-        var var36: Float;
         var constraint: spine.PathConstraint = skeleton.pathConstraints[this.pathConstraintIndex];
         var frames: Array<Float> = this.frames;
         if (time < frames[0]) {
@@ -1615,7 +1613,9 @@ class PathConstraintSpacingTimeline extends spine.Animation.PathConstraintPositi
                     return;
                 }
                 if (pose == 1) {
+                    var constraintSpacing: Float;
                     constraintSpacing = constraint.spacing;
+                    var var36: Float;
                     var36 = (constraint.data.spacing - constraint.spacing) * alpha;
                     constraint.spacing = constraintSpacing + var36;
                 }
@@ -1677,10 +1677,6 @@ class PathConstraintMixTimeline extends spine.Animation.CurveTimeline {
     }
 
     public override function apply(skeleton: spine.Skeleton, lastTime: Float, time: Float, events: Array<spine.Event>, alpha: Float, pose: Int, direction: Int): Void {
-        var constraintRotateMix: Float;
-        var var39: Float;
-        var constraintTranslateMix: Float;
-        var var46: Float;
         var constraint: spine.PathConstraint = skeleton.pathConstraints[this.pathConstraintIndex];
         var frames: Array<Float> = this.frames;
         if (time < frames[0]) {
@@ -1692,10 +1688,14 @@ class PathConstraintMixTimeline extends spine.Animation.CurveTimeline {
                     return;
                 }
                 if (pose == 1) {
+                    var constraintRotateMix: Float;
                     constraintRotateMix = constraint.rotateMix;
+                    var var39: Float;
                     var39 = (constraint.data.rotateMix - constraint.rotateMix) * alpha;
                     constraint.rotateMix = constraintRotateMix + var39;
+                    var constraintTranslateMix: Float;
                     constraintTranslateMix = constraint.translateMix;
+                    var var46: Float;
                     var46 = (constraint.data.translateMix - constraint.translateMix) * alpha;
                     constraint.translateMix = constraintTranslateMix + var46;
                 }

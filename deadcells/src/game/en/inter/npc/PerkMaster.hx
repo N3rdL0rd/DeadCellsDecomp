@@ -76,7 +76,6 @@ class PerkMaster extends en.inter.Npc {
     }
 
     public override function onFocus(): Void {
-        var var33: String;
         super.onFocus();
         super.removeLightTip();
         var e: Tooltip = super.createLargeTip(null);
@@ -86,6 +85,7 @@ class PerkMaster extends en.inter.Npc {
         } else {
             var n: Int = this.getAvailablePerks();
             if (n > 0) {
+                var var33: String;
                 if (n > 1) {
                     var33 = GetText.inlineL113(Lang.t, "::n:: mutations disponibles", { _n: n });
                 } else {
@@ -99,8 +99,8 @@ class PerkMaster extends en.inter.Npc {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var6: User;
         super.onActivate(by, lp);
+        var var6: User;
         if (this._level == null) {
             var6 = null;
         } else {
@@ -162,8 +162,6 @@ class PerkMaster extends en.inter.Npc {
     }
 
     public function getAvailablePerks(): Int {
-        var maxTotalPerk: Int;
-        var var59: Int;
         if (this._level.game.data.cgData != null && this._level.game.data.cgData.perkDisabled) {
             return 0;
         }
@@ -176,12 +174,14 @@ class PerkMaster extends en.inter.Npc {
         if (perkItems.length == 0) {
             return 0;
         }
+        var maxTotalPerk: Int;
         if (this._level.game.data.cgData != null && this._level.game.data.cgData.mutationLimit > -1) {
             maxTotalPerk = this._level.game.data.cgData.mutationLimit;
         } else {
             maxTotalPerk = Std.int(cast 3);
         }
         var maxPerkHere2: Int = this.maxPerkHere;
+        var var59: Int;
         if (maxTotalPerk < maxPerkHere2) {
             var59 = maxTotalPerk;
         } else {
@@ -201,19 +201,19 @@ class PerkMaster extends en.inter.Npc {
     }
 
     public override function onGreet(h: en.Hero): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var19: Float;
         super.onGreet(h);
         super.lookAt(h);
         var var26: String = GetText.inlineL113(Lang.t, "Hé, bonjour monsieur le prisonnier !", null);
         if (this.life > 0 && !this.destroyed) {
             super.say(var26, null, null, null);
             if (this.lastSay != null) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
+                var var19: Float;
                 if (get2 == null) {
                     var19 = 0.0;
                 } else {
@@ -227,15 +227,12 @@ class PerkMaster extends en.inter.Npc {
     }
 
     public function setDoor(wantOpen: Bool): Void {
-        var var12: Room;
-        var var13: LevelMap;
-        var var14: Room;
-        var var31: LevelMap;
-        var var36: Int;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 64804) : Array<en.inter.door.TriggeredDoor>)) {
+            var var12: Room;
             if (e._level == null) {
                 var12 = null;
             } else {
+                var var13: LevelMap;
                 if (e._level == null) {
                     var13 = null;
                 } else {
@@ -243,9 +240,11 @@ class PerkMaster extends en.inter.Npc {
                 }
                 var12 = var13.getRoomAt(e.cx, e.cy);
             }
+            var var14: Room;
             if (this._level == null) {
                 var14 = null;
             } else {
+                var var31: LevelMap;
                 if (this._level == null) {
                     var31 = null;
                 } else {
@@ -255,6 +254,7 @@ class PerkMaster extends en.inter.Npc {
             }
             if (var12 == var14 && !e.broken) {
                 if (wantOpen && e._closed) {
+                    var var36: Int;
                     if (e == null) {
                         var36 = this.dir;
                     } else {
@@ -272,11 +272,10 @@ class PerkMaster extends en.inter.Npc {
     }
 
     public override function fixedUpdate(): Void {
-        var var9: Bool;
-        var var86: Int;
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
         var var22: Float = 2.0 * this.cd.baseFps;
+        var var9: Bool;
         if (cd2.fastCheck.exists(522190848)) {
             var9 = true;
         } else {
@@ -303,6 +302,7 @@ class PerkMaster extends en.inter.Npc {
         }
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
+            var var86: Int;
             if (gameHero == null) {
                 var86 = this.dir;
             } else {
@@ -317,29 +317,6 @@ class PerkMaster extends en.inter.Npc {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
-        var out10: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var ofString2: haxe.io.Bytes;
-        var var118: Int;
-        var out11: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out12: haxe.io.BytesBuffer;
-        var b10: hl.Bytes;
-        var pos10: Int;
-        var out13: haxe.io.BytesBuffer;
-        var var154: Int;
-        var out14: haxe.io.BytesBuffer;
-        var b11: hl.Bytes;
-        var pos11: Int;
         super.serialize(__ctx);
         var speechId2: Int = this.speechId;
         if (speechId2 >= 0 && speechId2 < 128) {
@@ -394,23 +371,30 @@ class PerkMaster extends en.inter.Npc {
             }
             var var71: Int = var11.length + 1;
             if (var71 >= 0 && var71 < 128) {
+                var out7: haxe.io.BytesBuffer;
                 out7 = __ctx.out;
                 if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                     (@:privateAccess out7.__expand(0));
                 }
+                var b6: hl.Bytes;
                 b6 = (@:privateAccess out7.b);
+                var pos6: Int;
                 pos6 = (@:privateAccess out7.pos);
                 @:privateAccess out7.pos = pos6 + 1;
                 b6[pos6] = var71;
             } else {
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                     (@:privateAccess out8.__expand(0));
                 }
+                var b7: hl.Bytes;
                 b7 = (@:privateAccess out8.b);
+                var pos7: Int;
                 pos7 = (@:privateAccess out8.pos);
                 @:privateAccess out8.pos = pos7 + 1;
                 b7[pos7] = 128;
+                var out9: haxe.io.BytesBuffer;
                 out9 = __ctx.out;
                 if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                     (@:privateAccess out9.__expand(0));
@@ -420,35 +404,47 @@ class PerkMaster extends en.inter.Npc {
             }
             for (var105 in var11) {
                 if (var105 == null) {
+                    var out10: haxe.io.BytesBuffer;
                     out10 = __ctx.out;
                     if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
                         (@:privateAccess out10.__expand(0));
                     }
+                    var b8: hl.Bytes;
                     b8 = (@:privateAccess out10.b);
+                    var pos8: Int;
                     pos8 = (@:privateAccess out10.pos);
                     @:privateAccess out10.pos = pos8 + 1;
                     b8[pos8] = 0;
                 } else {
+                    var ofString2: haxe.io.Bytes;
                     ofString2 = haxe.io.Bytes.ofString(var105, null);
+                    var var118: Int;
                     var118 = ofString2.length + 1;
                     if (var118 >= 0 && var118 < 128) {
+                        var out11: haxe.io.BytesBuffer;
                         out11 = __ctx.out;
                         if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                             (@:privateAccess out11.__expand(0));
                         }
+                        var b9: hl.Bytes;
                         b9 = (@:privateAccess out11.b);
+                        var pos9: Int;
                         pos9 = (@:privateAccess out11.pos);
                         @:privateAccess out11.pos = pos9 + 1;
                         b9[pos9] = var118;
                     } else {
+                        var out12: haxe.io.BytesBuffer;
                         out12 = __ctx.out;
                         if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
                             (@:privateAccess out12.__expand(0));
                         }
+                        var b10: hl.Bytes;
                         b10 = (@:privateAccess out12.b);
+                        var pos10: Int;
                         pos10 = (@:privateAccess out12.pos);
                         @:privateAccess out12.pos = pos10 + 1;
                         b10[pos10] = 128;
+                        var out13: haxe.io.BytesBuffer;
                         out13 = __ctx.out;
                         if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
                             (@:privateAccess out13.__expand(0));
@@ -458,12 +454,16 @@ class PerkMaster extends en.inter.Npc {
                     }
                     (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
                 }
+                var var154: Int;
                 var154 = (cast(perkAllowBypass2.get(var105), Bool) ? 1 : 0);
+                var out14: haxe.io.BytesBuffer;
                 out14 = __ctx.out;
                 if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
                     (@:privateAccess out14.__expand(0));
                 }
+                var b11: hl.Bytes;
                 b11 = (@:privateAccess out14.b);
+                var pos11: Int;
                 pos11 = (@:privateAccess out14.pos);
                 @:privateAccess out14.pos = pos11 + 1;
                 b11[pos11] = var154;
@@ -519,11 +519,6 @@ class PerkMaster extends en.inter.Npc {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var10: haxe.Constraints.IMap<Dynamic, Dynamic>;
-        var var49: Int;
-        var k0: String;
-        var get2: Int;
-        var v0: Bool;
         super.unserialize(__ctx);
         var var19: Int = __ctx.input.get(__ctx.inPos++);
         if (var19 == 128) {
@@ -538,6 +533,7 @@ class PerkMaster extends en.inter.Npc {
             __ctx.inPos += 4;
         }
         var var43: Int = var36;
+        var var10: haxe.Constraints.IMap<Dynamic, Dynamic>;
         if (var36 == 0) {
             var10 = null;
         } else {
@@ -547,18 +543,22 @@ class PerkMaster extends en.inter.Npc {
                 if (var43 <= 0) {
                     break;
                 }
+                var var49: Int;
                 var49 = __ctx.input.get(__ctx.inPos++);
                 if (var49 == 128) {
                     var49 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var k0: String;
                 if (var49 == 0) {
                     k0 = null;
                 } else {
                     k0 = __ctx.input.getString(__ctx.inPos, var49 - 1, null);
                     __ctx.inPos += var49 - 1;
                 }
+                var get2: Int;
                 get2 = __ctx.input.get(__ctx.inPos++);
+                var v0: Bool;
                 v0 = get2 != 0;
                 var10.set(k0, v0);
             }

@@ -11,16 +11,14 @@ class Rampart extends tool.weap.BaseShield {
     }
 
     public override function onShieldCounterSuccessful(sourceAtk: tool.atk.AttackData, fullParry: Bool): Void {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var13: String;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         super.onShieldCounterSuccessful(sourceAtk, fullParry);
         if (fullParry) {
             var item2: tool.InventItem = this.item;
+            var var13: String;
             if (item2._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var kind2: tool.InventItemKind;
                 kind2 = item2.kind;
                 switch (kind2) {
                     case Weapon(enumParam129):
@@ -60,7 +58,9 @@ class Rampart extends tool.weap.BaseShield {
             var ownerCd3: tool.Cooldown = this.owner.cd;
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem2 = Data.item;
+                var kind3: tool.InventItemKind;
                 kind3 = item3.kind;
                 switch (kind3) {
                     case Weapon(enumParam141):
@@ -99,20 +99,20 @@ class Rampart extends tool.weap.BaseShield {
     }
 
     public override function onOwnerAttackResultReceived(a: tool.atk.AttackData): Void {
-        var var49: Bool;
-        var owner3: en.Hero;
-        var owner2: en.Hero;
         super.onOwnerAttackResultReceived(a);
         if (!this.item.hasAffix("MirrorCoating")) {
             return;
         }
         if (a.isBlocked()) {
             if (this.owner.affects[28].length > 0 && this.owner.cd.fastCheck.exists(1497366528)) {
+                var var49: Bool;
                 var49 = a.hasTag(18) || (a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29) && a.source.life > 0 && !a.source.destroyed);
                 if (var49) {
                     super.onShieldBlock(a, false);
                     this.owner._level.fx.frontShieldHit(this.owner, 6921449);
+                    var owner3: en.Hero;
                     owner3 = this.owner;
+                    var owner2: en.Hero;
                     owner2 = this.owner;
                     this.owner._level.fx.hitLines((owner3.cx + owner3.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, this.owner.dir, 16777215, null);
                     super.playHitSfx(null, null, false, null, null);
@@ -168,21 +168,17 @@ class Rampart extends tool.weap.BaseShield {
     }
 
     public override function postUpdate(): Void {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var14: String;
-        var var21: Bool;
-        var var71: Bool;
-        var var79: Float;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         super.postUpdate();
+        var var14: String;
+        var var71: Bool;
         if (this.owner.cd.fastCheck.exists(1501560832)) {
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var ownerCd: tool.Cooldown = this.owner.cd;
             var item2: tool.InventItem = this.item;
             if (item2._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var kind2: tool.InventItemKind;
                 kind2 = item2.kind;
                 switch (kind2) {
                     case Weapon(enumParam116):
@@ -215,6 +211,7 @@ class Rampart extends tool.weap.BaseShield {
                 item2._itemData = dataItem.byId.get(var14);
             }
             var var48: Float = cast(item2._itemData.props.tick, Float) * ownerCd.baseFps;
+            var var21: Bool;
             if (ownerCd2.fastCheck.exists(1503657984)) {
                 var21 = true;
             } else {
@@ -227,6 +224,7 @@ class Rampart extends tool.weap.BaseShield {
         }
         if (var71) {
             var get3: tool.Cooldown.CdInst = this.owner.cd.fastCheck.get(1501560832);
+            var var79: Float;
             if (get3 == null) {
                 var79 = 0.0;
             } else {
@@ -235,7 +233,9 @@ class Rampart extends tool.weap.BaseShield {
             var var83: Float = var79 / this.owner.cd.baseFps;
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem2 = Data.item;
+                var kind3: tool.InventItemKind;
                 kind3 = item3.kind;
                 switch (kind3) {
                     case Weapon(enumParam128):

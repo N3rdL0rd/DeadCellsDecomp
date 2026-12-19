@@ -65,8 +65,6 @@ class StatusIcon {
     }
 
     public function update(dt: Float): Void {
-        var icon3: HSpriteBE;
-        var icon2: HSpriteBE;
         if (this.get_game().hasCinematic()) {
             this.icon.visible = false;
             return;
@@ -76,6 +74,7 @@ class StatusIcon {
         if (this.needToBlink()) {
             this.blinkCpt -= dt;
             if (this.blinkCpt <= 0.0) {
+                var icon3: HSpriteBE;
                 icon3 = this.icon;
                 if (icon3.r == 1.0 && icon3.g == 1.0 && icon3.b == 1.0) {
                     this.blinkCpt = 3.5999999999999996;
@@ -84,6 +83,7 @@ class StatusIcon {
                     this.icon.b = 0.0;
                 } else {
                     this.blinkCpt = 6.0;
+                    var icon2: HSpriteBE;
                     icon2 = this.icon;
                     icon2.r = icon2.g = icon2.b = 1.0;
                 }

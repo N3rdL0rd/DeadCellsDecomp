@@ -12,7 +12,6 @@ class Tombstone extends tool.Cooldown.Weapon {
     public var doomSfx: hxd.res.Sound;
 
     public function new(o: en.Hero, i: tool.InventItem) {
-        var doomSfxName: String;
         super(o, i);
         this.modelNumRandDeck = new RandDeck(null);
         var propsCount: Null<Int> = this.itemInf.props.count;
@@ -21,6 +20,7 @@ class Tombstone extends tool.Cooldown.Weapon {
         }
         this.modelNumRandDeck.shuffle();
         this.modelNum = cast(this.modelNumRandDeck.pop(), Int);
+        var doomSfxName: String;
         if (this.wInfos.strikeChain[2] != null) {
             doomSfxName = this.wInfos.strikeChain[2].sfxProps.sfxAlt;
         } else {
@@ -33,27 +33,8 @@ class Tombstone extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var81: Int;
-        var var87: Float;
-        var var88: Float;
-        var var16: Float;
-        var var92: Int;
-        var pf: Platform;
-        var var99: Float;
-        var var25: LevelMap;
-        var var140: LevelMap;
-        var cx2: Int;
-        var var145: Int;
-        var yr2: Float;
-        var var27: LevelMap;
-        var var33: Bool;
-        var var172: LevelMap;
-        var var174: Int;
-        var var175: Int;
-        var owner5: en.Hero;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
+        var var16: Float;
         if (super.isLastCycle()) {
             this.owner._level.viewport.shakeS(0.3, 0.8, 0.4);
             this.owner._level.viewport.bumpAng(Math.PI * 0.5, cast 1);
@@ -66,18 +47,24 @@ class Tombstone extends tool.Cooldown.Weapon {
             var propsSpeed: Float = cast(super.get_curSkillInf().props.speed, Float);
             var var76: Float = ownerDir * propsSpeed;
             if (owner2.life > 0 && !owner2.destroyed) {
+                var var81: Int;
                 var81 = (var76 > 0.0 ? 1 : -1);
+                var var87: Float;
                 var87 = 0.5 + (owner2.dx + owner2.bdx + (var76 < 0.0 ? -var76 : var76)) * 5.0;
+                var var88: Float;
                 if (owner2.get_pf() == null) {
                     var88 = 0.0;
                 } else {
                     var16 = owner2.cx + owner2.xr;
+                    var var92: Int;
                     if (var81 == -1) {
                         var92 = owner2.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = owner2.get_pf();
                         var92 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var99: Float;
                     var99 = var16 - var92;
                     var88 = (var99 < 0.0 ? -var99 : var99);
                 }
@@ -100,22 +87,32 @@ class Tombstone extends tool.Cooldown.Weapon {
             var targetPX: Float = var122 * 24.0 + ownerDir3 * var16 * 24.0;
             this.owner.breakBreakableGround(targetCX, this.owner.cy);
             var owner4: en.Hero = this.owner;
+            var var33: Bool;
             if (owner4._level != null) {
+                var var25: LevelMap;
                 if (owner4._level == null) {
                     var25 = null;
                 } else {
                     var25 = owner4._level.map;
                 }
                 if (var25 != null) {
+                    var var140: LevelMap;
                     if (owner4._level == null) {
                         var140 = null;
                     } else {
                         var140 = owner4._level.map;
                     }
+                    var cx2: Int;
                     cx2 = owner4.cx;
+                    var var145: Int;
                     var145 = owner4.cy + 1;
+                    var var172: LevelMap;
+                    var var174: Int;
+                    var var175: Int;
                     if (cx2 < 0 || cx2 >= var140.wid || var145 < 0 || var145 >= var140.hei || var140.collisions[cx2 + var145 * var140.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = owner4.yr;
+                        var var27: LevelMap;
                         if (owner4._level == null) {
                             var27 = null;
                         } else {
@@ -159,12 +156,14 @@ class Tombstone extends tool.Cooldown.Weapon {
                 var33 = false;
             }
             if (var33 && this.owner.sightCheckCase(targetCX, this.owner.cy, false, null)) {
+                var owner5: en.Hero;
                 owner5 = this.owner;
                 this.owner._level.fx.groundStones(targetPX, (owner5.cy + owner5.yr) * 24.0, null, super.get_curSkillInf().props.scale);
             }
         }
         var anyHit: Bool = false;
         var owner6: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner6._team == null) {
             e = null;
         } else {
@@ -172,6 +171,7 @@ class Tombstone extends tool.Cooldown.Weapon {
             e = var207.opponentsIterator.reset(var207);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
@@ -185,14 +185,11 @@ class Tombstone extends tool.Cooldown.Weapon {
     }
 
     public function doGlas(wave: Int, targetMobs: Array<en.Mob>): Void {
-        var maxDiminishingFactor: Null<Float>;
-        var var78: Int;
-        var tombstone: en.TombstoneEntity;
-        var mobCd: tool.Cooldown;
         var owner2: en.Hero = this.owner;
         owner2.diminishingReturns[69] = 0;
         owner2.diminishingReturnsTimers[69] = 0.0;
         var ratio: Float = 1.0;
+        var maxDiminishingFactor: Null<Float>;
         if (this.item.hasAffix("CascadingTomb")) {
             maxDiminishingFactor = cast(this.itemInf.props.limit, Float) + cast(this.itemInf.props.buff, Float);
         } else {
@@ -207,14 +204,17 @@ class Tombstone extends tool.Cooldown.Weapon {
         var doomedOne: Bool = false;
         for (mob in targetMobs) {
             if (ratio > 0.0 && mob.life > 0 && !mob.destroyed && !mob.cd.fastCheck.exists(1428160512)) {
+                var var78: Int;
                 if (this.modelNumRandDeck != null) {
                     var78 = cast(this.modelNumRandDeck.pop(), Int);
                 } else {
                     var78 = 1;
                 }
                 this.modelNum = var78;
+                var tombstone: en.TombstoneEntity;
                 tombstone = new en.TombstoneEntity(mob._level, mob.cx, mob.cy - 2, this.item, this.owner, this.modelNum, Std.random(3), mob, ratio, wave, targetMobs);
                 tombstone.init();
+                var mobCd: tool.Cooldown;
                 mobCd = mob.cd;
                 mobCd._setF(1428160512, cast(this.itemInf.props.duration2, Float) * 0.5 * mob.cd.baseFps, false);
                 doomedOne = true;
@@ -234,12 +234,12 @@ class Tombstone extends tool.Cooldown.Weapon {
     }
 
     public function checkMobStatus(): Void {
-        var var15: tool.Team.TeamMobIterator;
         var targetedMobs: Array<en.Mob> = ([] : Array<en.Mob>);
         for (tombstone in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 16736) : Array<en.TombstoneEntity>)) {
             tombstone.addTargetedMobs(targetedMobs);
         }
         var owner2: en.Hero = this.owner;
+        var var15: tool.Team.TeamMobIterator;
         if (owner2._team == null) {
             var15 = null;
         } else {
@@ -266,7 +266,6 @@ class Tombstone extends tool.Cooldown.Weapon {
     }
 
     public override function initSkill(idx: Int, chainInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }, skill: tool.Weapon.WeaponSkill): Void {
-        var var15: (Void -> Void);
         super.initSkill(idx, chainInf, skill);
         if (idx >= this.wInfos.strikeChain.length - 1) {
             var bumped: Array<Dynamic> = [false];
@@ -274,6 +273,7 @@ class Tombstone extends tool.Cooldown.Weapon {
         bumped[0] = false;
         return false;
     };
+            var var15: (Void -> Void);
             var15 = var14;
             skill.dynOnChargeStart = var15;
             skill.dynOnCharging = function(__lam0: Float): Void { __anon_36288(__ClosureCtx_23226.Ctx(chainInf, skill, bumped, this), __lam0); };
@@ -370,11 +370,11 @@ class Tombstone extends tool.Cooldown.Weapon {
     }
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
-        var cinfAnimSpd: Float;
-        var var17: Float;
         if (cinf.animId != null) {
             var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId + this.modelNum, null, null).stopOnLastFrame();
+            var var17: Float;
             if (cinf.animSpd != null) {
+                var cinfAnimSpd: Float;
                 cinfAnimSpd = cast(cinf.animSpd, Float);
                 var17 = Math.abs(cinfAnimSpd);
             } else {
@@ -391,8 +391,8 @@ class Tombstone extends tool.Cooldown.Weapon {
     }
 
     public override function set_cycle(v: Int): Int {
-        var var2: Int;
         if (v == 0) {
+            var var2: Int;
             if (this.modelNumRandDeck != null) {
                 var2 = cast(this.modelNumRandDeck.pop(), Int);
             } else {
@@ -410,40 +410,40 @@ class Tombstone extends tool.Cooldown.Weapon {
     }
 
     public static function __anon_36288(chainInf: __ClosureCtx_23226, skill: Float): Void {
-        var var14: Boot;
-        var chargeF2: Float;
-        var var27: Float;
-        var owner2: en.Hero;
-        var ownerDir: Int;
-        var propsSpeed: Float;
-        var owner3: en.Hero;
-        var chargeF3: Float;
-        var var48: Float;
-        var var50: Array<Dynamic>;
         var propsFullCharge: Float = cast((switch (chainInf) { case __ClosureCtx_23226.Ctx(__param, _, _, _): __param; }).props.fullCharge, Float);
         if (skill >= propsFullCharge) {
             var var11: Bool = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, _, __param, _): __param; })[0];
             if (!var11) {
+                var var14: Boot;
                 var14 = Boot.ME;
+                var chargeF2: Float;
                 chargeF2 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).chargeF;
+                var var27: Float;
                 if (chargeF2 > 0.0) {
                     var27 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).framesToSec((switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).chargeF);
                 } else {
                     var27 = 0.0;
                 }
                 var14.slowMo(var27, 0.7, null, null);
+                var owner2: en.Hero;
                 owner2 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, _, _, __param): __param; }).owner;
+                var ownerDir: Int;
                 ownerDir = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, _, _, __param): __param; }).owner.dir;
+                var propsSpeed: Float;
                 propsSpeed = cast((switch (chainInf) { case __ClosureCtx_23226.Ctx(__param, _, _, _): __param; }).props.speed, Float);
                 owner2.bump(ownerDir * propsSpeed, 0.0, null);
+                var owner3: en.Hero;
                 owner3 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, _, _, __param): __param; }).owner;
+                var chargeF3: Float;
                 chargeF3 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).chargeF;
+                var var48: Float;
                 if (chargeF3 > 0.0) {
                     var48 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).framesToSec((switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).chargeF);
                 } else {
                     var48 = 0.0;
                 }
                 owner3.setAffectS(4, var48);
+                var var50: Array<Dynamic>;
                 var50 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, _, __param, _): __param; });
                 var50[0] = true;
             }

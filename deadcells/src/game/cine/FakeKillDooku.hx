@@ -52,10 +52,6 @@ class SpawnTheBeast extends Entity {
     }
 
     public function spawn(hero: en.Hero, mainCine: Pkg_libs_Cooldown_FakeKillDooku): Void {
-        var var76: Int;
-        var var91: Int;
-        var var309: Room;
-        var var311: LevelMap;
         for (r in hero._level.map.rooms) {
             if (r.name == "boss2") {
                 this.bossRoom = r;
@@ -74,6 +70,7 @@ class SpawnTheBeast extends Entity {
         var name: String = langT.get(boss4._infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, { chars: Lang.getCurrentCharset(), font: "avril" });
         this._level.game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
+        var var76: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var76 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -82,6 +79,7 @@ class SpawnTheBeast extends Entity {
         var var85: Int = Std.int(var76 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
         nameBossTxt.posChanged = true;
         nameBossTxt.x = var85;
+        var var91: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var91 = Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -638,9 +636,11 @@ class SpawnTheBeast extends Entity {
     
         }, 1000, null);
         var boss3: en.mob.boss.DookuBeast = this.boss;
+        var var309: Room;
         if (boss3._level == null) {
             var309 = null;
         } else {
+            var var311: LevelMap;
             if (boss3._level == null) {
                 var311 = null;
             } else {
@@ -847,19 +847,6 @@ class FakeKillDooku extends GameCinematic {
     public var manager: en.DookuManager;
 
     public function new(hero: en.Hero, manager: en.DookuManager, instant: Bool = false) {
-        var tw2: Tweenie;
-        var var29: (Void -> Dynamic);
-        var var30: (Void -> Float);
-        var var31: ((Dynamic) -> Void);
-        var var32: ((Float) -> Void);
-        var _tween: Tween;
-        var cd2: Cooldown;
-        var var73: Float;
-        var var44: Bool;
-        var var79: Float;
-        var var47: CdInst;
-        var var100: CdInst;
-        var var113: Bool;
         super();
         var game: pr.Game = pr.Game.ME;
         this.manager = manager;
@@ -875,16 +862,22 @@ class FakeKillDooku extends GameCinematic {
                 e.destroy();
             }
             var skipCine: Bool = false;
+            var tw2: Tweenie;
+            var _tween: Tween;
             if (instant) {
                 HUD.ME.hide(null);
                 tw2 = this.tw;
+                var var29: (Void -> Dynamic);
                 var29 = () -> spawnCine.mask.alpha;
+                var var30: (Void -> Float);
                 if (var29 == null) {
                     var30 = null;
                 } else {
                     var30 = () -> cast(var29(), Float);
                 }
+                var var31: ((Dynamic) -> Void);
                 var31 = (_setV) -> spawnCine.mask.alpha = cast(_setV, Float);
+                var var32: ((Float) -> Void);
                 var32 = var31;
                 _tween = Tweenie.inlineL357(tw2, var30, var32, cast 0, 1.0, cast 0);
                 spawnCine.spawn(hero, this);
@@ -900,13 +893,19 @@ class FakeKillDooku extends GameCinematic {
         var loaderTmp3 = hxd.Res.get_loader();
         audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/cine/rtc_dracula_quake.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
     }, 0, null);
+                var var113: Bool;
                 if (manager != null && manager.roomMiddle != null) {
+                    var cd2: Cooldown;
                     cd2 = this.cd;
+                    var var73: Float;
                     var73 = 0.1 * this.cd.baseFps;
+                    var var44: Bool;
                     if (cd2.fastCheck.exists(662700032)) {
                         var44 = true;
                     } else {
+                        var var79: Float;
                         var79 = Math.ffloor(var73 * 1000.0) / 1000.0;
+                        var var47: CdInst;
                         var47 = cd2._getCdObject(662700032);
                         if (var47 != null && var79 < var47.frames && false) {
                         } else {
@@ -929,6 +928,7 @@ class FakeKillDooku extends GameCinematic {
                                 if (var79 <= 0.0) {
                                     (null : () -> Dynamic)();
                                 } else {
+                                    var var100: CdInst;
                                     var100 = cd2._getCdObject(662700032);
                                     if (var100 == null) {
                                         throw 'cannot bind onComplete(${662700032}): cooldown ${662700032} isn\'t running';
@@ -990,19 +990,18 @@ class FakeKillDooku extends GameCinematic {
     }
 
     public override function postUpdate(): Void {
-        var var11: Bool;
-        var var34: Float;
-        var var15: CdInst;
-        var var53: CdInst;
-        var var65: Bool;
         super.postUpdate();
+        var var65: Bool;
         if (this.manager != null && this.manager.roomMiddle != null) {
             var cd2: Cooldown = this.cd;
             var var31: Float = 0.1 * this.cd.baseFps;
+            var var11: Bool;
             if (cd2.fastCheck.exists(662700032)) {
                 var11 = true;
             } else {
+                var var34: Float;
                 var34 = Math.ffloor(var31 * 1000.0) / 1000.0;
+                var var15: CdInst;
                 var15 = cd2._getCdObject(662700032);
                 if (var15 != null && var34 < var15.frames && false) {
                 } else {
@@ -1025,6 +1024,7 @@ class FakeKillDooku extends GameCinematic {
                         if (var34 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
+                            var var53: CdInst;
                             var53 = cd2._getCdObject(662700032);
                             if (var53 == null) {
                                 throw 'cannot bind onComplete(${662700032}): cooldown ${662700032} isn\'t running';

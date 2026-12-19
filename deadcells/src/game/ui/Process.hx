@@ -39,13 +39,13 @@ class Process extends Pkg_libs_Process {
     }
 
     public function createControlLabel(btns: Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>): Void {
-        var cLbl: ControlLabel;
         if (this.fControlLabel != null) {
             this.fControlLabel.removeChildren();
         } else {
             this.fControlLabel = new h2d.Flow(null);
         }
         this.fControlLabel.set_verticalAlign(h2d.FlowAlign.Middle);
+        var cLbl: ControlLabel;
         var cLbls: Array<{ var cLbl: ControlLabel; var cond: (Void -> Bool); }> = ([] : Array<{ var cLbl: ControlLabel; var cond: (Void -> Bool); }>);
         for (b in btns) {
             cLbl = new ControlLabel(b.acts, b.label, null, null, null, null);

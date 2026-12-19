@@ -27,10 +27,6 @@ class Saw extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var58: LibGroup;
-        var var21: FrameData;
         super.initGfx();
         var spr2: HSprite = this.spr;
         if (null != null) {
@@ -45,6 +41,7 @@ class Saw extends en.Bullet {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -58,6 +55,7 @@ class Saw extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var16: LibGroup;
             if (groupName2 == null) {
                 var16 = lib3.currentGroup;
             } else {
@@ -66,11 +64,13 @@ class Saw extends en.Bullet {
             spr2.group = var16;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var58: LibGroup;
             if (groupName3 == null) {
                 var58 = lib2.currentGroup;
             } else {
                 var58 = lib2.groups.get(groupName3);
             }
+            var var21: FrameData;
             if (var58 == null) {
                 var21 = null;
             } else {
@@ -103,10 +103,10 @@ class Saw extends en.Bullet {
     }
 
     public override function onStep(): Void {
-        var var3: LevelMap;
-        var var25: Bool;
         super.onStep();
+        var var25: Bool;
         if (this.ignoreWalls) {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {

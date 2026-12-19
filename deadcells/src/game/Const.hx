@@ -107,7 +107,6 @@ class Const {
 
     public static function getString0(k: String): String {
         var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var10: String;
         if (Data.truelle == null) {
             c = null;
         } else {
@@ -117,6 +116,7 @@ class Const {
             return null;
         }
         var cValue0: Dynamic = c.value0;
+        var var10: String;
         if (cValue0 == null) {
             var10 = null;
         } else {
@@ -127,7 +127,6 @@ class Const {
 
     public static function getString1(k: String): String {
         var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var10: String;
         if (Data.truelle == null) {
             c = null;
         } else {
@@ -137,6 +136,7 @@ class Const {
             return null;
         }
         var cValue1: Dynamic = c.value1;
+        var var10: String;
         if (cValue1 == null) {
             var10 = null;
         } else {
@@ -181,7 +181,6 @@ class Const {
 
     public static function getAverage0(k: String, rseed: Rand): Float {
         var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var21: String;
         if (Data.truelle == null) {
             c = null;
         } else {
@@ -204,6 +203,7 @@ class Const {
                     if (var13 != String) {
                         return 0.0;
                     }
+                    var var21: String;
                     if (cValue0 == null) {
                         var21 = null;
                     } else {
@@ -224,7 +224,6 @@ class Const {
 
     public static function getAverage1(k: String, rseed: Rand): Float {
         var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var21: String;
         if (Data.truelle == null) {
             c = null;
         } else {
@@ -247,6 +246,7 @@ class Const {
                     if (var13 != String) {
                         return 0.0;
                     }
+                    var var21: String;
                     if (cValue1 == null) {
                         var21 = null;
                     } else {
@@ -282,16 +282,6 @@ class Const {
 
     public static function scaleHeroValueToTier(base: Dynamic, tier: Int): Float {
         var var5: Float;
-        var var27: String;
-        var var15: Array<Float>;
-        var var41: Float;
-        var var19: Float;
-        var var51: Float;
-        var var63: Float;
-        var var76: Float;
-        var var94: Float;
-        var var110: Float;
-        var var118: Float;
         if (base == null) {
             var5 = 0.0;
         } else {
@@ -306,6 +296,7 @@ class Const {
                         if (var12 != String) {
                             var5 = 0.0;
                         } else {
+                            var var27: String;
                             if (base == null) {
                                 var27 = null;
                             } else {
@@ -314,18 +305,24 @@ class Const {
                             var5 = cast(Std.parseInt("0x" + var27.substr(1, 999)), Int);
                         }
                     } else {
+                        var var15: Array<Float>;
                         var15 = base;
                         if (var15.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var41: Float;
                                 var41 = var15[0];
+                                var var19: Float;
                                 if (null == null) {
                                     var19 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var51: Float;
                                     var51 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var51;
                                     var19 = 0.9 + ((Std.int(var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var63: Float;
                                 var63 = var41 * var19;
+                                var var76: Float;
                                 if (Type.typeof(var15[0]) == Type.ValueType.TInt) {
                                     var76 = Std.int((var63 > 0.0 ? var63 + 0.5 : (var63 < 0.0 ? var63 - 0.5 : 0.0)));
                                 } else {
@@ -340,10 +337,13 @@ class Const {
                                 var5 = (var15[0] + var15[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var94: Float;
                                     var94 = var15[0];
                                     var5 = var94 + Math.random() * (var15[1] - var94);
                                 } else {
+                                    var var110: Float;
                                     var110 = var15[0];
+                                    var var118: Float;
                                     var118 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var118;
                                     var5 = var110 + ((Std.int(var118) & 1073741823) : Int) % 10007 / 10007.0 * (var15[1] - var110);
@@ -360,16 +360,6 @@ class Const {
 
     public static function scaleValueToTier(base: Dynamic, tier: Int, scaleFactor: Float): Float {
         var var6: Float;
-        var var28: String;
-        var var16: Array<Float>;
-        var var42: Float;
-        var var20: Float;
-        var var52: Float;
-        var var64: Float;
-        var var77: Float;
-        var var95: Float;
-        var var111: Float;
-        var var119: Float;
         if (base == null) {
             var6 = 0.0;
         } else {
@@ -384,6 +374,7 @@ class Const {
                         if (var13 != String) {
                             var6 = 0.0;
                         } else {
+                            var var28: String;
                             if (base == null) {
                                 var28 = null;
                             } else {
@@ -392,18 +383,24 @@ class Const {
                             var6 = cast(Std.parseInt("0x" + var28.substr(1, 999)), Int);
                         }
                     } else {
+                        var var16: Array<Float>;
                         var16 = base;
                         if (var16.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var42: Float;
                                 var42 = var16[0];
+                                var var20: Float;
                                 if (null == null) {
                                     var20 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var52: Float;
                                     var52 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var52;
                                     var20 = 0.9 + ((Std.int(var52) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var64: Float;
                                 var64 = var42 * var20;
+                                var var77: Float;
                                 if (Type.typeof(var16[0]) == Type.ValueType.TInt) {
                                     var77 = Std.int((var64 > 0.0 ? var64 + 0.5 : (var64 < 0.0 ? var64 - 0.5 : 0.0)));
                                 } else {
@@ -418,10 +415,13 @@ class Const {
                                 var6 = (var16[0] + var16[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var95: Float;
                                     var95 = var16[0];
                                     var6 = var95 + Math.random() * (var16[1] - var95);
                                 } else {
+                                    var var111: Float;
                                     var111 = var16[0];
+                                    var var119: Float;
                                     var119 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var119;
                                     var6 = var111 + ((Std.int(var119) & 1073741823) : Int) % 10007 / 10007.0 * (var16[1] - var111);
@@ -438,16 +438,6 @@ class Const {
 
     public static function scaleMobValueToTier(base: Dynamic, tier: Int): Float {
         var var5: Float;
-        var var27: String;
-        var var15: Array<Float>;
-        var var41: Float;
-        var var19: Float;
-        var var51: Float;
-        var var63: Float;
-        var var76: Float;
-        var var94: Float;
-        var var110: Float;
-        var var118: Float;
         if (base == null) {
             var5 = 0.0;
         } else {
@@ -462,6 +452,7 @@ class Const {
                         if (var12 != String) {
                             var5 = 0.0;
                         } else {
+                            var var27: String;
                             if (base == null) {
                                 var27 = null;
                             } else {
@@ -470,18 +461,24 @@ class Const {
                             var5 = cast(Std.parseInt("0x" + var27.substr(1, 999)), Int);
                         }
                     } else {
+                        var var15: Array<Float>;
                         var15 = base;
                         if (var15.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var41: Float;
                                 var41 = var15[0];
+                                var var19: Float;
                                 if (null == null) {
                                     var19 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var51: Float;
                                     var51 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var51;
                                     var19 = 0.9 + ((Std.int(var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var63: Float;
                                 var63 = var41 * var19;
+                                var var76: Float;
                                 if (Type.typeof(var15[0]) == Type.ValueType.TInt) {
                                     var76 = Std.int((var63 > 0.0 ? var63 + 0.5 : (var63 < 0.0 ? var63 - 0.5 : 0.0)));
                                 } else {
@@ -496,10 +493,13 @@ class Const {
                                 var5 = (var15[0] + var15[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var94: Float;
                                     var94 = var15[0];
                                     var5 = var94 + Math.random() * (var15[1] - var94);
                                 } else {
+                                    var var110: Float;
                                     var110 = var15[0];
+                                    var var118: Float;
                                     var118 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var118;
                                     var5 = var110 + ((Std.int(var118) & 1073741823) : Int) % 10007 / 10007.0 * (var15[1] - var110);
@@ -516,16 +516,6 @@ class Const {
 
     public static function scaleMobLifeToTier(base: Dynamic, tier: Int): Float {
         var var5: Float;
-        var var27: String;
-        var var15: Array<Float>;
-        var var41: Float;
-        var var19: Float;
-        var var51: Float;
-        var var63: Float;
-        var var76: Float;
-        var var94: Float;
-        var var110: Float;
-        var var118: Float;
         if (base == null) {
             var5 = 0.0;
         } else {
@@ -540,6 +530,7 @@ class Const {
                         if (var12 != String) {
                             var5 = 0.0;
                         } else {
+                            var var27: String;
                             if (base == null) {
                                 var27 = null;
                             } else {
@@ -548,18 +539,24 @@ class Const {
                             var5 = cast(Std.parseInt("0x" + var27.substr(1, 999)), Int);
                         }
                     } else {
+                        var var15: Array<Float>;
                         var15 = base;
                         if (var15.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var41: Float;
                                 var41 = var15[0];
+                                var var19: Float;
                                 if (null == null) {
                                     var19 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var51: Float;
                                     var51 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var51;
                                     var19 = 0.9 + ((Std.int(var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var63: Float;
                                 var63 = var41 * var19;
+                                var var76: Float;
                                 if (Type.typeof(var15[0]) == Type.ValueType.TInt) {
                                     var76 = Std.int((var63 > 0.0 ? var63 + 0.5 : (var63 < 0.0 ? var63 - 0.5 : 0.0)));
                                 } else {
@@ -574,10 +571,13 @@ class Const {
                                 var5 = (var15[0] + var15[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var94: Float;
                                     var94 = var15[0];
                                     var5 = var94 + Math.random() * (var15[1] - var94);
                                 } else {
+                                    var var110: Float;
                                     var110 = var15[0];
+                                    var var118: Float;
                                     var118 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var118;
                                     var5 = var110 + ((Std.int(var118) & 1073741823) : Int) % 10007 / 10007.0 * (var15[1] - var110);
@@ -716,7 +716,6 @@ class Const {
     }
 
     public static function scaleHeroLifeToTier(base: Float, inventory: tool.Inventory, brutalityTier: Int, tacticTier: Int, survivalTier: Int): Int {
-        var var131: Int;
         var var13: Int = 0;
         var t: Int;
         var var23: Float;
@@ -725,6 +724,7 @@ class Const {
         if (inventory != null && inventory.hasItem("P_ScaledHealth")) {
             var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; } = Data.item.byId.get("P_ScaledHealth");
             var infTier1: String = inf.tier1;
+            var var131: Int;
             switch (infTier1) {
                 case "Brutality":
                     t = brutalityTier;
@@ -771,26 +771,26 @@ class Const {
     }
 
     public static function prettifyPrice(v: Float): Int {
-        var var3: Int;
-        var var13: Int;
-        var var20: Float;
-        var var30: Float;
         if (v < 10.0) {
             if (v > 0.0) {
+                var var3: Int;
                 var3 = Std.int(v + 0.5);
                 return (var3 < v ? var3 + 1 : var3);
             }
             if (v < 0.0) {
+                var var13: Int;
                 var13 = Std.int(v - 0.5);
                 return (var13 < v ? var13 + 1 : var13);
             }
             return 0;
         } else {
             if (v < 500.0) {
+                var var20: Float;
                 var20 = v / 10.0;
                 return Std.int((var20 > 0.0 ? var20 + 0.5 : (var20 < 0.0 ? var20 - 0.5 : 0.0))) * 10;
             }
             if (v < 5000.0) {
+                var var30: Float;
                 var30 = v / 50.0;
                 return Std.int((var30 > 0.0 ? var30 + 0.5 : (var30 < 0.0 ? var30 - 0.5 : 0.0))) * 50;
             }

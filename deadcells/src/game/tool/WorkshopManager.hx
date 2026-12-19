@@ -99,9 +99,9 @@ class WorkshopManager {
     }
 
     public function updateProperties(item: Item, r: Pkg_steam_ugc_Query_Result): Void {
+        var w: String = null;
         var def: String;
         var field2: Dynamic;
-        var w: String = null;
         if (item == null) {
             def = "";
         } else {
@@ -237,9 +237,8 @@ class WorkshopManager {
     }
 
     public function listPrint(prompt: String, defKey: String): Dynamic {
-        var e: { var key: String; var str: String; var val: Dynamic; };
-        var var20: ((Dynamic) -> Bool);
         var kl: Int = 0;
+        var e: { var key: String; var str: String; var val: Dynamic; };
         var e: { var key: String; var str: String; var val: Dynamic; } = null;
         for (e_it in this.promptList) {
             e = e_it;
@@ -265,6 +264,7 @@ class WorkshopManager {
     });
         var promptList2: { function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; } = this.promptList;
         var var19: (({ var key: String; var str: String; var val: Dynamic; }) -> Bool) = (o) -> o != null && o.key == k;
+        var var20: ((Dynamic) -> Bool);
         var20 = var19;
         e = Lambda.find(promptList2, var20);
         this.promptList = null;
@@ -282,11 +282,11 @@ class WorkshopManager {
     }
 
     public static function __anon_35923(q: __ClosureCtx_21820, this_: Bool): Void {
-        var r: Pkg_steam_ugc_Query_Result;
         if (!this_) {
             Sys.println("Error!");
             Sys.exit(1);
         }
+        var r: Pkg_steam_ugc_Query_Result;
         Sys.print("\r");
         var resultsReturned2: Int = (switch (q) { case __ClosureCtx_21820.Ctx(__param, _): __param; }).resultsReturned;
         if (resultsReturned2 > 0) {
@@ -356,13 +356,6 @@ class WorkshopManager {
     }
 
     public static function __anon_35932(r: __ClosureCtx_21836, path: Item): Void {
-        var warn: Array<Dynamic>;
-        var jsonStr: String;
-        var filesContent: haxe.ds.StringMap<Dynamic>;
-        var fileTree: haxe.ds.StringMap<Array<Dynamic>>;
-        var text: String;
-        var var108: hl.NativeArray<String>;
-        var var109: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<Dynamic>; };
         var shouldUpdateProps: Bool = true;
         if (shouldUpdateProps) {
             var h: ItemUpdate = ItemUpdate.start((switch (r) { case __ClosureCtx_21836.Ctx(_, _, _, _, __param): __param; }).appId, path.id);
@@ -377,14 +370,19 @@ class WorkshopManager {
                 h.setTags(["Language"]);
             } else {
                 h.removeKeyValueTag("warnMeta");
+                var warn: Array<Dynamic>;
                 warn = [false];
                 tool.mod.ModManager.instance.loadModPak((switch (r) { case __ClosureCtx_21836.Ctx(_, __param, _, _, _): __param; }) + "/res.pak");
+                var jsonStr: String;
                 jsonStr = hxd.Res.get_loader().loadCache("data.cdb", hxd.res.Resource).entry.getBytes().toString();
+                var filesContent: haxe.ds.StringMap<Dynamic>;
                 filesContent = new haxe.ds.StringMap<Dynamic>();
+                var fileTree: haxe.ds.StringMap<Array<Dynamic>>;
                 fileTree = new haxe.ds.StringMap<Array<Dynamic>>();
                 tool.mod.CDBManager.instance.expand(jsonStr, filesContent, fileTree);
                 tool.mod.CDBManager.instance.parseOverloadedCDB((__lam0: String, __lam1: hxd.fmt.pak.FileSystem.PakEntry, __lam2: String) -> __anon_35933(__ClosureCtx_21832.Ctx(warn, filesContent), __lam0, __lam1, __lam2), null, filesContent);
                 if (tool.mod.CDBManager.instance.linesIgnored.length > 0) {
+                    var text: String;
                     text = "This mod temper the DLC value of some CDB entries: ";
                     for (line in tool.mod.CDBManager.instance.linesIgnored) {
                         text = text + line + ", ";
@@ -397,7 +395,9 @@ class WorkshopManager {
                 } else {
                     h.addKeyValueTag("warnMeta", "false");
                 }
+                var var108: hl.NativeArray<String>;
                 var108 = new hl.NativeArray<String>(1);
+                var var109: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<Dynamic>; };
                 var109 = (switch (r) { case __ClosureCtx_21836.Ctx(_, _, __param, _, _): __param; });
                 var108[0] = var109.category;
                 h.setTags(cast hl.types.ArrayObj.alloc(var108));
@@ -729,19 +729,13 @@ class LangMod {
     }
 
     public static function __anon_35948(warnings: __ClosureCtx_21853, isCJK: EReg): String {
-        var var33: String;
-        var var58: String;
-        var outLeft: Bool;
-        var outRight: Bool;
-        var var85: String;
-        var var96: String;
-        var var108: String;
         var t: String = isCJK.matched(2);
         if (t == "img") {
             t = t + ":" + isCJK.matched(1);
         }
         if (!(switch (warnings) { case __ClosureCtx_21853.Ctx(_, _, _, __param): __param; }).remove(t)) {
             if (t.substr(0, 3) == "img") {
+                var var33: String;
                 var33 = 'Unknown image "${t.substr(4, null)}" in "${(switch (warnings) { case __ClosureCtx_21853.Ctx(_, _, __param, _): __param; })}".';
                 (switch (warnings) { case __ClosureCtx_21853.Ctx(__param, _, _, _): __param; }).push(var33);
             } else {
@@ -751,21 +745,27 @@ class LangMod {
             var inLeft: Bool = (new EReg("^\\s", "")).match(isCJK.matched(1));
             var inRight: Bool = (new EReg("\\s$", "")).match(isCJK.matched(1));
             if (inLeft || inRight) {
+                var var58: String;
                 var58 = "Space in tag content: " + isCJK.matched(0);
                 (switch (warnings) { case __ClosureCtx_21853.Ctx(__param, _, _, _): __param; }).push(var58);
             }
             if (!(switch (warnings) { case __ClosureCtx_21853.Ctx(_, __param, _, _): __param; })) {
+                var outLeft: Bool;
                 outLeft = isCJK.matchedLeft().length == 0 || (new EReg("(\\s|\"|\\(| |')$", "")).match(isCJK.matchedLeft()) || t == "img";
+                var outRight: Bool;
                 outRight = isCJK.matchedRight().length == 0 || (new EReg("^(\\s|\\.|,|\"|\\)| |:|!|\\?)", "")).match(isCJK.matchedRight()) || (new EReg("^\\{.*?@img\\}", "")).match(isCJK.matchedRight());
                 if (!outLeft && !outRight) {
+                    var var85: String;
                     var85 = "Missing space around tag: " + isCJK.matched(0);
                     (switch (warnings) { case __ClosureCtx_21853.Ctx(__param, _, _, _): __param; }).push(var85 + " in \"" + (switch (warnings) { case __ClosureCtx_21853.Ctx(_, _, __param, _): __param; }) + "\".");
                 } else {
                     if (!outLeft) {
+                        var var96: String;
                         var96 = "Missing space before tag: " + isCJK.matched(0);
                         (switch (warnings) { case __ClosureCtx_21853.Ctx(__param, _, _, _): __param; }).push(var96 + " in \"" + (switch (warnings) { case __ClosureCtx_21853.Ctx(_, _, __param, _): __param; }) + "\".");
                     } else {
                         if (!outRight) {
+                            var var108: String;
                             var108 = "Missing space after tag: " + isCJK.matched(0);
                             (switch (warnings) { case __ClosureCtx_21853.Ctx(__param, _, _, _): __param; }).push(var108 + " in \"" + (switch (warnings) { case __ClosureCtx_21853.Ctx(_, _, __param, _): __param; }) + "\".");
                         }

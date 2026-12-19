@@ -22,13 +22,6 @@ class HeroDeathRespawn extends GameCinematic {
     public var fxSb: HSpriteBatch;
 
     public function new(e: en.Hero) {
-        var cdInst: tool.Cooldown.CdInst;
-        var mob: en.Mob;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var181: Entity;
-        var var53: Bool;
-        var var56: Bool;
-        var var209: Bool;
         this.hero = e;
         if (this.hero.cd.fastCheck.exists(769654784)) {
             return;
@@ -50,12 +43,14 @@ class HeroDeathRespawn extends GameCinematic {
                 if (get2 != null) {
                     get2.frames = var75;
                 } else {
+                    var cdInst: tool.Cooldown.CdInst;
                     cdInst = new tool.Cooldown.CdInst(769654784, var75);
                     heroCd.fastCheck.set(769654784, cdInst);
                     heroCd.cdList.push(cdInst);
                 }
             }
         }
+        var mob: en.Mob;
         for (e1 in this.hero._level.entities) {
             e1.setAffectS(22, 99999.0);
             mob = Std.downcast(e1, en.Mob);
@@ -91,6 +86,7 @@ class HeroDeathRespawn extends GameCinematic {
                 if (get3 != null) {
                     get3.frames = var143;
                 } else {
+                    var cdInst2: tool.Cooldown.CdInst;
                     cdInst2 = new tool.Cooldown.CdInst(771751936, var143);
                     heroCd2.fastCheck.set(771751936, cdInst2);
                     heroCd2.cdList.push(cdInst2);
@@ -100,6 +96,7 @@ class HeroDeathRespawn extends GameCinematic {
         this.respawnCx = this.hero.cx;
         this.respawnCy = this.hero.cy;
         this.hero.setPosCase(0, 0, null, null);
+        var var181: Entity;
         if (this.hero.lastAtkData != null && this.hero.lastAtkData.source != null && Std.is(this.hero.lastAtkData.source, en.Mob)) {
             var181 = this.hero.lastAtkData.source;
         } else {
@@ -109,6 +106,7 @@ class HeroDeathRespawn extends GameCinematic {
         if (this.attacker != null) {
             var attacker2: Entity = this.attacker;
             mob = Std.downcast(attacker2, en.Mob);
+            var var53: Bool;
             if (mob != null) {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
@@ -117,6 +115,7 @@ class HeroDeathRespawn extends GameCinematic {
             } else {
                 var53 = false;
             }
+            var var56: Bool;
             if (var53) {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
@@ -125,6 +124,7 @@ class HeroDeathRespawn extends GameCinematic {
             } else {
                 var56 = false;
             }
+            var var209: Bool;
             if (var56) {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
@@ -243,15 +243,9 @@ class HeroDeathRespawn extends GameCinematic {
     }
 
     public function respawn(): Void {
-        var mob: en.Mob;
-        var corpse2: en.HeroDeadCorpse;
-        var var23: Room;
-        var var47: LevelMap;
-        var rTemplate2: String;
-        var zdoor: en.inter.ZDoor;
-        var entrance: en.inter.TrainingDoor;
         for (e in this.hero._level.entities) {
             e.removeAllAffects(22);
+            var mob: en.Mob;
             mob = Std.downcast(e, en.Mob);
             if (mob != null) {
                 mob.destroy();
@@ -262,10 +256,13 @@ class HeroDeathRespawn extends GameCinematic {
         var transitionId: String = null;
         if (pr.Game.ME.isTraining()) {
             if (this.corpse._level.map.id == "TrainingDojo") {
+                var corpse2: en.HeroDeadCorpse;
                 corpse2 = this.corpse;
+                var var23: Room;
                 if (corpse2._level == null) {
                     var23 = null;
                 } else {
+                    var var47: LevelMap;
                     if (corpse2._level == null) {
                         var47 = null;
                     } else {
@@ -273,7 +270,10 @@ class HeroDeathRespawn extends GameCinematic {
                     }
                     var23 = var47.getRoomAt(corpse2.cx, corpse2.cy);
                 }
+                var rTemplate2: String;
                 rTemplate2 = var23.rTemplate;
+                var zdoor: en.inter.ZDoor;
+                var entrance: en.inter.TrainingDoor;
                 switch (rTemplate2) {
                     case "TrainingBossCorridor", "TrainingDojoBig", "TrainingDojoClassic", "TrainingDojoDoor", "TrainingDojoDuel", "TrainingDojoLong", "TrainingDojoTransition":
                         zdoor = (pr.Level.inlineL41(this.hero._level.entitiesByClass, 3929) : Array<en.inter.ZDoor>)[0];

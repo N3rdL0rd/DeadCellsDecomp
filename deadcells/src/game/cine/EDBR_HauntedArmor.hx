@@ -313,8 +313,8 @@ class EDBR_HauntedArmor extends EnterDookuBRCineBase {
     }
 
     public override function canSkip(): Bool {
-        var var6: Null<Int>;
         var userStory: tool.StoryManager = pr.Game.ME.user.story;
+        var var6: Null<Int>;
         if (userStory.counters.exists("hasSeenDookuHMCine")) {
             var6 = userStory.counters.get("hasSeenDookuHMCine");
         } else {

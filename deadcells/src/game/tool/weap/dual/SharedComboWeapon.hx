@@ -12,11 +12,11 @@ class SharedComboWeapon extends tool.Cooldown.Weapon {
     }
 
     public override function get_cycle(): Int {
-        var sharedComboWeaponSharedCycle: Int;
-        var var8: Int;
         if (this.share) {
             if (this.skills != null) {
+                var sharedComboWeaponSharedCycle: Int;
                 sharedComboWeaponSharedCycle = tool.weap.dual.SharedComboWeapon.sharedCycle;
+                var var8: Int;
                 var8 = this.skills.length - 1;
                 return (sharedComboWeaponSharedCycle < var8 ? sharedComboWeaponSharedCycle : var8);
             }

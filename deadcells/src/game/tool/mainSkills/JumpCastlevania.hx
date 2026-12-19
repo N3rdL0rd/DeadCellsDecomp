@@ -17,60 +17,41 @@ class JumpCastlevania extends tool.mainSkills.Jump {
     }
 
     public override function passiveFixedUpdate(): Void {
-        var var9: LevelMap;
-        var var36: LevelMap;
-        var cx2: Int;
-        var var39: Int;
-        var yr2: Float;
-        var var13: LevelMap;
-        var groundYr: Float;
-        var var23: Bool;
-        var var63: LevelMap;
-        var var65: Int;
-        var var66: Int;
-        var hero3: en.Hero;
-        var var26: Bool;
-        var hero4: en.Hero;
-        var var89: LevelMap;
-        var var93: LevelMap;
-        var cx3: Int;
-        var cy2: Int;
-        var var29: Bool;
-        var var116: LevelMap;
-        var var120: Int;
-        var cy3: Int;
-        var var30: Bool;
-        var var196: Bool;
-        var var201: LevelMap;
-        var var205: Int;
-        var cy4: Int;
-        var var223: Bool;
-        var var225: LevelMap;
-        var var243: Bool;
         super.passiveFixedUpdate();
         if (this.cd.fastCheck.exists(1226833920)) {
             var hero2: en.Hero = this.hero;
+            var var23: Bool;
             if (hero2._level != null) {
+                var var9: LevelMap;
                 if (hero2._level == null) {
                     var9 = null;
                 } else {
                     var9 = hero2._level.map;
                 }
                 if (var9 != null) {
+                    var var36: LevelMap;
                     if (hero2._level == null) {
                         var36 = null;
                     } else {
                         var36 = hero2._level.map;
                     }
+                    var cx2: Int;
                     cx2 = hero2.cx;
+                    var var39: Int;
                     var39 = hero2.cy + 1;
+                    var var63: LevelMap;
+                    var var65: Int;
+                    var var66: Int;
                     if (cx2 < 0 || cx2 >= var36.wid || var39 < 0 || var39 >= var36.hei || var36.collisions[cx2 + var39 * var36.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = hero2.yr;
+                        var var13: LevelMap;
                         if (hero2._level == null) {
                             var13 = null;
                         } else {
                             var13 = hero2._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var13.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                         if (yr2 >= groundYr && hero2.dy == 0.0) {
                             var23 = true;
@@ -108,27 +89,36 @@ class JumpCastlevania extends tool.mainSkills.Jump {
             } else {
                 var23 = false;
             }
+            var var26: Bool;
             if (!var23) {
+                var hero3: en.Hero;
                 hero3 = this.hero;
                 var26 = hero3.collisionMode == CollisionMode.Ladder || hero3.collisionMode == CollisionMode.WallGrab;
             } else {
                 var26 = true;
             }
+            var var243: Bool;
             if (!var26 && this.hero.collisionMode != CollisionMode.Pully) {
+                var hero4: en.Hero;
                 hero4 = this.hero;
+                var var29: Bool;
                 if (hero4._level != null) {
+                    var var89: LevelMap;
                     if (hero4._level == null) {
                         var89 = null;
                     } else {
                         var89 = hero4._level.map;
                     }
                     if (var89 != null && !hero4.ignoreSlopes) {
+                        var var93: LevelMap;
                         if (hero4._level == null) {
                             var93 = null;
                         } else {
                             var93 = hero4._level.map;
                         }
+                        var cx3: Int;
                         cx3 = hero4.cx;
+                        var cy2: Int;
                         cy2 = hero4.cy;
                         var29 = cx3 >= 0 && cx3 < var93.wid && cy2 >= 0 && cy2 < var93.hei && var93.collisions[cx3 + cy2 * var93.wid] & 512 != 0;
                     } else {
@@ -138,16 +128,21 @@ class JumpCastlevania extends tool.mainSkills.Jump {
                     var29 = false;
                 }
                 if (var29) {
+                    var var196: Bool;
                     if (hero4.yr == 1.0) {
+                        var var116: LevelMap;
                         if (hero4._level == null) {
                             var116 = null;
                         } else {
                             var116 = hero4._level.map;
                         }
+                        var var120: Int;
                         var120 = hero4.cx + hero4.dir;
+                        var cy3: Int;
                         cy3 = hero4.cy;
                         if (var120 >= 0 && var120 < var116.wid && cy3 >= 0 && cy3 < var116.hei) {
                             if (var120 < 0 || var120 >= var116.wid || cy3 < 0 || cy3 >= var116.hei || var116.collisions[var120 + cy3 * var116.wid] & 225 == 1) {
+                                var var30: Bool;
                                 if (var120 >= 0 && var120 < var116.wid && cy3 >= 0 && cy3 < var116.hei) {
                                     if (var116.collisions[var120 + cy3 * var116.wid] & 8 != 0) {
                                         if (var120 < 0 || var120 >= var116.wid || cy3 + 1 < 0 || cy3 + 1 >= var116.hei || var116.collisions[var120 + (cy3 + 1) * var116.wid] & 1 != 0) {
@@ -171,19 +166,24 @@ class JumpCastlevania extends tool.mainSkills.Jump {
                     } else {
                         var196 = true;
                     }
+                    var var223: Bool;
                     if (!var196) {
+                        var var201: LevelMap;
                         if (hero4._level == null) {
                             var201 = null;
                         } else {
                             var201 = hero4._level.map;
                         }
+                        var var205: Int;
                         var205 = hero4.cx + hero4.dir;
+                        var cy4: Int;
                         cy4 = hero4.cy;
                         var223 = var205 >= 0 && var205 < var201.wid && cy4 >= 0 && cy4 < var201.hei && var201.collisions[var205 + cy4 * var201.wid] & 32 != 0;
                     } else {
                         var223 = true;
                     }
                     if (!var223) {
+                        var var225: LevelMap;
                         if (hero4._level == null) {
                             var225 = null;
                         } else {
@@ -213,31 +213,6 @@ class JumpCastlevania extends tool.mainSkills.Jump {
     }
 
     public override function normalJump(): Void {
-        var var93: Bool;
-        var var97: Int;
-        var var30: Bool;
-        var var109: Int;
-        var var32: Bool;
-        var var85: Float;
-        var parent2: tool.Controller;
-        var var148: Int;
-        var var158: Bool;
-        var var162: Int;
-        var var35: Bool;
-        var var174: Int;
-        var var37: Bool;
-        var var212: Float;
-        var parentGc: GamePad;
-        var var222: Float;
-        var var223: Float;
-        var var226: Int;
-        var var235: Float;
-        var var240: Float;
-        var var241: Float;
-        var var251: Float;
-        var hero4: en.Hero;
-        var dy2: Float;
-        var eDy: Float;
         super.normalJump();
         var hero2: en.Hero = this.hero;
         if (hero2.collisionMode == CollisionMode.Ladder || hero2.collisionMode == CollisionMode.WallGrab) {
@@ -251,15 +226,19 @@ class JumpCastlevania extends tool.mainSkills.Jump {
         var var9: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
         var movementSticks: Array<Int> = heroController.getMovementSticks(null);
         var leftDeadZone2: Null<Float> = heroController.leftDeadZone;
+        var var85: Float;
         if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
             var parent3: tool.Controller = heroController.parent;
             var var25: Int = parent3.get_bindings().primary[11];
+            var var93: Bool;
             if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var25 >= 0) {
                 var93 = hxd.Key.isDown(var25);
             } else {
                 var93 = false;
             }
+            var var30: Bool;
             if (!var93) {
+                var var97: Int;
                 var97 = parent3.get_bindings().secondary[11];
                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var97 >= 0) {
                     var30 = hxd.Key.isDown(var97);
@@ -269,7 +248,9 @@ class JumpCastlevania extends tool.mainSkills.Jump {
             } else {
                 var30 = true;
             }
+            var var32: Bool;
             if (!var30) {
+                var var109: Int;
                 var109 = parent3.get_bindings().third[11];
                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var109 >= 0) {
                     var32 = hxd.Key.isDown(var109);
@@ -282,14 +263,19 @@ class JumpCastlevania extends tool.mainSkills.Jump {
             if (!(!var32 && !parent3.padIsDown(parent3.get_bindings().padA[11]) && !parent3.padIsDown(parent3.get_bindings().padB[11])) || parent3.padIsDown(parent3.get_bindings().padC[11])) {
                 var85 = -1.0 * var9;
             } else {
+                var parent2: tool.Controller;
                 parent2 = heroController.parent;
+                var var148: Int;
                 var148 = parent2.get_bindings().primary[13];
+                var var158: Bool;
                 if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var148 >= 0) {
                     var158 = hxd.Key.isDown(var148);
                 } else {
                     var158 = false;
                 }
+                var var35: Bool;
                 if (!var158) {
+                    var var162: Int;
                     var162 = parent2.get_bindings().secondary[13];
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var162 >= 0) {
                         var35 = hxd.Key.isDown(var162);
@@ -299,7 +285,9 @@ class JumpCastlevania extends tool.mainSkills.Jump {
                 } else {
                     var35 = true;
                 }
+                var var37: Bool;
                 if (!var35) {
+                    var var174: Int;
                     var174 = parent2.get_bindings().third[13];
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var174 >= 0) {
                         var37 = hxd.Key.isDown(var174);
@@ -315,22 +303,30 @@ class JumpCastlevania extends tool.mainSkills.Jump {
                     if (heroController.parent.gc == null) {
                         var85 = 0.0;
                     } else {
+                        var var212: Float;
                         var212 = 0.0;
                         for (var216 in movementSticks) {
+                            var parentGc: GamePad;
                             parentGc = heroController.parent.gc;
+                            var var222: Float;
                             if (leftDeadZone2 == null) {
                                 var222 = -1.0;
                             } else {
+                                var var223: Float;
                                 var223 = cast(leftDeadZone2, Float);
                                 var222 = (var223 < 0.0 ? 0.0 : (var223 > 1.0 ? 1.0 : var223));
                             }
+                            var var241: Float;
                             if (parentGc.device != null) {
+                                var var226: Int;
                                 var226 = GamePad.MAPPING[var216];
+                                var var235: Float;
                                 if (var226 > -1 && var226 < parentGc.device.values.length) {
                                     var235 = parentGc.device.values[var226];
                                 } else {
                                     var235 = 0.0;
                                 }
+                                var var240: Float;
                                 if (var222 < 0.0) {
                                     var240 = parentGc.deadZone;
                                 } else {
@@ -352,6 +348,7 @@ class JumpCastlevania extends tool.mainSkills.Jump {
         var isNeutral: Bool = var85 == 0.0;
         this.hero.dy = -cast(this.skillInfos.props.power, Float);
         var hero3: en.Hero = this.hero;
+        var var251: Float;
         if (isNeutral) {
             var251 = 0.0;
         } else {
@@ -360,8 +357,11 @@ class JumpCastlevania extends tool.mainSkills.Jump {
         hero3.dx = var251;
         for (e in (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 63654) : Array<en.inter.Elevator>)) {
             if (e.dy < 0.0 && e.isSnapping(this.hero)) {
+                var hero4: en.Hero;
                 hero4 = this.hero;
+                var dy2: Float;
                 dy2 = hero4.dy;
+                var eDy: Float;
                 eDy = e.dy;
                 hero4.dy = dy2 + eDy;
             }
@@ -379,20 +379,6 @@ class JumpCastlevania extends tool.mainSkills.Jump {
     }
 
     public function onEndJump(): Void {
-        var var16: LevelMap;
-        var var74: LevelMap;
-        var cx2: Int;
-        var var77: Int;
-        var yr2: Float;
-        var var20: LevelMap;
-        var groundYr: Float;
-        var var29: Bool;
-        var var102: LevelMap;
-        var var104: Int;
-        var var105: Int;
-        var anim: AnimManager;
-        var var128: Bool;
-        var heroCd3: tool.Cooldown;
         var cd2: tool.Cooldown = this.cd;
         cd2._unsetK(1226833920);
         this.hero.tempFrict = -1.0;
@@ -402,27 +388,38 @@ class JumpCastlevania extends tool.mainSkills.Jump {
         heroCd2._unsetK(1233125376);
         if (this.hero.spr != null) {
             var hero2: en.Hero = this.hero;
+            var var29: Bool;
             if (hero2._level != null) {
+                var var16: LevelMap;
                 if (hero2._level == null) {
                     var16 = null;
                 } else {
                     var16 = hero2._level.map;
                 }
                 if (var16 != null) {
+                    var var74: LevelMap;
                     if (hero2._level == null) {
                         var74 = null;
                     } else {
                         var74 = hero2._level.map;
                     }
+                    var cx2: Int;
                     cx2 = hero2.cx;
+                    var var77: Int;
                     var77 = hero2.cy + 1;
+                    var var102: LevelMap;
+                    var var104: Int;
+                    var var105: Int;
                     if (cx2 < 0 || cx2 >= var74.wid || var77 < 0 || var77 >= var74.hei || var74.collisions[cx2 + var77 * var74.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = hero2.yr;
+                        var var20: LevelMap;
                         if (hero2._level == null) {
                             var20 = null;
                         } else {
                             var20 = hero2._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var20.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                         if (yr2 >= groundYr && hero2.dy == 0.0) {
                             var29 = true;
@@ -460,7 +457,9 @@ class JumpCastlevania extends tool.mainSkills.Jump {
             } else {
                 var29 = false;
             }
+            var var128: Bool;
             if (var29) {
+                var anim: AnimManager;
                 anim = this.hero.spr.get_anim();
                 var128 = !anim.destroyed && anim.stack.length > 0 && anim.stack[0].group == "richterMode_backflip";
             } else {
@@ -468,6 +467,7 @@ class JumpCastlevania extends tool.mainSkills.Jump {
             }
             if (var128) {
                 this.hero.spr.get_anim().play("richterMode_backflip_end", null, null);
+                var heroCd3: tool.Cooldown;
                 heroCd3 = this.hero.cd;
                 heroCd3._setF(1233125376, 0.2 * this.hero.cd.baseFps, false);
             }

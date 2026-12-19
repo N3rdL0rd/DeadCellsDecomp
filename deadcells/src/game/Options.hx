@@ -538,18 +538,6 @@ class Options {
     }
 
     public static function dumpControllerConfig(_gamepad: Dynamic, _keyboard: Dynamic, isNormalBindings: Bool): Void {
-        var var12: tool.Controller.BindingProfiles;
-        var var19: Null<Int>;
-        var var15: tool.Controller.BindingProfiles;
-        var var47: Null<Int>;
-        var var21: tool.Controller.BindingProfiles;
-        var var55: Null<Int>;
-        var var24: tool.Controller.BindingProfiles;
-        var var32: tool.Controller.BindingProfiles;
-        var var33: tool.Controller.BindingProfiles;
-        var var80: Null<Int>;
-        var var83: Null<Int>;
-        var var86: Null<Int>;
         var ctrl: tool.Controller = Boot.ME.controller;
         var var7: Int = 0;
         while (var7 < 38) {
@@ -599,52 +587,61 @@ class Options {
                 default: null;
             }
             var name: String = var11.toLowerCase();
+            var var12: tool.Controller.BindingProfiles;
             if (isNormalBindings) {
                 var12 = ctrl.normalBindings;
             } else {
                 var12 = ctrl.customBindings;
             }
             var var10: Int = var12.padA[idx];
+            var var19: Null<Int>;
             if (var10 < 0) {
                 var19 = null;
             } else {
                 var19 = var10;
             }
+            var var15: tool.Controller.BindingProfiles;
             if (isNormalBindings) {
                 var15 = ctrl.normalBindings;
             } else {
                 var15 = ctrl.customBindings;
             }
             var var43: Int = var15.padB[idx];
+            var var47: Null<Int>;
             if (var43 < 0) {
                 var47 = null;
             } else {
                 var47 = var43;
             }
+            var var21: tool.Controller.BindingProfiles;
             if (isNormalBindings) {
                 var21 = ctrl.normalBindings;
             } else {
                 var21 = ctrl.customBindings;
             }
             var var51: Int = var21.padC[idx];
+            var var55: Null<Int>;
             if (var51 < 0) {
                 var55 = null;
             } else {
                 var55 = var51;
             }
             Reflect.setField(_gamepad, name, [var19, var47, var55]);
+            var var24: tool.Controller.BindingProfiles;
             if (isNormalBindings) {
                 var24 = ctrl.normalBindings;
             } else {
                 var24 = ctrl.customBindings;
             }
             var var63: Int = var24.primary[idx];
+            var var32: tool.Controller.BindingProfiles;
             if (isNormalBindings) {
                 var32 = ctrl.normalBindings;
             } else {
                 var32 = ctrl.customBindings;
             }
             var var68: Int = var32.secondary[idx];
+            var var33: tool.Controller.BindingProfiles;
             if (isNormalBindings) {
                 var33 = ctrl.normalBindings;
             } else {
@@ -652,18 +649,21 @@ class Options {
             }
             var var73: Int = var33.third[idx];
             var var79: hl.NativeArray<Dynamic> = new hl.NativeArray<Dynamic>(4);
+            var var80: Null<Int>;
             if (var63 < 0) {
                 var80 = null;
             } else {
                 var80 = var63;
             }
             var79[0] = var80;
+            var var83: Null<Int>;
             if (var68 < 0) {
                 var83 = null;
             } else {
                 var83 = var68;
             }
             var79[1] = var83;
+            var var86: Null<Int>;
             if (var73 < 0) {
                 var86 = null;
             } else {
@@ -690,8 +690,6 @@ class Options {
     }
 
     public static function load(): Options {
-        var var353: Int;
-        var var354: Int;
         var setObjectFields: Array<((Dynamic, Dynamic) -> Void)> = [null];
         var var40: ((Dynamic, Dynamic) -> Void) = function(obj: Dynamic, other: Dynamic) {
         var field: Dynamic;
@@ -1111,7 +1109,9 @@ class Options {
         if (o.titleScreen == 2) {
             var var352: Bool = tool.DLC.installMaskCacheDirty;
             if (var352) {
+                var var353: Int;
                 var353 = 0;
+                var var354: Int;
                 var354 = 1;
                 for (var33 in Type.allEnums(tool.DLCId)) {
                     if (Api.isDlcInstalled(tool.DLC.getSteamId(var33))) {
@@ -1188,11 +1188,11 @@ class Options {
     }
 
     public function get_foodKindEnum(): FoodKind {
-        var field2: Dynamic;
-        var opt2: Dynamic;
         var meta: Dynamic = haxe.rtti.Meta.getFields(FoodKind);
         for (k in Reflect.fields(meta)) {
+            var field2: Dynamic;
             field2 = Reflect.field(meta, k);
+            var opt2: Dynamic;
             opt2 = (field2 : Dynamic).opt;
             if ((field2 : Dynamic).opt[0] == this.foodKind) {
                 return Type.createEnum(FoodKind, k, null);
@@ -1202,23 +1202,23 @@ class Options {
     }
 
     public function get_musicKind(): String {
-        var packDlc: String;
-        var enumFromCdbId: tool.DLCId;
-        var var15: Bool;
-        var var25: Int;
-        var var26: Int;
         var varArr2_1210 = (cast (cast (Data.musicPack.all)) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }>);
         var varI2_1210: Int = 0;
         while (true) {
             if (varI2_1210 >= varArr2_1210.length) break;
             var pack = varArr2_1210[varI2_1210++];
+            var var15: Bool;
             if (pack.folderName == this.musicFolder) {
+                var packDlc: String;
                 packDlc = pack.dlc;
                 if (packDlc != null) {
+                    var enumFromCdbId: tool.DLCId;
                     enumFromCdbId = tool.DLC.getEnumFromCdbId(packDlc);
                     var15 = tool.DLC.installMaskCacheDirty;
                     if (var15) {
+                        var var25: Int;
                         var25 = 0;
+                        var var26: Int;
                         var26 = 1;
                         for (var21 in Type.allEnums(tool.DLCId)) {
                             if (Api.isDlcInstalled(tool.DLC.getSteamId(var21))) {
@@ -1332,18 +1332,6 @@ class Options {
 
     public function applyVolumes(): Void {
         var var1: Float;
-        var var5: Float;
-        var var18: Float;
-        var var24: Float;
-        var var30: Float;
-        var var36: Float;
-        var var9: Float;
-        var var50: Float;
-        var var58: Float;
-        var var66: Float;
-        var var74: Float;
-        var var82: Float;
-        var var90: Float;
         if (this.mute) {
             var1 = 0.0;
         } else {
@@ -1352,6 +1340,7 @@ class Options {
         hxd.snd.Manager.get().masterVolume = var1;
         if (Audio.ME != null) {
             var musicChanGroup2: hxd.snd.ChannelGroup = Audio.ME.musicChanGroup;
+            var var5: Float;
             if (this.mute) {
                 var5 = 0.0;
             } else {
@@ -1359,6 +1348,7 @@ class Options {
             }
             musicChanGroup2.set_volume(var5);
             var jingleChanGroup2: hxd.snd.ChannelGroup = Audio.ME.jingleChanGroup;
+            var var18: Float;
             if (this.mute) {
                 var18 = 0.0;
             } else {
@@ -1366,6 +1356,7 @@ class Options {
             }
             jingleChanGroup2.set_volume(var18);
             var sfxChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxChanGroup;
+            var var24: Float;
             if (this.mute) {
                 var24 = 0.0;
             } else {
@@ -1373,6 +1364,7 @@ class Options {
             }
             sfxChanGroup2.set_volume(var24);
             var uiChanGroup2: hxd.snd.ChannelGroup = Audio.ME.uiChanGroup;
+            var var30: Float;
             if (this.mute) {
                 var30 = 0.0;
             } else {
@@ -1380,6 +1372,7 @@ class Options {
             }
             uiChanGroup2.set_volume(var30);
             var ambientChanGroup2: hxd.snd.ChannelGroup = Audio.ME.ambientChanGroup;
+            var var36: Float;
             if (this.mute) {
                 var36 = 0.0;
             } else {
@@ -1388,6 +1381,7 @@ class Options {
             ambientChanGroup2.set_volume(var36);
             var sfxActiveChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxActiveChanGroup;
             var sfxActVolume2: Float = this.sfxActVolume;
+            var var9: Float;
             if (this.mute) {
                 var9 = 0.0;
             } else {
@@ -1396,6 +1390,7 @@ class Options {
             sfxActiveChanGroup2.set_volume(sfxActVolume2 * var9);
             var sfxEnmChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxEnmChanGroup;
             var sfxEnmVolume2: Float = this.sfxEnmVolume;
+            var var50: Float;
             if (this.mute) {
                 var50 = 0.0;
             } else {
@@ -1404,6 +1399,7 @@ class Options {
             sfxEnmChanGroup2.set_volume(sfxEnmVolume2 * var50);
             var sfxEnvChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxEnvChanGroup;
             var sfxEnvVolume2: Float = this.sfxEnvVolume;
+            var var58: Float;
             if (this.mute) {
                 var58 = 0.0;
             } else {
@@ -1412,6 +1408,7 @@ class Options {
             sfxEnvChanGroup2.set_volume(sfxEnvVolume2 * var58);
             var sfxHeroChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxHeroChanGroup;
             var sfxHeroVolume2: Float = this.sfxHeroVolume;
+            var var66: Float;
             if (this.mute) {
                 var66 = 0.0;
             } else {
@@ -1420,6 +1417,7 @@ class Options {
             sfxHeroChanGroup2.set_volume(sfxHeroVolume2 * var66);
             var sfxInterChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxInterChanGroup;
             var sfxInterVolume2: Float = this.sfxInterVolume;
+            var var74: Float;
             if (this.mute) {
                 var74 = 0.0;
             } else {
@@ -1428,6 +1426,7 @@ class Options {
             sfxInterChanGroup2.set_volume(sfxInterVolume2 * var74);
             var sfxNpcChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxNpcChanGroup;
             var sfxNpcVolume2: Float = this.sfxNpcVolume;
+            var var82: Float;
             if (this.mute) {
                 var82 = 0.0;
             } else {
@@ -1436,6 +1435,7 @@ class Options {
             sfxNpcChanGroup2.set_volume(sfxNpcVolume2 * var82);
             var sfxWeaponChanGroup2: hxd.snd.ChannelGroup = Audio.ME.sfxWeaponChanGroup;
             var sfxWeapVolume2: Float = this.sfxWeapVolume;
+            var var90: Float;
             if (this.mute) {
                 var90 = 0.0;
             } else {
@@ -1453,7 +1453,6 @@ class Options {
     }
 
     public function setPadMapping(act: Int, key: Int): Void {
-        var var17: Bool;
         if (this.get_gamepad() == null) {
             this.set_gamepad({});
         }
@@ -1501,6 +1500,7 @@ class Options {
         }
         var field: String = var7.toLowerCase();
         var previousKey: Dynamic = Reflect.getProperty(this.get_gamepad(), field);
+        var var17: Bool;
         if (!this.isEditingCustomBindings) {
             var var6: Int = -1;
             var var12: Int = -1;
@@ -1686,11 +1686,6 @@ class Options {
     }
 
     public function setKeyMapping(act: Int, idx: Int, key: Null<Int>): Void {
-        var previousKey: Null<Int>;
-        var var25: Bool;
-        var otherInput: Array<Null<Int>>;
-        var tempKey: Int;
-        var otherInputLength: Int;
         if (this.get_keyboard() == null) {
             this.set_keyboard({});
         }
@@ -1738,11 +1733,13 @@ class Options {
         }
         var field: String = var8.toLowerCase();
         var input: Array<Null<Int>> = Reflect.field(this.get_keyboard(), field);
+        var previousKey: Null<Int>;
         if (input == null) {
             input = ([] : Array<Null<Int>>);
             previousKey = null;
         }
         previousKey = input[idx];
+        var var25: Bool;
         if (!this.isEditingCustomBindings) {
             var var33: Int = -1;
             var var34: Int = -1;
@@ -1760,9 +1757,12 @@ class Options {
         if (var25) {
             var previousAction: String = this.getKeyMapping(key);
             if (previousAction != null) {
+                var otherInput: Array<Null<Int>>;
                 otherInput = Reflect.field(this.get_keyboard(), previousAction);
                 if (otherInput != null) {
+                    var tempKey: Int;
                     tempKey = cast(key, Int);
+                    var otherInputLength: Int;
                     otherInputLength = otherInput.length;
                     for (i in 0...otherInputLength) {
                         if (otherInput[i] != null && otherInput[i] == tempKey) {
@@ -1818,13 +1818,11 @@ class Options {
     }
 
     public function getKeyMapping(key: Null<Int>): String {
-        var var11: String;
-        var field: String;
-        var keyArray: Array<Null<Int>>;
         if (this.get_keyboard() == null) {
             this.set_keyboard({});
         }
         for (action in Options.keyboardRestrainedMultibindActions) {
+            var var11: String;
             var11 = switch (action) {
                 case 0: "JUMP";
                 case 1: "DODGE";
@@ -1867,7 +1865,9 @@ class Options {
                 case 38: "LENGTH";
                 default: null;
             }
+            var field: String;
             field = var11.toLowerCase();
+            var keyArray: Array<Null<Int>>;
             keyArray = Reflect.getProperty(this.get_keyboard(), field);
             for (value in keyArray) {
                 if (value == key) {
@@ -1896,9 +1896,9 @@ class Options {
     }
 
     public function resetStickMapping(stickOption: Int, padKeys: Array<Int>): Void {
-        var action: String;
         if (stickOption != 2) {
             for (key in padKeys) {
+                var action: String;
                 action = this.getPadMapping(key);
                 if (action != null) {
                     Reflect.setField(this.get_gamepad(), action, [28, null, null]);
@@ -1908,38 +1908,38 @@ class Options {
     }
 
     public function configController(resetSticksAndDpad: Null<Bool> = false): Void {
-        var directionBinds0: Array<Null<Int>>;
-        var directionBinds1: Array<Null<Int>>;
-        var directionBinds2: Array<Null<Int>>;
-        var cameraBinds0: Array<Null<Int>>;
-        var cameraBinds1: Array<Null<Int>>;
-        var cameraBinds2: Array<Null<Int>>;
         this.resetSticksMapping();
+        var directionBinds0: Array<Null<Int>>;
         if (this.lstickFunction == 0 && !cast(resetSticksAndDpad, Bool)) {
             directionBinds0 = [21, 17, 20, 18];
         } else {
             directionBinds0 = [29, 29, 29, 29];
         }
+        var directionBinds1: Array<Null<Int>>;
         if (this.rstickFunction == 0 && !cast(resetSticksAndDpad, Bool)) {
             directionBinds1 = [27, 23, 26, 24];
         } else {
             directionBinds1 = [29, 29, 29, 29];
         }
+        var directionBinds2: Array<Null<Int>>;
         if (this.dpadFunction == 0 && !cast(resetSticksAndDpad, Bool)) {
             directionBinds2 = [12, 14, 13, 15];
         } else {
             directionBinds2 = [29, 29, 29, 29];
         }
+        var cameraBinds0: Array<Null<Int>>;
         if (this.lstickFunction == 1 && !cast(resetSticksAndDpad, Bool)) {
             cameraBinds0 = [21, 17, 20, 18];
         } else {
             cameraBinds0 = [29, 29, 29, 29];
         }
+        var cameraBinds1: Array<Null<Int>>;
         if (this.rstickFunction == 1 && !cast(resetSticksAndDpad, Bool)) {
             cameraBinds1 = [27, 23, 26, 24];
         } else {
             cameraBinds1 = [29, 29, 29, 29];
         }
+        var cameraBinds2: Array<Null<Int>>;
         if (this.dpadFunction == 1 && !cast(resetSticksAndDpad, Bool)) {
             cameraBinds2 = [12, 14, 13, 15];
         } else {

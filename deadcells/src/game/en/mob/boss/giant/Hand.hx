@@ -93,8 +93,8 @@ class Hand extends en.mob.boss.giant.HandBase {
     }
 
     public override function onRecover(): Void {
-        var var3: en.mob.boss.giant.Hand;
         this.setCollisions(false);
+        var var3: en.mob.boss.giant.Hand;
         if (this.right) {
             var3 = this.giant.leftHand;
         } else {
@@ -105,12 +105,6 @@ class Hand extends en.mob.boss.giant.HandBase {
     }
 
     public override function chooseAction(): en.mob.boss.giant.GHAction {
-        var var18: en.mob.boss.giant.GHAction;
-        var actionDeck: RandDeck;
-        var maxTries: Int;
-        var tries: Int;
-        var canChooseAction2: Bool;
-        var var12: en.mob.boss.giant.Hand;
         var newAction: en.mob.boss.giant.GHAction = en.mob.boss.giant.GHAction.GH_Idle;
         if (this.giant.forcedNextAttack != null) {
             newAction = this.giant.forcedNextAttack;
@@ -120,6 +114,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             this.giant.forcedNextAttack = null;
         } else {
             if (this.superCharges >= 3) {
+                var var18: en.mob.boss.giant.GHAction;
                 if (this.right) {
                     var18 = en.mob.boss.giant.GHAction.GH_StompHell;
                 } else {
@@ -127,6 +122,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                 }
                 newAction = var18;
             } else {
+                var actionDeck: RandDeck;
                 if (this.giant.handSecondActionDeck()) {
                     actionDeck = en.mob.boss.giant.Hand.actionDeck2;
                 } else {
@@ -134,7 +130,9 @@ class Hand extends en.mob.boss.giant.HandBase {
                 }
                 newAction = actionDeck.pop();
                 if (en.mob.boss.giant.Hand.lastAction != null) {
+                    var maxTries: Int;
                     maxTries = actionDeck.size;
+                    var tries: Int;
                     tries = 0;
                     while (!this.canChooseAction(newAction)) {
                         if (tries >= maxTries) {
@@ -143,6 +141,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                         newAction = actionDeck.pop();
                         tries++;
                     }
+                    var canChooseAction2: Bool;
                     canChooseAction2 = this.canChooseAction(newAction);
                     if (!canChooseAction2) {
                         newAction = en.mob.boss.giant.GHAction.GH_Idle;
@@ -151,6 +150,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             }
         }
         if (newAction == en.mob.boss.giant.GHAction.GH_DoubleStomp) {
+            var var12: en.mob.boss.giant.Hand;
             if (this.right) {
                 var12 = this.giant.leftHand;
             } else {
@@ -168,39 +168,39 @@ class Hand extends en.mob.boss.giant.HandBase {
     }
 
     public override function updateGrounded(): Void {
-        var var4: LevelMap;
-        var var25: LevelMap;
-        var cx2: Int;
-        var var27: Int;
-        var yr2: Float;
-        var var9: LevelMap;
-        var groundYr: Float;
-        var var19: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         this.hasGravity = true;
+        var var19: Bool;
         if (this._level != null) {
+            var var4: LevelMap;
             if (this._level == null) {
                 var4 = null;
             } else {
                 var4 = this._level.map;
             }
             if (var4 != null) {
+                var var25: LevelMap;
                 if (this._level == null) {
                     var25 = null;
                 } else {
                     var25 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var27: Int;
                 var27 = this.cy + 1;
+                var var51: LevelMap;
+                var var53: Int;
+                var var54: Int;
                 if (cx2 < 0 || cx2 >= var25.wid || var27 < 0 || var27 >= var25.hei || var25.collisions[cx2 + var27 * var25.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var9: LevelMap;
                     if (this._level == null) {
                         var9 = null;
                     } else {
                         var9 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var19 = true;
@@ -245,33 +245,12 @@ class Hand extends en.mob.boss.giant.HandBase {
     }
 
     public override function updateDoubleStomp(): Void {
-        var var9: en.mob.boss.giant.Hand;
-        var var96: en.mob.boss.giant.Hand;
-        var var103: Float;
-        var var18: en.mob.boss.giant.Hand;
-        var var112: Float;
-        var var121: Float;
-        var var19: Bool;
-        var oldSkill: OldSkill;
-        var var138: en.mob.boss.giant.Hand;
-        var oldSkill2: OldSkill;
-        var keepGoing: Bool;
-        var dir: Int;
-        var var193: Int;
-        var cx: Int;
-        var var38: LevelMap;
-        var var203: Int;
-        var var40: Bool;
-        var var217: LevelMap;
-        var var222: Int;
-        var var239: Bool;
-        var var47: (Void -> Void);
-        var cd2: tool.Cooldown;
-        var oldSkill3: OldSkill;
         this.hasGravity = false;
+        var cx: Int;
         if (this.cd.fastCheck.exists(1084227584)) {
             var targetX: Int = (this.giant.combatZoneCXMid + (this.right ? 2 : -2)) * 24;
             var giantCombatZoneCXMid: Int = this.giant.combatZoneCXMid;
+            var var9: en.mob.boss.giant.Hand;
             if (this.right) {
                 var9 = this.giant.leftHand;
             } else {
@@ -281,35 +260,44 @@ class Hand extends en.mob.boss.giant.HandBase {
             var var72: Float = (this.cx + this.xr) * 24.0;
             var var77: Float = (this.cy + this.yr) * 24.0;
             var var85: Float = (this.giant.combatZoneCYMax - 1 - 5) * 24;
+            var var19: Bool;
             if (Math.sqrt((var72 - targetX) * (var72 - targetX) + (var77 - var85) * (var77 - var85)) < 2.0) {
+                var var96: en.mob.boss.giant.Hand;
                 if (this.right) {
                     var96 = this.giant.leftHand;
                 } else {
                     var96 = this.giant.rightHand;
                 }
+                var var103: Float;
                 var103 = (var96.cx + var96.xr) * 24.0;
+                var var18: en.mob.boss.giant.Hand;
                 if (this.right) {
                     var18 = this.giant.leftHand;
                 } else {
                     var18 = this.giant.rightHand;
                 }
+                var var112: Float;
                 var112 = (var18.cy + var18.yr) * 24.0;
+                var var121: Float;
                 var121 = (this.giant.combatZoneCYMax - 1 - 5) * 24;
                 var19 = Math.sqrt((var103 - otherTargetX) * (var103 - otherTargetX) + (var112 - var121) * (var112 - var121)) < 2.0;
             } else {
                 var19 = false;
             }
             if (var19) {
+                var oldSkill: OldSkill;
                 oldSkill = super.getOldSkill("doubleStomp");
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "doubleStomp";
                 }
                 Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
+                var var138: en.mob.boss.giant.Hand;
                 if (this.right) {
                     var138 = this.giant.leftHand;
                 } else {
                     var138 = this.giant.rightHand;
                 }
+                var oldSkill2: OldSkill;
                 oldSkill2 = var138.getOldSkill("doubleStomp");
                 if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "doubleStomp";
@@ -325,34 +313,44 @@ class Hand extends en.mob.boss.giant.HandBase {
             var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("doubleStomp");
             this.dy += cast(inf.props.speed, Float);
             if ((this.cy + this.yr) * 24.0 >= (this.giant.combatZoneCYMax - 1 + 1) * 24) {
+                var keepGoing: Bool;
                 keepGoing = true;
+                var dir: Int;
                 dir = (this.right ? 1 : -1);
+                var var193: Int;
                 var193 = this.giant.combatZoneCWid + 2;
                 for (d in 0...var193) {
                     cx = this.cx + -dir * 2 + d * dir;
+                    var var40: Bool;
                     if (keepGoing) {
+                        var var38: LevelMap;
                         if (this._level == null) {
                             var38 = null;
                         } else {
                             var38 = this._level.map;
                         }
+                        var var203: Int;
                         var203 = this.giant.combatZoneCYMax - 1 + 1;
                         var40 = cx < 0 || cx >= var38.wid || var203 < 0 || var203 >= var38.hei || var38.collisions[cx + var203 * var38.wid] & 1 != 0;
                     } else {
                         var40 = false;
                     }
+                    var var239: Bool;
                     if (var40) {
+                        var var217: LevelMap;
                         if (this._level == null) {
                             var217 = null;
                         } else {
                             var217 = this._level.map;
                         }
+                        var var222: Int;
                         var222 = this.giant.combatZoneCYMax - 1;
                         var239 = !(cx < 0 || cx >= var217.wid || var222 < 0 || var222 >= var217.hei || var217.collisions[cx + var222 * var217.wid] & 1 != 0);
                     } else {
                         var239 = false;
                     }
                     if (var239) {
+                        var var47: (Void -> Void);
                         var47 = () -> __anon_30279(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cx + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
                         this.delayer.addS(null, var47, d * 0.05);
                     } else {
@@ -361,6 +359,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                 }
                 this._level.viewport.shakeS(0.0, 3.0, 2.0);
                 this._level.viewport.bumpAng(1.57, 6.0);
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._unsetK(1080033280);
                 super.lockAiS(inf.lockAiAfter);
@@ -368,6 +367,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                 this.delayer.addS("resetAction", this.resetAction, inf.lockAiAfter);
                 if (this.right) {
                     this.giant.createStalactiteWave();
+                    var oldSkill3: OldSkill;
                     oldSkill3 = super.getOldSkill("doubleStomp");
                     if (!Std.is(oldSkill3, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "doubleStomp";
@@ -379,97 +379,88 @@ class Hand extends en.mob.boss.giant.HandBase {
     }
 
     public override function updateStompHell(): Void {
-        var keepLeft: Bool;
-        var keepRight: Bool;
-        var giantCombatZoneCWid: Int;
-        var cxL: Int;
-        var cxR: Int;
-        var var20: LevelMap;
-        var var84: Int;
-        var var23: Bool;
-        var var98: LevelMap;
-        var var103: Int;
-        var var120: Bool;
-        var var31: (Void -> Void);
-        var var140: LevelMap;
-        var var147: Int;
-        var var36: Bool;
-        var var165: LevelMap;
-        var var170: Int;
-        var var187: Bool;
-        var var206: (Void -> Void);
-        var oldSkill: OldSkill;
-        var cd2: tool.Cooldown;
-        var dlen: Float;
-        var targetX: Float;
-        var var283: Float;
-        var var289: Float;
-        var var298: Float;
-        var cd3: tool.Cooldown;
-        var cd4: tool.Cooldown;
         this.hasGravity = false;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("stompHell");
         if (this.cd.fastCheck.exists(142606336)) {
             if (this.cd.fastCheck.exists(144703488)) {
                 this.dy += cast(inf.props.speed, Float);
                 if ((this.cy + this.yr) * 24.0 >= (this.giant.combatZoneCYMax - 1 + 1) * 24) {
+                    var keepLeft: Bool;
                     keepLeft = true;
+                    var keepRight: Bool;
                     keepRight = true;
+                    var giantCombatZoneCWid: Int;
                     giantCombatZoneCWid = this.giant.combatZoneCWid;
                     for (d in 0...giantCombatZoneCWid) {
+                        var cxL: Int;
                         cxL = this.cx + d * -1;
+                        var cxR: Int;
                         cxR = this.cx + d;
+                        var var23: Bool;
                         if (keepLeft) {
+                            var var20: LevelMap;
                             if (this._level == null) {
                                 var20 = null;
                             } else {
                                 var20 = this._level.map;
                             }
+                            var var84: Int;
                             var84 = this.giant.combatZoneCYMax - 1 + 1;
                             var23 = cxL < 0 || cxL >= var20.wid || var84 < 0 || var84 >= var20.hei || var20.collisions[cxL + var84 * var20.wid] & 1 != 0;
                         } else {
                             var23 = false;
                         }
+                        var var120: Bool;
                         if (var23) {
+                            var var98: LevelMap;
                             if (this._level == null) {
                                 var98 = null;
                             } else {
                                 var98 = this._level.map;
                             }
+                            var var103: Int;
                             var103 = this.giant.combatZoneCYMax - 1;
                             var120 = !(cxL < 0 || cxL >= var98.wid || var103 < 0 || var103 >= var98.hei || var98.collisions[cxL + var103 * var98.wid] & 1 != 0);
                         } else {
                             var120 = false;
                         }
                         if (var120) {
+                            var var31: (Void -> Void);
                             var31 = () -> __anon_30280(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxL + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
                             this.delayer.addS(null, var31, d * 0.05);
                         } else {
                             keepLeft = false;
                         }
+                        var var36: Bool;
                         if (keepRight) {
+                            var var140: LevelMap;
                             if (this._level == null) {
                                 var140 = null;
                             } else {
                                 var140 = this._level.map;
                             }
+                            var var147: Int;
                             var147 = this.giant.combatZoneCYMax - 1 + 1;
                             var36 = cxR < 0 || cxR >= var140.wid || var147 < 0 || var147 >= var140.hei || var140.collisions[cxR + var147 * var140.wid] & 1 != 0;
                         } else {
                             var36 = false;
                         }
+                        var var187: Bool;
                         if (var36) {
+                            var var165: LevelMap;
                             if (this._level == null) {
                                 var165 = null;
                             } else {
                                 var165 = this._level.map;
                             }
+                            var var170: Int;
                             var170 = this.giant.combatZoneCYMax - 1;
                             var187 = !(cxR < 0 || cxR >= var165.wid || var170 < 0 || var170 >= var165.hei || var165.collisions[cxR + var170 * var165.wid] & 1 != 0);
                         } else {
                             var187 = false;
                         }
                         if (var187) {
+                            var var206: (Void -> Void);
                             var206 = () -> __anon_30281(__ClosureCtx_14185.Ctx(this.shockWaveHit, (cxR + 0.5) * 24.0, (this.giant.combatZoneCYMax - 1 + 1) * 24, inf.props.power2));
                             this.delayer.addS(null, var206, d * 0.05);
                         } else {
@@ -478,11 +469,13 @@ class Hand extends en.mob.boss.giant.HandBase {
                     }
                     this._level.viewport.shakeS(0.0, 1.5, 1.0);
                     this._level.viewport.bumpAng(1.57, 2.0);
+                    var oldSkill: OldSkill;
                     oldSkill = super.getOldSkill("stomp");
                     if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "stomp";
                     }
                     Std.downcast(oldSkill, tool.skill.OldMobSkill).playHitSfx(null, null, false, 0.0, null);
+                    var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     cd2._unsetK(144703488);
                     super.cancelVelocities();
@@ -490,19 +483,26 @@ class Hand extends en.mob.boss.giant.HandBase {
                 }
             } else {
                 if (this.consecutiveStompCount > 0) {
+                    var dlen: Float;
                     dlen = (this.giant.combatZoneCXMax - this.giant.combatZoneCXMin - 4) * 24 / (en.mob.boss.giant.Hand.N_CONSECUTIVE_STOMPS - 1);
+                    var targetX: Float;
                     targetX = (this.giant.combatZoneCXMin + 2) * 24 + dlen * (this.consecutiveStompCount - 1);
                     super.moveTo(targetX, (this.giant.combatZoneCYMax - 1 - 8) * 24, 0.15, null);
+                    var var283: Float;
                     var283 = (this.cx + this.xr) * 24.0;
+                    var var289: Float;
                     var289 = (this.cy + this.yr) * 24.0;
+                    var var298: Float;
                     var298 = (this.giant.combatZoneCYMax - 1 - 8) * 24;
                     if (Math.sqrt((var283 - targetX) * (var283 - targetX) + (var289 - var298) * (var289 - var298)) < 2.0) {
+                        var cd3: tool.Cooldown;
                         cd3 = this.cd;
                         cd3._setF(144703488, 99999.0 * this.cd.baseFps, false);
                     }
                 } else {
                     super.lockAiS(inf.lockAiAfter);
                     this.delayer.addS("resetAction", this.resetAction, inf.lockAiAfter);
+                    var cd4: tool.Cooldown;
                     cd4 = this.cd;
                     cd4._unsetK(142606336);
                 }
@@ -511,14 +511,13 @@ class Hand extends en.mob.boss.giant.HandBase {
     }
 
     public override function doIdle(): Void {
-        var var9: en.mob.boss.giant.Hand;
-        var var11: en.mob.boss.giant.Hand;
         this.hasGravity = false;
         var minDist: Int = 144;
         if ((this.giant.combatZoneCXMax - 2) * 24 < (this.cx + this.xr) * 24.0 || (this.cx + this.xr) * 24.0 < (this.giant.combatZoneCXMin + 2) * 24) {
             minDist = 96;
         }
         var idleX: Float = this.get_idleX();
+        var var9: en.mob.boss.giant.Hand;
         if (this.right) {
             var9 = this.giant.leftHand;
         } else {
@@ -526,6 +525,7 @@ class Hand extends en.mob.boss.giant.HandBase {
         }
         var dist: Float = (idleX - (var9.cx + var9.xr) * 24.0) * (this.right ? 1 : -1);
         if (dist < minDist) {
+            var var11: en.mob.boss.giant.Hand;
             if (this.right) {
                 var11 = this.giant.leftHand;
             } else {
@@ -538,28 +538,9 @@ class Hand extends en.mob.boss.giant.HandBase {
     }
 
     public function setCollisions(v: Bool): Void {
-        var var7: LevelMap;
-        var var10: LevelMap;
-        var var42: LevelMap;
-        var var62: LevelMap;
-        var var75: LevelMap;
-        var var95: LevelMap;
-        var var108: LevelMap;
-        var var128: LevelMap;
-        var var141: LevelMap;
-        var var148: LevelMap;
-        var var155: LevelMap;
-        var var164: LevelMap;
-        var var171: LevelMap;
-        var var182: LevelMap;
-        var var191: LevelMap;
-        var var202: LevelMap;
-        var var211: LevelMap;
-        var var222: LevelMap;
-        var var231: LevelMap;
-        var var242: LevelMap;
         var tx: Int = this.groundedCX - 2;
         var ty: Int = this.giant.combatZoneCYMax - 1 - 4;
+        var var7: LevelMap;
         if (this._level == null) {
             var7 = null;
         } else {
@@ -575,12 +556,14 @@ class Hand extends en.mob.boss.giant.HandBase {
             c1 = c1 & -2;
             c = c1;
         }
+        var var10: LevelMap;
         if (this._level == null) {
             var10 = null;
         } else {
             var10 = this._level.map;
         }
         var10.collisions[tx + ty * var10.wid] = c;
+        var var42: LevelMap;
         if (this._level == null) {
             var42 = null;
         } else {
@@ -596,12 +579,14 @@ class Hand extends en.mob.boss.giant.HandBase {
             c1 = c1 & -2;
             c = c1;
         }
+        var var62: LevelMap;
         if (this._level == null) {
             var62 = null;
         } else {
             var62 = this._level.map;
         }
         var62.collisions[tx + 1 + ty * var62.wid] = c;
+        var var75: LevelMap;
         if (this._level == null) {
             var75 = null;
         } else {
@@ -617,12 +602,14 @@ class Hand extends en.mob.boss.giant.HandBase {
             c1 = c1 & -2;
             c = c1;
         }
+        var var95: LevelMap;
         if (this._level == null) {
             var95 = null;
         } else {
             var95 = this._level.map;
         }
         var95.collisions[tx + 2 + ty * var95.wid] = c;
+        var var108: LevelMap;
         if (this._level == null) {
             var108 = null;
         } else {
@@ -638,6 +625,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             c1 = c1 & -2;
             c = c1;
         }
+        var var128: LevelMap;
         if (this._level == null) {
             var128 = null;
         } else {
@@ -645,6 +633,7 @@ class Hand extends en.mob.boss.giant.HandBase {
         }
         var128.collisions[tx + 3 + ty * var128.wid] = c;
         if (v) {
+            var var141: LevelMap;
             if (this._level == null) {
                 var141 = null;
             } else {
@@ -652,6 +641,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             }
             var141.addSpot(15, this.cx - 2, ty);
         } else {
+            var var148: LevelMap;
             if (this._level == null) {
                 var148 = null;
             } else {
@@ -660,6 +650,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             var148.removeSpot(15, this.cx - 2, ty);
         }
         if (v) {
+            var var155: LevelMap;
             if (this._level == null) {
                 var155 = null;
             } else {
@@ -667,6 +658,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             }
             var155.addSpot(14, this.cx + 2, ty);
         } else {
+            var var164: LevelMap;
             if (this._level == null) {
                 var164 = null;
             } else {
@@ -675,6 +667,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             var164.removeSpot(14, this.cx + 2, ty);
         }
         if (v) {
+            var var171: LevelMap;
             if (this._level == null) {
                 var171 = null;
             } else {
@@ -682,6 +675,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             }
             var171.addSpot(15, this.cx - 2, ty + 1);
         } else {
+            var var182: LevelMap;
             if (this._level == null) {
                 var182 = null;
             } else {
@@ -690,6 +684,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             var182.removeSpot(15, this.cx - 2, ty + 1);
         }
         if (v) {
+            var var191: LevelMap;
             if (this._level == null) {
                 var191 = null;
             } else {
@@ -697,6 +692,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             }
             var191.addSpot(14, this.cx + 2, ty + 1);
         } else {
+            var var202: LevelMap;
             if (this._level == null) {
                 var202 = null;
             } else {
@@ -705,6 +701,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             var202.removeSpot(14, this.cx + 2, ty + 1);
         }
         if (v) {
+            var var211: LevelMap;
             if (this._level == null) {
                 var211 = null;
             } else {
@@ -712,6 +709,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             }
             var211.addSpot(15, this.cx - 2, ty + 2);
         } else {
+            var var222: LevelMap;
             if (this._level == null) {
                 var222 = null;
             } else {
@@ -720,6 +718,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             var222.removeSpot(15, this.cx - 2, ty + 2);
         }
         if (v) {
+            var var231: LevelMap;
             if (this._level == null) {
                 var231 = null;
             } else {
@@ -727,6 +726,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             }
             var231.addSpot(14, this.cx + 2, ty + 2);
         } else {
+            var var242: LevelMap;
             if (this._level == null) {
                 var242 = null;
             } else {
@@ -737,7 +737,6 @@ class Hand extends en.mob.boss.giant.HandBase {
     }
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
-        var var17: en.mob.boss.giant.Hand;
         super.tryToPreventDeath(a, prevLife);
         super.setAction(en.mob.boss.giant.GHAction.GH_Grounded);
         var var20: Int = this.superCharges - 1;
@@ -748,6 +747,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                 hand.resetAction();
             }
         }
+        var var17: en.mob.boss.giant.Hand;
         if (this.right) {
             var17 = this.giant.leftHand;
         } else {
@@ -782,7 +782,6 @@ class Hand extends en.mob.boss.giant.HandBase {
     }
 
     public override function startAction(action: en.mob.boss.giant.GHAction): Void {
-        var var16: en.mob.boss.giant.Hand;
         switch (action) {
             case GH_Grounded:
                 this.giant.onHandGrounded(this);
@@ -791,6 +790,7 @@ class Hand extends en.mob.boss.giant.HandBase {
                 cd2._setF(1088421888, 99999.0 * this.cd.baseFps, false);
             case GH_ShootGrid:
                 if (this.laserViseOnlyOnNextShoot) {
+                    var var16: en.mob.boss.giant.Hand;
                     if (this.right) {
                         var16 = this.giant.leftHand;
                     } else {
@@ -814,17 +814,16 @@ class Hand extends en.mob.boss.giant.HandBase {
     }
 
     public override function interruptSkills(): Void {
-        var var6: en.mob.boss.giant.Hand;
-        var var12: en.mob.boss.giant.Hand;
-        var var19: en.mob.boss.giant.Hand;
         var shouldInterruptOtherHand: Bool = false;
         if (this.curAction == en.mob.boss.giant.GHAction.GH_DoubleStomp) {
+            var var6: en.mob.boss.giant.Hand;
             if (this.right) {
                 var6 = this.giant.leftHand;
             } else {
                 var6 = this.giant.rightHand;
             }
             if (var6.oldSkills != null) {
+                var var12: en.mob.boss.giant.Hand;
                 if (this.right) {
                     var12 = this.giant.leftHand;
                 } else {
@@ -837,6 +836,7 @@ class Hand extends en.mob.boss.giant.HandBase {
         }
         super.interruptSkills();
         if (shouldInterruptOtherHand) {
+            var var19: en.mob.boss.giant.Hand;
             if (this.right) {
                 var19 = this.giant.leftHand;
             } else {

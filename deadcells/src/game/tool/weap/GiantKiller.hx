@@ -17,13 +17,6 @@ class GiantKiller extends tool.Cooldown.Weapon {
     }
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
-        var var29: Int;
-        var var37: Float;
-        var var39: Float;
-        var var43: Float;
-        var var45: Int;
-        var pf: Platform;
-        var var52: Float;
         super.dynOnAttackAnim(s, cinf);
         var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = super.get_curSkillInf().props;
         if (props2.bump != null && !super.isLastCycle()) {
@@ -32,18 +25,25 @@ class GiantKiller extends tool.Cooldown.Weapon {
             var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
             var var26: Float = ownerDir * propsBump;
             if (owner2.life > 0 && !owner2.destroyed) {
+                var var29: Int;
                 var29 = (var26 > 0.0 ? 1 : -1);
+                var var37: Float;
                 var37 = 0.5 + (owner2.dx + owner2.bdx + (var26 < 0.0 ? -var26 : var26)) * 5.0;
+                var var39: Float;
                 if (owner2.get_pf() == null) {
                     var39 = 0.0;
                 } else {
+                    var var43: Float;
                     var43 = owner2.cx + owner2.xr;
+                    var var45: Int;
                     if (var29 == -1) {
                         var45 = owner2.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = owner2.get_pf();
                         var45 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var52: Float;
                     var52 = var43 - var45;
                     var39 = (var52 < 0.0 ? -var52 : var52);
                 }
@@ -55,15 +55,6 @@ class GiantKiller extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var42: Int;
-        var var50: Float;
-        var var52: Float;
-        var var56: Float;
-        var var58: Int;
-        var pf: Platform;
-        var var65: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
         var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = super.get_curSkillInf().props;
@@ -73,18 +64,25 @@ class GiantKiller extends tool.Cooldown.Weapon {
             var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
             var var39: Float = ownerDir * propsBump;
             if (owner2.life > 0 && !owner2.destroyed) {
+                var var42: Int;
                 var42 = (var39 > 0.0 ? 1 : -1);
+                var var50: Float;
                 var50 = 0.5 + (owner2.dx + owner2.bdx + (var39 < 0.0 ? -var39 : var39)) * 5.0;
+                var var52: Float;
                 if (owner2.get_pf() == null) {
                     var52 = 0.0;
                 } else {
+                    var var56: Float;
                     var56 = owner2.cx + owner2.xr;
+                    var var58: Int;
                     if (var42 == -1) {
                         var58 = owner2.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = owner2.get_pf();
                         var58 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var65: Float;
                     var65 = var56 - var58;
                     var52 = (var65 < 0.0 ? -var65 : var65);
                 }
@@ -95,6 +93,7 @@ class GiantKiller extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner3: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner3._team == null) {
             e = null;
         } else {
@@ -102,6 +101,7 @@ class GiantKiller extends tool.Cooldown.Weapon {
             e = var70.opponentsIterator.reset(var70);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
@@ -112,12 +112,12 @@ class GiantKiller extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var var38: en.Mob;
-        var var17: Bool;
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
+        var var17: Bool;
         if (Std.is(e, en.Mob)) {
             if (!(cast e : en.Mob).elite) {
+                var var38: en.Mob;
                 var38 = (cast e : en.Mob);
                 if (var38._infos == null) {
                     var38._infos = Data.mob.byId.get(var38.type);

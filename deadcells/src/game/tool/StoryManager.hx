@@ -41,16 +41,9 @@ class StoryManager implements hxbit.Serializable {
     }
 
     public function onNewGame(gameSeed: Int): Void {
-        var var11: User;
-        var var62: Null<Int>;
-        var var75: Null<Int>;
-        var var93: Null<Int>;
-        var var103: Null<Int>;
-        var var111: User;
-        var var113: Int;
-        var var119: User;
         var rseed: Rand = new Rand(gameSeed);
         this.plannedLores = [0, 1, 2, 4, 5, 7, 9];
+        var var11: User;
         if (Main.ME != null) {
             var11 = Main.ME.user;
         } else {
@@ -60,6 +53,7 @@ class StoryManager implements hxbit.Serializable {
             this.counters.set("kingKilled", 1);
             this.counters.set("collectorKilled", 0);
         } else {
+            var var62: Null<Int>;
             if (this.counters.exists("kickedBackByBerserk")) {
                 var62 = this.counters.get("kickedBackByBerserk");
             } else {
@@ -67,6 +61,7 @@ class StoryManager implements hxbit.Serializable {
             }
             if (var62 == 1) {
                 this.counters.set("kingKilled", 0);
+                var var75: Null<Int>;
                 if (this.counters.exists("collectorKilled")) {
                     var75 = this.counters.get("collectorKilled");
                 } else {
@@ -78,12 +73,17 @@ class StoryManager implements hxbit.Serializable {
                 }
             }
         }
+        var var93: Null<Int>;
         if (this.counters.exists("kingKilled")) {
             var93 = this.counters.get("kingKilled");
         } else {
             var93 = 0;
         }
+        var var111: User;
+        var var113: Int;
+        var var119: User;
         if (var93 != 1) {
+            var var103: Null<Int>;
             if (this.counters.exists("kickedBackByBerserk")) {
                 var103 = this.counters.get("kickedBackByBerserk");
             } else {
@@ -187,19 +187,18 @@ class StoryManager implements hxbit.Serializable {
     }
 
     public function markLoreRoomAsGenerated(l: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }, k: String): Void {
-        var var12: User;
-        var var25: User;
-        var var11: Int;
-        var var17: Int;
         if (!tool.StoryManager.DEBUG_LORE) {
             var loreRoomRunIds2: haxe.Constraints.IMap<Dynamic, Dynamic> = this.loreRoomRunIds;
             var loreRoomRunIdsGet = cast((this.loreRoomRunIds.get(k) : Int), Int);
+            var var12: User;
             if (Main.ME != null) {
                 var12 = Main.ME.user;
             } else {
                 var12 = null;
             }
+            var var11: Int;
             if (var12 != null) {
+                var var25: User;
                 if (Main.ME != null) {
                     var25 = Main.ME.user;
                 } else {
@@ -213,6 +212,7 @@ class StoryManager implements hxbit.Serializable {
             } else {
                 var11 = -1;
             }
+            var var17: Int;
             if (var11 < loreRoomRunIdsGet) {
                 var17 = loreRoomRunIdsGet;
             } else {
@@ -224,21 +224,18 @@ class StoryManager implements hxbit.Serializable {
     }
 
     public function wasLoreRoomGeneratedRecently(r: String): Bool {
-        var var6: User;
-        var var24: User;
-        var var5: Int;
-        var var38: User;
-        var var43: User;
-        var var45: Int;
         if (tool.StoryManager.DEBUG_LORE) {
             return false;
         }
+        var var6: User;
         if (Main.ME != null) {
             var6 = Main.ME.user;
         } else {
             var6 = null;
         }
+        var var5: Int;
         if (var6 != null) {
+            var var24: User;
             if (Main.ME != null) {
                 var24 = Main.ME.user;
             } else {
@@ -259,12 +256,15 @@ class StoryManager implements hxbit.Serializable {
             return false;
         }
         var loreRoomRunIdsGet: Float = cast(this.loreRoomRunIds.get(r), Int);
+        var var38: User;
         if (Main.ME != null) {
             var38 = Main.ME.user;
         } else {
             var38 = null;
         }
+        var var45: Int;
         if (var38 != null) {
+            var var43: User;
             if (Main.ME != null) {
                 var43 = Main.ME.user;
             } else {
@@ -297,10 +297,8 @@ class StoryManager implements hxbit.Serializable {
     }
 
     public function cleanStoryData(): Void {
-        var var6: User;
-        var var21: User;
-        var var39: Null<Int>;
         if (this.storyDataVersion < 1) {
+            var var6: User;
             if (Main.ME != null) {
                 var6 = Main.ME.user;
             } else {
@@ -308,6 +306,7 @@ class StoryManager implements hxbit.Serializable {
             }
             var hasSeenLevel2: Bool = var6.userStats.hasSeenLevel("Throne");
             if (!hasSeenLevel2) {
+                var var21: User;
                 if (Main.ME != null) {
                     var21 = Main.ME.user;
                 } else {
@@ -321,6 +320,7 @@ class StoryManager implements hxbit.Serializable {
             this.storyDataVersion = 1;
         } else {
             if (this.storyDataVersion < 2) {
+                var var39: Null<Int>;
                 if (this.counters.exists("killedDookuBeast")) {
                     var39 = this.counters.get("killedDookuBeast");
                 } else {
@@ -813,15 +813,13 @@ class StoryManager implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var var9: haxe.ds.StringMap<Int>;
-        var k0: String;
-        var v01: Int;
         var var17: haxe.ds.EnumValueMap<Dynamic,Int>;
-        var k01: NpcId;
         var var19: haxe.Constraints.IMap<Dynamic, Dynamic>;
         var var150: haxe.Constraints.IMap<String, Bool>;
         var v0: Bool;
         var var22: Array<Int>;
-        var e0: Int;
+                var k0: String;
+                var v01: Int;
                 var var26: Int = __ctx.input.get(__ctx.inPos++);
         if (var26 == 128) {
             var26 = __ctx.input.getInt32(__ctx.inPos);
@@ -866,6 +864,7 @@ class StoryManager implements hxbit.Serializable {
         } else {
             var17 = new haxe.ds.EnumValueMap<Dynamic,Int>();
             while (--var74 > 0) {
+                var k01: NpcId;
                 k01 = hxbit.enumSer.Macros.NpcId.doUnserialize(__ctx);
                                 v01 = __ctx.input.get(__ctx.inPos++);
                 if (v01 == 128) {
@@ -951,6 +950,7 @@ class StoryManager implements hxbit.Serializable {
             var198--;
             var22 = ([] : Array<Int>);
             for (var199 in 0...var198) {
+                                var e0: Int;
                                 e0 = __ctx.input.get(__ctx.inPos++);
                 if (e0 == 128) {
                     e0 = __ctx.input.getInt32(__ctx.inPos);

@@ -61,18 +61,6 @@ class BleedAxeBullet extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var28: LibGroup;
-        var var88: LibGroup;
-        var var33: FrameData;
-        var var135: Null<Int>;
-        var var137: Null<Float>;
-        var var139: Null<Float>;
-        var e: HSprite;
-        var ePivot: SpritePivot;
-        var var167: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-        var s: GlowKey;
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -91,6 +79,7 @@ class BleedAxeBullet extends en.Bullet {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -104,6 +93,7 @@ class BleedAxeBullet extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var28: LibGroup;
             if (groupName2 == null) {
                 var28 = lib3.currentGroup;
             } else {
@@ -112,11 +102,13 @@ class BleedAxeBullet extends en.Bullet {
             spr2.group = var28;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var88: LibGroup;
             if (groupName3 == null) {
                 var88 = lib2.currentGroup;
             } else {
                 var88 = lib2.groups.get(groupName3);
             }
+            var var33: FrameData;
             if (var88 == null) {
                 var33 = null;
             } else {
@@ -146,8 +138,11 @@ class BleedAxeBullet extends en.Bullet {
         this.retinas = var129;
         var retinasLength: Int = this.retinas.length;
         for (i in 0...retinasLength) {
+            var var135: Null<Int>;
             var135 = 0;
+            var var137: Null<Float>;
             var137 = 0.5;
+            var var139: Null<Float>;
             var139 = 0.5;
             if (var139 == null) {
                 var139 = 0.0;
@@ -158,10 +153,12 @@ class BleedAxeBullet extends en.Bullet {
             if (var135 == null) {
                 var135 = 0;
             }
+            var e: HSprite;
             e = new HSprite(Assets.gameElements, "bleedAxe", var135, null);
             if (null != null) {
                 null.addChild(e);
             }
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = cast(var137, Float);
             ePivot.centerFactorY = cast(var139, Float);
@@ -174,9 +171,12 @@ class BleedAxeBullet extends en.Bullet {
             this.retinas[i] = e;
             e.alpha = 0.2 + 0.35 * (1.0 - i / (this.retinas.length - 1));
             e.blendMode = h2d.BlendMode.Alpha;
+            var var167: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
             var167 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
             var167[0] = cast { inner: this.glowColIn, outer: this.glowColOut };
+            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
             colorsData = cast hl.types.ArrayObj.alloc(var167);
+            var s: GlowKey;
             s = new GlowKey(colorsData);
             (cast e.addShader(s) : GlowKey);
         }
@@ -200,12 +200,6 @@ class BleedAxeBullet extends en.Bullet {
     }
 
     public override function postUpdate(): Void {
-        var var31: HSprite;
-        var var34: Float;
-        var var42: Float;
-        var var50: HSprite;
-        var var69: HSprite;
-        var var83: HSprite;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -213,8 +207,10 @@ class BleedAxeBullet extends en.Bullet {
         this.rot += 0.45 * this.rotDir * super.get_tmod();
         var retinasLength: Int = this.retinas.length;
         for (i in 0...retinasLength) {
+            var var31: HSprite;
             var31 = this.retinas[i];
             var31.posChanged = true;
+            var var34: Float;
             if (this.spr != null) {
                 var34 = this.spr.x;
             } else {
@@ -222,18 +218,22 @@ class BleedAxeBullet extends en.Bullet {
             }
             var31.x = var34;
             var31.posChanged = true;
+            var var42: Float;
             if (this.spr != null) {
                 var42 = this.spr.y;
             } else {
                 var42 = (this.cy + this.yr) * 24.0;
             }
             var31.y = var42;
+            var var50: HSprite;
             var50 = this.retinas[i];
             var50.posChanged = true;
             var50.rotation = this.rot - 3 * (i + 1) / this.retinas.length * this.rotDir;
+            var var69: HSprite;
             var69 = this.retinas[i];
             var69.posChanged = true;
             var69.scaleX = this.rotDir * ((this.sprScaleX + this.sprScaleY) * 0.5);
+            var var83: HSprite;
             var83 = this.retinas[i];
             var83.posChanged = true;
             var83.scaleY = (this.sprScaleX + this.sprScaleY) * 0.5;

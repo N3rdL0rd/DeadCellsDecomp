@@ -13,28 +13,28 @@ class MobWalkBounce extends tool.mv.MobWalk {
     }
 
     public override function updateWalk(): Void {
-        var parentCd: tool.Cooldown;
-        var var76: Float;
-        var dir: Int;
-        var offsetCx: Float;
-        var targetCx: Float;
-        var parentCd2: tool.Cooldown;
-        var parentCd3: tool.Cooldown;
         var var6: Float = this.t.cx - this.parent.cx;
         if ((var6 < 0.0 ? -var6 : var6) < cast(this.inf.props.distance, Float)) {
             super.updateWalk();
         } else {
             if (!this.parent.cd.fastCheck.exists(1686110208) && !this.parent.cd.fastCheck.exists(-1537212416)) {
+                var parentCd: tool.Cooldown;
                 parentCd = this.parent.cd;
                 parentCd._setF(-1537212416, (15 + Std.random(3)), false);
                 super.onStep();
                 if (this.parent.cx < this.t.cx || this.t.cx < this.parent.cx) {
+                    var var76: Float;
                     var76 = this.t.cx - this.parent.cx;
+                    var dir: Int;
                     dir = (var76 > 0.0 ? 1 : (var76 < 0.0 ? -1 : 0));
+                    var offsetCx: Float;
                     offsetCx = cast(this.inf.props.distance, Float) * dir;
+                    var targetCx: Float;
                     targetCx = this.parent.cx + offsetCx;
+                    var parentCd2: tool.Cooldown;
                     parentCd2 = this.parent.cd;
                     parentCd2._setF(1736441856, cast(this.inf.props.delay, Float) * this.parent.cd.baseFps, false);
+                    var parentCd3: tool.Cooldown;
                     parentCd3 = this.parent.cd;
                     parentCd3._setF(715128832, 99999.0 * this.parent.cd.baseFps, false);
                     this.parent.delayer.addS(null, () -> {

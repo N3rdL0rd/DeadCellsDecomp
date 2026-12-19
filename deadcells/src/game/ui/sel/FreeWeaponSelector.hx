@@ -13,7 +13,6 @@ class FreeWeaponSelector extends TieredItemSelector {
     public var weaponSpawner: en.inter.TrainingWeaponSpawner;
 
     public function new(validateCb: ((String) -> Void), tier: String, level_: Int = 1, quality: Int = 0, colorless: Bool = false, legendary: Bool = false, weaponSpawner: en.inter.TrainingWeaponSpawner) {
-        var var49: Int;
         this.colorless = false;
         this.maxQuality = 3;
         this.quality = 0;
@@ -22,6 +21,7 @@ class FreeWeaponSelector extends TieredItemSelector {
         super([4, 5, 6, 0, 1, 3], validateCb, tier);
         this.level = level_;
         this.colorless = colorless;
+        var var49: Int;
         if (legendary) {
             var49 = this.maxQuality + 1;
         } else {
@@ -43,34 +43,6 @@ class FreeWeaponSelector extends TieredItemSelector {
     }
 
     public override function controlsUpdate(): Bool {
-        var var61: Int;
-        var var69: Bool;
-        var var73: Int;
-        var var18: Bool;
-        var var85: Int;
-        var var20: Bool;
-        var var95: Bool;
-        var var140: Int;
-        var var150: Bool;
-        var var154: Int;
-        var var163: Bool;
-        var var167: Int;
-        var var23: Bool;
-        var var177: Bool;
-        var var222: Int;
-        var var232: Bool;
-        var var236: Int;
-        var var245: Bool;
-        var var249: Int;
-        var var26: Bool;
-        var var259: Bool;
-        var var304: Int;
-        var var314: Bool;
-        var var318: Int;
-        var var327: Bool;
-        var var331: Int;
-        var var28: Bool;
-        var var341: Bool;
         if (!super.controlsUpdate()) {
             return false;
         }
@@ -78,16 +50,21 @@ class FreeWeaponSelector extends TieredItemSelector {
             return false;
         }
         var controller5: tool.Controller.ControllerAccess = this.controller;
+        var var95: Bool;
         if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
             var parent2: tool.Controller = controller5.parent;
             if (!parent2.padIsPressed(parent2.get_bindings().padA[23]) && !parent2.padIsPressed(parent2.get_bindings().padB[23]) && !parent2.padIsPressed(parent2.get_bindings().padC[23])) {
+                var var61: Int;
                 var61 = parent2.get_bindings().primary[23];
+                var var69: Bool;
                 if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var61 >= 0) {
                     var69 = hxd.Key.isPressed(var61);
                 } else {
                     var69 = false;
                 }
+                var var18: Bool;
                 if (!var69) {
+                    var var73: Int;
                     var73 = parent2.get_bindings().secondary[23];
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var73 >= 0) {
                         var18 = hxd.Key.isPressed(var73);
@@ -98,7 +75,9 @@ class FreeWeaponSelector extends TieredItemSelector {
                     var18 = true;
                 }
                 if (!var18) {
+                    var var85: Int;
                     var85 = parent2.get_bindings().third[23];
+                    var var20: Bool;
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var85 >= 0) {
                         var20 = hxd.Key.isPressed(var85);
                     } else {
@@ -118,16 +97,21 @@ class FreeWeaponSelector extends TieredItemSelector {
             this.increaseLevel(1);
         }
         var controller2: tool.Controller.ControllerAccess = this.controller;
+        var var177: Bool;
         if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
             var parent3: tool.Controller = controller2.parent;
             if (!parent3.padIsPressed(parent3.get_bindings().padA[22]) && !parent3.padIsPressed(parent3.get_bindings().padB[22]) && !parent3.padIsPressed(parent3.get_bindings().padC[22])) {
+                var var140: Int;
                 var140 = parent3.get_bindings().primary[22];
+                var var150: Bool;
                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var140 >= 0) {
                     var150 = hxd.Key.isPressed(var140);
                 } else {
                     var150 = false;
                 }
+                var var163: Bool;
                 if (!var150) {
+                    var var154: Int;
                     var154 = parent3.get_bindings().secondary[22];
                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var154 >= 0) {
                         var163 = hxd.Key.isPressed(var154);
@@ -138,7 +122,9 @@ class FreeWeaponSelector extends TieredItemSelector {
                     var163 = true;
                 }
                 if (!var163) {
+                    var var167: Int;
                     var167 = parent3.get_bindings().third[22];
+                    var var23: Bool;
                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var167 >= 0) {
                         var23 = hxd.Key.isPressed(var167);
                     } else {
@@ -158,16 +144,21 @@ class FreeWeaponSelector extends TieredItemSelector {
             this.decreaseLevel(1);
         }
         var controller3: tool.Controller.ControllerAccess = this.controller;
+        var var259: Bool;
         if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
             var parent4: tool.Controller = controller3.parent;
             if (!parent4.padIsPressed(parent4.get_bindings().padA[20]) && !parent4.padIsPressed(parent4.get_bindings().padB[20]) && !parent4.padIsPressed(parent4.get_bindings().padC[20])) {
+                var var222: Int;
                 var222 = parent4.get_bindings().primary[20];
+                var var232: Bool;
                 if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var222 >= 0) {
                     var232 = hxd.Key.isPressed(var222);
                 } else {
                     var232 = false;
                 }
+                var var245: Bool;
                 if (!var232) {
+                    var var236: Int;
                     var236 = parent4.get_bindings().secondary[20];
                     if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var236 >= 0) {
                         var245 = hxd.Key.isPressed(var236);
@@ -178,7 +169,9 @@ class FreeWeaponSelector extends TieredItemSelector {
                     var245 = true;
                 }
                 if (!var245) {
+                    var var249: Int;
                     var249 = parent4.get_bindings().third[20];
+                    var var26: Bool;
                     if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var249 >= 0) {
                         var26 = hxd.Key.isPressed(var249);
                     } else {
@@ -198,16 +191,21 @@ class FreeWeaponSelector extends TieredItemSelector {
             this.increaseQuality(1);
         }
         var controller4: tool.Controller.ControllerAccess = this.controller;
+        var var341: Bool;
         if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
             var parent5: tool.Controller = controller4.parent;
             if (!parent5.padIsPressed(parent5.get_bindings().padA[21]) && !parent5.padIsPressed(parent5.get_bindings().padB[21]) && !parent5.padIsPressed(parent5.get_bindings().padC[21])) {
+                var var304: Int;
                 var304 = parent5.get_bindings().primary[21];
+                var var314: Bool;
                 if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var304 >= 0) {
                     var314 = hxd.Key.isPressed(var304);
                 } else {
                     var314 = false;
                 }
+                var var327: Bool;
                 if (!var314) {
+                    var var318: Int;
                     var318 = parent5.get_bindings().secondary[21];
                     if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var318 >= 0) {
                         var327 = hxd.Key.isPressed(var318);
@@ -218,7 +216,9 @@ class FreeWeaponSelector extends TieredItemSelector {
                     var327 = true;
                 }
                 if (!var327) {
+                    var var331: Int;
                     var331 = parent5.get_bindings().third[21];
+                    var var28: Bool;
                     if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var331 >= 0) {
                         var28 = hxd.Key.isPressed(var331);
                     } else {
@@ -282,14 +282,14 @@ class FreeWeaponSelector extends TieredItemSelector {
     }
 
     public override function getInventItem(): tool.InventItem {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iiKind: tool.InventItemKind;
         var var14: String = "";
         var ii: tool.InventItem = tool.InventItem.fromItem(super.itemFromEntry(super.getEntryAt(this.curX, this.curY)), this.level);
         if (this.isLegendary()) {
             ii.addAffix("Legendary");
             if (ii._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var iiKind: tool.InventItemKind;
                 iiKind = ii.kind;
                 switch (iiKind) {
                     case Weapon(enumParam58):

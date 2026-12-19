@@ -55,16 +55,16 @@ class Shocker extends en.Mob {
 
     public override function inDetectArea(e: Entity): Bool {
         var var2: Float;
-        var var14: Float;
-        var var20: Float;
-        var var33: Float;
         if (e == null) {
             var2 = 99999.0;
         } else {
+            var var14: Float;
             if (e == null) {
                 var14 = 99999.0;
             } else {
+                var var20: Float;
                 var20 = this.cx + this.xr - (e.cx + e.xr);
+                var var33: Float;
                 var33 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                 var14 = var20 * var20 + var33 * var33;
             }

@@ -309,8 +309,8 @@ class DoomBringer extends en.Mob {
     }
 
     public override function getMoveSpeedMul(): Float {
-        var var11: Null<Float>;
         var moveSpeedMul: Float = super.getMoveSpeedMul();
+        var var11: Null<Float>;
         if (this.aTarget != null && this.aTarget.get_pf() == super.get_pf()) {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -324,32 +324,10 @@ class DoomBringer extends en.Mob {
 
     public override function inDetectArea(e: Entity): Bool {
         var var2: Room;
-        var var4: LevelMap;
-        var var30: Room;
-        var var32: LevelMap;
-        var var38: Int;
-        var var40: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var48: Int;
-        var var53: Int;
-        var var55: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var var67: Int;
-        var var72: Room;
-        var var74: LevelMap;
-        var var15: Room;
-        var var80: LevelMap;
-        var var84: Bool;
-        var var16: Float;
-        var var85: Float;
-        var var92: Float;
-        var var105: Float;
-        var var123: Float;
         if (this._level == null) {
             var2 = null;
         } else {
+            var var4: LevelMap;
             if (this._level == null) {
                 var4 = null;
             } else {
@@ -357,10 +335,13 @@ class DoomBringer extends en.Mob {
             }
             var2 = var4.getRoomAt(this.cx, this.cy);
         }
+        var var84: Bool;
         if (var2 != null) {
+            var var30: Room;
             if (e._level == null) {
                 var30 = null;
             } else {
+                var var32: LevelMap;
                 if (e._level == null) {
                     var32 = null;
                 } else {
@@ -369,16 +350,21 @@ class DoomBringer extends en.Mob {
                 var30 = var32.getRoomAt(e.cx, e.cy);
             }
             if (var30 != null) {
+                var var38: Int;
                 if (this._level == null) {
                     var38 = -1;
                 } else {
+                    var var40: LevelMap;
                     if (this._level == null) {
                         var40 = null;
                     } else {
                         var40 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var cy2: Int;
                     cy2 = this.cy;
+                    var var48: Int;
                     if (cx2 >= 0 && cx2 < var40.wid && cy2 >= 0 && cy2 < var40.hei) {
                         var48 = var40.cellToRoom[cx2 + cy2 * var40.wid];
                     } else {
@@ -386,16 +372,21 @@ class DoomBringer extends en.Mob {
                     }
                     var38 = var48;
                 }
+                var var53: Int;
                 if (e._level == null) {
                     var53 = -1;
                 } else {
+                    var var55: LevelMap;
                     if (e._level == null) {
                         var55 = null;
                     } else {
                         var55 = e._level.map;
                     }
+                    var eCx: Int;
                     eCx = e.cx;
+                    var eCy: Int;
                     eCy = e.cy;
+                    var var67: Int;
                     if (eCx >= 0 && eCx < var55.wid && eCy >= 0 && eCy < var55.hei) {
                         var67 = var55.cellToRoom[eCx + eCy * var55.wid];
                     } else {
@@ -404,9 +395,11 @@ class DoomBringer extends en.Mob {
                     var53 = var67;
                 }
                 if (var38 != var53) {
+                    var var72: Room;
                     if (this._level == null) {
                         var72 = null;
                     } else {
+                        var var74: LevelMap;
                         if (this._level == null) {
                             var74 = null;
                         } else {
@@ -414,9 +407,11 @@ class DoomBringer extends en.Mob {
                         }
                         var72 = var74.getRoomAt(this.cx, this.cy);
                     }
+                    var var15: Room;
                     if (e._level == null) {
                         var15 = null;
                     } else {
+                        var var80: LevelMap;
                         if (e._level == null) {
                             var80 = null;
                         } else {
@@ -434,14 +429,18 @@ class DoomBringer extends en.Mob {
         } else {
             var84 = false;
         }
+        var var16: Float;
         if (var84) {
             if (e == null) {
                 var16 = 99999.0;
             } else {
+                var var85: Float;
                 if (e == null) {
                     var85 = 99999.0;
                 } else {
+                    var var92: Float;
                     var92 = this.cx + this.xr - (e.cx + e.xr);
+                    var var105: Float;
                     var105 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     var85 = var92 * var92 + var105 * var105;
                 }
@@ -450,6 +449,7 @@ class DoomBringer extends en.Mob {
         } else {
             return false;
         }
+        var var123: Float;
         if (this.affects[33].length > 0) {
             var var118: Float = this.cy - e.cy;
             var123 = ((var118 < 0.0 ? -var118 : var118) <= 3.0 ? 0.75 : 0.4);
@@ -460,33 +460,25 @@ class DoomBringer extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var57: String;
-        var cd3: tool.Cooldown;
-        var cd4: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
-        var var65: Float;
-        var var104: String;
-        var cd5: tool.Cooldown;
-        var cd6: tool.Cooldown;
-        var get5: tool.Cooldown.CdInst;
-        var var119: Float;
-        var var160: String;
-        var cd7: tool.Cooldown;
-        var cd8: tool.Cooldown;
-        var get7: tool.Cooldown.CdInst;
-        var var175: Float;
         super.fixedUpdate();
         if (!super.hasSkillCharging() && !this.cd._hasSetS(706740224, (4.0 + Math.random() * 2.0), false)) {
             var rndSaying: Int = Std.random(3);
+            var var57: String;
+            var var104: String;
+            var var160: String;
             switch (rndSaying) {
                 case 0:
                     var57 = GetText.inlineL113(Lang.t, "U35_DOOM_BRINGER_WALK_SPEECH_0", null);
                     if (this.life > 0 && !this.destroyed) {
                         super.say(var57, null, null, null);
                         if (this.lastSay != null) {
+                            var cd3: tool.Cooldown;
                             cd3 = this.cd;
+                            var cd4: tool.Cooldown;
                             cd4 = this.cd;
+                            var get3: tool.Cooldown.CdInst;
                             get3 = this.cd.fastCheck.get(226492416);
+                            var var65: Float;
                             if (get3 == null) {
                                 var65 = 0.0;
                             } else {
@@ -502,9 +494,13 @@ class DoomBringer extends en.Mob {
                     if (this.life > 0 && !this.destroyed) {
                         super.say(var104, null, null, null);
                         if (this.lastSay != null) {
+                            var cd5: tool.Cooldown;
                             cd5 = this.cd;
+                            var cd6: tool.Cooldown;
                             cd6 = this.cd;
+                            var get5: tool.Cooldown.CdInst;
                             get5 = this.cd.fastCheck.get(226492416);
+                            var var119: Float;
                             if (get5 == null) {
                                 var119 = 0.0;
                             } else {
@@ -520,9 +516,13 @@ class DoomBringer extends en.Mob {
                     if (this.life > 0 && !this.destroyed) {
                         super.say(var160, null, null, null);
                         if (this.lastSay != null) {
+                            var cd7: tool.Cooldown;
                             cd7 = this.cd;
+                            var cd8: tool.Cooldown;
                             cd8 = this.cd;
+                            var get7: tool.Cooldown.CdInst;
                             get7 = this.cd.fastCheck.get(226492416);
+                            var var175: Float;
                             if (get7 == null) {
                                 var175 = 0.0;
                             } else {
@@ -548,18 +548,6 @@ class DoomBringer extends en.Mob {
     }
 
     public function curseAtkSpeech(): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var19: Float;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
-        var var78: Float;
-        var cd6: tool.Cooldown;
-        var cd7: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
-        var var134: Float;
         var rndSaying: Int = Std.random(3);
         switch (rndSaying) {
             case 0:
@@ -567,9 +555,13 @@ class DoomBringer extends en.Mob {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var26, null, null, null);
                     if (this.lastSay != null) {
+                        var cd2: tool.Cooldown;
                         cd2 = this.cd;
+                        var cd3: tool.Cooldown;
                         cd3 = this.cd;
+                        var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
+                        var var19: Float;
                         if (get2 == null) {
                             var19 = 0.0;
                         } else {
@@ -585,9 +577,13 @@ class DoomBringer extends en.Mob {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var63, null, null, null);
                     if (this.lastSay != null) {
+                        var cd4: tool.Cooldown;
                         cd4 = this.cd;
+                        var cd5: tool.Cooldown;
                         cd5 = this.cd;
+                        var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
+                        var var78: Float;
                         if (get4 == null) {
                             var78 = 0.0;
                         } else {
@@ -603,9 +599,13 @@ class DoomBringer extends en.Mob {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var119, null, null, null);
                     if (this.lastSay != null) {
+                        var cd6: tool.Cooldown;
                         cd6 = this.cd;
+                        var cd7: tool.Cooldown;
                         cd7 = this.cd;
+                        var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
+                        var var134: Float;
                         if (get6 == null) {
                             var134 = 0.0;
                         } else {
@@ -621,18 +621,6 @@ class DoomBringer extends en.Mob {
     }
 
     public function stunAtkSpeech(): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var19: Float;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
-        var var78: Float;
-        var cd6: tool.Cooldown;
-        var cd7: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
-        var var134: Float;
         var rndSaying: Int = Std.random(3);
         switch (rndSaying) {
             case 0:
@@ -640,9 +628,13 @@ class DoomBringer extends en.Mob {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var26, null, null, null);
                     if (this.lastSay != null) {
+                        var cd2: tool.Cooldown;
                         cd2 = this.cd;
+                        var cd3: tool.Cooldown;
                         cd3 = this.cd;
+                        var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
+                        var var19: Float;
                         if (get2 == null) {
                             var19 = 0.0;
                         } else {
@@ -658,9 +650,13 @@ class DoomBringer extends en.Mob {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var63, null, null, null);
                     if (this.lastSay != null) {
+                        var cd4: tool.Cooldown;
                         cd4 = this.cd;
+                        var cd5: tool.Cooldown;
                         cd5 = this.cd;
+                        var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
+                        var var78: Float;
                         if (get4 == null) {
                             var78 = 0.0;
                         } else {
@@ -676,9 +672,13 @@ class DoomBringer extends en.Mob {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var119, null, null, null);
                     if (this.lastSay != null) {
+                        var cd6: tool.Cooldown;
                         cd6 = this.cd;
+                        var cd7: tool.Cooldown;
                         cd7 = this.cd;
+                        var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
+                        var var134: Float;
                         if (get6 == null) {
                             var134 = 0.0;
                         } else {

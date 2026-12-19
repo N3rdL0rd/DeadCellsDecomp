@@ -60,12 +60,6 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
 
     public function updateState(): Void {
         var var16: Bool;
-        var atstCd: tool.Cooldown;
-        var var124: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var attachMob2: en.Mob;
-        var var149: Int;
         if (!this.isOpened) {
             var length2: Int = (this.lvl.entitiesByClass.get(54511) : Array<Dynamic>).length;
             var var41: Array<en.inter.button.ATSwitch> = ([] : Array<en.inter.button.ATSwitch>);
@@ -128,8 +122,11 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
             for (atst in (cast pr.Level.inlineL41(this.lvl.entitiesByClass, 51765) : Array<en.inter.ATStatue>)) {
                 if (atst.lMob.outOfStoneInstantly) {
                     atst.isReleased = true;
+                    var atstCd: tool.Cooldown;
                     atstCd = atst.cd;
+                    var var124: Float;
                     var124 = Math.ffloor(0.2 * atst.cd.baseFps * 1000.0) / 1000.0;
+                    var get2: tool.Cooldown.CdInst;
                     get2 = atstCd.fastCheck.get(52428800);
                     if (get2 != null && var124 < get2.frames && false) {
                     } else {
@@ -143,14 +140,17 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
                             if (get2 != null) {
                                 get2.frames = var124;
                             } else {
+                                var cdInst: tool.Cooldown.CdInst;
                                 cdInst = new tool.Cooldown.CdInst(52428800, var124);
                                 atstCd.fastCheck.set(52428800, cdInst);
                                 atstCd.cdList.push(cdInst);
                             }
                         }
                     }
+                    var attachMob2: en.Mob;
                     attachMob2 = atst._level.attachMob(atst.lMob);
                     attachMob2.setPosCase(atst.cx, atst.cy, null, null);
+                    var var149: Int;
                     var149 = (atst.dir >= 0 ? 1 : -1);
                     if (attachMob2.onDirChange != null && attachMob2.dir != var149) {
                         attachMob2.onDirChange(var149);

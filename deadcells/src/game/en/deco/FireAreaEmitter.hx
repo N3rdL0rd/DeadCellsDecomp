@@ -23,23 +23,23 @@ class FireAreaEmitter extends en.Deco {
     }
 
     public function updateFire(): Void {
-        var posX: Int;
         if (this.cd._hasSetF(423624704, 0.09 * this.cd.baseFps, false)) {
             return;
         }
         var width2: Int = this.width;
         for (x in 0...width2) {
+            var posX: Int;
             posX = (this.cx + x) * 24;
             this.doFireTick(posX, (this.cy + this.yr) * 24.0, x);
         }
     }
 
     public function doFireTick(posX: Float, posY: Float, i: Int): Void {
-        var var17: Bool;
         this._level.fx.aoeFire(posX, posY, this.blue);
         var cd2: tool.Cooldown = this.cd;
         var var30: Int = 922746880 | (i & 2097151);
         var var34: Float = (0.2 + Math.random() * 0.2) * this.cd.baseFps;
+        var var17: Bool;
         if (cd2.fastCheck.exists(var30)) {
             var17 = true;
         } else {

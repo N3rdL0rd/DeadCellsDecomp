@@ -48,15 +48,15 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
     }
 
     public override function onEquippedItemsUpdated(duringHeroInit: Bool, duringItemTransform: Bool): Void {
-        var hudSkill: Skill;
-        var heartCost: Int;
         super.onEquippedItemsUpdated(duringHeroInit, duringItemTransform);
         var activeSkillsLength: Int = this.activeSkills.length;
         for (i in 0...activeSkillsLength) {
+            var hudSkill: Skill;
             hudSkill = super.hudGetSkillPower(i);
             if (hudSkill == null) {
                 continue;
             }
+            var heartCost: Int;
             if (this.hero.inventory.getActiveOn(i) != null) {
                 heartCost = this.getHeartsCost(i);
             } else {
@@ -67,15 +67,15 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
     }
 
     public override function applyHudLockFade(): Void {
-        var hudSkill: Skill;
-        var heartCost: Int;
         super.applyHudLockFade();
         var activeSkillsLength: Int = this.activeSkills.length;
         for (i in 0...activeSkillsLength) {
+            var hudSkill: Skill;
             hudSkill = super.hudGetSkillPower(i);
             if (hudSkill == null) {
                 continue;
             }
+            var heartCost: Int;
             if (this.hero.inventory.getActiveOn(i) != null) {
                 heartCost = this.getHeartsCost(i);
             } else {
@@ -93,7 +93,6 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
     }
 
     public override function useSkillItem(id: Int, i: tool.InventItem): Void {
-        var var18: String;
         super.useSkillItem(id, i);
         var hero2: en.Hero = this.hero;
         var game = hero2._level == null ? null : hero2._level.game;
@@ -103,6 +102,7 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
         if (i._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var iKind: tool.InventItemKind = i.kind;
+            var var18: String;
             switch (iKind) {
                 case Weapon(enumParam50):
                     var18 = enumParam50;
@@ -151,14 +151,14 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
     }
 
     public function onHeartsUpdate(newValue: Int): Void {
-        var as: tool.hero.HeroActiveSkillsManager.HeroActiveSkill;
-        var hudSkill: Skill;
-        var heartCost: Int;
         var activeSkillsLength: Int = this.activeSkills.length;
         for (i in 0...activeSkillsLength) {
+            var as: tool.hero.HeroActiveSkillsManager.HeroActiveSkill;
             as = this.activeSkills[i];
+            var hudSkill: Skill;
             hudSkill = super.hudGetSkillPower(i);
             if (hudSkill != null && this.hero.inventory.getActiveOn(i) != null) {
+                var heartCost: Int;
                 heartCost = this.getHeartsCost(i);
                 if (this.hearts >= heartCost && newValue < heartCost) {
                     hudSkill.setFade(true);

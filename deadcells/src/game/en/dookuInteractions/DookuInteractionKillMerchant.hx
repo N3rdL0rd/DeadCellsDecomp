@@ -34,12 +34,6 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
     }
 
     public override function canTrigger(): Bool {
-        var parentHero: en.Hero;
-        var var15: Float;
-        var var37: Float;
-        var var43: Float;
-        var var56: Float;
-        var var23: Bool;
         var canTrigger: Bool = super.canTrigger();
         if (canTrigger) {
             if (this.merchants == null) {
@@ -47,15 +41,21 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             }
             var merchantOnScreen: Bool = false;
             for (merchant in this.merchants) {
+                var var23: Bool;
                 if (merchant.isOnScreen) {
+                    var parentHero: en.Hero;
                     parentHero = this.parent.hero;
+                    var var15: Float;
                     if (parentHero == null) {
                         var15 = 99999.0;
                     } else {
+                        var var37: Float;
                         if (parentHero == null) {
                             var37 = 99999.0;
                         } else {
+                            var var43: Float;
                             var43 = merchant.cx + merchant.xr - (parentHero.cx + parentHero.xr);
+                            var var56: Float;
                             var56 = merchant.cy + merchant.yr - 0.020833333333333332 * merchant.hei - (parentHero.cy + parentHero.yr - 0.020833333333333332 * parentHero.hei);
                             var37 = var43 * var43 + var56 * var56;
                         }
@@ -95,74 +95,56 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
     }
 
     public function dropGem(): Void {
-        var e: en.inter.ItemDrop;
-        var dataDookuInteraction: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var get2: { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; };
-        var props2: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; };
-        var var59: Float;
-        var dataDookuInteraction2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId3: haxe.ds.StringMap<Dynamic>;
-        var get3: { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; };
-        var props3: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; };
-        var propsBumpX: Float;
-        var var33: Float;
-        var dataDookuInteraction3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId4: haxe.ds.StringMap<Dynamic>;
-        var get4: { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; };
-        var props4: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; };
         var cx: Int = this.curMerchant.cx;
         var cy: Int = this.curMerchant.cy;
         var gemPack: { var gems: Array<tool.InventItem>; var realVal: Int; } = this.lootGen.createGemPack(cast((cast Data.dookuInteraction.byId.get(this.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).props.power, Int), cast((cast Data.dookuInteraction.byId.get(this.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).props.count, Int));
         for (gem in gemPack.gems) {
             this.lootGen.finalizeItem(gem, null, false, null, null);
+            var e: en.inter.ItemDrop;
             e = new en.inter.ItemDrop(this.parent._level, cx, cy, gem, true, false);
             e.init();
             e.onDropAsLoot();
+            var dataDookuInteraction: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataDookuInteraction = Data.dookuInteraction;
+            var byId2: haxe.ds.StringMap<Dynamic>;
             byId2 = dataDookuInteraction.byId;
+            var get2: { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; };
             get2 = dataDookuInteraction.byId.get(this.type);
+            var props2: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; };
             props2 = get2.props;
+            var var59: Float;
             var59 = -cast(get2.props.bumpX, Float);
+            var dataDookuInteraction2: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataDookuInteraction2 = Data.dookuInteraction;
+            var byId3: haxe.ds.StringMap<Dynamic>;
             byId3 = dataDookuInteraction2.byId;
+            var get3: { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; };
             get3 = dataDookuInteraction2.byId.get(this.type);
+            var props3: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; };
             props3 = get3.props;
+            var propsBumpX: Float;
             propsBumpX = cast(get3.props.bumpX, Float);
+            var var33: Float;
             var33 = var59 + Math.random() * (propsBumpX - var59);
+            var dataDookuInteraction3: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataDookuInteraction3 = Data.dookuInteraction;
+            var byId4: haxe.ds.StringMap<Dynamic>;
             byId4 = dataDookuInteraction3.byId;
+            var get4: { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; };
             get4 = dataDookuInteraction3.byId.get(this.type);
+            var props4: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; };
             props4 = get4.props;
             e.bump(var33, cast(get4.props.bumpY, Float), null);
         }
     }
 
     public function destroyShop(): Void {
-        var var12: Room;
-        var var13: LevelMap;
-        var curMerchant2: en.inter.Merchant;
-        var var15: Room;
-        var var33: LevelMap;
-        var var64: Room;
-        var var66: LevelMap;
-        var curMerchant3: en.inter.Merchant;
-        var var72: Room;
-        var var74: LevelMap;
-        var var110: Room;
-        var var112: LevelMap;
-        var curMerchant4: en.inter.Merchant;
-        var var118: Room;
-        var var120: LevelMap;
-        var var156: Room;
-        var var158: LevelMap;
-        var curMerchant5: en.inter.Merchant;
-        var var164: Room;
-        var var166: LevelMap;
         for (shopBooth in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 65409) : Array<en.inter.ShopBooth>)) {
+            var var12: Room;
             if (shopBooth._level == null) {
                 var12 = null;
             } else {
+                var var13: LevelMap;
                 if (shopBooth._level == null) {
                     var13 = null;
                 } else {
@@ -170,10 +152,13 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
                 }
                 var12 = var13.getRoomAt(shopBooth.cx, shopBooth.cy);
             }
+            var curMerchant2: en.inter.Merchant;
             curMerchant2 = this.curMerchant;
+            var var15: Room;
             if (curMerchant2._level == null) {
                 var15 = null;
             } else {
+                var var33: LevelMap;
                 if (curMerchant2._level == null) {
                     var33 = null;
                 } else {
@@ -187,9 +172,11 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             }
         }
         for (shopReroll in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 32699) : Array<en.inter.ShopReroll>)) {
+            var var64: Room;
             if (shopReroll._level == null) {
                 var64 = null;
             } else {
+                var var66: LevelMap;
                 if (shopReroll._level == null) {
                     var66 = null;
                 } else {
@@ -197,10 +184,13 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
                 }
                 var64 = var66.getRoomAt(shopReroll.cx, shopReroll.cy);
             }
+            var curMerchant3: en.inter.Merchant;
             curMerchant3 = this.curMerchant;
+            var var72: Room;
             if (curMerchant3._level == null) {
                 var72 = null;
             } else {
+                var var74: LevelMap;
                 if (curMerchant3._level == null) {
                     var74 = null;
                 } else {
@@ -214,9 +204,11 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             }
         }
         for (shopCategory in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 26073) : Array<en.inter.ShopCategory>)) {
+            var var110: Room;
             if (shopCategory._level == null) {
                 var110 = null;
             } else {
+                var var112: LevelMap;
                 if (shopCategory._level == null) {
                     var112 = null;
                 } else {
@@ -224,10 +216,13 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
                 }
                 var110 = var112.getRoomAt(shopCategory.cx, shopCategory.cy);
             }
+            var curMerchant4: en.inter.Merchant;
             curMerchant4 = this.curMerchant;
+            var var118: Room;
             if (curMerchant4._level == null) {
                 var118 = null;
             } else {
+                var var120: LevelMap;
                 if (curMerchant4._level == null) {
                     var120 = null;
                 } else {
@@ -241,9 +236,11 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             }
         }
         for (shopCategory1 in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 56343) : Array<en.inter.OldShopCategory>)) {
+            var var156: Room;
             if (shopCategory1._level == null) {
                 var156 = null;
             } else {
+                var var158: LevelMap;
                 if (shopCategory1._level == null) {
                     var158 = null;
                 } else {
@@ -251,10 +248,13 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
                 }
                 var156 = var158.getRoomAt(shopCategory1.cx, shopCategory1.cy);
             }
+            var curMerchant5: en.inter.Merchant;
             curMerchant5 = this.curMerchant;
+            var var164: Room;
             if (curMerchant5._level == null) {
                 var164 = null;
             } else {
+                var var166: LevelMap;
                 if (curMerchant5._level == null) {
                     var166 = null;
                 } else {

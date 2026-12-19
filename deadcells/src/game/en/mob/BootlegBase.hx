@@ -25,12 +25,12 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.BootlegBase);
 
     public override function initGfx(): Void {
-        var model: String;
         super.initGfx();
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
         var id2: String = this._infos.id;
+        var model: String;
         switch (id2) {
             case "BootlegBowman":
                 model = "BootlegBeheadedBow";

@@ -41,9 +41,9 @@ class BoilerRoomNavigation extends Process {
     }
 
     public function cancelPathRequest(requester: en.mob.BoilerRoom): Void {
-        var pathRequest: { var requester: en.mob.BoilerRoom; var target: tool.CPoint; };
         var i: Int = 0;
         while (i < this.pathRequestQueue.length) {
+            var pathRequest: { var requester: en.mob.BoilerRoom; var target: tool.CPoint; };
             pathRequest = this.pathRequestQueue[i];
             if (pathRequest.requester.__uid == requester.__uid) {
                 this.pathRequestQueue.splice(i, 1);
@@ -54,19 +54,6 @@ class BoilerRoomNavigation extends Process {
     }
 
     public function generatePath(targetCX: Int, targetCY: Int, startCX: Int, startCY: Int): Array<tool.CPoint> {
-        var var57: Int;
-        var var28: Bool;
-        var var77: Int;
-        var currentGCost: Int;
-        var neighbour: CrashlinkStructs.Rec21129;
-        var var88: Int;
-        var var92: Int;
-        var var100: Int;
-        var var39: ((Dynamic, Dynamic) -> Int);
-        var var130: Int;
-        var currentNodeX: Int;
-        var currentNodeY: Int;
-        var cPoint: tool.CPoint;
         var path: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         var open: Array<CrashlinkStructs.Rec21129> = ([] : Array<CrashlinkStructs.Rec21129>);
         var closed: haxe.ds.IntMap<CrashlinkStructs.Rec21129> = new haxe.ds.IntMap<CrashlinkStructs.Rec21129>();
@@ -76,9 +63,11 @@ class BoilerRoomNavigation extends Process {
         var currentCY: Int = startNode.y;
         open.push(startNode);
         while (true) {
+            var var28: Bool;
             if (open.length > 0) {
                 var var48: Int = Std.int(Math.abs(currentCX - targetCX));
                 var var51: Int = Std.int(Math.abs(currentCY - targetCY));
+                var var57: Int;
                 if (var48 != 0 && var51 != 0) {
                     var57 = Std.int(10.0 * Math.sqrt(var48 * var48 + var51 * var51));
                 } else {
@@ -100,18 +89,24 @@ class BoilerRoomNavigation extends Process {
             open.remove(currentNode);
             var var74: Int = currentCX + 2;
             for (x in currentCX - 1...var74) {
+                var var77: Int;
                 var77 = currentCY + 2;
                 for (y in currentCY - 1...var77) {
+                    var currentGCost: Int;
                     currentGCost = currentNode.gCost + 10;
                     if (currentCX != x && currentCY != y) {
                         currentGCost += 4;
                     }
                     if (!this.isCollision(x, y) && !closed.exists(this.posToKey(x, y))) {
+                        var neighbour: CrashlinkStructs.Rec21129;
                         neighbour = this.getNodeFromPosition(x, y);
                         if (!neighbour.open) {
                             neighbour.gCost = currentGCost;
+                            var var88: Int;
                             var88 = Std.int(Math.abs(x - targetCX));
+                            var var92: Int;
                             var92 = Std.int(Math.abs(y - targetCY));
+                            var var100: Int;
                             if (var88 != 0 && var92 != 0) {
                                 var100 = Std.int(10.0 * Math.sqrt(var88 * var88 + var92 * var92));
                             } else {
@@ -133,6 +128,7 @@ class BoilerRoomNavigation extends Process {
                     }
                 }
             }
+            var var39: ((Dynamic, Dynamic) -> Int);
             if (__anon_34827 == null) {
                 var39 = null;
             } else {
@@ -142,6 +138,7 @@ class BoilerRoomNavigation extends Process {
         }
         var var116: Int = Std.int(Math.abs(currentCX - targetCX));
         var var120: Int = Std.int(Math.abs(currentCY - targetCY));
+        var var130: Int;
         if (var116 != 0 && var120 != 0) {
             var130 = Std.int(10.0 * Math.sqrt(var116 * var116 + var120 * var120));
         } else {
@@ -149,8 +146,11 @@ class BoilerRoomNavigation extends Process {
         }
         if (var130 <= 15) {
             while (currentNode.parent != null) {
+                var currentNodeX: Int;
                 currentNodeX = currentNode.x;
+                var currentNodeY: Int;
                 currentNodeY = currentNode.y;
+                var cPoint: tool.CPoint;
                 cPoint = new tool.CPoint(currentNodeX, currentNode.y);
                 path.push(cPoint);
                 currentNode = currentNode.parent;
@@ -163,7 +163,6 @@ class BoilerRoomNavigation extends Process {
     }
 
     public function isCollision(x: Int, y: Int): Bool {
-        var var14: Bool;
         var levelMap: LevelMap = this.level.map;
         if (x < 0 || x >= levelMap.wid || y < 0 || y >= levelMap.hei || levelMap.collisions[x + y * levelMap.wid] & 1 != 0) {
             var levelMap2: LevelMap = this.level.map;
@@ -173,6 +172,7 @@ class BoilerRoomNavigation extends Process {
                 }
             }
             var levelMap3: LevelMap = this.level.map;
+            var var14: Bool;
             if (x >= 0 && x < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
                 if (x >= 0 && x < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
                     if (levelMap3.collisions[x + y * levelMap3.wid] & 8 != 0) {

@@ -465,11 +465,9 @@ class Librarian extends en.Mob {
     }
 
     public function getGround(): Int {
-        var var3: LevelMap;
-        var var8: LevelMap;
-        var var29: LevelMap;
         var cy: Int = this.cy;
         while (true) {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {
@@ -479,6 +477,7 @@ class Librarian extends en.Mob {
             if (!(cx2 < 0 || cx2 >= var3.wid || cy < 0 || cy >= var3.hei || var3.collisions[cx2 + cy * var3.wid] & 1 != 0)) {
                 break;
             }
+            var var8: LevelMap;
             if (this._level == null) {
                 var8 = null;
             } else {
@@ -489,6 +488,7 @@ class Librarian extends en.Mob {
             }
             cy++;
         }
+        var var29: LevelMap;
         if (this._level == null) {
             var29 = null;
         } else {
@@ -1134,47 +1134,6 @@ class Librarian extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var laserBeamSkill3: OldSkill;
-        var var18: Room;
-        var var20: LevelMap;
-        var aTarget3: Entity;
-        var var22: Room;
-        var var84: LevelMap;
-        var var21: Bool;
-        var var108: Int;
-        var var110: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var118: Int;
-        var dh: tool.DecisionHelper;
-        var dhElementsCount: Int;
-        var var132: tool.DecisionHelper.DecisionElement;
-        var score2: Float;
-        var item2: Platform;
-        var var148: Float;
-        var var151: Float;
-        var var157: Float;
-        var var159: Float;
-        var var162: Float;
-        var dhElementsCount2: Int;
-        var var181: tool.DecisionHelper.DecisionElement;
-        var dhElementsCount3: Int;
-        var item3: Platform;
-        var var213: Int;
-        var var215: tool.DecisionHelper.DecisionElement;
-        var dest2: tool.FPoint;
-        var flyOverPf2: Platform;
-        var var237: Int;
-        var laserBeamSkill4: OldSkill;
-        var framesToSec2: Float;
-        var laserBeamSkill2: OldSkill;
-        var r: Float;
-        var range: Float;
-        var dest3: tool.FPoint;
-        var aTarget4: Entity;
-        var var289: Float;
-        var aTarget2: Entity;
-        var var298: Float;
         if (this.delayedVolte != null) {
             return;
         }
@@ -1187,6 +1146,7 @@ class Librarian extends en.Mob {
                 super.removeAllAffects(5);
                 this.spr.get_anim().stopWithStateAnims();
                 this.laserBeamSkill.startCooldown(null);
+                var laserBeamSkill3: OldSkill;
                 laserBeamSkill3 = this.laserBeamSkill;
                 laserBeamSkill3.coolDownF *= 4.0;
                 if (this.fxPentacle != null) {
@@ -1195,11 +1155,14 @@ class Librarian extends en.Mob {
                 }
             }
         } else {
+            var var21: Bool;
             if (!this.isUsingLasers && !(0.0 < this.laserBeamSkill.coolDownF) && this.aTarget != null) {
                 if (this.aTarget.inSanctuaryRoom(null)) {
+                    var var18: Room;
                     if (this._level == null) {
                         var18 = null;
                     } else {
+                        var var20: LevelMap;
                         if (this._level == null) {
                             var20 = null;
                         } else {
@@ -1207,10 +1170,13 @@ class Librarian extends en.Mob {
                         }
                         var18 = var20.getRoomAt(this.cx, this.cy);
                     }
+                    var aTarget3: Entity;
                     aTarget3 = this.aTarget;
+                    var var22: Room;
                     if (aTarget3._level == null) {
                         var22 = null;
                     } else {
+                        var var84: LevelMap;
                         if (aTarget3._level == null) {
                             var84 = null;
                         } else {
@@ -1233,16 +1199,21 @@ class Librarian extends en.Mob {
             }
             if (this.aTarget == null) {
                 if (this.flyOverPf == null) {
+                    var var108: Int;
                     if (this._level == null) {
                         var108 = -1;
                     } else {
+                        var var110: LevelMap;
                         if (this._level == null) {
                             var110 = null;
                         } else {
                             var110 = this._level.map;
                         }
+                        var cx2: Int;
                         cx2 = this.cx;
+                        var cy2: Int;
                         cy2 = this.cy;
+                        var var118: Int;
                         if (cx2 >= 0 && cx2 < var110.wid && cy2 >= 0 && cy2 < var110.hei) {
                             var118 = var110.cellToRoom[cx2 + cy2 * var110.wid];
                         } else {
@@ -1250,33 +1221,49 @@ class Librarian extends en.Mob {
                         }
                         var108 = var118;
                     }
+                    var dh: tool.DecisionHelper;
                     dh = new tool.DecisionHelper((cast this._level.map.getRoomPlatforms(var108, false) : Array<Dynamic>));
+                    var dhElementsCount: Int;
                     dhElementsCount = dh.elementsCount;
                     for (var126 in 0...dhElementsCount) {
                         if (!dh.all[var126].out) {
+                            var var132: tool.DecisionHelper.DecisionElement;
                             var132 = dh.all[var126];
+                            var score2: Float;
                             score2 = var132.score;
+                            var item2: Platform;
                             item2 = dh.all[var126].item;
+                            var var148: Float;
                             var148 = Std.int(item2.left + item2.wid * 0.5);
+                            var var151: Float;
                             var151 = this.cx + this.xr;
+                            var var157: Float;
                             var157 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                            var var159: Float;
                             var159 = var148 + 0.5;
+                            var var162: Float;
                             var162 = item2.walkY + 0.5;
                             var132.score = score2 + -Math.sqrt((var151 - var159) * (var151 - var159) + (var157 - var162) * (var157 - var162));
                         }
                     }
+                    var dhElementsCount2: Int;
                     dhElementsCount2 = dh.elementsCount;
                     for (var172 in 0...dhElementsCount2) {
                         if (!dh.all[var172].out) {
+                            var var181: tool.DecisionHelper.DecisionElement;
                             var181 = dh.all[var172];
                             var181.score += (dh.all[var172].item : Platform).wid;
                         }
                     }
+                    var dhElementsCount3: Int;
                     dhElementsCount3 = dh.elementsCount;
                     for (var197 in 0...dhElementsCount3) {
                         if (!dh.all[var197].out) {
+                            var item3: Platform;
                             item3 = dh.all[var197].item;
+                            var var213: Int;
                             var213 = this.cy - item3.walkY;
+                            var var215: tool.DecisionHelper.DecisionElement;
                             var215 = dh.all[var197];
                             var215.score += -((var213 < 0 ? -var213 : var213) + (this.cy >= item3.walkY ? 5 : 0));
                         }
@@ -1284,8 +1271,11 @@ class Librarian extends en.Mob {
                     this.flyOverPf = dh.getBest();
                 }
                 if (this.flyOverPf != null) {
+                    var dest2: tool.FPoint;
                     dest2 = this.dest;
+                    var var237: Int;
                     if (this.dir == 1) {
+                        var flyOverPf2: Platform;
                         flyOverPf2 = this.flyOverPf;
                         var237 = flyOverPf2.left + flyOverPf2.wid - 1;
                     } else {
@@ -1297,18 +1287,28 @@ class Librarian extends en.Mob {
             } else {
                 this.flyOverPf = null;
                 super.lookAt(this.aTarget);
+                var laserBeamSkill4: OldSkill;
                 laserBeamSkill4 = this.laserBeamSkill;
+                var framesToSec2: Float;
                 framesToSec2 = laserBeamSkill4.framesToSec(laserBeamSkill4.coolDownF);
+                var laserBeamSkill2: OldSkill;
                 laserBeamSkill2 = this.laserBeamSkill;
+                var r: Float;
                 r = framesToSec2 / (laserBeamSkill2.framesToSec(laserBeamSkill2.coolDownMaxF) * 4.0) * 6.28 - 1.57;
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
+                var range: Float;
                 range = (cast(this._infos.props.range, Float) + Math.random() * (Std.random(2) * 2 - 1)) * 24.0;
+                var dest3: tool.FPoint;
                 dest3 = this.dest;
+                var aTarget4: Entity;
                 aTarget4 = this.aTarget;
+                var var289: Float;
                 var289 = (aTarget4.cx + aTarget4.xr) * 24.0 + range * Math.cos(r);
+                var aTarget2: Entity;
                 aTarget2 = this.aTarget;
+                var var298: Float;
                 var298 = (aTarget2.cy + aTarget2.yr) * 24.0 + range * Math.sin(r);
                 dest3.x = var289;
                 dest3.y = var298;
@@ -1320,24 +1320,6 @@ class Librarian extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var laserBeamSkill2: OldSkill;
-        var aTarget2: Entity;
-        var var58: Float;
-        var var66: Float;
-        var var73: Float;
-        var aTargetDx: Float;
-        var var79: Int;
-        var var84: Float;
-        var aTarget3: Entity;
-        var dist: Float;
-        var var109: Float;
-        var var117: Float;
-        var var123: Float;
-        var var131: Float;
-        var range: Float;
-        var min2: Float;
-        var var168: Float;
-        var mvFly: tool.mv.MvFly;
         super.fixedUpdate();
         if (this.isUsingLasers) {
             if (this.aTarget == null) {
@@ -1346,6 +1328,7 @@ class Librarian extends en.Mob {
                 super.removeAllAffects(5);
                 this.spr.get_anim().stopWithStateAnims();
                 this.laserBeamSkill.startCooldown(null);
+                var laserBeamSkill2: OldSkill;
                 laserBeamSkill2 = this.laserBeamSkill;
                 laserBeamSkill2.coolDownF *= 4.0;
                 if (this.fxPentacle != null) {
@@ -1358,21 +1341,28 @@ class Librarian extends en.Mob {
                 if (this.affects[8].length <= 0) {
                     if (this.affects[23].length <= 0) {
                         super.lookAt(this.aTarget);
+                        var aTarget2: Entity;
                         aTarget2 = this.aTarget;
+                        var var58: Float;
                         if (aTarget2.spr != null) {
                             var58 = aTarget2.spr.x;
                         } else {
                             var58 = (aTarget2.cx + aTarget2.xr) * 24.0;
                         }
+                        var var66: Float;
                         if (this.spr != null) {
                             var66 = this.spr.x;
                         } else {
                             var66 = (this.cx + this.xr) * 24.0;
                         }
+                        var var73: Float;
                         var73 = (var58 - var66) / 300.0;
+                        var aTargetDx: Float;
                         aTargetDx = this.aTarget.dx;
                         this.dx = var73 + aTargetDx;
+                        var var79: Int;
                         var79 = this.aTarget.cy + 1;
+                        var var84: Float;
                         var84 = cast(super.getOldSkillInfos("laserBeam").props.height, Float) + 1.0;
                         this.dy = ((var79 - var84) * 24.0 + this.hei * 0.5 - (this.cy + this.yr) * 24.0) / 100.0;
                     } else {
@@ -1386,21 +1376,30 @@ class Librarian extends en.Mob {
             }
         } else {
             if (this.aTarget != null) {
+                var aTarget3: Entity;
                 aTarget3 = this.aTarget;
+                var dist: Float;
                 if (aTarget3 == null) {
                     dist = 99999.0;
                 } else {
+                    var var109: Float;
                     var109 = (this.cx + this.xr) * 24.0;
+                    var var117: Float;
                     var117 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var var123: Float;
                     var123 = (aTarget3.cx + aTarget3.xr) * 24.0;
+                    var var131: Float;
                     var131 = (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5;
                     dist = Math.sqrt((var109 - var123) * (var109 - var123) + (var117 - var131) * (var117 - var131));
                 }
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
+                var range: Float;
                 range = (cast(this._infos.props.range, Float) + 1.0) * 24.0;
+                var var168: Float;
                 if (range < dist) {
+                    var min2: Float;
                     min2 = Math.min((dist - range) / (range * 3.0), 1.0);
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
@@ -1410,6 +1409,7 @@ class Librarian extends en.Mob {
                     var168 = 1.0;
                 }
                 super.get_mvFly().speed = var168;
+                var mvFly: tool.mv.MvFly;
                 mvFly = super.get_mvFly();
                 mvFly.speed *= super.getMoveSpeedMul();
             }
@@ -1417,30 +1417,11 @@ class Librarian extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var5: Float;
-        var var50: Float;
-        var laserBeamArea2: tool.Area;
-        var var96: Float;
-        var relativeTo2: Entity;
-        var laserBeamArea3: tool.Area;
-        var var111: Float;
-        var relativeTo3: Entity;
-        var relativeTo4: Entity;
-        var laserBeamArea4: tool.Area;
-        var var152: Float;
-        var relativeTo5: Entity;
-        var laserBeamArea5: tool.Area;
-        var var168: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
-        var var37: AnimManager;
-        var var247: Bool;
-        var anim2: AnimManager;
-        var var262: Bool;
         super.postUpdate();
         if (this.isUsingLasers) {
             var fxLaserBeam2: HSprite = this.fxLaserBeam;
             fxLaserBeam2.posChanged = true;
+            var var5: Float;
             if (this.spr != null) {
                 var5 = this.spr.x;
             } else {
@@ -1448,6 +1429,7 @@ class Librarian extends en.Mob {
             }
             fxLaserBeam2.x = var5;
             fxLaserBeam2.posChanged = true;
+            var var50: Float;
             if (this.spr != null) {
                 var50 = this.spr.y;
             } else {
@@ -1460,41 +1442,55 @@ class Librarian extends en.Mob {
             var fxLaserBeamAlpha: Float = this.fxLaserBeam.alpha;
             fxLaserBeam3.alpha = alpha2 + (var58 - fxLaserBeamAlpha) / 10.0;
             if (this.cd.fastCheck.exists(23068672) && !this.cd._hasSetF(2082471936, 0.03 * this.cd.baseFps, false)) {
+                var laserBeamArea2: tool.Area;
                 laserBeamArea2 = this.laserBeamArea;
+                var var96: Float;
                 if (laserBeamArea2.relativeTo == null) {
                     var96 = laserBeamArea2.x;
                 } else {
+                    var relativeTo2: Entity;
                     relativeTo2 = laserBeamArea2.relativeTo;
                     var96 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                 }
+                var laserBeamArea3: tool.Area;
                 laserBeamArea3 = this.laserBeamArea;
+                var var111: Float;
                 if (laserBeamArea3.relativeTo == null) {
                     var111 = laserBeamArea3.y;
                 } else {
                     if (laserBeamArea3.relativeTo.affects[0].length > 0) {
+                        var relativeTo3: Entity;
                         relativeTo3 = laserBeamArea3.relativeTo;
                         var111 = (relativeTo3.cy + relativeTo3.yr) * 24.0 - laserBeamArea3.relativeTo.hei * 0.5 + laserBeamArea3.y;
                     } else {
+                        var relativeTo4: Entity;
                         relativeTo4 = laserBeamArea3.relativeTo;
                         var111 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + laserBeamArea3.y;
                     }
                 }
                 this._level.fx.collectorPreparingLaserBeam(var96, var111 - laserBeamArea3.heiPx * 0.5, 14477078, 16733440, this);
+                var laserBeamArea4: tool.Area;
                 laserBeamArea4 = this.laserBeamArea;
+                var var152: Float;
                 if (laserBeamArea4.relativeTo == null) {
                     var152 = laserBeamArea4.x;
                 } else {
+                    var relativeTo5: Entity;
                     relativeTo5 = laserBeamArea4.relativeTo;
                     var152 = (relativeTo5.cx + relativeTo5.xr) * 24.0 + laserBeamArea4.x * laserBeamArea4.relativeTo.dir;
                 }
+                var laserBeamArea5: tool.Area;
                 laserBeamArea5 = this.laserBeamArea;
+                var var168: Float;
                 if (laserBeamArea5.relativeTo == null) {
                     var168 = laserBeamArea5.y;
                 } else {
                     if (laserBeamArea5.relativeTo.affects[0].length > 0) {
+                        var relativeTo6: Entity;
                         relativeTo6 = laserBeamArea5.relativeTo;
                         var168 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - laserBeamArea5.relativeTo.hei * 0.5 + laserBeamArea5.y;
                     } else {
+                        var relativeTo7: Entity;
                         relativeTo7 = laserBeamArea5.relativeTo;
                         var168 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + laserBeamArea5.y;
                     }
@@ -1502,6 +1498,8 @@ class Librarian extends en.Mob {
                 this._level.fx.collectorLaserBeam(this, var152, var168 - laserBeamArea5.heiPx * 0.5, (this.cx + this.xr) * 24.0, this.getGround() * 24, 14477078, 16733440);
             }
             var anim: AnimManager = this.spr.get_anim();
+            var var37: AnimManager;
+            var var247: Bool;
             if (!anim.destroyed && anim.stack.length > 0) {
                 if (anim.stack[0].group != "atk") {
                     var37 = this.spr.get_anim();
@@ -1513,7 +1511,9 @@ class Librarian extends en.Mob {
                 var37 = this.spr.get_anim();
                 var247 = !(!var37.destroyed && var37.stack.length > 0 && var37.stack[0].group == "idleLoadAtk");
             }
+            var var262: Bool;
             if (var247) {
+                var anim2: AnimManager;
                 anim2 = this.spr.get_anim();
                 var262 = !(!anim2.destroyed && anim2.stack.length > 0 && anim2.stack[0].group == "loadAtk");
             } else {

@@ -20,9 +20,9 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function clone(): tool.Inventory {
-        var it: tool.InventItem;
         var inv: tool.Inventory = new tool.Inventory();
         var pairedItemIds: Array<Int> = ([] : Array<Int>);
+        var it: tool.InventItem;
         var it: tool.InventItem = null;
         for (it_it in this.items) {
             it = it_it;
@@ -46,10 +46,10 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function add(i: tool.InventItem): tool.InventItem {
-        var var8: String;
         if (i._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var iKind: tool.InventItemKind = i.kind;
+            var var8: String;
             switch (iKind) {
                 case Weapon(enumParam33):
                     var8 = enumParam33;
@@ -166,13 +166,13 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function hasTalisman(): Bool {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind: tool.InventItemKind;
-        var var13: String;
         for (i in this.items) {
             if (i._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var iKind: tool.InventItemKind;
                 iKind = i.kind;
+                var var13: String;
                 switch (iKind) {
                     case Weapon(enumParam35):
                         var13 = enumParam35;
@@ -211,13 +211,13 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function getTalisman(): tool.InventItem {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind: tool.InventItemKind;
-        var var13: String;
         for (i in this.items) {
             if (i._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var iKind: tool.InventItemKind;
                 iKind = i.kind;
+                var var13: String;
                 switch (iKind) {
                     case Weapon(enumParam34):
                         var13 = enumParam34;
@@ -262,11 +262,6 @@ class Inventory implements hxbit.Serializable {
 
     public function replace(old: tool.InventItem, by: tool.InventItem): Void {
         var var11: String;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var oldKind2: tool.InventItemKind;
-        var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byKind2: tool.InventItemKind;
-        var var128: Bool;
         if (old._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var oldKind: tool.InventItemKind = old.kind;
@@ -335,9 +330,12 @@ class Inventory implements hxbit.Serializable {
             }
             by._itemData = dataItem2.byId.get(var11);
         }
+        var var128: Bool;
         if (var14 == (by._itemData.group == 0 || by._itemData.group == 1 || by._itemData.group == 2 || by._itemData.group == 3)) {
             if (old._itemData == null) {
+                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem3 = Data.item;
+                var oldKind2: tool.InventItemKind;
                 oldKind2 = old.kind;
                 switch (oldKind2) {
                     case Weapon(enumParam164):
@@ -372,7 +370,9 @@ class Inventory implements hxbit.Serializable {
             var var94: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = old._itemData;
             var var17: Bool = var94.group == 4 || var94.group == 5 || var94.group == 6;
             if (by._itemData == null) {
+                var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem4 = Data.item;
+                var byKind2: tool.InventItemKind;
                 byKind2 = by.kind;
                 switch (byKind2) {
                     case Weapon(enumParam176):
@@ -423,10 +423,10 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function removeAll(k: String): Void {
-        var var12: String;
         var i: Int = 0;
         while (i < this.items.length) {
             var kind2: tool.InventItemKind = this.items[i].kind;
+            var var12: String;
             switch (kind2) {
                 case Weapon(enumParam33):
                     var12 = enumParam33;
@@ -464,13 +464,13 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function hasPerk(): Bool {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind: tool.InventItemKind;
-        var var13: String;
         for (i in this.items) {
             if (i._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var iKind: tool.InventItemKind;
                 iKind = i.kind;
+                var var13: String;
                 switch (iKind) {
                     case Weapon(enumParam35):
                         var13 = enumParam35;
@@ -553,14 +553,14 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function getAllPerks(): Array<tool.InventItem> {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind: tool.InventItemKind;
-        var var15: String;
         var out: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
         for (i in this.items.copy()) {
             if (i._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var iKind: tool.InventItemKind;
                 iKind = i.kind;
+                var var15: String;
                 switch (iKind) {
                     case Weapon(enumParam39):
                         var15 = enumParam39;
@@ -599,13 +599,13 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function hasAspect(): Bool {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind: tool.InventItemKind;
-        var var13: String;
         for (i in this.items) {
             if (i._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var iKind: tool.InventItemKind;
                 iKind = i.kind;
+                var var13: String;
                 switch (iKind) {
                     case Weapon(enumParam35):
                         var13 = enumParam35;
@@ -688,10 +688,10 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function removeOne(k: String): Bool {
-        var iKind: tool.InventItemKind;
-        var var12: String;
         for (i in this.items) {
+            var iKind: tool.InventItemKind;
             iKind = i.kind;
+            var var12: String;
             switch (iKind) {
                 case Weapon(enumParam29):
                     var12 = enumParam29;
@@ -729,22 +729,17 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function equip(gi: tool.InventItem): Bool {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var giKind2: tool.InventItemKind;
-        var var12: String;
-        var nbWeapons2: Int;
-        var logMessage: String;
-        var nbWeapons3: Int;
-        var logMessage1: String;
-        var var20: haxe.PosInfos;
-        var var55: String;
-        var giKind3: tool.InventItemKind;
         var giKind: tool.InventItemKind = gi.kind;
+        var logMessage: String;
+        var logMessage1: String;
         switch (giKind) {
             case Weapon(_):
                 if (gi._itemData == null) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
+                    var giKind2: tool.InventItemKind;
                     giKind2 = gi.kind;
+                    var var12: String;
                     switch (giKind2) {
                         case Weapon(enumParam110):
                             var12 = enumParam110;
@@ -777,6 +772,7 @@ class Inventory implements hxbit.Serializable {
                 }
                 var var36: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = gi._itemData;
                 if (var36.group == 4 || var36.group == 5 || var36.group == 6) {
+                    var nbWeapons2: Int;
                     nbWeapons2 = this.nbWeapons;
                     for (i in 0...nbWeapons2) {
                         if (this.getEquippedWeaponOn(i) == null) {
@@ -785,18 +781,22 @@ class Inventory implements hxbit.Serializable {
                         }
                     }
                     logMessage = "Weapons full: {" + Std.string(this.getEquippedWeaponOn(0));
+                    var nbWeapons3: Int;
                     nbWeapons3 = this.nbWeapons;
                     for (i in 1...nbWeapons3) {
                         logMessage = logMessage + " - " + Std.string(this.getEquippedWeaponOn(i));
                     }
                     logMessage1 = logMessage + "}";
+                    var var20: haxe.PosInfos;
                     var20 = cast {};
                     var20.fileName = "src/tool/Inventory.hx";
                     var20.lineNumber = 206;
                     var20.className = "tool.Inventory";
+                    var var55: String;
                     var55 = "equip";
                     var20.methodName = "equip";
                     tool.log.LogUtils.logFatal(logMessage1, var20);
+                    var giKind3: tool.InventItemKind;
                     giKind3 = gi.kind;
                     switch (giKind3) {
                         case Weapon(enumParam122):
@@ -900,13 +900,13 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function getEquippedWeaponOn(posId: Int): tool.InventItem {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind: tool.InventItemKind;
-        var var14: String;
         for (i in this.items) {
             if (i._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var iKind: tool.InventItemKind;
                 iKind = i.kind;
+                var var14: String;
                 switch (iKind) {
                     case Weapon(enumParam40):
                         var14 = enumParam40;
@@ -955,12 +955,12 @@ class Inventory implements hxbit.Serializable {
 
     public function swapItems(shouldSwapWeapons: Bool): Void {
         var itemLeft: tool.InventItem;
-        var itemRight: tool.InventItem;
         if (shouldSwapWeapons) {
             itemLeft = this.getEquippedWeaponOn(0);
         } else {
             itemLeft = this.getActiveOn(0);
         }
+        var itemRight: tool.InventItem;
         if (shouldSwapWeapons) {
             itemRight = this.getEquippedWeaponOn(1);
         } else {
@@ -1002,19 +1002,18 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function hasDualWeapon(): Bool {
-        var equippedWeaponOn: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var11: String;
-        var var31: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var var40: Bool;
         var nbWeapons2: Int = this.nbWeapons;
         for (i in 0...nbWeapons2) {
+            var var40: Bool;
             if (this.getEquippedWeaponOn(i) != null) {
+                var equippedWeaponOn: tool.InventItem;
                 equippedWeaponOn = this.getEquippedWeaponOn(i);
                 if (equippedWeaponOn._itemData == null) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
+                    var kind2: tool.InventItemKind;
                     kind2 = equippedWeaponOn.kind;
+                    var var11: String;
                     switch (kind2) {
                         case Weapon(enumParam42):
                             var11 = enumParam42;
@@ -1045,6 +1044,7 @@ class Inventory implements hxbit.Serializable {
                     }
                     equippedWeaponOn._itemData = dataItem.byId.get(var11);
                 }
+                var var31: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
                 var31 = equippedWeaponOn._itemData;
                 var40 = (var31.group == 4 || var31.group == 5 || var31.group == 6) && (equippedWeaponOn.hasTag("DualWeaponBase") || equippedWeaponOn.hasTag("DualWeaponOffhand"));
             } else {
@@ -1070,7 +1070,6 @@ class Inventory implements hxbit.Serializable {
         var iKind: tool.InventItemKind;
         var var9: String;
         var var12: Bool;
-        var var66: Bool;
         if (this.hasBackpackSlot()) {
             if (i._itemData == null) {
                 dataItem = Data.item;
@@ -1110,6 +1109,7 @@ class Inventory implements hxbit.Serializable {
         } else {
             var12 = false;
         }
+        var var66: Bool;
         if (var12) {
             if (i._itemData == null) {
                 dataItem = Data.item;
@@ -1175,11 +1175,11 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function countItemKind(ik: String): Int {
-        var iKind: tool.InventItemKind;
-        var var12: String;
         var n: Int = 0;
         for (i in this.items) {
+            var iKind: tool.InventItemKind;
             iKind = i.kind;
+            var var12: String;
             switch (iKind) {
                 case Weapon(enumParam26):
                     var12 = enumParam26;
@@ -1238,11 +1238,11 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function countItemGroup(g: Int): Int {
-        var iKind: tool.InventItemKind;
-        var ik: String;
         var n: Int = 0;
         for (i in this.items) {
+            var iKind: tool.InventItemKind;
             iKind = i.kind;
+            var ik: String;
             switch (iKind) {
                 case Weapon(enumParam32):
                     ik = enumParam32;
@@ -1279,11 +1279,11 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function getItemGroup(g: Int): Array<tool.InventItem> {
-        var iKind: tool.InventItemKind;
-        var ik: String;
         var out: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
         for (i in this.items) {
+            var iKind: tool.InventItemKind;
             iKind = i.kind;
+            var ik: String;
             switch (iKind) {
                 case Weapon(enumParam36):
                     ik = enumParam36;
@@ -1320,37 +1320,17 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function countTacticUp(withAffix: Bool = true): Int {
-        var equippedWeaponOn: tool.InventItem;
-        var var10: Int;
-        var affixesLength: Int;
-        var activeOn: tool.InventItem;
-        var var32: Int;
-        var affixesLength3: Int;
-        var talisman: tool.InventItem;
-        var var44: Int;
-        var affixesLength4: Int;
-        var var54: Int;
-        var var61: Int;
-        var nbWeapons3: Int;
-        var equippedWeaponOn2: tool.InventItem;
-        var var67: Int;
-        var affixesLength2: Int;
-        var nbActives3: Int;
-        var activeOn2: tool.InventItem;
-        var var81: Int;
-        var affixesLength5: Int;
-        var talisman2: tool.InventItem;
-        var var94: Int;
-        var affixesLength6: Int;
-        var var104: Int;
         var ret: Int = this.countItemKind("TacticUp");
         if (withAffix) {
             var var6: Int = 0;
             var nbWeapons2: Int = this.nbWeapons;
             for (var9 in 0...nbWeapons2) {
                 if (this.getEquippedWeaponOn(var9) != null) {
+                    var equippedWeaponOn: tool.InventItem;
                     equippedWeaponOn = this.getEquippedWeaponOn(var9);
+                    var var10: Int;
                     var10 = 0;
+                    var affixesLength: Int;
                     affixesLength = equippedWeaponOn.affixes.length;
                     for (var15 in 0...affixesLength) {
                         if (equippedWeaponOn.affixes[var15] == "TacticUp") {
@@ -1363,8 +1343,11 @@ class Inventory implements hxbit.Serializable {
             var nbActives2: Int = this.nbActives;
             for (var29 in 0...nbActives2) {
                 if (this.getActiveOn(var29) != null) {
+                    var activeOn: tool.InventItem;
                     activeOn = this.getActiveOn(var29);
+                    var var32: Int;
                     var32 = 0;
+                    var affixesLength3: Int;
                     affixesLength3 = activeOn.affixes.length;
                     for (var36 in 0...affixesLength3) {
                         if (activeOn.affixes[var36] == "TacticUp") {
@@ -1374,9 +1357,13 @@ class Inventory implements hxbit.Serializable {
                     var6 += var32;
                 }
             }
+            var var54: Int;
             if (this.hasTalisman()) {
+                var talisman: tool.InventItem;
                 talisman = this.getTalisman();
+                var var44: Int;
                 var44 = 0;
+                var affixesLength4: Int;
                 affixesLength4 = talisman.affixes.length;
                 for (var48 in 0...affixesLength4) {
                     if (talisman.affixes[var48] == "TacticUp") {
@@ -1389,12 +1376,17 @@ class Inventory implements hxbit.Serializable {
             }
             ret += var6 + var54;
             if (this.getMainTier(false) == "Tactic") {
+                var var61: Int;
                 var61 = 0;
+                var nbWeapons3: Int;
                 nbWeapons3 = this.nbWeapons;
                 for (var64 in 0...nbWeapons3) {
                     if (this.getEquippedWeaponOn(var64) != null) {
+                        var equippedWeaponOn2: tool.InventItem;
                         equippedWeaponOn2 = this.getEquippedWeaponOn(var64);
+                        var var67: Int;
                         var67 = 0;
+                        var affixesLength2: Int;
                         affixesLength2 = equippedWeaponOn2.affixes.length;
                         for (var70 in 0...affixesLength2) {
                             if (equippedWeaponOn2.affixes[var70] == "ColorlessUp") {
@@ -1404,11 +1396,15 @@ class Inventory implements hxbit.Serializable {
                         var61 += var67;
                     }
                 }
+                var nbActives3: Int;
                 nbActives3 = this.nbActives;
                 for (var78 in 0...nbActives3) {
                     if (this.getActiveOn(var78) != null) {
+                        var activeOn2: tool.InventItem;
                         activeOn2 = this.getActiveOn(var78);
+                        var var81: Int;
                         var81 = 0;
+                        var affixesLength5: Int;
                         affixesLength5 = activeOn2.affixes.length;
                         for (var85 in 0...affixesLength5) {
                             if (activeOn2.affixes[var85] == "ColorlessUp") {
@@ -1418,9 +1414,13 @@ class Inventory implements hxbit.Serializable {
                         var61 += var81;
                     }
                 }
+                var var104: Int;
                 if (this.hasTalisman()) {
+                    var talisman2: tool.InventItem;
                     talisman2 = this.getTalisman();
+                    var var94: Int;
                     var94 = 0;
+                    var affixesLength6: Int;
                     affixesLength6 = talisman2.affixes.length;
                     for (var98 in 0...affixesLength6) {
                         if (talisman2.affixes[var98] == "ColorlessUp") {
@@ -1438,37 +1438,17 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function countSurvivalUp(withAffix: Bool = true): Int {
-        var equippedWeaponOn: tool.InventItem;
-        var var10: Int;
-        var affixesLength: Int;
-        var activeOn: tool.InventItem;
-        var var32: Int;
-        var affixesLength3: Int;
-        var talisman: tool.InventItem;
-        var var44: Int;
-        var affixesLength4: Int;
-        var var54: Int;
-        var var61: Int;
-        var nbWeapons3: Int;
-        var equippedWeaponOn2: tool.InventItem;
-        var var67: Int;
-        var affixesLength2: Int;
-        var nbActives3: Int;
-        var activeOn2: tool.InventItem;
-        var var81: Int;
-        var affixesLength5: Int;
-        var talisman2: tool.InventItem;
-        var var94: Int;
-        var affixesLength6: Int;
-        var var104: Int;
         var ret: Int = this.countItemKind("SurvivalUp");
         if (withAffix) {
             var var6: Int = 0;
             var nbWeapons2: Int = this.nbWeapons;
             for (var9 in 0...nbWeapons2) {
                 if (this.getEquippedWeaponOn(var9) != null) {
+                    var equippedWeaponOn: tool.InventItem;
                     equippedWeaponOn = this.getEquippedWeaponOn(var9);
+                    var var10: Int;
                     var10 = 0;
+                    var affixesLength: Int;
                     affixesLength = equippedWeaponOn.affixes.length;
                     for (var15 in 0...affixesLength) {
                         if (equippedWeaponOn.affixes[var15] == "SurvivalUp") {
@@ -1481,8 +1461,11 @@ class Inventory implements hxbit.Serializable {
             var nbActives2: Int = this.nbActives;
             for (var29 in 0...nbActives2) {
                 if (this.getActiveOn(var29) != null) {
+                    var activeOn: tool.InventItem;
                     activeOn = this.getActiveOn(var29);
+                    var var32: Int;
                     var32 = 0;
+                    var affixesLength3: Int;
                     affixesLength3 = activeOn.affixes.length;
                     for (var36 in 0...affixesLength3) {
                         if (activeOn.affixes[var36] == "SurvivalUp") {
@@ -1492,9 +1475,13 @@ class Inventory implements hxbit.Serializable {
                     var6 += var32;
                 }
             }
+            var var54: Int;
             if (this.hasTalisman()) {
+                var talisman: tool.InventItem;
                 talisman = this.getTalisman();
+                var var44: Int;
                 var44 = 0;
+                var affixesLength4: Int;
                 affixesLength4 = talisman.affixes.length;
                 for (var48 in 0...affixesLength4) {
                     if (talisman.affixes[var48] == "SurvivalUp") {
@@ -1507,12 +1494,17 @@ class Inventory implements hxbit.Serializable {
             }
             ret += var6 + var54;
             if (this.getMainTier(false) == "Survival") {
+                var var61: Int;
                 var61 = 0;
+                var nbWeapons3: Int;
                 nbWeapons3 = this.nbWeapons;
                 for (var64 in 0...nbWeapons3) {
                     if (this.getEquippedWeaponOn(var64) != null) {
+                        var equippedWeaponOn2: tool.InventItem;
                         equippedWeaponOn2 = this.getEquippedWeaponOn(var64);
+                        var var67: Int;
                         var67 = 0;
+                        var affixesLength2: Int;
                         affixesLength2 = equippedWeaponOn2.affixes.length;
                         for (var70 in 0...affixesLength2) {
                             if (equippedWeaponOn2.affixes[var70] == "ColorlessUp") {
@@ -1522,11 +1514,15 @@ class Inventory implements hxbit.Serializable {
                         var61 += var67;
                     }
                 }
+                var nbActives3: Int;
                 nbActives3 = this.nbActives;
                 for (var78 in 0...nbActives3) {
                     if (this.getActiveOn(var78) != null) {
+                        var activeOn2: tool.InventItem;
                         activeOn2 = this.getActiveOn(var78);
+                        var var81: Int;
                         var81 = 0;
+                        var affixesLength5: Int;
                         affixesLength5 = activeOn2.affixes.length;
                         for (var85 in 0...affixesLength5) {
                             if (activeOn2.affixes[var85] == "ColorlessUp") {
@@ -1536,9 +1532,13 @@ class Inventory implements hxbit.Serializable {
                         var61 += var81;
                     }
                 }
+                var var104: Int;
                 if (this.hasTalisman()) {
+                    var talisman2: tool.InventItem;
                     talisman2 = this.getTalisman();
+                    var var94: Int;
                     var94 = 0;
+                    var affixesLength6: Int;
                     affixesLength6 = talisman2.affixes.length;
                     for (var98 in 0...affixesLength6) {
                         if (talisman2.affixes[var98] == "ColorlessUp") {
@@ -1556,37 +1556,17 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function countBrutalityUp(withAffix: Bool = true): Int {
-        var equippedWeaponOn: tool.InventItem;
-        var var10: Int;
-        var affixesLength: Int;
-        var activeOn: tool.InventItem;
-        var var32: Int;
-        var affixesLength3: Int;
-        var talisman: tool.InventItem;
-        var var44: Int;
-        var affixesLength4: Int;
-        var var54: Int;
-        var var61: Int;
-        var nbWeapons3: Int;
-        var equippedWeaponOn2: tool.InventItem;
-        var var67: Int;
-        var affixesLength2: Int;
-        var nbActives3: Int;
-        var activeOn2: tool.InventItem;
-        var var81: Int;
-        var affixesLength5: Int;
-        var talisman2: tool.InventItem;
-        var var94: Int;
-        var affixesLength6: Int;
-        var var104: Int;
         var ret: Int = this.countItemKind("BrutalityUp");
         if (withAffix) {
             var var6: Int = 0;
             var nbWeapons2: Int = this.nbWeapons;
             for (var9 in 0...nbWeapons2) {
                 if (this.getEquippedWeaponOn(var9) != null) {
+                    var equippedWeaponOn: tool.InventItem;
                     equippedWeaponOn = this.getEquippedWeaponOn(var9);
+                    var var10: Int;
                     var10 = 0;
+                    var affixesLength: Int;
                     affixesLength = equippedWeaponOn.affixes.length;
                     for (var15 in 0...affixesLength) {
                         if (equippedWeaponOn.affixes[var15] == "BrutalityUp") {
@@ -1599,8 +1579,11 @@ class Inventory implements hxbit.Serializable {
             var nbActives2: Int = this.nbActives;
             for (var29 in 0...nbActives2) {
                 if (this.getActiveOn(var29) != null) {
+                    var activeOn: tool.InventItem;
                     activeOn = this.getActiveOn(var29);
+                    var var32: Int;
                     var32 = 0;
+                    var affixesLength3: Int;
                     affixesLength3 = activeOn.affixes.length;
                     for (var36 in 0...affixesLength3) {
                         if (activeOn.affixes[var36] == "BrutalityUp") {
@@ -1610,9 +1593,13 @@ class Inventory implements hxbit.Serializable {
                     var6 += var32;
                 }
             }
+            var var54: Int;
             if (this.hasTalisman()) {
+                var talisman: tool.InventItem;
                 talisman = this.getTalisman();
+                var var44: Int;
                 var44 = 0;
+                var affixesLength4: Int;
                 affixesLength4 = talisman.affixes.length;
                 for (var48 in 0...affixesLength4) {
                     if (talisman.affixes[var48] == "BrutalityUp") {
@@ -1625,12 +1612,17 @@ class Inventory implements hxbit.Serializable {
             }
             ret += var6 + var54;
             if (this.getMainTier(false) == "Brutality") {
+                var var61: Int;
                 var61 = 0;
+                var nbWeapons3: Int;
                 nbWeapons3 = this.nbWeapons;
                 for (var64 in 0...nbWeapons3) {
                     if (this.getEquippedWeaponOn(var64) != null) {
+                        var equippedWeaponOn2: tool.InventItem;
                         equippedWeaponOn2 = this.getEquippedWeaponOn(var64);
+                        var var67: Int;
                         var67 = 0;
+                        var affixesLength2: Int;
                         affixesLength2 = equippedWeaponOn2.affixes.length;
                         for (var70 in 0...affixesLength2) {
                             if (equippedWeaponOn2.affixes[var70] == "ColorlessUp") {
@@ -1640,11 +1632,15 @@ class Inventory implements hxbit.Serializable {
                         var61 += var67;
                     }
                 }
+                var nbActives3: Int;
                 nbActives3 = this.nbActives;
                 for (var78 in 0...nbActives3) {
                     if (this.getActiveOn(var78) != null) {
+                        var activeOn2: tool.InventItem;
                         activeOn2 = this.getActiveOn(var78);
+                        var var81: Int;
                         var81 = 0;
+                        var affixesLength5: Int;
                         affixesLength5 = activeOn2.affixes.length;
                         for (var85 in 0...affixesLength5) {
                             if (activeOn2.affixes[var85] == "ColorlessUp") {
@@ -1654,9 +1650,13 @@ class Inventory implements hxbit.Serializable {
                         var61 += var81;
                     }
                 }
+                var var104: Int;
                 if (this.hasTalisman()) {
+                    var talisman2: tool.InventItem;
                     talisman2 = this.getTalisman();
+                    var var94: Int;
                     var94 = 0;
+                    var affixesLength6: Int;
                     affixesLength6 = talisman2.affixes.length;
                     for (var98 in 0...affixesLength6) {
                         if (talisman2.affixes[var98] == "ColorlessUp") {
@@ -1734,10 +1734,10 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function hasItem(k: String): Bool {
-        var iKind: tool.InventItemKind;
-        var var11: String;
         for (i in this.items) {
+            var iKind: tool.InventItemKind;
             iKind = i.kind;
+            var var11: String;
             switch (iKind) {
                 case Weapon(enumParam27):
                     var11 = enumParam27;
@@ -1774,18 +1774,6 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function findItemKindOrTransformed(k: String, ignoreLegendary: Null<Bool> = false): tool.InventItem {
-        var iKind: tool.InventItemKind;
-        var var20: String;
-        var var25: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind2: tool.InventItemKind;
-        var altItem: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var var28: Bool;
-        var iKind3: tool.InventItemKind;
-        var var111: String;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind4: tool.InventItemKind;
-        var var137: Bool;
         var item: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get(k);
         var var10: Array<{ var tag: String; }> = ([] : Array<{ var tag: String; }>);
         for (var19 in item.tags) {
@@ -1797,11 +1785,14 @@ class Inventory implements hxbit.Serializable {
             ignoreLegendary = false;
         }
         var i: tool.InventItem = null;
+        var var20: String;
+        var altItem: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
         for (i_it in this.items) {
             i = i_it;
             if (cast(ignoreLegendary, Bool) && i.hasAffix("Legendary")) {
                 continue;
             }
+            var iKind: tool.InventItemKind;
             iKind = i.kind;
             switch (iKind) {
                 case Weapon(enumParam142):
@@ -1831,10 +1822,14 @@ class Inventory implements hxbit.Serializable {
                 case BossRushStatueUnlock(enumParam153):
                     var20 = enumParam153;
             }
+            var var25: String;
             var25 = k;
+            var var28: Bool;
             if (var20 != k) {
                 if (i._itemData == null) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
+                    var iKind2: tool.InventItemKind;
                     iKind2 = i.kind;
                     switch (iKind2) {
                         case Weapon(enumParam154):
@@ -1882,6 +1877,7 @@ class Inventory implements hxbit.Serializable {
                     if (cast(ignoreLegendary, Bool) && i.hasAffix("Legendary")) {
                         continue;
                     }
+                    var iKind3: tool.InventItemKind;
                     iKind3 = i.kind;
                     switch (iKind3) {
                         case Weapon(enumParam166):
@@ -1911,10 +1907,14 @@ class Inventory implements hxbit.Serializable {
                         case BossRushStatueUnlock(enumParam177):
                             var20 = enumParam177;
                     }
+                    var var111: String;
                     var111 = links.item;
+                    var var137: Bool;
                     if (var20 != var111) {
                         if (i._itemData == null) {
+                            var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
                             dataItem2 = Data.item;
+                            var iKind4: tool.InventItemKind;
                             iKind4 = i.kind;
                             switch (iKind4) {
                                 case Weapon(enumParam178):
@@ -1961,13 +1961,13 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function getActiveOn(posID: Int): tool.InventItem {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind: tool.InventItemKind;
-        var var14: String;
         for (i in this.items) {
             if (i._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var iKind: tool.InventItemKind;
                 iKind = i.kind;
+                var var14: String;
                 switch (iKind) {
                     case Weapon(enumParam42):
                         var14 = enumParam42;
@@ -2026,19 +2026,10 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function needPlayerDecision(item: tool.InventItem): Bool {
-        var var9: String;
-        var var8: String;
-        var var20: Bool;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var itemKind3: tool.InventItemKind;
-        var var97: Bool;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var itemKind4: tool.InventItemKind;
-        var var130: Bool;
-        var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var itemKind5: tool.InventItemKind;
         var doubleOk: Bool = item.authorizeDoublons();
         var itemKind: tool.InventItemKind = item.kind;
+        var var9: String;
+        var var8: String;
         switch (itemKind) {
             case Weapon(var7):
                 var9 = var7;
@@ -2113,6 +2104,7 @@ class Inventory implements hxbit.Serializable {
             }
             item._itemData = dataItem.byId.get(var9);
         }
+        var var20: Bool;
         if (item._itemData.group == 7 && this.hasTalisman()) {
             var kind2: tool.InventItemKind = this.getTalisman().kind;
             switch (kind2) {
@@ -2147,9 +2139,12 @@ class Inventory implements hxbit.Serializable {
         } else {
             var20 = false;
         }
+        var var97: Bool;
         if (!var20) {
             if (item._itemData == null) {
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem2 = Data.item;
+                var itemKind3: tool.InventItemKind;
                 itemKind3 = item.kind;
                 switch (itemKind3) {
                     case Weapon(enumParam189):
@@ -2186,9 +2181,12 @@ class Inventory implements hxbit.Serializable {
         } else {
             var97 = true;
         }
+        var var130: Bool;
         if (!var97) {
             if (item._itemData == null) {
+                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem3 = Data.item;
+                var itemKind4: tool.InventItemKind;
                 itemKind4 = item.kind;
                 switch (itemKind4) {
                     case Weapon(enumParam201):
@@ -2227,7 +2225,9 @@ class Inventory implements hxbit.Serializable {
         }
         if (!var130) {
             if (item._itemData == null) {
+                var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem4 = Data.item;
+                var itemKind5: tool.InventItemKind;
                 itemKind5 = item.kind;
                 switch (itemKind5) {
                     case Weapon(enumParam213):
@@ -2274,25 +2274,23 @@ class Inventory implements hxbit.Serializable {
 
     public function onReload(): Void {
         var i: Int;
-        var curItem: tool.InventItem;
-        var curId: Int;
-        var j: Int;
-        var otherItem: tool.InventItem;
-        var otherId: Int;
-        var curPermId: Int;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var var19: String;
         if (pr.Game.ME != null) {
             i = 0;
             while (i < this.items.length) {
+                var curItem: tool.InventItem;
                 curItem = this.items[i];
+                var curId: Int;
                 curId = curItem.permanentId;
+                var j: Int;
                 j = i + 1;
                 while (j < this.items.length) {
+                    var otherItem: tool.InventItem;
                     otherItem = this.items[j];
+                    var otherId: Int;
                     otherId = otherItem.permanentId;
                     if (curId == otherId) {
                         otherItem.permanentId = pr.Game.ME.data.getNextItemPermanentId();
+                        var curPermId: Int;
                         curPermId = otherItem.permanentId;
                     }
                     j++;
@@ -2302,8 +2300,10 @@ class Inventory implements hxbit.Serializable {
         }
         i = 0;
         while (i < this.items.length) {
+            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
             var kind2: tool.InventItemKind = this.items[i].kind;
+            var var19: String;
             switch (kind2) {
                 case Weapon(enumParam76):
                     var19 = enumParam76;
@@ -2351,13 +2351,6 @@ class Inventory implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
         var items2: Array<tool.InventItem> = cast this.items;
         if (items2 == null) {
             var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -2371,23 +2364,30 @@ class Inventory implements hxbit.Serializable {
         } else {
             var var20: Int = items2.length + 1;
             if (var20 >= 0 && var20 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var20;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -2416,7 +2416,6 @@ class Inventory implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: Array<tool.InventItem>;
-        var e0: tool.InventItem;
                 var var19: Int = __ctx.input.get(__ctx.inPos++);
         if (var19 == 128) {
             var19 = __ctx.input.getInt32(__ctx.inPos);
@@ -2428,6 +2427,7 @@ class Inventory implements hxbit.Serializable {
             var8 = ([] : Array<tool.InventItem>);
             var var30: Int = var19 - 1;
             for (var11 in 0...var30) {
+                var e0: tool.InventItem;
                 e0 = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
                 var8[var11] = e0;
             }

@@ -187,18 +187,13 @@ class LanternRanged extends tool.weap.BaseBow {
     }
 
     public function consumeSoul(): en.SmallSoul {
-        var var16: Bool;
-        var var14: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
-        var var21: Bool;
-        var var26: Int;
-        var var25: Int;
         if (this.item.ammo <= 0) {
             return null;
         }
         var item2: tool.InventItem = this.item;
         var var32: Int = item2.ammo - 1;
+        var var16: Bool;
+        var var14: String;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             var16 = false;
         } else {
@@ -233,9 +228,12 @@ class LanternRanged extends tool.weap.BaseBow {
             }
             var16 = var14 != null;
         }
+        var var21: Bool;
         if (var16) {
             if (item2._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var kind3: tool.InventItemKind;
                 kind3 = item2.kind;
                 switch (kind3) {
                     case Weapon(enumParam85):
@@ -271,8 +269,10 @@ class LanternRanged extends tool.weap.BaseBow {
         } else {
             var21 = false;
         }
+        var var25: Int;
         if (var21) {
             var maxAmmo: Int = item2.getMaxAmmo();
+            var var26: Int;
             if (var32 < 0) {
                 var26 = 0;
             } else {
@@ -292,22 +292,15 @@ class LanternRanged extends tool.weap.BaseBow {
     }
 
     public override function interrupt(): Void {
-        var var34: Float;
-        var var38: Float;
-        var var11: Bool;
-        var var22: Bool;
-        var kind2: tool.InventItemKind;
-        var var20: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
-        var var28: Bool;
-        var var82: Bool;
         var dynamicCharge2: Int = super.get_curSkillInf().dynamicCharge;
+        var var11: Bool;
         if (dynamicCharge2 == 3) {
             var curSkill: tool.Weapon.WeaponSkill = super.get_curSkill();
+            var var34: Float;
             if (curSkill.chargeF <= 0.01) {
                 var34 = 1.0;
             } else {
+                var var38: Float;
                 var38 = 1.0 - curSkill.chargeF / (curSkill.chargeMaxF * curSkill.chargeMul);
                 var34 = (var38 < 0.0 ? 0.0 : (var38 > 1.0 ? 1.0 : var38));
             }
@@ -315,11 +308,15 @@ class LanternRanged extends tool.weap.BaseBow {
         } else {
             var11 = false;
         }
+        var var82: Bool;
         if (var11) {
             var item2: tool.InventItem = this.item;
+            var var22: Bool;
+            var var20: String;
             if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
                 var22 = false;
             } else {
+                var kind2: tool.InventItemKind;
                 kind2 = item2.kind;
                 switch (kind2) {
                     case Weapon(enumParam88):
@@ -351,9 +348,12 @@ class LanternRanged extends tool.weap.BaseBow {
                 }
                 var22 = var20 != null;
             }
+            var var28: Bool;
             if (var22) {
                 if (item2._itemData == null) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
+                    var kind3: tool.InventItemKind;
                     kind3 = item2.kind;
                     switch (kind3) {
                         case Weapon(enumParam100):
@@ -429,7 +429,6 @@ class LanternRanged extends tool.weap.BaseBow {
     }
 
     public function getNbSoulCast(): Int {
-        var var10: Int;
         if (!super.isCharging()) {
             return -1;
         }
@@ -440,6 +439,7 @@ class LanternRanged extends tool.weap.BaseBow {
         }
         var itemAmmo: Int = this.item.ammo;
         var var6: Float = charge / singleChargeTime;
+        var var10: Int;
         if (var6 >= 0.0) {
             var10 = Std.int(var6);
         } else {
@@ -498,17 +498,8 @@ class LanternRanged extends tool.weap.BaseBow {
     }
 
     public function shootSingleSoul(index: Int, total: Int, targeted: Array<Entity>): en.Bullet {
-        var var13: String;
-        var e: Entity;
-        var owner2: en.Hero;
-        var var136: Float;
-        var var141: Float;
-        var ang: Float;
-        var bulletSoul2: en.SmallSoul;
-        var var182: Float;
-        var var187: Float;
-        var var50: Bool;
         var item3: tool.InventItem = this.item;
+        var var13: String;
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item3.kind;
@@ -542,6 +533,7 @@ class LanternRanged extends tool.weap.BaseBow {
             }
             item3._itemData = dataItem.byId.get(var13);
         }
+        var ang: Float;
         var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = item3._itemData;
         var range: Float = (cast 11) * cast(inf.props.range, Float);
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.8);
@@ -559,6 +551,7 @@ class LanternRanged extends tool.weap.BaseBow {
         th.wounded(cast 1);
         th.weaks(cast 2);
         th.front(cast 3);
+        var e: Entity;
         var e: Entity = null;
         for (e_it in targeted) {
             e = e_it;
@@ -571,13 +564,19 @@ class LanternRanged extends tool.weap.BaseBow {
         }
         if (e != null) {
             if (this.bulletSoul == null) {
+                var owner2: en.Hero;
                 owner2 = this.owner;
+                var var136: Float;
                 var136 = e.cx + e.xr;
+                var var141: Float;
                 var141 = e.hei * 0.25;
                 ang = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.random() * var141 * (Std.random(2) * 2 - 1) - ((owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5), var136 * 24.0 - (owner2.cx + owner2.xr) * 24.0);
             } else {
+                var bulletSoul2: en.SmallSoul;
                 bulletSoul2 = this.bulletSoul;
+                var var182: Float;
                 var182 = e.cx + e.xr;
+                var var187: Float;
                 var187 = e.hei * 0.25;
                 ang = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.random() * var187 * (Std.random(2) * 2 - 1) - ((bulletSoul2.cy + bulletSoul2.yr) * 24.0 - bulletSoul2.hei * 0.5), var182 * 24.0 - (bulletSoul2.cx + bulletSoul2.xr) * 24.0);
             }
@@ -588,6 +587,7 @@ class LanternRanged extends tool.weap.BaseBow {
             var bulletSoul3: en.SmallSoul = this.bulletSoul;
             ang = Math.atan2(Std.int(this.recentPos.y / 24.0) - (bulletSoul3.cy + bulletSoul3.yr), Std.int(this.recentPos.x / 24.0) - (bulletSoul3.cx + bulletSoul3.xr)) + (0.03 + Math.random() * 0.07) * (Std.random(2) * 2 - 1);
         }
+        var var50: Bool;
         if (e != null) {
             var owner4: en.Hero = this.owner;
             var50 = owner4.life > 0 && !owner4.destroyed;
@@ -710,7 +710,6 @@ class LanternRanged extends tool.weap.BaseBow {
 
     public function getNormalTargetSpot(index: Int): h2d.col.Point {
         var var2: Float;
-        var var36: Float;
         if (pr.Game.ME == null) {
             var2 = 0.0;
         } else {
@@ -719,6 +718,7 @@ class LanternRanged extends tool.weap.BaseBow {
         var nucleusAng: Float = Math.cos(var2 * 0.006 * Math.PI);
         var tick: Float = Math.PI * 2.0 / this.souls.length;
         var currentAng: Float = nucleusAng + tick * index;
+        var var36: Float;
         if (pr.Game.ME == null) {
             var36 = 0.0;
         } else {
@@ -755,18 +755,6 @@ class LanternRanged extends tool.weap.BaseBow {
     }
 
     public override function postUpdate(): Void {
-        var charged: Bool;
-        var newSpot: h2d.col.Point;
-        var var92: en.SmallSoul;
-        var var97: Bool;
-        var cd2: tool.Cooldown;
-        var var153: en.SmallSoul;
-        var cd3: tool.Cooldown;
-        var var212: en.SmallSoul;
-        var var227: en.SmallSoul;
-        var newSpotX: Float;
-        var var234: en.SmallSoul;
-        var newSpotY: Float;
         var nbSoulCast: Int = this.getNbSoulCast();
         this.ringOffset += this.owner._level.tmod * nbSoulCast * 0.01 * this.owner.dir;
         if (this.ringOffset >= Math.PI * 2.0) {
@@ -785,9 +773,13 @@ class LanternRanged extends tool.weap.BaseBow {
         }
         var soulsLength: Int = this.souls.length;
         for (i in 0...soulsLength) {
+            var charged: Bool;
             charged = i < nbSoulCast;
+            var newSpot: h2d.col.Point;
             newSpot = this.getTargetSpot(i);
+            var var97: Bool;
             if (this.souls[i] != null) {
+                var var92: en.SmallSoul;
                 var92 = this.souls[i];
                 var97 = !(var92.life > 0 && !var92.destroyed);
             } else {
@@ -799,9 +791,11 @@ class LanternRanged extends tool.weap.BaseBow {
             if (charged) {
                 this.souls[i].charged = true;
                 this.souls[i].overrideColor(16739840, null);
+                var cd2: tool.Cooldown;
                 cd2 = this.souls[i].cd;
                 cd2._setF(1438646272, 99999.0 * this.souls[i].cd.baseFps, false);
                 this.souls[i].followFactor = 3.0;
+                var var153: en.SmallSoul;
                 var153 = this.souls[i];
                 var153.sprScaleX = var153.sprScaleY = 1.0;
                 this.souls[i].angTrail = (this.owner.dir == 1 ? 0.0 : 3.14);
@@ -809,18 +803,24 @@ class LanternRanged extends tool.weap.BaseBow {
                 if (!this.souls[i].cd.fastCheck.exists(1442840576)) {
                     this.souls[i].charged = false;
                     this.souls[i].overrideColor(5583871, null);
+                    var cd3: tool.Cooldown;
                     cd3 = this.souls[i].cd;
                     cd3._unsetK(1438646272);
                     this.souls[i].followFactor = 1.0;
+                    var var212: en.SmallSoul;
                     var212 = this.souls[i];
                     var212.sprScaleX = var212.sprScaleY = 0.4;
                     this.souls[i].angTrail = Math.PI * 0.5;
                 }
             }
+            var var227: en.SmallSoul;
             var227 = this.souls[i];
+            var newSpotX: Float;
             newSpotX = newSpot.x;
             var227.targetX = newSpot.x;
+            var var234: en.SmallSoul;
             var234 = this.souls[i];
+            var newSpotY: Float;
             newSpotY = newSpot.y;
             var234.targetY = newSpot.y;
         }

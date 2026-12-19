@@ -42,32 +42,14 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
     }
 
     public override function setChainSprite(): Void {
-        var var14: Int;
-        var var57: Int;
-        var var24: Null<Int>;
-        var var25: Null<Float>;
-        var var26: Null<Float>;
-        var e: HSprite;
-        var ePivot: SpritePivot;
-        var var85: Float;
-        var eFrameData: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var41: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var eRawTile: h2d.Tile;
-        var eRawTile2: h2d.Tile;
-        var eRawTile3: h2d.Tile;
-        var var163: Float;
         var var49: Float = this.radius / Assets.gameElements.getTile("chain", 0, (null : libs.heaps.slib.TileFlipMode)).width;
+        var var14: Int;
         if (var49 > 0.0) {
             var var52: Int = Std.int(var49 + 0.5);
             var14 = (var52 < var49 ? var52 + 1 : var52);
         } else {
             if (var49 < 0.0) {
+                var var57: Int;
                 var57 = Std.int(var49 - 0.5);
                 var14 = (var57 < var49 ? var57 + 1 : var57);
             } else {
@@ -81,8 +63,11 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
         this.chains = var17;
         var chainsLength: Int = this.chains.length;
         for (i in 0...chainsLength) {
+            var var24: Null<Int>;
             var24 = 0;
+            var var25: Null<Float>;
             var25 = cast 0;
+            var var26: Null<Float>;
             var26 = 0.5;
             if (var26 == null) {
                 var26 = 0.0;
@@ -93,10 +78,12 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
             if (var24 == null) {
                 var24 = 0;
             }
+            var e: HSprite;
             e = new HSprite(Assets.gameElements, "chain", var24, null);
             if (null != null) {
                 null.addChild(e);
             }
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = cast(var25, Float);
             ePivot.centerFactorY = cast(var26, Float);
@@ -105,14 +92,21 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
             if (null != null) {
                 e.smooth = null;
             }
+            var var85: Float;
             var85 = this.radius / this.chains.length;
+            var var41: h2d.col.IPoint;
             if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
+                var eFrameData: FrameData;
                 eFrameData = e.frameData;
                 e.rawTile.setPosition(eFrameData.x, eFrameData.y);
                 e.rawTile.setSize(eFrameData.wid, eFrameData.hei);
+                var realX2: Float;
                 realX2 = eFrameData.realX;
+                var realY2: Float;
                 realY2 = eFrameData.realY;
+                var realWid2: Float;
                 realWid2 = eFrameData.realWid;
+                var realHei2: Float;
                 realHei2 = eFrameData.realHei;
                 var41 = new h2d.col.IPoint();
                 if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
@@ -125,7 +119,9 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                     }
                 }
             } else {
+                var rawTileWidth: Float;
                 rawTileWidth = e.rawTile.width;
+                var rawTileHeight: Float;
                 rawTileHeight = e.rawTile.height;
                 var41 = new h2d.col.IPoint();
                 if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
@@ -138,11 +134,15 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                     }
                 }
             }
+            var eRawTile: h2d.Tile;
             eRawTile = e.rawTile;
             e.rawTile.dx = var41.x;
+            var eRawTile2: h2d.Tile;
             eRawTile2 = e.rawTile;
             e.rawTile.dy = var41.y;
+            var eRawTile3: h2d.Tile;
             eRawTile3 = e.rawTile;
+            var var163: Float;
             var163 = var85 / e.rawTile.width;
             e.posChanged = true;
             e.scaleX = var163;
@@ -154,7 +154,6 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
     }
 
     public override function setBallSprite(): Void {
-        var var49: h2d.col.IPoint;
         var var4: Int = Std.int(this.radius / 24.0);
         switch (var4) {
             case 8:
@@ -320,6 +319,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
         var ball5: HSprite = this.ball;
         var var184: Float = this.bRadius * 2.0;
         var ball6: HSprite = this.ball;
+        var var49: h2d.col.IPoint;
         if (!ball6.destroyed && ball6.lib != null && ball6.groupName != null && ball6.frameData != null) {
             var frameData2: FrameData = ball6.frameData;
             ball6.rawTile.setPosition(frameData2.x, frameData2.y);

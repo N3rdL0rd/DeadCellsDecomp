@@ -30,18 +30,12 @@ class Confirmation extends Process {
     public var closing: Bool;
 
     public function new(from: Process, str: String, onValidate: (Void -> Void), onCancel: (Void -> Void), validateStr: String, cancelStr: String, validSfx: hxd.res.Sound) {
-        var var13: hxd.res.Sound;
-        var var134: String;
-        var var160: String;
-        var var191: Int;
-        var var75: (Void -> Float);
-        var var77: ((Float) -> Void);
-        var var200: Int;
         this.closing = false;
         super(Main.ME);
         this.from = from;
         this.onValidate = onValidate;
         this.onCancel = onCancel;
+        var var13: hxd.res.Sound;
         if (validSfx == null) {
             var13 = (cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound);
         } else {
@@ -90,6 +84,7 @@ class Confirmation extends Process {
         this.text.set_textAlign(h2d.Align.MultilineCenter);
         this.fControl = new h2d.Flow(null);
         var var55: Array<Int> = [14];
+        var var134: String;
         if (validateStr == null) {
             var134 = GetText.inlineL113(Lang.t, "Oui", null);
         } else {
@@ -102,6 +97,7 @@ class Confirmation extends Process {
         this.fControl.addChild(this.clYes);
         if (onCancel != null) {
             var var155: Array<Int> = [16];
+            var var160: String;
             if (cancelStr == null) {
                 var160 = GetText.inlineL113(Lang.t, "Non", null);
             } else {
@@ -142,6 +138,7 @@ class Confirmation extends Process {
         this.onResize();
         var fb2: FlowBox = this.fb;
         var y2: Float = fb2.y;
+        var var191: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var191 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -151,6 +148,7 @@ class Confirmation extends Process {
         fb2.y = y2 + var191;
         var tw2: Tweenie = this.tw;
         var var74: (Void -> Dynamic) = () -> this.fb.y;
+        var var75: (Void -> Float);
         if (var74 == null) {
             var75 = null;
         } else {
@@ -161,8 +159,10 @@ class Confirmation extends Process {
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
     };
+        var var77: ((Float) -> Void);
         var77 = var76;
         var fbY: Float = this.fb.y;
+        var var200: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var200 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -172,14 +172,9 @@ class Confirmation extends Process {
     }
 
     public override function onResize(): Void {
-        var var24: Int;
-        var var30: Int;
-        var var38: Int;
-        var var49: Int;
-        var var62: Int;
-        var var73: Int;
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
+        var var24: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var24 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -188,6 +183,7 @@ class Confirmation extends Process {
         blackBG2.posChanged = true;
         blackBG2.scaleX = var24;
         var blackBG3: HSprite = this.blackBG;
+        var var30: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var30 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -198,6 +194,7 @@ class Confirmation extends Process {
         this.text.onResize();
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
+        var var38: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var38 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -206,6 +203,7 @@ class Confirmation extends Process {
         fb2.set_minWidth(fb3.set_maxWidth(Std.int(var38 * 0.5)));
         var fb4: FlowBox = this.fb;
         var fb5: FlowBox = this.fb;
+        var var49: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var49 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -214,12 +212,14 @@ class Confirmation extends Process {
         fb4.set_minHeight(fb5.set_maxHeight(Std.int(var49 * 0.4)));
         this.fb.reflow();
         var fb6: FlowBox = this.fb;
+        var var62: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var62 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
             var62 = hxd.Window.getInstance().get_width();
         }
         var var68: Float = var62 - this.fb.get_outerWidth() >> 1;
+        var var73: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var73 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -235,12 +235,6 @@ class Confirmation extends Process {
     }
 
     public function close(): Void {
-        var var9: (Void -> Float);
-        var var11: ((Float) -> Void);
-        var var44: (Void -> Float);
-        var var46: ((Float) -> Void);
-        var var50: Int;
-        var var81: CdInst;
         if (this.from != null && !this.from.destroyed) {
             this.from.unblur();
         }
@@ -250,16 +244,19 @@ class Confirmation extends Process {
         this.controller = null;
         var tw2: Tweenie = this.tw;
         var var8: (Void -> Dynamic) = () -> this.blackBG.alpha;
+        var var9: (Void -> Float);
         if (var8 == null) {
             var9 = null;
         } else {
             var9 = () -> cast(var8(), Float);
         }
         var var10: ((Dynamic) -> Void) = (_setV) -> this.blackBG.alpha = cast(_setV, Float);
+        var var11: ((Float) -> Void);
         var11 = var10;
         var _tween: Tween = Tweenie.inlineL357(tw2, var9, var11, null, 0.0, 200.0);
         var tw3: Tweenie = this.tw;
         var var43: (Void -> Dynamic) = () -> this.fb.y;
+        var var44: (Void -> Float);
         if (var43 == null) {
             var44 = null;
         } else {
@@ -270,8 +267,10 @@ class Confirmation extends Process {
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
     };
+        var var46: ((Float) -> Void);
         var46 = var45;
         var fbY: Float = this.fb.y;
+        var var50: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var50 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -303,6 +302,7 @@ class Confirmation extends Process {
                 if (var63 <= 0.0) {
                     destroy2();
                 } else {
+                    var var81: CdInst;
                     var81 = cd2._getCdObject(268435456);
                     if (var81 == null) {
                         throw 'cannot bind onComplete(${268435456}): cooldown ${268435456} isn\'t running';

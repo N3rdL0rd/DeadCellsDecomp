@@ -125,8 +125,6 @@ class Tier extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     }
 
     public function setValue(v: Int, animated: Null<Bool> = true): Void {
-        var var20: (Void -> Float);
-        var var22: ((Float) -> Void);
         this.value = v;
         this.text.set_text("" + v);
         this.updateText();
@@ -135,12 +133,14 @@ class Tier extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             var curScale: Array<Float> = [this.scaleFrom];
             var tw2: Tweenie = HUD.ME.tw;
             var var19: (Void -> Dynamic) = () -> curScale[0];
+            var var20: (Void -> Float);
             if (var19 == null) {
                 var20 = null;
             } else {
                 var20 = () -> cast(var19(), Float);
             }
             var var21: ((Dynamic) -> Void) = (_setV) -> curScale[0] = cast(_setV, Float);
+            var var22: ((Float) -> Void);
             var22 = var21;
             var _tween: Tween = tw2.create_(var20, var22, this.scaleFrom, scaleTo, TType.TLoop, cast 333);
             this.t = _tween;

@@ -21,11 +21,6 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
     public var __uid: Int;
 
     public function new(dooku: en.mob.boss.DookuBeast, rx: Float, ry: Float) {
-        var var63: Float;
-        var var94: Int;
-        var var99: Float;
-        var var100: Float;
-        var skin2: spine.Skin;
         var index3: Int = 0;
         var name5: String = null;
         var keyPool2: spine.support.utils.Pool = cast null;
@@ -404,6 +399,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
             animData.imagesPath = get2.getString("images", null);
         }
         var var39: CrashlinkStructs.Rec14778 = parse2.getChild("bones");
+        var var63: Float;
         while (var39 != null) {
             var var46: spine.BoneData = null;
             var string2: String = var39.getString("parent", null);
@@ -612,6 +608,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
             var387 = var387.get_next();
         }
         var var436: CrashlinkStructs.Rec14778 = parse2.getChild("path");
+        var var94: Int;
         while (var436 != null) {
             var string16: String = var436.getString("name", null);
             var pathConstraintData: spine.PathConstraintData = new spine.PathConstraintData(string16);
@@ -663,6 +660,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
             var var97: Float = cast 0;
             var97 = var436.getFloat("position", var97);
             pathConstraintData.position = var97;
+            var var99: Float;
             if (pathConstraintData.positionMode == 0) {
                 var99 = pathConstraintData.position;
                 pathConstraintData.position *= scale2;
@@ -670,6 +668,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
             var99 = cast 0;
             var99 = var436.getFloat("spacing", var99);
             pathConstraintData.spacing = var99;
+            var var100: Float;
             if (pathConstraintData.spacingMode == 0 || pathConstraintData.spacingMode == 1) {
                 var100 = pathConstraintData.spacing;
                 pathConstraintData.spacing *= scale2;
@@ -687,6 +686,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
         var var525: CrashlinkStructs.Rec14778 = parse2.getChild("skins");
         while (var525 != null) {
             var name2: String = var525.get_name();
+            var skin2: spine.Skin;
             skin2 = new spine.Skin(name2);
             var var527: CrashlinkStructs.Rec14778 = var525.get_child();
             while (var527 != null) {
@@ -2266,8 +2266,8 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
     }
 
     public function isPlaying(names: String): Bool {
-        var current: spine.AnimationState.TrackEntry;
         var state: spine.AnimationState = this.anim.state;
+        var current: spine.AnimationState.TrackEntry;
         if (state.tracks.length <= 0) {
             current = null;
         } else {

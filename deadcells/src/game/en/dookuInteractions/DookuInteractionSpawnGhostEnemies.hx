@@ -34,15 +34,9 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
     }
 
     public override function canTrigger(): Bool {
-        var var19: Bool;
-        var var20: Bool;
-        var var27: Room;
-        var var28: LevelMap;
-        var var69: Bool;
-        var var73: Room;
-        var var75: LevelMap;
         var var1: Array<en.Mob> = ([] : Array<en.Mob>);
         for (var12 in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+            var var19: Bool;
             if (var12.isOnScreen) {
                 if (var12._infos == null) {
                     var12._infos = Data.mob.byId.get(var12.type);
@@ -51,6 +45,7 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
             } else {
                 var19 = false;
             }
+            var var20: Bool;
             if (var19) {
                 if (var12._infos == null) {
                     var12._infos = Data.mob.byId.get(var12.type);
@@ -64,11 +59,14 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
             }
         }
         this.possibleMobs = var1;
+        var var69: Bool;
         if (super.canTrigger() && this.possibleMobs.length >= cast((cast Data.dookuInteraction.byId.get(this.type) : { var active: Bool; var chance: Float; var comment: String; var execute: { var anim: String; var sfx: String; var time: Float; }; var globalCd: Float; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var ignoreGlobalCd: Bool; var maxDist: Float; var maxUses: Int; var minDist: Float; var props: { @:optional var bumpX: Null<Float>; @:optional var bumpY: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var duration: Null<Float>; @:optional var max: Dynamic; @:optional var min: Dynamic; @:optional var offsetCx: Null<Float>; @:optional var offsetCy: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var radius: Null<Float>; @:optional var speed: Null<Float>; }; var recovery: { var anim: String; var sfx: String; var time: Float; }; var retryCd: Float; var startup: { var anim: String; var sfx: String; var time: Float; }; }).props.min, Float) && this.parent.hero != null) {
             var parentHero: en.Hero = this.parent.hero;
+            var var27: Room;
             if (parentHero._level == null) {
                 var27 = null;
             } else {
+                var var28: LevelMap;
                 if (parentHero._level == null) {
                     var28 = null;
                 } else {
@@ -84,9 +82,11 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
             return false;
         }
         var parentHero2: en.Hero = this.parent.hero;
+        var var73: Room;
         if (parentHero2._level == null) {
             var73 = null;
         } else {
+            var var75: LevelMap;
             if (parentHero2._level == null) {
                 var75 = null;
             } else {

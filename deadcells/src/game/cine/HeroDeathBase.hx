@@ -17,10 +17,6 @@ class HeroDeathBase extends GameCinematic {
     public var gameOver: Process;
 
     public function new(e: en.Hero, lostBody: Bool) {
-        var var84: Entity;
-        var var40: Bool;
-        var var43: Bool;
-        var var111: Bool;
         super();
         this.hero = e;
         pr.Game.ME.data.stopGameTime = true;
@@ -37,6 +33,7 @@ class HeroDeathBase extends GameCinematic {
         if (!lostBody) {
             pr.Game.ME.curLevel.viewport.track(this.corpse, null);
         }
+        var var84: Entity;
         if (this.hero.lastAtkData != null && this.hero.lastAtkData.source != null && Std.is(this.hero.lastAtkData.source, en.Mob)) {
             var84 = this.hero.lastAtkData.source;
         } else {
@@ -46,6 +43,7 @@ class HeroDeathBase extends GameCinematic {
         if (this.attacker != null) {
             var attacker2: Entity = this.attacker;
             var mob: en.Mob = Std.downcast(attacker2, en.Mob);
+            var var40: Bool;
             if (mob != null) {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
@@ -54,6 +52,7 @@ class HeroDeathBase extends GameCinematic {
             } else {
                 var40 = false;
             }
+            var var43: Bool;
             if (var40) {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
@@ -62,6 +61,7 @@ class HeroDeathBase extends GameCinematic {
             } else {
                 var43 = false;
             }
+            var var111: Bool;
             if (var43) {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
@@ -118,13 +118,13 @@ class HeroDeathBase extends GameCinematic {
     }
 
     public function gameOverTitle(): Void {
-        var t: String;
-        var hero3: en.Hero;
         if (!ui.Console.ME.flags.exists(ui.Console.HIDE_UI)) {
             var hero2: en.Hero = this.hero;
+            var t: String;
             if (hero2._level.game.data.heroInfection >= hero2.getInfectionMax()) {
                 t = GetText.inlineL113(Lang.t, "Mort par infection", null);
             } else {
+                var hero3: en.Hero;
                 hero3 = this.hero;
                 if (hero3.affects[32].length <= 0 && !hero3.hasWeaponEquipped("EvilSword") && !hero3.hasWeaponEquippedInBackpack("EvilSword") || this.hero.inventory.hasItem("ASP_Damned")) {
                     if (this.hero.inventory.hasEquipedAffix("QuadDamage")) {

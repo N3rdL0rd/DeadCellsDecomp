@@ -366,8 +366,8 @@ class SubTeleporter extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var to: { var isTeleporter: Bool; var pt: tool.CPoint; };
         super.onActivate(by, lp);
+        var to: { var isTeleporter: Bool; var pt: tool.CPoint; };
         if (this.tpId == "MI_BankChallenge" && this._level.map.id == "Bank") {
             to = this.getTarget(true);
             new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, function() {}, () -> (pr.Level.inlineL41(this._level.entitiesByClass, 37352) : Array<Dynamic>)[0].endChallenge(true));
@@ -392,17 +392,17 @@ class SubTeleporter extends en.Interactive {
     }
 
     public function failed(h: en.Hero): Void {
-        var hCd: tool.Cooldown;
-        var hCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var19: Float;
         var var26: String = GetText.inlineL113(Lang.t, "Ça ne semble pas fonctionner.", null);
         if (h.life > 0 && !h.destroyed) {
             h.say(var26, null, null, null);
             if (h.lastSay != null) {
+                var hCd: tool.Cooldown;
                 hCd = h.cd;
+                var hCd2: tool.Cooldown;
                 hCd2 = h.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = h.cd.fastCheck.get(226492416);
+                var var19: Float;
                 if (get2 == null) {
                     var19 = 0.0;
                 } else {
@@ -424,13 +424,6 @@ class SubTeleporter extends en.Interactive {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out6: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var targetRoomId2: Int = this.targetRoomId;
         if (targetRoomId2 >= 0 && targetRoomId2 < 128) {
@@ -472,23 +465,30 @@ class SubTeleporter extends en.Interactive {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(tpId2, null);
             var var48: Int = ofString2.length + 1;
             if (var48 >= 0 && var48 < 128) {
+                var out6: haxe.io.BytesBuffer;
                 out6 = __ctx.out;
                 if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                     (@:privateAccess out6.__expand(0));
                 }
+                var b5: hl.Bytes;
                 b5 = (@:privateAccess out6.b);
+                var pos5: Int;
                 pos5 = (@:privateAccess out6.pos);
                 @:privateAccess out6.pos = pos5 + 1;
                 b5[pos5] = var48;
             } else {
+                var out7: haxe.io.BytesBuffer;
                 out7 = __ctx.out;
                 if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                     (@:privateAccess out7.__expand(0));
                 }
+                var b6: hl.Bytes;
                 b6 = (@:privateAccess out7.b);
+                var pos6: Int;
                 pos6 = (@:privateAccess out7.pos);
                 @:privateAccess out7.pos = pos6 + 1;
                 b6[pos6] = 128;
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
                     (@:privateAccess out8.__expand(0));
@@ -511,7 +511,6 @@ class SubTeleporter extends en.Interactive {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var9: String;
         super.unserialize(__ctx);
         var var12: Int = __ctx.input.get(__ctx.inPos++);
         if (var12 == 128) {
@@ -524,6 +523,7 @@ class SubTeleporter extends en.Interactive {
             var23 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var9: String;
         if (var23 == 0) {
             var9 = null;
         } else {
@@ -537,19 +537,19 @@ class SubTeleporter extends en.Interactive {
     }
 
     public static function __anon_23250(by: __ClosureCtx_9503): Void {
-        var var14: Float;
-        var var27: Float;
-        var var35: Float;
-        var var51: Float;
         if (!(switch (by) { case __ClosureCtx_9503.Ctx(_, _, __param): __param; }).isTeleporter) {
             for (e in (cast pr.Level.inlineL41((switch (by) { case __ClosureCtx_9503.Ctx(_, __param, _): __param; })._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+                var var14: Float;
                 if (e == null) {
                     var14 = 99999.0;
                 } else {
+                    var var27: Float;
                     if (e == null) {
                         var27 = 99999.0;
                     } else {
+                        var var35: Float;
                         var35 = (switch (by) { case __ClosureCtx_9503.Ctx(__param, _, _): __param; }).cx + (switch (by) { case __ClosureCtx_9503.Ctx(__param, _, _): __param; }).xr - (e.cx + e.xr);
+                        var var51: Float;
                         var51 = (switch (by) { case __ClosureCtx_9503.Ctx(__param, _, _): __param; }).cy + (switch (by) { case __ClosureCtx_9503.Ctx(__param, _, _): __param; }).yr - 0.020833333333333332 * (switch (by) { case __ClosureCtx_9503.Ctx(__param, _, _): __param; }).hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                         var27 = var35 * var35 + var51 * var51;
                     }

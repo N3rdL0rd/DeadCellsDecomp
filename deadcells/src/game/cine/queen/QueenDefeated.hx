@@ -11,10 +11,10 @@ class QueenDefeated extends GameCinematic {
     public var queen: en.mob.boss.Queen;
 
     public function new(queen: en.mob.boss.Queen, _onEnd: (Void -> Void)) {
-        var dialogEnd: String;
         super();
         this.hero = pr.Game.ME.hero;
         this.queen = queen;
+        var dialogEnd: String;
         if (this.hero.hasSkin("king", null)) {
             dialogEnd = GetText.inlineL113(Lang.t, "I wish things had turned out otherwise. Cursed be the Malaise! || Queen last words with king", null);
         } else {

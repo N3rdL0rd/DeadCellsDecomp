@@ -22,14 +22,13 @@ class HomingBullet extends en.Bullet {
     }
 
     public override function fixedUpdate(): Void {
-        var targetAng: Float;
-        var var13: Float;
         super.fixedUpdate();
         if (this.disabled || this.target == null || this.target.life <= 0) {
             return;
         }
         var curAng: Float = Math.atan2(this.dy + this.bdy, this.dx + this.bdx);
         var target2: Entity = this.target;
+        var targetAng: Float;
         if (target2 == null) {
             targetAng = 0.0;
         } else {
@@ -38,6 +37,7 @@ class HomingBullet extends en.Bullet {
         var diffAng: Float = this.normalizeAngle(targetAng - curAng);
         var var54: Float = -Math.PI;
         var var56: Float = Math.PI;
+        var var13: Float;
         if (diffAng < var54) {
             var13 = var54;
         } else {
@@ -58,11 +58,11 @@ class HomingBullet extends en.Bullet {
     }
 
     public override function setSpriteTransform(): Void {
-        var var11: Float;
         if (this.spr == null) {
             return;
         }
         var spr2: HSprite = this.spr;
+        var var11: Float;
         if (this.dir > 0) {
             var11 = Math.atan2(this.dy, this.dx);
         } else {

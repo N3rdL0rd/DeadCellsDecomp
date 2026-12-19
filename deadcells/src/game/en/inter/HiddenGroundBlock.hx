@@ -46,19 +46,17 @@ class HiddenGroundBlock extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var8: LibGroup;
-        var frontSpriteName: String;
-        var var63: LibGroup;
-        var backSpriteName: String;
         super.initGfx();
         var var2: String = (this.item != null ? "wallSecret" : "wallSecretBroken");
         var slib2: SpriteLib = this._level.slib;
         var var43: String = "override_" + var2;
+        var var8: LibGroup;
         if (var43 == null) {
             var8 = slib2.currentGroup;
         } else {
             var8 = slib2.groups.get(var43);
         }
+        var frontSpriteName: String;
         if (var8 != null) {
             frontSpriteName = "override_" + var2;
         } else {
@@ -72,11 +70,13 @@ class HiddenGroundBlock extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.spr, "MainFrontWalls");
         var slib3: SpriteLib = this._level.slib;
         var var62: String = "override_" + "wallSecretBack";
+        var var63: LibGroup;
         if (var62 == null) {
             var63 = slib3.currentGroup;
         } else {
             var63 = slib3.groups.get(var62);
         }
+        var backSpriteName: String;
         if (var63 != null) {
             backSpriteName = "override_" + "wallSecretBack";
         } else {
@@ -465,26 +465,6 @@ class HiddenGroundBlock extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var e: tool.Team.TeamIterator;
-        var var111: tool.Team;
-        var e1: Entity;
-        var var116: Float;
-        var var123: Float;
-        var var136: Float;
-        var var143: Float;
-        var var145: Float;
-        var var155: Float;
-        var var168: Float;
-        var var176: Float;
-        var var177: Float;
-        var gameHero: en.Hero;
-        var var181: Bool;
-        var heroCd: tool.Cooldown;
-        var gameHero2: en.Hero;
-        var var334: Float;
-        var var336: Float;
-        var var346: Float;
-        var var361: Float;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -509,35 +489,47 @@ class HiddenGroundBlock extends en.Interactive {
         if (this.item != null && !this.cd._hasSetF(396361728, 0.1 * this.cd.baseFps, false)) {
             var int: Float = 0.0;
             var max: Int = 9;
+            var e: tool.Team.TeamIterator;
             if (this._team == null) {
                 e = null;
             } else {
+                var var111: tool.Team;
                 var111 = this._team;
                 e = var111.opponentsIterator.reset(var111);
             }
             while (e.hasNext()) {
+                var e1: Entity;
                 e1 = e.next();
+                var var116: Float;
                 if (e1 == null) {
                     var116 = 99999.0;
                 } else {
+                    var var123: Float;
                     var123 = this.cx + this.xr - (e1.cx + e1.xr);
+                    var var136: Float;
                     var136 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
                     var116 = var123 * var123 + var136 * var136;
                 }
                 if (max * max >= var116) {
+                    var var143: Float;
                     if (e1 == null) {
                         var143 = 99999.0;
                     } else {
+                        var var145: Float;
                         if (e1 == null) {
                             var145 = 99999.0;
                         } else {
+                            var var155: Float;
                             var155 = this.cx + this.xr - (e1.cx + e1.xr);
+                            var var168: Float;
                             var168 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
                             var145 = var155 * var155 + var168 * var168;
                         }
                         var143 = Math.sqrt(var145);
                     }
+                    var var176: Float;
                     var176 = 1.0 - var143 / max;
+                    var var177: Float;
                     if (var176 < int) {
                         var177 = int;
                     } else {
@@ -546,13 +538,16 @@ class HiddenGroundBlock extends en.Interactive {
                     int = var177;
                 }
             }
+            var var181: Bool;
             if (int >= 0.1) {
+                var gameHero: en.Hero;
                 gameHero = this._level.game.hero;
                 var181 = gameHero.life > 0 && !gameHero.destroyed;
             } else {
                 var181 = false;
             }
             if (var181) {
+                var heroCd: tool.Cooldown;
                 heroCd = this._level.game.hero.cd;
                 heroCd._setF(427819008, (cast 25) * this._level.game.hero.cd.baseFps, false);
             }
@@ -579,14 +574,19 @@ class HiddenGroundBlock extends en.Interactive {
                 this.outlineShader.color__.w = int;
             }
             if (this._level.game.hero.inventory.hasEquipedAffix("SecretHint")) {
+                var gameHero2: en.Hero;
                 gameHero2 = this._level.game.hero;
+                var var334: Float;
                 if (gameHero2 == null) {
                     var334 = 99999.0;
                 } else {
+                    var var336: Float;
                     if (gameHero2 == null) {
                         var336 = 99999.0;
                     } else {
+                        var var346: Float;
                         var346 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                        var var361: Float;
                         var361 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
                         var336 = var346 * var346 + var361 * var361;
                     }

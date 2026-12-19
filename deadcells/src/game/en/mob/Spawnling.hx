@@ -15,7 +15,6 @@ class Spawnling extends en.Mob {
     public var volteAnim: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        var var56: Float;
         this.volteAnim = 1.0;
         this.oldDir = 0;
         this.arrived = false;
@@ -24,6 +23,7 @@ class Spawnling extends en.Mob {
         this.radius = 16.799999999999997;
         this.cd._setS(125829120, 0.3, false);
         var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(125829120);
+        var var56: Float;
         if (get3 == null) {
             var56 = 0.0;
         } else {
@@ -95,60 +95,41 @@ class Spawnling extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var5: LevelMap;
-        var var43: LevelMap;
-        var cx2: Int;
-        var var45: Int;
-        var yr2: Float;
-        var var10: LevelMap;
-        var groundYr: Float;
-        var var20: Bool;
-        var var68: LevelMap;
-        var var70: Int;
-        var var71: Int;
-        var var86: Bool;
-        var var91: LevelMap;
-        var var94: LevelMap;
-        var cx3: Int;
-        var var99: Int;
-        var yr3: Float;
-        var var119: LevelMap;
-        var groundYr2: Float;
-        var var151: Bool;
-        var var131: LevelMap;
-        var var133: Int;
-        var var134: Int;
-        var var156: Float;
-        var var157: Float;
-        var var164: Float;
-        var var177: Float;
-        var var35: Bool;
-        var var185: Int;
-        var var36: Bool;
-        var var199: Int;
         super.behaviourAi();
+        var var86: Bool;
         if (!this.destroyed && this.source != null && !this.source.destroyed) {
+            var var20: Bool;
             if (this._level != null) {
+                var var5: LevelMap;
                 if (this._level == null) {
                     var5 = null;
                 } else {
                     var5 = this._level.map;
                 }
                 if (var5 != null) {
+                    var var43: LevelMap;
                     if (this._level == null) {
                         var43 = null;
                     } else {
                         var43 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var45: Int;
                     var45 = this.cy + 1;
+                    var var68: LevelMap;
+                    var var70: Int;
+                    var var71: Int;
                     if (cx2 < 0 || cx2 >= var43.wid || var45 < 0 || var45 >= var43.hei || var43.collisions[cx2 + var45 * var43.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var10: LevelMap;
                         if (this._level == null) {
                             var10 = null;
                         } else {
                             var10 = this._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var10.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
                             var20 = true;
@@ -193,27 +174,38 @@ class Spawnling extends en.Mob {
         if (var86 || this.source.get_pf() == null) {
             return;
         }
+        var var151: Bool;
         if (this._level != null) {
+            var var91: LevelMap;
             if (this._level == null) {
                 var91 = null;
             } else {
                 var91 = this._level.map;
             }
             if (var91 != null) {
+                var var94: LevelMap;
                 if (this._level == null) {
                     var94 = null;
                 } else {
                     var94 = this._level.map;
                 }
+                var cx3: Int;
                 cx3 = this.cx;
+                var var99: Int;
                 var99 = this.cy + 1;
+                var var131: LevelMap;
+                var var133: Int;
+                var var134: Int;
                 if (cx3 < 0 || cx3 >= var94.wid || var99 < 0 || var99 >= var94.hei || var94.collisions[cx3 + var99 * var94.wid] & 1 != 0) {
+                    var yr3: Float;
                     yr3 = this.yr;
+                    var var119: LevelMap;
                     if (this._level == null) {
                         var119 = null;
                     } else {
                         var119 = this._level.map;
                     }
+                    var groundYr2: Float;
                     groundYr2 = var119.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr3 >= groundYr2 && this.dy == 0.0) {
                         var151 = true;
@@ -251,15 +243,20 @@ class Spawnling extends en.Mob {
         } else {
             var151 = false;
         }
+        var var35: Bool;
         if (var151 && this.source.get_pf() == super.get_pf()) {
             var source2: en.mob.Spawner = this.source;
+            var var156: Float;
             if (source2 == null) {
                 var156 = 99999.0;
             } else {
+                var var157: Float;
                 if (source2 == null) {
                     var157 = 99999.0;
                 } else {
+                    var var164: Float;
                     var164 = this.cx + this.xr - (source2.cx + source2.xr);
+                    var var177: Float;
                     var177 = this.cy + this.yr - 0.020833333333333332 * this.hei - (source2.cy + source2.yr - 0.020833333333333332 * source2.hei);
                     var157 = var164 * var164 + var177 * var177;
                 }
@@ -269,9 +266,11 @@ class Spawnling extends en.Mob {
         } else {
             var35 = false;
         }
+        var var36: Bool;
         if (var35 && this.aTarget == null) {
             var source3: en.mob.Spawner = this.source;
             var dir2: Int = this.dir;
+            var var185: Int;
             if (source3 == null) {
                 var185 = this.dir;
             } else {
@@ -284,6 +283,7 @@ class Spawnling extends en.Mob {
         if (var36) {
             this.move.stop();
             var source4: en.mob.Spawner = this.source;
+            var var199: Int;
             if (source4 == null) {
                 var199 = this.dir;
             } else {

@@ -39,7 +39,6 @@ class BecomeChicken extends tool.Cooldown.TwitchVote {
     }
 
     public override function onVote(m: tool.TwitchMessage, v: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }, alias: String): Void {
-        var var20: String;
         super.onVote(m, v, alias);
         var numVoter: Int = 0;
         var k: { function hasNext(): Bool; function next(): String; } = this.userVotes.keys();
@@ -48,6 +47,7 @@ class BecomeChicken extends tool.Cooldown.TwitchVote {
             numVoter++;
         }
         if (this.prevNumVoter < numVoter) {
+            var var20: String;
             if (numVoter == 1) {
                 var20 = GetText.inlineL113(Lang.t, "::num:: personne en lice !", { _num: numVoter });
             } else {
@@ -60,12 +60,11 @@ class BecomeChicken extends tool.Cooldown.TwitchVote {
     }
 
     public override function onExpire(): Void {
-        var k1: String;
-        var displayName: String;
         super.onExpire();
         var all: Array<String> = ([] : Array<String>);
         var k: { function hasNext(): Bool; function next(): String; } = this.userVotes.keys();
         while (k.hasNext()) {
+            var k1: String;
             k1 = k.next();
             if (pr.Game.ME.data.twitchBossUser != k1) {
                 all.push(k1);
@@ -73,6 +72,7 @@ class BecomeChicken extends tool.Cooldown.TwitchVote {
         }
         if (all.length > 0) {
             var u: String = all[Std.random(all.length)];
+            var displayName: String;
             if (this.userDisplayNames != null && this.userDisplayNames.exists(u)) {
                 displayName = this.userDisplayNames.get(u);
             } else {

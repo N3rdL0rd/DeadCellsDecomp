@@ -14,13 +14,12 @@ class TakeControlCultist extends GameCinematic {
     public var blackScreen: h2d.Bitmap;
 
     public function new(hero: en.Hero, hom: en.Homunculus, deadCultist: en.inter.DeadCultist, onEnd: (Void -> Void)) {
-        var var37: Int;
-        var var44: Int;
         super();
         this.hero = hero;
         var level_: pr.Level = hero._level;
         this.blackScreen = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, cast 1, null), null);
         var blackScreen2: h2d.Bitmap = this.blackScreen;
+        var var37: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var37 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -29,6 +28,7 @@ class TakeControlCultist extends GameCinematic {
         blackScreen2.posChanged = true;
         blackScreen2.scaleX = var37;
         var blackScreen3: h2d.Bitmap = this.blackScreen;
+        var var44: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var44 = Process.CUSTOM_STAGE_HEIGHT;
         } else {

@@ -31,7 +31,6 @@ class AncientTemple extends BiomeDisp {
     public var godRays: Array<{ var mask: h2d.Mask; var rays: Array<Dynamic>; var room: Room; }>;
 
     public function new(p: pr.Level, m: LevelMap, biome: String) {
-        var k1: String;
         this.godRays = ([] : Array<{ var mask: h2d.Mask; var rays: Array<Dynamic>; var room: Room; }>);
         super(p, m, null);
         this.biome = biome;
@@ -56,6 +55,7 @@ class AncientTemple extends BiomeDisp {
         var groups: haxe.ds.StringMap<LibGroup> = this.level.slib.groups;
         var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
         while (k.hasNext()) {
+            var k1: String;
             k1 = k.next();
             var frames: Array<FrameData> = cast (groups.get(k1) : LibGroup).frames;
             if (k1.indexOf("foliageGround", null) == 0) {
@@ -90,93 +90,93 @@ class AncientTemple extends BiomeDisp {
     }
 
     public override function decorateLevel(): Void {
-        var var66: Int;
-        var cx: Int;
-        var cy: Int;
-        var v: Float;
-        var lmap3: LevelMap;
-        var lmap2: LevelMap;
-        var var108: Bool;
-        var lmap4: LevelMap;
-        var var27: Bool;
-        var lmap5: LevelMap;
-        var var146: Bool;
-        var lmap6: LevelMap;
-        var var30: Bool;
-        var lmap7: LevelMap;
-        var var185: Bool;
-        var lmap8: LevelMap;
-        var var188: Int;
-        var var32: Bool;
-        var lmap9: LevelMap;
-        var var208: Int;
-        var var227: Bool;
-        var t: h2d.Tile;
-        var rng2: Rand;
-        var var243: Float;
         super.decorateLevel();
         var perlin: hxd.Perlin = new hxd.Perlin();
         var scale: Float = 0.8;
         var threshold: Float = 0.66;
         var flags: Int = 16777216;
         var var7: Int = this.lmap.hei >> 1;
+        var cx: Int;
+        var cy: Int;
         for (y in 0...var7) {
+            var var66: Int;
             var66 = this.lmap.wid >> 1;
             for (x in 0...var66) {
                 cx = x << 1;
                 cy = y << 1;
+                var v: Float;
                 v = 1.0 - Math.pow((this.lmap.blurredCols[cx + cy * this.lmap.wid] - 0.5) * 2.0, 1.5);
                 if (v <= 0.1) {
                     continue;
                 }
+                var lmap3: LevelMap;
                 lmap3 = this.lmap;
+                var var108: Bool;
                 if (cx < 0 || cx >= lmap3.wid || cy < 0 || cy >= lmap3.hei || lmap3.collisions[cx + cy * lmap3.wid] & 225 == 1) {
+                    var lmap2: LevelMap;
                     lmap2 = this.lmap;
                     var108 = !(cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei && lmap2.collisions[cx + cy * lmap2.wid] & 64 != 0);
                 } else {
                     var108 = false;
                 }
+                var var27: Bool;
                 if (var108) {
+                    var lmap4: LevelMap;
                     lmap4 = this.lmap;
                     var27 = cx + 1 < 0 || cx + 1 >= lmap4.wid || cy < 0 || cy >= lmap4.hei || lmap4.collisions[cx + 1 + cy * lmap4.wid] & 225 == 1;
                 } else {
                     var27 = false;
                 }
+                var var146: Bool;
                 if (var27) {
+                    var lmap5: LevelMap;
                     lmap5 = this.lmap;
                     var146 = !(cx + 1 >= 0 && cx + 1 < lmap5.wid && cy >= 0 && cy < lmap5.hei && lmap5.collisions[cx + 1 + cy * lmap5.wid] & 64 != 0);
                 } else {
                     var146 = false;
                 }
+                var var30: Bool;
                 if (var146) {
+                    var lmap6: LevelMap;
                     lmap6 = this.lmap;
                     var30 = cx < 0 || cx >= lmap6.wid || cy + 1 < 0 || cy + 1 >= lmap6.hei || lmap6.collisions[cx + (cy + 1) * lmap6.wid] & 225 == 1;
                 } else {
                     var30 = false;
                 }
+                var var185: Bool;
                 if (var30) {
+                    var lmap7: LevelMap;
                     lmap7 = this.lmap;
                     var185 = !(cx >= 0 && cx < lmap7.wid && cy + 1 >= 0 && cy + 1 < lmap7.hei && lmap7.collisions[cx + (cy + 1) * lmap7.wid] & 64 != 0);
                 } else {
                     var185 = false;
                 }
+                var var32: Bool;
                 if (var185) {
+                    var lmap8: LevelMap;
                     lmap8 = this.lmap;
+                    var var188: Int;
                     var188 = cx + 1;
                     var32 = var188 < 0 || var188 >= lmap8.wid || cy + 1 < 0 || cy + 1 >= lmap8.hei || lmap8.collisions[var188 + (cy + 1) * lmap8.wid] & 225 == 1;
                 } else {
                     var32 = false;
                 }
+                var var227: Bool;
                 if (var32) {
+                    var lmap9: LevelMap;
                     lmap9 = this.lmap;
+                    var var208: Int;
                     var208 = cx + 1;
                     var227 = !(var208 >= 0 && var208 < lmap9.wid && cy + 1 >= 0 && cy + 1 < lmap9.hei && lmap9.collisions[var208 + (cy + 1) * lmap9.wid] & 64 != 0);
                 } else {
                     var227 = false;
                 }
                 if (var227 && threshold < (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.5) {
+                    var t: h2d.Tile;
                     t = this.level.slib.getTileRandom("stampWallFront", cast 0, cast 0, this.rng.random, null);
+                    var rng2: Rand;
                     rng2 = this.rng;
+                    var var243: Float;
                     var243 = (rng2.seed * 16807.0) % 2147483647.0;
                     rng2.seed = var243;
                     if (((Std.int(var243) & 1073741823) : Int) % 2 == 0) {
@@ -194,57 +194,6 @@ class AncientTemple extends BiomeDisp {
     }
 
     public override function decorateZone(z: DecoZone): Void {
-        var min2: Int;
-        var lmap2: LevelMap;
-        var zXmin: Int;
-        var var72: Int;
-        var var78: Int;
-        var var18: Bool;
-        var lmap3: LevelMap;
-        var zXmin2: Int;
-        var var88: Int;
-        var var98: Int;
-        var var23: Bool;
-        var var112: String;
-        var xmin1: Int;
-        var min3: Int;
-        var lmap4: LevelMap;
-        var var144: Int;
-        var var146: Int;
-        var var156: Int;
-        var var163: Bool;
-        var lmap5: LevelMap;
-        var var167: Int;
-        var var170: Int;
-        var var180: Int;
-        var var187: Bool;
-        var var197: String;
-        var xmax1: Int;
-        var min4: Int;
-        var lmap6: LevelMap;
-        var var246: Int;
-        var var248: Int;
-        var var258: Int;
-        var var265: Bool;
-        var lmap7: LevelMap;
-        var var269: Int;
-        var var272: Int;
-        var var282: Int;
-        var var289: Bool;
-        var var299: String;
-        var min5: Int;
-        var lmap8: LevelMap;
-        var zXmin3: Int;
-        var var348: Int;
-        var var358: Int;
-        var var365: Bool;
-        var lmap9: LevelMap;
-        var zXmin4: Int;
-        var var370: Int;
-        var var380: Int;
-        var var387: Bool;
-        var var397: String;
-        var lightY: Int;
         super.decorateZone(z);
         if (z.gFlags & 64 != 0) {
             return;
@@ -259,11 +208,17 @@ class AncientTemple extends BiomeDisp {
             rng2.seed = var59;
             var leftFirst: Bool = ((Std.int(var59) & 1073741823) : Int) % 10007 / 10007.0 > 0.5;
             if (leftFirst) {
+                var min2: Int;
                 min2 = Std.int(Math.min(remainingWid, 3.0));
+                var var18: Bool;
                 if (min2 >= 2) {
+                    var lmap2: LevelMap;
                     lmap2 = this.lmap;
+                    var zXmin: Int;
                     zXmin = z.xmin;
+                    var var72: Int;
                     var72 = z.ymax - thei;
+                    var var78: Int;
                     if (zXmin >= 0 && zXmin < lmap2.wid && var72 >= 0 && var72 < lmap2.hei) {
                         var78 = lmap2.decoGrid[zXmin + var72 * lmap2.wid];
                     } else {
@@ -273,10 +228,15 @@ class AncientTemple extends BiomeDisp {
                 } else {
                     var18 = false;
                 }
+                var var23: Bool;
                 if (var18) {
+                    var lmap3: LevelMap;
                     lmap3 = this.lmap;
+                    var zXmin2: Int;
                     zXmin2 = z.xmin;
+                    var var88: Int;
                     var88 = z.ymax - 1;
+                    var var98: Int;
                     if (zXmin2 >= 0 && zXmin2 < lmap3.wid && var88 >= 0 && var88 < lmap3.hei) {
                         var98 = lmap3.decoGrid[zXmin2 + var88 * lmap3.wid];
                     } else {
@@ -287,17 +247,25 @@ class AncientTemple extends BiomeDisp {
                     var23 = false;
                 }
                 if (var23) {
+                    var var112: String;
                     var112 = 'rockLeft${(z.flags & 16 != 0 ? "Hole" : "")}${(min2 > 2 ? "Big" : "Medium")}';
                     super.addTile(this.groupBackProps, var112, z.xmin, z.ymax - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmin + 1) * 24, (z.ymax - 1) * 24, "BodyStack");
+                    var xmin1: Int;
                     xmin1 = xmin + min2;
                     remainingWid -= min2 + 1;
                 }
+                var min3: Int;
                 min3 = Std.int(Math.min(remainingWid, 3.0));
+                var var163: Bool;
                 if (min3 >= 2) {
+                    var lmap4: LevelMap;
                     lmap4 = this.lmap;
+                    var var144: Int;
                     var144 = z.xmax - 1;
+                    var var146: Int;
                     var146 = z.ymax - thei;
+                    var var156: Int;
                     if (var144 >= 0 && var144 < lmap4.wid && var146 >= 0 && var146 < lmap4.hei) {
                         var156 = lmap4.decoGrid[var144 + var146 * lmap4.wid];
                     } else {
@@ -307,10 +275,15 @@ class AncientTemple extends BiomeDisp {
                 } else {
                     var163 = false;
                 }
+                var var187: Bool;
                 if (var163) {
+                    var lmap5: LevelMap;
                     lmap5 = this.lmap;
+                    var var167: Int;
                     var167 = z.xmax - 1;
+                    var var170: Int;
                     var170 = z.ymax - 1;
+                    var var180: Int;
                     if (var167 >= 0 && var167 < lmap5.wid && var170 >= 0 && var170 < lmap5.hei) {
                         var180 = lmap5.decoGrid[var167 + var170 * lmap5.wid];
                     } else {
@@ -321,18 +294,26 @@ class AncientTemple extends BiomeDisp {
                     var187 = false;
                 }
                 if (var187) {
+                    var var197: String;
                     var197 = 'rockRight${(z.flags & 16 != 0 ? "Hole" : "")}${(min3 > 2 ? "Big" : "Medium")}';
                     super.addTile(this.groupBackProps, var197, z.xmax - 1, z.ymax - 1, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmax - 1) * 24, (z.ymax - 1) * 24, "BodyStack");
+                    var xmax1: Int;
                     xmax1 = xmax - min3;
                     remainingWid -= min3 + 1;
                 }
             } else {
+                var min4: Int;
                 min4 = Std.int(Math.min(remainingWid, 3.0));
+                var var265: Bool;
                 if (min4 >= 2) {
+                    var lmap6: LevelMap;
                     lmap6 = this.lmap;
+                    var var246: Int;
                     var246 = z.xmax - 1;
+                    var var248: Int;
                     var248 = z.ymax - thei;
+                    var var258: Int;
                     if (var246 >= 0 && var246 < lmap6.wid && var248 >= 0 && var248 < lmap6.hei) {
                         var258 = lmap6.decoGrid[var246 + var248 * lmap6.wid];
                     } else {
@@ -342,10 +323,15 @@ class AncientTemple extends BiomeDisp {
                 } else {
                     var265 = false;
                 }
+                var var289: Bool;
                 if (var265) {
+                    var lmap7: LevelMap;
                     lmap7 = this.lmap;
+                    var var269: Int;
                     var269 = z.xmax - 1;
+                    var var272: Int;
                     var272 = z.ymax - 1;
+                    var var282: Int;
                     if (var269 >= 0 && var269 < lmap7.wid && var272 >= 0 && var272 < lmap7.hei) {
                         var282 = lmap7.decoGrid[var269 + var272 * lmap7.wid];
                     } else {
@@ -356,17 +342,24 @@ class AncientTemple extends BiomeDisp {
                     var289 = false;
                 }
                 if (var289) {
+                    var var299: String;
                     var299 = 'rockRight${(z.flags & 16 != 0 ? "Hole" : "")}${(min4 > 2 ? "Big" : "Medium")}';
                     super.addTile(this.groupBackProps, var299, z.xmax - 1, z.ymax - 1, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmax - 1) * 24, (z.ymax - 1) * 24, "BodyStack");
                     xmax -= min4;
                     remainingWid -= min4 + 1;
                 }
+                var min5: Int;
                 min5 = Std.int(Math.min(remainingWid, 3.0));
+                var var365: Bool;
                 if (min5 >= 2) {
+                    var lmap8: LevelMap;
                     lmap8 = this.lmap;
+                    var zXmin3: Int;
                     zXmin3 = z.xmin;
+                    var var348: Int;
                     var348 = z.ymax - thei;
+                    var var358: Int;
                     if (zXmin3 >= 0 && zXmin3 < lmap8.wid && var348 >= 0 && var348 < lmap8.hei) {
                         var358 = lmap8.decoGrid[zXmin3 + var348 * lmap8.wid];
                     } else {
@@ -376,10 +369,15 @@ class AncientTemple extends BiomeDisp {
                 } else {
                     var365 = false;
                 }
+                var var387: Bool;
                 if (var365) {
+                    var lmap9: LevelMap;
                     lmap9 = this.lmap;
+                    var zXmin4: Int;
                     zXmin4 = z.xmin;
+                    var var370: Int;
                     var370 = z.ymax - 1;
+                    var var380: Int;
                     if (zXmin4 >= 0 && zXmin4 < lmap9.wid && var370 >= 0 && var370 < lmap9.hei) {
                         var380 = lmap9.decoGrid[zXmin4 + var370 * lmap9.wid];
                     } else {
@@ -390,6 +388,7 @@ class AncientTemple extends BiomeDisp {
                     var387 = false;
                 }
                 if (var387) {
+                    var var397: String;
                     var397 = 'rockLeft${(z.flags & 16 != 0 ? "Hole" : "")}${(min5 > 2 ? "Big" : "Medium")}';
                     super.addTile(this.groupBackProps, var397, z.xmin, z.ymax - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmin + 1) * 24, (z.ymax - 1) * 24, "BodyStack");
@@ -402,6 +401,7 @@ class AncientTemple extends BiomeDisp {
                     this.addAlcoves(z);
                 } else {
                     if (remainingWid >= 3 && z.ymax - z.ymin >= 5) {
+                        var lightY: Int;
                         lightY = z.ymax * 24 - 72;
                         this.addLightHole((z.xmax + z.xmin) * 0.5 * 24.0, lightY);
                     }
@@ -411,18 +411,6 @@ class AncientTemple extends BiomeDisp {
     }
 
     public function addAlcoves(z: DecoZone): Void {
-        var var27: Float;
-        var tileWidth: Int;
-        var var76: Float;
-        var tileWidth2: Int;
-        var px: Int;
-        var lightX: Int;
-        var var105: Int;
-        var rng2: Rand;
-        var var111: Float;
-        var var132: Int;
-        var decoGrid2: Array<Int>;
-        var var135: Int;
         var size: Int = 8;
         var nalcoves: Int = Std.int((z.xmax - z.xmin) / size);
         if (nalcoves == 0) {
@@ -434,19 +422,28 @@ class AncientTemple extends BiomeDisp {
         var lightY: Int = floorY - 72;
         for (i in 0...nalcoves) {
             tile = this.level.slib.getTileRandom("alcove", 0.5, 1.0, this.rng.random, null);
+            var var27: Float;
             var27 = z.xmin * 24;
+            var tileWidth: Int;
             tileWidth = tile.width;
+            var var76: Float;
             var76 = var27 + (margin + tile.width) * (i + 1);
+            var tileWidth2: Int;
             tileWidth2 = tile.width;
+            var px: Int;
             px = Std.int(var76 - (tile.width >> 1));
             this.groupBackWallProps.add(px, floorY, tile);
+            var lightX: Int;
             if (i < nalcoves - 1) {
                 lightX = px + (Std.int(tile.width + margin) >> 1);
                 this.addLightHole(lightX, lightY);
             }
             if (nalcoves == 1) {
+                var var105: Int;
                 var105 = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
+                var rng2: Rand;
                 rng2 = this.rng;
+                var var111: Float;
                 var111 = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var111;
                 lightX = px + var105 * (((Std.int(var111) & 1073741823) : Int) % 2 > 0 ? 1 : -1);
@@ -461,8 +458,11 @@ class AncientTemple extends BiomeDisp {
         var var126: Int = z.ymax - z.ymin;
         for (var127 in 0...var126) {
             for (var130 in 0...var122) {
+                var var132: Int;
                 var132 = zXmin + var130 + (zYmin + var127) * lmap2.wid;
+                var decoGrid2: Array<Int>;
                 decoGrid2 = lmap2.decoGrid;
+                var var135: Int;
                 var135 = 1 << Type.enumIndex(var39);
                 decoGrid2[var132] = decoGrid2[var132] | var135;
             }
@@ -470,11 +470,10 @@ class AncientTemple extends BiomeDisp {
     }
 
     public function addLightHole(px: Float, py: Float): Void {
-        var var65: Int;
-        var var82: Int;
         var lmap2: LevelMap = this.lmap;
         var var5: Int = Std.int(px / 24.0);
         var var58: Int = Std.int(py / 24.0) - 1;
+        var var65: Int;
         if (var5 >= 0 && var5 < lmap2.wid && var58 >= 0 && var58 < lmap2.hei) {
             var65 = lmap2.decoGrid[var5 + var58 * lmap2.wid];
         } else {
@@ -486,6 +485,7 @@ class AncientTemple extends BiomeDisp {
         var lmap3: LevelMap = this.lmap;
         var var71: Int = Std.int(px / 24.0);
         var var74: Int = Std.int(py / 24.0) - 1;
+        var var82: Int;
         if (var71 >= 0 && var71 < lmap3.wid && var74 >= 0 && var74 < lmap3.hei) {
             var82 = lmap3.decoGrid[var71 + var74 * lmap3.wid];
         } else {
@@ -708,34 +708,34 @@ class AncientTemple extends BiomeDisp {
     }
 
     public override function postUpdate(): Void {
-        var levelViewport: Viewport;
-        var var14: Float;
-        var var15: Float;
-        var wid2: Int;
-        var grRoom: Room;
-        var xmid: Float;
-        var grRoom2: Room;
-        var ymid: Float;
-        var var112: Float;
-        var dx: Float;
-        var dy: Float;
         super.postUpdate();
         var vp: Viewport = this.level.viewport;
         for (gr in this.godRays) {
+            var levelViewport: Viewport;
             levelViewport = this.level.viewport;
+            var var14: Float;
             var14 = (gr.room.x : Int) * 24;
+            var var15: Float;
             var15 = (gr.room.y : Int) * 24;
+            var wid2: Int;
             wid2 = levelViewport.wid;
             gr.mask.set_visible(!(levelViewport.x + (levelViewport.wid >> 1) + (cast 100) < var14) && !(var14 + (gr.room.wid : Int) * 24 < levelViewport.x - (levelViewport.wid >> 1) - (cast 100)) && !(levelViewport.y + (levelViewport.hei >> 1) + (cast 100) < var15) && !(var15 + (gr.room.hei : Int) * 24 < levelViewport.y - (levelViewport.hei >> 1) - (cast 100)));
             if (gr.mask.visible) {
+                var grRoom: Room;
                 grRoom = gr.room;
+                var xmid: Float;
                 xmid = (gr.room.x + grRoom.x + grRoom.wid) * 24 * 0.5;
+                var grRoom2: Room;
                 grRoom2 = gr.room;
+                var ymid: Float;
                 ymid = (gr.room.y + grRoom2.y + grRoom2.hei) * 24 * 0.5;
                 for (e in (cast gr.rays : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>)) {
+                    var var112: Float;
                     var112 = Math.cos(e.t + this.ftime / 60.0 * e.speed);
                     e.be.a = (var112 + 1.0) * 0.5 * 0.1;
+                    var dx: Float;
                     dx = (vp.x - xmid) * (1.0 - e.z);
+                    var dy: Float;
                     dy = (vp.y - ymid) * (1.0 - e.z);
                     e.be.x = e.x + dx;
                     e.be.y = e.y + dy;
@@ -895,16 +895,6 @@ class AncientTemple extends BiomeDisp {
     }
 
     public function setAltColor(v: Bool): Void {
-        var assetsFx: SpriteLib;
-        var var182: Bool;
-        var fxPivot: SpritePivot;
-        var fxLib2: SpriteLib;
-        var fxGroupName: String;
-        var var204: LibGroup;
-        var fxLib: SpriteLib;
-        var fxGroupName2: String;
-        var var207: LibGroup;
-        var var210: FrameData;
         var glowColor: Int = 1149674;
         var camFogTop: Int = 1149674;
         var camFogBot: Int = 1149674;
@@ -972,7 +962,9 @@ class AncientTemple extends BiomeDisp {
         tgSmokeColor.z = (var153 & 255) / 255.0;
         tgSmokeColor.w = (var153 >>> 24) / 255.0;
         for (fx in this.lightFxs) {
+            var assetsFx: SpriteLib;
             assetsFx = Assets.fx;
+            var var182: Bool;
             var182 = false;
             if (assetsFx != null && fx.lib != assetsFx) {
                 var182 = true;
@@ -989,6 +981,7 @@ class AncientTemple extends BiomeDisp {
                     fx.lib.addChild(fx);
                 }
                 if (fx.pivot.isUndefined) {
+                    var fxPivot: SpritePivot;
                     fxPivot = fx.pivot;
                     fxPivot.centerFactorX = fx.lib.defaultCenterX;
                     fxPivot.centerFactorY = fx.lib.defaultCenterY;
@@ -1006,21 +999,28 @@ class AncientTemple extends BiomeDisp {
                 fx.frame = 0;
             }
             if (!fx.destroyed && fx.groupName != null && var182) {
+                var fxLib2: SpriteLib;
                 fxLib2 = fx.lib;
+                var fxGroupName: String;
                 fxGroupName = fx.groupName;
+                var var204: LibGroup;
                 if (fxGroupName == null) {
                     var204 = fxLib2.currentGroup;
                 } else {
                     var204 = fxLib2.groups.get(fxGroupName);
                 }
                 fx.group = var204;
+                var fxLib: SpriteLib;
                 fxLib = fx.lib;
+                var fxGroupName2: String;
                 fxGroupName2 = fx.groupName;
+                var var207: LibGroup;
                 if (fxGroupName2 == null) {
                     var207 = fxLib.currentGroup;
                 } else {
                     var207 = fxLib.groups.get(fxGroupName2);
                 }
+                var var210: FrameData;
                 if (var207 == null) {
                     var210 = null;
                 } else {

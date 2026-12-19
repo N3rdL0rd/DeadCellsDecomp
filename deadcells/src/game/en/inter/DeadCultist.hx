@@ -29,8 +29,8 @@ class DeadCultist extends en.Interactive {
     }
 
     public override function init(): Void {
-        var var4: User;
         super.init();
+        var var4: User;
         if (this._level == null) {
             var4 = null;
         } else {
@@ -57,11 +57,11 @@ class DeadCultist extends en.Interactive {
     }
 
     public override function onFocus(): Void {
-        var var5: User;
         super.onFocus();
         if (this.hasBeenActivated || !this.hasBlueprintToDrop) {
             return;
         }
+        var var5: User;
         if (this._level == null) {
             var5 = null;
         } else {

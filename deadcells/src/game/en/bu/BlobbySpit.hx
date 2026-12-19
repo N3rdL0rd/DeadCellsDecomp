@@ -32,11 +32,6 @@ class BlobbySpit extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var17: LibGroup;
-        var var74: LibGroup;
-        var var22: FrameData;
-        var var106: Int;
         super.initGfx();
         var spr2: HSprite = this.spr;
         var assetsGameElements: SpriteLib = Assets.gameElements;
@@ -52,6 +47,7 @@ class BlobbySpit extends en.Bullet {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -65,6 +61,7 @@ class BlobbySpit extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var17: LibGroup;
             if (groupName2 == null) {
                 var17 = lib3.currentGroup;
             } else {
@@ -73,11 +70,13 @@ class BlobbySpit extends en.Bullet {
             spr2.group = var17;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var74: LibGroup;
             if (groupName3 == null) {
                 var74 = lib2.currentGroup;
             } else {
                 var74 = lib2.groups.get(groupName3);
             }
+            var var22: FrameData;
             if (var74 == null) {
                 var22 = null;
             } else {
@@ -101,6 +100,7 @@ class BlobbySpit extends en.Bullet {
             spr2.setEmptyTexture();
         }
         var spr3: HSprite = this.spr;
+        var var106: Int;
         if (Std.random(50) > 0) {
             var106 = Std.random(5);
         } else {
@@ -223,11 +223,11 @@ class BlobbySpit extends en.Bullet {
     }
 
     public override function dispose(): Void {
-        var sub: HSprite;
         super.dispose();
         var var2: Int = 0;
         var subSpr2: Array<HSprite> = cast this.subSpr;
         while (var2 < subSpr2.length) {
+            var sub: HSprite;
             sub = subSpr2[var2];
             var2++;
             if (sub != null && sub.parent != null) {
@@ -238,9 +238,6 @@ class BlobbySpit extends en.Bullet {
     }
 
     public override function postUpdate(): Void {
-        var var34: Float;
-        var var42: Float;
-        var var56: Float;
         super.postUpdate();
         this.rotation += (this.dx + this.bdx) * 0.2 * super.get_tmod();
         var spr2: HSprite = this.spr;
@@ -248,6 +245,7 @@ class BlobbySpit extends en.Bullet {
         spr2.rotation = this.rotation;
         for (sub in this.subSpr) {
             sub.posChanged = true;
+            var var34: Float;
             if (this.spr != null) {
                 var34 = this.spr.x;
             } else {
@@ -255,12 +253,14 @@ class BlobbySpit extends en.Bullet {
             }
             sub.x = var34;
             sub.posChanged = true;
+            var var42: Float;
             if (this.spr != null) {
                 var42 = this.spr.y;
             } else {
                 var42 = (this.cy + this.yr) * 24.0;
             }
             sub.y = var42;
+            var var56: Float;
             var56 = sub.rotation + (this.dx + this.bdx) * 0.3 * super.get_tmod();
             sub.posChanged = true;
             sub.rotation = var56;

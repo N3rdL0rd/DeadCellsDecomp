@@ -45,14 +45,6 @@ class ShaderTool {
     }
 
     public static function getShaderCacheErrorData(shaderInstances: Array<{ var bits: Int; var shader: hxsl.SharedShader; }>): { var missingCombinationLiteral: String; var shaderLinker: String; var timestamp: Float; } {
-        var var17: { var bits: Int; var shader: hxsl.SharedShader; };
-        var shaderInstanceShader: hxsl.SharedShader;
-        var shaderData: { var funs: Array<{ var args: Array<CrashlinkStructs.Rec179>; var expr: { var e: hxsl.TExprDef; var p: { var file: String; var max: Int; var min: Int; }; var t: hxsl.Type; }; var kind: hxsl.FunctionKind; var ref: CrashlinkStructs.Rec179; var ret: hxsl.Type; }>; var name: String; var vars: Array<CrashlinkStructs.Rec179>; };
-        var name2: String;
-        var currentShaderConstV: CrashlinkStructs.Rec179;
-        var var68: String;
-        var shaderValueLiteral: String;
-        var currentShaderConstNext: hxsl.SharedShader.ShaderConst;
         var missingCombinationStringBuf: StringBuf = new StringBuf();
         var shaderLinker: String = "" + ShaderCacheErrorManager.SHADER_LINKER_SYMBOL + "_undefined";
         var shaderInstance: { var bits: Int; var shader: hxsl.SharedShader; } = null;
@@ -62,10 +54,14 @@ class ShaderTool {
         var currentShaderConst: hxsl.SharedShader.ShaderConst = null;
         var shaderInstancesLength: Int = shaderInstances.length;
         for (i in 0...shaderInstancesLength) {
+            var var17: { var bits: Int; var shader: hxsl.SharedShader; };
             var17 = shaderInstances[i];
             shaderInstance = var17;
+            var shaderInstanceShader: hxsl.SharedShader;
             shaderInstanceShader = shaderInstance.shader;
+            var shaderData: { var funs: Array<{ var args: Array<CrashlinkStructs.Rec179>; var expr: { var e: hxsl.TExprDef; var p: { var file: String; var max: Int; var min: Int; }; var t: hxsl.Type; }; var kind: hxsl.FunctionKind; var ref: CrashlinkStructs.Rec179; var ret: hxsl.Type; }>; var name: String; var vars: Array<CrashlinkStructs.Rec179>; };
             shaderData = shaderInstance.shader.data;
+            var name2: String;
             name2 = shaderData.name;
             if (shaderData.name.indexOf(ShaderCacheErrorManager.SHADER_LINKER_SYMBOL, null) != -1) {
                 shaderLinker = var17.shader.data.name;
@@ -78,10 +74,14 @@ class ShaderTool {
                     missingCombinationStringBuf.add("(");
                     currentShaderConst = shaderInstance.shader.consts;
                     while (currentShaderConst != null) {
+                        var currentShaderConstV: CrashlinkStructs.Rec179;
                         currentShaderConstV = currentShaderConst.v;
+                        var var68: String;
                         var68 = "" + currentShaderConst.v.name + "=";
+                        var shaderValueLiteral: String;
                         shaderValueLiteral = tool.ShaderTool.getShaderValueLiteral(bitsArray, currentShaderConst);
                         missingCombinationStringBuf.add(var68 + shaderValueLiteral);
+                        var currentShaderConstNext: hxsl.SharedShader.ShaderConst;
                         currentShaderConstNext = currentShaderConst.next;
                         currentShaderConst = currentShaderConst.next;
                         if (currentShaderConst != null) {
@@ -101,7 +101,6 @@ class ShaderTool {
     }
 
     public static function getShaderValueLiteral(bitsArray: Array<Int>, shaderConst: hxsl.SharedShader.ShaderConst): String {
-        var var15: Int;
         var paramValueLiteral: String = "undefined";
         var var4: Int = Type.enumIndex(shaderConst.v.type);
         switch (var4) {
@@ -109,6 +108,7 @@ class ShaderTool {
                 var paramValue: Int = 0;
                 var shaderConstBits: Int = shaderConst.bits;
                 for (i in shaderConst.pos...shaderConstBits) {
+                    var var15: Int;
                     var15 = Std.int(Math.pow(2.0, i));
                     paramValue += bitsArray[i] * var15;
                 }

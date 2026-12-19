@@ -170,14 +170,6 @@ class BossRushStatue extends Entity {
 
     public function updateSprites(): Void {
         var var3: User;
-        var pivot2: SpritePivot;
-        var var92: LibGroup;
-        var var95: LibGroup;
-        var var98: FrameData;
-        var pivot3: SpritePivot;
-        var var215: LibGroup;
-        var var220: LibGroup;
-        var var223: FrameData;
         if (this._level == null) {
             var3 = null;
         } else {
@@ -211,6 +203,7 @@ class BossRushStatue extends Entity {
                 pant2.lib.addChild(pant2);
             }
             if (pant2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = pant2.pivot;
                 pivot2.centerFactorX = pant2.lib.defaultCenterX;
                 pivot2.centerFactorY = pant2.lib.defaultCenterY;
@@ -224,6 +217,7 @@ class BossRushStatue extends Entity {
         if (!pant2.destroyed && pant2.lib != null && pant2.groupName != null) {
             var lib3: SpriteLib = pant2.lib;
             var groupName2: String = pant2.groupName;
+            var var92: LibGroup;
             if (groupName2 == null) {
                 var92 = lib3.currentGroup;
             } else {
@@ -232,11 +226,13 @@ class BossRushStatue extends Entity {
             pant2.group = var92;
             var lib2: SpriteLib = pant2.lib;
             var groupName3: String = pant2.groupName;
+            var var95: LibGroup;
             if (groupName3 == null) {
                 var95 = lib2.currentGroup;
             } else {
                 var95 = lib2.groups.get(groupName3);
             }
+            var var98: FrameData;
             if (var95 == null) {
                 var98 = null;
             } else {
@@ -293,6 +289,7 @@ class BossRushStatue extends Entity {
                 top2.lib.addChild(top2);
             }
             if (top2.pivot.isUndefined) {
+                var pivot3: SpritePivot;
                 pivot3 = top2.pivot;
                 pivot3.centerFactorX = top2.lib.defaultCenterX;
                 pivot3.centerFactorY = top2.lib.defaultCenterY;
@@ -306,6 +303,7 @@ class BossRushStatue extends Entity {
         if (!top2.destroyed && top2.lib != null && top2.groupName != null) {
             var lib4: SpriteLib = top2.lib;
             var groupName4: String = top2.groupName;
+            var var215: LibGroup;
             if (groupName4 == null) {
                 var215 = lib4.currentGroup;
             } else {
@@ -314,11 +312,13 @@ class BossRushStatue extends Entity {
             top2.group = var215;
             var lib5: SpriteLib = top2.lib;
             var groupName5: String = top2.groupName;
+            var var220: LibGroup;
             if (groupName5 == null) {
                 var220 = lib5.currentGroup;
             } else {
                 var220 = lib5.groups.get(groupName5);
             }
+            var var223: FrameData;
             if (var220 == null) {
                 var223 = null;
             } else {

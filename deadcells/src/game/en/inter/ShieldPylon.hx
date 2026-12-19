@@ -75,10 +75,6 @@ class ShieldPylon extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var126: Int;
-        var var131: Float;
-        var var139: Float;
-        var var149: Int;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
@@ -105,6 +101,7 @@ class ShieldPylon extends en.Interactive {
             var fx2: Fx = this._level.fx;
             var var113: Float = this.cx + this.xr;
             var var119: Float = this.cy + this.yr;
+            var var126: Int;
             if (this.cd.fastCheck.exists(-2055208960)) {
                 var126 = 16711680;
             } else {
@@ -112,16 +109,19 @@ class ShieldPylon extends en.Interactive {
             }
             fx2.groundLightBeam(var113 * 24.0, var119 * 24.0, var126);
             var fx3: Fx = this._level.fx;
+            var var131: Float;
             if (this.spr != null) {
                 var131 = this.spr.x;
             } else {
                 var131 = (this.cx + this.xr) * 24.0;
             }
+            var var139: Float;
             if (this.spr != null) {
                 var139 = this.spr.y;
             } else {
                 var139 = (this.cy + this.yr) * 24.0;
             }
+            var var149: Int;
             if (this.cd.fastCheck.exists(-2055208960)) {
                 var149 = 16711680;
             } else {
@@ -132,145 +132,56 @@ class ShieldPylon extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var14: Bool;
-        var var12: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var100: Bool;
-        var var107: Int;
-        var var118: Int;
-        var var127: Int;
-        var var138: Int;
-        var var139: Int;
-        var var30: Int;
-        var var31: Int;
-        var var32: Int;
-        var var141: LevelMap;
-        var var17: LevelMap;
-        var var38: Bool;
-        var var227: LevelMap;
-        var var229: Int;
-        var var232: Int;
-        var var41: Bool;
-        var var42: SpotFlags;
-        var var237: Int;
-        var var243: LevelMap;
-        var var36: LevelMap;
-        var var45: Bool;
-        var var334: LevelMap;
-        var var336: Int;
-        var var339: Int;
-        var var46: Bool;
-        var var344: SpotFlags;
-        var var348: Int;
-        var var353: Bool;
-        var var356: Int;
-        var var357: Int;
-        var var359: Int;
-        var var361: Int;
-        var var362: Bool;
-        var var363: Int;
-        var var364: Int;
-        var var365: Int;
-        var var366: Int;
-        var var368: Int;
-        var var372: Int;
-        var var50: Int;
-        var var51: Int;
-        var var373: Bool;
-        var var53: Int;
-        var var376: LevelMap;
-        var wid2: Int;
-        var var395: Bool;
-        var wid3: Int;
-        var var409: LevelMap;
-        var var59: Bool;
-        var var463: LevelMap;
-        var var465: Int;
-        var wid4: Int;
-        var var468: Int;
-        var var61: Bool;
-        var var473: SpotFlags;
-        var var477: Int;
-        var var483: Int;
-        var var489: Int;
-        var var492: LevelMap;
-        var wid5: Int;
-        var var514: Bool;
-        var wid6: Int;
-        var var528: LevelMap;
-        var var583: Bool;
-        var var585: LevelMap;
-        var var587: Int;
-        var wid7: Int;
-        var var590: Int;
-        var var593: Bool;
-        var var596: SpotFlags;
-        var var600: Int;
-        var var606: Int;
-        var var610: Int;
-        var var611: Int;
-        var var612: Int;
-        var var613: Int;
-        var var62: ((Int, Int) -> Bool);
-        var var617: Int;
-        var var618: Int;
-        var var620: Int;
-        var var622: Int;
-        var var623: Bool;
-        var var624: Int;
-        var var625: Int;
-        var var626: Int;
-        var var627: Int;
-        var var631: Int;
-        var var635: Int;
-        var var636: Int;
-        var var637: Int;
-        var var638: Bool;
-        var var641: Int;
-        var var645: Int;
-        var var651: Int;
-        var var655: Int;
-        var var660: Bool;
-        var cd2: tool.Cooldown;
-        var var676: Float;
-        var var679: Bool;
-        var var703: Bool;
-        var var712: Float;
-        var var720: Float;
         super.fixedUpdate();
         var shieldTarget2: Entity = this.shieldTarget;
+        var var660: Bool;
         if (shieldTarget2.life > 0 && !shieldTarget2.destroyed) {
             var shieldTarget3: Entity = this.shieldTarget;
+            var var14: Bool;
             if (!Std.is(shieldTarget3, en.inter.Door) && !Std.is(shieldTarget3, en.active.EtheralDoorSocle)) {
                 var14 = false;
             } else {
+                var var12: LevelMap;
                 if (this._level == null) {
                     var12 = null;
                 } else {
                     var12 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = shieldTarget3.cx;
+                var cy2: Int;
                 cy2 = shieldTarget3.cy;
                 var14 = cx2 < 0 || cx2 >= var12.wid || cy2 < 0 || cy2 >= var12.hei || var12.collisions[cx2 + cy2 * var12.wid] & 1 != 0;
             }
+            var var100: Bool;
             if (var14) {
                 var100 = super.sightCheckCase(shieldTarget3.cx - 1, shieldTarget3.cy, false, null) || super.sightCheckCase(shieldTarget3.cx + 1, shieldTarget3.cy, false, null);
             } else {
+                var var107: Int;
                 var107 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var var118: Int;
                 var118 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var var127: Int;
                 var127 = Std.int((shieldTarget3.cx + shieldTarget3.xr) * 24.0 / 24.0);
+                var var138: Int;
                 var138 = Std.int(((shieldTarget3.cy + shieldTarget3.yr) * 24.0 - shieldTarget3.hei * 0.5) / 24.0);
                 if (null != null) {
+                    var var139: Int;
                     var139 = var107;
+                    var var30: Int;
                     var30 = var118;
+                    var var31: Int;
                     var31 = var127;
+                    var var32: Int;
                     var32 = var138;
+                    var var141: LevelMap;
                     if (this._level == null) {
                         var141 = null;
                     } else {
                         var141 = this._level.map;
                     }
+                    var var17: LevelMap;
+                    var var38: Bool;
                     if (var107 >= 0 && var107 < var141.wid && var118 >= 0 && var118 < var141.hei) {
                         if (var107 < 0 || var107 >= var141.wid || var118 < 0 || var118 >= var141.hei || var141.collisions[var107 + var118 * var141.wid] & 1 != 0 && var141.collisions[var107 + var118 * var141.wid] & 4 == 0) {
                             if (false) {
@@ -322,19 +233,25 @@ class ShieldPylon extends en.Interactive {
                             var38 = false;
                         }
                     }
+                    var var41: Bool;
                     if (!var38) {
+                        var var227: LevelMap;
                         if (this._level == null) {
                             var227 = null;
                         } else {
                             var227 = this._level.map;
                         }
+                        var var229: Int;
                         var229 = cast(null, Int);
+                        var var232: Int;
                         var232 = var107 + var118 * var227.wid;
                         if (var232 >= var227.fastSpots.length) {
                             var41 = false;
                         } else {
+                            var var42: SpotFlags;
                             var42 = var227.fastSpots[var232];
                             if (var42 != null) {
+                                var var237: Int;
                                 if (var229 > 31) {
                                     var237 = var42.high;
                                 } else {
@@ -348,12 +265,16 @@ class ShieldPylon extends en.Interactive {
                     } else {
                         var41 = true;
                     }
+                    var var353: Bool;
                     if (var41) {
+                        var var243: LevelMap;
                         if (this._level == null) {
                             var243 = null;
                         } else {
                             var243 = this._level.map;
                         }
+                        var var36: LevelMap;
+                        var var45: Bool;
                         if (var127 >= 0 && var127 < var243.wid && var138 >= 0 && var138 < var243.hei) {
                             if (var127 < 0 || var127 >= var243.wid || var138 < 0 || var138 >= var243.hei || var243.collisions[var127 + var138 * var243.wid] & 1 != 0 && var243.collisions[var127 + var138 * var243.wid] & 4 == 0) {
                                 if (false) {
@@ -405,19 +326,25 @@ class ShieldPylon extends en.Interactive {
                                 var45 = false;
                             }
                         }
+                        var var46: Bool;
                         if (!var45) {
+                            var var334: LevelMap;
                             if (this._level == null) {
                                 var334 = null;
                             } else {
                                 var334 = this._level.map;
                             }
+                            var var336: Int;
                             var336 = cast(null, Int);
+                            var var339: Int;
                             var339 = var127 + var138 * var334.wid;
                             if (var339 >= var334.fastSpots.length) {
                                 var46 = false;
                             } else {
+                                var var344: SpotFlags;
                                 var344 = var334.fastSpots[var339];
                                 if (var344 != null) {
+                                    var var348: Int;
                                     if (var336 > 31) {
                                         var348 = var344.high;
                                     } else {
@@ -438,10 +365,15 @@ class ShieldPylon extends en.Interactive {
                     if (var353) {
                         var100 = false;
                     } else {
+                        var var356: Int;
                         var356 = var138 - var118;
+                        var var357: Int;
                         var357 = var127 - var107;
+                        var var359: Int;
                         var359 = (var356 < 0 ? -var356 : var356);
+                        var var361: Int;
                         var361 = (var357 < 0 ? -var357 : var357);
+                        var var362: Bool;
                         var362 = var359 > var361;
                         if (var359 > var361) {
                             var139 = var118;
@@ -450,36 +382,52 @@ class ShieldPylon extends en.Interactive {
                             var32 = var127;
                         }
                         if (var31 < var139) {
+                            var var363: Int;
                             var363 = var139;
                             var139 = var31;
                             var31 = var363;
+                            var var364: Int;
                             var364 = var30;
                             var30 = var32;
                             var32 = var364;
                         }
+                        var var365: Int;
                         var365 = var31 - var139;
+                        var var366: Int;
                         var366 = var32 - var30;
+                        var var368: Int;
                         var368 = Math.floor((var32 - var30 < 0 ? -var366 : var366));
+                        var var372: Int;
                         var372 = Math.floor(var365 / 2.0);
+                        var var50: Int;
                         var50 = var30;
+                        var var51: Int;
                         var51 = (var30 < var32 ? 1 : -1);
+                        var var373: Bool;
                         var373 = true;
                         if (var362) {
+                            var var53: Int;
                             var53 = var31 + 1;
                             for (var374 in var139...var53) {
+                                var var376: LevelMap;
                                 if (this._level == null) {
                                     var376 = null;
                                 } else {
                                     var376 = this._level.map;
                                 }
+                                var var409: LevelMap;
+                                var var59: Bool;
                                 if (var50 >= 0 && var50 < var376.wid && var374 >= 0 && var374 < var376.hei) {
+                                    var var395: Bool;
                                     if (var50 >= 0 && var50 < var376.wid && var374 >= 0 && var374 < var376.hei) {
+                                        var wid2: Int;
                                         wid2 = var376.wid;
                                         var395 = var376.collisions[var50 + var374 * var376.wid] & 1 != 0;
                                     } else {
                                         var395 = true;
                                     }
                                     if (var395) {
+                                        var wid3: Int;
                                         wid3 = var376.wid;
                                         if (var376.collisions[var50 + var374 * var376.wid] & 4 == 0) {
                                             if (false) {
@@ -534,20 +482,27 @@ class ShieldPylon extends en.Interactive {
                                         var59 = false;
                                     }
                                 }
+                                var var61: Bool;
                                 if (!var59) {
+                                    var var463: LevelMap;
                                     if (this._level == null) {
                                         var463 = null;
                                     } else {
                                         var463 = this._level.map;
                                     }
+                                    var var465: Int;
                                     var465 = cast(null, Int);
+                                    var wid4: Int;
                                     wid4 = var463.wid;
+                                    var var468: Int;
                                     var468 = var50 + var374 * var463.wid;
                                     if (var468 >= var463.fastSpots.length) {
                                         var61 = false;
                                     } else {
+                                        var var473: SpotFlags;
                                         var473 = var463.fastSpots[var468];
                                         if (var473 != null) {
+                                            var var477: Int;
                                             if (var465 > 31) {
                                                 var477 = var473.high;
                                             } else {
@@ -565,6 +520,7 @@ class ShieldPylon extends en.Interactive {
                                     var373 = false;
                                     break;
                                 }
+                                var var483: Int;
                                 var483 = var372 - var368;
                                 var372 = var483;
                                 if (var483 < 0) {
@@ -573,21 +529,28 @@ class ShieldPylon extends en.Interactive {
                                 }
                             }
                         } else {
+                            var var489: Int;
                             var489 = var31 + 1;
                             for (var490 in var139...var489) {
+                                var var492: LevelMap;
                                 if (this._level == null) {
                                     var492 = null;
                                 } else {
                                     var492 = this._level.map;
                                 }
+                                var var528: LevelMap;
+                                var var583: Bool;
                                 if (var490 >= 0 && var490 < var492.wid && var50 >= 0 && var50 < var492.hei) {
+                                    var var514: Bool;
                                     if (var490 >= 0 && var490 < var492.wid && var50 >= 0 && var50 < var492.hei) {
+                                        var wid5: Int;
                                         wid5 = var492.wid;
                                         var514 = var492.collisions[var490 + var50 * var492.wid] & 1 != 0;
                                     } else {
                                         var514 = true;
                                     }
                                     if (var514) {
+                                        var wid6: Int;
                                         wid6 = var492.wid;
                                         if (var492.collisions[var490 + var50 * var492.wid] & 4 == 0) {
                                             if (false) {
@@ -642,20 +605,27 @@ class ShieldPylon extends en.Interactive {
                                         var583 = false;
                                     }
                                 }
+                                var var593: Bool;
                                 if (!var583) {
+                                    var var585: LevelMap;
                                     if (this._level == null) {
                                         var585 = null;
                                     } else {
                                         var585 = this._level.map;
                                     }
+                                    var var587: Int;
                                     var587 = cast(null, Int);
+                                    var wid7: Int;
                                     wid7 = var585.wid;
+                                    var var590: Int;
                                     var590 = var490 + var50 * var585.wid;
                                     if (var590 >= var585.fastSpots.length) {
                                         var593 = false;
                                     } else {
+                                        var var596: SpotFlags;
                                         var596 = var585.fastSpots[var590];
                                         if (var596 != null) {
+                                            var var600: Int;
                                             if (var587 > 31) {
                                                 var600 = var596.high;
                                             } else {
@@ -673,6 +643,7 @@ class ShieldPylon extends en.Interactive {
                                     var373 = false;
                                     break;
                                 }
+                                var var606: Int;
                                 var606 = var372 - var368;
                                 var372 = var606;
                                 if (var606 < 0) {
@@ -684,20 +655,30 @@ class ShieldPylon extends en.Interactive {
                         var100 = var373;
                     }
                 } else {
+                    var var610: Int;
                     var610 = var107;
+                    var var611: Int;
                     var611 = var118;
+                    var var612: Int;
                     var612 = var127;
+                    var var613: Int;
                     var613 = var138;
+                    var var62: ((Int, Int) -> Bool);
                     if (false) {
                         var62 = this.isPositionEmptyWithoutOneWay;
                     } else {
                         var62 = this.isPositionEmpty;
                     }
                     if (var62(var107, var118) && var62(var127, var138)) {
+                        var var617: Int;
                         var617 = var138 - var118;
+                        var var618: Int;
                         var618 = var127 - var107;
+                        var var620: Int;
                         var620 = (var617 < 0 ? -var617 : var617);
+                        var var622: Int;
                         var622 = (var618 < 0 ? -var618 : var618);
+                        var var623: Bool;
                         var623 = var620 > var622;
                         if (var620 > var622) {
                             var610 = var118;
@@ -706,27 +687,38 @@ class ShieldPylon extends en.Interactive {
                             var613 = var127;
                         }
                         if (var612 < var610) {
+                            var var624: Int;
                             var624 = var610;
                             var610 = var612;
                             var612 = var624;
+                            var var625: Int;
                             var625 = var611;
                             var611 = var613;
                             var613 = var625;
                         }
+                        var var626: Int;
                         var626 = var612 - var610;
+                        var var627: Int;
                         var627 = var613 - var611;
+                        var var631: Int;
                         var631 = Math.floor((var613 - var611 < 0 ? -var627 : var627));
+                        var var635: Int;
                         var635 = Math.floor(var626 / 2.0);
+                        var var636: Int;
                         var636 = var611;
+                        var var637: Int;
                         var637 = (var611 < var613 ? 1 : -1);
+                        var var638: Bool;
                         var638 = true;
                         if (var623) {
+                            var var641: Int;
                             var641 = var612 + 1;
                             for (var642 in var610...var641) {
                                 if (!var62(var636, var642)) {
                                     var638 = false;
                                     break;
                                 }
+                                var var645: Int;
                                 var645 = var635 - var631;
                                 var635 = var645;
                                 if (var645 < 0) {
@@ -735,12 +727,14 @@ class ShieldPylon extends en.Interactive {
                                 }
                             }
                         } else {
+                            var var651: Int;
                             var651 = var612 + 1;
                             for (var652 in var610...var651) {
                                 if (!var62(var652, var636)) {
                                     var638 = false;
                                     break;
                                 }
+                                var var655: Int;
                                 var655 = var635 - var631;
                                 var635 = var655;
                                 if (var655 < 0) {
@@ -762,10 +756,14 @@ class ShieldPylon extends en.Interactive {
         if (var660) {
             super.kill();
         }
+        var var703: Bool;
         if (this.life > 0 && !this.destroyed && !super.isUnconscious()) {
             if (this.affects[23].length <= 0) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var var676: Float;
                 var676 = 0.1 * this.cd.baseFps;
+                var var679: Bool;
                 if (cd2.fastCheck.exists(603979776)) {
                     var679 = true;
                 } else {
@@ -784,11 +782,13 @@ class ShieldPylon extends en.Interactive {
             var shieldTarget4: Entity = this.shieldTarget;
             var shieldTarget5: Entity = this.shieldTarget;
             var fx2: Fx = this._level.fx;
+            var var712: Float;
             if (this.spr != null) {
                 var712 = this.spr.x;
             } else {
                 var712 = (this.cx + this.xr) * 24.0;
             }
+            var var720: Float;
             if (this.spr != null) {
                 var720 = this.spr.y;
             } else {

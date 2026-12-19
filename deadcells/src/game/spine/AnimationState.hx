@@ -32,7 +32,6 @@ class AnimationState {
     }
 
     public function updateMixingFrom(to: spine.AnimationState.TrackEntry, delta: Float): Bool {
-        var queue2: spine.AnimationState.EventQueue;
         var from: spine.AnimationState.TrackEntry = to.mixingFrom;
         if (from == null) {
             return true;
@@ -44,6 +43,7 @@ class AnimationState {
             if (from.totalAlpha == 0.0 || to.mixDuration == 0.0) {
                 to.mixingFrom = from.mixingFrom;
                 to.interruptAlpha = from.interruptAlpha;
+                var queue2: spine.AnimationState.EventQueue;
                 queue2 = this.queue;
                 queue2.objects.push(2);
                 queue2.objects.push(from);
@@ -58,105 +58,10 @@ class AnimationState {
     }
 
     public function apply(skeleton: spine.Skeleton): Bool {
-        var var18: spine.AnimationState.TrackEntry;
-        var mixingFrom2: spine.AnimationState.TrackEntry;
-        var pop2: (Void -> Dynamic);
-        var var25: (Void -> spine.AnimationState.TrackEntry);
-        var var95: Int;
-        var animationTimelines: Array<spine.Timeline>;
-        var timelinesLength: Int;
-        var timelineData2: Array<Int>;
-        var var29: Int;
-        var timelineDipMix2: Array<spine.AnimationState.TrackEntry>;
-        var timelineDipMix3: Array<spine.AnimationState.TrackEntry>;
-        var length2: Int;
-        var var117: Int;
-        var var118: Int;
-        var propertyId: Int;
-        var exists2: Bool;
-        var var38: Bool;
-        var var133: Int;
-        var var136: spine.AnimationState.TrackEntry;
-        var pop3: (Void -> Dynamic);
-        var var158: (Void -> spine.AnimationState.TrackEntry);
-        var var163: Int;
-        var animationTimelines2: Array<spine.Timeline>;
-        var timelinesLength2: Int;
-        var timelineData3: Array<Int>;
-        var var170: Int;
-        var timelineDipMix4: Array<spine.AnimationState.TrackEntry>;
-        var timelineDipMix5: Array<spine.AnimationState.TrackEntry>;
-        var length3: Int;
-        var var195: Int;
-        var var196: Int;
-        var propertyId2: Int;
-        var exists3: Bool;
-        var var203: Bool;
-        var var217: Int;
-        var var220: spine.AnimationState.TrackEntry;
-        var current: spine.AnimationState.TrackEntry;
-        var var261: Float;
-        var var46: Float;
-        var animationTime: Float;
-        var ii: Int;
-        var timelineData: Array<Int>;
-        var firstFrame: Bool;
-        var currentTimelinesRotation: Array<Float>;
-        var var285: Int;
-        var var286: Int;
-        var timelinesRotation: Array<Float>;
-        var timeline: spine.Timeline;
-        var pose: Int;
-        var var301: Int;
-        var var52: spine.Animation.RotateTimeline;
-        var var53: spine.Bone;
-        var frames2: Array<Float>;
-        var var346: Float;
-        var binarySearchWithStep2: Int;
-        var var352: Float;
-        var var357: Float;
-        var curvePercent: Float;
-        var var382: Float;
-        var var392: Float;
-        var var397: Float;
-        var var411: Float;
-        var var413: Float;
-        var var420: Float;
-        var var424: Float;
-        var var435: Float;
-        var var436: Float;
-        var var450: Bool;
-        var var60: Bool;
-        var var460: Float;
-        var var463: Int;
-        var var471: Float;
-        var var62: spine.Event;
-        var queue2: spine.AnimationState.EventQueue;
-        var objects2: Array<Dynamic>;
-        var objects4: Array<Dynamic>;
-        var objects5: Array<Dynamic>;
-        var var527: Bool;
-        var queue3: spine.AnimationState.EventQueue;
-        var queue4: spine.AnimationState.EventQueue;
-        var objects6: Array<Dynamic>;
-        var objects7: Array<Dynamic>;
-        var dyn: Dynamic;
-        var var566: Int;
-        var dyn2: Dynamic;
-        var var570: spine.AnimationState.TrackEntry;
-        var var574: Int;
-        var var583: Int;
-        var var592: Int;
-        var var600: Int;
-        var var610: Int;
-        var var621: Int;
-        var var628: Int;
-        var dyn3: Dynamic;
-        var var632: spine.Event;
-        var var635: Int;
         if (skeleton == null) {
             throw new spine.support.error.IllegalArgumentException("skeleton cannot be null.");
         }
+        var timelineData: Array<Int>;
         if (this.animationsChanged) {
             this.animationsChanged = false;
             var propertyIDs2: haxe.ds.IntMap<Dynamic> = this.propertyIDs;
@@ -172,12 +77,14 @@ class AnimationState {
             var var83: Int = 0;
             var tracksLength: Int = this.tracks.length;
             while (var83 < tracksLength) {
+                var var18: spine.AnimationState.TrackEntry;
                 var18 = this.tracks[var83];
                 if (var18 != null) {
                     if (null != null) {
                         mixingTo2.push(null);
                     }
                     if (var18.mixingFrom != null) {
+                        var mixingFrom2: spine.AnimationState.TrackEntry;
                         mixingFrom2 = var18.mixingFrom;
                         if (var18 != null) {
                             mixingTo2.push(var18);
@@ -186,14 +93,21 @@ class AnimationState {
                             mixingFrom2.mixingFrom.setTimelineData(mixingFrom2, mixingTo2, propertyIDs2);
                         }
                         if (var18 != null) {
+                            var pop2: (Void -> Dynamic);
                             pop2 = (mixingTo2 : Dynamic).pop;
+                            var var25: (Void -> spine.AnimationState.TrackEntry);
                             var25 = pop2;
                             var25();
                         }
+                        var var95: Int;
                         var95 = mixingTo2.length - 1;
+                        var animationTimelines: Array<spine.Timeline>;
                         animationTimelines = cast mixingFrom2.animation.timelines;
+                        var timelinesLength: Int;
                         timelinesLength = mixingFrom2.animation.timelines.length;
+                        var timelineData2: Array<Int>;
                         timelineData2 = mixingFrom2.timelineData;
+                        var var29: Int;
                         var29 = timelineData2.length;
                         if (timelinesLength < var29) {
                             (cast timelineData2.splice(timelinesLength, timelinesLength - var29) : Array<Int>);
@@ -205,9 +119,12 @@ class AnimationState {
                                 }
                             }
                         }
+                        var timelineDipMix2: Array<spine.AnimationState.TrackEntry>;
                         timelineDipMix2 = cast mixingFrom2.timelineDipMix;
                         timelineDipMix2.splice(0, timelineDipMix2.length);
+                        var timelineDipMix3: Array<spine.AnimationState.TrackEntry>;
                         timelineDipMix3 = cast mixingFrom2.timelineDipMix;
+                        var length2: Int;
                         length2 = timelineDipMix3.length;
                         if (timelinesLength < length2) {
                             timelineDipMix3.splice(timelinesLength, timelinesLength - length2);
@@ -217,11 +134,16 @@ class AnimationState {
                             }
                         }
                         while (true) {
+                            var var117: Int;
                             var117 = 0;
+                            var var118: Int;
                             var118 = 0;
                             while (var118 < timelinesLength) {
+                                var propertyId: Int;
                                 propertyId = animationTimelines[var118].getPropertyId();
+                                var exists2: Bool;
                                 exists2 = propertyIDs2.exists(propertyId);
+                                var var38: Bool;
                                 if (exists2) {
                                     var38 = false;
                                 } else {
@@ -232,8 +154,10 @@ class AnimationState {
                                     timelineData2[var118] = 0;
                                 } else {
                                     if (var18 != null && var18.hasTimeline(propertyId)) {
+                                        var var133: Int;
                                         var133 = var95;
                                         while (var133 >= 0) {
+                                            var var136: spine.AnimationState.TrackEntry;
                                             var136 = mixingTo2[var133];
                                             if (!var136.hasTimeline(propertyId)) {
                                                 if (var136.mixDuration > 0.0) {
@@ -266,14 +190,21 @@ class AnimationState {
                         }
                     }
                     if (null != null) {
+                        var pop3: (Void -> Dynamic);
                         pop3 = (mixingTo2 : Dynamic).pop;
+                        var var158: (Void -> spine.AnimationState.TrackEntry);
                         var158 = pop3;
                         var158();
                     }
+                    var var163: Int;
                     var163 = mixingTo2.length - 1;
+                    var animationTimelines2: Array<spine.Timeline>;
                     animationTimelines2 = cast var18.animation.timelines;
+                    var timelinesLength2: Int;
                     timelinesLength2 = var18.animation.timelines.length;
+                    var timelineData3: Array<Int>;
                     timelineData3 = var18.timelineData;
+                    var var170: Int;
                     var170 = timelineData3.length;
                     if (timelinesLength2 < var170) {
                         (cast timelineData3.splice(timelinesLength2, timelinesLength2 - var170) : Array<Int>);
@@ -285,9 +216,12 @@ class AnimationState {
                             }
                         }
                     }
+                    var timelineDipMix4: Array<spine.AnimationState.TrackEntry>;
                     timelineDipMix4 = cast var18.timelineDipMix;
                     timelineDipMix4.splice(0, timelineDipMix4.length);
+                    var timelineDipMix5: Array<spine.AnimationState.TrackEntry>;
                     timelineDipMix5 = cast var18.timelineDipMix;
+                    var length3: Int;
                     length3 = timelineDipMix5.length;
                     if (timelinesLength2 < length3) {
                         timelineDipMix5.splice(timelinesLength2, timelinesLength2 - length3);
@@ -297,11 +231,16 @@ class AnimationState {
                         }
                     }
                     while (true) {
+                        var var195: Int;
                         var195 = 0;
+                        var var196: Int;
                         var196 = 0;
                         while (var196 < timelinesLength2) {
+                            var propertyId2: Int;
                             propertyId2 = animationTimelines2[var196].getPropertyId();
+                            var exists3: Bool;
                             exists3 = propertyIDs2.exists(propertyId2);
+                            var var203: Bool;
                             if (exists3) {
                                 var203 = false;
                             } else {
@@ -312,8 +251,10 @@ class AnimationState {
                                 timelineData3[var196] = 0;
                             } else {
                                 if (null != null && null.hasTimeline(propertyId2)) {
+                                    var var217: Int;
                                     var217 = var163;
                                     while (var217 >= 0) {
+                                        var var220: spine.AnimationState.TrackEntry;
                                         var220 = mixingTo2[var217];
                                         if (!var220.hasTimeline(propertyId2)) {
                                             if (var220.mixDuration > 0.0) {
@@ -353,6 +294,7 @@ class AnimationState {
         var i: Int = 0;
         var n: Int = this.tracks.length;
         while (i < n) {
+            var current: spine.AnimationState.TrackEntry;
             current = this.tracks[i];
             if (current != null && !(0.0 < current.delay)) {
                 applied = true;
@@ -366,8 +308,11 @@ class AnimationState {
                     }
                 }
                 var animationLast: Float = current.animationLast;
+                var animationTime: Float;
                 if (current.loop) {
+                    var var261: Float;
                     var261 = current.animationEnd - current.animationStart;
+                    var var46: Float;
                     if (var261 == 0.0) {
                         var46 = current.animationStart;
                     } else {
@@ -379,6 +324,7 @@ class AnimationState {
                 }
                 var timelineCount: Int = current.animation.timelines.length;
                 var timelines: Array<spine.Timeline> = cast current.animation.timelines;
+                var ii: Int;
                 if (mix == 1.0) {
                     ii = 0;
                     while (ii < timelineCount) {
@@ -387,10 +333,15 @@ class AnimationState {
                     }
                 } else {
                     timelineData = current.timelineData;
+                    var firstFrame: Bool;
+                    var timelinesRotation: Array<Float>;
                     firstFrame = current.timelinesRotation.length == 0;
                     if (firstFrame) {
+                        var currentTimelinesRotation: Array<Float>;
                         currentTimelinesRotation = current.timelinesRotation;
+                        var var285: Int;
                         var285 = timelineCount << 1;
+                        var var286: Int;
                         var286 = currentTimelinesRotation.length;
                         if (var285 < var286) {
                             (cast currentTimelinesRotation.splice(var285, var285 - var286) : Array<Float>);
@@ -406,9 +357,12 @@ class AnimationState {
                     timelinesRotation = current.timelinesRotation;
                     ii = 0;
                     while (ii < timelineCount) {
+                        var timeline: spine.Timeline;
                         timeline = timelines[ii];
+                        var pose: Int;
                         pose = (timelineData[ii] >= 1 ? 0 : currentPose);
                         if (Std.is(timeline, spine.Animation.RotateTimeline)) {
+                            var var301: Int;
                             var301 = ii << 1;
                             if (firstFrame) {
                                 timelinesRotation[var301] = 0.0;
@@ -416,37 +370,54 @@ class AnimationState {
                             if (mix == 1.0) {
                                 timeline.apply(skeleton, 0.0, animationTime, null, 1.0, pose, 0);
                             } else {
+                                var var52: spine.Animation.RotateTimeline;
                                 var52 = (cast timeline : spine.Animation.RotateTimeline);
+                                var var53: spine.Bone;
                                 var53 = skeleton.bones[var52.boneIndex];
+                                var frames2: Array<Float>;
                                 frames2 = var52.frames;
                                 if (animationTime < frames2[0]) {
                                     if (pose == 0) {
                                         var53.rotation = var53.data.rotation;
                                     }
                                 } else {
+                                    var var346: Float;
                                     if (animationTime >= frames2[frames2.length - 2]) {
                                         var346 = var53.data.rotation + frames2[frames2.length + -1];
                                     } else {
+                                        var binarySearchWithStep2: Int;
                                         binarySearchWithStep2 = spine.Animation.binarySearchWithStep(frames2, animationTime, 2);
+                                        var var352: Float;
                                         var352 = frames2[binarySearchWithStep2 + -1];
+                                        var var357: Float;
                                         var357 = frames2[binarySearchWithStep2];
+                                        var curvePercent: Float;
                                         curvePercent = var52.getCurvePercent((binarySearchWithStep2 >> 1) - 1, 1.0 - (animationTime - var357) / (frames2[binarySearchWithStep2 + -2] - var357));
+                                        var var382: Float;
                                         var382 = frames2[binarySearchWithStep2 + 1] - var352;
+                                        var var392: Float;
                                         var392 = var382 - (16384 - Std.int(16384.499999999996 - var382 / 360.0)) * 360;
+                                        var var397: Float;
                                         var397 = var352 + var392 * curvePercent + var53.data.rotation;
                                         var346 = var397 - (16384 - Std.int(16384.499999999996 - var397 / 360.0)) * 360;
                                     }
+                                    var var411: Float;
                                     if (pose == 0) {
                                         var411 = var53.data.rotation;
                                     } else {
                                         var411 = var53.rotation;
                                     }
+                                    var var413: Float;
                                     var413 = var346 - var411;
+                                    var var420: Float;
                                     if (var346 - var411 == 0.0) {
                                         var420 = timelinesRotation[var301];
                                     } else {
+                                        var var424: Float;
                                         var424 = var413 / 360.0;
                                         var413 -= (16384 - Std.int(16384.499999999996 - var424)) * 360;
+                                        var var435: Float;
+                                        var var436: Float;
                                         if (firstFrame) {
                                             var435 = 0.0;
                                             var436 = var413;
@@ -454,16 +425,21 @@ class AnimationState {
                                             var435 = timelinesRotation[var301];
                                             var436 = timelinesRotation[var301 + 1];
                                         }
+                                        var var450: Bool;
                                         var450 = var413 > 0.0;
+                                        var var60: Bool;
                                         var60 = var435 >= 0.0;
                                         if ((var436 > 0.0 ? 1 : (var436 < 0.0 ? -1 : 0)) != (var413 > 0.0 ? 1 : (var413 < 0.0 ? -1 : 0)) && Math.abs(var436) <= 90.0) {
+                                            var var460: Float;
                                             var460 = Math.abs(var435);
                                             if (var460 > 180.0) {
+                                                var var463: Int;
                                                 var463 = (var435 > 0.0 ? 1 : (var435 < 0.0 ? -1 : 0));
                                                 var435 += 360 * var463;
                                             }
                                             var60 = var450;
                                         }
+                                        var var471: Float;
                                         var471 = var413 + var435 - var435 % 360.0;
                                         var420 = var471;
                                         if (var60 != var450) {
@@ -490,6 +466,7 @@ class AnimationState {
                 var var508: Int = 0;
                 var length4: Int = events2.length;
                 while (var508 < length4) {
+                    var var62: spine.Event;
                     var62 = events2[var508];
                     if (var62.time < var506) {
                         break;
@@ -497,22 +474,28 @@ class AnimationState {
                     if (currentAnimationEnd < var62.time) {
                         var508++;
                     } else {
+                        var queue2: spine.AnimationState.EventQueue;
                         queue2 = this.queue;
+                        var objects2: Array<Dynamic>;
                         objects2 = queue2.objects;
                         queue2.objects.push(5);
+                        var objects4: Array<Dynamic>;
                         objects4 = queue2.objects;
                         queue2.objects.push(current);
+                        var objects5: Array<Dynamic>;
                         objects5 = queue2.objects;
                         queue2.objects.push(var62);
                         var508++;
                     }
                 }
+                var var527: Bool;
                 if (current.loop) {
                     var527 = var504 == 0.0 || current.trackTime % var504 < var506;
                 } else {
                     var527 = animationTime >= currentAnimationEnd && current.animationLast < currentAnimationEnd;
                 }
                 if (var527) {
+                    var queue3: spine.AnimationState.EventQueue;
                     queue3 = this.queue;
                     queue3.objects.push(4);
                     queue3.objects.push(current);
@@ -521,9 +504,12 @@ class AnimationState {
                     if (events2[var508].time < currentAnimationStart) {
                         var508++;
                     } else {
+                        var queue4: spine.AnimationState.EventQueue;
                         queue4 = this.queue;
+                        var objects6: Array<Dynamic>;
                         objects6 = queue4.objects;
                         queue4.objects.push(5);
+                        var objects7: Array<Dynamic>;
                         objects7 = queue4.objects;
                         queue4.objects.push(current);
                         queue4.objects.push(events2[var508]);
@@ -545,11 +531,25 @@ class AnimationState {
             var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue5.AnimationState_this.listeners;
             var var563: Int = 0;
             while (var563 < objects8.length) {
+                var dyn: Dynamic;
                 dyn = objects8[var563];
+                var var566: Int;
                 var566 = cast(dyn, Int);
+                var dyn2: Dynamic;
                 dyn2 = objects8[var563 + 1];
+                var var570: spine.AnimationState.TrackEntry;
                 var570 = dyn2;
                 if (true) {
+                    var var574: Int;
+                    var var583: Int;
+                    var var592: Int;
+                    var var600: Int;
+                    var var610: Int;
+                    var var621: Int;
+                    var var628: Int;
+                    var dyn3: Dynamic;
+                    var var632: spine.Event;
+                    var var635: Int;
                     switch (var566) {
                         case 0:
                             if (var570.listener != null) {
@@ -631,44 +631,6 @@ class AnimationState {
     }
 
     public function applyMixingFrom(to: spine.AnimationState.TrackEntry, skeleton: spine.Skeleton, currentPose: Int): Float {
-        var events: Array<spine.Event>;
-        var var16: Float;
-        var animationTime: Float;
-        var _continueAfterSwitch0: Bool;
-        var dipMix: spine.AnimationState.TrackEntry;
-        var var116: Int;
-        var var44: spine.Animation.RotateTimeline;
-        var var45: spine.Bone;
-        var frames2: Array<Float>;
-        var var160: Float;
-        var binarySearchWithStep2: Int;
-        var var165: Float;
-        var var170: Float;
-        var curvePercent: Float;
-        var var195: Float;
-        var var205: Float;
-        var var210: Float;
-        var var224: Float;
-        var var226: Float;
-        var var233: Float;
-        var var237: Float;
-        var var248: Float;
-        var var249: Float;
-        var var263: Bool;
-        var var53: Bool;
-        var var273: Float;
-        var var276: Int;
-        var var284: Float;
-        var var56: spine.Event;
-        var queue2: spine.AnimationState.EventQueue;
-        var objects2: Array<Dynamic>;
-        var objects3: Array<Dynamic>;
-        var objects4: Array<Dynamic>;
-        var var341: Bool;
-        var queue3: spine.AnimationState.EventQueue;
-        var queue4: spine.AnimationState.EventQueue;
-        var objects5: Array<Dynamic>;
-        var objects6: Array<Dynamic>;
         var from: spine.AnimationState.TrackEntry = to.mixingFrom;
         if (from.mixingFrom != null) {
             this.applyMixingFrom(from, skeleton, currentPose);
@@ -683,6 +645,7 @@ class AnimationState {
                 mix = 1.0;
             }
         }
+        var events: Array<spine.Event>;
         if (mix < from.eventThreshold) {
             events = cast this.events;
         } else {
@@ -691,8 +654,10 @@ class AnimationState {
         var attachments: Bool = mix < from.attachmentThreshold;
         var drawOrder: Bool = mix < from.drawOrderThreshold;
         var animationLast: Float = from.animationLast;
+        var animationTime: Float;
         if (from.loop) {
             var var68: Float = from.animationEnd - from.animationStart;
+            var var16: Float;
             if (var68 == 0.0) {
                 var16 = from.animationStart;
             } else {
@@ -731,9 +696,11 @@ class AnimationState {
         var i: Int = 0;
         while (i < timelineCount) {
             var timeline: spine.Timeline = timelines[i];
+            var _continueAfterSwitch0: Bool;
             _continueAfterSwitch0 = false;
             if (true) {
                 var _switchCond0: Int = timelineData[i];
+                var dipMix: spine.AnimationState.TrackEntry;
                 switch (_switchCond0) {
                     case 0:
                         if (!attachments && Std.is(timeline, spine.Animation.AttachmentTimeline)) {
@@ -763,6 +730,7 @@ class AnimationState {
             } else {
                 from.totalAlpha += alpha;
                 if (Std.is(timeline, spine.Animation.RotateTimeline)) {
+                    var var116: Int;
                     var116 = i << 1;
                     if (firstFrame) {
                         timelinesRotation[var116] = 0.0;
@@ -770,37 +738,54 @@ class AnimationState {
                     if (alpha == 1.0) {
                         timeline.apply(skeleton, 0.0, animationTime, null, 1.0, pose, 0);
                     } else {
+                        var var44: spine.Animation.RotateTimeline;
                         var44 = (cast timeline : spine.Animation.RotateTimeline);
+                        var var45: spine.Bone;
                         var45 = skeleton.bones[var44.boneIndex];
+                        var frames2: Array<Float>;
                         frames2 = var44.frames;
                         if (animationTime < frames2[0]) {
                             if (pose == 0) {
                                 var45.rotation = var45.data.rotation;
                             }
                         } else {
+                            var var160: Float;
                             if (animationTime >= frames2[frames2.length - 2]) {
                                 var160 = var45.data.rotation + frames2[frames2.length + -1];
                             } else {
+                                var binarySearchWithStep2: Int;
                                 binarySearchWithStep2 = spine.Animation.binarySearchWithStep(frames2, animationTime, 2);
+                                var var165: Float;
                                 var165 = frames2[binarySearchWithStep2 + -1];
+                                var var170: Float;
                                 var170 = frames2[binarySearchWithStep2];
+                                var curvePercent: Float;
                                 curvePercent = var44.getCurvePercent((binarySearchWithStep2 >> 1) - 1, 1.0 - (animationTime - var170) / (frames2[binarySearchWithStep2 + -2] - var170));
+                                var var195: Float;
                                 var195 = frames2[binarySearchWithStep2 + 1] - var165;
+                                var var205: Float;
                                 var205 = var195 - (16384 - Std.int(16384.499999999996 - var195 / 360.0)) * 360;
+                                var var210: Float;
                                 var210 = var165 + var205 * curvePercent + var45.data.rotation;
                                 var160 = var210 - (16384 - Std.int(16384.499999999996 - var210 / 360.0)) * 360;
                             }
+                            var var224: Float;
                             if (pose == 0) {
                                 var224 = var45.data.rotation;
                             } else {
                                 var224 = var45.rotation;
                             }
+                            var var226: Float;
                             var226 = var160 - var224;
+                            var var233: Float;
                             if (var160 - var224 == 0.0) {
                                 var233 = timelinesRotation[var116];
                             } else {
+                                var var237: Float;
                                 var237 = var226 / 360.0;
                                 var226 -= (16384 - Std.int(16384.499999999996 - var237)) * 360;
+                                var var248: Float;
+                                var var249: Float;
                                 if (firstFrame) {
                                     var248 = 0.0;
                                     var249 = var226;
@@ -808,16 +793,21 @@ class AnimationState {
                                     var248 = timelinesRotation[var116];
                                     var249 = timelinesRotation[var116 + 1];
                                 }
+                                var var263: Bool;
                                 var263 = var226 > 0.0;
+                                var var53: Bool;
                                 var53 = var248 >= 0.0;
                                 if ((var249 > 0.0 ? 1 : (var249 < 0.0 ? -1 : 0)) != (var226 > 0.0 ? 1 : (var226 < 0.0 ? -1 : 0)) && Math.abs(var249) <= 90.0) {
+                                    var var273: Float;
                                     var273 = Math.abs(var248);
                                     if (var273 > 180.0) {
+                                        var var276: Int;
                                         var276 = (var248 > 0.0 ? 1 : (var248 < 0.0 ? -1 : 0));
                                         var248 += 360 * var276;
                                     }
                                     var53 = var263;
                                 }
+                                var var284: Float;
                                 var284 = var226 + var248 - var248 % 360.0;
                                 var233 = var284;
                                 if (var53 != var263) {
@@ -845,6 +835,7 @@ class AnimationState {
             var var323: Int = 0;
             var length2: Int = events2.length;
             while (var323 < length2) {
+                var var56: spine.Event;
                 var56 = events2[var323];
                 if (var56.time < var321) {
                     break;
@@ -852,22 +843,28 @@ class AnimationState {
                 if (fromAnimationEnd < var56.time) {
                     var323++;
                 } else {
+                    var queue2: spine.AnimationState.EventQueue;
                     queue2 = this.queue;
+                    var objects2: Array<Dynamic>;
                     objects2 = queue2.objects;
                     queue2.objects.push(5);
+                    var objects3: Array<Dynamic>;
                     objects3 = queue2.objects;
                     queue2.objects.push(from);
+                    var objects4: Array<Dynamic>;
                     objects4 = queue2.objects;
                     queue2.objects.push(var56);
                     var323++;
                 }
             }
+            var var341: Bool;
             if (from.loop) {
                 var341 = var319 == 0.0 || from.trackTime % var319 < var321;
             } else {
                 var341 = animationTime >= fromAnimationEnd && from.animationLast < fromAnimationEnd;
             }
             if (var341) {
+                var queue3: spine.AnimationState.EventQueue;
                 queue3 = this.queue;
                 queue3.objects.push(4);
                 queue3.objects.push(from);
@@ -876,9 +873,12 @@ class AnimationState {
                 if (events2[var323].time < fromAnimationStart) {
                     var323++;
                 } else {
+                    var queue4: spine.AnimationState.EventQueue;
                     queue4 = this.queue;
+                    var objects5: Array<Dynamic>;
                     objects5 = queue4.objects;
                     queue4.objects.push(5);
+                    var objects6: Array<Dynamic>;
                     objects6 = queue4.objects;
                     queue4.objects.push(from);
                     queue4.objects.push(events2[var323]);
@@ -964,14 +964,10 @@ class TrackEntry implements spine.support.utils.Poolable {
     }
 
     public function setTimelineData(to: spine.AnimationState.TrackEntry, mixingToArray: Array<spine.AnimationState.TrackEntry>, propertyIDs: haxe.ds.IntMap<Dynamic>): spine.AnimationState.TrackEntry {
-        var lastEntry: spine.AnimationState.TrackEntry;
-        var _gotoLabel_outer: Int;
-        var var27: Bool;
-        var ii: Int;
-        var entry: spine.AnimationState.TrackEntry;
         if (to != null) {
             mixingToArray.push(to);
         }
+        var lastEntry: spine.AnimationState.TrackEntry;
         if (this.mixingFrom != null) {
             lastEntry = this.mixingFrom.setTimelineData(this, mixingToArray, propertyIDs);
         } else {
@@ -1010,11 +1006,13 @@ class TrackEntry implements spine.support.utils.Poolable {
         }
         var timelineDipMix: Array<spine.AnimationState.TrackEntry> = timelineDipMix3;
         while (true) {
+            var _gotoLabel_outer: Int;
             _gotoLabel_outer = 0;
             var i: Int = 0;
             while (i < timelinesCount) {
                 var id: Int = timelines[i].getPropertyId();
                 var exists2: Bool = propertyIDs.exists(id);
+                var var27: Bool;
                 if (exists2) {
                     var27 = false;
                 } else {
@@ -1025,8 +1023,10 @@ class TrackEntry implements spine.support.utils.Poolable {
                     timelineData[i] = 0;
                 } else {
                     if (to != null && to.hasTimeline(id)) {
+                        var ii: Int;
                         ii = mixingToLast;
                         while (ii >= 0) {
+                            var entry: spine.AnimationState.TrackEntry;
                             entry = mixingTo[ii];
                             if (!entry.hasTimeline(id)) {
                                 if (entry.mixDuration > 0.0) {

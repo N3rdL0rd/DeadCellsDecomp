@@ -20,7 +20,6 @@ class Castle extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var var165: Null<Int>;
         this.zDoors = ([] : Array<RoomNode>);
         this.zBosses = ([] : Array<RoomNode>);
         var addGenData2: RoomNode = super.createNode(null, "CastleEntrance", null, "start").addGenData({ specificBiome: "Castle" });
@@ -47,6 +46,7 @@ class Castle extends level.LevelStruct {
         var id: RoomNode = super.getId("end");
         super.createNode(null, "CastleExitLoot", null, null).set_parent(id);
         var userStory: tool.StoryManager = this.user.story;
+        var var165: Null<Int>;
         if (userStory.counters.exists("killedDookuBeast")) {
             var165 = userStory.counters.get("killedDookuBeast");
         } else {
@@ -60,31 +60,18 @@ class Castle extends level.LevelStruct {
     }
 
     public function buildHallways(): Void {
-        var var7: Array<RoomNode>;
-        var targets: Array<RoomNode>;
-        var rooms: Array<RoomNode>;
-        var to: RoomNode;
-        var e: RoomNode;
-        var rng3: Rand;
-        var seed2: Float;
-        var var77: Float;
-        var c: RoomNode;
-        var x: RoomNode;
-        var rng4: Rand;
-        var seed3: Float;
-        var var138: Float;
-        var rng2: Rand;
-        var seed4: Float;
-        var var159: Float;
         var numHallway2: Int = this.numHallway;
         for (i in 0...numHallway2) {
+            var var7: Array<RoomNode>;
             var7 = ([] : Array<RoomNode>);
             for (var14 in this.all) {
                 if (!var14.isInZBranch() && var14.parent != null && !var14.hasParentMetaGate(false)) {
                     var7.push(var14);
                 }
             }
+            var targets: Array<RoomNode>;
             targets = var7;
+            var rooms: Array<RoomNode>;
             rooms = ([] : Array<RoomNode>);
             for (var55 in targets) {
                 if (!var55.isParentOf(super.getId("end"), null) && var55 != super.getId("end")) {
@@ -92,17 +79,23 @@ class Castle extends level.LevelStruct {
                 }
                 rooms.push(var55);
             }
+            var to: RoomNode;
             if (rooms.length > 0) {
                 to = rooms[0];
             } else {
                 to = this.rng.arraySplice((cast targets : Array<Dynamic>));
             }
             targets.remove(to);
+            var e: RoomNode;
             e = super.createNode(null, "CastleZDoorRoom", null, "entrance" + i).addToList(cast this.zDoors, null);
+            var rng3: Rand;
             rng3 = this.rng;
+            var seed2: Float;
             seed2 = rng3.seed;
+            var var77: Float;
             var77 = (rng3.seed * 16807.0) % 2147483647.0;
             rng3.seed = var77;
+            var c: RoomNode;
             if (((Std.int(var77) & 1073741823) : Int) % 10007 / 10007.0 < 0.66) {
                 e.addBefore(to, null);
             } else {
@@ -121,9 +114,13 @@ class Castle extends level.LevelStruct {
                 to = this.rng.arraySplice((cast targets : Array<Dynamic>));
             }
             targets.remove(to);
+            var x: RoomNode;
             x = super.createNode(null, "CastleZDoorRoom", null, "exit" + i).addToList(cast this.zDoors, null);
+            var rng4: Rand;
             rng4 = this.rng;
+            var seed3: Float;
             seed3 = rng4.seed;
+            var var138: Float;
             var138 = (rng4.seed * 16807.0) % 2147483647.0;
             rng4.seed = var138;
             if (((Std.int(var138) & 1073741823) : Int) % 10007 / 10007.0 < 0.66) {
@@ -132,8 +129,11 @@ class Castle extends level.LevelStruct {
                 c = super.createNode("Corridor", null, null, null).addBefore(to, null);
                 x.set_parent(c);
             }
+            var rng2: Rand;
             rng2 = this.rng;
+            var seed4: Float;
             seed4 = rng2.seed;
+            var var159: Float;
             var159 = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var159;
             if (((Std.int(var159) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
@@ -173,9 +173,6 @@ class Castle extends level.LevelStruct {
     }
 
     public override function buildSecondaryRooms(): Void {
-        var rng2: Rand;
-        var seed2: Float;
-        var var96: Float;
         var metaList: RandList = new RandList(this.rng.random, (cast [7, 9, 8] : Array<Dynamic>));
         super.addRooms("Combat", null, metaList.draw(null), 1, "start", this.branches, null);
         super.addRooms("Combat", null, metaList.draw(null), 1, "start", this.branches, null);
@@ -188,8 +185,11 @@ class Castle extends level.LevelStruct {
         }
         for (r in this.zBosses) {
             super.createNode("Combat", null, 51, null).addBefore(r, null);
+            var rng2: Rand;
             rng2 = this.rng;
+            var seed2: Float;
             seed2 = rng2.seed;
+            var var96: Float;
             var96 = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var96;
             if (((Std.int(var96) & 1073741823) : Int) % 10007 / 10007.0 < 0.75) {

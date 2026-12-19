@@ -19,17 +19,15 @@ class Shark extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var owner2: en.Hero;
-        var owner3: en.Hero;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
         if (super.get_cycle() == 1) {
             this.owner._level.viewport.shakeS(0.5, 0.8, 0.4);
             this.owner.breakBreakableGround(this.owner.cx + Std.int(this.owner.dir * 3), this.owner.cy);
             if (super.checkGroundHit(3)) {
+                var owner2: en.Hero;
                 owner2 = this.owner;
+                var owner3: en.Hero;
                 owner3 = this.owner;
                 this.owner._level.fx.groundStones((owner2.cx + owner2.xr) * 24.0 + this.owner.dir * 24 * 3, (owner3.cy + owner3.yr) * 24.0, null, null);
             }
@@ -42,6 +40,7 @@ class Shark extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner4: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner4._team == null) {
             e = null;
         } else {
@@ -49,6 +48,7 @@ class Shark extends tool.Cooldown.Weapon {
             e = var78.opponentsIterator.reset(var78);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1, this._cycle);
@@ -71,9 +71,6 @@ class Shark extends tool.Cooldown.Weapon {
     }
 
     public function getTargetAng(rcase: Float, maxAngDist: Null<Float> = 0.3, prioritizeFlyings: Null<Bool> = true): Float {
-        var var67: Int;
-        var var81: Float;
-        var var33: Float;
         var owner2: en.Hero = this.owner;
         var th: tool.TargetHelper = owner2._team.get_targetHelper().init(owner2);
         th.filterOnlyInFront();
@@ -99,6 +96,7 @@ class Shark extends tool.Cooldown.Weapon {
             return (this.owner.dir == 1 ? 0.0 : -3.14) - 0.4 * this.owner.dir;
         }
         var owner4: en.Hero = this.owner;
+        var var67: Int;
         if (e == null) {
             var67 = owner4.dir;
         } else {
@@ -106,6 +104,7 @@ class Shark extends tool.Cooldown.Weapon {
         }
         var base: Float = (var67 == 1 ? 0.0 : 3.14);
         var owner3: en.Hero = this.owner;
+        var var81: Float;
         if (e == null) {
             var81 = 0.0;
         } else {
@@ -134,6 +133,7 @@ class Shark extends tool.Cooldown.Weapon {
         }
         var var134: Float = -cast(maxAngDist, Float);
         var var31: Float = cast(maxAngDist, Float);
+        var var33: Float;
         if (d < var134) {
             var33 = var134;
         } else {
@@ -147,12 +147,12 @@ class Shark extends tool.Cooldown.Weapon {
     }
 
     public function throwShark(): Void {
-        var var14: String;
         var ang: Float = this.getTargetAng((cast 11) * 0.4, 0.2, null);
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item3.kind;
+            var var14: String;
             switch (kind2) {
                 case Weapon(enumParam81):
                     var14 = enumParam81;

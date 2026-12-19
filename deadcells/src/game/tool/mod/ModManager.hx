@@ -34,14 +34,10 @@ class ModManager {
     }
 
     public function refreshModsList(): Void {
-        var pop2: Dynamic;
-        var inf: { var path: String; var size: Dynamic; var timestamp: Dynamic; };
-        var infPath: String;
-        var hasScriptFolder: Bool;
-        var infPath2: String;
         var bytes: haxe.io.Bytes = cast null;
         var data: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<Dynamic>; } = null;
         var var1: tool.mod.ModManager = this;
+        var pop2: Dynamic;
         do {
             pop2 = this.modStates.pop();
         } while (pop2 != null);
@@ -49,12 +45,16 @@ class ModManager {
         var modItems: Array<Item> = new Array();
         if (mods != null) {
             for (mod in mods) {
+                var inf: { var path: String; var size: Dynamic; var timestamp: Dynamic; };
                 inf = mod.getInstallInfo();
                 if (inf == null) {
                     continue;
                 }
+                var infPath: String;
                 infPath = inf.path;
+                var hasScriptFolder: Bool;
                 hasScriptFolder = sys.FileSystem.exists(inf.path + "/Scripts");
+                var infPath2: String;
                 infPath2 = inf.path;
                 if (!sys.FileSystem.exists(inf.path + "/res.pak") && !hasScriptFolder || !sys.FileSystem.exists(inf.path + "/settings.json")) {
                     continue;

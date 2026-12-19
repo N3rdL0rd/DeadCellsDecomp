@@ -53,8 +53,6 @@ class DookuBatManager extends Entity {
     }
 
     public function initBatPool(): Void {
-        var var8: Array<en.bu.DookuBatBullet>;
-        var dookuBatBullet: en.bu.DookuBatBullet;
         var var1: Int = this.SIZE;
         var var3: Array<en.bu.DookuBatBullet> = ([] : Array<en.bu.DookuBatBullet>);
         if (var1 > 0) {
@@ -63,7 +61,9 @@ class DookuBatManager extends Entity {
         this.POOL = var3;
         var var19: Int = this.SIZE;
         for (i in 0...var19) {
+            var var8: Array<en.bu.DookuBatBullet>;
             var8 = cast this.POOL;
+            var dookuBatBullet: en.bu.DookuBatBullet;
             dookuBatBullet = new en.bu.DookuBatBullet(this.batBatch, this);
             dookuBatBullet.init();
             var8[i] = dookuBatBullet;

@@ -28,8 +28,6 @@ class Boss extends en.Mob {
     public var bossRoom: Room;
 
     public function new(lvl: pr.Level, x: Int, y: Int, k: String, dmgTier: Int, lifeTier: Int) {
-        var var18: Room;
-        var var19: LevelMap;
         this.defeatFlawlessAchievement = null;
         this.defeatAchievement = null;
         this.ready = false;
@@ -39,9 +37,11 @@ class Boss extends en.Mob {
         this.offsetCamY = 0;
         this.cameraTrackingDisabled = false;
         this.setAffectS(5, 99999.0);
+        var var18: Room;
         if (this._level == null) {
             var18 = null;
         } else {
+            var var19: LevelMap;
             if (this._level == null) {
                 var19 = null;
             } else {
@@ -60,9 +60,6 @@ class Boss extends en.Mob {
     }
 
     public function getBossRoom(): Room {
-        var var7: Room;
-        var var15: LevelMap;
-        var var21: LevelMap;
         var room: Room = null;
         for (room_it in this._level.map.rooms) {
             room = room_it;
@@ -70,9 +67,11 @@ class Boss extends en.Mob {
                 return room;
             }
         }
+        var var7: Room;
         if (this._level == null) {
             var7 = null;
         } else {
+            var var15: LevelMap;
             if (this._level == null) {
                 var15 = null;
             } else {
@@ -84,6 +83,7 @@ class Boss extends en.Mob {
             if (this._level == null) {
                 return null;
             }
+            var var21: LevelMap;
             if (this._level == null) {
                 var21 = null;
             } else {
@@ -247,22 +247,6 @@ class Boss extends en.Mob {
     }
 
     public function preventBossFightEscape(): Void {
-        var var11: Room;
-        var var12: LevelMap;
-        var var24: Room;
-        var var26: LevelMap;
-        var var36: Room;
-        var var38: LevelMap;
-        var var50: Room;
-        var var52: LevelMap;
-        var var67: Room;
-        var var69: LevelMap;
-        var var78: Room;
-        var var80: LevelMap;
-        var var90: Room;
-        var var92: LevelMap;
-        var var106: Room;
-        var var108: LevelMap;
         if (this.battleZone == null) {
             return;
         }
@@ -276,9 +260,11 @@ class Boss extends en.Mob {
         var newcx: Int = _hero.cx;
         var newcy: Int = _hero.cy;
         var cx2: Int = _hero.cx;
+        var var11: Room;
         if (this._level == null) {
             var11 = null;
         } else {
+            var var12: LevelMap;
             if (this._level == null) {
                 var12 = null;
             } else {
@@ -287,9 +273,11 @@ class Boss extends en.Mob {
             var11 = var12.getRoomAt(this.cx, this.cy);
         }
         if (cx2 < var11.x + this.battleZone.cx) {
+            var var24: Room;
             if (this._level == null) {
                 var24 = null;
             } else {
+                var var26: LevelMap;
                 if (this._level == null) {
                     var26 = null;
                 } else {
@@ -300,9 +288,11 @@ class Boss extends en.Mob {
             newcx = var24.x + this.battleZone.cx;
         } else {
             var cx3: Int = _hero.cx;
+            var var36: Room;
             if (this._level == null) {
                 var36 = null;
             } else {
+                var var38: LevelMap;
                 if (this._level == null) {
                     var38 = null;
                 } else {
@@ -312,9 +302,11 @@ class Boss extends en.Mob {
             }
             var var45: Int = var36.x + this.battleZone.cx;
             if (cx3 >= var45 + this.battleZone.width) {
+                var var50: Room;
                 if (this._level == null) {
                     var50 = null;
                 } else {
+                    var var52: LevelMap;
                     if (this._level == null) {
                         var52 = null;
                     } else {
@@ -326,9 +318,11 @@ class Boss extends en.Mob {
             }
         }
         var cy2: Int = _hero.cy;
+        var var67: Room;
         if (this._level == null) {
             var67 = null;
         } else {
+            var var69: LevelMap;
             if (this._level == null) {
                 var69 = null;
             } else {
@@ -337,9 +331,11 @@ class Boss extends en.Mob {
             var67 = var69.getRoomAt(this.cx, this.cy);
         }
         if (cy2 < var67.y + this.battleZone.cy) {
+            var var78: Room;
             if (this._level == null) {
                 var78 = null;
             } else {
+                var var80: LevelMap;
                 if (this._level == null) {
                     var80 = null;
                 } else {
@@ -350,9 +346,11 @@ class Boss extends en.Mob {
             newcy = var78.y + this.battleZone.cy;
         } else {
             var cy3: Int = _hero.cy;
+            var var90: Room;
             if (this._level == null) {
                 var90 = null;
             } else {
+                var var92: LevelMap;
                 if (this._level == null) {
                     var92 = null;
                 } else {
@@ -362,9 +360,11 @@ class Boss extends en.Mob {
             }
             var var102: Int = var90.y + this.battleZone.cy + this.battleZone.width;
             if (cy3 >= var102 - 1) {
+                var var106: Room;
                 if (this._level == null) {
                     var106 = null;
                 } else {
+                    var var108: LevelMap;
                     if (this._level == null) {
                         var108 = null;
                     } else {
@@ -397,7 +397,6 @@ class Boss extends en.Mob {
     }
 
     public function giveHeads(): Void {
-        var var16: User;
         if (this._level.game.get_isInSubMode()) {
             return;
         }
@@ -413,6 +412,7 @@ class Boss extends en.Mob {
             this.giveHeadFeedback(bossHead);
         }
         if (this._level.game.hero.shouldGetFlawlessAchievement() && this.flawlessHeadIndex >= 0) {
+            var var16: User;
             if (this._level == null) {
                 var16 = null;
             } else {

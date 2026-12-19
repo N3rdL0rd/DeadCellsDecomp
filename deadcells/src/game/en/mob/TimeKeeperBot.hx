@@ -289,32 +289,19 @@ class TimeKeeperBot extends en.Mob {
     }
 
     public function prepareSmokebomb(): Void {
-        var x: Int;
-        var map2: LevelMap;
-        var pf: Platform;
-        var item2: Platform;
-        var var31: Bool;
-        var var86: tool.DecisionHelper.DecisionElement;
-        var var118: Float;
-        var var121: tool.DecisionHelper.DecisionElement;
-        var item3: Platform;
-        var var146: tool.DecisionHelper.DecisionElement;
-        var var168: tool.DecisionHelper.DecisionElement;
-        var var195: tool.DecisionHelper.DecisionElement;
-        var score2: Float;
-        var var210: Float;
-        var var230: tool.DecisionHelper.DecisionElement;
-        var smokebombDest2: tool.CPoint;
         var radius: Int = Std.int(this.smokebombInf.radius);
         var pfs: Array<Platform> = ([] : Array<Platform>);
         var var40: Int = this.cy + radius;
         for (y in this.cy - radius...var40) {
+            var x: Int;
             x = Std.int(this.cx - radius / 2.0);
             while (true) {
                 if (!(x < this.cx + radius / 2.0)) {
                     break;
                 }
+                var map2: LevelMap;
                 map2 = this._level.map;
+                var pf: Platform;
                 pf = map2.platformGrid[x + y * map2.wid];
                 if (pf != null) {
                     pfs.push(pf);
@@ -326,7 +313,9 @@ class TimeKeeperBot extends en.Mob {
         }
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pfs : Array<Dynamic>));
         for (var12 in 0...(dh.elementsCount)) {
+            var var31: Bool;
             if (!dh.all[var12].out) {
+                var item2: Platform;
                 item2 = dh.all[var12].item;
                 var31 = item2.wid <= 6 || item2.wid > 20;
             } else {
@@ -338,34 +327,43 @@ class TimeKeeperBot extends en.Mob {
         }
         for (var77 in 0...(dh.elementsCount)) {
             if (!dh.all[var77].out) {
+                var var86: tool.DecisionHelper.DecisionElement;
                 var86 = dh.all[var77];
                 var86.score += (!(dh.all[var77].item : Platform).hasRoomType("Combat") ? -40.0 : 0.0);
             }
         }
         for (var101 in 0...(dh.elementsCount)) {
             if (!dh.all[var101].out) {
+                var var118: Float;
                 var118 = this.cy - (dh.all[var101].item : Platform).walkY;
+                var var121: tool.DecisionHelper.DecisionElement;
                 var121 = dh.all[var101];
                 var121.score += (var118 < 0.0 ? -var118 : var118);
             }
         }
         for (var130 in 0...(dh.elementsCount)) {
             if (!dh.all[var130].out) {
+                var item3: Platform;
                 item3 = dh.all[var130].item;
+                var var146: tool.DecisionHelper.DecisionElement;
                 var146 = dh.all[var130];
                 var146.score += (this.aTarget != null && this.aTarget.get_pf() != null && item3.walkY == this.aTarget.get_pf().walkY ? -20.0 : 0.0);
             }
         }
         for (var159 in 0...(dh.elementsCount)) {
             if (!dh.all[var159].out) {
+                var var168: tool.DecisionHelper.DecisionElement;
                 var168 = dh.all[var159];
                 var168.score += (dh.all[var159].item : Platform).wid - 10;
             }
         }
         for (var186 in 0...(dh.elementsCount)) {
             if (!dh.all[var186].out) {
+                var var195: tool.DecisionHelper.DecisionElement;
                 var195 = dh.all[var186];
+                var score2: Float;
                 score2 = var195.score;
+                var var210: Float;
                 if (this.aTarget != null) {
                     var210 = ((dh.all[var186].item : Platform).walkY < this.aTarget.cy ? 5.0 : 0.0);
                 } else {
@@ -377,6 +375,7 @@ class TimeKeeperBot extends en.Mob {
         for (var214 in 0...(dh.elementsCount)) {
             if (!dh.all[var214].out) {
                 dh.all[var214].item;
+                var var230: tool.DecisionHelper.DecisionElement;
                 var230 = dh.all[var214];
                 var230.score += Std.random(4);
             }
@@ -386,6 +385,7 @@ class TimeKeeperBot extends en.Mob {
             if (this.smokebombDest == null) {
                 this.smokebombDest = new tool.CPoint(this.getPFDestX(best), best.walkY);
             } else {
+                var smokebombDest2: tool.CPoint;
                 smokebombDest2 = this.smokebombDest;
                 smokebombDest2.cx = this.getPFDestX(best);
                 smokebombDest2.cy = best.walkY;
@@ -395,7 +395,6 @@ class TimeKeeperBot extends en.Mob {
     }
 
     public function getPFDestX(pf: Platform): Int {
-        var var66: Int;
         var pfLMap: LevelMap = pf.lMap;
         var var14: Int = pf.left - 1;
         var pfWalkY: Int = pf.walkY;
@@ -409,6 +408,7 @@ class TimeKeeperBot extends en.Mob {
             return pf.left + pf.wid - 1 - 1;
         }
         var randomDir: Int = 2 * Std.random(2) - 1;
+        var var66: Int;
         if (randomDir == -1) {
             var66 = pf.left;
         } else {
@@ -418,63 +418,10 @@ class TimeKeeperBot extends en.Mob {
     }
 
     public function onDashing(): Void {
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var var14: Float;
-        var relativeTo2: Entity;
-        var var79: Float;
-        var relativeTo3: Entity;
-        var var19: Bool;
-        var var110: Float;
-        var relativeTo4: Entity;
-        var relativeTo5: Entity;
-        var var23: Bool;
-        var var167: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
-        var var49: Bool;
-        var var229: Float;
-        var relativeTo8: Entity;
-        var var255: Float;
-        var relativeTo9: Entity;
-        var var280: Bool;
-        var var282: Float;
-        var relativeTo10: Entity;
-        var relativeTo11: Entity;
-        var var335: Bool;
-        var var337: Float;
-        var relativeTo12: Entity;
-        var relativeTo13: Entity;
-        var var13: Float;
-        var relativeTo14: Entity;
-        var var410: Float;
-        var relativeTo15: Entity;
-        var relativeTo16: Entity;
-        var var452: Float;
-        var var462: Float;
-        var var490: Float;
-        var relativeTo17: Entity;
-        var var520: Float;
-        var relativeTo18: Entity;
-        var var548: Bool;
-        var var551: Float;
-        var relativeTo19: Entity;
-        var relativeTo20: Entity;
-        var var606: Bool;
-        var var609: Float;
-        var relativeTo21: Entity;
-        var relativeTo22: Entity;
-        var var674: Float;
-        var var682: Float;
-        var var693: Bool;
-        var var696: Float;
-        var var704: Float;
-        var e1Cd: tool.Cooldown;
-        var var720: Int;
-        var atk: tool.atk.AttackData;
         if (!this.isDashing) {
             return;
         }
+        var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
         } else {
@@ -482,24 +429,31 @@ class TimeKeeperBot extends en.Mob {
             e = var43.opponentsIterator.reset(var43);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (e1.isDodgingWithoutParry()) {
                 continue;
             }
             var dashArea2: tool.Area = this.dashArea;
+            var var49: Bool;
             if (e1.life > 0 && !e1.destroyed) {
                 if (e1.useRectHitbox) {
                     if (dashArea2.isCircle) {
+                        var var14: Float;
                         if (dashArea2.relativeTo == null) {
                             var14 = dashArea2.x;
                         } else {
+                            var relativeTo2: Entity;
                             relativeTo2 = dashArea2.relativeTo;
                             var14 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + dashArea2.x * dashArea2.relativeTo.dir;
                         }
+                        var var19: Bool;
                         if (var14 >= (e1.cx + e1.xr) * 24.0 - e1.radius - dashArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            var var79: Float;
                             if (dashArea2.relativeTo == null) {
                                 var79 = dashArea2.x;
                             } else {
+                                var relativeTo3: Entity;
                                 relativeTo3 = dashArea2.relativeTo;
                                 var79 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + dashArea2.x * dashArea2.relativeTo.dir;
                             }
@@ -507,14 +461,18 @@ class TimeKeeperBot extends en.Mob {
                         } else {
                             var19 = false;
                         }
+                        var var23: Bool;
                         if (var19) {
+                            var var110: Float;
                             if (dashArea2.relativeTo == null) {
                                 var110 = dashArea2.y;
                             } else {
                                 if (dashArea2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo4: Entity;
                                     relativeTo4 = dashArea2.relativeTo;
                                     var110 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - dashArea2.relativeTo.hei * 0.5 + dashArea2.y;
                                 } else {
+                                    var relativeTo5: Entity;
                                     relativeTo5 = dashArea2.relativeTo;
                                     var110 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + dashArea2.y;
                                 }
@@ -524,13 +482,16 @@ class TimeKeeperBot extends en.Mob {
                             var23 = false;
                         }
                         if (var23) {
+                            var var167: Float;
                             if (dashArea2.relativeTo == null) {
                                 var167 = dashArea2.y;
                             } else {
                                 if (dashArea2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo6: Entity;
                                     relativeTo6 = dashArea2.relativeTo;
                                     var167 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - dashArea2.relativeTo.hei * 0.5 + dashArea2.y;
                                 } else {
+                                    var relativeTo7: Entity;
                                     relativeTo7 = dashArea2.relativeTo;
                                     var167 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + dashArea2.y;
                                 }
@@ -540,16 +501,21 @@ class TimeKeeperBot extends en.Mob {
                             var49 = false;
                         }
                     } else {
+                        var var229: Float;
                         if (dashArea2.relativeTo == null) {
                             var229 = dashArea2.x;
                         } else {
+                            var relativeTo8: Entity;
                             relativeTo8 = dashArea2.relativeTo;
                             var229 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + dashArea2.x * dashArea2.relativeTo.dir;
                         }
+                        var var280: Bool;
                         if (var229 >= (e1.cx + e1.xr) * 24.0 - e1.radius - dashArea2.widPx * 0.5) {
+                            var var255: Float;
                             if (dashArea2.relativeTo == null) {
                                 var255 = dashArea2.x;
                             } else {
+                                var relativeTo9: Entity;
                                 relativeTo9 = dashArea2.relativeTo;
                                 var255 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + dashArea2.x * dashArea2.relativeTo.dir;
                             }
@@ -557,14 +523,18 @@ class TimeKeeperBot extends en.Mob {
                         } else {
                             var280 = false;
                         }
+                        var var335: Bool;
                         if (var280) {
+                            var var282: Float;
                             if (dashArea2.relativeTo == null) {
                                 var282 = dashArea2.y;
                             } else {
                                 if (dashArea2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo10: Entity;
                                     relativeTo10 = dashArea2.relativeTo;
                                     var282 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - dashArea2.relativeTo.hei * 0.5 + dashArea2.y;
                                 } else {
+                                    var relativeTo11: Entity;
                                     relativeTo11 = dashArea2.relativeTo;
                                     var282 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + dashArea2.y;
                                 }
@@ -574,13 +544,16 @@ class TimeKeeperBot extends en.Mob {
                             var335 = false;
                         }
                         if (var335) {
+                            var var337: Float;
                             if (dashArea2.relativeTo == null) {
                                 var337 = dashArea2.y;
                             } else {
                                 if (dashArea2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo12: Entity;
                                     relativeTo12 = dashArea2.relativeTo;
                                     var337 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - dashArea2.relativeTo.hei * 0.5 + dashArea2.y;
                                 } else {
+                                    var relativeTo13: Entity;
                                     relativeTo13 = dashArea2.relativeTo;
                                     var337 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + dashArea2.y;
                                 }
@@ -592,37 +565,49 @@ class TimeKeeperBot extends en.Mob {
                     }
                 } else {
                     if (dashArea2.isCircle) {
+                        var var13: Float;
                         if (dashArea2.relativeTo == null) {
                             var13 = dashArea2.x;
                         } else {
+                            var relativeTo14: Entity;
                             relativeTo14 = dashArea2.relativeTo;
                             var13 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + dashArea2.x * dashArea2.relativeTo.dir;
                         }
+                        var var410: Float;
                         if (dashArea2.relativeTo == null) {
                             var410 = dashArea2.y;
                         } else {
                             if (dashArea2.relativeTo.affects[0].length > 0) {
+                                var relativeTo15: Entity;
                                 relativeTo15 = dashArea2.relativeTo;
                                 var410 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - dashArea2.relativeTo.hei * 0.5 + dashArea2.y;
                             } else {
+                                var relativeTo16: Entity;
                                 relativeTo16 = dashArea2.relativeTo;
                                 var410 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + dashArea2.y;
                             }
                         }
+                        var var452: Float;
                         var452 = (e1.cx + e1.xr) * 24.0;
+                        var var462: Float;
                         var462 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
                         var49 = (var13 - var452) * (var13 - var452) + (var410 - var462) * (var410 - var462) <= (dashArea2.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (dashArea2.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
                     } else {
+                        var var490: Float;
                         if (dashArea2.relativeTo == null) {
                             var490 = dashArea2.x;
                         } else {
+                            var relativeTo17: Entity;
                             relativeTo17 = dashArea2.relativeTo;
                             var490 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + dashArea2.x * dashArea2.relativeTo.dir;
                         }
+                        var var548: Bool;
                         if ((e1.cx + e1.xr) * 24.0 >= var490 - dashArea2.widPx * 0.5 - e1.radius * 0.75) {
+                            var var520: Float;
                             if (dashArea2.relativeTo == null) {
                                 var520 = dashArea2.x;
                             } else {
+                                var relativeTo18: Entity;
                                 relativeTo18 = dashArea2.relativeTo;
                                 var520 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + dashArea2.x * dashArea2.relativeTo.dir;
                             }
@@ -630,14 +615,18 @@ class TimeKeeperBot extends en.Mob {
                         } else {
                             var548 = false;
                         }
+                        var var606: Bool;
                         if (var548) {
+                            var var551: Float;
                             if (dashArea2.relativeTo == null) {
                                 var551 = dashArea2.y;
                             } else {
                                 if (dashArea2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo19: Entity;
                                     relativeTo19 = dashArea2.relativeTo;
                                     var551 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - dashArea2.relativeTo.hei * 0.5 + dashArea2.y;
                                 } else {
+                                    var relativeTo20: Entity;
                                     relativeTo20 = dashArea2.relativeTo;
                                     var551 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + dashArea2.y;
                                 }
@@ -647,13 +636,16 @@ class TimeKeeperBot extends en.Mob {
                             var606 = false;
                         }
                         if (var606) {
+                            var var609: Float;
                             if (dashArea2.relativeTo == null) {
                                 var609 = dashArea2.y;
                             } else {
                                 if (dashArea2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo21: Entity;
                                     relativeTo21 = dashArea2.relativeTo;
                                     var609 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - dashArea2.relativeTo.hei * 0.5 + dashArea2.y;
                                 } else {
+                                    var relativeTo22: Entity;
                                     relativeTo22 = dashArea2.relativeTo;
                                     var609 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + dashArea2.y;
                                 }
@@ -668,12 +660,15 @@ class TimeKeeperBot extends en.Mob {
                 var49 = false;
             }
             if (var49 && !e1.cd.fastCheck.exists(1772093440 | (this.__uid & 2097151))) {
+                var var693: Bool;
                 if (this.dir == 1) {
+                    var var674: Float;
                     if (e1.spr != null) {
                         var674 = e1.spr.x;
                     } else {
                         var674 = (e1.cx + e1.xr) * 24.0;
                     }
+                    var var682: Float;
                     if (this.spr != null) {
                         var682 = this.spr.x;
                     } else {
@@ -681,11 +676,13 @@ class TimeKeeperBot extends en.Mob {
                     }
                     var693 = var674 > var682 + this.dir * 5;
                 } else {
+                    var var696: Float;
                     if (e1.spr != null) {
                         var696 = e1.spr.x;
                     } else {
                         var696 = (e1.cx + e1.xr) * 24.0;
                     }
+                    var var704: Float;
                     if (this.spr != null) {
                         var704 = this.spr.x;
                     } else {
@@ -694,10 +691,13 @@ class TimeKeeperBot extends en.Mob {
                     var693 = var696 < var704 + this.dir * 5;
                 }
                 if (var693) {
+                    var e1Cd: tool.Cooldown;
                     e1Cd = e1.cd;
+                    var var720: Int;
                     var720 = 1772093440 | (this.__uid & 2097151);
                     e1Cd._setF(var720, 0.5 * e1.cd.baseFps, false);
                     e1.cancelVelocities();
+                    var atk: tool.atk.AttackData;
                     atk = tool.atk.AttackUtils.createFromMob(this, super.getOldSkillInfos("dash").power, this.brutalityTier);
                     tool.atk.AttackUtils.hit(atk, e1);
                     if (atk.hitResult == HitResult.Block) {
@@ -713,9 +713,9 @@ class TimeKeeperBot extends en.Mob {
     }
 
     public function prepareDashAttk(): Void {
-        var var14: Int;
         this.dashCount = 1 + Std.random(2);
         var nemesisTarget2: Entity = this.nemesisTarget;
+        var var14: Int;
         if (nemesisTarget2 == null) {
             var14 = this.dir;
         } else {
@@ -759,10 +759,6 @@ class TimeKeeperBot extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var pf3: Platform;
-        var cx2: Int;
-        var var44: Int;
-        var var16: Bool;
         super.fixedUpdate();
         if (this.delayedVolte != null) {
             super.onDelayedVolteCancel();
@@ -782,10 +778,14 @@ class TimeKeeperBot extends en.Mob {
         if (!this.isDashing) {
             return;
         }
+        var var16: Bool;
         if (this.dx != 0.0) {
             if (super.get_pf() != null) {
+                var pf3: Platform;
                 pf3 = super.get_pf();
+                var cx2: Int;
                 cx2 = this.cx;
+                var var44: Int;
                 if (this.dir == -1) {
                     var44 = cx2 - pf3.left;
                 } else {
@@ -805,13 +805,12 @@ class TimeKeeperBot extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var58: Float;
-        var lifeBar2: LifeBar;
         super.postUpdate();
         if (this.isDashing && this.dx != 0.0) {
             this._level.fx.tailLine(this, 15637265, 1.0, 4.0, 0.5);
             if (!this.cd._hasSetF(1795162112, 0.01 * this.cd.baseFps, false)) {
                 this._level.fx.timeKeeperDashSpark(this);
+                var var58: Float;
                 if (this.spr != null) {
                     var58 = this.spr.x;
                 } else {
@@ -825,6 +824,7 @@ class TimeKeeperBot extends en.Mob {
                 this._level.fx.invisibility(this);
             }
             if (this.lifeBar != null) {
+                var lifeBar2: LifeBar;
                 lifeBar2 = this.lifeBar;
                 lifeBar2.visible = false;
                 lifeBar2.outline.visible = lifeBar2.lastMax.visible = lifeBar2.bar.visible = lifeBar2.bg.visible = lifeBar2.visible;
@@ -1563,52 +1563,12 @@ class TimeKeeperBot extends en.Mob {
     }
 
     public static function __anon_28849(distance: __ClosureCtx_14269): Void {
-        var var4: Room;
-        var var6: LevelMap;
-        var var10: Array<Float>;
-        var pf2: Platform;
-        var var53: Room;
-        var var56: LevelMap;
-        var id2: Int;
-        var lMap3: LevelMap;
-        var left2: Int;
-        var walkY2: Int;
-        var var71: Int;
-        var lMap2: LevelMap;
-        var var79: Int;
-        var walkY3: Int;
-        var var88: Int;
-        var var20: Bool;
-        var pfRoom1: Room;
-        var var95: Float;
-        var propsDistance: Float;
-        var pfRoom: Room;
-        var pfRoomId: Int;
-        var var27: Room;
-        var var126: LevelMap;
-        var var134: Array<Float>;
-        var pf3: Platform;
-        var cx2: Int;
-        var dir2: Int;
-        var var151: Int;
-        var pf: Platform;
-        var dir3: Int;
-        var lMap4: LevelMap;
-        var var164: Int;
-        var walkY4: Int;
-        var var29: Bool;
-        var lMap5: LevelMap;
-        var var187: Int;
-        var walkY5: Int;
-        var var205: Int;
-        var propsDistance2: Float;
-        var min2: Float;
-        var var214: Array<Float>;
-        var var223: Float;
         if ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).get_pf() != null) {
+            var var4: Room;
             if ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level == null) {
                 var4 = null;
             } else {
+                var var6: LevelMap;
                 if ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level == null) {
                     var6 = null;
                 } else {
@@ -1617,12 +1577,16 @@ class TimeKeeperBot extends en.Mob {
                 var4 = var6.getRoomAt((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).cx, (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).cy);
             }
             if (var4 != null) {
+                var var10: Array<Float>;
                 var10 = (switch (distance) { case __ClosureCtx_14269.Ctx(__param, _): __param; });
                 var10[0] = 0.0;
+                var pf2: Platform;
                 pf2 = (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).get_pf();
+                var var53: Room;
                 if ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level == null) {
                     var53 = null;
                 } else {
+                    var var56: LevelMap;
                     if ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level == null) {
                         var56 = null;
                     } else {
@@ -1630,19 +1594,29 @@ class TimeKeeperBot extends en.Mob {
                     }
                     var53 = var56.getRoomAt((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).cx, (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).cy);
                 }
+                var id2: Int;
                 id2 = var53.id;
+                var lMap3: LevelMap;
                 lMap3 = pf2.lMap;
+                var left2: Int;
                 left2 = pf2.left;
+                var walkY2: Int;
                 walkY2 = pf2.walkY;
+                var var71: Int;
                 if (left2 >= 0 && left2 < lMap3.wid && walkY2 >= 0 && walkY2 < lMap3.hei) {
                     var71 = lMap3.cellToRoom[left2 + walkY2 * lMap3.wid];
                 } else {
                     var71 = -1;
                 }
+                var var20: Bool;
                 if (var71 == id2) {
+                    var lMap2: LevelMap;
                     lMap2 = pf2.lMap;
+                    var var79: Int;
                     var79 = pf2.left + pf2.wid - 1;
+                    var walkY3: Int;
                     walkY3 = pf2.walkY;
+                    var var88: Int;
                     if (var79 >= 0 && var79 < lMap2.wid && walkY3 >= 0 && walkY3 < lMap2.hei) {
                         var88 = lMap2.cellToRoom[var79 + walkY3 * lMap2.wid];
                     } else {
@@ -1653,19 +1627,26 @@ class TimeKeeperBot extends en.Mob {
                     var20 = false;
                 }
                 if (!var20) {
+                    var pfRoom1: Room;
                     pfRoom1 = null;
                     while (true) {
+                        var var95: Float;
                         var95 = (switch (distance) { case __ClosureCtx_14269.Ctx(__param, _): __param; })[0];
+                        var propsDistance: Float;
                         propsDistance = cast((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).dashInf.props.distance, Float);
                         if (!(var95 < propsDistance)) {
                             break;
                         }
+                        var pfRoom: Room;
                         pfRoom = (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level.map.getRoomAt((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).cx + (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).dir * Std.int((switch (distance) { case __ClosureCtx_14269.Ctx(__param, _): __param; })[0] + 1.0), (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).get_pf().walkY);
                         if (pfRoom != null) {
+                            var pfRoomId: Int;
                             pfRoomId = pfRoom.id;
+                            var var27: Room;
                             if ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level == null) {
                                 var27 = null;
                             } else {
+                                var var126: LevelMap;
                                 if ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level == null) {
                                     var126 = null;
                                 } else {
@@ -1676,6 +1657,7 @@ class TimeKeeperBot extends en.Mob {
                             if (pfRoomId != var27.id) {
                                 break;
                             }
+                            var var134: Array<Float>;
                             var134 = (switch (distance) { case __ClosureCtx_14269.Ctx(__param, _): __param; });
                             var134[0] = var134[0] + 1.0;
                         } else {
@@ -1683,33 +1665,51 @@ class TimeKeeperBot extends en.Mob {
                         }
                     }
                 } else {
+                    var pf3: Platform;
                     pf3 = (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).get_pf();
+                    var cx2: Int;
                     cx2 = (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).cx;
+                    var dir2: Int;
                     dir2 = (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).dir;
+                    var var151: Int;
                     if (dir2 == -1) {
                         var151 = cx2 - pf3.left;
                     } else {
                         var151 = pf3.left + pf3.wid - 1 - cx2;
                     }
+                    var pf: Platform;
                     pf = (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).get_pf();
+                    var dir3: Int;
                     dir3 = (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).dir;
+                    var var29: Bool;
                     if (dir3 == -1) {
+                        var lMap4: LevelMap;
                         lMap4 = pf.lMap;
+                        var var164: Int;
                         var164 = pf.left - 1;
+                        var walkY4: Int;
                         walkY4 = pf.walkY;
                         var29 = var164 < 0 || var164 >= lMap4.wid || walkY4 < 0 || walkY4 >= lMap4.hei || lMap4.collisions[var164 + walkY4 * lMap4.wid] & 1 != 0;
                     } else {
+                        var lMap5: LevelMap;
                         lMap5 = pf.lMap;
+                        var var187: Int;
                         var187 = pf.left + pf.wid - 1 + 1;
+                        var walkY5: Int;
                         walkY5 = pf.walkY;
                         var29 = var187 < 0 || var187 >= lMap5.wid || walkY5 < 0 || walkY5 >= lMap5.hei || lMap5.collisions[var187 + walkY5 * lMap5.wid] & 1 != 0;
                     }
+                    var var205: Int;
                     var205 = (var29 ? 3 : 0);
+                    var propsDistance2: Float;
                     propsDistance2 = cast((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).dashInf.props.distance, Float);
+                    var min2: Float;
                     min2 = Math.min(var151 - var205, propsDistance2);
+                    var var214: Array<Float>;
                     var214 = (switch (distance) { case __ClosureCtx_14269.Ctx(__param, _): __param; });
                     var214[0] = min2;
                 }
+                var var223: Float;
                 var223 = (switch (distance) { case __ClosureCtx_14269.Ctx(__param, _): __param; })[0];
                 if (var223 < 3.0) {
                     (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).dash.interrupt();

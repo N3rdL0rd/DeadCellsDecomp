@@ -51,52 +51,19 @@ class Crypt extends BiomeDisp {
     }
 
     public override function decorateLevel(): Void {
+        super.decorateLevel();
+        var dp: DecoPlatform = null;
         var pwid: Int;
         var phei: Int;
-        var dpCx: Int;
         var px: Int;
         var py: Int;
         var phwid: Int;
         var t: { var hei: Int; var tile: h2d.Tile; var wid: Int; };
-        var var68: Float;
-        var var98: Float;
-        var var125: Int;
-        var var1910: Int;
-        var var1911: Int;
-        var var1912: Int;
-        var validLeft: Bool;
-        var validRight: Bool;
-        var var208: Int;
-        var lmap5: LevelMap;
-        var var212: Int;
-        var var221: Int;
-        var lmap2: LevelMap;
-        var var229: Int;
-        var var238: Int;
-        var lmap6: LevelMap;
-        var var250: Int;
-        var var253: Int;
-        var var263: Int;
-        var lmap7: LevelMap;
-        var var273: Int;
-        var var276: Int;
-        var var285: Int;
-        var lmap3: LevelMap;
-        var var298: Int;
-        var var301: Int;
-        var var309: Int;
-        var lmap4: LevelMap;
-        var var322: Int;
-        var var325: Int;
-        var var333: Int;
-        var rng2: Rand;
-        var var347: Float;
-        super.decorateLevel();
-        var dp: DecoPlatform = null;
         for (dp_it in this.lmap.listDecoPlatforms(4, 512, 2263042)) {
             dp = dp_it;
             pwid = dp.wid * 24;
             phei = 75;
+            var dpCx: Int;
             dpCx = dp.cx;
             px = dp.cx * 24;
             py = (dp.cy + 1) * 24;
@@ -105,6 +72,7 @@ class Crypt extends BiomeDisp {
                 if (this.skullWallDecksL.length > 0) {
                     t = (this.skullWallDecksL : SizedTileDecks).getBestFit(phwid, phei);
                     if (t != null) {
+                        var var68: Float;
                         var68 = px;
                         super.addPixelTile(this.groupBackWallProps, t.tile, var68, py, null, null, null, null, null, null);
                         pwid -= t.wid;
@@ -124,6 +92,7 @@ class Crypt extends BiomeDisp {
                 if (t == null) {
                     break;
                 }
+                var var98: Float;
                 var98 = px;
                 super.addPixelTile(this.groupBackWallProps, t.tile, var98, py, null, null, null, null, null, null);
                 pwid -= t.wid;
@@ -133,13 +102,17 @@ class Crypt extends BiomeDisp {
         for (dp in this.lmap.listDecoPlatforms(4, 4194304, 2265090)) {
             pwid = dp.wid * 24;
             phei = 75;
+            var var125: Int;
             var125 = dp.cx;
             var125 = dp.cx * 24;
             py = dp.cy * 24;
+            var var1912: Int;
             if (dp.wid >= 2) {
                 phwid = Std.int(dp.wid * 0.5 * 24.0);
+                var var1911: Int;
                 if (this.skullCeilingDecksL.length > 0) {
                     t = (this.skullCeilingDecksL : SizedTileDecks).getBestFit(phwid, phei);
+                    var var1910: Int;
                     if (t != null) {
                         super.addPixelTile(this.groupBackWallProps, t.tile, var125, py, null, null, null, null, null, null);
                         pwid -= t.wid;
@@ -177,12 +150,18 @@ class Crypt extends BiomeDisp {
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
         for (r in rects) {
             if (r.wid >= 6 && r.hei >= 3) {
+                var validLeft: Bool;
                 validLeft = true;
+                var validRight: Bool;
                 validRight = true;
+                var var208: Int;
                 var208 = r.y + r.hei;
                 for (cy in r.y...var208) {
+                    var lmap5: LevelMap;
                     lmap5 = this.lmap;
+                    var var212: Int;
                     var212 = r.x - 1;
+                    var var221: Int;
                     if (var212 >= 0 && var212 < lmap5.wid && cy >= 0 && cy < lmap5.hei) {
                         var221 = lmap5.decoGrid[var212 + cy * lmap5.wid];
                     } else {
@@ -191,8 +170,11 @@ class Crypt extends BiomeDisp {
                     if (var221 & 64 != 0) {
                         validLeft = false;
                     }
+                    var lmap2: LevelMap;
                     lmap2 = this.lmap;
+                    var var229: Int;
                     var229 = r.x + r.wid;
+                    var var238: Int;
                     if (var229 >= 0 && var229 < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
                         var238 = lmap2.decoGrid[var229 + cy * lmap2.wid];
                     } else {
@@ -206,9 +188,13 @@ class Crypt extends BiomeDisp {
                     }
                 }
                 for (i in 0...3) {
+                    var lmap6: LevelMap;
                     lmap6 = this.lmap;
+                    var var250: Int;
                     var250 = r.x + i;
+                    var var253: Int;
                     var253 = r.y - 1;
+                    var var263: Int;
                     if (var250 >= 0 && var250 < lmap6.wid && var253 >= 0 && var253 < lmap6.hei) {
                         var263 = lmap6.decoGrid[var250 + var253 * lmap6.wid];
                     } else {
@@ -217,9 +203,13 @@ class Crypt extends BiomeDisp {
                     if (var263 & 128 != 0) {
                         validLeft = false;
                     }
+                    var lmap7: LevelMap;
                     lmap7 = this.lmap;
+                    var var273: Int;
                     var273 = r.x + i;
+                    var var276: Int;
                     var276 = r.y + r.hei;
+                    var var285: Int;
                     if (var273 >= 0 && var273 < lmap7.wid && var276 >= 0 && var276 < lmap7.hei) {
                         var285 = lmap7.decoGrid[var273 + var276 * lmap7.wid];
                     } else {
@@ -228,9 +218,13 @@ class Crypt extends BiomeDisp {
                     if (var285 & 128 != 0) {
                         validLeft = false;
                     }
+                    var lmap3: LevelMap;
                     lmap3 = this.lmap;
+                    var var298: Int;
                     var298 = r.x + r.wid - i - 1;
+                    var var301: Int;
                     var301 = r.y - 1;
+                    var var309: Int;
                     if (var298 >= 0 && var298 < lmap3.wid && var301 >= 0 && var301 < lmap3.hei) {
                         var309 = lmap3.decoGrid[var298 + var301 * lmap3.wid];
                     } else {
@@ -239,9 +233,13 @@ class Crypt extends BiomeDisp {
                     if (var309 & 128 != 0) {
                         validRight = false;
                     }
+                    var lmap4: LevelMap;
                     lmap4 = this.lmap;
+                    var var322: Int;
                     var322 = r.x + r.wid - i - 1;
+                    var var325: Int;
                     var325 = r.y + r.hei;
+                    var var333: Int;
                     if (var322 >= 0 && var322 < lmap4.wid && var325 >= 0 && var325 < lmap4.hei) {
                         var333 = lmap4.decoGrid[var322 + var325 * lmap4.wid];
                     } else {
@@ -258,7 +256,9 @@ class Crypt extends BiomeDisp {
                     continue;
                 }
                 if (validLeft && validRight && r.wid < 9) {
+                    var rng2: Rand;
                     rng2 = this.rng;
+                    var var347: Float;
                     var347 = (rng2.seed * 16807.0) % 2147483647.0;
                     rng2.seed = var347;
                     if (((Std.int(var347) & 1073741823) : Int) % 10007 / 10007.0 > 0.5) {
@@ -302,14 +302,6 @@ class Crypt extends BiomeDisp {
     }
 
     public function addAlcoves(z: DecoZone): Void {
-        var px: Int;
-        var lightX: Int;
-        var var112: Int;
-        var rng2: Rand;
-        var var118: Float;
-        var var141: Int;
-        var decoGrid2: Array<Int>;
-        var var144: Int;
         var r: Room = z.rooms[0];
         var size: Int = 8;
         var nalcoves: Int = Std.int((z.xmax - z.xmin) / size);
@@ -321,15 +313,20 @@ class Crypt extends BiomeDisp {
         var floorY: Int = z.ymax * 24;
         var lightY: Int = floorY - 72;
         for (i in 0...nalcoves) {
+            var px: Int;
             px = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
             super.addPixelTile(this.groupBackWallProps, tile, px, floorY, null, 2048, null, null, null, null);
+            var lightX: Int;
             if (i < nalcoves - 1) {
                 lightX = px + (Std.int(tile.width + margin) >> 1);
                 super.addTorch(lightX, lightY, null);
             }
             if (nalcoves == 1) {
+                var var112: Int;
                 var112 = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
+                var rng2: Rand;
                 rng2 = this.rng;
+                var var118: Float;
                 var118 = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var118;
                 lightX = px + var112 * (((Std.int(var118) & 1073741823) : Int) % 2 > 0 ? 1 : -1);
@@ -344,8 +341,11 @@ class Crypt extends BiomeDisp {
         var var135: Int = z.ymax - z.ymin;
         for (var136 in 0...var135) {
             for (var139 in 0...var131) {
+                var var141: Int;
                 var141 = zXmin + var139 + (zYmin + var136) * lmap2.wid;
+                var decoGrid2: Array<Int>;
                 decoGrid2 = lmap2.decoGrid;
+                var var144: Int;
                 var144 = 1 << Type.enumIndex(var47);
                 decoGrid2[var141] = decoGrid2[var141] | var144;
             }
@@ -425,8 +425,6 @@ class Crypt extends BiomeDisp {
     }
 
     public function addColumn(px: Int, py: Int, height: Int): Void {
-        var var29: Float;
-        var var30: Float;
         var t: h2d.Tile = this.level.slib.getTile("columnTile", 0, 0.5, 1.0, null);
         while (height >= t.height) {
             var var20: Float = px;
@@ -438,7 +436,9 @@ class Crypt extends BiomeDisp {
         if (height > 0) {
             t = this.level.slib.getTile("columnTile", 1, 0.5, 1.0, null);
             while (height >= t.height) {
+                var var29: Float;
                 var29 = px;
+                var var30: Float;
                 var30 = py;
                 super.addPixelTile(this.groupBackWallProps, t, var29, var30, 2, null, null, null, null, null);
                 height -= t.height;
@@ -448,12 +448,12 @@ class Crypt extends BiomeDisp {
     }
 
     public override function clear(): Void {
-        var e: h2d.Object<Dynamic>;
         super.clear();
         if (this.sbAlcovesTorches != null) {
             var sbAlcovesTorchesChildren: Array<h2d.Object<Dynamic>> = cast this.sbAlcovesTorches.children;
             var length2: Int = sbAlcovesTorchesChildren.length;
             for (var6 in 0...length2) {
+                var e: h2d.Object<Dynamic>;
                 e = sbAlcovesTorchesChildren[var6];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);

@@ -58,8 +58,8 @@ class CrowManager extends Entity {
     }
 
     public function tryToSpawnFlyingCrow(): Void {
-        var xCrow: Float;
         var dxCrow: Float = 0.2;
+        var xCrow: Float;
         if (Std.random(2) == 0) {
             var viewport2: Viewport = this._level.viewport;
             xCrow = viewport2.realX - viewport2.wid * 0.5 - en.CrowManager.xSpawnPadding;

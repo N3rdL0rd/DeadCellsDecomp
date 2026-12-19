@@ -303,21 +303,18 @@ class Earthquaker extends en.Mob {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var var10: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-        var glowShader: GlowKey;
-        var cd2: tool.Cooldown;
-        var aSource2: Entity;
-        var aSource: Entity;
-        var var135: Int;
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
             if (!this.cd.fastCheck.exists(2088763392)) {
+                var var10: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
                 var10 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
                 var10[0] = cast { inner: 16777215, outer: 5359871 };
+                var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
                 colorsData = cast hl.types.ArrayObj.alloc(var10);
+                var glowShader: GlowKey;
                 glowShader = (cast this.spr.getShader(GlowKey) : GlowKey);
                 glowShader.setGlowDatas(colorsData);
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._setF(2088763392, 0.06 * this.cd.baseFps, false);
             }
@@ -330,8 +327,11 @@ class Earthquaker extends en.Mob {
                 audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/weapon/weapon_shield_block.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
             if (a.hasTag(18) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
+                var aSource2: Entity;
                 aSource2 = a.source;
+                var aSource: Entity;
                 aSource = a.source;
+                var var135: Int;
                 if (aSource2 == null) {
                     var135 = this.dir;
                 } else {
@@ -3263,12 +3263,12 @@ class Earthquaker extends en.Mob {
     }
 
     public override function getMoveSpeedMul(): Float {
-        var var21: Int;
-        var var9: Bool;
         var moveSpeedMul: Float = super.getMoveSpeedMul();
+        var var9: Bool;
         if (this.spr.groupName == "walk") {
             var var14: Int = this.spr.frame - en.mob.Earthquaker.FOOT_GROUND_F0;
             if ((var14 < 0 ? -var14 : var14) > 1) {
+                var var21: Int;
                 var21 = this.spr.frame - en.mob.Earthquaker.FOOT_GROUND_F1;
                 var9 = (var21 < 0 ? -var21 : var21) <= 1;
             } else {
@@ -3286,17 +3286,17 @@ class Earthquaker extends en.Mob {
     }
 
     public function legHitAt(x: Float, y: Float, isHeavy: Bool): Void {
-        var var9: LevelMap;
-        var var15: LevelMap;
-        var var58: Bool;
         var hcx: Int = Std.int(x / 24.0);
         var hcy: Int = Std.int((y - 5.0) / 24.0);
+        var var9: LevelMap;
         if (this._level == null) {
             var9 = null;
         } else {
             var9 = this._level.map;
         }
+        var var58: Bool;
         if (hcx < 0 || hcx >= var9.wid || hcy + 1 < 0 || hcy + 1 >= var9.hei || var9.collisions[hcx + (hcy + 1) * var9.wid] & 1 != 0) {
+            var var15: LevelMap;
             if (this._level == null) {
                 var15 = null;
             } else {
@@ -3312,73 +3312,73 @@ class Earthquaker extends en.Mob {
     }
 
     public function fallRocks(): Void {
-        var atk: tool.atk.AttackData;
-        var b: en.bu.WallFragment;
-        var var41: Float;
-        var var20: LevelMap;
-        var fx2: Fx;
-        var bCx: Int;
-        var bCx2: Float;
-        var bXr: Float;
-        var var51: Float;
-        var bCy: Int;
-        var bCy2: Float;
-        var bYr: Float;
-        var var59: Float;
-        var bHei: Float;
-        var var63: Float;
-        var bCy3: Int;
-        var bCy4: Float;
-        var bYr2: Float;
-        var var67: Float;
-        var bHei2: Float;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("earthquake");
         for (x in this.fallCxs) {
+            var atk: tool.atk.AttackData;
             atk = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
+            var b: en.bu.WallFragment;
             b = new en.bu.WallFragment(this, atk, 1.57, cast(inf.props.speed, Float) * (0.8 + Math.random() * 0.3999999999999999), 4146016);
             b.init();
+            var var41: Float;
             var41 = (x + (0.3 + Math.random() * 0.5)) * 24.0;
+            var var20: LevelMap;
             if (this._level == null) {
                 var20 = null;
             } else {
                 var20 = this._level.map;
             }
             b.initOrigin(var41, var20.getCeilY(x, this.fallCy, null, null) * 24);
+            var fx2: Fx;
             fx2 = this._level.fx;
+            var bCx: Int;
             bCx = b.cx;
+            var bCx2: Float;
             bCx2 = b.cx;
+            var bXr: Float;
             bXr = b.xr;
+            var var51: Float;
             var51 = bCx2 + b.xr;
+            var bCy: Int;
             bCy = b.cy;
+            var bCy2: Float;
             bCy2 = b.cy;
+            var bYr: Float;
             bYr = b.yr;
+            var var59: Float;
             var59 = (bCy2 + b.yr) * 24.0;
+            var bHei: Float;
             bHei = b.hei;
+            var var63: Float;
             var63 = var59 - b.hei * 0.5;
+            var bCy3: Int;
             bCy3 = b.cy;
+            var bCy4: Float;
             bCy4 = b.cy;
+            var bYr2: Float;
             bYr2 = b.yr;
+            var var67: Float;
             var67 = bCy4 + b.yr;
+            var bHei2: Float;
             bHei2 = b.hei;
             fx2.wallFragmentExplosion(var51 * 24.0, var63, var67 * 24.0 - b.hei * 0.5 - 15.0, b.color);
         }
     }
 
     public override function postUpdate(): Void {
-        var var11: Float;
-        var var37: Float;
-        var var44: Float;
-        var var57: Float;
         super.postUpdate();
         if (this.spr.groupName == "walk" && this.spr.frame != this.lastFrame && (this.spr.frame == en.mob.Earthquaker.FOOT_GROUND_F0 || this.spr.frame == en.mob.Earthquaker.FOOT_GROUND_F1)) {
             var gameHero: en.Hero = this._level.game.hero;
+            var var11: Float;
             if (gameHero == null) {
                 var11 = 99999.0;
             } else {
+                var var37: Float;
                 if (gameHero == null) {
                     var37 = 99999.0;
                 } else {
+                    var var44: Float;
                     var44 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var var57: Float;
                     var57 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
                     var37 = var44 * var44 + var57 * var57;
                 }
@@ -3409,20 +3409,6 @@ class Earthquaker extends en.Mob {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out6: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var fallCxs2: Array<Int> = this.fallCxs;
         if (fallCxs2 == null) {
@@ -3437,23 +3423,30 @@ class Earthquaker extends en.Mob {
         } else {
             var var17: Int = fallCxs2.length + 1;
             if (var17 >= 0 && var17 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var17;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -3463,23 +3456,30 @@ class Earthquaker extends en.Mob {
             }
             for (var50 in fallCxs2) {
                 if (var50 >= 0 && var50 < 128) {
+                    var out6: haxe.io.BytesBuffer;
                     out6 = __ctx.out;
                     if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                         (@:privateAccess out6.__expand(0));
                     }
+                    var b5: hl.Bytes;
                     b5 = (@:privateAccess out6.b);
+                    var pos5: Int;
                     pos5 = (@:privateAccess out6.pos);
                     @:privateAccess out6.pos = pos5 + 1;
                     b5[pos5] = var50;
                 } else {
+                    var out7: haxe.io.BytesBuffer;
                     out7 = __ctx.out;
                     if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                         (@:privateAccess out7.__expand(0));
                     }
+                    var b6: hl.Bytes;
                     b6 = (@:privateAccess out7.b);
+                    var pos6: Int;
                     pos6 = (@:privateAccess out7.pos);
                     @:privateAccess out7.pos = pos6 + 1;
                     b6[pos6] = 128;
+                    var out8: haxe.io.BytesBuffer;
                     out8 = __ctx.out;
                     if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
                         (@:privateAccess out8.__expand(0));
@@ -3533,20 +3533,20 @@ class Earthquaker extends en.Mob {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: Array<Int>;
-        var e0: Int;
         super.unserialize(__ctx);
         var var16: Int = __ctx.input.get(__ctx.inPos++);
         if (var16 == 128) {
             var16 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var8: Array<Int>;
         if (var16 == 0) {
             var8 = null;
         } else {
             var8 = ([] : Array<Int>);
             var var29: Int = var16 - 1;
             for (var10 in 0...var29) {
+                var e0: Int;
                 e0 = __ctx.input.get(__ctx.inPos++);
                 if (e0 == 128) {
                     e0 = __ctx.input.getInt32(__ctx.inPos);

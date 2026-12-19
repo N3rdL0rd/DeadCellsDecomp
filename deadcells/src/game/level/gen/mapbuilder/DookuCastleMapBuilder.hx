@@ -71,10 +71,10 @@ class DookuCastleMapBuilder extends MapBuilder {
     }
 
     public function computeExtensionPossibleRooms(): Void {
-        var template: RoomTemplate;
-        var wid: Int;
         this.extensionPossibleRooms = new haxe.ds.IntMap<Array<Dynamic>>();
         this.roomSizes = cast hl.types.ArrayBase.allocI32(new hl.Bytes(0), 0);
+        var template: RoomTemplate;
+        var wid: Int;
         var pushToMap: ((RoomTemplate) -> Void) = function(template: RoomTemplate) {
         if (this.extensionPossibleRooms.exists(template.wid)) {
             (this.extensionPossibleRooms.get(template.wid) : Array<Dynamic>).push(template);

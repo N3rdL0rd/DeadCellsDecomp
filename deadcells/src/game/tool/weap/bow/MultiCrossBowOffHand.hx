@@ -35,17 +35,6 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
-        var pivot2: SpritePivot;
-        var var186: LibGroup;
-        var var190: LibGroup;
-        var var63: FrameData;
-        var var295: Int;
-        var var305: Float;
-        var var307: Float;
-        var var311: Float;
-        var var314: Int;
-        var pf: Platform;
-        var var323: Float;
         var n: Null<Int> = super.get_curSkillInf().props.count;
         var i: Int = 0;
         var minAng: Float = cast(this.itemInf.props.ang, Float) - cast(this.itemInf.props.range, Float) / 2.0;
@@ -115,6 +104,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
                     bSpr.lib.addChild(bSpr);
                 }
                 if (bSpr.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = bSpr.pivot;
                     pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                     pivot2.centerFactorY = bSpr.lib.defaultCenterY;
@@ -128,6 +118,7 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
                 var lib4: SpriteLib = bSpr.lib;
                 var groupName2: String = bSpr.groupName;
+                var var186: LibGroup;
                 if (groupName2 == null) {
                     var186 = lib4.currentGroup;
                 } else {
@@ -136,11 +127,13 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
                 bSpr.group = var186;
                 var lib3: SpriteLib = bSpr.lib;
                 var groupName3: String = bSpr.groupName;
+                var var190: LibGroup;
                 if (groupName3 == null) {
                     var190 = lib3.currentGroup;
                 } else {
                     var190 = lib3.groups.get(groupName3);
                 }
+                var var63: FrameData;
                 if (var190 == null) {
                     var63 = null;
                 } else {
@@ -195,18 +188,25 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             var owner2: en.Hero = this.owner;
             var var290: Float = -this.owner.dir * 0.3;
             if (owner2.life > 0 && !owner2.destroyed) {
+                var var295: Int;
                 var295 = (var290 > 0.0 ? 1 : -1);
+                var var305: Float;
                 var305 = 0.5 + (owner2.dx + owner2.bdx + (var290 < 0.0 ? -var290 : var290)) * 5.0;
+                var var307: Float;
                 if (owner2.get_pf() == null) {
                     var307 = 0.0;
                 } else {
+                    var var311: Float;
                     var311 = owner2.cx + owner2.xr;
+                    var var314: Int;
                     if (var295 == -1) {
                         var314 = owner2.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = owner2.get_pf();
                         var314 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var323: Float;
                     var323 = var311 - var314;
                     var307 = (var323 < 0.0 ? -var323 : var323);
                 }

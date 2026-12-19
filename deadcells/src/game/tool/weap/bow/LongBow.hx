@@ -13,10 +13,6 @@ class LongBow extends tool.weap.BaseBow {
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
-        var pivot2: SpritePivot;
-        var var32: LibGroup;
-        var var92: LibGroup;
-        var var37: FrameData;
         super.shoot(bulletsOut);
         var ang: Float = super.getBowTargetAng(cast 11, null, false);
         var owner2: en.Hero = this.owner;
@@ -44,6 +40,7 @@ class LongBow extends tool.weap.BaseBow {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = bSpr.pivot;
                 pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                 pivot2.centerFactorY = bSpr.lib.defaultCenterY;
@@ -57,6 +54,7 @@ class LongBow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
+            var var32: LibGroup;
             if (groupName2 == null) {
                 var32 = lib3.currentGroup;
             } else {
@@ -65,11 +63,13 @@ class LongBow extends tool.weap.BaseBow {
             bSpr.group = var32;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
+            var var92: LibGroup;
             if (groupName3 == null) {
                 var92 = lib2.currentGroup;
             } else {
                 var92 = lib2.groups.get(groupName3);
             }
+            var var37: FrameData;
             if (var92 == null) {
                 var37 = null;
             } else {

@@ -40,27 +40,6 @@ class FakeHeroDeath extends GameCinematic {
     public var recoverY: Float;
 
     public function new(e: en.Hero, q: en.mob.boss.Queen, lostBody: Bool, skillInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, heroDeathChannel: hxd.snd.Channel) {
-        var cdInst2: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
-        var cdInst6: tool.Cooldown.CdInst;
-        var cdInst7: tool.Cooldown.CdInst;
-        var cdInst8: tool.Cooldown.CdInst;
-        var heroHealAmount: Int;
-        var var406: Int;
-        var queenDmgAmount: Int;
-        var var65: LevelMap;
-        var var475: LevelMap;
-        var cx2: Int;
-        var var479: Int;
-        var yr2: Float;
-        var var68: LevelMap;
-        var groundYr: Float;
-        var var523: Bool;
-        var var505: LevelMap;
-        var var507: Int;
-        var var508: Int;
         this.recoverY = -0.25;
         this.recoverX = -1.0;
         this.recoveringHero = false;
@@ -109,6 +88,7 @@ class FakeHeroDeath extends GameCinematic {
                 if (get3 != null) {
                     get3.frames = var122;
                 } else {
+                    var cdInst2: tool.Cooldown.CdInst;
                     cdInst2 = new tool.Cooldown.CdInst(-1807745024, var122);
                     heroCd2.fastCheck.set(-1807745024, cdInst2);
                     heroCd2.cdList.push(cdInst2);
@@ -130,6 +110,7 @@ class FakeHeroDeath extends GameCinematic {
                 if (get4 != null) {
                     get4.frames = var150;
                 } else {
+                    var cdInst3: tool.Cooldown.CdInst;
                     cdInst3 = new tool.Cooldown.CdInst(815792128, var150);
                     heroCd3.fastCheck.set(815792128, cdInst3);
                     heroCd3.cdList.push(cdInst3);
@@ -151,6 +132,7 @@ class FakeHeroDeath extends GameCinematic {
                 if (get5 != null) {
                     get5.frames = var181;
                 } else {
+                    var cdInst4: tool.Cooldown.CdInst;
                     cdInst4 = new tool.Cooldown.CdInst(335544320, var181);
                     heroCd4.fastCheck.set(335544320, cdInst4);
                     heroCd4.cdList.push(cdInst4);
@@ -172,6 +154,7 @@ class FakeHeroDeath extends GameCinematic {
                 if (get6 != null) {
                     get6.frames = var212;
                 } else {
+                    var cdInst5: tool.Cooldown.CdInst;
                     cdInst5 = new tool.Cooldown.CdInst(264241152, var212);
                     heroCd5.fastCheck.set(264241152, cdInst5);
                     heroCd5.cdList.push(cdInst5);
@@ -193,6 +176,7 @@ class FakeHeroDeath extends GameCinematic {
                 if (get7 != null) {
                     get7.frames = var243;
                 } else {
+                    var cdInst6: tool.Cooldown.CdInst;
                     cdInst6 = new tool.Cooldown.CdInst(736100352, var243);
                     heroCd6.fastCheck.set(736100352, cdInst6);
                     heroCd6.cdList.push(cdInst6);
@@ -214,6 +198,7 @@ class FakeHeroDeath extends GameCinematic {
                 if (get8 != null) {
                     get8.frames = var274;
                 } else {
+                    var cdInst7: tool.Cooldown.CdInst;
                     cdInst7 = new tool.Cooldown.CdInst(1258291199, var274);
                     heroCd7.fastCheck.set(1258291199, cdInst7);
                     heroCd7.cdList.push(cdInst7);
@@ -235,6 +220,7 @@ class FakeHeroDeath extends GameCinematic {
                 if (get9 != null) {
                     get9.frames = var305;
                 } else {
+                    var cdInst8: tool.Cooldown.CdInst;
                     cdInst8 = new tool.Cooldown.CdInst(1256194049, var305);
                     heroCd8.fastCheck.set(1256194049, cdInst8);
                     heroCd8.cdList.push(cdInst8);
@@ -277,11 +263,13 @@ class FakeHeroDeath extends GameCinematic {
         this.fxSb.hasRotationScale = true;
         this.container.addChild(this.fxSb);
         var var396: Float = this.hero.maxLife * 0.2;
+        var heroHealAmount: Int;
         if (var396 > 0.0) {
             var var400: Int = Std.int(var396 + 0.5);
             heroHealAmount = (var400 < var396 ? var400 + 1 : var400);
         } else {
             if (var396 < 0.0) {
+                var var406: Int;
                 var406 = Std.int(var396 - 0.5);
                 heroHealAmount = (var406 < var396 ? var406 + 1 : var406);
             } else {
@@ -289,6 +277,7 @@ class FakeHeroDeath extends GameCinematic {
             }
         }
         var var415: Float = this.queen.maxLife * 0.02;
+        var queenDmgAmount: Int;
         if (var415 >= 0.0) {
             queenDmgAmount = Std.int(var415);
         } else {
@@ -366,27 +355,38 @@ class FakeHeroDeath extends GameCinematic {
     
         }, 0, "corpseStabilized");
             var corpse3: en.HeroDeadCorpse = this.corpse;
+            var var523: Bool;
             if (corpse3._level != null) {
+                var var65: LevelMap;
                 if (corpse3._level == null) {
                     var65 = null;
                 } else {
                     var65 = corpse3._level.map;
                 }
                 if (var65 != null) {
+                    var var475: LevelMap;
                     if (corpse3._level == null) {
                         var475 = null;
                     } else {
                         var475 = corpse3._level.map;
                     }
+                    var cx2: Int;
                     cx2 = corpse3.cx;
+                    var var479: Int;
                     var479 = corpse3.cy + 1;
+                    var var505: LevelMap;
+                    var var507: Int;
+                    var var508: Int;
                     if (cx2 < 0 || cx2 >= var475.wid || var479 < 0 || var479 >= var475.hei || var475.collisions[cx2 + var479 * var475.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = corpse3.yr;
+                        var var68: LevelMap;
                         if (corpse3._level == null) {
                             var68 = null;
                         } else {
                             var68 = corpse3._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var68.getGroundYr(corpse3.cx, corpse3.cy, corpse3.xr, corpse3.yr);
                         if (yr2 >= groundYr && corpse3.dy == 0.0) {
                             var523 = true;
@@ -964,11 +964,6 @@ class FakeHeroDeath extends GameCinematic {
     }
 
     public function recalHeroToQueen(): Void {
-        var var33: (Void -> Float);
-        var var35: ((Float) -> Void);
-        var var43: (Void -> Void);
-        var var82: (Void -> Float);
-        var var84: ((Float) -> Void);
         var ratioX: Float = 0.0;
         var ratioY: Float = 0.0;
         var hero2: en.Hero = this.hero;
@@ -1000,12 +995,14 @@ class FakeHeroDeath extends GameCinematic {
     };
         var tw2: Tweenie = this.tw;
         var var32: (Void -> Dynamic) = () -> this.recoverY;
+        var var33: (Void -> Float);
         if (var32 == null) {
             var33 = null;
         } else {
             var33 = () -> cast(var32(), Float);
         }
         var var34: ((Dynamic) -> Void) = (_setV) -> this.recoverY = cast(_setV, Float);
+        var var35: ((Float) -> Void);
         var35 = var34;
         var _tween: Tween = tw2.create_(var33, var35, startY, targetHeight, TType.TEase, this.moveTimeS * 0.5 * 1000.0);
         var var41: (Void -> (Void -> Void)) = function(): (Void -> Void) {
@@ -1027,16 +1024,19 @@ class FakeHeroDeath extends GameCinematic {
         return var15;
     
         };
+        var var43: (Void -> Void);
         var43 = var41;
         _tween.onEnd = var43;
         var tw3: Tweenie = this.tw;
         var var81: (Void -> Dynamic) = () -> this.recoverX;
+        var var82: (Void -> Float);
         if (var81 == null) {
             var82 = null;
         } else {
             var82 = () -> cast(var81(), Float);
         }
         var var83: ((Dynamic) -> Void) = (_setV) -> this.recoverX = cast(_setV, Float);
+        var var84: ((Float) -> Void);
         var84 = var83;
         _tween = tw3.create_(var82, var84, startX, targetX, TType.TEaseIn, this.moveTimeS * (this.lostBody ? 0.5 : 1.0) * 1000.0);
         var twPosX: Tween = _tween;
@@ -1049,64 +1049,64 @@ class FakeHeroDeath extends GameCinematic {
     }
 
     public function homunculusExit(): Void {
-        var cy: Int;
-        var var64: Int;
-        var map2: LevelMap;
-        var homCy: Int;
-        var wid2: Int;
-        var c: Int;
-        var map3: LevelMap;
-        var collisions2: Array<Int>;
-        var homCy2: Int;
-        var wid3: Int;
-        var var34: (Void -> Float);
-        var var36: ((Float) -> Void);
-        var var94: (Void -> Float);
-        var var96: ((Float) -> Void);
         if (this.corpse.destroyed || this.corpse.cd.fastCheck.exists(264241152) || pr.Game.ME.curLevel.viewport.tracked != this.corpse) {
             return;
         }
         this.hom.setPosPixel(this.corpse.spr.x - this.corpse.dir * 22, this.corpse.spr.y - 8.0);
         var var57: Int = this.hom.cx - 2;
         var var60: Int = this.hom.cx + 3;
+        var cy: Int;
         for (cx in var57...var60) {
             cy = this.hom.cy - 1;
+            var var64: Int;
             var64 = this.hom.cy + 1;
             while (cy < var64) {
                 cy++;
+                var map2: LevelMap;
                 map2 = this.hom._level.map;
+                var homCy: Int;
                 homCy = this.hom.cy;
+                var wid2: Int;
                 wid2 = map2.wid;
+                var c: Int;
                 c = map2.collisions[cx + homCy * map2.wid];
                 c = c & -3;
                 c = c & -2;
                 c = c | 4;
+                var map3: LevelMap;
                 map3 = this.hom._level.map;
+                var collisions2: Array<Int>;
                 collisions2 = map3.collisions;
+                var homCy2: Int;
                 homCy2 = this.hom.cy;
+                var wid3: Int;
                 wid3 = map3.wid;
                 collisions2[cx + homCy2 * map3.wid] = c;
             }
         }
         var tw2: Tweenie = this.tw;
         var var33: (Void -> Dynamic) = () -> this.hom.yr;
+        var var34: (Void -> Float);
         if (var33 == null) {
             var34 = null;
         } else {
             var34 = () -> cast(var33(), Float);
         }
         var var35: ((Dynamic) -> Void) = (_setV) -> this.hom.yr = cast(_setV, Float);
+        var var36: ((Float) -> Void);
         var36 = var35;
         var _tween: Tween = Tweenie.inlineL357(tw2, var34, var36, null, 1.0, cast 2000);
         super.repeat((r) -> this.hom.dx = this.hom.dir * 0.02, 1.5, 0.1);
         var tw3: Tweenie = this.tw;
         var var93: (Void -> Dynamic) = () -> this.hom.bodyScale;
+        var var94: (Void -> Float);
         if (var93 == null) {
             var94 = null;
         } else {
             var94 = () -> cast(var93(), Float);
         }
         var var95: ((Dynamic) -> Void) = (_setV) -> this.hom.bodyScale = cast(_setV, Float);
+        var var96: ((Float) -> Void);
         var96 = var95;
         _tween = tw3.create_(var94, var96, 0.1, 0.8, TType.TEaseIn, 1100.0);
         super.repeat(function(_arg: Float) {
@@ -1235,8 +1235,8 @@ class FakeHeroDeath extends GameCinematic {
     }
 
     public function gameOverTitle(): GameOver {
-        var t: String;
         var hero2: en.Hero = this.hero;
+        var t: String;
         if (hero2._level.game.data.heroInfection >= hero2.getInfectionMax()) {
             t = GetText.inlineL113(Lang.t, "Mort par infection", null);
         } else {
@@ -1273,7 +1273,6 @@ class FakeHeroDeath extends GameCinematic {
     }
 
     public override function postUpdate(): Void {
-        var loop2: AnimManager;
         super.postUpdate();
         this.pool.update(this.tmod * 0.5, null);
         var mask2: h2d.Bitmap = this.mask;
@@ -1291,6 +1290,7 @@ class FakeHeroDeath extends GameCinematic {
         if (this.recoveringHero) {
             this.hero.setPosPixel(this.recoverX, this.recoverY);
             if (this.hero.spr.groupName != "Choke") {
+                var loop2: AnimManager;
                 loop2 = this.hero.spr.get_anim().play("Choke", null, null).loop(null);
                 if (!loop2.destroyed && loop2.stack.length > 0) {
                     loop2.stack[loop2.stack.length - 1].speed = 0.5;

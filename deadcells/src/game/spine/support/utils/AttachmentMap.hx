@@ -3,9 +3,6 @@ package spine.support.utils;
 
 abstract AttachmentMap(haxe.ds.IntMap<std.Array<Dynamic>>) from haxe.ds.IntMap<std.Array<Dynamic>> to haxe.ds.IntMap<std.Array<Dynamic>> {
     public function put(key: spine.Skin.Key, value: spine.attachments.Attachment): Void {
-        var entryKey: spine.Skin.Key;
-        var var20: Bool;
-        var var18: spine.Skin.Key;
         var hashCode: Int = key.hashCode;
         var entries: std.Array<spine.support.utils.AttachmentMap.Entry<spine.Skin.Key, spine.attachments.Attachment>> = cast this.get(hashCode);
         if (entries == null) {
@@ -15,10 +12,13 @@ abstract AttachmentMap(haxe.ds.IntMap<std.Array<Dynamic>>) from haxe.ds.IntMap<s
         var i: Int = 0;
         var didSet: Bool = false;
         for (entry in entries) {
+            var entryKey: spine.Skin.Key;
             entryKey = entry.key;
+            var var20: Bool;
             if (key == null) {
                 var20 = false;
             } else {
+                var var18: spine.Skin.Key;
                 var18 = key;
                 if (entryKey.slotIndex != var18.slotIndex) {
                     var20 = false;

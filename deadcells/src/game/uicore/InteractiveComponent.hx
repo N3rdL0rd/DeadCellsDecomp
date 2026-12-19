@@ -76,8 +76,8 @@ class InteractiveComponent {
     }
 
     public function registerCallback(action: Int, cb: (({ var handled: Bool; var mouse: Bool; var pressed: Bool; }) -> Void)): Void {
-        var var6: String;
         var signal: Signal1 = this.getActionSignal(action);
+        var var6: String;
         if (signal == null) {
             var6 = switch (action) {
                 case 0: "JUMP";

@@ -82,9 +82,6 @@ class RandomWeaponSpawner extends Entity {
     }
 
     public function spawnItem(inArmory: Bool): en.inter.ItemDrop {
-        var var67: tool.DecisionHelper.DecisionElement;
-        var rseed2: Rand;
-        var var79: Float;
         var random2: Int = Std.random(999);
         this.rseed = new Rand(this.baseSeed + random2);
         var possibleWeapons: { var map(default, never): (((({ var id: String; }) -> tool.InventItem)) -> Array<Dynamic>); } = this.getPossibleWeapons();
@@ -99,9 +96,12 @@ class RandomWeaponSpawner extends Entity {
         var decisionHelperElementsCount2: Int = decisionHelper.elementsCount;
         for (var58 in 0...decisionHelperElementsCount2) {
             if (!decisionHelper.all[var58].out) {
+                var var67: tool.DecisionHelper.DecisionElement;
                 var67 = decisionHelper.all[var58];
                 decisionHelper.all[var58].item;
+                var rseed2: Rand;
                 rseed2 = this.rseed;
+                var var79: Float;
                 var79 = (rseed2.seed * 16807.0) % 2147483647.0;
                 rseed2.seed = var79;
                 var67.score += ((Std.int(var79) & 1073741823) : Int) % 10007 / 10007.0;
@@ -189,8 +189,6 @@ class RandomWeaponSpawner extends Entity {
     }
 
     public function respawn(inArmory: Bool): Void {
-        var var12: Room;
-        var var14: LevelMap;
         var spawnedItem: en.inter.ItemDrop = this.spawnItem(inArmory);
         if (spawnedItem == null) {
             return;
@@ -198,6 +196,7 @@ class RandomWeaponSpawner extends Entity {
         if (inArmory) {
             spawnedItem.cy -= 8;
             var spawnedItemDelayer: Delayer = spawnedItem.delayer;
+            var var14: LevelMap;
             var var8: (Void -> Void) = () -> {
         var var14: (Void -> Float);
         var var16: ((Float) -> Void);
@@ -223,6 +222,7 @@ class RandomWeaponSpawner extends Entity {
         return;
     };
             var spawnedItemCy: Int = spawnedItem.cy;
+            var var12: Room;
             if (spawnedItem._level == null) {
                 var12 = null;
             } else {

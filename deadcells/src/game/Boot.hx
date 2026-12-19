@@ -97,14 +97,13 @@ class Boot extends hxd.App {
     }
 
     public static function initRes(): Void {
-        var exePath: Array<String>;
-        var froot: String;
         Sys.print("Loading assets... ");
         Sys.print("Loading pak assets... ");
         if (!sys.FileSystem.exists("res.pak")) {
             Sys.println("Looked at : " + sys.FileSystem.absolutePath("res.pak"));
             Sys.println("file not found that simply");
             var pgPath: String = Sys.programPath();
+            var exePath: Array<String>;
             if (pgPath == null) {
                 exePath = null;
             } else {
@@ -112,6 +111,7 @@ class Boot extends hxd.App {
             }
             Sys.println("exePath:" + Std.string(exePath));
             if (exePath != null) {
+                var froot: String;
                 froot = sys.FileSystem.fullPath(exePath.join("/"));
                 if (sys.FileSystem.exists(froot + "/res.pak")) {
                     Sys.setCwd(froot);
@@ -258,7 +258,6 @@ class Boot extends hxd.App {
 
     public function slowMoTweenie(durationStart: Float, durationSlow: Float, durationEnd: Float, spd: Float, easeStart: TType, easeEnd: TType): Void {
         var slowEndFct: (Void -> Void);
-        var startEndFct: (Void -> Void);
         if (durationEnd > 0.0) {
             slowEndFct = function() {
                 var ease: TType = (easeEnd == null ? TType.TEase : easeEnd);
@@ -274,6 +273,7 @@ class Boot extends hxd.App {
                 this.speed = 1.0;
             };
         }
+        var startEndFct: (Void -> Void);
         if (durationSlow > 0.0) {
             startEndFct = function() {
                 this.delayer.addS(null, slowEndFct, durationSlow);

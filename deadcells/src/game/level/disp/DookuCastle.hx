@@ -40,8 +40,6 @@ class DookuCastle extends BiomeDisp {
     public var customParallaxElements: Array<{ var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; }>;
 
     public function new(p: pr.Level, map: LevelMap) {
-        var var118: Int;
-        var var120: Int;
         this.customParallaxElements = ([] : Array<{ var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; }>);
         var var48: hl.NativeArray<{ var name: String; var wid: Int; }> = new hl.NativeArray<{ var name: String; var wid: Int; }>(3);
         var48[0] = cast { name: "WallRoofBig", wid: 3 };
@@ -78,7 +76,9 @@ class DookuCastle extends BiomeDisp {
         for (var28 in this.level.map.rooms) {
             for (var30 in (cast var28.markers : Array<Marker>)) {
                 if (var30.kind == "CustomSpot" && var30.customId == "maxParallaxScroll") {
+                    var var118: Int;
                     var118 = var28.x + var30.cx;
+                    var var120: Int;
                     var120 = var28.y + var30.cy;
                     if (var24 || var118 < var20) {
                         var20 = var118;
@@ -133,52 +133,29 @@ class DookuCastle extends BiomeDisp {
     }
 
     public override function postUpdate(): Void {
-        var ePosX: Int;
-        var eSprite: HSprite;
-        var frameData2: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var23: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var rawTile2: h2d.Tile;
-        var rawTile3: h2d.Tile;
-        var rawTile4: h2d.Tile;
-        var xmid: Float;
-        var ePosY: Int;
-        var eSprite2: HSprite;
-        var frameData3: FrameData;
-        var realX3: Float;
-        var realY3: Float;
-        var realWid3: Float;
-        var realHei3: Float;
-        var var132: h2d.col.IPoint;
-        var rawTileWidth2: Float;
-        var rawTileHeight2: Float;
-        var rawTile5: h2d.Tile;
-        var rawTile6: h2d.Tile;
-        var rawTile7: h2d.Tile;
-        var ymid: Float;
-        var dx: Float;
-        var dy: Float;
-        var eSprite3: HSprite;
         super.postUpdate();
         var vp: Viewport = this.level.viewport;
         for (e in this.customParallaxElements) {
             if (!(e.speedX < 1.0) && !(e.speedY < 1.0)) {
                 continue;
             }
+            var ePosX: Int;
             ePosX = e.posX;
+            var eSprite: HSprite;
             eSprite = e.sprite;
+            var var23: h2d.col.IPoint;
             if (!eSprite.destroyed && eSprite.lib != null && eSprite.groupName != null && eSprite.frameData != null) {
+                var frameData2: FrameData;
                 frameData2 = eSprite.frameData;
                 eSprite.rawTile.setPosition(frameData2.x, frameData2.y);
                 eSprite.rawTile.setSize(frameData2.wid, frameData2.hei);
+                var realX2: Float;
                 realX2 = frameData2.realX;
+                var realY2: Float;
                 realY2 = frameData2.realY;
+                var realWid2: Float;
                 realWid2 = frameData2.realWid;
+                var realHei2: Float;
                 realHei2 = frameData2.realHei;
                 var23 = new h2d.col.IPoint();
                 if (!eSprite.pivot.isUndefined && !eSprite.pivot.usingFactor) {
@@ -191,7 +168,9 @@ class DookuCastle extends BiomeDisp {
                     }
                 }
             } else {
+                var rawTileWidth: Float;
                 rawTileWidth = eSprite.rawTile.width;
+                var rawTileHeight: Float;
                 rawTileHeight = eSprite.rawTile.height;
                 var23 = new h2d.col.IPoint();
                 if (!eSprite.pivot.isUndefined && !eSprite.pivot.usingFactor) {
@@ -204,21 +183,35 @@ class DookuCastle extends BiomeDisp {
                     }
                 }
             }
+            var rawTile2: h2d.Tile;
             rawTile2 = eSprite.rawTile;
+            var dx: Float;
             eSprite.rawTile.dx = var23.x;
+            var rawTile3: h2d.Tile;
             rawTile3 = eSprite.rawTile;
+            var dy: Float;
             eSprite.rawTile.dy = var23.y;
+            var rawTile4: h2d.Tile;
             rawTile4 = eSprite.rawTile;
+            var xmid: Float;
             xmid = ePosX + eSprite.rawTile.width * 0.5;
+            var ePosY: Int;
             ePosY = e.posY;
+            var eSprite2: HSprite;
             eSprite2 = e.sprite;
+            var var132: h2d.col.IPoint;
             if (!eSprite2.destroyed && eSprite2.lib != null && eSprite2.groupName != null && eSprite2.frameData != null) {
+                var frameData3: FrameData;
                 frameData3 = eSprite2.frameData;
                 eSprite2.rawTile.setPosition(frameData3.x, frameData3.y);
                 eSprite2.rawTile.setSize(frameData3.wid, frameData3.hei);
+                var realX3: Float;
                 realX3 = frameData3.realX;
+                var realY3: Float;
                 realY3 = frameData3.realY;
+                var realWid3: Float;
                 realWid3 = frameData3.realWid;
+                var realHei3: Float;
                 realHei3 = frameData3.realHei;
                 var132 = new h2d.col.IPoint();
                 if (!eSprite2.pivot.isUndefined && !eSprite2.pivot.usingFactor) {
@@ -231,7 +224,9 @@ class DookuCastle extends BiomeDisp {
                     }
                 }
             } else {
+                var rawTileWidth2: Float;
                 rawTileWidth2 = eSprite2.rawTile.width;
+                var rawTileHeight2: Float;
                 rawTileHeight2 = eSprite2.rawTile.height;
                 var132 = new h2d.col.IPoint();
                 if (!eSprite2.pivot.isUndefined && !eSprite2.pivot.usingFactor) {
@@ -244,14 +239,19 @@ class DookuCastle extends BiomeDisp {
                     }
                 }
             }
+            var rawTile5: h2d.Tile;
             rawTile5 = eSprite2.rawTile;
             eSprite2.rawTile.dx = var132.x;
+            var rawTile6: h2d.Tile;
             rawTile6 = eSprite2.rawTile;
             eSprite2.rawTile.dy = var132.y;
+            var rawTile7: h2d.Tile;
             rawTile7 = eSprite2.rawTile;
+            var ymid: Float;
             ymid = ePosY + eSprite2.rawTile.height * 0.5;
             dx = (vp.x - xmid) * (1.0 - e.speedX);
             dy = (vp.y - ymid) * (1.0 - e.speedY);
+            var eSprite3: HSprite;
             eSprite3 = e.sprite;
             eSprite3.posChanged = true;
             eSprite3.x = e.posX + dx;
@@ -397,19 +397,14 @@ class DookuCastle extends BiomeDisp {
     }
 
     public override function decorateZone(z: DecoZone): Void {
-        var rng2: Rand;
-        var var37: Float;
-        var rng3: Rand;
-        var var69: Float;
-        var rng4: Rand;
-        var var99: Float;
-        var var11: Bool;
         super.decorateZone(z);
         if (z.gFlags & 64 == 0 && z.flags & 256 == 0) {
             if (z.hasGround) {
                 if (z.flags & 16 == 0 && z.flags & 8 != 0) {
                     if (z.xmax - z.xmin >= 7 && z.ymax - z.ymin >= 5) {
+                        var rng2: Rand;
                         rng2 = this.rng;
+                        var var37: Float;
                         var37 = (rng2.seed * 16807.0) % 2147483647.0;
                         rng2.seed = var37;
                         if (((Std.int(var37) & 1073741823) : Int) % 2 * 2 - 1 > 0) {
@@ -425,7 +420,9 @@ class DookuCastle extends BiomeDisp {
                     }
                 } else {
                     if (z.xmax - z.xmin >= 7 && z.ymax - z.ymin >= 5) {
+                        var rng3: Rand;
                         rng3 = this.rng;
+                        var var69: Float;
                         var69 = (rng3.seed * 16807.0) % 2147483647.0;
                         rng3.seed = var69;
                         if (((Std.int(var69) & 1073741823) : Int) % 2 * 2 - 1 > 0) {
@@ -436,8 +433,11 @@ class DookuCastle extends BiomeDisp {
             }
             if (!z.hasGround) {
                 if (z.hasCeiling && z.flags & 262144 == 0 && z.ymax - z.ymin > 4) {
+                    var var11: Bool;
                     if (z.flags & 16 == 0) {
+                        var rng4: Rand;
                         rng4 = this.rng;
+                        var var99: Float;
                         var99 = (rng4.seed * 16807.0) % 2147483647.0;
                         rng4.seed = var99;
                         var11 = ((Std.int(var99) & 1073741823) : Int) % 10007 / 10007.0 < 0.75;
@@ -456,21 +456,15 @@ class DookuCastle extends BiomeDisp {
     }
 
     public function addAlcoves(z: DecoZone, outside: Bool = false): Void {
-        var tile: h2d.Tile;
-        var alcove: { var tile: h2d.Tile; var x: Float; var y: Float; };
-        var x: Float;
-        var y: Float;
-        var rng2: Rand;
-        var var79: Float;
-        var var37: Bool;
-        var t: h2d.Tile;
-        var torchY: Float;
-        var torchX: Float;
         var floorY: Int = z.ymax * 24;
         var margin: Int = 2;
         var toFill: Int = z.xmax - z.xmin;
         var curX: Int = z.xmin;
+        var tile: h2d.Tile;
+        var x: Float;
+        var y: Float;
         var alcovesToPlace: Array<{ var tile: h2d.Tile; var x: Float; var y: Float; }> = ([] : Array<{ var tile: h2d.Tile; var x: Float; var y: Float; }>);
+        var alcove: { var tile: h2d.Tile; var x: Float; var y: Float; };
         while (toFill > 0) {
             var tileName: String = (outside ? "socle" : "alcove");
             tile = this.level.slib.getTileRandom(tileName, 0.5, 1.0, this.rng.random, null);
@@ -492,8 +486,11 @@ class DookuCastle extends BiomeDisp {
             alcove = alcovesToPlace[i];
             x = alcove.x + var71;
             y = alcove.y;
+            var var37: Bool;
             if (!outside) {
+                var rng2: Rand;
                 rng2 = this.rng;
+                var var79: Float;
                 var79 = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var79;
                 var37 = ((Std.int(var79) & 1073741823) : Int) % 10007 / 10007.0 < 0.1;
@@ -504,6 +501,7 @@ class DookuCastle extends BiomeDisp {
                 this.addAnimatedPainting(x, y);
             } else {
                 tile = alcove.tile;
+                var t: h2d.Tile;
                 t = super.addPixelTile(this.groupBackWallProps, tile, x, y, 786432, 262144, null, null, null, null);
                 if (t == null) {
                     continue;
@@ -512,7 +510,9 @@ class DookuCastle extends BiomeDisp {
                 if (outside) {
                     continue;
                 }
+                var torchY: Float;
                 torchY = y - tile.height + 48.0;
+                var torchX: Float;
                 if (i == 0) {
                     torchX = x - tile.width / 2.0 - margin * 24;
                     this.addTorch(torchX, torchY, null);
@@ -699,56 +699,20 @@ class DookuCastle extends BiomeDisp {
     }
 
     public function addSuspendedCages(z: DecoZone): Void {
-        var rng2: Rand;
-        var seed2: Float;
-        var var90: Float;
-        var px: Int;
-        var ymax: Int;
-        var cx: Int;
-        var cymax: Int;
-        var dy1: Int;
-        var lmap2: LevelMap;
-        var lmap3: LevelMap;
-        var var135: Int;
-        var var34: Bool;
-        var lmap4: LevelMap;
-        var var154: Int;
-        var var36: Bool;
-        var lmap5: LevelMap;
-        var var174: Int;
-        var var37: Bool;
-        var lmap6: LevelMap;
-        var var194: Int;
-        var var211: Bool;
-        var var27: Bool;
-        var lightConf: String;
-        var levelSlib: SpriteLib;
-        var rngRandom: ((Int) -> Int);
-        var var48: ((Int) -> Int);
-        var groups2: haxe.ds.StringMap<LibGroup>;
-        var get2: LibGroup;
-        var frames2: Array<Dynamic>;
-        var frame: Int;
-        var rng3: Rand;
-        var var245: Float;
-        var level2: pr.Level;
-        var var258: Float;
-        var var259: Float;
-        var rng4: Rand;
-        var var267: Float;
-        var level3: pr.Level;
-        var var282: Float;
-        var var283: Float;
         var n: Int = Math.ceil((z.xmax - z.xmin) / 2.0) - 1;
         if (n == 0) {
             n = 1;
         }
         var dx: Float = (z.xmax - z.xmin) * 24 / (n + 1);
+        var ymax: Int;
         var dy: Float = (z.ymax - z.ymin - 1) * 24 / (n + 1);
         var var9: Array<Int> = ([] : Array<Int>);
         for (i in 0...n) {
+            var rng2: Rand;
             rng2 = this.rng;
+            var seed2: Float;
             seed2 = rng2.seed;
+            var var90: Float;
             var90 = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var90;
             var9.push(Std.int((i + 1) * dy + ((Std.int(var90) & 1073741823) : Int) % 10007 / 10007.0 * 24.0));
@@ -757,37 +721,55 @@ class DookuCastle extends BiomeDisp {
         Lib.shuffleArray((cast heights : Array<Dynamic>), this.rng.random);
         var hasLight: Bool = false;
         for (i in 0...n) {
+            var px: Int;
             px = Std.int(z.xmin * 24 + dx * (i + 1));
             ymax = z.ymin * 24 + cast(heights.pop(), Int);
+            var cx: Int;
             cx = Std.int(px / 24);
+            var cymax: Int;
             cymax = Std.int(ymax / 24);
+            var dy1: Int;
             dy1 = 0;
+            var var34: Bool;
+            var var27: Bool;
             while (true) {
+                var var211: Bool;
                 if (z.ymin < cymax + dy1) {
+                    var lmap2: LevelMap;
                     lmap2 = this.lmap;
                     if (!(cx < 0 || cx >= lmap2.wid || cymax + dy1 < 0 || cymax + dy1 >= lmap2.hei || lmap2.collisions[cx + (cymax + dy1) * lmap2.wid] & 1 != 0)) {
+                        var lmap3: LevelMap;
                         lmap3 = this.lmap;
+                        var var135: Int;
                         var135 = cymax + dy1 + 1;
                         var34 = cx < 0 || cx >= lmap3.wid || cymax + dy1 + 1 < 0 || cymax + dy1 + 1 >= lmap3.hei || lmap3.collisions[cx + var135 * lmap3.wid] & 1 != 0;
                     } else {
                         var34 = true;
                     }
+                    var var36: Bool;
                     if (!var34) {
+                        var lmap4: LevelMap;
                         lmap4 = this.lmap;
+                        var var154: Int;
                         var154 = cymax + dy1 + 2;
                         var36 = cx < 0 || cx >= lmap4.wid || cymax + dy1 + 2 < 0 || cymax + dy1 + 2 >= lmap4.hei || lmap4.collisions[cx + var154 * lmap4.wid] & 1 != 0;
                     } else {
                         var36 = true;
                     }
+                    var var37: Bool;
                     if (!var36) {
+                        var lmap5: LevelMap;
                         lmap5 = this.lmap;
+                        var var174: Int;
                         var174 = cymax + dy1 + 3;
                         var37 = cx < 0 || cx >= lmap5.wid || cymax + dy1 + 3 < 0 || cymax + dy1 + 3 >= lmap5.hei || lmap5.collisions[cx + var174 * lmap5.wid] & 1 != 0;
                     } else {
                         var37 = true;
                     }
                     if (!var37) {
+                        var lmap6: LevelMap;
                         lmap6 = this.lmap;
+                        var var194: Int;
                         var194 = cymax + dy1 + 4;
                         var211 = cx < 0 || cx >= lmap6.wid || cymax + dy1 + 4 < 0 || cymax + dy1 + 4 >= lmap6.hei || lmap6.collisions[cx + var194 * lmap6.wid] & 1 != 0;
                     } else {
@@ -806,16 +788,24 @@ class DookuCastle extends BiomeDisp {
                 continue;
             }
             ymax += dy1 * 24;
+            var lightConf: String;
             lightConf = null;
+            var levelSlib: SpriteLib;
             levelSlib = this.level.slib;
+            var rngRandom: ((Int) -> Int);
             rngRandom = this.rng.random;
             if (0 < 0 || !levelSlib.groups.exists("chainBot") || (levelSlib.groups.get("chainBot") : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + "chainBot";
             }
+            var var48: ((Int) -> Int);
             var48 = (rngRandom == null ? Std.random : rngRandom);
+            var groups2: haxe.ds.StringMap<LibGroup>;
             groups2 = levelSlib.groups;
+            var get2: LibGroup;
             get2 = levelSlib.groups.get("chainBot");
+            var frames2: Array<Dynamic>;
             frames2 = get2.frames;
+            var frame: Int;
             frame = var48(get2.frames.length);
             if (!hasLight) {
                 for (suspendedLightInf in this.suspendedLightsInf) {
@@ -826,22 +816,32 @@ class DookuCastle extends BiomeDisp {
                 }
             }
             if (lightConf != null) {
+                var rng3: Rand;
                 rng3 = this.rng;
+                var var245: Float;
                 var245 = (rng3.seed * 16807.0) % 2147483647.0;
                 rng3.seed = var245;
+                var level2: pr.Level;
                 level2 = this.level;
+                var var258: Float;
                 var258 = px + (-12.0 + ((Std.int(var245) & 1073741823) : Int) % 10007 / 10007.0 * 24.0);
+                var var259: Float;
                 var259 = ymax;
                 var27 = false;
                 (new en.deco.SuspendedLight(level2, var258, var259, lightConf, "fxCandleChandelierDookuCastle", "chainTile", "chainBot", false, frame)).init();
                 var34 = true;
                 hasLight = true;
             } else {
+                var rng4: Rand;
                 rng4 = this.rng;
+                var var267: Float;
                 var267 = (rng4.seed * 16807.0) % 2147483647.0;
                 rng4.seed = var267;
+                var level3: pr.Level;
                 level3 = this.level;
+                var var282: Float;
                 var282 = px + (-12.0 + ((Std.int(var267) & 1073741823) : Int) % 10007 / 10007.0 * 24.0);
+                var var283: Float;
                 var283 = ymax;
                 var34 = false;
                 (new en.deco.SuspendedCage(level3, var282, var283, "chainTile", "chainBot", false, frame)).init();
@@ -850,12 +850,12 @@ class DookuCastle extends BiomeDisp {
     }
 
     public function addAnimatedPainting(x: Float, floorY: Float): Void {
-        var hasNorm: Bool;
-        var speed: Float;
-        var group: String;
         var painting: AnimatedPaintingType = this.animatedPaintingsDeck.pop();
         this.animatedPaintingsDeck.remove(painting);
         var y: Float = floorY - 72.0;
+        var hasNorm: Bool;
+        var speed: Float;
+        var group: String;
         switch (painting) {
             case LoopAnim(enumParam272, enumParam271, enumParam270):
                 hasNorm = enumParam270;
@@ -943,23 +943,6 @@ class DookuCastle extends BiomeDisp {
     }
 
     public override function renderWallTransitions(): Void {
-        var lmapWid: Int;
-        var lmap4: LevelMap;
-        var var64: Int;
-        var lmap2: LevelMap;
-        var var79: Int;
-        var lmap3: LevelMap;
-        var var95: Int;
-        var var24: Bool;
-        var var105: Int;
-        var sample: Int;
-        var tname: String;
-        var tx: Int;
-        var px: Float;
-        var lmap5: LevelMap;
-        var wid2: Int;
-        var var139: Int;
-        var decoGrid2: Array<Int>;
         this.renderCrenels();
         var var47: Int = this.lmap.wid * this.lmap.hei;
         var var6: Array<Dynamic> = [];
@@ -969,23 +952,31 @@ class DookuCastle extends BiomeDisp {
         var hg: Array<Dynamic> = var6;
         var lmapHei: Int = this.lmap.hei;
         for (y in 0...lmapHei) {
+            var lmapWid: Int;
             lmapWid = this.lmap.wid;
             for (x in 0...lmapWid) {
+                var lmap4: LevelMap;
                 lmap4 = this.lmap;
+                var var64: Int;
                 if (x >= 0 && x < lmap4.wid && y >= 0 && y < lmap4.hei) {
                     var64 = lmap4.decoGrid[x + y * lmap4.wid];
                 } else {
                     var64 = 0;
                 }
+                var var24: Bool;
                 if (var64 & 8 == 0) {
+                    var lmap2: LevelMap;
                     lmap2 = this.lmap;
+                    var var79: Int;
                     if (x >= 0 && x < lmap2.wid && y >= 0 && y < lmap2.hei) {
                         var79 = lmap2.decoGrid[x + y * lmap2.wid];
                     } else {
                         var79 = 0;
                     }
                     if (var79 & 64 != 0) {
+                        var lmap3: LevelMap;
                         lmap3 = this.lmap;
+                        var var95: Int;
                         if (x >= 0 && x < lmap3.wid && y >= 0 && y < lmap3.hei) {
                             var95 = lmap3.decoGrid[x + y * lmap3.wid];
                         } else {
@@ -998,6 +989,7 @@ class DookuCastle extends BiomeDisp {
                 } else {
                     var24 = false;
                 }
+                var var105: Int;
                 var105 = x + y * this.lmap.wid;
                 hg[var105] = var24;
             }
@@ -1016,13 +1008,17 @@ class DookuCastle extends BiomeDisp {
             var109++;
             var lmapWid2: Int = this.lmap.wid;
             for (cx in 0...lmapWid2) {
+                var sample: Int;
                 sample = 0;
                 sample = sample | (isHole(cx - 1, cy - 1, hg) ? 1 : 0);
                 sample = sample | (isHole(cx, cy - 1, hg) ? 1 : 0) << 1;
                 sample = sample | (isHole(cx - 1, cy, hg) ? 1 : 0) << 2;
                 sample = sample | (isHole(cx, cy, hg) ? 1 : 0) << 3;
+                var tname: String;
                 tname = "";
+                var tx: Int;
                 tx = cx;
+                var px: Float;
                 px = 0.0;
                 switch (sample) {
                     case 1, 4, 5, 7:
@@ -1036,9 +1032,13 @@ class DookuCastle extends BiomeDisp {
                         continue;
                 }
                 super.addTile(this.groupBackWallProps, tname, tx, cy, 0.0, 0.0, px, null, null, null, null, null, null, null);
+                var lmap5: LevelMap;
                 lmap5 = this.lmap;
+                var wid2: Int;
                 wid2 = lmap5.wid;
+                var var139: Int;
                 var139 = tx + cy * lmap5.wid;
+                var decoGrid2: Array<Int>;
                 decoGrid2 = lmap5.decoGrid;
                 decoGrid2[var139] = decoGrid2[var139] | 262144;
             }
@@ -1096,32 +1096,7 @@ class DookuCastle extends BiomeDisp {
     }
 
     public function renderCrenels(): Void {
-        var lmapWid: Int;
         var crenelCond: { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; };
-        var nextToWall: Bool;
-        var onSlope: Bool;
-        var tile: String;
-        var end: String;
-        var endOffset: Int;
-        var tileCx: Int;
-        var tileCy: Int;
-        var tilePivotX: Float;
-        var tilePivotY: Float;
-        var widthLeft: Int;
-        var var23: Int;
-        var cond: { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; };
-        var lmap2: LevelMap;
-        var var61: Int;
-        var lmap3: LevelMap;
-        var var110: Int;
-        var lmap4: LevelMap;
-        var wid2: Int;
-        var var141: Int;
-        var decoGrid2: Array<Int>;
-        var wid3: Int;
-        var decoGrid3: Array<Int>;
-        var var10: Int;
-        var var164: Int;
         var canPlaceCrenelAt: ((Int, Int) -> { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; }) = function(cx: Int, cy: Int): { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; } {
         var df: Int;
         var dfBot: Int;
@@ -1182,24 +1157,37 @@ class DookuCastle extends BiomeDisp {
     };
         var lmapHei: Int = this.lmap.hei;
         for (cy in 0...lmapHei) {
+            var lmapWid: Int;
             lmapWid = this.lmap.wid;
             for (cx in 0...lmapWid) {
                 crenelCond = canPlaceCrenelAt(cx, cy);
                 if (!crenelCond.canPlace && !crenelCond.isOnSlope) {
                     continue;
                 }
+                var nextToWall: Bool;
                 nextToWall = crenelCond.isNextToWall;
+                var onSlope: Bool;
                 onSlope = crenelCond.isOnSlope;
+                var tile: String;
                 tile = "crenelMid";
+                var end: String;
                 end = null;
+                var endOffset: Int;
                 endOffset = 0;
+                var tileCx: Int;
                 tileCx = cx;
+                var tileCy: Int;
                 tileCy = cy + 1;
+                var tilePivotX: Float;
                 tilePivotX = 0.0;
+                var tilePivotY: Float;
                 tilePivotY = 1.0;
+                var widthLeft: Int;
                 widthLeft = 7;
+                var var23: Int;
                 var23 = widthLeft + 1;
                 for (i in 1...var23) {
+                    var cond: { var canPlace: Bool; var isNextToWall: Bool; var isOnSlope: Bool; };
                     cond = canPlaceCrenelAt(cx + i, cy);
                     if (cond.isNextToWall) {
                         nextToWall = true;
@@ -1210,7 +1198,9 @@ class DookuCastle extends BiomeDisp {
                     }
                 }
                 if (!nextToWall && !onSlope) {
+                    var lmap2: LevelMap;
                     lmap2 = this.lmap;
+                    var var61: Int;
                     if (cx - 1 >= 0 && cx - 1 < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
                         var61 = lmap2.decoGrid[cx - 1 + cy * lmap2.wid];
                     } else {
@@ -1270,7 +1260,9 @@ class DookuCastle extends BiomeDisp {
                             }
                         }
                     } else {
+                        var lmap3: LevelMap;
                         lmap3 = this.lmap;
+                        var var110: Int;
                         if (cx + 1 >= 0 && cx + 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
                             var110 = lmap3.decoGrid[cx + 1 + cy * lmap3.wid];
                         } else {
@@ -1289,9 +1281,13 @@ class DookuCastle extends BiomeDisp {
                     super.addTile(this.groupBackWallProps, end, tileCx + endOffset, tileCy, 0.0, 0.0, tilePivotX, tilePivotY, null, null, null, null, null, null);
                 }
                 for (i in 0...widthLeft) {
+                    var lmap4: LevelMap;
                     lmap4 = this.lmap;
+                    var wid2: Int;
                     wid2 = lmap4.wid;
+                    var var141: Int;
                     var141 = cx + i + cy * lmap4.wid;
+                    var decoGrid2: Array<Int>;
                     decoGrid2 = lmap4.decoGrid;
                     decoGrid2[var141] = decoGrid2[var141] | 1;
                 }
@@ -1300,12 +1296,16 @@ class DookuCastle extends BiomeDisp {
         var lmap5: LevelMap = this.lmap;
         var hei2: Int = lmap5.hei;
         for (var6 in 0...hei2) {
+            var wid3: Int;
             wid3 = lmap5.wid;
             for (var9 in 0...wid3) {
                 if (var9 >= 0 && var9 < lmap5.wid && var6 >= 0 && var6 < lmap5.hei) {
+                    var decoGrid3: Array<Int>;
                     decoGrid3 = lmap5.decoGrid;
+                    var var10: Int;
                     var10 = var9 + var6 * lmap5.wid;
                     if (!((var10 : UInt) >= (decoGrid3.length : UInt))) {
+                        var var164: Int;
                         var164 = decoGrid3[var10];
                     }
                 }
@@ -1377,13 +1377,6 @@ class DookuCastle extends BiomeDisp {
     }
 
     public function addBigRoomBackground(xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
-        var speedX: Float;
-        var speedY: Float;
-        var columnName: String;
-        var var122: Float;
-        var columnParallax: { var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; };
-        var columnParallaxSprite: HSprite;
-        var var153: { @:optional var contrast: Null<Float>; @:optional var gain: { var alpha: Float; var color: Int; }; @:optional var hue: Null<Float>; @:optional var lightness: Null<Float>; @:optional var saturation: Null<Float>; };
         var BG_SPEED_X: Float = 0.85;
         var BG_SPEED_Y: Float = 1.0;
         var BG_SATURATION: Float = -0.5;
@@ -1404,6 +1397,8 @@ class DookuCastle extends BiomeDisp {
         var bg: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, (cast hxd.Res.get_loader().loadCache("scroller/dookuCastle/wallWindowScroller.png", hxd.res.Image) : hxd.res.Image).toTile(), BG_SPEED_X, BG_SPEED_Y, true, null, null);
         bg.adjustColor(cast { saturation: BG_SATURATION, lightness: BG_LIGHTNESS, contrast: BG_CONTRAST, gain: { color: BG_COLOR, alpha: BG_COLOR_ALPHA } });
         var curStatueX: Int = xmin;
+        var speedX: Float;
+        var speedY: Float;
         while (curStatueX < xmax) {
             var lerpVal: Float = 0.25;
             speedX = BG_SPEED_X + (1.0 - BG_SPEED_X) * lerpVal;
@@ -1424,13 +1419,18 @@ class DookuCastle extends BiomeDisp {
         curColumnX = xmin - 4.5;
         var columnLayerCount: Int = 2;
         for (i in 1...columnLayerCount) {
+            var columnName: String;
             columnName = (i == 1 ? "columnFullMid" : "columnFull");
             while (curColumnX < xmax) {
+                var var122: Float;
                 var122 = i / columnLayerCount;
                 speedX = BG_SPEED_X + (1.0 - BG_SPEED_X) * var122;
                 speedY = BG_SPEED_Y + (1.0 - BG_SPEED_Y) * var122;
+                var columnParallax: { var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; };
                 columnParallax = this.addCustomParallaxElement(columnName, Std.int(curColumnX * 24.0), ymin * 24, speedX, speedY);
+                var columnParallaxSprite: HSprite;
                 columnParallaxSprite = columnParallax.sprite;
+                var var153: { @:optional var contrast: Null<Float>; @:optional var gain: { var alpha: Float; var color: Int; }; @:optional var hue: Null<Float>; @:optional var lightness: Null<Float>; @:optional var saturation: Null<Float>; };
                 var153 = cast { saturation: BG_SATURATION + (0.0 - BG_SATURATION) * var122, lightness: BG_LIGHTNESS + (0.0 - BG_LIGHTNESS) * var122, contrast: BG_CONTRAST + (0.0 - BG_CONTRAST) * var122, gain: { color: BG_COLOR, alpha: BG_COLOR_ALPHA + (0.0 - BG_COLOR_ALPHA) * var122 } };
                 columnParallaxSprite.adjustColor(var153);
                 curColumnX += 9.0;
@@ -1449,20 +1449,20 @@ class DookuCastle extends BiomeDisp {
     }
 
     public function placeWindow(cx: Int, cy: Int, hei: Int, wid: Int, nameBot: String, botHei: Int, nameMid: String, midHei: Int, nameTop: String, topHei: Int, abortFlags: Null<Int>): Void {
-        var x: Int;
-        var var18: Int;
-        var lmap2: LevelMap;
-        var var48: Int;
         if (abortFlags != null) {
             var y: Int = cy;
             var var15: Int = cy + hei;
             while (y < var15) {
                 y++;
+                var x: Int;
                 x = cx;
+                var var18: Int;
                 var18 = cx + wid;
                 while (x < var18) {
                     x++;
+                    var lmap2: LevelMap;
                     lmap2 = this.lmap;
+                    var var48: Int;
                     if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
                         var48 = lmap2.decoGrid[cx + cy * lmap2.wid];
                     } else {
@@ -1614,11 +1614,11 @@ class DookuCastle extends BiomeDisp {
     }
 
     public function addCustomParallaxElement(name: String, posX: Int, posY: Int, speedX: Float, speedY: Float): { var posX: Int; var posY: Int; var speedX: Float; var speedY: Float; var sprite: HSprite; } {
-        var var34: LibGroup;
         var levelSlib: SpriteLib = this.level.slib;
         if (name == null || 0 < 0 || !levelSlib.groups.exists(name) || (levelSlib.groups.get(name) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + name;
         }
+        var var34: LibGroup;
         if (name == null) {
             var34 = levelSlib.currentGroup;
         } else {
@@ -1651,30 +1651,30 @@ class DookuCastle extends BiomeDisp {
     }
 
     public function moveHauntedArmorsToAlcoves(): Void {
-        var closestX: Float;
-        var closestY: Float;
-        var smallestDist: Float;
-        var closestAlcoveIndex: Int;
-        var alcovePositionsLength: Int;
-        var alcovePos: { var x: Float; var y: Float; };
-        var alcovePosX: Float;
-        var alcovePosY: Float;
-        var var43: Float;
-        var var51: Float;
-        var dist: Float;
         var hauntedArmors: Array<en.mob.HauntedArmor> = pr.Level.inlineL41(this.level.entitiesByClass, 62075);
         for (e in hauntedArmors) {
+            var closestX: Float;
             closestX = (e.cx + e.xr) * 24.0;
+            var closestY: Float;
             closestY = (e.cy + e.yr) * 24.0;
+            var smallestDist: Float;
             smallestDist = 99999.0;
+            var closestAlcoveIndex: Int;
             closestAlcoveIndex = 0;
+            var alcovePositionsLength: Int;
             alcovePositionsLength = this.alcovePositions.length;
             for (i in 0...alcovePositionsLength) {
+                var alcovePos: { var x: Float; var y: Float; };
                 alcovePos = this.alcovePositions[i];
+                var alcovePosX: Float;
                 alcovePosX = alcovePos.x;
+                var alcovePosY: Float;
                 alcovePosY = alcovePos.y;
+                var var43: Float;
                 var43 = (e.cx + e.xr) * 24.0;
+                var var51: Float;
                 var51 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                var dist: Float;
                 dist = Math.sqrt((var43 - alcovePosX) * (var43 - alcovePosX) + (var51 - alcovePosY) * (var51 - alcovePosY));
                 if (dist < smallestDist) {
                     smallestDist = dist;

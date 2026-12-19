@@ -9,15 +9,6 @@ class DashSword extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var100: Int;
-        var var108: Float;
-        var var110: Float;
-        var var114: Float;
-        var var116: Int;
-        var pf: Platform;
-        var var123: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         var dashing: Bool = cast(super.get_curSkillInf().props.threshold, Float) < 0.0;
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
@@ -33,18 +24,25 @@ class DashSword extends tool.Cooldown.Weapon {
             var owner2: en.Hero = this.owner;
             var var96: Float = cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir;
             if (owner2.life > 0 && !owner2.destroyed) {
+                var var100: Int;
                 var100 = (var96 > 0.0 ? 1 : -1);
+                var var108: Float;
                 var108 = 0.5 + (owner2.dx + owner2.bdx + (var96 < 0.0 ? -var96 : var96)) * 5.0;
+                var var110: Float;
                 if (owner2.get_pf() == null) {
                     var110 = 0.0;
                 } else {
+                    var var114: Float;
                     var114 = owner2.cx + owner2.xr;
+                    var var116: Int;
                     if (var100 == -1) {
                         var116 = owner2.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = owner2.get_pf();
                         var116 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var123: Float;
                     var123 = var114 - var116;
                     var110 = (var123 < 0.0 ? -var123 : var123);
                 }
@@ -55,6 +53,7 @@ class DashSword extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner3: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner3._team == null) {
             e = null;
         } else {
@@ -62,6 +61,7 @@ class DashSword extends tool.Cooldown.Weapon {
             e = var129.opponentsIterator.reset(var129);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1, this._cycle);
@@ -104,11 +104,11 @@ class DashSword extends tool.Cooldown.Weapon {
     }
 
     public override function fixedUpdate(): Void {
-        var var10: String;
-        var var9: Bool;
         super.fixedUpdate();
+        var var9: Bool;
         if (this.owner.cd.fastCheck.exists(1038090240)) {
             var anim: AnimManager = this.owner.spr.get_anim();
+            var var10: String;
             if (!anim.destroyed && anim.stack.length > 0) {
                 var10 = anim.stack[0].group;
             } else {

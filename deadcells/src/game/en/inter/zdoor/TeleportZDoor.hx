@@ -37,14 +37,13 @@ class TeleportZDoor extends en.inter.ZDoor {
     }
 
     public override function initGfx(): Void {
-        var var80: pr.Level;
-        var bgLib: SpriteLib;
-        var fdMap: FrameData;
         super.initGfx();
         super.initSprite(Assets.gameElements, "empty", 0.5, cast 1, this.backLayer, true, 0.85, Assets.gameElements.getNormalMapFromGroup("empty"));
         this.arrow = null;
         var cont: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(null);
+        var bgLib: SpriteLib;
         if (this.isExit) {
+            var var80: pr.Level;
             if (this._level.from != null) {
                 var80 = this._level.from;
             } else {
@@ -196,6 +195,7 @@ class TeleportZDoor extends en.inter.ZDoor {
         }
         this.alphaMapSV = bgLib.pages[0].height / assetsFx.pages[0].height;
         var get2: LibGroup = Assets.fx.groups.get("portalAlphaMap");
+        var fdMap: FrameData;
         if (get2 == null) {
             fdMap = null;
         } else {

@@ -10,11 +10,10 @@ class S_PrisonStart extends Scoring {
     }
 
     public override function buildSecondaryRooms(): Void {
-        var var9: Null<Int>;
-        var var45: Null<Int>;
         var rng2: Rand = this.rng;
         var var18: Float = (rng2.seed * 16807.0) % 2147483647.0;
         rng2.seed = var18;
+        var var9: Null<Int>;
         if (((Std.int(var18) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
             var9 = 6;
         } else {
@@ -24,6 +23,7 @@ class S_PrisonStart extends Scoring {
         var rng3: Rand = this.rng;
         var var33: Float = (rng3.seed * 16807.0) % 2147483647.0;
         rng3.seed = var33;
+        var var45: Null<Int>;
         if (((Std.int(var33) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
             var45 = 6;
         } else {

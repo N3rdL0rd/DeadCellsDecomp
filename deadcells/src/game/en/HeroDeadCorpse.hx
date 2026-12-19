@@ -18,9 +18,6 @@ class HeroDeadCorpse extends Entity {
     public var consumeFx: Consume;
 
     public function new(c: GameCinematic, from: en.Hero) {
-        var e: en.loot.Blueprint;
-        var var8: Float;
-        var e1: en.loot.GenericCell;
         super(from._level, from.cx, from.cy);
         var fromCells: Int = from.cells;
         this.cells = (fromCells < 30 ? fromCells : 30);
@@ -38,8 +35,10 @@ class HeroDeadCorpse extends Entity {
         this.speed = 1.0;
         var i: Int = 0;
         for (k in from.blueprints) {
+            var e: en.loot.Blueprint;
             e = new en.loot.Blueprint(this._level, this.cx, this.cy, k);
             e.init();
+            var var8: Float;
             var8 = -0.35 + 0.7 * i / (from.blueprints.length - 1) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
             e.dx = var8;
             var8 = 0.5 + Math.random() * 0.09999999999999998;
@@ -51,6 +50,7 @@ class HeroDeadCorpse extends Entity {
         var n: Int = (cells2 > 5 ? 5 : cells2);
         this.cells -= n;
         for (i in 0...n) {
+            var e1: en.loot.GenericCell;
             e1 = new en.loot.GenericCell(this._level, this.cx, this.cy, false, 0.5 + Math.random() * 0.5, null);
             e1.init();
             e1.dx = -0.4 + 0.8 * i / (n - 1) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
@@ -126,53 +126,23 @@ class HeroDeadCorpse extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var var13: Bool;
-        var var11: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var68: Bool;
-        var n: Int;
-        var e: en.loot.GenericCell;
-        var var33: LevelMap;
-        var var93: LevelMap;
-        var cx2: Int;
-        var var97: Int;
-        var var112: Bool;
-        var yr2: Float;
-        var var34: LevelMap;
-        var var39: Bool;
-        var var124: LevelMap;
-        var var126: Int;
-        var var127: Int;
-        var spr2: HSprite;
-        var spr3: HSprite;
-        var anim: AnimManager;
-        var var194: LevelMap;
-        var var197: LevelMap;
-        var cx3: Int;
-        var var202: Int;
-        var var219: Bool;
-        var yr3: Float;
-        var var222: LevelMap;
-        var groundYr: Float;
-        var var254: Bool;
-        var var234: LevelMap;
-        var var236: Int;
-        var var237: Int;
-        var var50: Bool;
         super.fixedUpdate();
         if (this.cine == null && !this.destroyed) {
             super.destroy();
             return;
         }
+        var var11: Float;
+        var var68: Bool;
         if (this.cells > 0) {
             var cd2: tool.Cooldown = this.cd;
             var var9: Float = (0.03 + Math.random() * 0.03) * this.cd.baseFps;
+            var var13: Bool;
             if (cd2.fastCheck.exists(1593835520)) {
                 var13 = true;
             } else {
                 var11 = Math.ffloor(var9 * 1000.0);
                 var11 /= 1000.0;
+                var get2: tool.Cooldown.CdInst;
                 get2 = cd2.fastCheck.get(1593835520);
                 if (get2 == null || !(var11 < get2.frames) || !false) {
                     if (var11 <= 0.0 && get2 != null) {
@@ -185,6 +155,7 @@ class HeroDeadCorpse extends Entity {
                         if (get2 != null) {
                             get2.frames = var11;
                         } else {
+                            var cdInst: tool.Cooldown.CdInst;
                             cdInst = new tool.Cooldown.CdInst(1593835520, var11);
                             cd2.fastCheck.set(1593835520, cdInst);
                             cd2.cdList.push(cdInst);
@@ -200,6 +171,7 @@ class HeroDeadCorpse extends Entity {
         if (var68) {
             var var72: Int = 3 + Std.random(3);
             var cells2: Int = this.cells;
+            var n: Int;
             if (var72 < cells2) {
                 n = var72;
             } else {
@@ -209,6 +181,7 @@ class HeroDeadCorpse extends Entity {
             var i: Int = 0;
             while (i < n) {
                 i++;
+                var e: en.loot.GenericCell;
                 e = new en.loot.GenericCell(this._level, this.cx, this.cy, false, 0.5 + Math.random() * 0.5, null);
                 e.init();
                 var11 = Math.random();
@@ -220,27 +193,38 @@ class HeroDeadCorpse extends Entity {
             }
         }
         if (this.spr.groupName == "lethalFall") {
+            var var39: Bool;
             if (this._level != null) {
+                var var33: LevelMap;
                 if (this._level == null) {
                     var33 = null;
                 } else {
                     var33 = this._level.map;
                 }
                 if (var33 != null) {
+                    var var93: LevelMap;
                     if (this._level == null) {
                         var93 = null;
                     } else {
                         var93 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var97: Int;
                     var97 = this.cy + 1;
+                    var var112: Bool;
                     if (cx2 >= 0 && cx2 < var93.wid && var97 >= 0 && var97 < var93.hei) {
                         var112 = var93.collisions[cx2 + var97 * var93.wid] & 1 != 0;
                     } else {
                         var112 = true;
                     }
+                    var var124: LevelMap;
+                    var var126: Int;
+                    var var127: Int;
                     if (var112) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var34: LevelMap;
                         if (this._level == null) {
                             var34 = null;
                         } else {
@@ -287,18 +271,21 @@ class HeroDeadCorpse extends Entity {
                 this.frict = 0.92;
                 this._level.viewport.shakeS(0.0, 1.0, 1.0);
                 this.spr.get_anim().play("lethalSlam", null, null);
+                var spr2: HSprite;
                 spr2 = this.spr;
                 spr2.posChanged = true;
                 spr2.rotation = 0.0;
             } else {
                 if (this.hasGravity) {
                     if (this.dir == -1 && this.spr.rotation < 1.2 || this.dir == 1 && this.spr.rotation > -1.2) {
+                        var spr3: HSprite;
                         spr3 = this.spr;
                         spr3.posChanged = true;
                         spr3.rotation -= 0.05 * this.dir;
                     }
                     if (this.speed > 0.25) {
                         this.speed -= 0.02;
+                        var anim: AnimManager;
                         anim = this.spr.get_anim();
                         if (!anim.destroyed && anim.stack.length > 0) {
                             anim.stack[anim.stack.length - 1].speed = this.speed;
@@ -308,33 +295,45 @@ class HeroDeadCorpse extends Entity {
             }
             this._level.fx.tailLine(this, 12976128, 1.0, 1.0, null);
         }
+        var var254: Bool;
         if (!this.cd.fastCheck.exists(264241152)) {
             if (this._level != null) {
+                var var194: LevelMap;
                 if (this._level == null) {
                     var194 = null;
                 } else {
                     var194 = this._level.map;
                 }
                 if (var194 != null) {
+                    var var197: LevelMap;
                     if (this._level == null) {
                         var197 = null;
                     } else {
                         var197 = this._level.map;
                     }
+                    var cx3: Int;
                     cx3 = this.cx;
+                    var var202: Int;
                     var202 = this.cy + 1;
+                    var var219: Bool;
                     if (cx3 >= 0 && cx3 < var197.wid && var202 >= 0 && var202 < var197.hei) {
                         var219 = var197.collisions[cx3 + var202 * var197.wid] & 1 != 0;
                     } else {
                         var219 = true;
                     }
+                    var var234: LevelMap;
+                    var var236: Int;
+                    var var237: Int;
                     if (var219) {
+                        var yr3: Float;
                         yr3 = this.yr;
+                        var var222: LevelMap;
                         if (this._level == null) {
                             var222 = null;
                         } else {
                             var222 = this._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var222.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr3 >= groundYr && this.dy == 0.0) {
                             var254 = true;
@@ -375,6 +374,7 @@ class HeroDeadCorpse extends Entity {
         } else {
             var254 = false;
         }
+        var var50: Bool;
         if (var254) {
             var var257: Float = this.dx + this.bdx;
             var50 = (var257 < 0.0 ? -var257 : var257) <= 0.03;

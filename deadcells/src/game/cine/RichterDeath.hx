@@ -218,13 +218,13 @@ class RichterDeath extends HeroDeathBase {
     }
 
     public override function gameOverTitle(): Void {
-        var t: String;
-        var hero3: en.Hero;
         if (!ui.Console.ME.flags.exists(ui.Console.HIDE_UI)) {
             var hero2: en.Hero = this.hero;
+            var t: String;
             if (hero2._level.game.data.heroInfection >= hero2.getInfectionMax()) {
                 t = GetText.inlineL113(Lang.t, "Mort par infection", null);
             } else {
+                var hero3: en.Hero;
                 hero3 = this.hero;
                 if (hero3.affects[32].length <= 0 && !hero3.hasWeaponEquipped("EvilSword") && !hero3.hasWeaponEquippedInBackpack("EvilSword") || this.hero.inventory.hasItem("ASP_Damned")) {
                     if (this.hero.inventory.hasEquipedAffix("QuadDamage")) {
@@ -265,26 +265,6 @@ class RichterDeath extends HeroDeathBase {
     }
 
     public override function postUpdate(): Void {
-        var var39: Int;
-        var frameData2: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var20: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var var121: Int;
-        var frameData3: FrameData;
-        var realX3: Float;
-        var realY3: Float;
-        var realWid3: Float;
-        var realHei3: Float;
-        var var144: h2d.col.IPoint;
-        var rawTileWidth2: Float;
-        var rawTileHeight2: Float;
-        var var223: Int;
-        var var231: Int;
         super.postUpdate();
         var wrapper2: h2d.Object<Dynamic> = this.wrapper;
         wrapper2.posChanged = true;
@@ -300,19 +280,26 @@ class RichterDeath extends HeroDeathBase {
         titleMask3.y = 0.0;
         if (this.titleScreenBg != null) {
             var wrapper4: h2d.Object<Dynamic> = this.wrapper;
+            var var39: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var39 = Process.CUSTOM_STAGE_WIDTH;
             } else {
                 var39 = hxd.Window.getInstance().get_width();
             }
             var titleScreenBgBg: HSprite = this.titleScreenBg.bg;
+            var var20: h2d.col.IPoint;
             if (!titleScreenBgBg.destroyed && titleScreenBgBg.lib != null && titleScreenBgBg.groupName != null && titleScreenBgBg.frameData != null) {
+                var frameData2: FrameData;
                 frameData2 = titleScreenBgBg.frameData;
                 titleScreenBgBg.rawTile.setPosition(frameData2.x, frameData2.y);
                 titleScreenBgBg.rawTile.setSize(frameData2.wid, frameData2.hei);
+                var realX2: Float;
                 realX2 = frameData2.realX;
+                var realY2: Float;
                 realY2 = frameData2.realY;
+                var realWid2: Float;
                 realWid2 = frameData2.realWid;
+                var realHei2: Float;
                 realHei2 = frameData2.realHei;
                 var20 = new h2d.col.IPoint();
                 if (!titleScreenBgBg.pivot.isUndefined && !titleScreenBgBg.pivot.usingFactor) {
@@ -325,7 +312,9 @@ class RichterDeath extends HeroDeathBase {
                     }
                 }
             } else {
+                var rawTileWidth: Float;
                 rawTileWidth = titleScreenBgBg.rawTile.width;
+                var rawTileHeight: Float;
                 rawTileHeight = titleScreenBgBg.rawTile.height;
                 var20 = new h2d.col.IPoint();
                 if (!titleScreenBgBg.pivot.isUndefined && !titleScreenBgBg.pivot.usingFactor) {
@@ -343,19 +332,26 @@ class RichterDeath extends HeroDeathBase {
             wrapper4.posChanged = true;
             wrapper4.scaleX = var39 / titleScreenBgBg.rawTile.width;
             var wrapper5: h2d.Object<Dynamic> = this.wrapper;
+            var var121: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var121 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
                 var121 = hxd.Window.getInstance().get_height();
             }
             var titleScreenBgBg2: HSprite = this.titleScreenBg.bg;
+            var var144: h2d.col.IPoint;
             if (!titleScreenBgBg2.destroyed && titleScreenBgBg2.lib != null && titleScreenBgBg2.groupName != null && titleScreenBgBg2.frameData != null) {
+                var frameData3: FrameData;
                 frameData3 = titleScreenBgBg2.frameData;
                 titleScreenBgBg2.rawTile.setPosition(frameData3.x, frameData3.y);
                 titleScreenBgBg2.rawTile.setSize(frameData3.wid, frameData3.hei);
+                var realX3: Float;
                 realX3 = frameData3.realX;
+                var realY3: Float;
                 realY3 = frameData3.realY;
+                var realWid3: Float;
                 realWid3 = frameData3.realWid;
+                var realHei3: Float;
                 realHei3 = frameData3.realHei;
                 var144 = new h2d.col.IPoint();
                 if (!titleScreenBgBg2.pivot.isUndefined && !titleScreenBgBg2.pivot.usingFactor) {
@@ -368,7 +364,9 @@ class RichterDeath extends HeroDeathBase {
                     }
                 }
             } else {
+                var rawTileWidth2: Float;
                 rawTileWidth2 = titleScreenBgBg2.rawTile.width;
+                var rawTileHeight2: Float;
                 rawTileHeight2 = titleScreenBgBg2.rawTile.height;
                 var144 = new h2d.col.IPoint();
                 if (!titleScreenBgBg2.pivot.isUndefined && !titleScreenBgBg2.pivot.usingFactor) {
@@ -386,6 +384,7 @@ class RichterDeath extends HeroDeathBase {
             wrapper5.posChanged = true;
             wrapper5.scaleY = var121 / titleScreenBgBg2.rawTile.height;
             var titleMaskTile: h2d.Tile = this.titleMask.tile;
+            var var223: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var223 = Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -393,6 +392,7 @@ class RichterDeath extends HeroDeathBase {
             }
             var var225: Float = var223;
             var var226: Int = Std.int(var225);
+            var var231: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var231 = Process.CUSTOM_STAGE_HEIGHT;
             } else {

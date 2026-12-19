@@ -45,7 +45,6 @@ class NunchuckPitcher extends en.mob.Pitcher {
     }
 
     public override function reveal(): Void {
-        var var5: Int;
         if (!this.hidden) {
             return;
         }
@@ -53,6 +52,7 @@ class NunchuckPitcher extends en.mob.Pitcher {
         super.enableRepelling();
         if (this.revealer != null) {
             var revealer2: Entity = this.revealer;
+            var var5: Int;
             if (revealer2 == null) {
                 var5 = this.dir;
             } else {
@@ -96,8 +96,8 @@ class NunchuckPitcher extends en.mob.Pitcher {
     }
 
     public override function dropLoot(): Void {
-        var var4: User;
         super.dropLoot();
+        var var4: User;
         if (this._level == null) {
             var4 = null;
         } else {

@@ -117,9 +117,6 @@ class Scarf {
     public var isCape: Bool;
 
     public function new(m: tool.ScarfSegment.ScarfManager, scarfInf: { var attachOffX: Float; var attachOffY: Float; @:optional var color: Null<Int>; var cosOffset: Float; var count: Int; @:optional var extraSprLength: Null<Int>; var friction: Float; var gravity: Float; var maxLength: Float; var minLength: Float; var onFront: Bool; @:optional var props: { @:optional var backColor: Null<Int>; @:optional var customAttach: String; @:optional var depthScaleFactor: Null<Float>; @:optional var isCape: Null<Bool>; @:optional var linkTo: Null<Int>; @:optional var lockBehind: Null<Bool>; @:optional var oscilFactor: Null<Float>; @:optional var rotScale: Null<Float>; }; @:optional var sprId: String; var thickness: Float; }) {
-        var manager2: tool.ScarfSegment.ScarfManager;
-        var var19: tool.Cooldown.ScarfSegment;
-        var scarfSegment: tool.Cooldown.ScarfSegment;
         this.isCape = false;
         this.isRigidScarf = false;
         this.customAttach = null;
@@ -136,12 +133,15 @@ class Scarf {
         this.segs = ([] : Array<tool.Cooldown.ScarfSegment>);
         var infosCount: Int = this.infos.count;
         for (i in 0...infosCount) {
+            var manager2: tool.ScarfSegment.ScarfManager;
             manager2 = this.manager;
+            var var19: tool.Cooldown.ScarfSegment;
             if (i > 0) {
                 var19 = this.segs[this.segs.length - 1];
             } else {
                 var19 = null;
             }
+            var scarfSegment: tool.Cooldown.ScarfSegment;
             scarfSegment = new tool.Cooldown.ScarfSegment(manager2, this, var19, i / (this.infos.count - 1), this.infos);
             if (this.linkedScarf != null) {
                 scarfSegment.linkedSeg = this.linkedScarf.segs[i];

@@ -20,9 +20,6 @@ class CandlePendulum extends en.deco.Pendulum {
     }
 
     public override function initGfx(): Void {
-        var var75: LibGroup;
-        var var87: Bool;
-        var get2: LibGroup;
         this.sbChain = this._level.sbPendulum_ChainBack;
         super.initGfx();
         var rand: ((Int) -> Int) = this._level.lDisp.rng.random;
@@ -37,18 +34,21 @@ class CandlePendulum extends en.deco.Pendulum {
         if (tname == null || 0 < 0 || !slib2.groups.exists(tname) || (slib2.groups.get(tname) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + tname;
         }
+        var var75: LibGroup;
         if (tname == null) {
             var75 = slib2.currentGroup;
         } else {
             var75 = slib2.groups.get(tname);
         }
         var dcFrame: Int = (null == null ? Std.random : null)(var75.frames.length);
+        var var87: Bool;
         if (Main.ME != null && Main.ME.options.noBlood == false) {
             var87 = false;
         } else {
             var slib3: SpriteLib = this._level.slib;
             var var84: String = tname + "_noblood";
             if (var84 != null && dcFrame >= 0 && slib3.groups.exists(var84)) {
+                var get2: LibGroup;
                 get2 = slib3.groups.get(var84);
                 var87 = dcFrame < get2.frames.length && get2.frames[dcFrame] != null;
             } else {
@@ -116,8 +116,6 @@ class CandlePendulum extends en.deco.Pendulum {
     }
 
     public override function initTingle(dir: Int, fromHero: Bool): Void {
-        var var29: Float;
-        var var68: Float;
         super.initTingle(dir, fromHero);
         if (en.deco.CandlePendulum.tingleSounds == null) {
             en.deco.CandlePendulum.tingleSounds = [(cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage2.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage3.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage4.wav", hxd.res.Sound) : hxd.res.Sound)];
@@ -125,11 +123,13 @@ class CandlePendulum extends en.deco.Pendulum {
         if (fromHero && !this.cd.fastCheck.exists(832569344)) {
             var lAudio2: LevelAudio = this._level.lAudio;
             var var59: hxd.res.Sound = en.deco.CandlePendulum.tingleSounds[Std.random(en.deco.CandlePendulum.tingleSounds.length)];
+            var var29: Float;
             if (this.spr != null) {
                 var29 = this.spr.x;
             } else {
                 var29 = (this.cx + this.xr) * 24.0;
             }
+            var var68: Float;
             if (this.spr != null) {
                 var68 = this.spr.y;
             } else {

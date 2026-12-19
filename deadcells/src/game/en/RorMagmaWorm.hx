@@ -44,8 +44,6 @@ class RorMagmaWorm extends Entity {
     }
 
     public override function initGfx(): Void {
-        var var35: h2d.col.IPoint;
-        var var167: h2d.col.IPoint;
         super.initGfx();
         var glowPower: Float = 0.5;
         var friendsAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Friends);
@@ -64,6 +62,7 @@ class RorMagmaWorm extends Entity {
             bodySprPivot.usingFactor = true;
             bodySprPivot.isUndefined = false;
             this.spr.addChild(bodySpr);
+            var var35: h2d.col.IPoint;
             if (!bodySpr.destroyed && bodySpr.lib != null && bodySpr.groupName != null && bodySpr.frameData != null) {
                 var bodySprFrameData: FrameData = bodySpr.frameData;
                 bodySpr.rawTile.setPosition(bodySprFrameData.x, bodySprFrameData.y);
@@ -115,6 +114,7 @@ class RorMagmaWorm extends Entity {
         tailSprPivot.usingFactor = true;
         tailSprPivot.isUndefined = false;
         this.spr.addChild(tailSpr);
+        var var167: h2d.col.IPoint;
         if (!tailSpr.destroyed && tailSpr.lib != null && tailSpr.groupName != null && tailSpr.frameData != null) {
             var tailSprFrameData: FrameData = tailSpr.frameData;
             tailSpr.rawTile.setPosition(tailSprFrameData.x, tailSprFrameData.y);
@@ -183,69 +183,23 @@ class RorMagmaWorm extends Entity {
     }
 
     public override function postUpdate(): Void {
-        var bodySprFrameData: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid3: Float;
-        var realHei2: Float;
-        var var27: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var dNorm: Float;
-        var dirX: Float;
-        var dirY: Float;
-        var var153: Float;
-        var posX: Float;
-        var var163: Float;
-        var posY: Float;
-        var sBatch: HSpriteBatch;
-        var bodySprFrameData2: FrameData;
-        var realX3: Float;
-        var realY3: Float;
-        var realWid2: Float;
-        var realHei3: Float;
-        var var190: h2d.col.IPoint;
-        var rawTileWidth2: Float;
-        var rawTileHeight2: Float;
-        var leftX: Float;
-        var bodySprFrameData3: FrameData;
-        var realX4: Float;
-        var realY4: Float;
-        var realWid4: Float;
-        var realHei4: Float;
-        var var279: h2d.col.IPoint;
-        var rawTileWidth3: Float;
-        var rawTileHeight3: Float;
-        var leftY: Float;
-        var bodySprFrameData4: FrameData;
-        var realX5: Float;
-        var realY5: Float;
-        var realWid5: Float;
-        var realHei5: Float;
-        var var373: h2d.col.IPoint;
-        var rawTileWidth4: Float;
-        var rawTileHeight4: Float;
-        var rightX: Float;
-        var bodySprFrameData5: FrameData;
-        var realX6: Float;
-        var realY6: Float;
-        var realWid6: Float;
-        var realHei6: Float;
-        var var464: h2d.col.IPoint;
-        var rawTileWidth5: Float;
-        var rawTileHeight5: Float;
-        var rightY: Float;
         super.postUpdate();
         if (!this.cd._hasSetF(283115520, 0.1 * this.cd.baseFps, false)) {
             var bodyHeight: Int = 0;
             for (bodySpr in this.bodySprites) {
+                var var27: h2d.col.IPoint;
                 if (!bodySpr.destroyed && bodySpr.lib != null && bodySpr.groupName != null && bodySpr.frameData != null) {
+                    var bodySprFrameData: FrameData;
                     bodySprFrameData = bodySpr.frameData;
                     bodySpr.rawTile.setPosition(bodySprFrameData.x, bodySprFrameData.y);
                     bodySpr.rawTile.setSize(bodySprFrameData.wid, bodySprFrameData.hei);
+                    var realX2: Float;
                     realX2 = bodySprFrameData.realX;
+                    var realY2: Float;
                     realY2 = bodySprFrameData.realY;
+                    var realWid3: Float;
                     realWid3 = bodySprFrameData.realWid;
+                    var realHei2: Float;
                     realHei2 = bodySprFrameData.realHei;
                     var27 = new h2d.col.IPoint();
                     if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
@@ -258,7 +212,9 @@ class RorMagmaWorm extends Entity {
                         }
                     }
                 } else {
+                    var rawTileWidth: Float;
                     rawTileWidth = bodySpr.rawTile.width;
+                    var rawTileHeight: Float;
                     rawTileHeight = bodySpr.rawTile.height;
                     var27 = new h2d.col.IPoint();
                     if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
@@ -274,33 +230,47 @@ class RorMagmaWorm extends Entity {
                 bodySpr.rawTile.dx = var27.x;
                 bodySpr.rawTile.dy = var27.y;
                 bodyHeight += bodySpr.rawTile.height;
+                var dNorm: Float;
                 dNorm = Math.sqrt(this.dx * this.dx + this.dy * this.dy);
+                var dirX: Float;
                 dirX = this.dx / dNorm;
+                var dirY: Float;
                 dirY = this.dy / dNorm;
+                var var153: Float;
                 if (this.spr != null) {
                     var153 = this.spr.x;
                 } else {
                     var153 = (this.cx + this.xr) * 24.0;
                 }
+                var posX: Float;
                 posX = var153 - dirX * bodyHeight;
+                var var163: Float;
                 if (this.spr != null) {
                     var163 = this.spr.y;
                 } else {
                     var163 = (this.cy + this.yr) * 24.0;
                 }
+                var posY: Float;
                 posY = var163 - dirY * bodyHeight;
+                var sBatch: HSpriteBatch;
                 if (this.dy > 0.0) {
                     sBatch = this._level.fx.midAddSb;
                 } else {
                     sBatch = this.fxBgBatch;
                 }
+                var var190: h2d.col.IPoint;
                 if (!bodySpr.destroyed && bodySpr.lib != null && bodySpr.groupName != null && bodySpr.frameData != null) {
+                    var bodySprFrameData2: FrameData;
                     bodySprFrameData2 = bodySpr.frameData;
                     bodySpr.rawTile.setPosition(bodySprFrameData2.x, bodySprFrameData2.y);
                     bodySpr.rawTile.setSize(bodySprFrameData2.wid, bodySprFrameData2.hei);
+                    var realX3: Float;
                     realX3 = bodySprFrameData2.realX;
+                    var realY3: Float;
                     realY3 = bodySprFrameData2.realY;
+                    var realWid2: Float;
                     realWid2 = bodySprFrameData2.realWid;
+                    var realHei3: Float;
                     realHei3 = bodySprFrameData2.realHei;
                     var190 = new h2d.col.IPoint();
                     if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
@@ -313,7 +283,9 @@ class RorMagmaWorm extends Entity {
                         }
                     }
                 } else {
+                    var rawTileWidth2: Float;
                     rawTileWidth2 = bodySpr.rawTile.width;
+                    var rawTileHeight2: Float;
                     rawTileHeight2 = bodySpr.rawTile.height;
                     var190 = new h2d.col.IPoint();
                     if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
@@ -328,14 +300,21 @@ class RorMagmaWorm extends Entity {
                 }
                 bodySpr.rawTile.dx = var190.x;
                 bodySpr.rawTile.dy = var190.y;
+                var leftX: Float;
                 leftX = posX - dirY * bodySpr.rawTile.width / 2.0;
+                var var279: h2d.col.IPoint;
                 if (!bodySpr.destroyed && bodySpr.lib != null && bodySpr.groupName != null && bodySpr.frameData != null) {
+                    var bodySprFrameData3: FrameData;
                     bodySprFrameData3 = bodySpr.frameData;
                     bodySpr.rawTile.setPosition(bodySprFrameData3.x, bodySprFrameData3.y);
                     bodySpr.rawTile.setSize(bodySprFrameData3.wid, bodySprFrameData3.hei);
+                    var realX4: Float;
                     realX4 = bodySprFrameData3.realX;
+                    var realY4: Float;
                     realY4 = bodySprFrameData3.realY;
+                    var realWid4: Float;
                     realWid4 = bodySprFrameData3.realWid;
+                    var realHei4: Float;
                     realHei4 = bodySprFrameData3.realHei;
                     var279 = new h2d.col.IPoint();
                     if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
@@ -348,7 +327,9 @@ class RorMagmaWorm extends Entity {
                         }
                     }
                 } else {
+                    var rawTileWidth3: Float;
                     rawTileWidth3 = bodySpr.rawTile.width;
+                    var rawTileHeight3: Float;
                     rawTileHeight3 = bodySpr.rawTile.height;
                     var279 = new h2d.col.IPoint();
                     if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
@@ -363,15 +344,22 @@ class RorMagmaWorm extends Entity {
                 }
                 bodySpr.rawTile.dx = var279.x;
                 bodySpr.rawTile.dy = var279.y;
+                var leftY: Float;
                 leftY = posY + dirX * bodySpr.rawTile.width / 2.0;
                 this._level.fx.riskOfRainMagmaWorm(leftX, leftY, dirX, dirY, true, sBatch);
+                var var373: h2d.col.IPoint;
                 if (!bodySpr.destroyed && bodySpr.lib != null && bodySpr.groupName != null && bodySpr.frameData != null) {
+                    var bodySprFrameData4: FrameData;
                     bodySprFrameData4 = bodySpr.frameData;
                     bodySpr.rawTile.setPosition(bodySprFrameData4.x, bodySprFrameData4.y);
                     bodySpr.rawTile.setSize(bodySprFrameData4.wid, bodySprFrameData4.hei);
+                    var realX5: Float;
                     realX5 = bodySprFrameData4.realX;
+                    var realY5: Float;
                     realY5 = bodySprFrameData4.realY;
+                    var realWid5: Float;
                     realWid5 = bodySprFrameData4.realWid;
+                    var realHei5: Float;
                     realHei5 = bodySprFrameData4.realHei;
                     var373 = new h2d.col.IPoint();
                     if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
@@ -384,7 +372,9 @@ class RorMagmaWorm extends Entity {
                         }
                     }
                 } else {
+                    var rawTileWidth4: Float;
                     rawTileWidth4 = bodySpr.rawTile.width;
+                    var rawTileHeight4: Float;
                     rawTileHeight4 = bodySpr.rawTile.height;
                     var373 = new h2d.col.IPoint();
                     if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
@@ -399,14 +389,21 @@ class RorMagmaWorm extends Entity {
                 }
                 bodySpr.rawTile.dx = var373.x;
                 bodySpr.rawTile.dy = var373.y;
+                var rightX: Float;
                 rightX = posX + dirY * bodySpr.rawTile.width / 2.0;
+                var var464: h2d.col.IPoint;
                 if (!bodySpr.destroyed && bodySpr.lib != null && bodySpr.groupName != null && bodySpr.frameData != null) {
+                    var bodySprFrameData5: FrameData;
                     bodySprFrameData5 = bodySpr.frameData;
                     bodySpr.rawTile.setPosition(bodySprFrameData5.x, bodySprFrameData5.y);
                     bodySpr.rawTile.setSize(bodySprFrameData5.wid, bodySprFrameData5.hei);
+                    var realX6: Float;
                     realX6 = bodySprFrameData5.realX;
+                    var realY6: Float;
                     realY6 = bodySprFrameData5.realY;
+                    var realWid6: Float;
                     realWid6 = bodySprFrameData5.realWid;
+                    var realHei6: Float;
                     realHei6 = bodySprFrameData5.realHei;
                     var464 = new h2d.col.IPoint();
                     if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
@@ -419,7 +416,9 @@ class RorMagmaWorm extends Entity {
                         }
                     }
                 } else {
+                    var rawTileWidth5: Float;
                     rawTileWidth5 = bodySpr.rawTile.width;
+                    var rawTileHeight5: Float;
                     rawTileHeight5 = bodySpr.rawTile.height;
                     var464 = new h2d.col.IPoint();
                     if (!bodySpr.pivot.isUndefined && !bodySpr.pivot.usingFactor) {
@@ -434,6 +433,7 @@ class RorMagmaWorm extends Entity {
                 }
                 bodySpr.rawTile.dx = var464.x;
                 bodySpr.rawTile.dy = var464.y;
+                var rightY: Float;
                 rightY = posY - dirX * bodySpr.rawTile.width / 2.0;
                 this._level.fx.riskOfRainMagmaWorm(rightX, rightY, dirX, dirY, false, sBatch);
             }

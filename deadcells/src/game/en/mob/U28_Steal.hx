@@ -236,28 +236,28 @@ class U28_Steal extends en.Mob {
     }
 
     public function getGoldPile(): Void {
-        var cx2: Float;
-        var cy2: Float;
-        var pileCx: Float;
-        var pileCy: Float;
-        var lAudio2: LevelAudio;
-        var loadCache2: hxd.res.Sound;
-        var goldPile2: en.inter.PileOfGold;
-        var goldPile3: en.inter.PileOfGold;
-        var s: Event;
         for (pile in (cast pr.Level.inlineL41(this._level.entitiesByClass, 43511) : Array<en.inter.PileOfGold>)) {
+            var cx2: Float;
             cx2 = this.cx;
+            var cy2: Float;
             cy2 = this.cy;
+            var pileCx: Float;
             pileCx = pile.cx;
+            var pileCy: Float;
             pileCy = pile.cy;
             if (Math.sqrt((cx2 - pileCx) * (cx2 - pileCx) + (cy2 - pileCy) * (cy2 - pileCy)) < 5.0) {
                 super.lookAt(pile);
                 this.goldPile = pile;
                 this.onGoldPile = true;
+                var lAudio2: LevelAudio;
                 lAudio2 = this._level.lAudio;
+                var loadCache2: hxd.res.Sound;
                 loadCache2 = (cast hxd.Res.get_loader().loadCache("sfx/enm/bank_steal_rummage.wav", hxd.res.Sound) : hxd.res.Sound);
+                var goldPile2: en.inter.PileOfGold;
                 goldPile2 = this.goldPile;
+                var goldPile3: en.inter.PileOfGold;
                 goldPile3 = this.goldPile;
+                var s: Event;
                 s = lAudio2.playEventAt(loadCache2, (goldPile2.cx + goldPile2.xr) * 24.0, (goldPile3.cy + goldPile3.yr) * 24.0 - goldPile3.hei * 0.5, null, null, null);
                 s.holdWhile(function(): Bool {
         if (this.onGoldPile) {
@@ -870,12 +870,11 @@ class U28_Steal extends en.Mob {
     }
 
     public function stealMoneyToHero(hero: Entity, count: Int): Void {
-        var var31: Float;
-        var var54: Int;
         if (hero._level.game.data.money == 0) {
             return;
         }
         var loosedGoldFact: Float = 0.0;
+        var var31: Float;
         if (hero._level.game.data.money < count) {
             var31 = count / hero._level.game.data.money;
             loosedGoldFact = var31;
@@ -892,6 +891,7 @@ class U28_Steal extends en.Mob {
             var fx2: Fx = this._level.fx;
             var var43: Float = aTarget2.cx + aTarget2.xr;
             var var53: Float = (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5;
+            var var54: Int;
             if (aTarget4 == null) {
                 var54 = this.dir;
             } else {
@@ -902,214 +902,42 @@ class U28_Steal extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var8: LevelMap;
-        var var108: LevelMap;
-        var cx2: Int;
-        var var111: Int;
-        var yr2: Float;
-        var var12: LevelMap;
-        var groundYr: Float;
-        var var22: Bool;
-        var var134: LevelMap;
-        var var136: Int;
-        var var137: Int;
-        var var27: Room;
-        var var166: LevelMap;
-        var var29: Room;
-        var var173: LevelMap;
-        var var28: Bool;
-        var var21: Float;
-        var var32: Float;
-        var var33: Bool;
-        var var194: Int;
-        var var205: LevelMap;
-        var var208: LevelMap;
-        var cx4: Int;
-        var var213: Int;
-        var yr3: Float;
-        var var233: LevelMap;
-        var var40: Bool;
-        var var245: LevelMap;
-        var var247: Int;
-        var var248: Int;
-        var var277: LevelMap;
-        var var280: LevelMap;
-        var cx5: Int;
-        var var285: Int;
-        var yr4: Float;
-        var var305: LevelMap;
-        var var42: Bool;
-        var var317: LevelMap;
-        var var319: Int;
-        var var320: Int;
-        var viewport2: Viewport;
-        var var358: Float;
-        var var35: Float;
-        var propsNear: Int;
-        var var369: Float;
-        var var377: Float;
-        var var59: Bool;
-        var var386: LevelMap;
-        var var389: LevelMap;
-        var cx6: Int;
-        var var394: Int;
-        var yr5: Float;
-        var var414: LevelMap;
-        var var61: Bool;
-        var var428: LevelMap;
-        var var430: Int;
-        var var431: Int;
-        var var452: Bool;
-        var aTarget5: Entity;
-        var var472: Int;
-        var var486: Bool;
-        var aTarget6: Entity;
-        var var68: Bool;
-        var var496: LevelMap;
-        var cx7: Int;
-        var cy2: Int;
-        var var528: Bool;
-        var var537: Int;
-        var var550: Int;
-        var var559: Int;
-        var var571: Int;
-        var var572: Int;
-        var var573: Int;
-        var var574: Int;
-        var var73: Int;
-        var var576: LevelMap;
-        var var609: LevelMap;
-        var var78: Bool;
-        var var663: LevelMap;
-        var var665: Int;
-        var var668: Int;
-        var var80: Bool;
-        var var81: SpotFlags;
-        var var676: Int;
-        var var682: LevelMap;
-        var var24: LevelMap;
-        var var82: Bool;
-        var var773: LevelMap;
-        var var775: Int;
-        var var778: Int;
-        var var83: Bool;
-        var var783: SpotFlags;
-        var var787: Int;
-        var var792: Bool;
-        var var795: Int;
-        var var796: Int;
-        var var798: Int;
-        var var800: Int;
-        var var801: Bool;
-        var var802: Int;
-        var var803: Int;
-        var var804: Int;
-        var var805: Int;
-        var var807: Int;
-        var var811: Int;
-        var var87: Int;
-        var var88: Int;
-        var var812: Bool;
-        var var90: Int;
-        var var815: LevelMap;
-        var wid2: Int;
-        var var834: Bool;
-        var wid3: Int;
-        var var848: LevelMap;
-        var var854: Array<Int>;
-        var var855: Int;
-        var var857: Int;
-        var var859: Int;
-        var var96: Bool;
-        var var902: LevelMap;
-        var var904: Int;
-        var wid4: Int;
-        var var907: Int;
-        var var98: Bool;
-        var fastSpots2: Array<SpotFlags>;
-        var var912: SpotFlags;
-        var var916: Int;
-        var var922: Int;
-        var var928: Int;
-        var var931: LevelMap;
-        var wid5: Int;
-        var var953: Bool;
-        var wid6: Int;
-        var var967: LevelMap;
-        var var973: Array<Int>;
-        var var974: Int;
-        var var976: Int;
-        var var978: Int;
-        var var1022: Bool;
-        var var1024: LevelMap;
-        var var1026: Int;
-        var wid7: Int;
-        var var1029: Int;
-        var var1032: Bool;
-        var fastSpots3: Array<SpotFlags>;
-        var var1035: SpotFlags;
-        var var1039: Int;
-        var var1045: Int;
-        var var1049: Int;
-        var var1050: Int;
-        var var1051: Int;
-        var var1052: Int;
-        var var99: ((Int, Int) -> Bool);
-        var var1056: Int;
-        var var1057: Int;
-        var var1059: Int;
-        var var1061: Int;
-        var var1062: Bool;
-        var var1063: Int;
-        var var1064: Int;
-        var var1065: Int;
-        var var1066: Int;
-        var var1070: Int;
-        var var1074: Int;
-        var var1075: Int;
-        var var1076: Int;
-        var var1077: Bool;
-        var var1080: Int;
-        var var1082: Bool;
-        var var1084: Int;
-        var var1090: Int;
-        var var1092: Bool;
-        var var1094: Int;
-        var cx8: Float;
-        var cy3: Float;
-        var aTargetCx2: Float;
-        var aTargetCy: Float;
-        var var1120: Bool;
-        var var1125: Room;
-        var var1127: LevelMap;
-        var var1133: Room;
-        var var1135: LevelMap;
-        var var1139: Bool;
         if (this.cd.fastCheck.exists(73400320) || this.cd.fastCheck.exists(618659840)) {
             return;
         }
         super.behaviourAi();
+        var var22: Bool;
         if (this._level != null) {
+            var var8: LevelMap;
             if (this._level == null) {
                 var8 = null;
             } else {
                 var8 = this._level.map;
             }
             if (var8 != null) {
+                var var108: LevelMap;
                 if (this._level == null) {
                     var108 = null;
                 } else {
                     var108 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var111: Int;
                 var111 = this.cy + 1;
+                var var134: LevelMap;
+                var var136: Int;
+                var var137: Int;
                 if (cx2 < 0 || cx2 >= var108.wid || var111 < 0 || var111 >= var108.hei || var108.collisions[cx2 + var111 * var108.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var12: LevelMap;
                     if (this._level == null) {
                         var12 = null;
                     } else {
                         var12 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var12.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var22 = true;
@@ -1147,10 +975,13 @@ class U28_Steal extends en.Mob {
         } else {
             var22 = false;
         }
+        var var28: Bool;
         if (var22 && this.aTarget != null && this.cd.fastCheck.exists(1744830464) && !this.cd.fastCheck.exists(140509184) && !this.cd.fastCheck.exists(492830720)) {
+            var var27: Room;
             if (this._level == null) {
                 var27 = null;
             } else {
+                var var166: LevelMap;
                 if (this._level == null) {
                     var166 = null;
                 } else {
@@ -1159,9 +990,11 @@ class U28_Steal extends en.Mob {
                 var27 = var166.getRoomAt(this.cx, this.cy);
             }
             var aTarget2: Entity = this.aTarget;
+            var var29: Room;
             if (aTarget2._level == null) {
                 var29 = null;
             } else {
+                var var173: LevelMap;
                 if (aTarget2._level == null) {
                     var173 = null;
                 } else {
@@ -1173,6 +1006,9 @@ class U28_Steal extends en.Mob {
         } else {
             var28 = false;
         }
+        var var21: Float;
+        var var32: Float;
+        var var33: Bool;
         if (var28) {
             var cx3: Float = this.cx;
             var21 = this.cy;
@@ -1185,6 +1021,7 @@ class U28_Steal extends en.Mob {
         if (var33 && Math.abs(this.cx - this.aTarget.cx) > 3.5) {
             var aTarget3: Entity = this.aTarget;
             var jumpIn2: OldSkill = this.jumpIn;
+            var var194: Int;
             if (aTarget3 == null) {
                 var194 = this.dir;
             } else {
@@ -1192,22 +1029,32 @@ class U28_Steal extends en.Mob {
             }
             jumpIn2.prepare(var194);
         }
+        var var40: Bool;
         if (this._level != null) {
+            var var205: LevelMap;
             if (this._level == null) {
                 var205 = null;
             } else {
                 var205 = this._level.map;
             }
             if (var205 != null) {
+                var var208: LevelMap;
                 if (this._level == null) {
                     var208 = null;
                 } else {
                     var208 = this._level.map;
                 }
+                var cx4: Int;
                 cx4 = this.cx;
+                var var213: Int;
                 var213 = this.cy + 1;
+                var var245: LevelMap;
+                var var247: Int;
+                var var248: Int;
                 if (cx4 < 0 || cx4 >= var208.wid || var213 < 0 || var213 >= var208.hei || var208.collisions[cx4 + var213 * var208.wid] & 1 != 0) {
+                    var yr3: Float;
                     yr3 = this.yr;
+                    var var233: LevelMap;
                     if (this._level == null) {
                         var233 = null;
                     } else {
@@ -1250,24 +1097,34 @@ class U28_Steal extends en.Mob {
         } else {
             var40 = false;
         }
+        var var42: Bool;
         if (var40 && this.aTarget != null && this.aTarget.canBeDetected() && !super.moveBlocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
             var aTarget4: Entity = this.aTarget;
             if (aTarget4._level != null) {
+                var var277: LevelMap;
                 if (aTarget4._level == null) {
                     var277 = null;
                 } else {
                     var277 = aTarget4._level.map;
                 }
                 if (var277 != null) {
+                    var var280: LevelMap;
                     if (aTarget4._level == null) {
                         var280 = null;
                     } else {
                         var280 = aTarget4._level.map;
                     }
+                    var cx5: Int;
                     cx5 = aTarget4.cx;
+                    var var285: Int;
                     var285 = aTarget4.cy + 1;
+                    var var317: LevelMap;
+                    var var319: Int;
+                    var var320: Int;
                     if (cx5 < 0 || cx5 >= var280.wid || var285 < 0 || var285 >= var280.hei || var280.collisions[cx5 + var285 * var280.wid] & 1 != 0) {
+                        var yr4: Float;
                         yr4 = aTarget4.yr;
+                        var var305: LevelMap;
                         if (aTarget4._level == null) {
                             var305 = null;
                         } else {
@@ -1316,18 +1173,26 @@ class U28_Steal extends en.Mob {
         if (var42 && this.aTarget.get_pf() != super.get_pf() && this._level.game.user.br_hasAggressiveMobs()) {
             this.teleJump.prepare(null);
         }
+        var var452: Bool;
         if (!this.cd.fastCheck.exists(1744830464) && !this.cd.fastCheck.exists(492830720)) {
+            var var35: Float;
+            var var59: Bool;
             if (pr.Game.ME.curLevel == this._level) {
                 if (this._level.viewport != null) {
+                    var viewport2: Viewport;
                     viewport2 = this._level.viewport;
+                    var var358: Float;
                     var358 = this.cx + this.xr;
                     var35 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
+                    var propsNear: Int;
                     propsNear = Std.int(cast(this._infos.props.near, Float));
+                    var var369: Float;
                     var369 = var358 * 24.0 - viewport2.x;
                     if (((viewport2.wid >> 1) + propsNear : Float) >= (var369 < 0.0 ? -var369 : var369)) {
+                        var var377: Float;
                         var377 = var35 - viewport2.y;
                         var59 = (var377 < 0.0 ? -var377 : var377) <= ((viewport2.hei >> 1) + propsNear : Float);
                     } else {
@@ -1339,23 +1204,33 @@ class U28_Steal extends en.Mob {
             } else {
                 var59 = false;
             }
+            var var61: Bool;
             if (var59) {
                 if (this._level != null) {
+                    var var386: LevelMap;
                     if (this._level == null) {
                         var386 = null;
                     } else {
                         var386 = this._level.map;
                     }
                     if (var386 != null) {
+                        var var389: LevelMap;
                         if (this._level == null) {
                             var389 = null;
                         } else {
                             var389 = this._level.map;
                         }
+                        var cx6: Int;
                         cx6 = this.cx;
+                        var var394: Int;
                         var394 = this.cy + 1;
+                        var var428: LevelMap;
+                        var var430: Int;
+                        var var431: Int;
                         if (cx6 < 0 || cx6 >= var389.wid || var394 < 0 || var394 >= var389.hei || var389.collisions[cx6 + var394 * var389.wid] & 1 != 0) {
+                            var yr5: Float;
                             yr5 = this.yr;
+                            var var414: LevelMap;
                             if (this._level == null) {
                                 var414 = null;
                             } else {
@@ -1405,11 +1280,15 @@ class U28_Steal extends en.Mob {
         } else {
             var452 = false;
         }
+        var var1120: Bool;
         if (var452) {
+            var var486: Bool;
             if (!(0.0 < this.runSkl.chargeF)) {
                 if (this.affects[8].length <= 0) {
                     if (this.affects[23].length <= 0 && this.aTarget != null) {
+                        var aTarget5: Entity;
                         aTarget5 = this.aTarget;
+                        var var472: Int;
                         if (aTarget5 == null) {
                             var472 = this.dir;
                         } else {
@@ -1425,37 +1304,54 @@ class U28_Steal extends en.Mob {
             } else {
                 var486 = false;
             }
+            var var528: Bool;
             if (var486 && this.aTarget.get_pf() == super.get_pf()) {
+                var aTarget6: Entity;
                 aTarget6 = this.aTarget;
+                var var68: Bool;
                 if (!Std.is(aTarget6, en.inter.Door) && !Std.is(aTarget6, en.active.EtheralDoorSocle)) {
                     var68 = false;
                 } else {
+                    var var496: LevelMap;
                     if (this._level == null) {
                         var496 = null;
                     } else {
                         var496 = this._level.map;
                     }
+                    var cx7: Int;
                     cx7 = aTarget6.cx;
+                    var cy2: Int;
                     cy2 = aTarget6.cy;
                     var68 = cx7 < 0 || cx7 >= var496.wid || cy2 < 0 || cy2 >= var496.hei || var496.collisions[cx7 + cy2 * var496.wid] & 1 != 0;
                 }
                 if (var68) {
                     var528 = super.sightCheckCase(aTarget6.cx - 1, aTarget6.cy, false, null) || super.sightCheckCase(aTarget6.cx + 1, aTarget6.cy, false, null);
                 } else {
+                    var var537: Int;
                     var537 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                    var var550: Int;
                     var550 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                    var var559: Int;
                     var559 = Std.int((aTarget6.cx + aTarget6.xr) * 24.0 / 24.0);
+                    var var571: Int;
                     var571 = Std.int(((aTarget6.cy + aTarget6.yr) * 24.0 - aTarget6.hei * 0.5) / 24.0);
                     if (null != null) {
+                        var var572: Int;
                         var572 = var537;
+                        var var573: Int;
                         var573 = var550;
+                        var var574: Int;
                         var574 = var559;
+                        var var73: Int;
                         var73 = var571;
+                        var var576: LevelMap;
                         if (this._level == null) {
                             var576 = null;
                         } else {
                             var576 = this._level.map;
                         }
+                        var var609: LevelMap;
+                        var var78: Bool;
                         if (var537 >= 0 && var537 < var576.wid && var550 >= 0 && var550 < var576.hei) {
                             if (var537 < 0 || var537 >= var576.wid || var550 < 0 || var550 >= var576.hei || var576.collisions[var537 + var550 * var576.wid] & 1 != 0 && var576.collisions[var537 + var550 * var576.wid] & 4 == 0) {
                                 if (false) {
@@ -1507,19 +1403,25 @@ class U28_Steal extends en.Mob {
                                 var78 = false;
                             }
                         }
+                        var var80: Bool;
                         if (!var78) {
+                            var var663: LevelMap;
                             if (this._level == null) {
                                 var663 = null;
                             } else {
                                 var663 = this._level.map;
                             }
+                            var var665: Int;
                             var665 = cast(null, Int);
+                            var var668: Int;
                             var668 = var537 + var550 * var663.wid;
                             if (var668 >= var663.fastSpots.length) {
                                 var80 = false;
                             } else {
+                                var var81: SpotFlags;
                                 var81 = var663.fastSpots[var668];
                                 if (var81 != null) {
+                                    var var676: Int;
                                     if (var665 > 31) {
                                         var676 = var81.high;
                                     } else {
@@ -1533,12 +1435,16 @@ class U28_Steal extends en.Mob {
                         } else {
                             var80 = true;
                         }
+                        var var792: Bool;
                         if (var80) {
+                            var var682: LevelMap;
                             if (this._level == null) {
                                 var682 = null;
                             } else {
                                 var682 = this._level.map;
                             }
+                            var var24: LevelMap;
+                            var var82: Bool;
                             if (var559 >= 0 && var559 < var682.wid && var571 >= 0 && var571 < var682.hei) {
                                 if (var559 < 0 || var559 >= var682.wid || var571 < 0 || var571 >= var682.hei || var682.collisions[var559 + var571 * var682.wid] & 1 != 0 && var682.collisions[var559 + var571 * var682.wid] & 4 == 0) {
                                     if (false) {
@@ -1590,19 +1496,25 @@ class U28_Steal extends en.Mob {
                                     var82 = false;
                                 }
                             }
+                            var var83: Bool;
                             if (!var82) {
+                                var var773: LevelMap;
                                 if (this._level == null) {
                                     var773 = null;
                                 } else {
                                     var773 = this._level.map;
                                 }
+                                var var775: Int;
                                 var775 = cast(null, Int);
+                                var var778: Int;
                                 var778 = var559 + var571 * var773.wid;
                                 if (var778 >= var773.fastSpots.length) {
                                     var83 = false;
                                 } else {
+                                    var var783: SpotFlags;
                                     var783 = var773.fastSpots[var778];
                                     if (var783 != null) {
+                                        var var787: Int;
                                         if (var775 > 31) {
                                             var787 = var783.high;
                                         } else {
@@ -1623,10 +1535,15 @@ class U28_Steal extends en.Mob {
                         if (var792) {
                             var528 = false;
                         } else {
+                            var var795: Int;
                             var795 = var571 - var550;
+                            var var796: Int;
                             var796 = var559 - var537;
+                            var var798: Int;
                             var798 = (var795 < 0 ? -var795 : var795);
+                            var var800: Int;
                             var800 = (var796 < 0 ? -var796 : var796);
+                            var var801: Bool;
                             var801 = var798 > var800;
                             if (var798 > var800) {
                                 var572 = var550;
@@ -1635,36 +1552,56 @@ class U28_Steal extends en.Mob {
                                 var73 = var559;
                             }
                             if (var574 < var572) {
+                                var var802: Int;
                                 var802 = var572;
                                 var572 = var574;
                                 var574 = var802;
+                                var var803: Int;
                                 var803 = var573;
                                 var573 = var73;
                                 var73 = var803;
                             }
+                            var var804: Int;
                             var804 = var574 - var572;
+                            var var805: Int;
                             var805 = var73 - var573;
+                            var var807: Int;
                             var807 = Math.floor((var73 - var573 < 0 ? -var805 : var805));
+                            var var811: Int;
                             var811 = Math.floor(var804 / 2.0);
+                            var var87: Int;
                             var87 = var573;
+                            var var88: Int;
                             var88 = (var573 < var73 ? 1 : -1);
+                            var var812: Bool;
                             var812 = true;
                             if (var801) {
+                                var var90: Int;
                                 var90 = var574 + 1;
                                 for (var813 in var572...var90) {
+                                    var var815: LevelMap;
                                     if (this._level == null) {
                                         var815 = null;
                                     } else {
                                         var815 = this._level.map;
                                     }
+                                    var var848: LevelMap;
+                                    var var854: Array<Int>;
+                                    var var855: Int;
+                                    var var857: Int;
+                                    var var859: Int;
+                                    var var96: Bool;
                                     if (var87 >= 0 && var87 < var815.wid && var813 >= 0 && var813 < var815.hei) {
+                                        var var834: Bool;
                                         if (var87 >= 0 && var87 < var815.wid && var813 >= 0 && var813 < var815.hei) {
+                                            var wid2: Int;
                                             wid2 = var815.wid;
                                             var834 = var815.collisions[var87 + var813 * var815.wid] & 1 != 0;
                                         } else {
                                             var834 = true;
                                         }
                                         if (var834) {
+                                            var wid3: Int;
                                             wid3 = var815.wid;
                                             if (var815.collisions[var87 + var813 * var815.wid] & 4 == 0) {
                                                 if (false) {
@@ -1727,21 +1664,29 @@ class U28_Steal extends en.Mob {
                                             var96 = false;
                                         }
                                     }
+                                    var var98: Bool;
                                     if (!var96) {
+                                        var var902: LevelMap;
                                         if (this._level == null) {
                                             var902 = null;
                                         } else {
                                             var902 = this._level.map;
                                         }
+                                        var var904: Int;
                                         var904 = cast(null, Int);
+                                        var wid4: Int;
                                         wid4 = var902.wid;
+                                        var var907: Int;
                                         var907 = var87 + var813 * var902.wid;
                                         if (var907 >= var902.fastSpots.length) {
                                             var98 = false;
                                         } else {
+                                            var fastSpots2: Array<SpotFlags>;
                                             fastSpots2 = cast var902.fastSpots;
+                                            var var912: SpotFlags;
                                             var912 = var902.fastSpots[var907];
                                             if (var912 != null) {
+                                                var var916: Int;
                                                 if (var904 > 31) {
                                                     var916 = var912.high;
                                                 } else {
@@ -1759,6 +1704,7 @@ class U28_Steal extends en.Mob {
                                         var812 = false;
                                         break;
                                     }
+                                    var var922: Int;
                                     var922 = var811 - var807;
                                     var811 = var922;
                                     if (var922 < 0) {
@@ -1767,21 +1713,32 @@ class U28_Steal extends en.Mob {
                                     }
                                 }
                             } else {
+                                var var928: Int;
                                 var928 = var574 + 1;
                                 for (var929 in var572...var928) {
+                                    var var931: LevelMap;
                                     if (this._level == null) {
                                         var931 = null;
                                     } else {
                                         var931 = this._level.map;
                                     }
+                                    var var967: LevelMap;
+                                    var var973: Array<Int>;
+                                    var var974: Int;
+                                    var var976: Int;
+                                    var var978: Int;
+                                    var var1022: Bool;
                                     if (var929 >= 0 && var929 < var931.wid && var87 >= 0 && var87 < var931.hei) {
+                                        var var953: Bool;
                                         if (var929 >= 0 && var929 < var931.wid && var87 >= 0 && var87 < var931.hei) {
+                                            var wid5: Int;
                                             wid5 = var931.wid;
                                             var953 = var931.collisions[var929 + var87 * var931.wid] & 1 != 0;
                                         } else {
                                             var953 = true;
                                         }
                                         if (var953) {
+                                            var wid6: Int;
                                             wid6 = var931.wid;
                                             if (var931.collisions[var929 + var87 * var931.wid] & 4 == 0) {
                                                 if (false) {
@@ -1844,21 +1801,29 @@ class U28_Steal extends en.Mob {
                                             var1022 = false;
                                         }
                                     }
+                                    var var1032: Bool;
                                     if (!var1022) {
+                                        var var1024: LevelMap;
                                         if (this._level == null) {
                                             var1024 = null;
                                         } else {
                                             var1024 = this._level.map;
                                         }
+                                        var var1026: Int;
                                         var1026 = cast(null, Int);
+                                        var wid7: Int;
                                         wid7 = var1024.wid;
+                                        var var1029: Int;
                                         var1029 = var929 + var87 * var1024.wid;
                                         if (var1029 >= var1024.fastSpots.length) {
                                             var1032 = false;
                                         } else {
+                                            var fastSpots3: Array<SpotFlags>;
                                             fastSpots3 = cast var1024.fastSpots;
+                                            var var1035: SpotFlags;
                                             var1035 = var1024.fastSpots[var1029];
                                             if (var1035 != null) {
+                                                var var1039: Int;
                                                 if (var1026 > 31) {
                                                     var1039 = var1035.high;
                                                 } else {
@@ -1876,6 +1841,7 @@ class U28_Steal extends en.Mob {
                                         var812 = false;
                                         break;
                                     }
+                                    var var1045: Int;
                                     var1045 = var811 - var807;
                                     var811 = var1045;
                                     if (var1045 < 0) {
@@ -1887,20 +1853,30 @@ class U28_Steal extends en.Mob {
                             var528 = var812;
                         }
                     } else {
+                        var var1049: Int;
                         var1049 = var537;
+                        var var1050: Int;
                         var1050 = var550;
+                        var var1051: Int;
                         var1051 = var559;
+                        var var1052: Int;
                         var1052 = var571;
+                        var var99: ((Int, Int) -> Bool);
                         if (false) {
                             var99 = this.isPositionEmptyWithoutOneWay;
                         } else {
                             var99 = this.isPositionEmpty;
                         }
                         if (var99(var537, var550) && var99(var559, var571)) {
+                            var var1056: Int;
                             var1056 = var571 - var550;
+                            var var1057: Int;
                             var1057 = var559 - var537;
+                            var var1059: Int;
                             var1059 = (var1056 < 0 ? -var1056 : var1056);
+                            var var1061: Int;
                             var1061 = (var1057 < 0 ? -var1057 : var1057);
+                            var var1062: Bool;
                             var1062 = var1059 > var1061;
                             if (var1059 > var1061) {
                                 var1049 = var550;
@@ -1909,28 +1885,40 @@ class U28_Steal extends en.Mob {
                                 var1052 = var559;
                             }
                             if (var1051 < var1049) {
+                                var var1063: Int;
                                 var1063 = var1049;
                                 var1049 = var1051;
                                 var1051 = var1063;
+                                var var1064: Int;
                                 var1064 = var1050;
                                 var1050 = var1052;
                                 var1052 = var1064;
                             }
+                            var var1065: Int;
                             var1065 = var1051 - var1049;
+                            var var1066: Int;
                             var1066 = var1052 - var1050;
+                            var var1070: Int;
                             var1070 = Math.floor((var1052 - var1050 < 0 ? -var1066 : var1066));
+                            var var1074: Int;
                             var1074 = Math.floor(var1065 / 2.0);
+                            var var1075: Int;
                             var1075 = var1050;
+                            var var1076: Int;
                             var1076 = (var1050 < var1052 ? 1 : -1);
+                            var var1077: Bool;
                             var1077 = true;
                             if (var1062) {
+                                var var1080: Int;
                                 var1080 = var1051 + 1;
                                 for (var1081 in var1049...var1080) {
+                                    var var1082: Bool;
                                     var1082 = var99(var1075, var1081);
                                     if (!var1082) {
                                         var1077 = false;
                                         break;
                                     }
+                                    var var1084: Int;
                                     var1084 = var1074 - var1070;
                                     var1074 = var1084;
                                     if (var1084 < 0) {
@@ -1939,13 +1927,16 @@ class U28_Steal extends en.Mob {
                                     }
                                 }
                             } else {
+                                var var1090: Int;
                                 var1090 = var1051 + 1;
                                 for (var1091 in var1049...var1090) {
+                                    var var1092: Bool;
                                     var1092 = var99(var1091, var1075);
                                     if (!var1092) {
                                         var1077 = false;
                                         break;
                                     }
+                                    var var1094: Int;
                                     var1094 = var1074 - var1070;
                                     var1074 = var1094;
                                     if (var1094 < 0) {
@@ -1964,9 +1955,13 @@ class U28_Steal extends en.Mob {
                 var528 = false;
             }
             if (var528 && this.aTarget.canBeDetected()) {
+                var cx8: Float;
                 cx8 = this.cx;
+                var cy3: Float;
                 cy3 = this.cy;
+                var aTargetCx2: Float;
                 aTargetCx2 = this.aTarget.cx;
+                var aTargetCy: Float;
                 aTargetCy = this.aTarget.cy;
                 var1120 = Math.sqrt((cx8 - aTargetCx2) * (cx8 - aTargetCx2) + (cy3 - aTargetCy) * (cy3 - aTargetCy)) > 7.5;
             } else {
@@ -1975,10 +1970,13 @@ class U28_Steal extends en.Mob {
         } else {
             var1120 = false;
         }
+        var var1139: Bool;
         if (var1120 && this.aTarget != null) {
+            var var1125: Room;
             if (this._level == null) {
                 var1125 = null;
             } else {
+                var var1127: LevelMap;
                 if (this._level == null) {
                     var1127 = null;
                 } else {
@@ -1987,9 +1985,11 @@ class U28_Steal extends en.Mob {
                 var1125 = var1127.getRoomAt(this.cx, this.cy);
             }
             var aTarget7: Entity = this.aTarget;
+            var var1133: Room;
             if (aTarget7._level == null) {
                 var1133 = null;
             } else {
+                var var1135: LevelMap;
                 if (aTarget7._level == null) {
                     var1135 = null;
                 } else {
@@ -2014,11 +2014,11 @@ class U28_Steal extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var19: Int;
-        var var7: Bool;
         super.postUpdate();
+        var var7: Bool;
         if (this.cd.fastCheck.exists(140509184) && this.cd.fastCheck.exists(1744830464) && this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
+            var var19: Int;
             if (aTarget2 == null) {
                 var19 = this.dir;
             } else {
@@ -2036,7 +2036,6 @@ class U28_Steal extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var98: Int;
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(316669952, 10.0 * this.cd.baseFps, false);
@@ -2049,6 +2048,7 @@ class U28_Steal extends en.Mob {
             var fx2: Fx = this._level.fx;
             var var85: Float = goldPile2.cx + goldPile2.xr;
             var var97: Float = (goldPile3.cy + goldPile3.yr) * 24.0 - goldPile3.hei * 0.5;
+            var var98: Int;
             if (goldPile4 == null) {
                 var98 = this.dir;
             } else {

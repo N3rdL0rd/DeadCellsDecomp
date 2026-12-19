@@ -60,8 +60,6 @@ class CollectorTransform extends KeyframesCinematic {
     }
 
     public override function onResize(): Void {
-        var var38: Int;
-        var var45: Int;
         super.onResize();
         if (this.endMask != null) {
             this.endMask.clear();
@@ -87,12 +85,14 @@ class CollectorTransform extends KeyframesCinematic {
             this.startMask.clear();
             this.startMask.beginFill(16777215, 1.0);
             var startMask2: h2d.Graphics = this.startMask;
+            var var38: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var38 = Process.CUSTOM_STAGE_WIDTH;
             } else {
                 var38 = hxd.Window.getInstance().get_width();
             }
             var var40: Float = var38;
+            var var45: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var45 = Process.CUSTOM_STAGE_HEIGHT;
             } else {

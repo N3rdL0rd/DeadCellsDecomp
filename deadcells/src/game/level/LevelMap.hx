@@ -139,23 +139,12 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function init(): Void {
-        var var9: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<Dynamic>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<{ @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; }>; @:optional var lightColors: Array<Dynamic>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; };
-        var var89: Int;
-        var var92: Int;
-        var hei2: Int;
-        var var35: Bool;
-        var var36: Bool;
-        var ly: Int;
-        var d: Int;
-        var collisions2: Array<Int>;
-        var var190: Int;
-        var c: Int;
-        var c1: Int;
         if (this.initDone) {
             return;
         }
         this.initDone = true;
         this.set_infos(Data.level.byId.get(this.id));
+        var var9: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<Dynamic>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<{ @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; }>; @:optional var lightColors: Array<Dynamic>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; };
         if (this.forcedBiome != null) {
             var9 = Data.biome.byId.get(this.forcedBiome);
         } else {
@@ -191,8 +180,10 @@ class LevelMap implements hxbit.Serializable {
             if (r == null) {
                 continue;
             }
+            var var89: Int;
             var89 = r.x + r.wid;
             for (cx in r.x...var89) {
+                var var92: Int;
                 var92 = r.y + r.hei;
                 for (cy in r.y...var92) {
                     this.cellToRoom[cx + cy * this.wid] = r.id;
@@ -201,8 +192,10 @@ class LevelMap implements hxbit.Serializable {
         }
         var wid2: Int = this.wid;
         for (cx1 in 0...wid2) {
+            var hei2: Int;
             hei2 = this.hei;
             for (cy1 in 0...hei2) {
+                var var35: Bool;
                 if (cy1 >= 2) {
                     if (this.collisions[cx1 + cy1 * this.wid] & 16 != 0) {
                         if (this.collisions[cx1 + (cy1 - 2) * this.wid] & 16 == 0) {
@@ -216,17 +209,22 @@ class LevelMap implements hxbit.Serializable {
                 } else {
                     var35 = false;
                 }
+                var var36: Bool;
                 if (var35) {
                     var36 = cx1 < 0 || cx1 >= this.wid || cy1 - 2 < 0 || cy1 - 2 >= this.hei || this.collisions[cx1 + (cy1 - 2) * this.wid] & 1 != 0;
                 } else {
                     var36 = false;
                 }
                 if (var36) {
+                    var ly: Int;
                     ly = cy1;
                     while (this.collisions[cx1 + ly * this.wid] & 16 != 0) {
+                        var d: Int;
                         d = this.collisions[cx1 + ly * this.wid];
                         d = d & -17;
+                        var collisions2: Array<Int>;
                         collisions2 = this.collisions;
+                        var var190: Int;
                         var190 = cx1 + ly * this.wid;
                         collisions2[var190] = d;
                         ly++;
@@ -235,7 +233,9 @@ class LevelMap implements hxbit.Serializable {
                 if (cy1 < this.hei - 1) {
                     if (this.collisions[cx1 + cy1 * this.wid] & 512 != 0) {
                         if (this.collisions[cx1 + (cy1 + 1) * this.wid] & 1 == 0) {
+                            var c: Int;
                             c = this.collisions[cx1 + (cy1 + 1) * this.wid];
+                            var c1: Int;
                             c1 = c | 1 | 8 | 128 | 2;
                             c = c1;
                             this.collisions[cx1 + (cy1 + 1) * this.wid] = c1;
@@ -252,12 +252,10 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function topWallTopDist(x: Int, y: Int, dir: Int): Int {
-        var var13: Bool;
-        var var108: Bool;
-        var var17: Bool;
         var d: Int = 0;
         while (y - d > 0) {
             var var20: Int = y - d - 1;
+            var var13: Bool;
             if (x >= 0 && x < this.wid && y - d - 1 >= 0 && y - d - 1 < this.hei) {
                 if (this.collisions[x + var20 * this.wid] & 8 != 0) {
                     if (x < 0 || x >= this.wid || var20 + 1 < 0 || var20 + 1 >= this.hei || this.collisions[x + (var20 + 1) * this.wid] & 1 != 0) {
@@ -275,6 +273,7 @@ class LevelMap implements hxbit.Serializable {
                 return d + 1;
             }
             var var71: Int = y - d - 1;
+            var var108: Bool;
             if (!(x < 0 || x >= this.wid || y - d - 1 < 0 || y - d - 1 >= this.hei || this.collisions[x + var71 * this.wid] & 1 != 0)) {
                 var var89: Int = x + dir;
                 var var92: Int = y - d - 1;
@@ -282,6 +281,7 @@ class LevelMap implements hxbit.Serializable {
             } else {
                 var108 = true;
             }
+            var var17: Bool;
             if (!var108) {
                 var var109: Int = x + dir;
                 var var112: Int = y - d - 1;
@@ -298,329 +298,6 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function initSpots(forced: Bool = false): Void {
-        var hei2: Int;
-        var wid2: Int;
-        var v: SpotFlags;
-        var var391: Int;
-        var hei3: Int;
-        var wid11: Int;
-        var var30: Float;
-        var var31: Float;
-        var wid12: Int;
-        var var444: Float;
-        var var447: Float;
-        var var449: Float;
-        var var452: Float;
-        var wid13: Int;
-        var c: Int;
-        var collisions2: Array<Int>;
-        var wid14: Int;
-        var wid15: Int;
-        var wid16: Int;
-        var wid17: Int;
-        var var13: Bool;
-        var var528: Int;
-        var wid18: Int;
-        var var545: Bool;
-        var var546: Bool;
-        var var548: Int;
-        var wid19: Int;
-        var var565: Bool;
-        var var567: Int;
-        var wid3: Int;
-        var var32: Bool;
-        var var583: Bool;
-        var var588: Int;
-        var wid20: Int;
-        var var605: Bool;
-        var var607: Int;
-        var var609: Int;
-        var wid4: Int;
-        var var624: Bool;
-        var var626: Int;
-        var var628: Int;
-        var wid5: Int;
-        var var36: Bool;
-        var var643: Bool;
-        var var648: Int;
-        var wid21: Int;
-        var var665: Bool;
-        var var667: Int;
-        var wid22: Int;
-        var var39: Bool;
-        var var684: Bool;
-        var var689: Int;
-        var wid23: Int;
-        var var706: Bool;
-        var var708: Int;
-        var var710: Int;
-        var wid24: Int;
-        var var727: Bool;
-        var var729: Int;
-        var var731: Int;
-        var wid6: Int;
-        var var40: Bool;
-        var var747: Bool;
-        var mKind: String;
-        var mCx: Int;
-        var var934: Float;
-        var mCy: Int;
-        var mCx2: Int;
-        var var943: Float;
-        var mCy2: Int;
-        var mCx3: Int;
-        var var952: Float;
-        var mCy3: Int;
-        var mCx4: Int;
-        var var963: Float;
-        var mCy4: Int;
-        var mWidth: Int;
-        var mHeight: Int;
-        var mCx5: Int;
-        var var977: Int;
-        var mCy5: Int;
-        var var983: Int;
-        var wid25: Int;
-        var var1000: Bool;
-        var mCx6: Int;
-        var var1004: Int;
-        var mCy6: Int;
-        var var1010: Int;
-        var wid26: Int;
-        var var1027: Bool;
-        var mCx7: Int;
-        var var1033: Int;
-        var mCy7: Int;
-        var var1037: Int;
-        var wid27: Int;
-        var var1054: Bool;
-        var mCx8: Int;
-        var var1060: Int;
-        var mCy8: Int;
-        var var1064: Int;
-        var wid28: Int;
-        var var1081: Bool;
-        var mCx9: Int;
-        var var1087: Float;
-        var mCy9: Int;
-        var mWidth2: Int;
-        var mHeight2: Int;
-        var mCx10: Int;
-        var var1102: Float;
-        var mCy10: Int;
-        var mWidth3: Int;
-        var var1111: Int;
-        var mHeight3: Int;
-        var var1115: Int;
-        var mCx11: Int;
-        var var1121: Float;
-        var mCy11: Int;
-        var mCx12: Int;
-        var var1132: Float;
-        var mCy12: Int;
-        var mWidth4: Int;
-        var var1141: Int;
-        var mHeight4: Int;
-        var var1145: Int;
-        var mCx13: Int;
-        var var1151: Float;
-        var mCy13: Int;
-        var mWidth5: Int;
-        var mHeight5: Int;
-        var mCx14: Int;
-        var var1166: Float;
-        var mCy14: Int;
-        var mWidth6: Int;
-        var mHeight6: Int;
-        var mCx15: Int;
-        var var1181: Float;
-        var mCy15: Int;
-        var mWidth7: Int;
-        var mHeight7: Int;
-        var var1192: Int;
-        var mCx16: Int;
-        var var1198: Float;
-        var mCy16: Int;
-        var mWidth8: Int;
-        var mHeight8: Int;
-        var mCx17: Int;
-        var var1213: Float;
-        var mCy17: Int;
-        var mWidth9: Int;
-        var mHeight9: Int;
-        var mCx18: Int;
-        var var1228: Float;
-        var mCy18: Int;
-        var mCx19: Int;
-        var var1239: Float;
-        var mCy19: Int;
-        var mWidth10: Int;
-        var mHeight10: Int;
-        var mCx20: Int;
-        var var1254: Float;
-        var mCy20: Int;
-        var mWidth11: Int;
-        var mHeight11: Int;
-        var mCx21: Int;
-        var var1269: Float;
-        var mCy21: Int;
-        var mWidth12: Int;
-        var mHeight12: Int;
-        var mCx22: Int;
-        var var1284: Float;
-        var mCy22: Int;
-        var mCx23: Int;
-        var var1294: Int;
-        var mWidth13: Int;
-        var var1299: Float;
-        var mCy23: Int;
-        var var1302: Int;
-        var mHeight13: Int;
-        var mWidth14: Int;
-        var mHeight14: Int;
-        var mCx24: Int;
-        var var1317: Float;
-        var mCy24: Int;
-        var mWidth15: Int;
-        var mHeight15: Int;
-        var mCx25: Int;
-        var var1330: Int;
-        var mCy25: Int;
-        var var1334: Int;
-        var wid29: Int;
-        var var1351: Bool;
-        var mCx26: Int;
-        var var1357: Float;
-        var mCy26: Int;
-        var mKind2: String;
-        var mWidth16: Int;
-        var mHeight16: Int;
-        var mCx27: Int;
-        var var1464: Int;
-        var mCy27: Int;
-        var var1468: Int;
-        var wid30: Int;
-        var var1471: Int;
-        var var1473: Bool;
-        var fastSpots2: Array<SpotFlags>;
-        var var1476: SpotFlags;
-        var var1480: Int;
-        var mCx28: Int;
-        var var1490: Float;
-        var mCy28: Int;
-        var mWidth17: Int;
-        var mHeight17: Int;
-        var mCx29: Int;
-        var var1505: Float;
-        var mCy29: Int;
-        var mWidth18: Int;
-        var mHeight18: Int;
-        var mCx30: Int;
-        var var1522: Float;
-        var mCy30: Int;
-        var mWidth19: Int;
-        var var1531: Int;
-        var mHeight19: Int;
-        var var1535: Int;
-        var mCx31: Int;
-        var var1541: Float;
-        var mCy31: Int;
-        var hei4: Int;
-        var wid32: Int;
-        var var1567: Bool;
-        var var1569: Int;
-        var wid33: Int;
-        var var1586: Bool;
-        var wid34: Int;
-        var var1592: Int;
-        var var1595: Bool;
-        var fastSpots3: Array<SpotFlags>;
-        var var1598: SpotFlags;
-        var var1602: Int;
-        var var1608: Bool;
-        var wid35: Int;
-        var var1615: Int;
-        var var1618: Bool;
-        var fastSpots4: Array<SpotFlags>;
-        var var1621: SpotFlags;
-        var var1625: Int;
-        var var1631: Bool;
-        var var1639: Int;
-        var wid36: Int;
-        var var1656: Bool;
-        var var1658: Int;
-        var wid37: Int;
-        var var1675: Bool;
-        var var1677: Int;
-        var wid38: Int;
-        var var1696: Bool;
-        var var1705: Float;
-        var var1706: Float;
-        var var1710: Int;
-        var var1713: Int;
-        var wid39: Int;
-        var var1730: Bool;
-        var var1732: Int;
-        var var1735: Int;
-        var wid7: Int;
-        var var1751: Bool;
-        var var1759: Int;
-        var wid40: Int;
-        var var1776: Bool;
-        var var1778: Int;
-        var wid41: Int;
-        var var1797: Bool;
-        var var1806: Float;
-        var var1807: Float;
-        var var1811: Int;
-        var var1814: Int;
-        var wid42: Int;
-        var var1831: Bool;
-        var var1833: Int;
-        var var1836: Int;
-        var wid8: Int;
-        var var1852: Bool;
-        var var1860: Int;
-        var wid43: Int;
-        var var1877: Bool;
-        var var1879: Int;
-        var wid44: Int;
-        var var1896: Bool;
-        var var1898: Int;
-        var var1900: Int;
-        var wid45: Int;
-        var var1917: Bool;
-        var var1918: Bool;
-        var wid46: Int;
-        var var1936: Int;
-        var var1956: Bool;
-        var var1961: Int;
-        var wid47: Int;
-        var var1978: Bool;
-        var var1980: Int;
-        var var1982: Int;
-        var wid48: Int;
-        var var1999: Bool;
-        var var2000: Bool;
-        var wid49: Int;
-        var var2018: Int;
-        var var2038: Bool;
-        var var2043: Int;
-        var wid50: Int;
-        var var2060: Bool;
-        var var2062: Float;
-        var var2063: Float;
-        var var2065: Int;
-        var wid51: Int;
-        var var2082: Bool;
-        var wid52: Int;
-        var var2101: Bool;
-        var var2103: Float;
-        var var2104: Float;
-        var hei5: Int;
-        var var2119: Int;
-        var wid54: Int;
-        var var2136: Bool;
         this.spots = new haxe.ds.IntMap<Dynamic>();
         var k: Int = 0;
         this.spots.set(k, ([] : Array<tool.CPoint>));
@@ -691,13 +368,17 @@ class LevelMap implements hxbit.Serializable {
         if (this.fastSpots != null && forced == false) {
             var wid9: Int = this.wid;
             for (cx in 0...wid9) {
+                var hei2: Int;
                 hei2 = this.hei;
                 for (cy in 0...hei2) {
+                    var wid2: Int;
                     wid2 = this.wid;
+                    var v: SpotFlags;
                     v = this.fastSpots[cx + cy * this.wid];
                     var k_src = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32];
                     for (k in k_src) {
                         if (v != null) {
+                            var var391: Int;
                             if (k > 31) {
                                 var391 = v.high;
                             } else {
@@ -719,46 +400,67 @@ class LevelMap implements hxbit.Serializable {
             this.fastSpots = var407;
             var wid10: Int = this.wid;
             for (cx in 0...wid10) {
+                var hei3: Int;
                 hei3 = this.hei;
                 for (cy in 0...hei3) {
+                    var wid11: Int;
                     wid11 = this.wid;
                     if (this.collisions[cx + cy * this.wid] & 16 != 0) {
+                        var var30: Float;
                         var30 = cx;
+                        var var31: Float;
                         var31 = cy;
                         this.addSpot(0, var30, var31);
+                        var wid12: Int;
                         wid12 = this.wid;
                         if (this.collisions[cx + (cy - 1) * this.wid] & 16 == 0) {
+                            var var444: Float;
                             var444 = cx;
+                            var var447: Float;
                             var447 = cy - 1;
                             this.addSpot(0, var444, var447);
+                            var var449: Float;
                             var449 = cx;
+                            var var452: Float;
                             var452 = cy - 2;
                             this.addSpot(1, var449, var452);
+                            var wid13: Int;
                             wid13 = this.wid;
+                            var c: Int;
                             c = this.collisions[cx + (cy - 1) * this.wid];
                             c = c | 8;
+                            var collisions2: Array<Int>;
                             collisions2 = this.collisions;
+                            var wid14: Int;
                             wid14 = this.wid;
                             collisions2[cx + (cy - 1) * this.wid] = c;
                         }
+                        var wid15: Int;
                         wid15 = this.wid;
                         if (this.collisions[cx + (cy + 1) * this.wid] & 16 == 0) {
                             this.addSpot(2, cx, cy);
                         }
                     }
+                    var wid16: Int;
                     wid16 = this.wid;
                     if (this.collisions[cx + cy * this.wid] & 512 != 0 && cy < this.hei - 1) {
                         this.addSpot(21, cx, cy + 1);
                     }
+                    var var13: Bool;
                     if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
+                        var wid17: Int;
                         wid17 = this.wid;
                         var13 = this.collisions[cx + cy * this.wid] & 1 != 0;
                     } else {
                         var13 = true;
                     }
+                    var var546: Bool;
                     if (!var13) {
+                        var var528: Int;
                         var528 = cy + 1;
+                        var var545: Bool;
                         if (cx >= 0 && cx < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
+                            var wid18: Int;
                             wid18 = this.wid;
                             var545 = this.collisions[cx + var528 * this.wid] & 1 != 0;
                         } else {
@@ -769,16 +471,23 @@ class LevelMap implements hxbit.Serializable {
                         var546 = false;
                     }
                     if (var546) {
+                        var var548: Int;
                         var548 = cx - 1;
+                        var var565: Bool;
                         if (cx - 1 >= 0 && cx - 1 < this.wid && cy >= 0 && cy < this.hei) {
+                            var wid19: Int;
                             wid19 = this.wid;
                             var565 = this.collisions[var548 + cy * this.wid] & 1 != 0;
                         } else {
                             var565 = true;
                         }
+                        var var583: Bool;
                         if (var565) {
+                            var var567: Int;
                             var567 = cx - 1;
+                            var var32: Bool;
                             if (cx - 1 >= 0 && cx - 1 < this.wid && cy >= 0 && cy < this.hei) {
+                                var wid3: Int;
                                 wid3 = this.wid;
                                 var32 = this.collisions[var567 + cy * this.wid] & 32 != 0;
                             } else {
@@ -788,27 +497,39 @@ class LevelMap implements hxbit.Serializable {
                         } else {
                             var583 = false;
                         }
+                        var var643: Bool;
                         if (var583 && this.topWallTopDist(cx, cy, -1) >= 2) {
+                            var var588: Int;
                             var588 = cx + 1;
+                            var var605: Bool;
                             if (cx + 1 >= 0 && cx + 1 < this.wid && cy >= 0 && cy < this.hei) {
+                                var wid20: Int;
                                 wid20 = this.wid;
                                 var605 = this.collisions[var588 + cy * this.wid] & 1 != 0;
                             } else {
                                 var605 = true;
                             }
                             if (var605) {
+                                var var607: Int;
                                 var607 = cx + 1;
+                                var var609: Int;
                                 var609 = cy + 1;
+                                var var624: Bool;
                                 if (var607 >= 0 && var607 < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
+                                    var wid4: Int;
                                     wid4 = this.wid;
                                     var624 = this.collisions[var607 + var609 * this.wid] & 1 != 0;
                                 } else {
                                     var624 = true;
                                 }
                                 if (!var624) {
+                                    var var626: Int;
                                     var626 = cx + 1;
+                                    var var628: Int;
                                     var628 = cy - 1;
+                                    var var36: Bool;
                                     if (var626 >= 0 && var626 < this.wid && cy - 1 >= 0 && cy - 1 < this.hei) {
+                                        var wid5: Int;
                                         wid5 = this.wid;
                                         var36 = this.collisions[var626 + var628 * this.wid] & 1 != 0;
                                     } else {
@@ -827,16 +548,23 @@ class LevelMap implements hxbit.Serializable {
                         if (var643) {
                             this.addSpot(19, cx, cy);
                         }
+                        var var648: Int;
                         var648 = cx + 1;
+                        var var665: Bool;
                         if (cx + 1 >= 0 && cx + 1 < this.wid && cy >= 0 && cy < this.hei) {
+                            var wid21: Int;
                             wid21 = this.wid;
                             var665 = this.collisions[var648 + cy * this.wid] & 1 != 0;
                         } else {
                             var665 = true;
                         }
+                        var var684: Bool;
                         if (var665) {
+                            var var667: Int;
                             var667 = cx + 1;
+                            var var39: Bool;
                             if (cx + 1 >= 0 && cx + 1 < this.wid && cy >= 0 && cy < this.hei) {
+                                var wid22: Int;
                                 wid22 = this.wid;
                                 var39 = this.collisions[var667 + cy * this.wid] & 32 != 0;
                             } else {
@@ -846,27 +574,39 @@ class LevelMap implements hxbit.Serializable {
                         } else {
                             var684 = false;
                         }
+                        var var747: Bool;
                         if (var684 && this.topWallTopDist(cx, cy, 1) >= 2) {
+                            var var689: Int;
                             var689 = cx - 1;
+                            var var706: Bool;
                             if (cx - 1 >= 0 && cx - 1 < this.wid && cy >= 0 && cy < this.hei) {
+                                var wid23: Int;
                                 wid23 = this.wid;
                                 var706 = this.collisions[var689 + cy * this.wid] & 1 != 0;
                             } else {
                                 var706 = true;
                             }
                             if (var706) {
+                                var var708: Int;
                                 var708 = cx - 1;
+                                var var710: Int;
                                 var710 = cy + 1;
+                                var var727: Bool;
                                 if (var708 >= 0 && var708 < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
+                                    var wid24: Int;
                                     wid24 = this.wid;
                                     var727 = this.collisions[var708 + var710 * this.wid] & 1 != 0;
                                 } else {
                                     var727 = true;
                                 }
                                 if (!var727) {
+                                    var var729: Int;
                                     var729 = cx - 1;
+                                    var var731: Int;
                                     var731 = cy - 1;
+                                    var var40: Bool;
                                     if (var729 >= 0 && var729 < this.wid && cy - 1 >= 0 && cy - 1 < this.hei) {
+                                        var wid6: Int;
                                         wid6 = this.wid;
                                         var40 = this.collisions[var729 + var731 * this.wid] & 1 != 0;
                                     } else {
@@ -896,7 +636,43 @@ class LevelMap implements hxbit.Serializable {
                 }
                 for (m in (cast r.markers : Array<Marker>)) {
                     if (m.cx >= 0 && m.cx < r.wid && m.cy >= 0 && m.cy < r.hei) {
+                        var mKind: String;
                         mKind = m.kind;
+                        var mCx: Int;
+                        var var934: Float;
+                        var mCy: Int;
+                        var mCx2: Int;
+                        var var943: Float;
+                        var mCy2: Int;
+                        var mCx3: Int;
+                        var var952: Float;
+                        var mCy3: Int;
+                        var mCx4: Int;
+                        var var963: Float;
+                        var mCy4: Int;
+                        var mWidth: Int;
+                        var mWidth2: Int;
+                        var mWidth3: Int;
+                        var var1111: Int;
+                        var mWidth4: Int;
+                        var var1141: Int;
+                        var mWidth5: Int;
+                        var mWidth6: Int;
+                        var mWidth7: Int;
+                        var mWidth8: Int;
+                        var mWidth9: Int;
+                        var mWidth10: Int;
+                        var mWidth11: Int;
+                        var mWidth12: Int;
+                        var mCx23: Int;
+                        var var1294: Int;
+                        var mWidth13: Int;
+                        var var1299: Float;
+                        var mCy23: Int;
+                        var var1302: Int;
+                        var mHeight13: Int;
+                        var mWidth14: Int;
+                        var mWidth15: Int;
                         switch (mKind) {
                             case "ATDoorOrange", "ATMDoor", "BossDoor", "CardLockedDoor", "Door", "KeyLockedDoor", "MoneyDoor", "TimedDoor", "TriggeredDoor", "TwitchDoor":
                                 mCx = m.cx;
@@ -918,24 +694,37 @@ class LevelMap implements hxbit.Serializable {
                             case "AutoRetractableSpikes", "Spikes":
                                 mWidth = m.width;
                                 for (x in 0...mWidth) {
+                                    var mHeight: Int;
                                     mHeight = m.height;
                                     for (y in 0...mHeight) {
+                                        var mCx5: Int;
                                         mCx5 = m.cx;
+                                        var var977: Int;
                                         var977 = r.x + m.cx + x;
+                                        var mCy5: Int;
                                         mCy5 = m.cy;
+                                        var var983: Int;
                                         var983 = r.y + m.cy + y + 1;
+                                        var var1000: Bool;
                                         if (var977 >= 0 && var977 < this.wid && var983 >= 0 && var983 < this.hei) {
+                                            var wid25: Int;
                                             wid25 = this.wid;
                                             var1000 = this.collisions[var977 + var983 * this.wid] & 1 != 0;
                                         } else {
                                             var1000 = true;
                                         }
+                                        var var1027: Bool;
                                         if (!var1000) {
+                                            var mCx6: Int;
                                             mCx6 = m.cx;
+                                            var var1004: Int;
                                             var1004 = r.x + m.cx + x;
+                                            var mCy6: Int;
                                             mCy6 = m.cy;
+                                            var var1010: Int;
                                             var1010 = r.y + m.cy + y - 1;
                                             if (var1004 >= 0 && var1004 < this.wid && var1010 >= 0 && var1010 < this.hei) {
+                                                var wid26: Int;
                                                 wid26 = this.wid;
                                                 var1027 = this.collisions[var1004 + var1010 * this.wid] & 1 != 0;
                                             } else {
@@ -944,12 +733,18 @@ class LevelMap implements hxbit.Serializable {
                                         } else {
                                             var1027 = true;
                                         }
+                                        var var1054: Bool;
                                         if (!var1027) {
+                                            var mCx7: Int;
                                             mCx7 = m.cx;
+                                            var var1033: Int;
                                             var1033 = r.x + m.cx + x - 1;
+                                            var mCy7: Int;
                                             mCy7 = m.cy;
+                                            var var1037: Int;
                                             var1037 = r.y + m.cy + y;
                                             if (var1033 >= 0 && var1033 < this.wid && var1037 >= 0 && var1037 < this.hei) {
+                                                var wid27: Int;
                                                 wid27 = this.wid;
                                                 var1054 = this.collisions[var1033 + var1037 * this.wid] & 1 != 0;
                                             } else {
@@ -958,12 +753,18 @@ class LevelMap implements hxbit.Serializable {
                                         } else {
                                             var1054 = true;
                                         }
+                                        var var1081: Bool;
                                         if (!var1054) {
+                                            var mCx8: Int;
                                             mCx8 = m.cx;
+                                            var var1060: Int;
                                             var1060 = r.x + m.cx + x + 1;
+                                            var mCy8: Int;
                                             mCy8 = m.cy;
+                                            var var1064: Int;
                                             var1064 = r.y + m.cy + y;
                                             if (var1060 >= 0 && var1060 < this.wid && var1064 >= 0 && var1064 < this.hei) {
+                                                var wid28: Int;
                                                 wid28 = this.wid;
                                                 var1081 = this.collisions[var1060 + var1064 * this.wid] & 1 != 0;
                                             } else {
@@ -973,8 +774,11 @@ class LevelMap implements hxbit.Serializable {
                                             var1081 = true;
                                         }
                                         if (var1081) {
+                                            var mCx9: Int;
                                             mCx9 = m.cx;
+                                            var var1087: Float;
                                             var1087 = r.x + m.cx + x;
+                                            var mCy9: Int;
                                             mCy9 = m.cy;
                                             this.addSpot(17, var1087, r.y + m.cy + y);
                                         }
@@ -983,10 +787,14 @@ class LevelMap implements hxbit.Serializable {
                             case "BreakableGround":
                                 mWidth2 = m.width;
                                 for (x in 0...mWidth2) {
+                                    var mHeight2: Int;
                                     mHeight2 = m.height;
                                     for (y in 0...mHeight2) {
+                                        var mCx10: Int;
                                         mCx10 = m.cx;
+                                        var var1102: Float;
                                         var1102 = r.x + m.cx + x;
+                                        var mCy10: Int;
                                         mCy10 = m.cy;
                                         this.addSpot(22, var1102, r.y + m.cy + y);
                                     }
@@ -995,15 +803,23 @@ class LevelMap implements hxbit.Serializable {
                                 mWidth3 = m.width;
                                 var1111 = m.width + 1;
                                 for (x in -1...var1111) {
+                                    var mHeight3: Int;
                                     mHeight3 = m.height;
+                                    var var1115: Int;
                                     var1115 = m.height + 1;
                                     for (y in -1...var1115) {
+                                        var mCx11: Int;
                                         mCx11 = m.cx;
+                                        var var1121: Float;
                                         var1121 = r.x + m.cx + x;
+                                        var mCy11: Int;
                                         mCy11 = m.cy;
                                         this.addSpot(25, var1121, r.y + m.cy + y);
+                                        var mCx12: Int;
                                         mCx12 = m.cx;
+                                        var var1132: Float;
                                         var1132 = r.x + m.cx + x;
+                                        var mCy12: Int;
                                         mCy12 = m.cy;
                                         this.addSpot(30, var1132, r.y + m.cy + y);
                                     }
@@ -1012,11 +828,16 @@ class LevelMap implements hxbit.Serializable {
                                 mWidth4 = m.width;
                                 var1141 = m.width + 1;
                                 for (x in -1...var1141) {
+                                    var mHeight4: Int;
                                     mHeight4 = m.height;
+                                    var var1145: Int;
                                     var1145 = m.height + 1;
                                     for (y in -1...var1145) {
+                                        var mCx13: Int;
                                         mCx13 = m.cx;
+                                        var var1151: Float;
                                         var1151 = r.x + m.cx + x;
+                                        var mCy13: Int;
                                         mCy13 = m.cy;
                                         this.addSpot(25, var1151, r.y + m.cy + y);
                                     }
@@ -1024,10 +845,14 @@ class LevelMap implements hxbit.Serializable {
                             case "DisableMobGen":
                                 mWidth5 = m.width;
                                 for (x in 0...mWidth5) {
+                                    var mHeight5: Int;
                                     mHeight5 = m.height;
                                     for (y in 0...mHeight5) {
+                                        var mCx14: Int;
                                         mCx14 = m.cx;
+                                        var var1166: Float;
                                         var1166 = r.x + m.cx + x;
+                                        var mCy14: Int;
                                         mCy14 = m.cy;
                                         this.addSpot(26, var1166, r.y + m.cy + y);
                                     }
@@ -1035,10 +860,14 @@ class LevelMap implements hxbit.Serializable {
                             case "DisableWallGrab":
                                 mWidth6 = m.width;
                                 for (x in 0...mWidth6) {
+                                    var mHeight6: Int;
                                     mHeight6 = m.height;
                                     for (y in 0...mHeight6) {
+                                        var mCx15: Int;
                                         mCx15 = m.cx;
+                                        var var1181: Float;
                                         var1181 = r.x + m.cx + x;
+                                        var mCy15: Int;
                                         mCy15 = m.cy;
                                         this.addSpot(21, var1181, r.y + m.cy + y);
                                     }
@@ -1046,11 +875,16 @@ class LevelMap implements hxbit.Serializable {
                             case "Elevator":
                                 mWidth7 = m.width;
                                 for (x in 0...mWidth7) {
+                                    var mHeight7: Int;
                                     mHeight7 = m.height;
+                                    var var1192: Int;
                                     var1192 = (m.height : Int) - 1;
                                     for (y in 1...var1192) {
+                                        var mCx16: Int;
                                         mCx16 = m.cx;
+                                        var var1198: Float;
                                         var1198 = r.x + m.cx + x;
+                                        var mCy16: Int;
                                         mCy16 = m.cy;
                                         this.addSpot(23, var1198, r.y + m.cy + y);
                                     }
@@ -1058,10 +892,14 @@ class LevelMap implements hxbit.Serializable {
                             case "FakeSpawnCeiling":
                                 mWidth8 = m.width;
                                 for (x in 0...mWidth8) {
+                                    var mHeight8: Int;
                                     mHeight8 = m.height;
                                     for (y in 0...mHeight8) {
+                                        var mCx17: Int;
                                         mCx17 = m.cx;
+                                        var var1213: Float;
                                         var1213 = r.x + m.cx + x;
+                                        var mCy17: Int;
                                         mCy17 = m.cy;
                                         this.addSpot(32, var1213, r.y + m.cy + y);
                                     }
@@ -1069,14 +907,21 @@ class LevelMap implements hxbit.Serializable {
                             case "Lava":
                                 mWidth9 = m.width;
                                 for (x in 0...mWidth9) {
+                                    var mHeight9: Int;
                                     mHeight9 = m.height;
                                     for (y in 0...mHeight9) {
+                                        var mCx18: Int;
                                         mCx18 = m.cx;
+                                        var var1228: Float;
                                         var1228 = r.x + m.cx + x;
+                                        var mCy18: Int;
                                         mCy18 = m.cy;
                                         this.addSpot(27, var1228, r.y + m.cy + y);
+                                        var mCx19: Int;
                                         mCx19 = m.cx;
+                                        var var1239: Float;
                                         var1239 = r.x + m.cx + x;
+                                        var mCy19: Int;
                                         mCy19 = m.cy;
                                         this.addSpot(26, var1239, r.y + m.cy + y);
                                     }
@@ -1084,10 +929,14 @@ class LevelMap implements hxbit.Serializable {
                             case "NoLoot":
                                 mWidth10 = m.width;
                                 for (x in 0...mWidth10) {
+                                    var mHeight10: Int;
                                     mHeight10 = m.height;
                                     for (y in 0...mHeight10) {
+                                        var mCx20: Int;
                                         mCx20 = m.cx;
+                                        var var1254: Float;
                                         var1254 = r.x + m.cx + x;
+                                        var mCy20: Int;
                                         mCy20 = m.cy;
                                         this.addSpot(25, var1254, r.y + m.cy + y);
                                     }
@@ -1095,10 +944,14 @@ class LevelMap implements hxbit.Serializable {
                             case "NoMinimap":
                                 mWidth11 = m.width;
                                 for (x in 0...mWidth11) {
+                                    var mHeight11: Int;
                                     mHeight11 = m.height;
                                     for (y in 0...mHeight11) {
+                                        var mCx21: Int;
                                         mCx21 = m.cx;
+                                        var var1269: Float;
                                         var1269 = r.x + m.cx + x;
+                                        var mCy21: Int;
                                         mCy21 = m.cy;
                                         this.addSpot(24, var1269, r.y + m.cy + y);
                                     }
@@ -1106,10 +959,14 @@ class LevelMap implements hxbit.Serializable {
                             case "FakeBlackWall", "SecretBlackWall":
                                 mWidth12 = m.width;
                                 for (x in 0...mWidth12) {
+                                    var mHeight12: Int;
                                     mHeight12 = m.height;
                                     for (y in 0...mHeight12) {
+                                        var mCx22: Int;
                                         mCx22 = m.cx;
+                                        var var1284: Float;
                                         var1284 = r.x + m.cx + x;
+                                        var mCy22: Int;
                                         mCy22 = m.cy;
                                         this.addSpot(26, var1284, r.y + m.cy + y);
                                     }
@@ -1129,10 +986,14 @@ class LevelMap implements hxbit.Serializable {
                             case "UnstablePF":
                                 mWidth14 = m.width;
                                 for (x in 0...mWidth14) {
+                                    var mHeight14: Int;
                                     mHeight14 = m.height;
                                     for (y in 0...mHeight14) {
+                                        var mCx24: Int;
                                         mCx24 = m.cx;
+                                        var var1317: Float;
                                         var1317 = r.x + m.cx + x;
+                                        var mCy24: Int;
                                         mCy24 = m.cy;
                                         this.addSpot(23, var1317, r.y + m.cy + y);
                                     }
@@ -1140,21 +1001,31 @@ class LevelMap implements hxbit.Serializable {
                             case "Water":
                                 mWidth15 = m.width;
                                 for (x in 0...mWidth15) {
+                                    var mHeight15: Int;
                                     mHeight15 = m.height;
                                     for (y in 0...mHeight15) {
+                                        var mCx25: Int;
                                         mCx25 = m.cx;
+                                        var var1330: Int;
                                         var1330 = r.x + m.cx + x;
+                                        var mCy25: Int;
                                         mCy25 = m.cy;
+                                        var var1334: Int;
                                         var1334 = r.y + m.cy + y;
+                                        var var1351: Bool;
                                         if (var1330 >= 0 && var1330 < this.wid && var1334 >= 0 && var1334 < this.hei) {
+                                            var wid29: Int;
                                             wid29 = this.wid;
                                             var1351 = this.collisions[var1330 + var1334 * this.wid] & 1 != 0;
                                         } else {
                                             var1351 = true;
                                         }
                                         if (!var1351) {
+                                            var mCx26: Int;
                                             mCx26 = m.cx;
+                                            var var1357: Float;
                                             var1357 = r.x + m.cx + x;
+                                            var mCy26: Int;
                                             mCy26 = m.cy;
                                             this.addSpot(5, var1357, r.y + m.cy + y);
                                         }
@@ -1172,25 +1043,42 @@ class LevelMap implements hxbit.Serializable {
                 }
                 for (m in (cast r.markers : Array<Marker>)) {
                     if (m.cx >= 0 && m.cx < r.wid && m.cy >= 0 && m.cy < r.hei) {
+                        var mKind2: String;
                         mKind2 = m.kind;
+                        var mWidth16: Int;
+                        var mWidth17: Int;
+                        var mWidth18: Int;
+                        var mWidth19: Int;
+                        var var1531: Int;
                         switch (mKind2) {
                             case "AutoRetractableSpikes", "Spikes":
                                 mWidth16 = m.width;
                                 for (x in 0...mWidth16) {
+                                    var mHeight16: Int;
                                     mHeight16 = m.height;
                                     for (y in 0...mHeight16) {
+                                        var mCx27: Int;
                                         mCx27 = m.cx;
+                                        var var1464: Int;
                                         var1464 = r.x + m.cx + x;
+                                        var mCy27: Int;
                                         mCy27 = m.cy;
+                                        var var1468: Int;
                                         var1468 = r.y + m.cy + y;
+                                        var wid30: Int;
                                         wid30 = this.wid;
+                                        var var1471: Int;
                                         var1471 = var1464 + var1468 * this.wid;
+                                        var var1473: Bool;
                                         if (var1471 >= this.fastSpots.length) {
                                             var1473 = false;
                                         } else {
+                                            var fastSpots2: Array<SpotFlags>;
                                             fastSpots2 = cast this.fastSpots;
+                                            var var1476: SpotFlags;
                                             var1476 = this.fastSpots[var1471];
                                             if (var1476 != null) {
+                                                var var1480: Int;
                                                 if (31 < 17) {
                                                     var1480 = var1476.high;
                                                 } else {
@@ -1202,8 +1090,11 @@ class LevelMap implements hxbit.Serializable {
                                             }
                                         }
                                         if (var1473) {
+                                            var mCx28: Int;
                                             mCx28 = m.cx;
+                                            var var1490: Float;
                                             var1490 = r.x + m.cx + x;
+                                            var mCy28: Int;
                                             mCy28 = m.cy;
                                             this.addSpot(25, var1490, r.y + m.cy + y);
                                         }
@@ -1212,10 +1103,14 @@ class LevelMap implements hxbit.Serializable {
                             case "BreakableGround", "BreakableOneWay", "BreakableTile", "UnstablePF":
                                 mWidth17 = m.width;
                                 for (x in 0...mWidth17) {
+                                    var mHeight17: Int;
                                     mHeight17 = m.height;
                                     for (y in 0...mHeight17) {
+                                        var mCx29: Int;
                                         mCx29 = m.cx;
+                                        var var1505: Float;
                                         var1505 = r.x + m.cx + x;
+                                        var mCy29: Int;
                                         mCy29 = m.cy;
                                         this.addSpot(25, var1505, r.y + m.cy + y - 1);
                                     }
@@ -1223,10 +1118,14 @@ class LevelMap implements hxbit.Serializable {
                             case "Elevator", "FakeBlackWall", "NoMinimap", "Water":
                                 mWidth18 = m.width;
                                 for (x in 0...mWidth18) {
+                                    var mHeight18: Int;
                                     mHeight18 = m.height;
                                     for (y in 0...mHeight18) {
+                                        var mCx30: Int;
                                         mCx30 = m.cx;
+                                        var var1522: Float;
                                         var1522 = r.x + m.cx + x;
+                                        var mCy30: Int;
                                         mCy30 = m.cy;
                                         this.addSpot(25, var1522, r.y + m.cy + y);
                                     }
@@ -1235,11 +1134,16 @@ class LevelMap implements hxbit.Serializable {
                                 mWidth19 = m.width;
                                 var1531 = m.width + 1;
                                 for (x in -1...var1531) {
+                                    var mHeight19: Int;
                                     mHeight19 = m.height;
+                                    var var1535: Int;
                                     var1535 = m.height + 1;
                                     for (y in -1...var1535) {
+                                        var mCx31: Int;
                                         mCx31 = m.cx;
+                                        var var1541: Float;
                                         var1541 = r.x + m.cx + x;
+                                        var mCy31: Int;
                                         mCy31 = m.cy;
                                         this.addSpot(25, var1541, r.y + m.cy + y);
                                     }
@@ -1252,31 +1156,44 @@ class LevelMap implements hxbit.Serializable {
             }
             var wid31: Int = this.wid;
             for (cx in 0...wid31) {
+                var hei4: Int;
                 hei4 = this.hei;
                 for (cy in 0...hei4) {
+                    var var1567: Bool;
                     if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
+                        var wid32: Int;
                         wid32 = this.wid;
                         var1567 = this.collisions[cx + cy * this.wid] & 1 != 0;
                     } else {
                         var1567 = true;
                     }
                     if (var1567) {
+                        var var1569: Int;
                         var1569 = cy + 1;
+                        var var1586: Bool;
                         if (cx >= 0 && cx < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
+                            var wid33: Int;
                             wid33 = this.wid;
                             var1586 = this.collisions[cx + var1569 * this.wid] & 1 != 0;
                         } else {
                             var1586 = true;
                         }
+                        var var1608: Bool;
                         if (!var1586) {
+                            var wid34: Int;
                             wid34 = this.wid;
+                            var var1592: Int;
                             var1592 = cx + (cy + 1) * this.wid;
+                            var var1595: Bool;
                             if (var1592 >= this.fastSpots.length) {
                                 var1595 = false;
                             } else {
+                                var fastSpots3: Array<SpotFlags>;
                                 fastSpots3 = cast this.fastSpots;
+                                var var1598: SpotFlags;
                                 var1598 = this.fastSpots[var1592];
                                 if (var1598 != null) {
+                                    var var1602: Int;
                                     if (31 < 0) {
                                         var1602 = var1598.high;
                                     } else {
@@ -1291,15 +1208,22 @@ class LevelMap implements hxbit.Serializable {
                         } else {
                             var1608 = false;
                         }
+                        var var1631: Bool;
                         if (var1608) {
+                            var wid35: Int;
                             wid35 = this.wid;
+                            var var1615: Int;
                             var1615 = cx + (cy + 3) * this.wid;
+                            var var1618: Bool;
                             if (var1615 >= this.fastSpots.length) {
                                 var1618 = false;
                             } else {
+                                var fastSpots4: Array<SpotFlags>;
                                 fastSpots4 = cast this.fastSpots;
+                                var var1621: SpotFlags;
                                 var1621 = this.fastSpots[var1615];
                                 if (var1621 != null) {
+                                    var var1625: Int;
                                     if (31 < 3) {
                                         var1625 = var1621.high;
                                     } else {
@@ -1318,24 +1242,33 @@ class LevelMap implements hxbit.Serializable {
                             this.addSpot(6, cx, cy + 1);
                         }
                     } else {
+                        var var1639: Int;
                         var1639 = cy + 1;
+                        var var1656: Bool;
                         if (cx >= 0 && cx < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
+                            var wid36: Int;
                             wid36 = this.wid;
                             var1656 = this.collisions[cx + var1639 * this.wid] & 1 != 0;
                         } else {
                             var1656 = true;
                         }
                         if (!var1656) {
+                            var var1658: Int;
                             var1658 = cx + 1;
+                            var var1675: Bool;
                             if (cx + 1 >= 0 && cx + 1 < this.wid && cy >= 0 && cy < this.hei) {
+                                var wid37: Int;
                                 wid37 = this.wid;
                                 var1675 = this.collisions[var1658 + cy * this.wid] & 1 != 0;
                             } else {
                                 var1675 = true;
                             }
+                            var var1696: Bool;
                             if (!var1675) {
+                                var var1677: Int;
                                 var1677 = cx + 1;
                                 if (var1677 >= 0 && var1677 < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
+                                    var wid38: Int;
                                     wid38 = this.wid;
                                     var1696 = this.collisions[var1677 + (cy + 1) * this.wid] & 1 != 0;
                                 } else {
@@ -1345,22 +1278,32 @@ class LevelMap implements hxbit.Serializable {
                                 var1696 = false;
                             }
                             if (var1696 && this.getGroundY(cx, cy + 1) - cy >= 2) {
+                                var var1705: Float;
                                 var1705 = cx + 1;
+                                var var1706: Float;
                                 var1706 = cy;
                                 this.addSpot(7, var1705, var1706);
                                 for (d in 0...3) {
+                                    var var1710: Int;
                                     var1710 = cx + 1;
+                                    var var1713: Int;
                                     var1713 = cy + 1 + d;
+                                    var var1730: Bool;
                                     if (var1710 >= 0 && var1710 < this.wid && cy + 1 + d >= 0 && cy + 1 + d < this.hei) {
+                                        var wid39: Int;
                                         wid39 = this.wid;
                                         var1730 = this.collisions[var1710 + var1713 * this.wid] & 1 != 0;
                                     } else {
                                         var1730 = true;
                                     }
+                                    var var1751: Bool;
                                     if (!var1730) {
+                                        var var1732: Int;
                                         var1732 = cx + 1;
+                                        var var1735: Int;
                                         var1735 = cy + 2 + d;
                                         if (var1732 >= 0 && var1732 < this.wid && cy + 2 + d >= 0 && cy + 2 + d < this.hei) {
+                                            var wid7: Int;
                                             wid7 = this.wid;
                                             var1751 = this.collisions[var1732 + var1735 * this.wid] & 1 != 0;
                                         } else {
@@ -1375,16 +1318,22 @@ class LevelMap implements hxbit.Serializable {
                                     this.addSpot(15, cx, cy + 1 + d);
                                 }
                             }
+                            var var1759: Int;
                             var1759 = cx - 1;
+                            var var1776: Bool;
                             if (cx - 1 >= 0 && cx - 1 < this.wid && cy >= 0 && cy < this.hei) {
+                                var wid40: Int;
                                 wid40 = this.wid;
                                 var1776 = this.collisions[var1759 + cy * this.wid] & 1 != 0;
                             } else {
                                 var1776 = true;
                             }
+                            var var1797: Bool;
                             if (!var1776) {
+                                var var1778: Int;
                                 var1778 = cx - 1;
                                 if (var1778 >= 0 && var1778 < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
+                                    var wid41: Int;
                                     wid41 = this.wid;
                                     var1797 = this.collisions[var1778 + (cy + 1) * this.wid] & 1 != 0;
                                 } else {
@@ -1394,22 +1343,32 @@ class LevelMap implements hxbit.Serializable {
                                 var1797 = false;
                             }
                             if (var1797 && this.getGroundY(cx, cy + 1) - cy >= 2) {
+                                var var1806: Float;
                                 var1806 = cx - 1;
+                                var var1807: Float;
                                 var1807 = cy;
                                 this.addSpot(8, var1806, var1807);
                                 for (d in 0...3) {
+                                    var var1811: Int;
                                     var1811 = cx - 1;
+                                    var var1814: Int;
                                     var1814 = cy + 1 + d;
+                                    var var1831: Bool;
                                     if (var1811 >= 0 && var1811 < this.wid && cy + 1 + d >= 0 && cy + 1 + d < this.hei) {
+                                        var wid42: Int;
                                         wid42 = this.wid;
                                         var1831 = this.collisions[var1811 + var1814 * this.wid] & 1 != 0;
                                     } else {
                                         var1831 = true;
                                     }
+                                    var var1852: Bool;
                                     if (!var1831) {
+                                        var var1833: Int;
                                         var1833 = cx - 1;
+                                        var var1836: Int;
                                         var1836 = cy + 2 + d;
                                         if (var1833 >= 0 && var1833 < this.wid && cy + 2 + d >= 0 && cy + 2 + d < this.hei) {
+                                            var wid8: Int;
                                             wid8 = this.wid;
                                             var1852 = this.collisions[var1833 + var1836 * this.wid] & 1 != 0;
                                         } else {
@@ -1425,25 +1384,36 @@ class LevelMap implements hxbit.Serializable {
                                 }
                             }
                         }
+                        var var1860: Int;
                         var1860 = cy + 1;
+                        var var1877: Bool;
                         if (cx >= 0 && cx < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
+                            var wid43: Int;
                             wid43 = this.wid;
                             var1877 = this.collisions[cx + var1860 * this.wid] & 1 != 0;
                         } else {
                             var1877 = true;
                         }
                         if (var1877) {
+                            var var1879: Int;
                             var1879 = cx - 1;
+                            var var1896: Bool;
                             if (cx - 1 >= 0 && cx - 1 < this.wid && cy >= 0 && cy < this.hei) {
+                                var wid44: Int;
                                 wid44 = this.wid;
                                 var1896 = this.collisions[var1879 + cy * this.wid] & 1 != 0;
                             } else {
                                 var1896 = true;
                             }
+                            var var1918: Bool;
                             if (var1896) {
+                                var var1898: Int;
                                 var1898 = cx - 1;
+                                var var1900: Int;
                                 var1900 = cy - 1;
+                                var var1917: Bool;
                                 if (var1898 >= 0 && var1898 < this.wid && cy - 1 >= 0 && cy - 1 < this.hei) {
+                                    var wid45: Int;
                                     wid45 = this.wid;
                                     var1917 = this.collisions[var1898 + var1900 * this.wid] & 1 != 0;
                                 } else {
@@ -1453,8 +1423,11 @@ class LevelMap implements hxbit.Serializable {
                             } else {
                                 var1918 = false;
                             }
+                            var var1956: Bool;
                             if (var1918) {
+                                var var1936: Int;
                                 if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
+                                    var wid46: Int;
                                     wid46 = this.wid;
                                     if (this.collisions[cx + cy * this.wid] & 512 == 0) {
                                         var1936 = cx - 1;
@@ -1472,17 +1445,25 @@ class LevelMap implements hxbit.Serializable {
                             if (var1956) {
                                 this.addSpot(9, cx, cy);
                             }
+                            var var1961: Int;
                             var1961 = cx + 1;
+                            var var1978: Bool;
                             if (cx + 1 >= 0 && cx + 1 < this.wid && cy >= 0 && cy < this.hei) {
+                                var wid47: Int;
                                 wid47 = this.wid;
                                 var1978 = this.collisions[var1961 + cy * this.wid] & 1 != 0;
                             } else {
                                 var1978 = true;
                             }
+                            var var2000: Bool;
                             if (var1978) {
+                                var var1980: Int;
                                 var1980 = cx + 1;
+                                var var1982: Int;
                                 var1982 = cy - 1;
+                                var var1999: Bool;
                                 if (var1980 >= 0 && var1980 < this.wid && cy - 1 >= 0 && cy - 1 < this.hei) {
+                                    var wid48: Int;
                                     wid48 = this.wid;
                                     var1999 = this.collisions[var1980 + var1982 * this.wid] & 1 != 0;
                                 } else {
@@ -1492,8 +1473,11 @@ class LevelMap implements hxbit.Serializable {
                             } else {
                                 var2000 = false;
                             }
+                            var var2038: Bool;
                             if (var2000) {
+                                var var2018: Int;
                                 if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
+                                    var wid49: Int;
                                     wid49 = this.wid;
                                     if (this.collisions[cx + cy * this.wid] & 512 == 0) {
                                         var2018 = cx + 1;
@@ -1512,26 +1496,36 @@ class LevelMap implements hxbit.Serializable {
                                 this.addSpot(10, cx, cy);
                             }
                         }
+                        var var2043: Int;
                         var2043 = cy + 1;
+                        var var2060: Bool;
                         if (cx >= 0 && cx < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
+                            var wid50: Int;
                             wid50 = this.wid;
                             var2060 = this.collisions[cx + var2043 * this.wid] & 1 != 0;
                         } else {
                             var2060 = true;
                         }
                         if (var2060) {
+                            var var2062: Float;
                             var2062 = cx;
+                            var var2063: Float;
                             var2063 = cy;
                             this.addSpot(11, var2062, var2063);
+                            var var2065: Int;
                             var2065 = cy - 1;
+                            var var2082: Bool;
                             if (cx >= 0 && cx < this.wid && cy - 1 >= 0 && cy - 1 < this.hei) {
+                                var wid51: Int;
                                 wid51 = this.wid;
                                 var2082 = this.collisions[cx + var2065 * this.wid] & 1 != 0;
                             } else {
                                 var2082 = true;
                             }
+                            var var2101: Bool;
                             if (!var2082) {
                                 if (cx >= 0 && cx < this.wid && cy - 2 >= 0 && cy - 2 < this.hei) {
+                                    var wid52: Int;
                                     wid52 = this.wid;
                                     var2101 = this.collisions[cx + (cy - 2) * this.wid] & 1 != 0;
                                 } else {
@@ -1541,7 +1535,9 @@ class LevelMap implements hxbit.Serializable {
                                 var2101 = false;
                             }
                             if (var2101) {
+                                var var2103: Float;
                                 var2103 = cx;
+                                var var2104: Float;
                                 var2104 = cy;
                                 this.addSpot(16, var2103, var2104);
                                 this.addSpot(16, cx, cy - 1);
@@ -1593,9 +1589,13 @@ class LevelMap implements hxbit.Serializable {
             var sx: Int = -1;
             var wid53: Int = this.wid;
             for (cx in 0...wid53) {
+                var hei5: Int;
                 hei5 = this.hei;
+                var var2119: Int;
                 var2119 = this.hei - 1;
+                var var2136: Bool;
                 if (cx >= 0 && cx < this.wid && var2119 >= 0 && var2119 < this.hei) {
+                    var wid54: Int;
                     wid54 = this.wid;
                     var2136 = this.collisions[cx + var2119 * this.wid] & 1 != 0;
                 } else {
@@ -1619,25 +1619,25 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function addCollisionOneWayUnderWall(): Void {
-        var hei2: Int;
-        var var13: Bool;
-        var var58: Bool;
-        var d: Int;
         var wid2: Int = this.wid;
         for (cx in 0...wid2) {
+            var hei2: Int;
             hei2 = this.hei;
             for (cy in 0...hei2) {
+                var var13: Bool;
                 if (this.collisions[cx + cy * this.wid] & 8 != 0) {
                     var13 = cx < 0 || cx >= this.wid || cy - 1 < 0 || cy - 1 >= this.hei || this.collisions[cx + (cy - 1) * this.wid] & 1 != 0;
                 } else {
                     var13 = false;
                 }
+                var var58: Bool;
                 if (var13) {
                     var58 = !(cx >= 0 && cx < this.wid && cy - 2 >= 0 && cy - 2 < this.hei && this.collisions[cx + (cy - 2) * this.wid] & 512 != 0);
                 } else {
                     var58 = false;
                 }
                 if (var58) {
+                    var d: Int;
                     d = this.collisions[cx + cy * this.wid];
                     d = d | 1;
                     d = d & -129;
@@ -1650,23 +1650,20 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function addCollisionsAboveDoors(): Void {
-        var cx: Int;
-        var cy: Int;
-        var mKind: String;
-        var var87: Int;
-        var h: Int;
-        var y: Int;
-        var d: Int;
-        var collisions2: Array<Int>;
-        var var114: Int;
         for (r in this.rooms) {
             if (r == null) {
                 continue;
             }
             for (m in (cast r.markers : Array<Marker>)) {
+                var cx: Int;
                 cx = r.x + m.cx;
+                var cy: Int;
+                var y: Int;
                 cy = r.y + m.cy;
+                var mKind: String;
                 mKind = m.kind;
+                var var87: Int;
+                var h: Int;
                 switch (mKind) {
                     case "ATDoorOrange", "ATMDoor", "BossDoor", "CardLockedDoor", "KeyLockedDoor", "MoneyDoor", "TimedDoor", "TriggeredDoor", "TwitchDoor":
                         var87 = 4;
@@ -1684,9 +1681,12 @@ class LevelMap implements hxbit.Serializable {
                         if (cx < 0 || cx >= this.wid || y < 0 || y >= this.hei || this.collisions[cx + y * this.wid] & 1 != 0) {
                             break;
                         }
+                        var d: Int;
                         d = this.collisions[cx + y * this.wid];
                         d = d | 1;
+                        var collisions2: Array<Int>;
                         collisions2 = this.collisions;
+                        var var114: Int;
                         var114 = cx + y * this.wid;
                         collisions2[var114] = d;
                         y--;
@@ -1697,20 +1697,15 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function computeCollisionMarkers(): Void {
-        var mCustomId: String;
-        var colType: ColType;
-        var mWidth: Int;
-        var mHeight: Int;
-        var cx: Int;
-        var cy: Int;
-        var fromColType2: Int;
         for (r in this.rooms) {
             if (r == null) {
                 continue;
             }
             for (m in (cast r.markers : Array<Marker>)) {
                 if (m.kind == "OverrideColOutside" && r.flags.value & 8 != 0) {
+                    var mCustomId: String;
                     mCustomId = m.customId;
+                    var colType: ColType;
                     if (mCustomId == null) {
                         colType = ColType.Empty;
                     } else {
@@ -1724,12 +1719,17 @@ class LevelMap implements hxbit.Serializable {
                             default: ColType.Empty;
                         }
                     }
+                    var mWidth: Int;
                     mWidth = m.width;
                     for (xOff in 0...mWidth) {
+                        var mHeight: Int;
                         mHeight = m.height;
                         for (yOff in 0...mHeight) {
+                            var cx: Int;
                             cx = r.x + m.cx + xOff;
+                            var cy: Int;
                             cy = r.y + m.cy + yOff;
+                            var fromColType2: Int;
                             fromColType2 = CollisionData.fromColType(colType);
                             this.collisions[cx + cy * this.wid] = fromColType2;
                         }
@@ -1740,218 +1740,6 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function initDecoFlags(): Void {
-        var cx: Int;
-        var hei2: Int;
-        var wid2: Int;
-        var wid5: Int;
-        var wid6: Int;
-        var var87: Int;
-        var decoGrid2: Array<Int>;
-        var wid7: Int;
-        var wid8: Int;
-        var var117: Int;
-        var decoGrid3: Array<Int>;
-        var wid9: Int;
-        var var134: Int;
-        var decoGrid4: Array<Int>;
-        var wid10: Int;
-        var var151: Int;
-        var decoGrid5: Array<Int>;
-        var mKind: String;
-        var mCx: Int;
-        var var276: Int;
-        var mCy2: Int;
-        var var279: Int;
-        var wid11: Int;
-        var var282: Int;
-        var decoGrid6: Array<Int>;
-        var mCx2: Int;
-        var var297: Int;
-        var mCy3: Int;
-        var var300: Int;
-        var wid12: Int;
-        var var305: Int;
-        var decoGrid7: Array<Int>;
-        var mCx3: Int;
-        var var320: Int;
-        var mCy4: Int;
-        var var323: Int;
-        var wid13: Int;
-        var var328: Int;
-        var decoGrid8: Array<Int>;
-        var mWidth: Int;
-        var mHeight: Int;
-        var mCx4: Int;
-        var var348: Int;
-        var mCy: Int;
-        var var351: Int;
-        var wid14: Int;
-        var var354: Int;
-        var decoGrid9: Array<Int>;
-        var mWidth2: Int;
-        var mCx5: Int;
-        var var371: Int;
-        var mCy5: Int;
-        var var374: Int;
-        var wid15: Int;
-        var var379: Int;
-        var decoGrid10: Array<Int>;
-        var mCx6: Int;
-        var var395: Int;
-        var mCy6: Int;
-        var var398: Int;
-        var wid16: Int;
-        var var403: Int;
-        var decoGrid11: Array<Int>;
-        var mCx7: Int;
-        var var419: Int;
-        var mCy7: Int;
-        var var422: Int;
-        var wid17: Int;
-        var var427: Int;
-        var decoGrid12: Array<Int>;
-        var mWidth3: Int;
-        var mCx8: Int;
-        var var445: Int;
-        var mCy8: Int;
-        var var448: Int;
-        var wid18: Int;
-        var var453: Int;
-        var decoGrid13: Array<Int>;
-        var mCx9: Int;
-        var var469: Int;
-        var mCy9: Int;
-        var var472: Int;
-        var wid19: Int;
-        var var475: Int;
-        var decoGrid14: Array<Int>;
-        var mWidth4: Int;
-        var mHeight2: Int;
-        var mCx10: Int;
-        var var495: Int;
-        var mCy10: Int;
-        var var499: Int;
-        var wid20: Int;
-        var var502: Int;
-        var decoGrid15: Array<Int>;
-        var mCx11: Int;
-        var var518: Int;
-        var mCy11: Int;
-        var var522: Int;
-        var wid21: Int;
-        var var525: Int;
-        var decoGrid16: Array<Int>;
-        var mCx12: Int;
-        var var541: Int;
-        var mCy12: Int;
-        var var545: Int;
-        var wid22: Int;
-        var var548: Int;
-        var decoGrid17: Array<Int>;
-        var mCx13: Int;
-        var var564: Int;
-        var mCy13: Int;
-        var var568: Int;
-        var wid23: Int;
-        var var571: Int;
-        var decoGrid18: Array<Int>;
-        var mCx14: Int;
-        var var587: Int;
-        var mCy14: Int;
-        var var591: Int;
-        var wid24: Int;
-        var var594: Int;
-        var decoGrid19: Array<Int>;
-        var mCx15: Int;
-        var var611: Int;
-        var mCy15: Int;
-        var var614: Int;
-        var wid25: Int;
-        var var619: Int;
-        var decoGrid20: Array<Int>;
-        var mCx16: Int;
-        var var634: Int;
-        var mCy16: Int;
-        var var637: Int;
-        var wid26: Int;
-        var var642: Int;
-        var decoGrid21: Array<Int>;
-        var mCx17: Int;
-        var var659: Int;
-        var mCy17: Int;
-        var var662: Int;
-        var wid27: Int;
-        var var667: Int;
-        var decoGrid22: Array<Int>;
-        var mWidth5: Int;
-        var mHeight3: Int;
-        var mCx18: Int;
-        var var688: Int;
-        var mCy18: Int;
-        var var692: Int;
-        var wid28: Int;
-        var var695: Int;
-        var decoGrid23: Array<Int>;
-        var mWidth6: Int;
-        var var711: Int;
-        var mHeight4: Int;
-        var var715: Int;
-        var mCx19: Int;
-        var var721: Int;
-        var mCy19: Int;
-        var var725: Int;
-        var wid29: Int;
-        var var730: Int;
-        var decoGrid24: Array<Int>;
-        var mWidth7: Int;
-        var mHeight5: Int;
-        var mCx20: Int;
-        var var750: Int;
-        var mCy20: Int;
-        var var754: Int;
-        var wid30: Int;
-        var var759: Int;
-        var decoGrid25: Array<Int>;
-        var mWidth8: Int;
-        var mHeight6: Int;
-        var mCx21: Int;
-        var var779: Int;
-        var mCy21: Int;
-        var var783: Int;
-        var wid31: Int;
-        var var786: Int;
-        var decoGrid26: Array<Int>;
-        var mWidth9: Int;
-        var mHeight7: Int;
-        var mCx22: Int;
-        var var806: Int;
-        var mCy22: Int;
-        var var810: Int;
-        var wid32: Int;
-        var var813: Int;
-        var decoGrid27: Array<Int>;
-        var mWidth10: Int;
-        var var829: Int;
-        var mHeight8: Int;
-        var var833: Int;
-        var mCx23: Int;
-        var var839: Int;
-        var mCy23: Int;
-        var var843: Int;
-        var wid33: Int;
-        var var848: Int;
-        var decoGrid28: Array<Int>;
-        var mWidth11: Int;
-        var mHeight9: Int;
-        var mCx24: Int;
-        var var868: Int;
-        var mCy24: Int;
-        var var872: Int;
-        var wid34: Int;
-        var var875: Int;
-        var decoGrid29: Array<Int>;
-        var cy1: Int;
-        var iKind: tool.InventItemKind;
         var var27: String = "";
         var wid35: Int;
         var var912: Int;
@@ -2126,29 +1914,46 @@ class LevelMap implements hxbit.Serializable {
             this.decoGrid[i1] = 0;
         }
         var wid4: Int = this.wid;
+        var cx: Int;
         for (cx in 0...wid4) {
+            var hei2: Int;
             hei2 = this.hei;
             for (cy in 0...hei2) {
+                var wid2: Int;
                 wid2 = this.wid;
                 if (this.collisions[cx + cy * this.wid] & 16 != 0) {
+                    var wid5: Int;
                     wid5 = this.wid;
                     if (this.collisions[cx + cy * this.wid] & 32 == 0) {
+                        var wid6: Int;
                         wid6 = this.wid;
+                        var var87: Int;
                         var87 = cx + cy * this.wid;
+                        var decoGrid2: Array<Int>;
                         decoGrid2 = this.decoGrid;
                         decoGrid2[var87] = decoGrid2[var87] | 16384;
+                        var wid7: Int;
                         wid7 = this.wid;
                         if (this.collisions[cx + (cy - 1) * this.wid] & 16 == 0) {
+                            var wid8: Int;
                             wid8 = this.wid;
+                            var var117: Int;
                             var117 = cx + (cy - 1) * this.wid;
+                            var decoGrid3: Array<Int>;
                             decoGrid3 = this.decoGrid;
                             decoGrid3[var117] = decoGrid3[var117] | 16384;
+                            var wid9: Int;
                             wid9 = this.wid;
+                            var var134: Int;
                             var134 = cx + (cy - 1) * this.wid;
+                            var decoGrid4: Array<Int>;
                             decoGrid4 = this.decoGrid;
                             decoGrid4[var134] = decoGrid4[var134] | 128;
+                            var wid10: Int;
                             wid10 = this.wid;
+                            var var151: Int;
                             var151 = cx + (cy - 2) * this.wid;
+                            var decoGrid5: Array<Int>;
                             decoGrid5 = this.decoGrid;
                             decoGrid5[var151] = decoGrid5[var151] | 32768;
                         }
@@ -2157,13 +1962,70 @@ class LevelMap implements hxbit.Serializable {
             }
         }
         var r: Room = null;
+        var cy1: Int;
         for (r_it in this.rooms) {
             r = r_it;
             if (r == null) {
                 continue;
             }
             for (m in (cast r.markers : Array<Marker>)) {
+                var mKind: String;
                 mKind = m.kind;
+                var mCx: Int;
+                var var276: Int;
+                var mCy2: Int;
+                var var279: Int;
+                var wid11: Int;
+                var var282: Int;
+                var decoGrid6: Array<Int>;
+                var mCx2: Int;
+                var var297: Int;
+                var mCy3: Int;
+                var var300: Int;
+                var wid12: Int;
+                var var305: Int;
+                var decoGrid7: Array<Int>;
+                var mCx3: Int;
+                var var320: Int;
+                var mCy4: Int;
+                var var323: Int;
+                var wid13: Int;
+                var var328: Int;
+                var decoGrid8: Array<Int>;
+                var mWidth: Int;
+                var mWidth2: Int;
+                var mWidth3: Int;
+                var mWidth4: Int;
+                var mCx15: Int;
+                var var611: Int;
+                var mCy15: Int;
+                var var614: Int;
+                var wid25: Int;
+                var var619: Int;
+                var decoGrid20: Array<Int>;
+                var mCx16: Int;
+                var var634: Int;
+                var mCy16: Int;
+                var var637: Int;
+                var wid26: Int;
+                var var642: Int;
+                var decoGrid21: Array<Int>;
+                var mCx17: Int;
+                var var659: Int;
+                var mCy17: Int;
+                var var662: Int;
+                var wid27: Int;
+                var var667: Int;
+                var decoGrid22: Array<Int>;
+                var mWidth5: Int;
+                var mWidth6: Int;
+                var var711: Int;
+                var mWidth7: Int;
+                var mWidth8: Int;
+                var mWidth9: Int;
+                var mWidth10: Int;
+                var var829: Int;
+                var mWidth11: Int;
                 switch (mKind) {
                     case "ATDoorOrange", "ATMDoor", "BossDoor", "CardLockedDoor", "Door", "KeyLockedDoor":
                         mCx = m.cx;
@@ -2193,108 +2055,187 @@ class LevelMap implements hxbit.Serializable {
                     case "BreakableGround":
                         mWidth = m.width;
                         for (x in 0...mWidth) {
+                            var mHeight: Int;
                             mHeight = m.height;
                             for (y in 0...mHeight) {
+                                var mCx4: Int;
                                 mCx4 = m.cx;
+                                var var348: Int;
                                 var348 = r.x + m.cx + x;
+                                var mCy: Int;
                                 mCy = m.cy;
+                                var var351: Int;
                                 var351 = r.y + m.cy + y;
+                                var wid14: Int;
                                 wid14 = this.wid;
+                                var var354: Int;
                                 var354 = var348 + var351 * this.wid;
+                                var decoGrid9: Array<Int>;
                                 decoGrid9 = this.decoGrid;
                                 decoGrid9[var354] = decoGrid9[var354] | 262144;
                             }
                         }
                         mWidth2 = m.width;
                         for (x in 0...mWidth2) {
+                            var mCx5: Int;
                             mCx5 = m.cx;
+                            var var371: Int;
                             var371 = r.x + m.cx + x;
+                            var mCy5: Int;
                             mCy5 = m.cy;
+                            var var374: Int;
                             var374 = r.y + m.cy;
+                            var wid15: Int;
                             wid15 = this.wid;
+                            var var379: Int;
                             var379 = var371 + (var374 - 1) * this.wid;
+                            var decoGrid10: Array<Int>;
                             decoGrid10 = this.decoGrid;
                             decoGrid10[var379] = decoGrid10[var379] | 512;
+                            var mCx6: Int;
                             mCx6 = m.cx;
+                            var var395: Int;
                             var395 = r.x + m.cx + x;
+                            var mCy6: Int;
                             mCy6 = m.cy;
+                            var var398: Int;
                             var398 = r.y + m.cy;
+                            var wid16: Int;
                             wid16 = this.wid;
+                            var var403: Int;
                             var403 = var395 + (var398 - 1) * this.wid;
+                            var decoGrid11: Array<Int>;
                             decoGrid11 = this.decoGrid;
                             decoGrid11[var403] = decoGrid11[var403] | 2;
+                            var mCx7: Int;
                             mCx7 = m.cx;
+                            var var419: Int;
                             var419 = r.x + m.cx + x;
+                            var mCy7: Int;
                             mCy7 = m.cy;
+                            var var422: Int;
                             var422 = r.y + m.cy;
+                            var wid17: Int;
                             wid17 = this.wid;
+                            var var427: Int;
                             var427 = var419 + (var422 - 1) * this.wid;
+                            var decoGrid12: Array<Int>;
                             decoGrid12 = this.decoGrid;
                             decoGrid12[var427] = decoGrid12[var427] | 134217728;
                         }
                     case "BreakableOneWay":
                         mWidth3 = m.width;
                         for (x in 0...mWidth3) {
+                            var mCx8: Int;
                             mCx8 = m.cx;
+                            var var445: Int;
                             var445 = r.x + m.cx + x;
+                            var mCy8: Int;
                             mCy8 = m.cy;
+                            var var448: Int;
                             var448 = r.y + m.cy;
+                            var wid18: Int;
                             wid18 = this.wid;
+                            var var453: Int;
                             var453 = var445 + (var448 - 1) * this.wid;
+                            var decoGrid13: Array<Int>;
                             decoGrid13 = this.decoGrid;
                             decoGrid13[var453] = decoGrid13[var453] | 524288;
+                            var mCx9: Int;
                             mCx9 = m.cx;
+                            var var469: Int;
                             var469 = r.x + m.cx + x;
+                            var mCy9: Int;
                             mCy9 = m.cy;
+                            var var472: Int;
                             var472 = r.y + m.cy;
+                            var wid19: Int;
                             wid19 = this.wid;
+                            var var475: Int;
                             var475 = var469 + var472 * this.wid;
+                            var decoGrid14: Array<Int>;
                             decoGrid14 = this.decoGrid;
                             decoGrid14[var475] = decoGrid14[var475] | 524288;
                         }
                     case "BreakableTile":
                         mWidth4 = m.width;
                         for (x in 0...mWidth4) {
+                            var mHeight2: Int;
                             mHeight2 = m.height;
                             for (y in 0...mHeight2) {
+                                var mCx10: Int;
                                 mCx10 = m.cx;
+                                var var495: Int;
                                 var495 = r.x + m.cx + x;
+                                var mCy10: Int;
                                 mCy10 = m.cy;
+                                var var499: Int;
                                 var499 = r.y + m.cy + y;
+                                var wid20: Int;
                                 wid20 = this.wid;
+                                var var502: Int;
                                 var502 = var495 + var499 * this.wid;
+                                var decoGrid15: Array<Int>;
                                 decoGrid15 = this.decoGrid;
                                 decoGrid15[var502] = decoGrid15[var502] | 32;
+                                var mCx11: Int;
                                 mCx11 = m.cx;
+                                var var518: Int;
                                 var518 = r.x + m.cx + x;
+                                var mCy11: Int;
                                 mCy11 = m.cy;
+                                var var522: Int;
                                 var522 = r.y + m.cy + y;
+                                var wid21: Int;
                                 wid21 = this.wid;
+                                var var525: Int;
                                 var525 = var518 + var522 * this.wid;
+                                var decoGrid16: Array<Int>;
                                 decoGrid16 = this.decoGrid;
                                 decoGrid16[var525] = decoGrid16[var525] | 64;
+                                var mCx12: Int;
                                 mCx12 = m.cx;
+                                var var541: Int;
                                 var541 = r.x + m.cx + x;
+                                var mCy12: Int;
                                 mCy12 = m.cy;
+                                var var545: Int;
                                 var545 = r.y + m.cy + y;
+                                var wid22: Int;
                                 wid22 = this.wid;
+                                var var548: Int;
                                 var548 = var541 + var545 * this.wid;
+                                var decoGrid17: Array<Int>;
                                 decoGrid17 = this.decoGrid;
                                 decoGrid17[var548] = decoGrid17[var548] | 262144;
+                                var mCx13: Int;
                                 mCx13 = m.cx;
+                                var var564: Int;
                                 var564 = r.x + m.cx + x;
+                                var mCy13: Int;
                                 mCy13 = m.cy;
+                                var var568: Int;
                                 var568 = r.y + m.cy + y;
+                                var wid23: Int;
                                 wid23 = this.wid;
+                                var var571: Int;
                                 var571 = var564 + var568 * this.wid;
+                                var decoGrid18: Array<Int>;
                                 decoGrid18 = this.decoGrid;
                                 decoGrid18[var571] = decoGrid18[var571] | 2;
+                                var mCx14: Int;
                                 mCx14 = m.cx;
+                                var var587: Int;
                                 var587 = r.x + m.cx + x;
+                                var mCy14: Int;
                                 mCy14 = m.cy;
+                                var var591: Int;
                                 var591 = r.y + m.cy + y;
+                                var wid24: Int;
                                 wid24 = this.wid;
+                                var var594: Int;
                                 var594 = var587 + var591 * this.wid;
+                                var decoGrid19: Array<Int>;
                                 decoGrid19 = this.decoGrid;
                                 decoGrid19[var594] = decoGrid19[var594] | 268435456;
                             }
@@ -2330,14 +2271,22 @@ class LevelMap implements hxbit.Serializable {
                         }
                         mWidth5 = m.width;
                         for (x in 0...mWidth5) {
+                            var mHeight3: Int;
                             mHeight3 = m.height;
                             for (y in 0...mHeight3) {
+                                var mCx18: Int;
                                 mCx18 = m.cx;
+                                var var688: Int;
                                 var688 = r.x + m.cx + x;
+                                var mCy18: Int;
                                 mCy18 = m.cy;
+                                var var692: Int;
                                 var692 = r.y + m.cy + y;
+                                var wid28: Int;
                                 wid28 = this.wid;
+                                var var695: Int;
                                 var695 = var688 + var692 * this.wid;
+                                var decoGrid23: Array<Int>;
                                 decoGrid23 = this.decoGrid;
                                 decoGrid23[var695] = decoGrid23[var695] | 32;
                             }
@@ -2346,15 +2295,24 @@ class LevelMap implements hxbit.Serializable {
                         mWidth6 = m.width;
                         var711 = m.width + 2;
                         for (x in 0...var711) {
+                            var mHeight4: Int;
                             mHeight4 = m.height;
+                            var var715: Int;
                             var715 = m.height + 2;
                             for (y in 0...var715) {
+                                var mCx19: Int;
                                 mCx19 = m.cx;
+                                var var721: Int;
                                 var721 = r.x + m.cx + x - 1;
+                                var mCy19: Int;
                                 mCy19 = m.cy;
+                                var var725: Int;
                                 var725 = r.y + m.cy + y;
+                                var wid29: Int;
                                 wid29 = this.wid;
+                                var var730: Int;
                                 var730 = var721 + (var725 - 1) * this.wid;
+                                var decoGrid24: Array<Int>;
                                 decoGrid24 = this.decoGrid;
                                 decoGrid24[var730] = decoGrid24[var730] | 268435456;
                             }
@@ -2362,14 +2320,22 @@ class LevelMap implements hxbit.Serializable {
                     case "FlipPF", "UnstablePF":
                         mWidth7 = m.width;
                         for (x in 0...mWidth7) {
+                            var mHeight5: Int;
                             mHeight5 = m.height;
                             for (y in 0...mHeight5) {
+                                var mCx20: Int;
                                 mCx20 = m.cx;
+                                var var750: Int;
                                 var750 = r.x + m.cx + x;
+                                var mCy20: Int;
                                 mCy20 = m.cy;
+                                var var754: Int;
                                 var754 = r.y + m.cy + y;
+                                var wid30: Int;
                                 wid30 = this.wid;
+                                var var759: Int;
                                 var759 = var750 + (var754 - 1) * this.wid;
+                                var decoGrid25: Array<Int>;
                                 decoGrid25 = this.decoGrid;
                                 decoGrid25[var759] = decoGrid25[var759] | 524288;
                             }
@@ -2377,14 +2343,22 @@ class LevelMap implements hxbit.Serializable {
                     case "Lava":
                         mWidth8 = m.width;
                         for (x in 0...mWidth8) {
+                            var mHeight6: Int;
                             mHeight6 = m.height;
                             for (y in 0...mHeight6) {
+                                var mCx21: Int;
                                 mCx21 = m.cx;
+                                var var779: Int;
                                 var779 = r.x + m.cx + x;
+                                var mCy21: Int;
                                 mCy21 = m.cy;
+                                var var783: Int;
                                 var783 = r.y + m.cy + y;
+                                var wid31: Int;
                                 wid31 = this.wid;
+                                var var786: Int;
                                 var786 = var779 + var783 * this.wid;
+                                var decoGrid26: Array<Int>;
                                 decoGrid26 = this.decoGrid;
                                 decoGrid26[var786] = decoGrid26[var786] | 2;
                             }
@@ -2392,14 +2366,22 @@ class LevelMap implements hxbit.Serializable {
                     case "SecretBlackWall":
                         mWidth9 = m.width;
                         for (x in 0...mWidth9) {
+                            var mHeight7: Int;
                             mHeight7 = m.height;
                             for (y in 0...mHeight7) {
+                                var mCx22: Int;
                                 mCx22 = m.cx;
+                                var var806: Int;
                                 var806 = r.x + m.cx + x;
+                                var mCy22: Int;
                                 mCy22 = m.cy;
+                                var var810: Int;
                                 var810 = r.y + m.cy + y;
+                                var wid32: Int;
                                 wid32 = this.wid;
+                                var var813: Int;
                                 var813 = var806 + var810 * this.wid;
+                                var decoGrid27: Array<Int>;
                                 decoGrid27 = this.decoGrid;
                                 decoGrid27[var813] = decoGrid27[var813] | 64;
                             }
@@ -2407,15 +2389,24 @@ class LevelMap implements hxbit.Serializable {
                         mWidth10 = m.width;
                         var829 = m.width + 2;
                         for (x in 0...var829) {
+                            var mHeight8: Int;
                             mHeight8 = m.height;
+                            var var833: Int;
                             var833 = m.height + 2;
                             for (y in 0...var833) {
+                                var mCx23: Int;
                                 mCx23 = m.cx;
+                                var var839: Int;
                                 var839 = r.x + m.cx + x - 1;
+                                var mCy23: Int;
                                 mCy23 = m.cy;
+                                var var843: Int;
                                 var843 = r.y + m.cy + y;
+                                var wid33: Int;
                                 wid33 = this.wid;
+                                var var848: Int;
                                 var848 = var839 + (var843 - 1) * this.wid;
+                                var decoGrid28: Array<Int>;
                                 decoGrid28 = this.decoGrid;
                                 decoGrid28[var848] = decoGrid28[var848] | 268435456;
                             }
@@ -2423,14 +2414,22 @@ class LevelMap implements hxbit.Serializable {
                     case "Water":
                         mWidth11 = m.width;
                         for (x in 0...mWidth11) {
+                            var mHeight9: Int;
                             mHeight9 = m.height;
                             for (y in 0...mHeight9) {
+                                var mCx24: Int;
                                 mCx24 = m.cx;
+                                var var868: Int;
                                 var868 = r.x + m.cx + x;
+                                var mCy24: Int;
                                 mCy24 = m.cy;
+                                var var872: Int;
                                 var872 = r.y + m.cy + y;
+                                var wid34: Int;
                                 wid34 = this.wid;
+                                var var875: Int;
                                 var875 = var868 + var872 * this.wid;
+                                var decoGrid29: Array<Int>;
                                 decoGrid29 = this.decoGrid;
                                 decoGrid29[var875] = decoGrid29[var875] | 2097152;
                             }
@@ -2440,6 +2439,7 @@ class LevelMap implements hxbit.Serializable {
                 }
             }
             for (kind in (cast r.loots : Array<RoomLoot>)) {
+                var iKind: tool.InventItemKind;
                 switch ((kind : RoomLoot)) {
                     case FreeItem(enumParam1845, enumParam1844, i, onAltar):
                         cy1 = enumParam1844;
@@ -3006,33 +3006,13 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function parseAllPlatforms(): Void {
-        var hei2: Int;
-        var var17: Bool;
-        var var19: Bool;
-        var var118: Int;
-        var var120: Int;
-        var var135: Bool;
-        var var22: Bool;
-        var var25: Bool;
-        var var27: Bool;
-        var var207: Bool;
-        var var210: Int;
-        var var230: Bool;
-        var var236: Int;
-        var var24: Bool;
-        var var28: SpotFlags;
-        var var243: Int;
-        var var267: Bool;
-        var var291: Int;
-        var platformGrid2: Array<Platform>;
-        var var294: Int;
-        var platformGrid3: Array<Platform>;
-        var var303: Int;
         this.platforms = ([] : Array<Platform>);
         var wid2: Int = this.wid;
         for (cx in 0...wid2) {
+            var hei2: Int;
             hei2 = this.hei;
             for (cy in 0...hei2) {
+                var var17: Bool;
                 if (!(cx < 0 || cx >= this.wid || cy < 0 || cy >= this.hei || this.collisions[cx + cy * this.wid] & 1 != 0)) {
                     var17 = cx >= 0 && cx < this.wid && cy - 1 >= 0 && cy - 1 < this.hei && this.collisions[cx + (cy - 1) * this.wid] & 512 != 0;
                 } else {
@@ -3041,12 +3021,27 @@ class LevelMap implements hxbit.Serializable {
                 if (var17) {
                     continue;
                 }
+                var var19: Bool;
                 if (cy < this.hei - 1) {
                     var19 = cx < 0 || cx >= this.wid || cy + 1 < 0 || cy + 1 >= this.hei || this.collisions[cx + (cy + 1) * this.wid] & 257 == 1;
                 } else {
                     var19 = false;
                 }
+                var var267: Bool;
                 if (var19) {
+                    var var118: Int;
+                    var var120: Int;
+                    var var135: Bool;
+                    var var22: Bool;
+                    var var25: Bool;
+                    var var27: Bool;
+                    var var207: Bool;
+                    var var210: Int;
+                    var var230: Bool;
+                    var var236: Int;
+                    var var24: Bool;
+                    var var28: SpotFlags;
+                    var var243: Int;
                     if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
                         if (this.collisions[cx + cy * this.wid] & 512 == 0) {
                             if (cx - 1 < 0 || cx - 1 >= this.wid || cy < 0 || cy >= this.hei || this.collisions[cx - 1 + cy * this.wid] & 257 == 1) {
@@ -3167,12 +3162,17 @@ class LevelMap implements hxbit.Serializable {
             this.platformGrid[i] = null;
         }
         for (pf in this.platforms) {
+            var var291: Int;
             var291 = pf.left + pf.wid - 1 + 1;
             for (cx in pf.left...var291) {
+                var platformGrid2: Array<Platform>;
                 platformGrid2 = cast this.platformGrid;
+                var var294: Int;
                 var294 = cx + (pf.walkY : Int) * this.wid;
                 platformGrid2[var294] = pf;
+                var platformGrid3: Array<Platform>;
                 platformGrid3 = cast this.platformGrid;
+                var var303: Int;
                 var303 = cx + (pf.walkY + 1) * this.wid;
                 platformGrid3[var303] = pf;
             }
@@ -3189,30 +3189,6 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function parsePlatformAt(doorX: Int, doorY: Int): Bool {
-        var var24: Bool;
-        var var184: Bool;
-        var var186: Int;
-        var var188: Int;
-        var var203: Bool;
-        var var28: Bool;
-        var var31: Bool;
-        var var33: Bool;
-        var var275: Bool;
-        var var278: Int;
-        var var298: Bool;
-        var var304: Int;
-        var var30: Bool;
-        var var35: SpotFlags;
-        var var311: Int;
-        var var335: Bool;
-        var var345: Int;
-        var platformGrid2: Array<Platform>;
-        var var349: Int;
-        var var374: Int;
-        var platformGrid3: Array<Platform>;
-        var var379: Int;
-        var platformGrid4: Array<Platform>;
-        var var388: Int;
         var oldPlatforms: Array<Platform> = ([] : Array<Platform>);
         var cx: Int = doorX - 1;
         var pf: Platform = this.platformGrid[cx + doorY * this.wid];
@@ -3258,6 +3234,7 @@ class LevelMap implements hxbit.Serializable {
                         continue;
                     }
                 }
+                var var24: Bool;
                 if (doorY < this.hei - 1) {
                     if (cx >= 0 && cx < this.wid && doorY + 1 >= 0 && doorY + 1 < this.hei) {
                         var24 = this.collisions[cx + (doorY + 1) * this.wid] & 1 != 0;
@@ -3267,7 +3244,22 @@ class LevelMap implements hxbit.Serializable {
                 } else {
                     var24 = false;
                 }
+                var var335: Bool;
                 if (var24) {
+                    var var184: Bool;
+                    var var186: Int;
+                    var var188: Int;
+                    var var203: Bool;
+                    var var28: Bool;
+                    var var31: Bool;
+                    var var33: Bool;
+                    var var275: Bool;
+                    var var278: Int;
+                    var var298: Bool;
+                    var var304: Int;
+                    var var30: Bool;
+                    var var35: SpotFlags;
+                    var var311: Int;
                     if (cx >= 0 && cx < this.wid && doorY >= 0 && doorY < this.hei) {
                         if (this.collisions[cx + doorY * this.wid] & 512 == 0) {
                             if (cx - 1 >= 0 && cx - 1 < this.wid && doorY >= 0 && doorY < this.hei) {
@@ -3395,9 +3387,12 @@ class LevelMap implements hxbit.Serializable {
         }
         var var342: Int = right + 1;
         for (cx in left...var342) {
+            var var345: Int;
             var345 = cy + 1;
             for (cy in cy...var345) {
+                var platformGrid2: Array<Platform>;
                 platformGrid2 = cast this.platformGrid;
+                var var349: Int;
                 var349 = cx + cy * this.wid;
                 platformGrid2[var349] = null;
             }
@@ -3409,12 +3404,17 @@ class LevelMap implements hxbit.Serializable {
         }
         for (pf in newPlatforms) {
             this.platforms.push(pf);
+            var var374: Int;
             var374 = pf.left + pf.wid - 1 + 1;
             for (cx in pf.left...var374) {
+                var platformGrid3: Array<Platform>;
                 platformGrid3 = cast this.platformGrid;
+                var var379: Int;
                 var379 = cx + pf.walkY * this.wid;
                 platformGrid3[var379] = pf;
+                var platformGrid4: Array<Platform>;
                 platformGrid4 = cast this.platformGrid;
+                var var388: Int;
                 var388 = cx + (pf.walkY + 1) * this.wid;
                 platformGrid4[var388] = pf;
             }
@@ -3436,12 +3436,12 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function hasZoneDecoFlag(f: DecoFlag, cx: Int, cy: Int, width: Int, height: Int, onEveryTile: Bool = false): Bool {
-        var var12: Int;
-        var var25: Int;
         var var9: Int = cx + width;
         for (x in cx...var9) {
+            var var12: Int;
             var12 = cy + height;
             for (y in cy...var12) {
+                var var25: Int;
                 if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {
                     var25 = this.decoGrid[x + y * this.wid];
                 } else {
@@ -3462,12 +3462,12 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function hasZoneAnyDecoFlag(f: Int, cx: Int, cy: Int, width: Int, height: Int): Bool {
-        var var10: Int;
-        var var23: Int;
         var var7: Int = cx + width;
         for (x in cx...var7) {
+            var var10: Int;
             var10 = cy + height;
             for (y in cy...var10) {
+                var var23: Int;
                 if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {
                     var23 = this.decoGrid[x + y * this.wid];
                 } else {
@@ -3502,12 +3502,12 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function checkCollRect(cx: Int, cy: Int, wid: Int, hei: Int, wantedColl: Bool): Bool {
-        var var10: Int;
-        var var18: Bool;
         var var7: Int = cx + wid;
         for (x in cx...var7) {
+            var var10: Int;
             var10 = cy + hei;
             for (y in cy...var10) {
+                var var18: Bool;
                 if ((x < 0 || x >= this.wid || y < 0 || y >= this.hei || this.collisions[x + y * this.wid] & 1 != 0) == wantedColl) {
                     if (x >= 0 && x < this.wid && y >= 0 && y < this.hei) {
                         if (this.collisions[x + y * this.wid] & 32 == 0) {
@@ -3653,20 +3653,11 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function getCeilY(cx: Int, cy: Int, ignoreOneWay: Null<Bool> = false, ignoreFakeCeil: Null<Bool> = true): Int {
-        var var39: Int;
-        var var14: Bool;
         var hasCollision: Bool;
-        var hasFakeCeil: Bool;
-        var var18: SpotFlags;
-        var var103: Int;
-        var var108: Bool;
-        var var131: Int;
-        var var21: Bool;
-        var var198: SpotFlags;
-        var var202: Int;
-        var var207: Bool;
         if (cx < 0 || cx >= this.wid || cy - 1 < 0 || cy - 1 >= this.hei || this.collisions[cx + (cy - 1) * this.wid] & 1 != 0) {
+            var var14: Bool;
             if (cast(ignoreOneWay, Bool)) {
+                var var39: Int;
                 var39 = cy - 1;
                 if (cx >= 0 && cx < this.wid && cy - 1 >= 0 && cy - 1 < this.hei) {
                     if (this.collisions[cx + var39 * this.wid] & 8 != 0) {
@@ -3688,13 +3679,17 @@ class LevelMap implements hxbit.Serializable {
         } else {
             hasCollision = false;
         }
+        var hasFakeCeil: Bool;
         if (!cast(ignoreFakeCeil, Bool)) {
             var var97: Int = cx + (cy - 1) * this.wid;
             if (var97 >= this.fastSpots.length) {
                 hasFakeCeil = false;
             } else {
+                var var18: SpotFlags;
                 var18 = this.fastSpots[var97];
+                var var108: Bool;
                 if (var18 != null) {
+                    var var103: Int;
                     if (31 < 32) {
                         var103 = var18.high;
                     } else {
@@ -3715,7 +3710,9 @@ class LevelMap implements hxbit.Serializable {
             }
             cy--;
             if (cx < 0 || cx >= this.wid || cy - 1 < 0 || cy - 1 >= this.hei || this.collisions[cx + (cy - 1) * this.wid] & 1 != 0) {
+                var var21: Bool;
                 if (cast(ignoreOneWay, Bool)) {
+                    var var131: Int;
                     var131 = cy - 1;
                     if (cx >= 0 && cx < this.wid && cy - 1 >= 0 && cy - 1 < this.hei) {
                         if (this.collisions[cx + var131 * this.wid] & 8 != 0) {
@@ -3742,8 +3739,11 @@ class LevelMap implements hxbit.Serializable {
                 if (var192 >= this.fastSpots.length) {
                     hasFakeCeil = false;
                 } else {
+                    var var198: SpotFlags;
                     var198 = this.fastSpots[var192];
+                    var var207: Bool;
                     if (var198 != null) {
+                        var var202: Int;
                         if (31 < 32) {
                             var202 = var198.high;
                         } else {
@@ -3767,11 +3767,11 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function getLeftWall(cx: Int, cy: Int, ignoreOneWay: Null<Bool> = false): Int {
-        var var31: Int;
-        var var13: Bool;
         while (true) {
+            var var13: Bool;
             if (cx - 1 < 0 || cx - 1 >= this.wid || cy < 0 || cy >= this.hei || this.collisions[cx - 1 + cy * this.wid] & 1 != 0) {
                 if (cast(ignoreOneWay, Bool)) {
+                    var var31: Int;
                     var31 = cx - 1;
                     if (cx - 1 >= 0 && cx - 1 < this.wid && cy >= 0 && cy < this.hei) {
                         if (this.collisions[var31 + cy * this.wid] & 8 != 0) {
@@ -3801,11 +3801,11 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function getRightWall(cx: Int, cy: Int, ignoreOneWay: Null<Bool> = false): Int {
-        var var31: Int;
-        var var13: Bool;
         while (true) {
+            var var13: Bool;
             if (cx + 1 < 0 || cx + 1 >= this.wid || cy < 0 || cy >= this.hei || this.collisions[cx + 1 + cy * this.wid] & 1 != 0) {
                 if (cast(ignoreOneWay, Bool)) {
+                    var var31: Int;
                     var31 = cx + 1;
                     if (cx + 1 >= 0 && cx + 1 < this.wid && cy >= 0 && cy < this.hei) {
                         if (this.collisions[var31 + cy * this.wid] & 8 != 0) {
@@ -3878,30 +3878,30 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function getRoomPlatforms(rid: Int, exclusives: Bool): Array<Platform> {
-        var pLMap: LevelMap;
-        var pLeft: Int;
-        var pWalkY: Int;
-        var var31: Int;
-        var pLMap2: LevelMap;
-        var var38: Int;
-        var pWalkY2: Int;
-        var var47: Int;
-        var var19: Bool;
         var a: Array<Platform> = ([] : Array<Platform>);
         for (p in this.platforms) {
+            var var19: Bool;
             if (exclusives) {
+                var pLMap: LevelMap;
                 pLMap = p.lMap;
+                var pLeft: Int;
                 pLeft = p.left;
+                var pWalkY: Int;
                 pWalkY = p.walkY;
+                var var31: Int;
                 if (pLeft >= 0 && pLeft < pLMap.wid && pWalkY >= 0 && pWalkY < pLMap.hei) {
                     var31 = pLMap.cellToRoom[pLeft + pWalkY * pLMap.wid];
                 } else {
                     var31 = -1;
                 }
                 if (var31 == rid) {
+                    var pLMap2: LevelMap;
                     pLMap2 = p.lMap;
+                    var var38: Int;
                     var38 = p.left + p.wid - 1;
+                    var pWalkY2: Int;
                     pWalkY2 = p.walkY;
+                    var var47: Int;
                     if (var38 >= 0 && var38 < pLMap2.wid && pWalkY2 >= 0 && pWalkY2 < pLMap2.hei) {
                         var47 = pLMap2.cellToRoom[var38 + pWalkY2 * pLMap2.wid];
                     } else {
@@ -3923,30 +3923,30 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function countRoomPlatforms(rid: Int, exclusives: Bool): Int {
-        var pLMap: LevelMap;
-        var pLeft: Int;
-        var pWalkY: Int;
-        var var28: Int;
-        var pLMap2: LevelMap;
-        var var35: Int;
-        var pWalkY2: Int;
-        var var44: Int;
-        var var18: Bool;
         var n: Int = 0;
         for (p in this.platforms) {
+            var var18: Bool;
             if (exclusives) {
+                var pLMap: LevelMap;
                 pLMap = p.lMap;
+                var pLeft: Int;
                 pLeft = p.left;
+                var pWalkY: Int;
                 pWalkY = p.walkY;
+                var var28: Int;
                 if (pLeft >= 0 && pLeft < pLMap.wid && pWalkY >= 0 && pWalkY < pLMap.hei) {
                     var28 = pLMap.cellToRoom[pLeft + pWalkY * pLMap.wid];
                 } else {
                     var28 = -1;
                 }
                 if (var28 == rid) {
+                    var pLMap2: LevelMap;
                     pLMap2 = p.lMap;
+                    var var35: Int;
                     var35 = p.left + p.wid - 1;
+                    var pWalkY2: Int;
                     pWalkY2 = p.walkY;
+                    var var44: Int;
                     if (var35 >= 0 && var35 < pLMap2.wid && pWalkY2 >= 0 && pWalkY2 < pLMap2.hei) {
                         var44 = pLMap2.cellToRoom[var35 + pWalkY2 * pLMap2.wid];
                     } else {
@@ -3968,42 +3968,42 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function initPlatformOccupation(): Void {
-        var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var get2: { @:optional var cdbChecks: Array<Dynamic>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; };
-        var var47: Int;
-        var dataRoomMarker2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId3: haxe.ds.StringMap<Dynamic>;
-        var get3: { @:optional var cdbChecks: Array<Dynamic>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; };
-        var pfOccupationDist3: Null<Int>;
-        var pfOccupationDist2: Int;
-        var mHeight: Int;
-        var dataRoomMarker3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId4: haxe.ds.StringMap<Dynamic>;
-        var get4: { @:optional var cdbChecks: Array<Dynamic>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; };
-        var pfOccupationDist4: Null<Int>;
-        var var63: Int;
         for (r in this.rooms) {
             if (r == null) {
                 continue;
             }
             for (m in (cast r.markers : Array<Marker>)) {
+                var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataRoomMarker = Data.roomMarker;
+                var byId2: haxe.ds.StringMap<Dynamic>;
                 byId2 = dataRoomMarker.byId;
+                var get2: { @:optional var cdbChecks: Array<Dynamic>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; };
                 get2 = dataRoomMarker.byId.get(m.kind);
                 if (get2.pfOccupationDist != null) {
+                    var var47: Int;
                     var47 = m.width + cast((cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<Dynamic>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).pfOccupationDist, Int);
                     for (dx in -cast((cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<Dynamic>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).pfOccupationDist, Int)...var47) {
+                        var dataRoomMarker2: cdb.Types.IndexId<Dynamic, Dynamic>;
                         dataRoomMarker2 = Data.roomMarker;
+                        var byId3: haxe.ds.StringMap<Dynamic>;
                         byId3 = dataRoomMarker2.byId;
+                        var get3: { @:optional var cdbChecks: Array<Dynamic>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; };
                         get3 = dataRoomMarker2.byId.get(m.kind);
+                        var pfOccupationDist3: Null<Int>;
                         pfOccupationDist3 = get3.pfOccupationDist;
+                        var pfOccupationDist2: Int;
                         pfOccupationDist2 = cast(get3.pfOccupationDist, Int);
+                        var mHeight: Int;
                         mHeight = m.height;
+                        var dataRoomMarker3: cdb.Types.IndexId<Dynamic, Dynamic>;
                         dataRoomMarker3 = Data.roomMarker;
+                        var byId4: haxe.ds.StringMap<Dynamic>;
                         byId4 = dataRoomMarker3.byId;
+                        var get4: { @:optional var cdbChecks: Array<Dynamic>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; };
                         get4 = dataRoomMarker3.byId.get(m.kind);
+                        var pfOccupationDist4: Null<Int>;
                         pfOccupationDist4 = get4.pfOccupationDist;
+                        var var63: Int;
                         var63 = mHeight + cast(get4.pfOccupationDist, Int);
                         for (dy in -pfOccupationDist2...var63) {
                             this.addPlatformOccupation(m.cx + r.x + dx, m.cy + r.y + dy, 0);
@@ -4034,31 +4034,22 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function parsePlatform(cx: Int, cy: Int): Platform {
-        var var38: Bool;
-        var var17: Bool;
-        var var127: Bool;
-        var var148: Bool;
-        var var16: Bool;
-        var var21: SpotFlags;
-        var var158: Int;
-        var var164: Bool;
-        var var178: Int;
-        var var181: Bool;
-        var var184: SpotFlags;
-        var var188: Int;
         var wid: Int = 1;
         while (true) {
             var var6: Int = cx + wid;
+            var var38: Bool;
             if (cx + wid >= 0 && cx + wid < this.wid && cy >= 0 && cy < this.hei) {
                 var38 = this.collisions[var6 + cy * this.wid] & 257 == 1;
             } else {
                 var38 = true;
             }
+            var var127: Bool;
             if (var38) {
                 var var39: Int = cx + wid;
                 var var41: Int = cy - 1;
                 var var56: Bool = var39 >= 0 && var39 < this.wid && cy - 1 >= 0 && cy - 1 < this.hei && this.collisions[var39 + var41 * this.wid] & 512 != 0;
                 var var14: Bool = var39 >= 0 && var39 < this.wid && var41 + 1 >= 0 && var41 + 1 < this.hei && this.collisions[var39 + (var41 + 1) * this.wid] & 8 != 0;
+                var var17: Bool;
                 if (var56) {
                     if (this.collisions[var39 + var41 * this.wid] & 1024 != 0) {
                         var17 = var39 - 1 >= 0 && var39 - 1 < this.wid && var41 >= 0 && var41 < this.hei && this.collisions[var39 - 1 + var41 * this.wid] & 8 != 0;
@@ -4072,19 +4063,24 @@ class LevelMap implements hxbit.Serializable {
             } else {
                 var127 = true;
             }
+            var var148: Bool;
             if (var127) {
                 var var129: Int = cx + wid;
                 var148 = var129 < 0 || var129 >= this.wid || cy + 1 < 0 || cy + 1 >= this.hei || this.collisions[var129 + (cy + 1) * this.wid] & 257 == 1;
             } else {
                 var148 = false;
             }
+            var var164: Bool;
             if (var148) {
                 var var153: Int = cx + wid + cy * this.wid;
+                var var16: Bool;
                 if (var153 >= this.fastSpots.length) {
                     var16 = false;
                 } else {
+                    var var21: SpotFlags;
                     var21 = this.fastSpots[var153];
                     if (var21 != null) {
+                        var var158: Int;
                         if (31 < 3) {
                             var158 = var21.high;
                         } else {
@@ -4111,12 +4107,16 @@ class LevelMap implements hxbit.Serializable {
         }
         var var173: Int = pf.left + pf.wid - 1 + 1;
         for (cx2 in pf.left...var173) {
+            var var178: Int;
             var178 = cx2 + pf.walkY * this.wid;
+            var var181: Bool;
             if (var178 >= this.fastSpots.length) {
                 var181 = false;
             } else {
+                var var184: SpotFlags;
                 var184 = this.fastSpots[var178];
                 if (var184 != null) {
+                    var var188: Int;
                     if (31 < 5) {
                         var188 = var184.high;
                     } else {
@@ -4170,22 +4170,21 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function listWalls(minHeight: Int, visibleCheck: Bool = true): Array<{ var cx: Int; var cy: Int; var dir: Int; var h: Int; }> {
-        var hei2: Int;
-        var hasCol: Bool;
-        var var71: Bool;
-        var var116: Bool;
         var r: Array<{ var cx: Int; var cy: Int; var dir: Int; var h: Int; }> = ([] : Array<{ var cx: Int; var cy: Int; var dir: Int; var h: Int; }>);
         var curL: { var cx: Int; var cy: Int; var dir: Int; var h: Int; } = null;
         var curR: { var cx: Int; var cy: Int; var dir: Int; var h: Int; } = null;
         var wid2: Int = this.wid;
         for (cx in 0...wid2) {
+            var hei2: Int;
             hei2 = this.hei;
             for (cy in 0...hei2) {
+                var hasCol: Bool;
                 if (visibleCheck) {
                     hasCol = cx < 0 || cx >= this.wid || cy < 0 || cy >= this.hei || this.collisions[cx + cy * this.wid] & 225 == 1;
                 } else {
                     hasCol = cx < 0 || cx >= this.wid || cy < 0 || cy >= this.hei || this.collisions[cx + cy * this.wid] & 1 != 0;
                 }
+                var var71: Bool;
                 if (hasCol && visibleCheck) {
                     var71 = !(cx - 1 < 0 || cx - 1 >= this.wid || cy < 0 || cy >= this.hei || this.collisions[cx - 1 + cy * this.wid] & 225 == 1);
                 } else {
@@ -4205,6 +4204,7 @@ class LevelMap implements hxbit.Serializable {
                         curL = null;
                     }
                 }
+                var var116: Bool;
                 if (hasCol && visibleCheck) {
                     var116 = !(cx + 1 < 0 || cx + 1 >= this.wid || cy < 0 || cy >= this.hei || this.collisions[cx + 1 + cy * this.wid] & 225 == 1);
                 } else {
@@ -4236,26 +4236,24 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function listDecoPlatforms(minWidth: Int, req: Int = 512, excl: Int = 2, split: Int = 0, invalidate: Int = 0): Array<DecoPlatform> {
-        var sx: Int;
-        var all: Int;
-        var curSplit: Int;
-        var wid2: Int;
-        var f: Int;
-        var var38: Int;
-        var var47: Int;
-        var var56: Int;
         var r: Array<DecoPlatform> = ([] : Array<DecoPlatform>);
         var mask: Int = req | excl;
         var hei2: Int = this.hei;
         for (cy in 0...hei2) {
+            var sx: Int;
             sx = -1;
+            var all: Int;
             all = 0;
+            var curSplit: Int;
             curSplit = 0;
+            var wid2: Int;
             wid2 = this.wid;
             for (cx in 0...wid2) {
+                var f: Int;
                 f = this.decoGrid[cx + cy * this.wid];
                 if (f & mask == req) {
                     if (f & split != curSplit && sx > -1) {
+                        var var38: Int;
                         var38 = cx - sx;
                         if (cx - sx >= minWidth && all & invalidate == 0) {
                             r.push(new DecoPlatform(sx, cy, var38, all));
@@ -4270,6 +4268,7 @@ class LevelMap implements hxbit.Serializable {
                     all = all | f;
                 } else {
                     if (sx > -1) {
+                        var var47: Int;
                         var47 = cx - sx;
                         if (cx - sx >= minWidth && all & invalidate == 0) {
                             r.push(new DecoPlatform(sx, cy, var47, all));
@@ -4280,6 +4279,7 @@ class LevelMap implements hxbit.Serializable {
                 }
             }
             if (sx > -1) {
+                var var56: Int;
                 var56 = this.wid - sx;
                 if (var56 >= minWidth && all & invalidate == 0) {
                     r.push(new DecoPlatform(sx, cy, var56, all));
@@ -4292,26 +4292,14 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function listWallTransitions(innerSel: Selector, outerSel: Selector, borderSel: Selector, upInnerSel: Selector, upOuterSel: Selector): Array<DecoTransition> {
-        var topSize: Int;
-        var botSize: Int;
-        var size: Int;
-        var aX: Int;
-        var var57: Int;
-        var var64: Int;
-        var t: DecoTransition;
-        var var108: Int;
-        var var112: Int;
-        var var122: Int;
-        var t1: DecoTransition;
-        var leftSize: Int;
-        var rightSize: Int;
-        var ltXmin: Int;
-        var var232: Int;
         var result: Array<DecoTransition> = ([] : Array<DecoTransition>);
         var leftTransitions: Array<DecoTransition> = ([] : Array<DecoTransition>);
         var rightTransitions: Array<DecoTransition> = ([] : Array<DecoTransition>);
         var segs: Array<Segment> = this.parser.getTransitionSegments(3, innerSel, outerSel);
         var s: Segment = null;
+        var topSize: Int;
+        var botSize: Int;
+        var size: Int;
         for (s_it in segs) {
             s = s_it;
             topSize = this.parser.scanTransition(s.a.x, s.a.y, 1, borderSel, innerSel);
@@ -4321,8 +4309,11 @@ class LevelMap implements hxbit.Serializable {
             } else {
                 size = botSize;
             }
+            var aX: Int;
             aX = s.a.x;
+            var var57: Int;
             var57 = s.b.y - 1;
+            var var64: Int;
             if (aX >= 0 && aX < this.wid && var57 >= 0 && var57 < this.hei) {
                 var64 = this.decoGrid[aX + var57 * this.wid];
             } else {
@@ -4332,6 +4323,7 @@ class LevelMap implements hxbit.Serializable {
                 size = 1;
             }
             if (size > 0) {
+                var t: DecoTransition;
                 t = new DecoTransition(s.a.x, s.a.y, size, s.b.y - s.a.y, Direction.Right);
                 result.push(t);
                 leftTransitions.push(t);
@@ -4348,8 +4340,11 @@ class LevelMap implements hxbit.Serializable {
             } else {
                 size = botSize;
             }
+            var var108: Int;
             var108 = s.a.x - 1;
+            var var112: Int;
             var112 = s.b.y - 1;
+            var var122: Int;
             if (var108 >= 0 && var108 < this.wid && var112 >= 0 && var112 < this.hei) {
                 var122 = this.decoGrid[var108 + var112 * this.wid];
             } else {
@@ -4359,6 +4354,7 @@ class LevelMap implements hxbit.Serializable {
                 size = 1;
             }
             if (size > 0) {
+                var t1: DecoTransition;
                 t1 = new DecoTransition(s.a.x - size, s.a.y, size, s.b.y - s.a.y, Direction.Left);
                 result.push(t1);
                 rightTransitions.push(t1);
@@ -4366,6 +4362,8 @@ class LevelMap implements hxbit.Serializable {
         }
         segs = this.parser.getTransitionSegments(2, innerSel, outerSel);
         var s: Segment = null;
+        var leftSize: Int;
+        var rightSize: Int;
         for (s_it in segs) {
             s = s_it;
             leftSize = this.parser.scanTransition(s.a.x, s.a.y - 1, 0, borderSel, innerSel);
@@ -4395,7 +4393,9 @@ class LevelMap implements hxbit.Serializable {
         for (lt in leftTransitions) {
             for (rt in rightTransitions) {
                 if (rt.xmin >= lt.xmin && rt.xmin < lt.xmax) {
+                    var ltXmin: Int;
                     ltXmin = lt.xmin;
+                    var var232: Int;
                     var232 = rt.xmax - rt.xmin >> 1;
                     rt.xmin = lt.xmax = ltXmin + var232;
                 }
@@ -4405,29 +4405,27 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function maxHist(stack: CustomStack, row: Array<Int>, rect: h2d.col.Bounds): Int {
-        var var81: Int;
-        var var85: Int;
-        var var86: Int;
-        var var99: Int;
-        var var18: Float;
-        var var120: Int;
-        var var125: Int;
         var maxArea: Int = 0;
         var i: Int = 0;
         while (i < row.length) {
             if (stack.length != 0) {
                 if (row[i] < row[stack.v[stack.length - 1]]) {
                     stack.length--;
+                    var var81: Int;
                     var81 = row[stack.v[stack.length]];
+                    var var85: Int;
                     var85 = 0;
+                    var var86: Int;
                     var86 = i;
                     if (stack.length != 0) {
+                        var var99: Int;
                         var99 = stack.v[stack.length - 1] + 1;
                         var85 = var99;
                         var86 = i - var99;
                     }
                     if (maxArea < var81 * var86) {
                         maxArea = var81 * var86;
+                        var var18: Float;
                         var18 = -var81 + 1;
                         rect.xMin = var85;
                         rect.yMin = var18;
@@ -4455,8 +4453,10 @@ class LevelMap implements hxbit.Serializable {
         }
         while (stack.length != 0) {
             stack.length--;
+            var var120: Int;
             var120 = row[stack.v[stack.length]];
             var var124: Int = 0;
+            var var125: Int;
             var125 = i;
             if (stack.length != 0) {
                 var var138: Int = stack.v[stack.length - 1] + 1;
@@ -4476,9 +4476,6 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function findBiggestRect(req: Int, excl: Int, tmpStack: CustomStack, tmpRow: Array<Int>, maxRect: h2d.col.Bounds): Int {
-        var wid3: Int;
-        var var34: Int;
-        var area: Int;
         var mask: Int = req | excl;
         var maxArea: Int = 0;
         var tmpRect: h2d.col.Bounds = new h2d.col.Bounds();
@@ -4488,8 +4485,10 @@ class LevelMap implements hxbit.Serializable {
         }
         var hei2: Int = this.hei;
         for (cy in 0...hei2) {
+            var wid3: Int;
             wid3 = this.wid;
             for (cx in 0...wid3) {
+                var var34: Int;
                 if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
                     var34 = this.decoGrid[cx + cy * this.wid];
                 } else {
@@ -4501,6 +4500,7 @@ class LevelMap implements hxbit.Serializable {
                     tmpRow[cx] = 0;
                 }
             }
+            var area: Int;
             area = this.maxHist(tmpStack, tmpRow, tmpRect);
             if (maxArea < area) {
                 maxArea = area;
@@ -4515,16 +4515,13 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function listDecoZones(req: Int, minArea: Int, excl: Int = 2): Array<DecoZone> {
-        var wid2: Int;
-        var var50: Int;
-        var var79: Int;
-        var decoGrid2: Array<Int>;
-        var var82: Int;
         var hei2: Int = this.hei;
         for (var8 in 0...hei2) {
+            var wid2: Int;
             wid2 = this.wid;
             for (var11 in 0...wid2) {
                 if (var11 >= 0 && var11 < this.wid && var8 >= 0 && var8 < this.hei) {
+                    var var50: Int;
                     var50 = this.decoGrid[var11 + var8 * this.wid];
                 }
             }
@@ -4551,8 +4548,11 @@ class LevelMap implements hxbit.Serializable {
             var var31: DecoFlag = DecoFlag.Tmp;
             for (var77 in 0...ch) {
                 for (var34 in 0...cw) {
+                    var var79: Int;
                     var79 = cx + var34 + (cy + var77) * this.wid;
+                    var decoGrid2: Array<Int>;
                     decoGrid2 = this.decoGrid;
+                    var var82: Int;
                     var82 = 1 << Type.enumIndex(var31);
                     decoGrid2[var79] = decoGrid2[var79] | var82;
                 }
@@ -4584,135 +4584,6 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
-        var out10: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var out11: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out12: haxe.io.BytesBuffer;
-        var pos10: Int;
-        var b10: hl.Bytes;
-        var pos11: Int;
-        var pos12: Int;
-        var out14: haxe.io.BytesBuffer;
-        var b12: hl.Bytes;
-        var pos14: Int;
-        var out15: haxe.io.BytesBuffer;
-        var b13: hl.Bytes;
-        var pos15: Int;
-        var out16: haxe.io.BytesBuffer;
-        var out17: haxe.io.BytesBuffer;
-        var pos16: Int;
-        var pos17: Int;
-        var bytesAlignBuffer: hl.Bytes;
-        var pos18: Int;
-        var out19: haxe.io.BytesBuffer;
-        var b15: hl.Bytes;
-        var pos20: Int;
-        var out20: haxe.io.BytesBuffer;
-        var b16: hl.Bytes;
-        var pos21: Int;
-        var out21: haxe.io.BytesBuffer;
-        var out29: haxe.io.BytesBuffer;
-        var b22: hl.Bytes;
-        var pos27: Int;
-        var out30: haxe.io.BytesBuffer;
-        var b23: hl.Bytes;
-        var pos28: Int;
-        var out31: haxe.io.BytesBuffer;
-        var fbits: Int;
-        var out33: haxe.io.BytesBuffer;
-        var b25: hl.Bytes;
-        var pos30: Int;
-        var out34: haxe.io.BytesBuffer;
-        var b26: hl.Bytes;
-        var pos31: Int;
-        var out35: haxe.io.BytesBuffer;
-        var out36: haxe.io.BytesBuffer;
-        var b27: hl.Bytes;
-        var pos32: Int;
-        var out37: haxe.io.BytesBuffer;
-        var b28: hl.Bytes;
-        var pos33: Int;
-        var out38: haxe.io.BytesBuffer;
-        var out39: haxe.io.BytesBuffer;
-        var b29: hl.Bytes;
-        var pos34: Int;
-        var out40: haxe.io.BytesBuffer;
-        var b30: hl.Bytes;
-        var pos35: Int;
-        var out41: haxe.io.BytesBuffer;
-        var out42: haxe.io.BytesBuffer;
-        var b31: hl.Bytes;
-        var pos36: Int;
-        var out43: haxe.io.BytesBuffer;
-        var b32: hl.Bytes;
-        var pos37: Int;
-        var out44: haxe.io.BytesBuffer;
-        var out45: haxe.io.BytesBuffer;
-        var b33: hl.Bytes;
-        var pos38: Int;
-        var out46: haxe.io.BytesBuffer;
-        var b34: hl.Bytes;
-        var pos39: Int;
-        var out47: haxe.io.BytesBuffer;
-        var out49: haxe.io.BytesBuffer;
-        var b36: hl.Bytes;
-        var pos41: Int;
-        var out50: haxe.io.BytesBuffer;
-        var b37: hl.Bytes;
-        var pos42: Int;
-        var out51: haxe.io.BytesBuffer;
-        var out52: haxe.io.BytesBuffer;
-        var b38: hl.Bytes;
-        var pos43: Int;
-        var out53: haxe.io.BytesBuffer;
-        var b39: hl.Bytes;
-        var pos44: Int;
-        var out54: haxe.io.BytesBuffer;
-        var out55: haxe.io.BytesBuffer;
-        var b40: hl.Bytes;
-        var pos45: Int;
-        var out56: haxe.io.BytesBuffer;
-        var b41: hl.Bytes;
-        var pos46: Int;
-        var out57: haxe.io.BytesBuffer;
-        var out58: haxe.io.BytesBuffer;
-        var b42: hl.Bytes;
-        var pos47: Int;
-        var out59: haxe.io.BytesBuffer;
-        var b43: hl.Bytes;
-        var pos48: Int;
-        var out60: haxe.io.BytesBuffer;
-        var out61: haxe.io.BytesBuffer;
-        var b44: hl.Bytes;
-        var pos49: Int;
-        var out62: haxe.io.BytesBuffer;
-        var b45: hl.Bytes;
-        var pos50: Int;
-        var out63: haxe.io.BytesBuffer;
-        var out74: haxe.io.BytesBuffer;
-        var b53: hl.Bytes;
-        var pos58: Int;
-        var out75: haxe.io.BytesBuffer;
-        var b54: hl.Bytes;
-        var pos59: Int;
-        var out76: haxe.io.BytesBuffer;
         var fastSpots2: Array<SpotFlags> = cast this.fastSpots;
         if (fastSpots2 == null) {
             var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -4726,23 +4597,30 @@ class LevelMap implements hxbit.Serializable {
         } else {
             var var33: Int = fastSpots2.length + 1;
             if (var33 >= 0 && var33 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var33;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -4767,23 +4645,30 @@ class LevelMap implements hxbit.Serializable {
         } else {
             var var77: Int = collisions2.length + 1;
             if (var77 >= 0 && var77 < 128) {
+                var out7: haxe.io.BytesBuffer;
                 out7 = __ctx.out;
                 if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                     (@:privateAccess out7.__expand(0));
                 }
+                var b6: hl.Bytes;
                 b6 = (@:privateAccess out7.b);
+                var pos6: Int;
                 pos6 = (@:privateAccess out7.pos);
                 @:privateAccess out7.pos = pos6 + 1;
                 b6[pos6] = var77;
             } else {
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                     (@:privateAccess out8.__expand(0));
                 }
+                var b7: hl.Bytes;
                 b7 = (@:privateAccess out8.b);
+                var pos7: Int;
                 pos7 = (@:privateAccess out8.pos);
                 @:privateAccess out8.pos = pos7 + 1;
                 b7[pos7] = 128;
+                var out9: haxe.io.BytesBuffer;
                 out9 = __ctx.out;
                 if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                     (@:privateAccess out9.__expand(0));
@@ -4793,31 +4678,42 @@ class LevelMap implements hxbit.Serializable {
             }
             for (var111 in collisions2) {
                 if (var111 >= 0 && var111 < 128) {
+                    var out10: haxe.io.BytesBuffer;
                     out10 = __ctx.out;
                     if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
                         (@:privateAccess out10.__expand(0));
                     }
+                    var b8: hl.Bytes;
                     b8 = (@:privateAccess out10.b);
+                    var pos8: Int;
                     pos8 = (@:privateAccess out10.pos);
                     @:privateAccess out10.pos = pos8 + 1;
                     b8[pos8] = var111;
                 } else {
+                    var out11: haxe.io.BytesBuffer;
                     out11 = __ctx.out;
                     if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                         (@:privateAccess out11.__expand(0));
                     }
+                    var b9: hl.Bytes;
                     b9 = (@:privateAccess out11.b);
+                    var pos9: Int;
                     pos9 = (@:privateAccess out11.pos);
                     @:privateAccess out11.pos = pos9 + 1;
                     b9[pos9] = 128;
+                    var out12: haxe.io.BytesBuffer;
                     out12 = __ctx.out;
+                    var pos10: Int;
                     pos10 = (@:privateAccess out12.pos);
                     if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
                         (@:privateAccess out12.__expand(0));
                     }
+                    var b10: hl.Bytes;
                     b10 = (@:privateAccess out12.b);
+                    var pos11: Int;
                     pos11 = (@:privateAccess out12.pos);
                     b10.setI32((@:privateAccess out12.pos), var111);
+                    var pos12: Int;
                     pos12 = (@:privateAccess out12.pos);
                     @:privateAccess out12.pos += 4;
                 }
@@ -4836,23 +4732,30 @@ class LevelMap implements hxbit.Serializable {
         } else {
             var var154: Int = groundYr2.length + 1;
             if (var154 >= 0 && var154 < 128) {
+                var out14: haxe.io.BytesBuffer;
                 out14 = __ctx.out;
                 if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
                     (@:privateAccess out14.__expand(0));
                 }
+                var b12: hl.Bytes;
                 b12 = (@:privateAccess out14.b);
+                var pos14: Int;
                 pos14 = (@:privateAccess out14.pos);
                 @:privateAccess out14.pos = pos14 + 1;
                 b12[pos14] = var154;
             } else {
+                var out15: haxe.io.BytesBuffer;
                 out15 = __ctx.out;
                 if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
                     (@:privateAccess out15.__expand(0));
                 }
+                var b13: hl.Bytes;
                 b13 = (@:privateAccess out15.b);
+                var pos15: Int;
                 pos15 = (@:privateAccess out15.pos);
                 @:privateAccess out15.pos = pos15 + 1;
                 b13[pos15] = 128;
+                var out16: haxe.io.BytesBuffer;
                 out16 = __ctx.out;
                 if ((@:privateAccess out16.size) < (@:privateAccess out16.pos) + 4) {
                     (@:privateAccess out16.__expand(0));
@@ -4861,19 +4764,24 @@ class LevelMap implements hxbit.Serializable {
                 @:privateAccess out16.pos += 4;
             }
             for (var19 in groundYr2) {
+                var out17: haxe.io.BytesBuffer;
                 out17 = __ctx.out;
+                var pos16: Int;
                 pos16 = (@:privateAccess out17.pos);
                 if ((@:privateAccess out17.size) < (@:privateAccess out17.pos) + 4) {
                     (@:privateAccess out17.__expand(0));
                 }
+                var pos17: Int;
                 pos17 = (@:privateAccess out17.pos);
                 if ((@:privateAccess out17.pos) & 3 == 0) {
                     (@:privateAccess out17.b).setF32((@:privateAccess out17.pos), var19);
                 } else {
+                    var bytesAlignBuffer: hl.Bytes;
                     bytesAlignBuffer = (@:privateAccess haxe.io.Bytes.alignBuffer);
                     bytesAlignBuffer.setF32(0, var19);
                     ((@:privateAccess out17.b)).blit((@:privateAccess out17.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
                 }
+                var pos18: Int;
                 pos18 = (@:privateAccess out17.pos);
                 @:privateAccess out17.pos += 4;
             }
@@ -4891,23 +4799,30 @@ class LevelMap implements hxbit.Serializable {
         } else {
             var var226: Int = rooms2.length + 1;
             if (var226 >= 0 && var226 < 128) {
+                var out19: haxe.io.BytesBuffer;
                 out19 = __ctx.out;
                 if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
                     (@:privateAccess out19.__expand(0));
                 }
+                var b15: hl.Bytes;
                 b15 = (@:privateAccess out19.b);
+                var pos20: Int;
                 pos20 = (@:privateAccess out19.pos);
                 @:privateAccess out19.pos = pos20 + 1;
                 b15[pos20] = var226;
             } else {
+                var out20: haxe.io.BytesBuffer;
                 out20 = __ctx.out;
                 if ((@:privateAccess out20.pos) == (@:privateAccess out20.size)) {
                     (@:privateAccess out20.__expand(0));
                 }
+                var b16: hl.Bytes;
                 b16 = (@:privateAccess out20.b);
+                var pos21: Int;
                 pos21 = (@:privateAccess out20.pos);
                 @:privateAccess out20.pos = pos21 + 1;
                 b16[pos21] = 128;
+                var out21: haxe.io.BytesBuffer;
                 out21 = __ctx.out;
                 if ((@:privateAccess out21.size) < (@:privateAccess out21.pos) + 4) {
                     (@:privateAccess out21.__expand(0));
@@ -4985,23 +4900,30 @@ class LevelMap implements hxbit.Serializable {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(id2, null);
             var var336: Int = ofString2.length + 1;
             if (var336 >= 0 && var336 < 128) {
+                var out29: haxe.io.BytesBuffer;
                 out29 = __ctx.out;
                 if ((@:privateAccess out29.pos) == (@:privateAccess out29.size)) {
                     (@:privateAccess out29.__expand(0));
                 }
+                var b22: hl.Bytes;
                 b22 = (@:privateAccess out29.b);
+                var pos27: Int;
                 pos27 = (@:privateAccess out29.pos);
                 @:privateAccess out29.pos = pos27 + 1;
                 b22[pos27] = var336;
             } else {
+                var out30: haxe.io.BytesBuffer;
                 out30 = __ctx.out;
                 if ((@:privateAccess out30.pos) == (@:privateAccess out30.size)) {
                     (@:privateAccess out30.__expand(0));
                 }
+                var b23: hl.Bytes;
                 b23 = (@:privateAccess out30.b);
+                var pos28: Int;
                 pos28 = (@:privateAccess out30.pos);
                 @:privateAccess out30.pos = pos28 + 1;
                 b23[pos28] = 128;
+                var out31: haxe.io.BytesBuffer;
                 out31 = __ctx.out;
                 if ((@:privateAccess out31.size) < (@:privateAccess out31.pos) + 4) {
                     (@:privateAccess out31.__expand(0));
@@ -5012,6 +4934,7 @@ class LevelMap implements hxbit.Serializable {
             (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
         }
         var v: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; } = this.viewportRect;
+        var fbits: Int;
         if (v == null) {
             var out32: haxe.io.BytesBuffer = __ctx.out;
             if ((@:privateAccess out32.pos) == (@:privateAccess out32.size)) {
@@ -5025,23 +4948,30 @@ class LevelMap implements hxbit.Serializable {
             fbits = 0;
             var var381: Int = fbits + 1;
             if (fbits + 1 >= 0 && fbits + 1 < 128) {
+                var out33: haxe.io.BytesBuffer;
                 out33 = __ctx.out;
                 if ((@:privateAccess out33.pos) == (@:privateAccess out33.size)) {
                     (@:privateAccess out33.__expand(0));
                 }
+                var b25: hl.Bytes;
                 b25 = (@:privateAccess out33.b);
+                var pos30: Int;
                 pos30 = (@:privateAccess out33.pos);
                 @:privateAccess out33.pos = pos30 + 1;
                 b25[pos30] = var381;
             } else {
+                var out34: haxe.io.BytesBuffer;
                 out34 = __ctx.out;
                 if ((@:privateAccess out34.pos) == (@:privateAccess out34.size)) {
                     (@:privateAccess out34.__expand(0));
                 }
+                var b26: hl.Bytes;
                 b26 = (@:privateAccess out34.b);
+                var pos31: Int;
                 pos31 = (@:privateAccess out34.pos);
                 @:privateAccess out34.pos = pos31 + 1;
                 b26[pos31] = 128;
+                var out35: haxe.io.BytesBuffer;
                 out35 = __ctx.out;
                 if ((@:privateAccess out35.size) < (@:privateAccess out35.pos) + 4) {
                     (@:privateAccess out35.__expand(0));
@@ -5051,23 +4981,30 @@ class LevelMap implements hxbit.Serializable {
             }
             var vXMax: Int = v.xMax;
             if (vXMax >= 0 && vXMax < 128) {
+                var out36: haxe.io.BytesBuffer;
                 out36 = __ctx.out;
                 if ((@:privateAccess out36.pos) == (@:privateAccess out36.size)) {
                     (@:privateAccess out36.__expand(0));
                 }
+                var b27: hl.Bytes;
                 b27 = (@:privateAccess out36.b);
+                var pos32: Int;
                 pos32 = (@:privateAccess out36.pos);
                 @:privateAccess out36.pos = pos32 + 1;
                 b27[pos32] = vXMax;
             } else {
+                var out37: haxe.io.BytesBuffer;
                 out37 = __ctx.out;
                 if ((@:privateAccess out37.pos) == (@:privateAccess out37.size)) {
                     (@:privateAccess out37.__expand(0));
                 }
+                var b28: hl.Bytes;
                 b28 = (@:privateAccess out37.b);
+                var pos33: Int;
                 pos33 = (@:privateAccess out37.pos);
                 @:privateAccess out37.pos = pos33 + 1;
                 b28[pos33] = 128;
+                var out38: haxe.io.BytesBuffer;
                 out38 = __ctx.out;
                 if ((@:privateAccess out38.size) < (@:privateAccess out38.pos) + 4) {
                     (@:privateAccess out38.__expand(0));
@@ -5077,23 +5014,30 @@ class LevelMap implements hxbit.Serializable {
             }
             var vXMin: Int = v.xMin;
             if (vXMin >= 0 && vXMin < 128) {
+                var out39: haxe.io.BytesBuffer;
                 out39 = __ctx.out;
                 if ((@:privateAccess out39.pos) == (@:privateAccess out39.size)) {
                     (@:privateAccess out39.__expand(0));
                 }
+                var b29: hl.Bytes;
                 b29 = (@:privateAccess out39.b);
+                var pos34: Int;
                 pos34 = (@:privateAccess out39.pos);
                 @:privateAccess out39.pos = pos34 + 1;
                 b29[pos34] = vXMin;
             } else {
+                var out40: haxe.io.BytesBuffer;
                 out40 = __ctx.out;
                 if ((@:privateAccess out40.pos) == (@:privateAccess out40.size)) {
                     (@:privateAccess out40.__expand(0));
                 }
+                var b30: hl.Bytes;
                 b30 = (@:privateAccess out40.b);
+                var pos35: Int;
                 pos35 = (@:privateAccess out40.pos);
                 @:privateAccess out40.pos = pos35 + 1;
                 b30[pos35] = 128;
+                var out41: haxe.io.BytesBuffer;
                 out41 = __ctx.out;
                 if ((@:privateAccess out41.size) < (@:privateAccess out41.pos) + 4) {
                     (@:privateAccess out41.__expand(0));
@@ -5103,23 +5047,30 @@ class LevelMap implements hxbit.Serializable {
             }
             var vYMax: Int = v.yMax;
             if (vYMax >= 0 && vYMax < 128) {
+                var out42: haxe.io.BytesBuffer;
                 out42 = __ctx.out;
                 if ((@:privateAccess out42.pos) == (@:privateAccess out42.size)) {
                     (@:privateAccess out42.__expand(0));
                 }
+                var b31: hl.Bytes;
                 b31 = (@:privateAccess out42.b);
+                var pos36: Int;
                 pos36 = (@:privateAccess out42.pos);
                 @:privateAccess out42.pos = pos36 + 1;
                 b31[pos36] = vYMax;
             } else {
+                var out43: haxe.io.BytesBuffer;
                 out43 = __ctx.out;
                 if ((@:privateAccess out43.pos) == (@:privateAccess out43.size)) {
                     (@:privateAccess out43.__expand(0));
                 }
+                var b32: hl.Bytes;
                 b32 = (@:privateAccess out43.b);
+                var pos37: Int;
                 pos37 = (@:privateAccess out43.pos);
                 @:privateAccess out43.pos = pos37 + 1;
                 b32[pos37] = 128;
+                var out44: haxe.io.BytesBuffer;
                 out44 = __ctx.out;
                 if ((@:privateAccess out44.size) < (@:privateAccess out44.pos) + 4) {
                     (@:privateAccess out44.__expand(0));
@@ -5129,23 +5080,30 @@ class LevelMap implements hxbit.Serializable {
             }
             var vYMin: Int = v.yMin;
             if (vYMin >= 0 && vYMin < 128) {
+                var out45: haxe.io.BytesBuffer;
                 out45 = __ctx.out;
                 if ((@:privateAccess out45.pos) == (@:privateAccess out45.size)) {
                     (@:privateAccess out45.__expand(0));
                 }
+                var b33: hl.Bytes;
                 b33 = (@:privateAccess out45.b);
+                var pos38: Int;
                 pos38 = (@:privateAccess out45.pos);
                 @:privateAccess out45.pos = pos38 + 1;
                 b33[pos38] = vYMin;
             } else {
+                var out46: haxe.io.BytesBuffer;
                 out46 = __ctx.out;
                 if ((@:privateAccess out46.pos) == (@:privateAccess out46.size)) {
                     (@:privateAccess out46.__expand(0));
                 }
+                var b34: hl.Bytes;
                 b34 = (@:privateAccess out46.b);
+                var pos39: Int;
                 pos39 = (@:privateAccess out46.pos);
                 @:privateAccess out46.pos = pos39 + 1;
                 b34[pos39] = 128;
+                var out47: haxe.io.BytesBuffer;
                 out47 = __ctx.out;
                 if ((@:privateAccess out47.size) < (@:privateAccess out47.pos) + 4) {
                     (@:privateAccess out47.__expand(0));
@@ -5168,23 +5126,30 @@ class LevelMap implements hxbit.Serializable {
             fbits = 0;
             var var546: Int = fbits + 1;
             if (fbits + 1 >= 0 && fbits + 1 < 128) {
+                var out49: haxe.io.BytesBuffer;
                 out49 = __ctx.out;
                 if ((@:privateAccess out49.pos) == (@:privateAccess out49.size)) {
                     (@:privateAccess out49.__expand(0));
                 }
+                var b36: hl.Bytes;
                 b36 = (@:privateAccess out49.b);
+                var pos41: Int;
                 pos41 = (@:privateAccess out49.pos);
                 @:privateAccess out49.pos = pos41 + 1;
                 b36[pos41] = var546;
             } else {
+                var out50: haxe.io.BytesBuffer;
                 out50 = __ctx.out;
                 if ((@:privateAccess out50.pos) == (@:privateAccess out50.size)) {
                     (@:privateAccess out50.__expand(0));
                 }
+                var b37: hl.Bytes;
                 b37 = (@:privateAccess out50.b);
+                var pos42: Int;
                 pos42 = (@:privateAccess out50.pos);
                 @:privateAccess out50.pos = pos42 + 1;
                 b37[pos42] = 128;
+                var out51: haxe.io.BytesBuffer;
                 out51 = __ctx.out;
                 if ((@:privateAccess out51.size) < (@:privateAccess out51.pos) + 4) {
                     (@:privateAccess out51.__expand(0));
@@ -5194,23 +5159,30 @@ class LevelMap implements hxbit.Serializable {
             }
             var vXMax2: Int = v.xMax;
             if (vXMax2 >= 0 && vXMax2 < 128) {
+                var out52: haxe.io.BytesBuffer;
                 out52 = __ctx.out;
                 if ((@:privateAccess out52.pos) == (@:privateAccess out52.size)) {
                     (@:privateAccess out52.__expand(0));
                 }
+                var b38: hl.Bytes;
                 b38 = (@:privateAccess out52.b);
+                var pos43: Int;
                 pos43 = (@:privateAccess out52.pos);
                 @:privateAccess out52.pos = pos43 + 1;
                 b38[pos43] = vXMax2;
             } else {
+                var out53: haxe.io.BytesBuffer;
                 out53 = __ctx.out;
                 if ((@:privateAccess out53.pos) == (@:privateAccess out53.size)) {
                     (@:privateAccess out53.__expand(0));
                 }
+                var b39: hl.Bytes;
                 b39 = (@:privateAccess out53.b);
+                var pos44: Int;
                 pos44 = (@:privateAccess out53.pos);
                 @:privateAccess out53.pos = pos44 + 1;
                 b39[pos44] = 128;
+                var out54: haxe.io.BytesBuffer;
                 out54 = __ctx.out;
                 if ((@:privateAccess out54.size) < (@:privateAccess out54.pos) + 4) {
                     (@:privateAccess out54.__expand(0));
@@ -5220,23 +5192,30 @@ class LevelMap implements hxbit.Serializable {
             }
             var vXMin2: Int = v.xMin;
             if (vXMin2 >= 0 && vXMin2 < 128) {
+                var out55: haxe.io.BytesBuffer;
                 out55 = __ctx.out;
                 if ((@:privateAccess out55.pos) == (@:privateAccess out55.size)) {
                     (@:privateAccess out55.__expand(0));
                 }
+                var b40: hl.Bytes;
                 b40 = (@:privateAccess out55.b);
+                var pos45: Int;
                 pos45 = (@:privateAccess out55.pos);
                 @:privateAccess out55.pos = pos45 + 1;
                 b40[pos45] = vXMin2;
             } else {
+                var out56: haxe.io.BytesBuffer;
                 out56 = __ctx.out;
                 if ((@:privateAccess out56.pos) == (@:privateAccess out56.size)) {
                     (@:privateAccess out56.__expand(0));
                 }
+                var b41: hl.Bytes;
                 b41 = (@:privateAccess out56.b);
+                var pos46: Int;
                 pos46 = (@:privateAccess out56.pos);
                 @:privateAccess out56.pos = pos46 + 1;
                 b41[pos46] = 128;
+                var out57: haxe.io.BytesBuffer;
                 out57 = __ctx.out;
                 if ((@:privateAccess out57.size) < (@:privateAccess out57.pos) + 4) {
                     (@:privateAccess out57.__expand(0));
@@ -5246,23 +5225,30 @@ class LevelMap implements hxbit.Serializable {
             }
             var vYMax2: Int = v.yMax;
             if (vYMax2 >= 0 && vYMax2 < 128) {
+                var out58: haxe.io.BytesBuffer;
                 out58 = __ctx.out;
                 if ((@:privateAccess out58.pos) == (@:privateAccess out58.size)) {
                     (@:privateAccess out58.__expand(0));
                 }
+                var b42: hl.Bytes;
                 b42 = (@:privateAccess out58.b);
+                var pos47: Int;
                 pos47 = (@:privateAccess out58.pos);
                 @:privateAccess out58.pos = pos47 + 1;
                 b42[pos47] = vYMax2;
             } else {
+                var out59: haxe.io.BytesBuffer;
                 out59 = __ctx.out;
                 if ((@:privateAccess out59.pos) == (@:privateAccess out59.size)) {
                     (@:privateAccess out59.__expand(0));
                 }
+                var b43: hl.Bytes;
                 b43 = (@:privateAccess out59.b);
+                var pos48: Int;
                 pos48 = (@:privateAccess out59.pos);
                 @:privateAccess out59.pos = pos48 + 1;
                 b43[pos48] = 128;
+                var out60: haxe.io.BytesBuffer;
                 out60 = __ctx.out;
                 if ((@:privateAccess out60.size) < (@:privateAccess out60.pos) + 4) {
                     (@:privateAccess out60.__expand(0));
@@ -5272,23 +5258,30 @@ class LevelMap implements hxbit.Serializable {
             }
             var vYMin2: Int = v.yMin;
             if (vYMin2 >= 0 && vYMin2 < 128) {
+                var out61: haxe.io.BytesBuffer;
                 out61 = __ctx.out;
                 if ((@:privateAccess out61.pos) == (@:privateAccess out61.size)) {
                     (@:privateAccess out61.__expand(0));
                 }
+                var b44: hl.Bytes;
                 b44 = (@:privateAccess out61.b);
+                var pos49: Int;
                 pos49 = (@:privateAccess out61.pos);
                 @:privateAccess out61.pos = pos49 + 1;
                 b44[pos49] = vYMin2;
             } else {
+                var out62: haxe.io.BytesBuffer;
                 out62 = __ctx.out;
                 if ((@:privateAccess out62.pos) == (@:privateAccess out62.size)) {
                     (@:privateAccess out62.__expand(0));
                 }
+                var b45: hl.Bytes;
                 b45 = (@:privateAccess out62.b);
+                var pos50: Int;
                 pos50 = (@:privateAccess out62.pos);
                 @:privateAccess out62.pos = pos50 + 1;
                 b45[pos50] = 128;
+                var out63: haxe.io.BytesBuffer;
                 out63 = __ctx.out;
                 if ((@:privateAccess out63.size) < (@:privateAccess out63.pos) + 4) {
                     (@:privateAccess out63.__expand(0));
@@ -5389,23 +5382,30 @@ class LevelMap implements hxbit.Serializable {
             var ofString3: haxe.io.Bytes = haxe.io.Bytes.ofString(forcedBiome2, null);
             var var808: Int = ofString3.length + 1;
             if (var808 >= 0 && var808 < 128) {
+                var out74: haxe.io.BytesBuffer;
                 out74 = __ctx.out;
                 if ((@:privateAccess out74.pos) == (@:privateAccess out74.size)) {
                     (@:privateAccess out74.__expand(0));
                 }
+                var b53: hl.Bytes;
                 b53 = (@:privateAccess out74.b);
+                var pos58: Int;
                 pos58 = (@:privateAccess out74.pos);
                 @:privateAccess out74.pos = pos58 + 1;
                 b53[pos58] = var808;
             } else {
+                var out75: haxe.io.BytesBuffer;
                 out75 = __ctx.out;
                 if ((@:privateAccess out75.pos) == (@:privateAccess out75.size)) {
                     (@:privateAccess out75.__expand(0));
                 }
+                var b54: hl.Bytes;
                 b54 = (@:privateAccess out75.b);
+                var pos59: Int;
                 pos59 = (@:privateAccess out75.pos);
                 @:privateAccess out75.pos = pos59 + 1;
                 b54[pos59] = 128;
+                var out76: haxe.io.BytesBuffer;
                 out76 = __ctx.out;
                 if ((@:privateAccess out76.size) < (@:privateAccess out76.pos) + 4) {
                     (@:privateAccess out76.__expand(0));

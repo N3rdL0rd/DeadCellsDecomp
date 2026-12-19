@@ -299,20 +299,12 @@ class BossRushTierHotel extends Entity {
     }
 
     public function activationFx(tier: String): Void {
-        var spr: HSprite;
-        var glow: GradientHiLo;
-        var var28: (Void -> Float);
-        var var30: ((Float) -> Void);
-        var var53: (Void -> Float);
-        var var55: ((Float) -> Void);
-        var var64: (Void -> Float);
-        var var66: ((Float) -> Void);
-        var var75: (Void -> Float);
-        var var77: ((Float) -> Void);
         this._level.viewport.shakeS(6.0, 6.0, 1.0);
         var audioRecv = Audio.ME;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playJingle((cast loader.loadCache("sfx/inter/bossrush_scrollaltar.wav", hxd.res.Sound) : hxd.res.Sound), cast 1);
+        var spr: HSprite;
+        var glow: GradientHiLo;
         switch (tier) {
             case "Survival":
                 spr = this.survivalSprite;
@@ -326,44 +318,52 @@ class BossRushTierHotel extends Entity {
         }
         var tw2: Tweenie = this.tw;
         var var27: (Void -> Dynamic) = () -> spr.alpha;
+        var var28: (Void -> Float);
         if (var27 == null) {
             var28 = null;
         } else {
             var28 = () -> cast(var27(), Float);
         }
         var var29: ((Dynamic) -> Void) = (_setV) -> spr.alpha = cast(_setV, Float);
+        var var30: ((Float) -> Void);
         var30 = var29;
         var _tween: Tween = tw2.create_(var28, var30, null, 0.0, TType.TEaseIn, cast 1000);
         var ts: Tween = _tween;
         _tween.onEnd = () -> spr.set_visible(false);
         var tw3: Tweenie = this.tw;
         var var52: (Void -> Dynamic) = () -> glow.loColor__.x;
+        var var53: (Void -> Float);
         if (var52 == null) {
             var53 = null;
         } else {
             var53 = () -> cast(var52(), Float);
         }
         var var54: ((Dynamic) -> Void) = (_setV) -> glow.loColor__.x = cast(_setV, Float);
+        var var55: ((Float) -> Void);
         var55 = var54;
         _tween = tw3.create_(var53, var55, null, 1.0, TType.TBurnIn, 500.0);
         var tw4: Tweenie = this.tw;
         var var63: (Void -> Dynamic) = () -> glow.loColor__.y;
+        var var64: (Void -> Float);
         if (var63 == null) {
             var64 = null;
         } else {
             var64 = () -> cast(var63(), Float);
         }
         var var65: ((Dynamic) -> Void) = (_setV) -> glow.loColor__.y = cast(_setV, Float);
+        var var66: ((Float) -> Void);
         var66 = var65;
         _tween = tw4.create_(var64, var66, null, 1.0, TType.TBurnIn, 500.0);
         var tw5: Tweenie = this.tw;
         var var74: (Void -> Dynamic) = () -> glow.loColor__.z;
+        var var75: (Void -> Float);
         if (var74 == null) {
             var75 = null;
         } else {
             var75 = () -> cast(var74(), Float);
         }
         var var76: ((Dynamic) -> Void) = (_setV) -> glow.loColor__.z = cast(_setV, Float);
+        var var77: ((Float) -> Void);
         var77 = var76;
         _tween = tw5.create_(var75, var77, null, 1.0, TType.TBurnIn, 500.0);
     }

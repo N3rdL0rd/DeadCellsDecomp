@@ -219,19 +219,19 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public function mariaCineEnd(): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var25: Float;
         super.setPosCase(this.parent.cx + this.parent.dir * 2, this.parent.cy, null, null);
         this.spr.get_anim().play("Petting", null, null);
         var var46: String = GetText.inlineL113(Lang.t, "DLCP_CAT_PET", null);
         if (this.life > 0 && !this.destroyed) {
             super.say(var46, null, null, null);
             if (this.lastSay != null) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
+                var var25: Float;
                 if (get2 == null) {
                     var25 = 0.0;
                 } else {
@@ -256,53 +256,10 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public function canHit(e: Entity, area: tool.Area): Bool {
-        var var36: Bool;
-        var var17: Float;
-        var areaRelativeTo: Entity;
-        var var77: Float;
-        var areaRelativeTo2: Entity;
-        var var21: Bool;
-        var var108: Float;
-        var areaRelativeTo3: Entity;
-        var areaRelativeTo4: Entity;
-        var var23: Bool;
-        var var168: Float;
-        var areaRelativeTo5: Entity;
-        var areaRelativeTo6: Entity;
-        var var230: Float;
-        var areaRelativeTo7: Entity;
-        var var256: Float;
-        var areaRelativeTo8: Entity;
-        var var281: Bool;
-        var var283: Float;
-        var areaRelativeTo9: Entity;
-        var areaRelativeTo10: Entity;
-        var var336: Bool;
-        var var338: Float;
-        var areaRelativeTo11: Entity;
-        var areaRelativeTo12: Entity;
-        var var16: Float;
-        var areaRelativeTo13: Entity;
-        var var411: Float;
-        var areaRelativeTo14: Entity;
-        var areaRelativeTo15: Entity;
-        var var453: Float;
-        var var463: Float;
-        var var491: Float;
-        var areaRelativeTo16: Entity;
-        var var521: Float;
-        var areaRelativeTo17: Entity;
-        var var549: Bool;
-        var var552: Float;
-        var areaRelativeTo18: Entity;
-        var areaRelativeTo19: Entity;
-        var var607: Bool;
-        var var610: Float;
-        var areaRelativeTo20: Entity;
-        var areaRelativeTo21: Entity;
         if (Std.is(e, en.inter.Door) && ((cast e : en.inter.Door)._breakable == false || Std.is(e, en.inter.door.MoneyDoor))) {
             return false;
         }
+        var var36: Bool;
         if (e.life > 0 && !e.destroyed && (e.canBeHitBy(this) && e.canBeDetected() || Std.is(e, en.inter.CursedChest))) {
             var parent2: Entity = this.parent;
             var36 = parent2.life > 0 && !parent2.destroyed;
@@ -314,16 +271,21 @@ class S_Cat extends en.pet.PetMob {
                 if (e.life > 0 && !e.destroyed) {
                     if (e.useRectHitbox) {
                         if (area.isCircle) {
+                            var var17: Float;
                             if (area.relativeTo == null) {
                                 var17 = area.x;
                             } else {
+                                var areaRelativeTo: Entity;
                                 areaRelativeTo = area.relativeTo;
                                 var17 = (areaRelativeTo.cx + areaRelativeTo.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
+                            var var21: Bool;
                             if (var17 >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                var var77: Float;
                                 if (area.relativeTo == null) {
                                     var77 = area.x;
                                 } else {
+                                    var areaRelativeTo2: Entity;
                                     areaRelativeTo2 = area.relativeTo;
                                     var77 = (areaRelativeTo2.cx + areaRelativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
@@ -331,14 +293,18 @@ class S_Cat extends en.pet.PetMob {
                             } else {
                                 var21 = false;
                             }
+                            var var23: Bool;
                             if (var21) {
+                                var var108: Float;
                                 if (area.relativeTo == null) {
                                     var108 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
+                                        var areaRelativeTo3: Entity;
                                         areaRelativeTo3 = area.relativeTo;
                                         var108 = (areaRelativeTo3.cy + areaRelativeTo3.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
+                                        var areaRelativeTo4: Entity;
                                         areaRelativeTo4 = area.relativeTo;
                                         var108 = (areaRelativeTo4.cy + areaRelativeTo4.yr) * 24.0 - areaRelativeTo4.hei * 0.5 + area.y;
                                     }
@@ -347,14 +313,17 @@ class S_Cat extends en.pet.PetMob {
                             } else {
                                 var23 = false;
                             }
+                            var var168: Float;
                             if (var23) {
                                 if (area.relativeTo == null) {
                                     var168 = area.y;
                                 } else {
                                     if (area.relativeTo.affects[0].length > 0) {
+                                        var areaRelativeTo5: Entity;
                                         areaRelativeTo5 = area.relativeTo;
                                         var168 = (areaRelativeTo5.cy + areaRelativeTo5.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                     } else {
+                                        var areaRelativeTo6: Entity;
                                         areaRelativeTo6 = area.relativeTo;
                                         var168 = (areaRelativeTo6.cy + areaRelativeTo6.yr) * 24.0 - areaRelativeTo6.hei * 0.5 + area.y;
                                     }
@@ -364,16 +333,21 @@ class S_Cat extends en.pet.PetMob {
                             }
                             return var168 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         }
+                        var var230: Float;
                         if (area.relativeTo == null) {
                             var230 = area.x;
                         } else {
+                            var areaRelativeTo7: Entity;
                             areaRelativeTo7 = area.relativeTo;
                             var230 = (areaRelativeTo7.cx + areaRelativeTo7.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
+                        var var281: Bool;
                         if (var230 >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx * 0.5) {
+                            var var256: Float;
                             if (area.relativeTo == null) {
                                 var256 = area.x;
                             } else {
+                                var areaRelativeTo8: Entity;
                                 areaRelativeTo8 = area.relativeTo;
                                 var256 = (areaRelativeTo8.cx + areaRelativeTo8.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
@@ -381,14 +355,18 @@ class S_Cat extends en.pet.PetMob {
                         } else {
                             var281 = false;
                         }
+                        var var336: Bool;
                         if (var281) {
+                            var var283: Float;
                             if (area.relativeTo == null) {
                                 var283 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
+                                    var areaRelativeTo9: Entity;
                                     areaRelativeTo9 = area.relativeTo;
                                     var283 = (areaRelativeTo9.cy + areaRelativeTo9.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
+                                    var areaRelativeTo10: Entity;
                                     areaRelativeTo10 = area.relativeTo;
                                     var283 = (areaRelativeTo10.cy + areaRelativeTo10.yr) * 24.0 - areaRelativeTo10.hei * 0.5 + area.y;
                                 }
@@ -397,14 +375,17 @@ class S_Cat extends en.pet.PetMob {
                         } else {
                             var336 = false;
                         }
+                        var var338: Float;
                         if (var336) {
                             if (area.relativeTo == null) {
                                 var338 = area.y;
                             } else {
                                 if (area.relativeTo.affects[0].length > 0) {
+                                    var areaRelativeTo11: Entity;
                                     areaRelativeTo11 = area.relativeTo;
                                     var338 = (areaRelativeTo11.cy + areaRelativeTo11.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                                 } else {
+                                    var areaRelativeTo12: Entity;
                                     areaRelativeTo12 = area.relativeTo;
                                     var338 = (areaRelativeTo12.cy + areaRelativeTo12.yr) * 24.0 - areaRelativeTo12.hei * 0.5 + area.y;
                                 }
@@ -415,37 +396,49 @@ class S_Cat extends en.pet.PetMob {
                         return var338 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.heiPx * 0.5;
                     }
                     if (area.isCircle) {
+                        var var16: Float;
                         if (area.relativeTo == null) {
                             var16 = area.x;
                         } else {
+                            var areaRelativeTo13: Entity;
                             areaRelativeTo13 = area.relativeTo;
                             var16 = (areaRelativeTo13.cx + areaRelativeTo13.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
+                        var var411: Float;
                         if (area.relativeTo == null) {
                             var411 = area.y;
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
+                                var areaRelativeTo14: Entity;
                                 areaRelativeTo14 = area.relativeTo;
                                 var411 = (areaRelativeTo14.cy + areaRelativeTo14.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                             } else {
+                                var areaRelativeTo15: Entity;
                                 areaRelativeTo15 = area.relativeTo;
                                 var411 = (areaRelativeTo15.cy + areaRelativeTo15.yr) * 24.0 - areaRelativeTo15.hei * 0.5 + area.y;
                             }
                         }
+                        var var453: Float;
                         var453 = (e.cx + e.xr) * 24.0;
+                        var var463: Float;
                         var463 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                         return (var16 - var453) * (var16 - var453) + (var411 - var463) * (var411 - var463) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                     }
+                    var var491: Float;
                     if (area.relativeTo == null) {
                         var491 = area.x;
                     } else {
+                        var areaRelativeTo16: Entity;
                         areaRelativeTo16 = area.relativeTo;
                         var491 = (areaRelativeTo16.cx + areaRelativeTo16.xr) * 24.0 + area.x * area.relativeTo.dir;
                     }
+                    var var549: Bool;
                     if ((e.cx + e.xr) * 24.0 >= var491 - area.widPx * 0.5 - e.radius * 0.75) {
+                        var var521: Float;
                         if (area.relativeTo == null) {
                             var521 = area.x;
                         } else {
+                            var areaRelativeTo17: Entity;
                             areaRelativeTo17 = area.relativeTo;
                             var521 = (areaRelativeTo17.cx + areaRelativeTo17.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
@@ -453,14 +446,18 @@ class S_Cat extends en.pet.PetMob {
                     } else {
                         var549 = false;
                     }
+                    var var607: Bool;
                     if (var549) {
+                        var var552: Float;
                         if (area.relativeTo == null) {
                             var552 = area.y;
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
+                                var areaRelativeTo18: Entity;
                                 areaRelativeTo18 = area.relativeTo;
                                 var552 = (areaRelativeTo18.cy + areaRelativeTo18.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                             } else {
+                                var areaRelativeTo19: Entity;
                                 areaRelativeTo19 = area.relativeTo;
                                 var552 = (areaRelativeTo19.cy + areaRelativeTo19.yr) * 24.0 - areaRelativeTo19.hei * 0.5 + area.y;
                             }
@@ -469,14 +466,17 @@ class S_Cat extends en.pet.PetMob {
                     } else {
                         var607 = false;
                     }
+                    var var610: Float;
                     if (var607) {
                         if (area.relativeTo == null) {
                             var610 = area.y;
                         } else {
                             if (area.relativeTo.affects[0].length > 0) {
+                                var areaRelativeTo20: Entity;
                                 areaRelativeTo20 = area.relativeTo;
                                 var610 = (areaRelativeTo20.cy + areaRelativeTo20.yr) * 24.0 - area.relativeTo.hei * 0.5 + area.y;
                             } else {
+                                var areaRelativeTo21: Entity;
                                 areaRelativeTo21 = area.relativeTo;
                                 var610 = (areaRelativeTo21.cy + areaRelativeTo21.yr) * 24.0 - areaRelativeTo21.hei * 0.5 + area.y;
                             }
@@ -701,816 +701,428 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public override function behaviourAi(): Void {
-        var cd3: tool.Cooldown;
-        var cd2: tool.Cooldown;
-        var cd4: tool.Cooldown;
-        var e: tool.Team.TeamIterator;
-        var var120: tool.Team;
-        var e1: Entity;
-        var e1Affects: Array<Dynamic>;
-        var randomClawSkillAreaDetect2: tool.Area;
-        var var139: Float;
-        var relativeTo3: Entity;
-        var cx2: Int;
-        var cx3: Float;
-        var xr2: Float;
-        var var146: Float;
-        var relativeTo2: Entity;
-        var e1Cx: Int;
-        var e1Cx2: Float;
-        var e1Xr: Float;
-        var var155: Float;
-        var e1Radius: Float;
-        var var157: Float;
-        var widPx2: Float;
-        var var168: Float;
-        var relativeTo4: Entity;
-        var cx4: Int;
-        var cx5: Float;
-        var xr3: Float;
-        var var175: Float;
-        var relativeTo5: Entity;
-        var e1Cx3: Int;
-        var e1Cx4: Float;
-        var e1Xr2: Float;
-        var var186: Float;
-        var e1Radius2: Float;
-        var var188: Float;
-        var widPx3: Float;
-        var var33: Bool;
-        var var199: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
-        var cy2: Int;
-        var cy3: Float;
-        var yr2: Float;
-        var var215: Float;
-        var relativeTo8: Entity;
-        var relativeTo9: Entity;
-        var cy4: Int;
-        var cy5: Float;
-        var yr3: Float;
-        var var228: Float;
-        var hei2: Float;
-        var e1Cy: Int;
-        var e1Cy2: Float;
-        var e1Yr: Float;
-        var var239: Float;
-        var e1Hei: Float;
-        var var243: Float;
-        var e1Hei2: Float;
-        var var247: Float;
-        var widPx4: Float;
-        var var35: Bool;
-        var var259: Float;
-        var relativeTo10: Entity;
-        var relativeTo11: Entity;
-        var cy6: Int;
-        var cy7: Float;
-        var yr4: Float;
-        var var275: Float;
-        var relativeTo12: Entity;
-        var relativeTo13: Entity;
-        var cy8: Int;
-        var cy9: Float;
-        var yr5: Float;
-        var var288: Float;
-        var hei3: Float;
-        var e1Cy3: Int;
-        var e1Cy4: Float;
-        var e1Yr2: Float;
-        var var299: Float;
-        var e1Hei3: Float;
-        var var303: Float;
-        var e1Hei4: Float;
-        var var307: Float;
-        var widPx5: Float;
-        var var136: Bool;
-        var var321: Float;
-        var relativeTo14: Entity;
-        var cx6: Int;
-        var cx7: Float;
-        var xr4: Float;
-        var var328: Float;
-        var relativeTo15: Entity;
-        var e1Cx5: Int;
-        var e1Cx6: Float;
-        var e1Xr3: Float;
-        var var339: Float;
-        var e1Radius3: Float;
-        var var341: Float;
-        var widPx6: Float;
-        var var347: Float;
-        var relativeTo16: Entity;
-        var cx8: Int;
-        var cx9: Float;
-        var xr5: Float;
-        var var354: Float;
-        var relativeTo17: Entity;
-        var e1Cx7: Int;
-        var e1Cx8: Float;
-        var e1Xr4: Float;
-        var var365: Float;
-        var e1Radius4: Float;
-        var var367: Float;
-        var widPx7: Float;
-        var var372: Bool;
-        var var374: Float;
-        var relativeTo18: Entity;
-        var relativeTo19: Entity;
-        var cy10: Int;
-        var cy11: Float;
-        var yr6: Float;
-        var var390: Float;
-        var relativeTo20: Entity;
-        var relativeTo21: Entity;
-        var cy12: Int;
-        var cy13: Float;
-        var yr7: Float;
-        var var403: Float;
-        var hei4: Float;
-        var e1Cy5: Int;
-        var e1Cy6: Float;
-        var e1Yr3: Float;
-        var var414: Float;
-        var e1Hei5: Float;
-        var var418: Float;
-        var e1Hei6: Float;
-        var var422: Float;
-        var heiPx2: Float;
-        var var427: Bool;
-        var var429: Float;
-        var relativeTo22: Entity;
-        var relativeTo23: Entity;
-        var cy14: Int;
-        var cy15: Float;
-        var yr8: Float;
-        var var445: Float;
-        var relativeTo24: Entity;
-        var relativeTo25: Entity;
-        var cy16: Int;
-        var cy17: Float;
-        var yr9: Float;
-        var var458: Float;
-        var hei5: Float;
-        var e1Cy7: Int;
-        var e1Cy8: Float;
-        var e1Yr4: Float;
-        var var469: Float;
-        var e1Hei7: Float;
-        var var473: Float;
-        var e1Hei8: Float;
-        var var477: Float;
-        var heiPx3: Float;
-        var var487: Float;
-        var relativeTo26: Entity;
-        var cx10: Int;
-        var cx11: Float;
-        var xr6: Float;
-        var var492: Float;
-        var relativeTo27: Entity;
-        var var503: Float;
-        var relativeTo28: Entity;
-        var relativeTo29: Entity;
-        var cy18: Int;
-        var cy19: Float;
-        var yr10: Float;
-        var var517: Float;
-        var relativeTo30: Entity;
-        var relativeTo31: Entity;
-        var cy20: Int;
-        var cy21: Float;
-        var yr11: Float;
-        var var531: Float;
-        var hei6: Float;
-        var e1Cx9: Int;
-        var e1Cx10: Float;
-        var e1Xr5: Float;
-        var var545: Float;
-        var e1Cy9: Int;
-        var e1Cy10: Float;
-        var e1Yr5: Float;
-        var var551: Float;
-        var e1Hei9: Float;
-        var var555: Float;
-        var widPx8: Float;
-        var var568: Float;
-        var e1Radius5: Float;
-        var var570: Float;
-        var widPx9: Float;
-        var var572: Float;
-        var e1Radius6: Float;
-        var var583: Float;
-        var relativeTo32: Entity;
-        var cx12: Int;
-        var cx13: Float;
-        var xr7: Float;
-        var var588: Float;
-        var relativeTo33: Entity;
-        var e1Cx11: Int;
-        var e1Cx12: Float;
-        var e1Xr6: Float;
-        var var602: Float;
-        var widPx10: Float;
-        var var606: Float;
-        var e1Radius7: Float;
-        var var613: Float;
-        var relativeTo34: Entity;
-        var cx14: Int;
-        var cx15: Float;
-        var xr8: Float;
-        var var618: Float;
-        var relativeTo35: Entity;
-        var e1Cx13: Int;
-        var e1Cx14: Float;
-        var e1Xr7: Float;
-        var var630: Float;
-        var widPx11: Float;
-        var var636: Float;
-        var e1Radius8: Float;
-        var var641: Bool;
-        var var644: Float;
-        var relativeTo36: Entity;
-        var relativeTo37: Entity;
-        var cy22: Int;
-        var cy23: Float;
-        var yr12: Float;
-        var var658: Float;
-        var relativeTo38: Entity;
-        var relativeTo39: Entity;
-        var cy24: Int;
-        var cy25: Float;
-        var yr13: Float;
-        var var672: Float;
-        var hei7: Float;
-        var e1Cy11: Int;
-        var e1Cy12: Float;
-        var e1Yr6: Float;
-        var var686: Float;
-        var e1Hei10: Float;
-        var var690: Float;
-        var heiPx4: Float;
-        var var694: Float;
-        var e1Radius9: Float;
-        var var699: Bool;
-        var var702: Float;
-        var relativeTo40: Entity;
-        var relativeTo41: Entity;
-        var cy26: Int;
-        var cy27: Float;
-        var yr14: Float;
-        var var716: Float;
-        var relativeTo42: Entity;
-        var relativeTo43: Entity;
-        var cy28: Int;
-        var cy29: Float;
-        var yr15: Float;
-        var var730: Float;
-        var hei8: Float;
-        var e1Cy13: Int;
-        var e1Cy14: Float;
-        var e1Yr7: Float;
-        var var744: Float;
-        var e1Hei11: Float;
-        var var748: Float;
-        var heiPx5: Float;
-        var var752: Float;
-        var e1Radius10: Float;
-        var is2: Bool;
-        var randomClawSkillAreaDetect3: tool.Area;
-        var canHit2: Bool;
-        var randomClawSkillBArea2: tool.Area;
-        var var777: Float;
-        var relativeTo44: Entity;
-        var cx16: Int;
-        var cx17: Float;
-        var xr9: Float;
-        var var784: Float;
-        var relativeTo45: Entity;
-        var e1Cx15: Int;
-        var e1Cx16: Float;
-        var e1Xr8: Float;
-        var var795: Float;
-        var e1Radius11: Float;
-        var var797: Float;
-        var widPx12: Float;
-        var var809: Float;
-        var relativeTo46: Entity;
-        var cx18: Int;
-        var cx19: Float;
-        var xr10: Float;
-        var var816: Float;
-        var relativeTo47: Entity;
-        var e1Cx17: Int;
-        var e1Cx18: Float;
-        var e1Xr9: Float;
-        var var827: Float;
-        var e1Radius12: Float;
-        var var829: Float;
-        var widPx13: Float;
-        var var840: Bool;
-        var var842: Float;
-        var relativeTo48: Entity;
-        var relativeTo49: Entity;
-        var cy30: Int;
-        var cy31: Float;
-        var yr16: Float;
-        var var858: Float;
-        var relativeTo50: Entity;
-        var relativeTo51: Entity;
-        var cy32: Int;
-        var cy33: Float;
-        var yr17: Float;
-        var var871: Float;
-        var hei9: Float;
-        var e1Cy15: Int;
-        var e1Cy16: Float;
-        var e1Yr8: Float;
-        var var882: Float;
-        var e1Hei12: Float;
-        var var886: Float;
-        var e1Hei13: Float;
-        var var890: Float;
-        var widPx14: Float;
-        var var40: Bool;
-        var var902: Float;
-        var relativeTo52: Entity;
-        var relativeTo53: Entity;
-        var cy34: Int;
-        var cy35: Float;
-        var yr18: Float;
-        var var918: Float;
-        var relativeTo54: Entity;
-        var relativeTo55: Entity;
-        var cy36: Int;
-        var cy37: Float;
-        var yr19: Float;
-        var var931: Float;
-        var hei10: Float;
-        var e1Cy17: Int;
-        var e1Cy18: Float;
-        var e1Yr9: Float;
-        var var942: Float;
-        var e1Hei14: Float;
-        var var946: Float;
-        var e1Hei15: Float;
-        var var950: Float;
-        var widPx15: Float;
-        var var773: Bool;
-        var var964: Float;
-        var relativeTo56: Entity;
-        var cx20: Int;
-        var cx21: Float;
-        var xr11: Float;
-        var var971: Float;
-        var relativeTo57: Entity;
-        var e1Cx19: Int;
-        var e1Cx20: Float;
-        var e1Xr10: Float;
-        var var982: Float;
-        var e1Radius13: Float;
-        var var984: Float;
-        var widPx16: Float;
-        var var990: Float;
-        var relativeTo58: Entity;
-        var cx22: Int;
-        var cx23: Float;
-        var xr12: Float;
-        var var997: Float;
-        var relativeTo59: Entity;
-        var e1Cx21: Int;
-        var e1Cx22: Float;
-        var e1Xr11: Float;
-        var var1008: Float;
-        var e1Radius14: Float;
-        var var1010: Float;
-        var widPx17: Float;
-        var var1015: Bool;
-        var var1017: Float;
-        var relativeTo60: Entity;
-        var relativeTo61: Entity;
-        var cy38: Int;
-        var cy39: Float;
-        var yr20: Float;
-        var var1033: Float;
-        var relativeTo62: Entity;
-        var relativeTo63: Entity;
-        var cy40: Int;
-        var cy41: Float;
-        var yr21: Float;
-        var var1046: Float;
-        var hei11: Float;
-        var e1Cy19: Int;
-        var e1Cy20: Float;
-        var e1Yr10: Float;
-        var var1057: Float;
-        var e1Hei16: Float;
-        var var1061: Float;
-        var e1Hei17: Float;
-        var var1065: Float;
-        var heiPx6: Float;
-        var var1070: Bool;
-        var var1072: Float;
-        var relativeTo64: Entity;
-        var relativeTo65: Entity;
-        var cy42: Int;
-        var cy43: Float;
-        var yr22: Float;
-        var var1088: Float;
-        var relativeTo66: Entity;
-        var relativeTo67: Entity;
-        var cy44: Int;
-        var cy45: Float;
-        var yr23: Float;
-        var var1101: Float;
-        var hei12: Float;
-        var e1Cy21: Int;
-        var e1Cy22: Float;
-        var e1Yr11: Float;
-        var var1112: Float;
-        var e1Hei18: Float;
-        var var1116: Float;
-        var e1Hei19: Float;
-        var var1120: Float;
-        var heiPx7: Float;
-        var var1130: Float;
-        var relativeTo68: Entity;
-        var cx24: Int;
-        var cx25: Float;
-        var xr13: Float;
-        var var1135: Float;
-        var relativeTo69: Entity;
-        var var1146: Float;
-        var relativeTo70: Entity;
-        var relativeTo71: Entity;
-        var cy46: Int;
-        var cy47: Float;
-        var yr24: Float;
-        var var1160: Float;
-        var relativeTo72: Entity;
-        var relativeTo73: Entity;
-        var cy48: Int;
-        var cy49: Float;
-        var yr25: Float;
-        var var1174: Float;
-        var hei13: Float;
-        var e1Cx23: Int;
-        var e1Cx24: Float;
-        var e1Xr12: Float;
-        var var1188: Float;
-        var e1Cy23: Int;
-        var e1Cy24: Float;
-        var e1Yr12: Float;
-        var var1194: Float;
-        var e1Hei20: Float;
-        var var1198: Float;
-        var widPx18: Float;
-        var var1212: Float;
-        var e1Radius15: Float;
-        var var1214: Float;
-        var widPx19: Float;
-        var var1217: Float;
-        var e1Radius16: Float;
-        var var1228: Float;
-        var relativeTo74: Entity;
-        var cx26: Int;
-        var cx27: Float;
-        var xr14: Float;
-        var var1233: Float;
-        var relativeTo75: Entity;
-        var e1Cx25: Int;
-        var e1Cx26: Float;
-        var e1Xr13: Float;
-        var var1247: Float;
-        var widPx20: Float;
-        var var1251: Float;
-        var e1Radius17: Float;
-        var var1258: Float;
-        var relativeTo76: Entity;
-        var cx28: Int;
-        var cx29: Float;
-        var xr15: Float;
-        var var1263: Float;
-        var relativeTo77: Entity;
-        var e1Cx27: Int;
-        var e1Cx28: Float;
-        var e1Xr14: Float;
-        var var1275: Float;
-        var widPx21: Float;
-        var var1281: Float;
-        var e1Radius18: Float;
-        var var1286: Bool;
-        var var1289: Float;
-        var relativeTo78: Entity;
-        var relativeTo79: Entity;
-        var cy50: Int;
-        var cy51: Float;
-        var yr26: Float;
-        var var1303: Float;
-        var relativeTo80: Entity;
-        var relativeTo81: Entity;
-        var cy52: Int;
-        var cy53: Float;
-        var yr27: Float;
-        var var1317: Float;
-        var hei14: Float;
-        var e1Cy25: Int;
-        var e1Cy26: Float;
-        var e1Yr13: Float;
-        var var1331: Float;
-        var e1Hei21: Float;
-        var var1335: Float;
-        var heiPx8: Float;
-        var var1339: Float;
-        var e1Radius19: Float;
-        var var1344: Bool;
-        var var1347: Float;
-        var relativeTo82: Entity;
-        var relativeTo83: Entity;
-        var cy54: Int;
-        var cy55: Float;
-        var yr28: Float;
-        var var1361: Float;
-        var relativeTo84: Entity;
-        var relativeTo85: Entity;
-        var cy56: Int;
-        var cy57: Float;
-        var yr29: Float;
-        var var1375: Float;
-        var hei15: Float;
-        var e1Cy27: Int;
-        var e1Cy28: Float;
-        var e1Yr14: Float;
-        var var1389: Float;
-        var e1Hei22: Float;
-        var var1393: Float;
-        var heiPx9: Float;
-        var var1397: Float;
-        var e1Radius20: Float;
-        var is3: Bool;
-        var randomClawSkillBArea3: tool.Area;
-        var canHit3: Bool;
         if (this.parent.life <= 0 || this.cd.fastCheck.exists(73400320) || this.cd.fastCheck.exists(1205862400) || this.cd.fastCheck.exists(1203765248) || this._level.game.hasCinematic()) {
             return;
         }
         if (this.parent.get_pf() != null && this.parent.get_pf() != super.get_pf() && !this.attached) {
             if (this.aTarget != null && this.aTarget.get_pf() == super.get_pf()) {
                 if (!this.cd.fastCheck.exists(1212153856)) {
+                    var cd3: tool.Cooldown;
                     cd3 = this.cd;
                     cd3._setF(1212153856, this.cd.baseFps, false);
                 }
             } else {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._unsetK(1212153856);
                 this.teleJump.prepare(null);
             }
         } else {
             if (this.parent.get_pf() == super.get_pf()) {
+                var cd4: tool.Cooldown;
                 cd4 = this.cd;
                 cd4._unsetK(1212153856);
             }
         }
         if (this.parent.affects[48].length <= 0) {
             var parent2: Entity = this.parent;
+            var e: tool.Team.TeamIterator;
             if (parent2._team == null) {
                 e = null;
             } else {
+                var var120: tool.Team;
                 var120 = parent2._team;
                 e = var120.opponentsIterator.reset(var120);
             }
             while (e.hasNext()) {
+                var e1: Entity;
                 e1 = e.next();
+                var e1Affects: Array<Dynamic>;
                 e1Affects = e1.affects;
                 if (e1.affects[76].length > 0) {
                     continue;
                 }
+                var var136: Bool;
                 if (e1._targetable) {
+                    var randomClawSkillAreaDetect2: tool.Area;
                     randomClawSkillAreaDetect2 = this.randomClawSkillAreaDetect;
                     if (e1.life > 0 && !e1.destroyed) {
                         if (e1.useRectHitbox) {
                             if (randomClawSkillAreaDetect2.isCircle) {
+                                var var139: Float;
                                 if (randomClawSkillAreaDetect2.relativeTo == null) {
                                     var139 = randomClawSkillAreaDetect2.x;
                                 } else {
+                                    var relativeTo3: Entity;
                                     relativeTo3 = randomClawSkillAreaDetect2.relativeTo;
+                                    var cx2: Int;
                                     cx2 = relativeTo3.cx;
+                                    var cx3: Float;
                                     cx3 = relativeTo3.cx;
+                                    var xr2: Float;
                                     xr2 = relativeTo3.xr;
+                                    var var146: Float;
                                     var146 = (cx3 + relativeTo3.xr) * 24.0;
+                                    var relativeTo2: Entity;
                                     relativeTo2 = randomClawSkillAreaDetect2.relativeTo;
                                     var139 = var146 + randomClawSkillAreaDetect2.x * randomClawSkillAreaDetect2.relativeTo.dir;
                                 }
+                                var e1Cx: Int;
                                 e1Cx = e1.cx;
+                                var e1Cx2: Float;
                                 e1Cx2 = e1.cx;
+                                var e1Xr: Float;
                                 e1Xr = e1.xr;
+                                var var155: Float;
                                 var155 = (e1Cx2 + e1.xr) * 24.0;
+                                var e1Radius: Float;
                                 e1Radius = e1.radius;
+                                var var157: Float;
                                 var157 = var155 - e1.radius;
+                                var widPx2: Float;
                                 widPx2 = randomClawSkillAreaDetect2.widPx;
+                                var var33: Bool;
                                 if (var139 >= var157 - randomClawSkillAreaDetect2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                    var var168: Float;
                                     if (randomClawSkillAreaDetect2.relativeTo == null) {
                                         var168 = randomClawSkillAreaDetect2.x;
                                     } else {
+                                        var relativeTo4: Entity;
                                         relativeTo4 = randomClawSkillAreaDetect2.relativeTo;
+                                        var cx4: Int;
                                         cx4 = relativeTo4.cx;
+                                        var cx5: Float;
                                         cx5 = relativeTo4.cx;
+                                        var xr3: Float;
                                         xr3 = relativeTo4.xr;
+                                        var var175: Float;
                                         var175 = (cx5 + relativeTo4.xr) * 24.0;
+                                        var relativeTo5: Entity;
                                         relativeTo5 = randomClawSkillAreaDetect2.relativeTo;
                                         var168 = var175 + randomClawSkillAreaDetect2.x * randomClawSkillAreaDetect2.relativeTo.dir;
                                     }
+                                    var e1Cx3: Int;
                                     e1Cx3 = e1.cx;
+                                    var e1Cx4: Float;
                                     e1Cx4 = e1.cx;
+                                    var e1Xr2: Float;
                                     e1Xr2 = e1.xr;
+                                    var var186: Float;
                                     var186 = (e1Cx4 + e1.xr) * 24.0;
+                                    var e1Radius2: Float;
                                     e1Radius2 = e1.radius;
+                                    var var188: Float;
                                     var188 = var186 + e1.radius;
+                                    var widPx3: Float;
                                     widPx3 = randomClawSkillAreaDetect2.widPx;
                                     var33 = var168 < var188 + randomClawSkillAreaDetect2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     var33 = false;
                                 }
+                                var var35: Bool;
                                 if (var33) {
+                                    var var199: Float;
                                     if (randomClawSkillAreaDetect2.relativeTo == null) {
                                         var199 = randomClawSkillAreaDetect2.y;
                                     } else {
+                                        var relativeTo6: Entity;
                                         relativeTo6 = randomClawSkillAreaDetect2.relativeTo;
                                         if (randomClawSkillAreaDetect2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo7: Entity;
                                             relativeTo7 = randomClawSkillAreaDetect2.relativeTo;
+                                            var cy2: Int;
                                             cy2 = relativeTo7.cy;
+                                            var cy3: Float;
                                             cy3 = relativeTo7.cy;
+                                            var yr2: Float;
                                             yr2 = relativeTo7.yr;
+                                            var var215: Float;
                                             var215 = (cy3 + relativeTo7.yr) * 24.0;
+                                            var relativeTo8: Entity;
                                             relativeTo8 = randomClawSkillAreaDetect2.relativeTo;
                                             var199 = var215 - randomClawSkillAreaDetect2.relativeTo.hei * 0.5 + randomClawSkillAreaDetect2.y;
                                         } else {
+                                            var relativeTo9: Entity;
                                             relativeTo9 = randomClawSkillAreaDetect2.relativeTo;
+                                            var cy4: Int;
                                             cy4 = relativeTo9.cy;
+                                            var cy5: Float;
                                             cy5 = relativeTo9.cy;
+                                            var yr3: Float;
                                             yr3 = relativeTo9.yr;
+                                            var var228: Float;
                                             var228 = (cy5 + relativeTo9.yr) * 24.0;
+                                            var hei2: Float;
                                             hei2 = relativeTo9.hei;
                                             var199 = var228 - relativeTo9.hei * 0.5 + randomClawSkillAreaDetect2.y;
                                         }
                                     }
+                                    var e1Cy: Int;
                                     e1Cy = e1.cy;
+                                    var e1Cy2: Float;
                                     e1Cy2 = e1.cy;
+                                    var e1Yr: Float;
                                     e1Yr = e1.yr;
+                                    var var239: Float;
                                     var239 = (e1Cy2 + e1.yr) * 24.0;
+                                    var e1Hei: Float;
                                     e1Hei = e1.hei;
+                                    var var243: Float;
                                     var243 = var239 - e1.hei * 0.5;
+                                    var e1Hei2: Float;
                                     e1Hei2 = e1.hei;
+                                    var var247: Float;
                                     var247 = var243 - e1.hei * 0.5;
+                                    var widPx4: Float;
                                     widPx4 = randomClawSkillAreaDetect2.widPx;
                                     var35 = var199 >= var247 - randomClawSkillAreaDetect2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     var35 = false;
                                 }
                                 if (var35) {
+                                    var var259: Float;
                                     if (randomClawSkillAreaDetect2.relativeTo == null) {
                                         var259 = randomClawSkillAreaDetect2.y;
                                     } else {
+                                        var relativeTo10: Entity;
                                         relativeTo10 = randomClawSkillAreaDetect2.relativeTo;
                                         if (randomClawSkillAreaDetect2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo11: Entity;
                                             relativeTo11 = randomClawSkillAreaDetect2.relativeTo;
+                                            var cy6: Int;
                                             cy6 = relativeTo11.cy;
+                                            var cy7: Float;
                                             cy7 = relativeTo11.cy;
+                                            var yr4: Float;
                                             yr4 = relativeTo11.yr;
+                                            var var275: Float;
                                             var275 = (cy7 + relativeTo11.yr) * 24.0;
+                                            var relativeTo12: Entity;
                                             relativeTo12 = randomClawSkillAreaDetect2.relativeTo;
                                             var259 = var275 - randomClawSkillAreaDetect2.relativeTo.hei * 0.5 + randomClawSkillAreaDetect2.y;
                                         } else {
+                                            var relativeTo13: Entity;
                                             relativeTo13 = randomClawSkillAreaDetect2.relativeTo;
+                                            var cy8: Int;
                                             cy8 = relativeTo13.cy;
+                                            var cy9: Float;
                                             cy9 = relativeTo13.cy;
+                                            var yr5: Float;
                                             yr5 = relativeTo13.yr;
+                                            var var288: Float;
                                             var288 = (cy9 + relativeTo13.yr) * 24.0;
+                                            var hei3: Float;
                                             hei3 = relativeTo13.hei;
                                             var259 = var288 - relativeTo13.hei * 0.5 + randomClawSkillAreaDetect2.y;
                                         }
                                     }
+                                    var e1Cy3: Int;
                                     e1Cy3 = e1.cy;
+                                    var e1Cy4: Float;
                                     e1Cy4 = e1.cy;
+                                    var e1Yr2: Float;
                                     e1Yr2 = e1.yr;
+                                    var var299: Float;
                                     var299 = (e1Cy4 + e1.yr) * 24.0;
+                                    var e1Hei3: Float;
                                     e1Hei3 = e1.hei;
+                                    var var303: Float;
                                     var303 = var299 - e1.hei * 0.5;
+                                    var e1Hei4: Float;
                                     e1Hei4 = e1.hei;
+                                    var var307: Float;
                                     var307 = var303 + e1.hei * 0.5;
+                                    var widPx5: Float;
                                     widPx5 = randomClawSkillAreaDetect2.widPx;
                                     var136 = var259 < var307 + randomClawSkillAreaDetect2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     var136 = false;
                                 }
                             } else {
+                                var var321: Float;
                                 if (randomClawSkillAreaDetect2.relativeTo == null) {
                                     var321 = randomClawSkillAreaDetect2.x;
                                 } else {
+                                    var relativeTo14: Entity;
                                     relativeTo14 = randomClawSkillAreaDetect2.relativeTo;
+                                    var cx6: Int;
                                     cx6 = relativeTo14.cx;
+                                    var cx7: Float;
                                     cx7 = relativeTo14.cx;
+                                    var xr4: Float;
                                     xr4 = relativeTo14.xr;
+                                    var var328: Float;
                                     var328 = (cx7 + relativeTo14.xr) * 24.0;
+                                    var relativeTo15: Entity;
                                     relativeTo15 = randomClawSkillAreaDetect2.relativeTo;
                                     var321 = var328 + randomClawSkillAreaDetect2.x * randomClawSkillAreaDetect2.relativeTo.dir;
                                 }
+                                var e1Cx5: Int;
                                 e1Cx5 = e1.cx;
+                                var e1Cx6: Float;
                                 e1Cx6 = e1.cx;
+                                var e1Xr3: Float;
                                 e1Xr3 = e1.xr;
+                                var var339: Float;
                                 var339 = (e1Cx6 + e1.xr) * 24.0;
+                                var e1Radius3: Float;
                                 e1Radius3 = e1.radius;
+                                var var341: Float;
                                 var341 = var339 - e1.radius;
+                                var widPx6: Float;
                                 widPx6 = randomClawSkillAreaDetect2.widPx;
+                                var var372: Bool;
                                 if (var321 >= var341 - randomClawSkillAreaDetect2.widPx * 0.5) {
+                                    var var347: Float;
                                     if (randomClawSkillAreaDetect2.relativeTo == null) {
                                         var347 = randomClawSkillAreaDetect2.x;
                                     } else {
+                                        var relativeTo16: Entity;
                                         relativeTo16 = randomClawSkillAreaDetect2.relativeTo;
+                                        var cx8: Int;
                                         cx8 = relativeTo16.cx;
+                                        var cx9: Float;
                                         cx9 = relativeTo16.cx;
+                                        var xr5: Float;
                                         xr5 = relativeTo16.xr;
+                                        var var354: Float;
                                         var354 = (cx9 + relativeTo16.xr) * 24.0;
+                                        var relativeTo17: Entity;
                                         relativeTo17 = randomClawSkillAreaDetect2.relativeTo;
                                         var347 = var354 + randomClawSkillAreaDetect2.x * randomClawSkillAreaDetect2.relativeTo.dir;
                                     }
+                                    var e1Cx7: Int;
                                     e1Cx7 = e1.cx;
+                                    var e1Cx8: Float;
                                     e1Cx8 = e1.cx;
+                                    var e1Xr4: Float;
                                     e1Xr4 = e1.xr;
+                                    var var365: Float;
                                     var365 = (e1Cx8 + e1.xr) * 24.0;
+                                    var e1Radius4: Float;
                                     e1Radius4 = e1.radius;
+                                    var var367: Float;
                                     var367 = var365 + e1.radius;
+                                    var widPx7: Float;
                                     widPx7 = randomClawSkillAreaDetect2.widPx;
                                     var372 = var347 < var367 + randomClawSkillAreaDetect2.widPx * 0.5;
                                 } else {
                                     var372 = false;
                                 }
+                                var var427: Bool;
                                 if (var372) {
+                                    var var374: Float;
                                     if (randomClawSkillAreaDetect2.relativeTo == null) {
                                         var374 = randomClawSkillAreaDetect2.y;
                                     } else {
+                                        var relativeTo18: Entity;
                                         relativeTo18 = randomClawSkillAreaDetect2.relativeTo;
                                         if (randomClawSkillAreaDetect2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo19: Entity;
                                             relativeTo19 = randomClawSkillAreaDetect2.relativeTo;
+                                            var cy10: Int;
                                             cy10 = relativeTo19.cy;
+                                            var cy11: Float;
                                             cy11 = relativeTo19.cy;
+                                            var yr6: Float;
                                             yr6 = relativeTo19.yr;
+                                            var var390: Float;
                                             var390 = (cy11 + relativeTo19.yr) * 24.0;
+                                            var relativeTo20: Entity;
                                             relativeTo20 = randomClawSkillAreaDetect2.relativeTo;
                                             var374 = var390 - randomClawSkillAreaDetect2.relativeTo.hei * 0.5 + randomClawSkillAreaDetect2.y;
                                         } else {
+                                            var relativeTo21: Entity;
                                             relativeTo21 = randomClawSkillAreaDetect2.relativeTo;
+                                            var cy12: Int;
                                             cy12 = relativeTo21.cy;
+                                            var cy13: Float;
                                             cy13 = relativeTo21.cy;
+                                            var yr7: Float;
                                             yr7 = relativeTo21.yr;
+                                            var var403: Float;
                                             var403 = (cy13 + relativeTo21.yr) * 24.0;
+                                            var hei4: Float;
                                             hei4 = relativeTo21.hei;
                                             var374 = var403 - relativeTo21.hei * 0.5 + randomClawSkillAreaDetect2.y;
                                         }
                                     }
+                                    var e1Cy5: Int;
                                     e1Cy5 = e1.cy;
+                                    var e1Cy6: Float;
                                     e1Cy6 = e1.cy;
+                                    var e1Yr3: Float;
                                     e1Yr3 = e1.yr;
+                                    var var414: Float;
                                     var414 = (e1Cy6 + e1.yr) * 24.0;
+                                    var e1Hei5: Float;
                                     e1Hei5 = e1.hei;
+                                    var var418: Float;
                                     var418 = var414 - e1.hei * 0.5;
+                                    var e1Hei6: Float;
                                     e1Hei6 = e1.hei;
+                                    var var422: Float;
                                     var422 = var418 - e1.hei * 0.5;
+                                    var heiPx2: Float;
                                     heiPx2 = randomClawSkillAreaDetect2.heiPx;
                                     var427 = var374 >= var422 - randomClawSkillAreaDetect2.heiPx * 0.5;
                                 } else {
                                     var427 = false;
                                 }
                                 if (var427) {
+                                    var var429: Float;
                                     if (randomClawSkillAreaDetect2.relativeTo == null) {
                                         var429 = randomClawSkillAreaDetect2.y;
                                     } else {
+                                        var relativeTo22: Entity;
                                         relativeTo22 = randomClawSkillAreaDetect2.relativeTo;
                                         if (randomClawSkillAreaDetect2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo23: Entity;
                                             relativeTo23 = randomClawSkillAreaDetect2.relativeTo;
+                                            var cy14: Int;
                                             cy14 = relativeTo23.cy;
+                                            var cy15: Float;
                                             cy15 = relativeTo23.cy;
+                                            var yr8: Float;
                                             yr8 = relativeTo23.yr;
+                                            var var445: Float;
                                             var445 = (cy15 + relativeTo23.yr) * 24.0;
+                                            var relativeTo24: Entity;
                                             relativeTo24 = randomClawSkillAreaDetect2.relativeTo;
                                             var429 = var445 - randomClawSkillAreaDetect2.relativeTo.hei * 0.5 + randomClawSkillAreaDetect2.y;
                                         } else {
+                                            var relativeTo25: Entity;
                                             relativeTo25 = randomClawSkillAreaDetect2.relativeTo;
+                                            var cy16: Int;
                                             cy16 = relativeTo25.cy;
+                                            var cy17: Float;
                                             cy17 = relativeTo25.cy;
+                                            var yr9: Float;
                                             yr9 = relativeTo25.yr;
+                                            var var458: Float;
                                             var458 = (cy17 + relativeTo25.yr) * 24.0;
+                                            var hei5: Float;
                                             hei5 = relativeTo25.hei;
                                             var429 = var458 - relativeTo25.hei * 0.5 + randomClawSkillAreaDetect2.y;
                                         }
                                     }
+                                    var e1Cy7: Int;
                                     e1Cy7 = e1.cy;
+                                    var e1Cy8: Float;
                                     e1Cy8 = e1.cy;
+                                    var e1Yr4: Float;
                                     e1Yr4 = e1.yr;
+                                    var var469: Float;
                                     var469 = (e1Cy8 + e1.yr) * 24.0;
+                                    var e1Hei7: Float;
                                     e1Hei7 = e1.hei;
+                                    var var473: Float;
                                     var473 = var469 - e1.hei * 0.5;
+                                    var e1Hei8: Float;
                                     e1Hei8 = e1.hei;
+                                    var var477: Float;
                                     var477 = var473 + e1.hei * 0.5;
+                                    var heiPx3: Float;
                                     heiPx3 = randomClawSkillAreaDetect2.heiPx;
                                     var136 = var429 < var477 + randomClawSkillAreaDetect2.heiPx * 0.5;
                                 } else {
@@ -1519,166 +1131,280 @@ class S_Cat extends en.pet.PetMob {
                             }
                         } else {
                             if (randomClawSkillAreaDetect2.isCircle) {
+                                var var487: Float;
                                 if (randomClawSkillAreaDetect2.relativeTo == null) {
                                     var487 = randomClawSkillAreaDetect2.x;
                                 } else {
+                                    var relativeTo26: Entity;
                                     relativeTo26 = randomClawSkillAreaDetect2.relativeTo;
+                                    var cx10: Int;
                                     cx10 = relativeTo26.cx;
+                                    var cx11: Float;
                                     cx11 = relativeTo26.cx;
+                                    var xr6: Float;
                                     xr6 = relativeTo26.xr;
+                                    var var492: Float;
                                     var492 = cx11 + relativeTo26.xr;
+                                    var relativeTo27: Entity;
                                     relativeTo27 = randomClawSkillAreaDetect2.relativeTo;
                                     var487 = var492 * 24.0 + randomClawSkillAreaDetect2.x * randomClawSkillAreaDetect2.relativeTo.dir;
                                 }
+                                var var503: Float;
                                 if (randomClawSkillAreaDetect2.relativeTo == null) {
                                     var503 = randomClawSkillAreaDetect2.y;
                                 } else {
+                                    var relativeTo28: Entity;
                                     relativeTo28 = randomClawSkillAreaDetect2.relativeTo;
                                     if (randomClawSkillAreaDetect2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo29: Entity;
                                         relativeTo29 = randomClawSkillAreaDetect2.relativeTo;
+                                        var cy18: Int;
                                         cy18 = relativeTo29.cy;
+                                        var cy19: Float;
                                         cy19 = relativeTo29.cy;
+                                        var yr10: Float;
                                         yr10 = relativeTo29.yr;
+                                        var var517: Float;
                                         var517 = cy19 + relativeTo29.yr;
+                                        var relativeTo30: Entity;
                                         relativeTo30 = randomClawSkillAreaDetect2.relativeTo;
                                         var503 = var517 * 24.0 - randomClawSkillAreaDetect2.relativeTo.hei * 0.5 + randomClawSkillAreaDetect2.y;
                                     } else {
+                                        var relativeTo31: Entity;
                                         relativeTo31 = randomClawSkillAreaDetect2.relativeTo;
+                                        var cy20: Int;
                                         cy20 = relativeTo31.cy;
+                                        var cy21: Float;
                                         cy21 = relativeTo31.cy;
+                                        var yr11: Float;
                                         yr11 = relativeTo31.yr;
+                                        var var531: Float;
                                         var531 = cy21 + relativeTo31.yr;
+                                        var hei6: Float;
                                         hei6 = relativeTo31.hei;
                                         var503 = var531 * 24.0 - relativeTo31.hei * 0.5 + randomClawSkillAreaDetect2.y;
                                     }
                                 }
+                                var e1Cx9: Int;
                                 e1Cx9 = e1.cx;
+                                var e1Cx10: Float;
                                 e1Cx10 = e1.cx;
+                                var e1Xr5: Float;
                                 e1Xr5 = e1.xr;
+                                var var545: Float;
                                 var545 = (e1Cx10 + e1.xr) * 24.0;
+                                var e1Cy9: Int;
                                 e1Cy9 = e1.cy;
+                                var e1Cy10: Float;
                                 e1Cy10 = e1.cy;
+                                var e1Yr5: Float;
                                 e1Yr5 = e1.yr;
+                                var var551: Float;
                                 var551 = (e1Cy10 + e1.yr) * 24.0;
+                                var e1Hei9: Float;
                                 e1Hei9 = e1.hei;
+                                var var555: Float;
                                 var555 = var551 - e1.hei * 0.5;
+                                var widPx8: Float;
                                 widPx8 = randomClawSkillAreaDetect2.widPx;
+                                var var568: Float;
                                 var568 = randomClawSkillAreaDetect2.widPx / 24.0 * 24.0 * 0.5;
+                                var e1Radius5: Float;
                                 e1Radius5 = e1.radius;
+                                var var570: Float;
                                 var570 = var568 + e1.radius;
+                                var widPx9: Float;
                                 widPx9 = randomClawSkillAreaDetect2.widPx;
+                                var var572: Float;
                                 var572 = randomClawSkillAreaDetect2.widPx / 24.0;
+                                var e1Radius6: Float;
                                 e1Radius6 = e1.radius;
                                 var136 = (var487 - var545) * (var487 - var545) + (var503 - var555) * (var503 - var555) <= var570 * (var572 * 24.0 * 0.5 + e1.radius);
                             } else {
+                                var var583: Float;
                                 if (randomClawSkillAreaDetect2.relativeTo == null) {
                                     var583 = randomClawSkillAreaDetect2.x;
                                 } else {
+                                    var relativeTo32: Entity;
                                     relativeTo32 = randomClawSkillAreaDetect2.relativeTo;
+                                    var cx12: Int;
                                     cx12 = relativeTo32.cx;
+                                    var cx13: Float;
                                     cx13 = relativeTo32.cx;
+                                    var xr7: Float;
                                     xr7 = relativeTo32.xr;
+                                    var var588: Float;
                                     var588 = cx13 + relativeTo32.xr;
+                                    var relativeTo33: Entity;
                                     relativeTo33 = randomClawSkillAreaDetect2.relativeTo;
                                     var583 = var588 * 24.0 + randomClawSkillAreaDetect2.x * randomClawSkillAreaDetect2.relativeTo.dir;
                                 }
+                                var e1Cx11: Int;
                                 e1Cx11 = e1.cx;
+                                var e1Cx12: Float;
                                 e1Cx12 = e1.cx;
+                                var e1Xr6: Float;
                                 e1Xr6 = e1.xr;
+                                var var602: Float;
                                 var602 = (e1Cx12 + e1.xr) * 24.0;
+                                var widPx10: Float;
                                 widPx10 = randomClawSkillAreaDetect2.widPx;
+                                var var606: Float;
                                 var606 = var583 - randomClawSkillAreaDetect2.widPx * 0.5;
+                                var e1Radius7: Float;
                                 e1Radius7 = e1.radius;
+                                var var641: Bool;
                                 if (var602 >= var606 - e1.radius * 0.75) {
+                                    var var613: Float;
                                     if (randomClawSkillAreaDetect2.relativeTo == null) {
                                         var613 = randomClawSkillAreaDetect2.x;
                                     } else {
+                                        var relativeTo34: Entity;
                                         relativeTo34 = randomClawSkillAreaDetect2.relativeTo;
+                                        var cx14: Int;
                                         cx14 = relativeTo34.cx;
+                                        var cx15: Float;
                                         cx15 = relativeTo34.cx;
+                                        var xr8: Float;
                                         xr8 = relativeTo34.xr;
+                                        var var618: Float;
                                         var618 = cx15 + relativeTo34.xr;
+                                        var relativeTo35: Entity;
                                         relativeTo35 = randomClawSkillAreaDetect2.relativeTo;
                                         var613 = var618 * 24.0 + randomClawSkillAreaDetect2.x * randomClawSkillAreaDetect2.relativeTo.dir;
                                     }
+                                    var e1Cx13: Int;
                                     e1Cx13 = e1.cx;
+                                    var e1Cx14: Float;
                                     e1Cx14 = e1.cx;
+                                    var e1Xr7: Float;
                                     e1Xr7 = e1.xr;
+                                    var var630: Float;
                                     var630 = e1Cx14 + e1.xr;
+                                    var widPx11: Float;
                                     widPx11 = randomClawSkillAreaDetect2.widPx;
+                                    var var636: Float;
                                     var636 = var613 + randomClawSkillAreaDetect2.widPx * 0.5;
+                                    var e1Radius8: Float;
                                     e1Radius8 = e1.radius;
                                     var641 = var630 * 24.0 < var636 + e1.radius * 0.75;
                                 } else {
                                     var641 = false;
                                 }
+                                var var699: Bool;
                                 if (var641) {
+                                    var var644: Float;
                                     if (randomClawSkillAreaDetect2.relativeTo == null) {
                                         var644 = randomClawSkillAreaDetect2.y;
                                     } else {
+                                        var relativeTo36: Entity;
                                         relativeTo36 = randomClawSkillAreaDetect2.relativeTo;
                                         if (randomClawSkillAreaDetect2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo37: Entity;
                                             relativeTo37 = randomClawSkillAreaDetect2.relativeTo;
+                                            var cy22: Int;
                                             cy22 = relativeTo37.cy;
+                                            var cy23: Float;
                                             cy23 = relativeTo37.cy;
+                                            var yr12: Float;
                                             yr12 = relativeTo37.yr;
+                                            var var658: Float;
                                             var658 = cy23 + relativeTo37.yr;
+                                            var relativeTo38: Entity;
                                             relativeTo38 = randomClawSkillAreaDetect2.relativeTo;
                                             var644 = var658 * 24.0 - randomClawSkillAreaDetect2.relativeTo.hei * 0.5 + randomClawSkillAreaDetect2.y;
                                         } else {
+                                            var relativeTo39: Entity;
                                             relativeTo39 = randomClawSkillAreaDetect2.relativeTo;
+                                            var cy24: Int;
                                             cy24 = relativeTo39.cy;
+                                            var cy25: Float;
                                             cy25 = relativeTo39.cy;
+                                            var yr13: Float;
                                             yr13 = relativeTo39.yr;
+                                            var var672: Float;
                                             var672 = cy25 + relativeTo39.yr;
+                                            var hei7: Float;
                                             hei7 = relativeTo39.hei;
                                             var644 = var672 * 24.0 - relativeTo39.hei * 0.5 + randomClawSkillAreaDetect2.y;
                                         }
                                     }
+                                    var e1Cy11: Int;
                                     e1Cy11 = e1.cy;
+                                    var e1Cy12: Float;
                                     e1Cy12 = e1.cy;
+                                    var e1Yr6: Float;
                                     e1Yr6 = e1.yr;
+                                    var var686: Float;
                                     var686 = (e1Cy12 + e1.yr) * 24.0;
+                                    var e1Hei10: Float;
                                     e1Hei10 = e1.hei;
+                                    var var690: Float;
                                     var690 = var686 - e1.hei * 0.5;
+                                    var heiPx4: Float;
                                     heiPx4 = randomClawSkillAreaDetect2.heiPx;
+                                    var var694: Float;
                                     var694 = var644 - randomClawSkillAreaDetect2.heiPx * 0.5;
+                                    var e1Radius9: Float;
                                     e1Radius9 = e1.radius;
                                     var699 = var690 >= var694 - e1.radius * 0.75;
                                 } else {
                                     var699 = false;
                                 }
                                 if (var699) {
+                                    var var702: Float;
                                     if (randomClawSkillAreaDetect2.relativeTo == null) {
                                         var702 = randomClawSkillAreaDetect2.y;
                                     } else {
+                                        var relativeTo40: Entity;
                                         relativeTo40 = randomClawSkillAreaDetect2.relativeTo;
                                         if (randomClawSkillAreaDetect2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo41: Entity;
                                             relativeTo41 = randomClawSkillAreaDetect2.relativeTo;
+                                            var cy26: Int;
                                             cy26 = relativeTo41.cy;
+                                            var cy27: Float;
                                             cy27 = relativeTo41.cy;
+                                            var yr14: Float;
                                             yr14 = relativeTo41.yr;
+                                            var var716: Float;
                                             var716 = cy27 + relativeTo41.yr;
+                                            var relativeTo42: Entity;
                                             relativeTo42 = randomClawSkillAreaDetect2.relativeTo;
                                             var702 = var716 * 24.0 - randomClawSkillAreaDetect2.relativeTo.hei * 0.5 + randomClawSkillAreaDetect2.y;
                                         } else {
+                                            var relativeTo43: Entity;
                                             relativeTo43 = randomClawSkillAreaDetect2.relativeTo;
+                                            var cy28: Int;
                                             cy28 = relativeTo43.cy;
+                                            var cy29: Float;
                                             cy29 = relativeTo43.cy;
+                                            var yr15: Float;
                                             yr15 = relativeTo43.yr;
+                                            var var730: Float;
                                             var730 = cy29 + relativeTo43.yr;
+                                            var hei8: Float;
                                             hei8 = relativeTo43.hei;
                                             var702 = var730 * 24.0 - relativeTo43.hei * 0.5 + randomClawSkillAreaDetect2.y;
                                         }
                                     }
+                                    var e1Cy13: Int;
                                     e1Cy13 = e1.cy;
+                                    var e1Cy14: Float;
                                     e1Cy14 = e1.cy;
+                                    var e1Yr7: Float;
                                     e1Yr7 = e1.yr;
+                                    var var744: Float;
                                     var744 = (e1Cy14 + e1.yr) * 24.0;
+                                    var e1Hei11: Float;
                                     e1Hei11 = e1.hei;
+                                    var var748: Float;
                                     var748 = var744 - e1.hei * 0.5;
+                                    var heiPx5: Float;
                                     heiPx5 = randomClawSkillAreaDetect2.heiPx;
+                                    var var752: Float;
                                     var752 = var702 + randomClawSkillAreaDetect2.heiPx * 0.5;
+                                    var e1Radius10: Float;
                                     e1Radius10 = e1.radius;
                                     var136 = var748 < var752 + e1.radius * 0.75;
                                 } else {
@@ -1693,244 +1419,401 @@ class S_Cat extends en.pet.PetMob {
                     var136 = false;
                 }
                 if (var136 && this.randomClawSkill.isReady()) {
+                    var is2: Bool;
                     is2 = Std.is(e1, en.Mob);
                     if (is2) {
                         this.aTarget = e1;
                     }
+                    var randomClawSkillAreaDetect3: tool.Area;
                     randomClawSkillAreaDetect3 = this.randomClawSkillAreaDetect;
+                    var canHit2: Bool;
                     canHit2 = this.canHit(e1, this.randomClawSkillAreaDetect);
                     if (canHit2) {
                         this.randomClawSkill.prepare(null);
                     }
                     break;
                 }
+                var var773: Bool;
                 if (e1._targetable) {
+                    var randomClawSkillBArea2: tool.Area;
                     randomClawSkillBArea2 = this.randomClawSkillBArea;
                     if (e1.life > 0 && !e1.destroyed) {
                         if (e1.useRectHitbox) {
                             if (randomClawSkillBArea2.isCircle) {
+                                var var777: Float;
                                 if (randomClawSkillBArea2.relativeTo == null) {
                                     var777 = randomClawSkillBArea2.x;
                                 } else {
+                                    var relativeTo44: Entity;
                                     relativeTo44 = randomClawSkillBArea2.relativeTo;
+                                    var cx16: Int;
                                     cx16 = relativeTo44.cx;
+                                    var cx17: Float;
                                     cx17 = relativeTo44.cx;
+                                    var xr9: Float;
                                     xr9 = relativeTo44.xr;
+                                    var var784: Float;
                                     var784 = (cx17 + relativeTo44.xr) * 24.0;
+                                    var relativeTo45: Entity;
                                     relativeTo45 = randomClawSkillBArea2.relativeTo;
                                     var777 = var784 + randomClawSkillBArea2.x * randomClawSkillBArea2.relativeTo.dir;
                                 }
+                                var e1Cx15: Int;
                                 e1Cx15 = e1.cx;
+                                var e1Cx16: Float;
                                 e1Cx16 = e1.cx;
+                                var e1Xr8: Float;
                                 e1Xr8 = e1.xr;
+                                var var795: Float;
                                 var795 = (e1Cx16 + e1.xr) * 24.0;
+                                var e1Radius11: Float;
                                 e1Radius11 = e1.radius;
+                                var var797: Float;
                                 var797 = var795 - e1.radius;
+                                var widPx12: Float;
                                 widPx12 = randomClawSkillBArea2.widPx;
+                                var var840: Bool;
                                 if (var777 >= var797 - randomClawSkillBArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                    var var809: Float;
                                     if (randomClawSkillBArea2.relativeTo == null) {
                                         var809 = randomClawSkillBArea2.x;
                                     } else {
+                                        var relativeTo46: Entity;
                                         relativeTo46 = randomClawSkillBArea2.relativeTo;
+                                        var cx18: Int;
                                         cx18 = relativeTo46.cx;
+                                        var cx19: Float;
                                         cx19 = relativeTo46.cx;
+                                        var xr10: Float;
                                         xr10 = relativeTo46.xr;
+                                        var var816: Float;
                                         var816 = (cx19 + relativeTo46.xr) * 24.0;
+                                        var relativeTo47: Entity;
                                         relativeTo47 = randomClawSkillBArea2.relativeTo;
                                         var809 = var816 + randomClawSkillBArea2.x * randomClawSkillBArea2.relativeTo.dir;
                                     }
+                                    var e1Cx17: Int;
                                     e1Cx17 = e1.cx;
+                                    var e1Cx18: Float;
                                     e1Cx18 = e1.cx;
+                                    var e1Xr9: Float;
                                     e1Xr9 = e1.xr;
+                                    var var827: Float;
                                     var827 = (e1Cx18 + e1.xr) * 24.0;
+                                    var e1Radius12: Float;
                                     e1Radius12 = e1.radius;
+                                    var var829: Float;
                                     var829 = var827 + e1.radius;
+                                    var widPx13: Float;
                                     widPx13 = randomClawSkillBArea2.widPx;
                                     var840 = var809 < var829 + randomClawSkillBArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     var840 = false;
                                 }
+                                var var40: Bool;
                                 if (var840) {
+                                    var var842: Float;
                                     if (randomClawSkillBArea2.relativeTo == null) {
                                         var842 = randomClawSkillBArea2.y;
                                     } else {
+                                        var relativeTo48: Entity;
                                         relativeTo48 = randomClawSkillBArea2.relativeTo;
                                         if (randomClawSkillBArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo49: Entity;
                                             relativeTo49 = randomClawSkillBArea2.relativeTo;
+                                            var cy30: Int;
                                             cy30 = relativeTo49.cy;
+                                            var cy31: Float;
                                             cy31 = relativeTo49.cy;
+                                            var yr16: Float;
                                             yr16 = relativeTo49.yr;
+                                            var var858: Float;
                                             var858 = (cy31 + relativeTo49.yr) * 24.0;
+                                            var relativeTo50: Entity;
                                             relativeTo50 = randomClawSkillBArea2.relativeTo;
                                             var842 = var858 - randomClawSkillBArea2.relativeTo.hei * 0.5 + randomClawSkillBArea2.y;
                                         } else {
+                                            var relativeTo51: Entity;
                                             relativeTo51 = randomClawSkillBArea2.relativeTo;
+                                            var cy32: Int;
                                             cy32 = relativeTo51.cy;
+                                            var cy33: Float;
                                             cy33 = relativeTo51.cy;
+                                            var yr17: Float;
                                             yr17 = relativeTo51.yr;
+                                            var var871: Float;
                                             var871 = (cy33 + relativeTo51.yr) * 24.0;
+                                            var hei9: Float;
                                             hei9 = relativeTo51.hei;
                                             var842 = var871 - relativeTo51.hei * 0.5 + randomClawSkillBArea2.y;
                                         }
                                     }
+                                    var e1Cy15: Int;
                                     e1Cy15 = e1.cy;
+                                    var e1Cy16: Float;
                                     e1Cy16 = e1.cy;
+                                    var e1Yr8: Float;
                                     e1Yr8 = e1.yr;
+                                    var var882: Float;
                                     var882 = (e1Cy16 + e1.yr) * 24.0;
+                                    var e1Hei12: Float;
                                     e1Hei12 = e1.hei;
+                                    var var886: Float;
                                     var886 = var882 - e1.hei * 0.5;
+                                    var e1Hei13: Float;
                                     e1Hei13 = e1.hei;
+                                    var var890: Float;
                                     var890 = var886 - e1.hei * 0.5;
+                                    var widPx14: Float;
                                     widPx14 = randomClawSkillBArea2.widPx;
                                     var40 = var842 >= var890 - randomClawSkillBArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     var40 = false;
                                 }
                                 if (var40) {
+                                    var var902: Float;
                                     if (randomClawSkillBArea2.relativeTo == null) {
                                         var902 = randomClawSkillBArea2.y;
                                     } else {
+                                        var relativeTo52: Entity;
                                         relativeTo52 = randomClawSkillBArea2.relativeTo;
                                         if (randomClawSkillBArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo53: Entity;
                                             relativeTo53 = randomClawSkillBArea2.relativeTo;
+                                            var cy34: Int;
                                             cy34 = relativeTo53.cy;
+                                            var cy35: Float;
                                             cy35 = relativeTo53.cy;
+                                            var yr18: Float;
                                             yr18 = relativeTo53.yr;
+                                            var var918: Float;
                                             var918 = (cy35 + relativeTo53.yr) * 24.0;
+                                            var relativeTo54: Entity;
                                             relativeTo54 = randomClawSkillBArea2.relativeTo;
                                             var902 = var918 - randomClawSkillBArea2.relativeTo.hei * 0.5 + randomClawSkillBArea2.y;
                                         } else {
+                                            var relativeTo55: Entity;
                                             relativeTo55 = randomClawSkillBArea2.relativeTo;
+                                            var cy36: Int;
                                             cy36 = relativeTo55.cy;
+                                            var cy37: Float;
                                             cy37 = relativeTo55.cy;
+                                            var yr19: Float;
                                             yr19 = relativeTo55.yr;
+                                            var var931: Float;
                                             var931 = (cy37 + relativeTo55.yr) * 24.0;
+                                            var hei10: Float;
                                             hei10 = relativeTo55.hei;
                                             var902 = var931 - relativeTo55.hei * 0.5 + randomClawSkillBArea2.y;
                                         }
                                     }
+                                    var e1Cy17: Int;
                                     e1Cy17 = e1.cy;
+                                    var e1Cy18: Float;
                                     e1Cy18 = e1.cy;
+                                    var e1Yr9: Float;
                                     e1Yr9 = e1.yr;
+                                    var var942: Float;
                                     var942 = (e1Cy18 + e1.yr) * 24.0;
+                                    var e1Hei14: Float;
                                     e1Hei14 = e1.hei;
+                                    var var946: Float;
                                     var946 = var942 - e1.hei * 0.5;
+                                    var e1Hei15: Float;
                                     e1Hei15 = e1.hei;
+                                    var var950: Float;
                                     var950 = var946 + e1.hei * 0.5;
+                                    var widPx15: Float;
                                     widPx15 = randomClawSkillBArea2.widPx;
                                     var773 = var902 < var950 + randomClawSkillBArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     var773 = false;
                                 }
                             } else {
+                                var var964: Float;
                                 if (randomClawSkillBArea2.relativeTo == null) {
                                     var964 = randomClawSkillBArea2.x;
                                 } else {
+                                    var relativeTo56: Entity;
                                     relativeTo56 = randomClawSkillBArea2.relativeTo;
+                                    var cx20: Int;
                                     cx20 = relativeTo56.cx;
+                                    var cx21: Float;
                                     cx21 = relativeTo56.cx;
+                                    var xr11: Float;
                                     xr11 = relativeTo56.xr;
+                                    var var971: Float;
                                     var971 = (cx21 + relativeTo56.xr) * 24.0;
+                                    var relativeTo57: Entity;
                                     relativeTo57 = randomClawSkillBArea2.relativeTo;
                                     var964 = var971 + randomClawSkillBArea2.x * randomClawSkillBArea2.relativeTo.dir;
                                 }
+                                var e1Cx19: Int;
                                 e1Cx19 = e1.cx;
+                                var e1Cx20: Float;
                                 e1Cx20 = e1.cx;
+                                var e1Xr10: Float;
                                 e1Xr10 = e1.xr;
+                                var var982: Float;
                                 var982 = (e1Cx20 + e1.xr) * 24.0;
+                                var e1Radius13: Float;
                                 e1Radius13 = e1.radius;
+                                var var984: Float;
                                 var984 = var982 - e1.radius;
+                                var widPx16: Float;
                                 widPx16 = randomClawSkillBArea2.widPx;
+                                var var1015: Bool;
                                 if (var964 >= var984 - randomClawSkillBArea2.widPx * 0.5) {
+                                    var var990: Float;
                                     if (randomClawSkillBArea2.relativeTo == null) {
                                         var990 = randomClawSkillBArea2.x;
                                     } else {
+                                        var relativeTo58: Entity;
                                         relativeTo58 = randomClawSkillBArea2.relativeTo;
+                                        var cx22: Int;
                                         cx22 = relativeTo58.cx;
+                                        var cx23: Float;
                                         cx23 = relativeTo58.cx;
+                                        var xr12: Float;
                                         xr12 = relativeTo58.xr;
+                                        var var997: Float;
                                         var997 = (cx23 + relativeTo58.xr) * 24.0;
+                                        var relativeTo59: Entity;
                                         relativeTo59 = randomClawSkillBArea2.relativeTo;
                                         var990 = var997 + randomClawSkillBArea2.x * randomClawSkillBArea2.relativeTo.dir;
                                     }
+                                    var e1Cx21: Int;
                                     e1Cx21 = e1.cx;
+                                    var e1Cx22: Float;
                                     e1Cx22 = e1.cx;
+                                    var e1Xr11: Float;
                                     e1Xr11 = e1.xr;
+                                    var var1008: Float;
                                     var1008 = (e1Cx22 + e1.xr) * 24.0;
+                                    var e1Radius14: Float;
                                     e1Radius14 = e1.radius;
+                                    var var1010: Float;
                                     var1010 = var1008 + e1.radius;
+                                    var widPx17: Float;
                                     widPx17 = randomClawSkillBArea2.widPx;
                                     var1015 = var990 < var1010 + randomClawSkillBArea2.widPx * 0.5;
                                 } else {
                                     var1015 = false;
                                 }
+                                var var1070: Bool;
                                 if (var1015) {
+                                    var var1017: Float;
                                     if (randomClawSkillBArea2.relativeTo == null) {
                                         var1017 = randomClawSkillBArea2.y;
                                     } else {
+                                        var relativeTo60: Entity;
                                         relativeTo60 = randomClawSkillBArea2.relativeTo;
                                         if (randomClawSkillBArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo61: Entity;
                                             relativeTo61 = randomClawSkillBArea2.relativeTo;
+                                            var cy38: Int;
                                             cy38 = relativeTo61.cy;
+                                            var cy39: Float;
                                             cy39 = relativeTo61.cy;
+                                            var yr20: Float;
                                             yr20 = relativeTo61.yr;
+                                            var var1033: Float;
                                             var1033 = (cy39 + relativeTo61.yr) * 24.0;
+                                            var relativeTo62: Entity;
                                             relativeTo62 = randomClawSkillBArea2.relativeTo;
                                             var1017 = var1033 - randomClawSkillBArea2.relativeTo.hei * 0.5 + randomClawSkillBArea2.y;
                                         } else {
+                                            var relativeTo63: Entity;
                                             relativeTo63 = randomClawSkillBArea2.relativeTo;
+                                            var cy40: Int;
                                             cy40 = relativeTo63.cy;
+                                            var cy41: Float;
                                             cy41 = relativeTo63.cy;
+                                            var yr21: Float;
                                             yr21 = relativeTo63.yr;
+                                            var var1046: Float;
                                             var1046 = (cy41 + relativeTo63.yr) * 24.0;
+                                            var hei11: Float;
                                             hei11 = relativeTo63.hei;
                                             var1017 = var1046 - relativeTo63.hei * 0.5 + randomClawSkillBArea2.y;
                                         }
                                     }
+                                    var e1Cy19: Int;
                                     e1Cy19 = e1.cy;
+                                    var e1Cy20: Float;
                                     e1Cy20 = e1.cy;
+                                    var e1Yr10: Float;
                                     e1Yr10 = e1.yr;
+                                    var var1057: Float;
                                     var1057 = (e1Cy20 + e1.yr) * 24.0;
+                                    var e1Hei16: Float;
                                     e1Hei16 = e1.hei;
+                                    var var1061: Float;
                                     var1061 = var1057 - e1.hei * 0.5;
+                                    var e1Hei17: Float;
                                     e1Hei17 = e1.hei;
+                                    var var1065: Float;
                                     var1065 = var1061 - e1.hei * 0.5;
+                                    var heiPx6: Float;
                                     heiPx6 = randomClawSkillBArea2.heiPx;
                                     var1070 = var1017 >= var1065 - randomClawSkillBArea2.heiPx * 0.5;
                                 } else {
                                     var1070 = false;
                                 }
                                 if (var1070) {
+                                    var var1072: Float;
                                     if (randomClawSkillBArea2.relativeTo == null) {
                                         var1072 = randomClawSkillBArea2.y;
                                     } else {
+                                        var relativeTo64: Entity;
                                         relativeTo64 = randomClawSkillBArea2.relativeTo;
                                         if (randomClawSkillBArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo65: Entity;
                                             relativeTo65 = randomClawSkillBArea2.relativeTo;
+                                            var cy42: Int;
                                             cy42 = relativeTo65.cy;
+                                            var cy43: Float;
                                             cy43 = relativeTo65.cy;
+                                            var yr22: Float;
                                             yr22 = relativeTo65.yr;
+                                            var var1088: Float;
                                             var1088 = (cy43 + relativeTo65.yr) * 24.0;
+                                            var relativeTo66: Entity;
                                             relativeTo66 = randomClawSkillBArea2.relativeTo;
                                             var1072 = var1088 - randomClawSkillBArea2.relativeTo.hei * 0.5 + randomClawSkillBArea2.y;
                                         } else {
+                                            var relativeTo67: Entity;
                                             relativeTo67 = randomClawSkillBArea2.relativeTo;
+                                            var cy44: Int;
                                             cy44 = relativeTo67.cy;
+                                            var cy45: Float;
                                             cy45 = relativeTo67.cy;
+                                            var yr23: Float;
                                             yr23 = relativeTo67.yr;
+                                            var var1101: Float;
                                             var1101 = (cy45 + relativeTo67.yr) * 24.0;
+                                            var hei12: Float;
                                             hei12 = relativeTo67.hei;
                                             var1072 = var1101 - relativeTo67.hei * 0.5 + randomClawSkillBArea2.y;
                                         }
                                     }
+                                    var e1Cy21: Int;
                                     e1Cy21 = e1.cy;
+                                    var e1Cy22: Float;
                                     e1Cy22 = e1.cy;
+                                    var e1Yr11: Float;
                                     e1Yr11 = e1.yr;
+                                    var var1112: Float;
                                     var1112 = (e1Cy22 + e1.yr) * 24.0;
+                                    var e1Hei18: Float;
                                     e1Hei18 = e1.hei;
+                                    var var1116: Float;
                                     var1116 = var1112 - e1.hei * 0.5;
+                                    var e1Hei19: Float;
                                     e1Hei19 = e1.hei;
+                                    var var1120: Float;
                                     var1120 = var1116 + e1.hei * 0.5;
+                                    var heiPx7: Float;
                                     heiPx7 = randomClawSkillBArea2.heiPx;
                                     var773 = var1072 < var1120 + randomClawSkillBArea2.heiPx * 0.5;
                                 } else {
@@ -1939,166 +1822,280 @@ class S_Cat extends en.pet.PetMob {
                             }
                         } else {
                             if (randomClawSkillBArea2.isCircle) {
+                                var var1130: Float;
                                 if (randomClawSkillBArea2.relativeTo == null) {
                                     var1130 = randomClawSkillBArea2.x;
                                 } else {
+                                    var relativeTo68: Entity;
                                     relativeTo68 = randomClawSkillBArea2.relativeTo;
+                                    var cx24: Int;
                                     cx24 = relativeTo68.cx;
+                                    var cx25: Float;
                                     cx25 = relativeTo68.cx;
+                                    var xr13: Float;
                                     xr13 = relativeTo68.xr;
+                                    var var1135: Float;
                                     var1135 = cx25 + relativeTo68.xr;
+                                    var relativeTo69: Entity;
                                     relativeTo69 = randomClawSkillBArea2.relativeTo;
                                     var1130 = var1135 * 24.0 + randomClawSkillBArea2.x * randomClawSkillBArea2.relativeTo.dir;
                                 }
+                                var var1146: Float;
                                 if (randomClawSkillBArea2.relativeTo == null) {
                                     var1146 = randomClawSkillBArea2.y;
                                 } else {
+                                    var relativeTo70: Entity;
                                     relativeTo70 = randomClawSkillBArea2.relativeTo;
                                     if (randomClawSkillBArea2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo71: Entity;
                                         relativeTo71 = randomClawSkillBArea2.relativeTo;
+                                        var cy46: Int;
                                         cy46 = relativeTo71.cy;
+                                        var cy47: Float;
                                         cy47 = relativeTo71.cy;
+                                        var yr24: Float;
                                         yr24 = relativeTo71.yr;
+                                        var var1160: Float;
                                         var1160 = cy47 + relativeTo71.yr;
+                                        var relativeTo72: Entity;
                                         relativeTo72 = randomClawSkillBArea2.relativeTo;
                                         var1146 = var1160 * 24.0 - randomClawSkillBArea2.relativeTo.hei * 0.5 + randomClawSkillBArea2.y;
                                     } else {
+                                        var relativeTo73: Entity;
                                         relativeTo73 = randomClawSkillBArea2.relativeTo;
+                                        var cy48: Int;
                                         cy48 = relativeTo73.cy;
+                                        var cy49: Float;
                                         cy49 = relativeTo73.cy;
+                                        var yr25: Float;
                                         yr25 = relativeTo73.yr;
+                                        var var1174: Float;
                                         var1174 = cy49 + relativeTo73.yr;
+                                        var hei13: Float;
                                         hei13 = relativeTo73.hei;
                                         var1146 = var1174 * 24.0 - relativeTo73.hei * 0.5 + randomClawSkillBArea2.y;
                                     }
                                 }
+                                var e1Cx23: Int;
                                 e1Cx23 = e1.cx;
+                                var e1Cx24: Float;
                                 e1Cx24 = e1.cx;
+                                var e1Xr12: Float;
                                 e1Xr12 = e1.xr;
+                                var var1188: Float;
                                 var1188 = (e1Cx24 + e1.xr) * 24.0;
+                                var e1Cy23: Int;
                                 e1Cy23 = e1.cy;
+                                var e1Cy24: Float;
                                 e1Cy24 = e1.cy;
+                                var e1Yr12: Float;
                                 e1Yr12 = e1.yr;
+                                var var1194: Float;
                                 var1194 = (e1Cy24 + e1.yr) * 24.0;
+                                var e1Hei20: Float;
                                 e1Hei20 = e1.hei;
+                                var var1198: Float;
                                 var1198 = var1194 - e1.hei * 0.5;
+                                var widPx18: Float;
                                 widPx18 = randomClawSkillBArea2.widPx;
+                                var var1212: Float;
                                 var1212 = randomClawSkillBArea2.widPx / 24.0 * 24.0 * 0.5;
+                                var e1Radius15: Float;
                                 e1Radius15 = e1.radius;
+                                var var1214: Float;
                                 var1214 = var1212 + e1.radius;
+                                var widPx19: Float;
                                 widPx19 = randomClawSkillBArea2.widPx;
+                                var var1217: Float;
                                 var1217 = randomClawSkillBArea2.widPx / 24.0;
+                                var e1Radius16: Float;
                                 e1Radius16 = e1.radius;
                                 var773 = (var1130 - var1188) * (var1130 - var1188) + (var1146 - var1198) * (var1146 - var1198) <= var1214 * (var1217 * 24.0 * 0.5 + e1.radius);
                             } else {
+                                var var1228: Float;
                                 if (randomClawSkillBArea2.relativeTo == null) {
                                     var1228 = randomClawSkillBArea2.x;
                                 } else {
+                                    var relativeTo74: Entity;
                                     relativeTo74 = randomClawSkillBArea2.relativeTo;
+                                    var cx26: Int;
                                     cx26 = relativeTo74.cx;
+                                    var cx27: Float;
                                     cx27 = relativeTo74.cx;
+                                    var xr14: Float;
                                     xr14 = relativeTo74.xr;
+                                    var var1233: Float;
                                     var1233 = cx27 + relativeTo74.xr;
+                                    var relativeTo75: Entity;
                                     relativeTo75 = randomClawSkillBArea2.relativeTo;
                                     var1228 = var1233 * 24.0 + randomClawSkillBArea2.x * randomClawSkillBArea2.relativeTo.dir;
                                 }
+                                var e1Cx25: Int;
                                 e1Cx25 = e1.cx;
+                                var e1Cx26: Float;
                                 e1Cx26 = e1.cx;
+                                var e1Xr13: Float;
                                 e1Xr13 = e1.xr;
+                                var var1247: Float;
                                 var1247 = (e1Cx26 + e1.xr) * 24.0;
+                                var widPx20: Float;
                                 widPx20 = randomClawSkillBArea2.widPx;
+                                var var1251: Float;
                                 var1251 = var1228 - randomClawSkillBArea2.widPx * 0.5;
+                                var e1Radius17: Float;
                                 e1Radius17 = e1.radius;
+                                var var1286: Bool;
                                 if (var1247 >= var1251 - e1.radius * 0.75) {
+                                    var var1258: Float;
                                     if (randomClawSkillBArea2.relativeTo == null) {
                                         var1258 = randomClawSkillBArea2.x;
                                     } else {
+                                        var relativeTo76: Entity;
                                         relativeTo76 = randomClawSkillBArea2.relativeTo;
+                                        var cx28: Int;
                                         cx28 = relativeTo76.cx;
+                                        var cx29: Float;
                                         cx29 = relativeTo76.cx;
+                                        var xr15: Float;
                                         xr15 = relativeTo76.xr;
+                                        var var1263: Float;
                                         var1263 = cx29 + relativeTo76.xr;
+                                        var relativeTo77: Entity;
                                         relativeTo77 = randomClawSkillBArea2.relativeTo;
                                         var1258 = var1263 * 24.0 + randomClawSkillBArea2.x * randomClawSkillBArea2.relativeTo.dir;
                                     }
+                                    var e1Cx27: Int;
                                     e1Cx27 = e1.cx;
+                                    var e1Cx28: Float;
                                     e1Cx28 = e1.cx;
+                                    var e1Xr14: Float;
                                     e1Xr14 = e1.xr;
+                                    var var1275: Float;
                                     var1275 = e1Cx28 + e1.xr;
+                                    var widPx21: Float;
                                     widPx21 = randomClawSkillBArea2.widPx;
+                                    var var1281: Float;
                                     var1281 = var1258 + randomClawSkillBArea2.widPx * 0.5;
+                                    var e1Radius18: Float;
                                     e1Radius18 = e1.radius;
                                     var1286 = var1275 * 24.0 < var1281 + e1.radius * 0.75;
                                 } else {
                                     var1286 = false;
                                 }
+                                var var1344: Bool;
                                 if (var1286) {
+                                    var var1289: Float;
                                     if (randomClawSkillBArea2.relativeTo == null) {
                                         var1289 = randomClawSkillBArea2.y;
                                     } else {
+                                        var relativeTo78: Entity;
                                         relativeTo78 = randomClawSkillBArea2.relativeTo;
                                         if (randomClawSkillBArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo79: Entity;
                                             relativeTo79 = randomClawSkillBArea2.relativeTo;
+                                            var cy50: Int;
                                             cy50 = relativeTo79.cy;
+                                            var cy51: Float;
                                             cy51 = relativeTo79.cy;
+                                            var yr26: Float;
                                             yr26 = relativeTo79.yr;
+                                            var var1303: Float;
                                             var1303 = cy51 + relativeTo79.yr;
+                                            var relativeTo80: Entity;
                                             relativeTo80 = randomClawSkillBArea2.relativeTo;
                                             var1289 = var1303 * 24.0 - randomClawSkillBArea2.relativeTo.hei * 0.5 + randomClawSkillBArea2.y;
                                         } else {
+                                            var relativeTo81: Entity;
                                             relativeTo81 = randomClawSkillBArea2.relativeTo;
+                                            var cy52: Int;
                                             cy52 = relativeTo81.cy;
+                                            var cy53: Float;
                                             cy53 = relativeTo81.cy;
+                                            var yr27: Float;
                                             yr27 = relativeTo81.yr;
+                                            var var1317: Float;
                                             var1317 = cy53 + relativeTo81.yr;
+                                            var hei14: Float;
                                             hei14 = relativeTo81.hei;
                                             var1289 = var1317 * 24.0 - relativeTo81.hei * 0.5 + randomClawSkillBArea2.y;
                                         }
                                     }
+                                    var e1Cy25: Int;
                                     e1Cy25 = e1.cy;
+                                    var e1Cy26: Float;
                                     e1Cy26 = e1.cy;
+                                    var e1Yr13: Float;
                                     e1Yr13 = e1.yr;
+                                    var var1331: Float;
                                     var1331 = (e1Cy26 + e1.yr) * 24.0;
+                                    var e1Hei21: Float;
                                     e1Hei21 = e1.hei;
+                                    var var1335: Float;
                                     var1335 = var1331 - e1.hei * 0.5;
+                                    var heiPx8: Float;
                                     heiPx8 = randomClawSkillBArea2.heiPx;
+                                    var var1339: Float;
                                     var1339 = var1289 - randomClawSkillBArea2.heiPx * 0.5;
+                                    var e1Radius19: Float;
                                     e1Radius19 = e1.radius;
                                     var1344 = var1335 >= var1339 - e1.radius * 0.75;
                                 } else {
                                     var1344 = false;
                                 }
                                 if (var1344) {
+                                    var var1347: Float;
                                     if (randomClawSkillBArea2.relativeTo == null) {
                                         var1347 = randomClawSkillBArea2.y;
                                     } else {
+                                        var relativeTo82: Entity;
                                         relativeTo82 = randomClawSkillBArea2.relativeTo;
                                         if (randomClawSkillBArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo83: Entity;
                                             relativeTo83 = randomClawSkillBArea2.relativeTo;
+                                            var cy54: Int;
                                             cy54 = relativeTo83.cy;
+                                            var cy55: Float;
                                             cy55 = relativeTo83.cy;
+                                            var yr28: Float;
                                             yr28 = relativeTo83.yr;
+                                            var var1361: Float;
                                             var1361 = cy55 + relativeTo83.yr;
+                                            var relativeTo84: Entity;
                                             relativeTo84 = randomClawSkillBArea2.relativeTo;
                                             var1347 = var1361 * 24.0 - randomClawSkillBArea2.relativeTo.hei * 0.5 + randomClawSkillBArea2.y;
                                         } else {
+                                            var relativeTo85: Entity;
                                             relativeTo85 = randomClawSkillBArea2.relativeTo;
+                                            var cy56: Int;
                                             cy56 = relativeTo85.cy;
+                                            var cy57: Float;
                                             cy57 = relativeTo85.cy;
+                                            var yr29: Float;
                                             yr29 = relativeTo85.yr;
+                                            var var1375: Float;
                                             var1375 = cy57 + relativeTo85.yr;
+                                            var hei15: Float;
                                             hei15 = relativeTo85.hei;
                                             var1347 = var1375 * 24.0 - relativeTo85.hei * 0.5 + randomClawSkillBArea2.y;
                                         }
                                     }
+                                    var e1Cy27: Int;
                                     e1Cy27 = e1.cy;
+                                    var e1Cy28: Float;
                                     e1Cy28 = e1.cy;
+                                    var e1Yr14: Float;
                                     e1Yr14 = e1.yr;
+                                    var var1389: Float;
                                     var1389 = (e1Cy28 + e1.yr) * 24.0;
+                                    var e1Hei22: Float;
                                     e1Hei22 = e1.hei;
+                                    var var1393: Float;
                                     var1393 = var1389 - e1.hei * 0.5;
+                                    var heiPx9: Float;
                                     heiPx9 = randomClawSkillBArea2.heiPx;
+                                    var var1397: Float;
                                     var1397 = var1347 + randomClawSkillBArea2.heiPx * 0.5;
+                                    var e1Radius20: Float;
                                     e1Radius20 = e1.radius;
                                     var773 = var1393 < var1397 + e1.radius * 0.75;
                                 } else {
@@ -2113,11 +2110,14 @@ class S_Cat extends en.pet.PetMob {
                     var773 = false;
                 }
                 if (var773 && this.cd.fastCheck.exists(1207959552)) {
+                    var is3: Bool;
                     is3 = Std.is(e1, en.Mob);
                     if (is3) {
                         this.aTarget = e1;
                     }
+                    var randomClawSkillBArea3: tool.Area;
                     randomClawSkillBArea3 = this.randomClawSkillBArea;
+                    var canHit3: Bool;
                     canHit3 = this.canHit(e1, this.randomClawSkillBArea);
                     if (!canHit3) {
                         break;
@@ -2138,36 +2138,11 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public override function behaviour_platformPatrol(): Void {
-        var dirToParent: Int;
-        var var17: LevelMap;
-        var var58: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var18: Bool;
-        var var76: LevelMap;
-        var var80: Int;
-        var cy3: Int;
-        var var24: Bool;
-        var var154: Bool;
-        var var159: LevelMap;
-        var var163: Int;
-        var cy4: Int;
-        var var181: Bool;
-        var var183: LevelMap;
-        var var201: Bool;
-        var var215: Bool;
-        var cx3: Int;
-        var left2: Int;
-        var var229: Int;
-        var cx4: Int;
-        var pf: Platform;
-        var var245: Bool;
-        var var249: Int;
-        var var259: Int;
         if (super.get_pf() == null || this.attached) {
             return;
         }
         var parent2: Entity = this.parent;
+        var dirToParent: Int;
         if (parent2 == null) {
             dirToParent = this.dir;
         } else {
@@ -2183,19 +2158,24 @@ class S_Cat extends en.pet.PetMob {
             this.dir = var51;
         }
         var parent4: Entity = this.parent;
+        var var18: Bool;
         if (parent4._level != null) {
+            var var17: LevelMap;
             if (parent4._level == null) {
                 var17 = null;
             } else {
                 var17 = parent4._level.map;
             }
             if (var17 != null && !parent4.ignoreSlopes) {
+                var var58: LevelMap;
                 if (parent4._level == null) {
                     var58 = null;
                 } else {
                     var58 = parent4._level.map;
                 }
+                var cx2: Int;
                 cx2 = parent4.cx;
+                var cy2: Int;
                 cy2 = parent4.cy;
                 var18 = cx2 >= 0 && cx2 < var58.wid && cy2 >= 0 && cy2 < var58.hei && var58.collisions[cx2 + cy2 * var58.wid] & 512 != 0;
             } else {
@@ -2204,17 +2184,23 @@ class S_Cat extends en.pet.PetMob {
         } else {
             var18 = false;
         }
+        var var201: Bool;
         if (var18) {
+            var var154: Bool;
             if (parent4.yr == 1.0) {
+                var var76: LevelMap;
                 if (parent4._level == null) {
                     var76 = null;
                 } else {
                     var76 = parent4._level.map;
                 }
+                var var80: Int;
                 var80 = parent4.cx + parent4.dir;
+                var cy3: Int;
                 cy3 = parent4.cy;
                 if (var80 >= 0 && var80 < var76.wid && cy3 >= 0 && cy3 < var76.hei) {
                     if (var80 < 0 || var80 >= var76.wid || cy3 < 0 || cy3 >= var76.hei || var76.collisions[var80 + cy3 * var76.wid] & 225 == 1) {
+                        var var24: Bool;
                         if (var80 >= 0 && var80 < var76.wid && cy3 >= 0 && cy3 < var76.hei) {
                             if (var76.collisions[var80 + cy3 * var76.wid] & 8 != 0) {
                                 if (var80 < 0 || var80 >= var76.wid || cy3 + 1 < 0 || cy3 + 1 >= var76.hei || var76.collisions[var80 + (cy3 + 1) * var76.wid] & 1 != 0) {
@@ -2238,19 +2224,24 @@ class S_Cat extends en.pet.PetMob {
             } else {
                 var154 = true;
             }
+            var var181: Bool;
             if (!var154) {
+                var var159: LevelMap;
                 if (parent4._level == null) {
                     var159 = null;
                 } else {
                     var159 = parent4._level.map;
                 }
+                var var163: Int;
                 var163 = parent4.cx + parent4.dir;
+                var cy4: Int;
                 cy4 = parent4.cy;
                 var181 = var163 >= 0 && var163 < var159.wid && cy4 >= 0 && cy4 < var159.hei && var159.collisions[var163 + cy4 * var159.wid] & 32 != 0;
             } else {
                 var181 = true;
             }
             if (!var181) {
+                var var183: LevelMap;
                 if (parent4._level == null) {
                     var183 = null;
                 } else {
@@ -2263,6 +2254,7 @@ class S_Cat extends en.pet.PetMob {
         } else {
             var201 = false;
         }
+        var var215: Bool;
         if (var201) {
             var parent5: Entity = this.parent;
             var var211: Float = parent5.cx + parent5.xr - (this.cx + this.xr);
@@ -2276,9 +2268,12 @@ class S_Cat extends en.pet.PetMob {
         }
         if (!this.move.hasTarget()) {
             if (this.dir == -1) {
+                var cx3: Int;
                 cx3 = this.cx;
+                var left2: Int;
                 left2 = super.get_pf().left;
                 if (left2 + this.pfEndMinDist >= cx3 || super.isNearSpikes()) {
+                    var var229: Int;
                     var229 = (-this.dir >= 0 ? 1 : -1);
                     if (this.onDirChange != null && this.dir != var229) {
                         this.onDirChange(var229);
@@ -2286,14 +2281,18 @@ class S_Cat extends en.pet.PetMob {
                     this.dir = var229;
                 }
             }
+            var var245: Bool;
             if (this.dir == 1) {
+                var cx4: Int;
                 cx4 = this.cx;
+                var pf: Platform;
                 pf = super.get_pf();
                 var245 = cx4 >= pf.left + pf.wid - 1 - this.pfEndMinDist || super.isNearSpikes();
             } else {
                 var245 = false;
             }
             if (var245) {
+                var var249: Int;
                 var249 = (-this.dir >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var249) {
                     this.onDirChange(var249);
@@ -2302,6 +2301,7 @@ class S_Cat extends en.pet.PetMob {
             }
         }
         var move2: tool.AutoMove = this.move;
+        var var259: Int;
         if (this.dir == -1) {
             var259 = super.get_pf().left + this.pfEndMinDist;
         } else {
@@ -2363,8 +2363,6 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public function clawFuryUpdate(): Void {
-        var var8: Float;
-        var var170: String;
         var var30: String = "";
         var var18: Array<Float>;
         var var75: Float;
@@ -2427,6 +2425,7 @@ class S_Cat extends en.pet.PetMob {
         var var869: Int;
         var item2: tool.InventItem = this.item;
         var furySkillInfPower: Dynamic = this.furySkillInf.power;
+        var var8: Float;
         if (furySkillInfPower == null) {
             var8 = 0.0;
         } else {
@@ -2441,6 +2440,7 @@ class S_Cat extends en.pet.PetMob {
                         if (var15 != String) {
                             var8 = 0.0;
                         } else {
+                            var var170: String;
                             if (furySkillInfPower == null) {
                                 var170 = null;
                             } else {
@@ -2741,12 +2741,11 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public override function postUpdate(): Void {
-        var var27: Float;
-        var spr2: HSprite;
         var prevX: Float = (this.cx + this.xr) * 24.0;
         var prevY: Float = (this.cy + this.yr) * 24.0;
         super.postUpdate();
         if ((cast this.parent : en.Hero) != null && (cast this.parent : en.Hero).spr != null) {
+            var var27: Float;
             if (this.cd.fastCheck.exists(1203765248)) {
                 var27 = 0.0;
             } else {
@@ -2760,6 +2759,7 @@ class S_Cat extends en.pet.PetMob {
             var angle: Float = Math.atan2(diffY, diffX);
             var catAnimAngle: Float = (this.dir == 1 ? -0.9 : -2.3);
             if (Math.abs(angle + 1.57) > 0.1) {
+                var spr2: HSprite;
                 spr2 = this.spr;
                 spr2.posChanged = true;
                 spr2.rotation = angle - catAnimAngle;
@@ -2785,18 +2785,18 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public override function noPetReaction(): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var20: Float;
         var parent2: en.Hero = (cast this.parent : en.Hero);
         var var27: String = GetText.inlineL113(Lang.t, "DLCP_CAT_NOPET", null);
         if (parent2.life > 0 && !parent2.destroyed) {
             parent2.say(var27, null, null, null);
             if (parent2.lastSay != null) {
+                var cd2: tool.Cooldown;
                 cd2 = parent2.cd;
+                var cd3: tool.Cooldown;
                 cd3 = parent2.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = parent2.cd.fastCheck.get(226492416);
+                var var20: Float;
                 if (get2 == null) {
                     var20 = 0.0;
                 } else {
@@ -2810,18 +2810,18 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public override function petReaction(): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var21: Float;
         this.spr.get_anim().play("Petting", null, null);
         var var39: String = GetText.inlineL113(Lang.t, "DLCP_CAT_PET", null);
         if (this.life > 0 && !this.destroyed) {
             super.say(var39, null, null, null);
             if (this.lastSay != null) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
+                var var21: Float;
                 if (get2 == null) {
                     var21 = 0.0;
                 } else {
@@ -2895,21 +2895,9 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public static function __anon_28489(arg0: __ClosureCtx_13756, randomClawSkillInf: Float): Void {
-        var var10: Float;
-        var var32: String;
-        var var20: Array<Float>;
-        var var62: Float;
-        var var24: Float;
-        var var72: Float;
-        var var84: Float;
-        var var97: Float;
-        var var115: Float;
-        var var131: Float;
-        var var139: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         var item2: tool.InventItem = (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).item;
         var power2: Dynamic = (switch (arg0) { case __ClosureCtx_13756.Ctx(_, __param): __param; }).power;
+        var var10: Float;
         if (power2 == null) {
             var10 = 0.0;
         } else {
@@ -2924,6 +2912,7 @@ class S_Cat extends en.pet.PetMob {
                         if (var17 != String) {
                             var10 = 0.0;
                         } else {
+                            var var32: String;
                             if (power2 == null) {
                                 var32 = null;
                             } else {
@@ -2932,18 +2921,24 @@ class S_Cat extends en.pet.PetMob {
                             var10 = cast(Std.parseInt("0x" + var32.substr(1, 999)), Int);
                         }
                     } else {
+                        var var20: Array<Float>;
                         var20 = power2;
                         if (var20.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var62: Float;
                                 var62 = var20[0];
+                                var var24: Float;
                                 if (null == null) {
                                     var24 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var72: Float;
                                     var72 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var72;
                                     var24 = 0.9 + ((Std.int(var72) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var84: Float;
                                 var84 = var62 * var24;
+                                var var97: Float;
                                 if (Type.typeof(var20[0]) == Type.ValueType.TInt) {
                                     var97 = Std.int((var84 > 0.0 ? var84 + 0.5 : (var84 < 0.0 ? var84 - 0.5 : 0.0)));
                                 } else {
@@ -2958,10 +2953,13 @@ class S_Cat extends en.pet.PetMob {
                                 var10 = (var20[0] + var20[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var115: Float;
                                     var115 = var20[0];
                                     var10 = var115 + Math.random() * (var20[1] - var115);
                                 } else {
+                                    var var131: Float;
                                     var131 = var20[0];
+                                    var var139: Float;
                                     var139 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var139;
                                     var10 = var131 + ((Std.int(var139) & 1073741823) : Int) % 10007 / 10007.0 * (var20[1] - var131);
@@ -2975,6 +2973,7 @@ class S_Cat extends en.pet.PetMob {
         }
         var attackData: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem((switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }), item2, var10 * (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).statusMultiplier);
         var parent2: Entity = (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).parent;
+        var e: tool.Team.TeamIterator;
         if (parent2._team == null) {
             e = null;
         } else {
@@ -2982,6 +2981,7 @@ class S_Cat extends en.pet.PetMob {
             e = var169.opponentsIterator.reset(var169);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if ((switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).canHit(e1, (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).randomClawSkillArea)) {
                 tool.atk.AttackUtils.hit(attackData, e1);
@@ -2994,21 +2994,9 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public static function __anon_28491(arg0: __ClosureCtx_13756, randomClawSkillFollowUpInf: Float): Void {
-        var var10: Float;
-        var var32: String;
-        var var20: Array<Float>;
-        var var54: Float;
-        var var24: Float;
-        var var64: Float;
-        var var76: Float;
-        var var89: Float;
-        var var107: Float;
-        var var123: Float;
-        var var131: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         var item2: tool.InventItem = (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).item;
         var power2: Dynamic = (switch (arg0) { case __ClosureCtx_13756.Ctx(_, __param): __param; }).power;
+        var var10: Float;
         if (power2 == null) {
             var10 = 0.0;
         } else {
@@ -3023,6 +3011,7 @@ class S_Cat extends en.pet.PetMob {
                         if (var17 != String) {
                             var10 = 0.0;
                         } else {
+                            var var32: String;
                             if (power2 == null) {
                                 var32 = null;
                             } else {
@@ -3031,18 +3020,24 @@ class S_Cat extends en.pet.PetMob {
                             var10 = cast(Std.parseInt("0x" + var32.substr(1, 999)), Int);
                         }
                     } else {
+                        var var20: Array<Float>;
                         var20 = power2;
                         if (var20.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var54: Float;
                                 var54 = var20[0];
+                                var var24: Float;
                                 if (null == null) {
                                     var24 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var64: Float;
                                     var64 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var64;
                                     var24 = 0.9 + ((Std.int(var64) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var76: Float;
                                 var76 = var54 * var24;
+                                var var89: Float;
                                 if (Type.typeof(var20[0]) == Type.ValueType.TInt) {
                                     var89 = Std.int((var76 > 0.0 ? var76 + 0.5 : (var76 < 0.0 ? var76 - 0.5 : 0.0)));
                                 } else {
@@ -3057,10 +3052,13 @@ class S_Cat extends en.pet.PetMob {
                                 var10 = (var20[0] + var20[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var107: Float;
                                     var107 = var20[0];
                                     var10 = var107 + Math.random() * (var20[1] - var107);
                                 } else {
+                                    var var123: Float;
                                     var123 = var20[0];
+                                    var var131: Float;
                                     var131 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var131;
                                     var10 = var123 + ((Std.int(var131) & 1073741823) : Int) % 10007 / 10007.0 * (var20[1] - var123);
@@ -3074,6 +3072,7 @@ class S_Cat extends en.pet.PetMob {
         }
         var attackData: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem((switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }), item2, var10 * (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).statusMultiplier);
         var parent2: Entity = (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).parent;
+        var e: tool.Team.TeamIterator;
         if (parent2._team == null) {
             e = null;
         } else {
@@ -3081,6 +3080,7 @@ class S_Cat extends en.pet.PetMob {
             e = var161.opponentsIterator.reset(var161);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if ((switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).canHit(e1, (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).randomClawSkillArea)) {
                 tool.atk.AttackUtils.hit(attackData, e1);
@@ -3089,8 +3089,6 @@ class S_Cat extends en.pet.PetMob {
     }
 
     public static function __anon_28494(arg0: __ClosureCtx_13756, randomClawSkillBInf: Float): Void {
-        var var10: Float;
-        var var159: String;
         var var32: String = "";
         var var20: Array<Float>;
         var var64: Float;
@@ -3107,6 +3105,7 @@ class S_Cat extends en.pet.PetMob {
         var kind2: tool.InventItemKind;
         var item2: tool.InventItem = (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).item;
         var power2: Dynamic = (switch (arg0) { case __ClosureCtx_13756.Ctx(_, __param): __param; }).power;
+        var var10: Float;
         if (power2 == null) {
             var10 = 0.0;
         } else {
@@ -3121,6 +3120,7 @@ class S_Cat extends en.pet.PetMob {
                         if (var17 != String) {
                             var10 = 0.0;
                         } else {
+                            var var159: String;
                             if (power2 == null) {
                                 var159 = null;
                             } else {

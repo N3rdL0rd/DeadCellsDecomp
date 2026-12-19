@@ -60,9 +60,6 @@ class ParallaxGroup extends h2d.TileGroup {
     }
 
     public override function calcAbsPos(): Void {
-        var bounds5: h2d.col.Bounds;
-        var var99: Float;
-        var var111: Float;
         var oldPosChanged: Bool = this.posChanged;
         var computeAutoScroll: ((Float, Float, Float, Float, Float) -> Float) = __anon_8442;
         if (this.autoScrollX != 0.0) {
@@ -88,6 +85,7 @@ class ParallaxGroup extends h2d.TileGroup {
             if (oob) {
                 newScrollY = 0.0;
             } else {
+                var bounds5: h2d.col.Bounds;
                 bounds5 = this.bounds;
                 newOffsetY -= (bounds5.yMax - bounds5.yMin - this.scrollMaxY) * newScrollY;
             }
@@ -104,6 +102,7 @@ class ParallaxGroup extends h2d.TileGroup {
             var limitBoundsXMin: Float = this.limitBounds.xMin;
             var limitBoundsXMax: Float = this.limitBounds.xMax;
             this.posChanged = true;
+            var var99: Float;
             if (var93 < limitBoundsXMin) {
                 var99 = limitBoundsXMin;
             } else {
@@ -118,6 +117,7 @@ class ParallaxGroup extends h2d.TileGroup {
             var limitBoundsYMin: Float = this.limitBounds.yMin;
             var limitBoundsYMax: Float = this.limitBounds.yMax;
             this.posChanged = true;
+            var var111: Float;
             if (var105 < limitBoundsYMin) {
                 var111 = limitBoundsYMin;
             } else {
@@ -166,7 +166,6 @@ class ParallaxGroup extends h2d.TileGroup {
     }
 
     public function hfill(tiles: Array<h2d.Tile>, y: Float, from: Null<Float>, to: Null<Float>, density: Null<Float> = 1.0, rnd: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), scroll: Float = 0.0): Void {
-        var ti: Null<Int>;
         this.autoScrollX = scroll;
         if (rnd == null) {
             rnd = Std.random;
@@ -193,6 +192,7 @@ class ParallaxGroup extends h2d.TileGroup {
         var dx: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curX: Array<Null<Float>> = [from];
         var addParallax: ((Int, Float) -> Null<Float>) = (__lam0: Int, __lam1: Float) -> __anon_8443(__ClosureCtx_5685.Ctx(tiles, y, onAdd, scale, dx, curX, this), __lam0, __lam1);
+        var ti: Null<Int>;
         while (true) {
             var var59: Float = curWid;
             if (!(var59 < targetWid)) {
@@ -226,7 +226,6 @@ class ParallaxGroup extends h2d.TileGroup {
     }
 
     public function vfill(tiles: Array<h2d.Tile>, x: Float, from: Null<Float>, to: Null<Float>, density: Null<Float> = 1.0, rnd: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), xOffset: Float = 0.0, scroll: Float = 0.0): Void {
-        var ti: Null<Int>;
         var x1: Array<Float> = [x];
         this.autoScrollY = scroll;
         if (rnd == null) {
@@ -254,6 +253,7 @@ class ParallaxGroup extends h2d.TileGroup {
         var dy: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curY: Array<Null<Float>> = [from];
         var addParallax: ((Int, Float) -> Null<Float>) = (__lam0: Int, __lam1: Float) -> __anon_8444(__ClosureCtx_5689.Ctx(tiles, x1, onAdd, xOffset, scale, dy, curY, this), __lam0, __lam1);
+        var ti: Null<Int>;
         while (true) {
             var var68: Float = curHei;
             if (!(var68 < targetHei)) {
@@ -287,7 +287,6 @@ class ParallaxGroup extends h2d.TileGroup {
     }
 
     public function hfillRand(tiles: Array<h2d.Tile>, y: Float, from: Null<Float>, to: Null<Float>, minSpace: Int, maxSpace: Int, rnd: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), scroll: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
-        var var39: Bool;
         this.autoScrollX = scroll;
         if (rnd == null) {
             rnd = Std.random;
@@ -316,6 +315,7 @@ class ParallaxGroup extends h2d.TileGroup {
         var addParallax: ((Int, Int, Int) -> Float) = (__lam0: Int, __lam1: Int, __lam2: Int) -> __anon_8445(__ClosureCtx_5692.Ctx(tiles, y, onAdd, randomAdditionalTile, scale, curWid, randomAdditionalTileIndex, dx, curX, this), __lam0, __lam1, __lam2);
         var fakeCurX: Null<Float> = curX[0];
         while (true) {
+            var var39: Bool;
             if (dx > 0) {
                 var39 = cast(fakeCurX, Float) < cast(to, Float);
             } else {
@@ -448,8 +448,8 @@ class ParallaxGroup extends h2d.TileGroup {
     }
 
     public static function __anon_8445(tiles: __ClosureCtx_5692, y: Int, onAdd: Int, randomAdditionalTile: Int): Float {
-        var tile: h2d.Tile;
         var var25: Int = (switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, _, _, _, __param, _, _, _): __param; })[0];
+        var tile: h2d.Tile;
         if (y == var25) {
             tile = (switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, __param, _, _, _, _, _, _): __param; });
         } else {

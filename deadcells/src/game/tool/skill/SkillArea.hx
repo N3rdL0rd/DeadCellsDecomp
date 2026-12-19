@@ -42,54 +42,9 @@ class SkillArea extends tool.skill.SkillEvent {
     }
 
     public function getTouchingOpponents(): Array<Entity> {
-        var opponent: tool.Team.TeamIterator;
-        var opponent1: Entity;
-        var var17: Float;
-        var relativeTo2: Entity;
-        var var64: Float;
-        var relativeTo3: Entity;
-        var var22: Bool;
-        var var95: Float;
-        var relativeTo4: Entity;
-        var relativeTo5: Entity;
-        var var26: Bool;
-        var var153: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
-        var var34: Bool;
-        var var215: Float;
-        var relativeTo8: Entity;
-        var var241: Float;
-        var relativeTo9: Entity;
-        var var266: Bool;
-        var var268: Float;
-        var relativeTo10: Entity;
-        var relativeTo11: Entity;
-        var var321: Bool;
-        var var323: Float;
-        var relativeTo12: Entity;
-        var relativeTo13: Entity;
-        var var16: Float;
-        var relativeTo14: Entity;
-        var var396: Float;
-        var relativeTo15: Entity;
-        var relativeTo16: Entity;
-        var var438: Float;
-        var var448: Float;
-        var var476: Float;
-        var relativeTo17: Entity;
-        var var506: Float;
-        var relativeTo18: Entity;
-        var var534: Bool;
-        var var537: Float;
-        var relativeTo19: Entity;
-        var relativeTo20: Entity;
-        var var592: Bool;
-        var var595: Float;
-        var relativeTo21: Entity;
-        var relativeTo22: Entity;
         var opponents: Array<Entity> = ([] : Array<Entity>);
         var skillOwner: Entity = this.skill.owner;
+        var opponent: tool.Team.TeamIterator;
         if (skillOwner._team == null) {
             opponent = null;
         } else {
@@ -97,21 +52,28 @@ class SkillArea extends tool.skill.SkillEvent {
             opponent = var29.opponentsIterator.reset(var29);
         }
         while (opponent.hasNext()) {
+            var opponent1: Entity;
             opponent1 = opponent.next();
             var area2: tool.Area = this.area;
+            var var34: Bool;
             if (opponent1.life > 0 && !opponent1.destroyed) {
                 if (opponent1.useRectHitbox) {
                     if (area2.isCircle) {
+                        var var17: Float;
                         if (area2.relativeTo == null) {
                             var17 = area2.x;
                         } else {
+                            var relativeTo2: Entity;
                             relativeTo2 = area2.relativeTo;
                             var17 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
+                        var var22: Bool;
                         if (var17 >= (opponent1.cx + opponent1.xr) * 24.0 - opponent1.radius - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            var var64: Float;
                             if (area2.relativeTo == null) {
                                 var64 = area2.x;
                             } else {
+                                var relativeTo3: Entity;
                                 relativeTo3 = area2.relativeTo;
                                 var64 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
@@ -119,14 +81,18 @@ class SkillArea extends tool.skill.SkillEvent {
                         } else {
                             var22 = false;
                         }
+                        var var26: Bool;
                         if (var22) {
+                            var var95: Float;
                             if (area2.relativeTo == null) {
                                 var95 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo4: Entity;
                                     relativeTo4 = area2.relativeTo;
                                     var95 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo5: Entity;
                                     relativeTo5 = area2.relativeTo;
                                     var95 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + area2.y;
                                 }
@@ -136,13 +102,16 @@ class SkillArea extends tool.skill.SkillEvent {
                             var26 = false;
                         }
                         if (var26) {
+                            var var153: Float;
                             if (area2.relativeTo == null) {
                                 var153 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo6: Entity;
                                     relativeTo6 = area2.relativeTo;
                                     var153 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo7: Entity;
                                     relativeTo7 = area2.relativeTo;
                                     var153 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + area2.y;
                                 }
@@ -152,16 +121,21 @@ class SkillArea extends tool.skill.SkillEvent {
                             var34 = false;
                         }
                     } else {
+                        var var215: Float;
                         if (area2.relativeTo == null) {
                             var215 = area2.x;
                         } else {
+                            var relativeTo8: Entity;
                             relativeTo8 = area2.relativeTo;
                             var215 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
+                        var var266: Bool;
                         if (var215 >= (opponent1.cx + opponent1.xr) * 24.0 - opponent1.radius - area2.widPx * 0.5) {
+                            var var241: Float;
                             if (area2.relativeTo == null) {
                                 var241 = area2.x;
                             } else {
+                                var relativeTo9: Entity;
                                 relativeTo9 = area2.relativeTo;
                                 var241 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
@@ -169,14 +143,18 @@ class SkillArea extends tool.skill.SkillEvent {
                         } else {
                             var266 = false;
                         }
+                        var var321: Bool;
                         if (var266) {
+                            var var268: Float;
                             if (area2.relativeTo == null) {
                                 var268 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo10: Entity;
                                     relativeTo10 = area2.relativeTo;
                                     var268 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo11: Entity;
                                     relativeTo11 = area2.relativeTo;
                                     var268 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + area2.y;
                                 }
@@ -186,13 +164,16 @@ class SkillArea extends tool.skill.SkillEvent {
                             var321 = false;
                         }
                         if (var321) {
+                            var var323: Float;
                             if (area2.relativeTo == null) {
                                 var323 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo12: Entity;
                                     relativeTo12 = area2.relativeTo;
                                     var323 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo13: Entity;
                                     relativeTo13 = area2.relativeTo;
                                     var323 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + area2.y;
                                 }
@@ -204,37 +185,49 @@ class SkillArea extends tool.skill.SkillEvent {
                     }
                 } else {
                     if (area2.isCircle) {
+                        var var16: Float;
                         if (area2.relativeTo == null) {
                             var16 = area2.x;
                         } else {
+                            var relativeTo14: Entity;
                             relativeTo14 = area2.relativeTo;
                             var16 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
+                        var var396: Float;
                         if (area2.relativeTo == null) {
                             var396 = area2.y;
                         } else {
                             if (area2.relativeTo.affects[0].length > 0) {
+                                var relativeTo15: Entity;
                                 relativeTo15 = area2.relativeTo;
                                 var396 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                             } else {
+                                var relativeTo16: Entity;
                                 relativeTo16 = area2.relativeTo;
                                 var396 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area2.y;
                             }
                         }
+                        var var438: Float;
                         var438 = (opponent1.cx + opponent1.xr) * 24.0;
+                        var var448: Float;
                         var448 = (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5;
                         var34 = (var16 - var438) * (var16 - var438) + (var396 - var448) * (var396 - var448) <= (area2.widPx / 24.0 * 24.0 * 0.5 + opponent1.radius) * (area2.widPx / 24.0 * 24.0 * 0.5 + opponent1.radius);
                     } else {
+                        var var476: Float;
                         if (area2.relativeTo == null) {
                             var476 = area2.x;
                         } else {
+                            var relativeTo17: Entity;
                             relativeTo17 = area2.relativeTo;
                             var476 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
+                        var var534: Bool;
                         if ((opponent1.cx + opponent1.xr) * 24.0 >= var476 - area2.widPx * 0.5 - opponent1.radius * 0.75) {
+                            var var506: Float;
                             if (area2.relativeTo == null) {
                                 var506 = area2.x;
                             } else {
+                                var relativeTo18: Entity;
                                 relativeTo18 = area2.relativeTo;
                                 var506 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
@@ -242,14 +235,18 @@ class SkillArea extends tool.skill.SkillEvent {
                         } else {
                             var534 = false;
                         }
+                        var var592: Bool;
                         if (var534) {
+                            var var537: Float;
                             if (area2.relativeTo == null) {
                                 var537 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo19: Entity;
                                     relativeTo19 = area2.relativeTo;
                                     var537 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo20: Entity;
                                     relativeTo20 = area2.relativeTo;
                                     var537 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + area2.y;
                                 }
@@ -259,13 +256,16 @@ class SkillArea extends tool.skill.SkillEvent {
                             var592 = false;
                         }
                         if (var592) {
+                            var var595: Float;
                             if (area2.relativeTo == null) {
                                 var595 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo21: Entity;
                                     relativeTo21 = area2.relativeTo;
                                     var595 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo22: Entity;
                                     relativeTo22 = area2.relativeTo;
                                     var595 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + area2.y;
                                 }
@@ -287,67 +287,29 @@ class SkillArea extends tool.skill.SkillEvent {
     }
 
     public function getTouchingAllies(): Array<Entity> {
-        var area2: tool.Area;
-        var var18: Float;
-        var relativeTo2: Entity;
-        var var62: Float;
-        var relativeTo3: Entity;
-        var var23: Bool;
-        var var93: Float;
-        var relativeTo4: Entity;
-        var relativeTo5: Entity;
-        var var25: Bool;
-        var var152: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
-        var var32: Bool;
-        var var214: Float;
-        var relativeTo8: Entity;
-        var var240: Float;
-        var relativeTo9: Entity;
-        var var265: Bool;
-        var var267: Float;
-        var relativeTo10: Entity;
-        var relativeTo11: Entity;
-        var var320: Bool;
-        var var322: Float;
-        var relativeTo12: Entity;
-        var relativeTo13: Entity;
-        var var17: Float;
-        var relativeTo14: Entity;
-        var var395: Float;
-        var relativeTo15: Entity;
-        var relativeTo16: Entity;
-        var var437: Float;
-        var var447: Float;
-        var var475: Float;
-        var relativeTo17: Entity;
-        var var505: Float;
-        var relativeTo18: Entity;
-        var var533: Bool;
-        var var536: Float;
-        var relativeTo19: Entity;
-        var relativeTo20: Entity;
-        var var591: Bool;
-        var var594: Float;
-        var relativeTo21: Entity;
-        var relativeTo22: Entity;
         var allies: Array<Entity> = ([] : Array<Entity>);
         for (ally in this.skill.owner._team.members) {
+            var area2: tool.Area;
             area2 = this.area;
+            var var32: Bool;
             if (ally.life > 0 && !ally.destroyed) {
                 if (ally.useRectHitbox) {
                     if (area2.isCircle) {
+                        var var18: Float;
                         if (area2.relativeTo == null) {
                             var18 = area2.x;
                         } else {
+                            var relativeTo2: Entity;
                             relativeTo2 = area2.relativeTo;
                             var18 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
+                        var var23: Bool;
                         if (var18 >= (ally.cx + ally.xr) * 24.0 - ally.radius - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            var var62: Float;
                             if (area2.relativeTo == null) {
                                 var62 = area2.x;
                             } else {
+                                var relativeTo3: Entity;
                                 relativeTo3 = area2.relativeTo;
                                 var62 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
@@ -355,14 +317,18 @@ class SkillArea extends tool.skill.SkillEvent {
                         } else {
                             var23 = false;
                         }
+                        var var25: Bool;
                         if (var23) {
+                            var var93: Float;
                             if (area2.relativeTo == null) {
                                 var93 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo4: Entity;
                                     relativeTo4 = area2.relativeTo;
                                     var93 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo5: Entity;
                                     relativeTo5 = area2.relativeTo;
                                     var93 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + area2.y;
                                 }
@@ -372,13 +338,16 @@ class SkillArea extends tool.skill.SkillEvent {
                             var25 = false;
                         }
                         if (var25) {
+                            var var152: Float;
                             if (area2.relativeTo == null) {
                                 var152 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo6: Entity;
                                     relativeTo6 = area2.relativeTo;
                                     var152 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo7: Entity;
                                     relativeTo7 = area2.relativeTo;
                                     var152 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + area2.y;
                                 }
@@ -388,16 +357,21 @@ class SkillArea extends tool.skill.SkillEvent {
                             var32 = false;
                         }
                     } else {
+                        var var214: Float;
                         if (area2.relativeTo == null) {
                             var214 = area2.x;
                         } else {
+                            var relativeTo8: Entity;
                             relativeTo8 = area2.relativeTo;
                             var214 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
+                        var var265: Bool;
                         if (var214 >= (ally.cx + ally.xr) * 24.0 - ally.radius - area2.widPx * 0.5) {
+                            var var240: Float;
                             if (area2.relativeTo == null) {
                                 var240 = area2.x;
                             } else {
+                                var relativeTo9: Entity;
                                 relativeTo9 = area2.relativeTo;
                                 var240 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
@@ -405,14 +379,18 @@ class SkillArea extends tool.skill.SkillEvent {
                         } else {
                             var265 = false;
                         }
+                        var var320: Bool;
                         if (var265) {
+                            var var267: Float;
                             if (area2.relativeTo == null) {
                                 var267 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo10: Entity;
                                     relativeTo10 = area2.relativeTo;
                                     var267 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo11: Entity;
                                     relativeTo11 = area2.relativeTo;
                                     var267 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + area2.y;
                                 }
@@ -422,13 +400,16 @@ class SkillArea extends tool.skill.SkillEvent {
                             var320 = false;
                         }
                         if (var320) {
+                            var var322: Float;
                             if (area2.relativeTo == null) {
                                 var322 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo12: Entity;
                                     relativeTo12 = area2.relativeTo;
                                     var322 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo13: Entity;
                                     relativeTo13 = area2.relativeTo;
                                     var322 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + area2.y;
                                 }
@@ -440,37 +421,49 @@ class SkillArea extends tool.skill.SkillEvent {
                     }
                 } else {
                     if (area2.isCircle) {
+                        var var17: Float;
                         if (area2.relativeTo == null) {
                             var17 = area2.x;
                         } else {
+                            var relativeTo14: Entity;
                             relativeTo14 = area2.relativeTo;
                             var17 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
+                        var var395: Float;
                         if (area2.relativeTo == null) {
                             var395 = area2.y;
                         } else {
                             if (area2.relativeTo.affects[0].length > 0) {
+                                var relativeTo15: Entity;
                                 relativeTo15 = area2.relativeTo;
                                 var395 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                             } else {
+                                var relativeTo16: Entity;
                                 relativeTo16 = area2.relativeTo;
                                 var395 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area2.y;
                             }
                         }
+                        var var437: Float;
                         var437 = (ally.cx + ally.xr) * 24.0;
+                        var var447: Float;
                         var447 = (ally.cy + ally.yr) * 24.0 - ally.hei * 0.5;
                         var32 = (var17 - var437) * (var17 - var437) + (var395 - var447) * (var395 - var447) <= (area2.widPx / 24.0 * 24.0 * 0.5 + ally.radius) * (area2.widPx / 24.0 * 24.0 * 0.5 + ally.radius);
                     } else {
+                        var var475: Float;
                         if (area2.relativeTo == null) {
                             var475 = area2.x;
                         } else {
+                            var relativeTo17: Entity;
                             relativeTo17 = area2.relativeTo;
                             var475 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
+                        var var533: Bool;
                         if ((ally.cx + ally.xr) * 24.0 >= var475 - area2.widPx * 0.5 - ally.radius * 0.75) {
+                            var var505: Float;
                             if (area2.relativeTo == null) {
                                 var505 = area2.x;
                             } else {
+                                var relativeTo18: Entity;
                                 relativeTo18 = area2.relativeTo;
                                 var505 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
@@ -478,14 +471,18 @@ class SkillArea extends tool.skill.SkillEvent {
                         } else {
                             var533 = false;
                         }
+                        var var591: Bool;
                         if (var533) {
+                            var var536: Float;
                             if (area2.relativeTo == null) {
                                 var536 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo19: Entity;
                                     relativeTo19 = area2.relativeTo;
                                     var536 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo20: Entity;
                                     relativeTo20 = area2.relativeTo;
                                     var536 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + area2.y;
                                 }
@@ -495,13 +492,16 @@ class SkillArea extends tool.skill.SkillEvent {
                             var591 = false;
                         }
                         if (var591) {
+                            var var594: Float;
                             if (area2.relativeTo == null) {
                                 var594 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo21: Entity;
                                     relativeTo21 = area2.relativeTo;
                                     var594 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo22: Entity;
                                     relativeTo22 = area2.relativeTo;
                                     var594 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + area2.y;
                                 }
@@ -523,68 +523,30 @@ class SkillArea extends tool.skill.SkillEvent {
     }
 
     public function getTouchingQuadElements(): Array<Entity> {
-        var area2: tool.Area;
-        var var19: Float;
-        var relativeTo2: Entity;
-        var var64: Float;
-        var relativeTo3: Entity;
-        var var23: Bool;
-        var var95: Float;
-        var relativeTo4: Entity;
-        var relativeTo5: Entity;
-        var var25: Bool;
-        var var154: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
-        var var33: Bool;
-        var var216: Float;
-        var relativeTo8: Entity;
-        var var242: Float;
-        var relativeTo9: Entity;
-        var var267: Bool;
-        var var269: Float;
-        var relativeTo10: Entity;
-        var relativeTo11: Entity;
-        var var322: Bool;
-        var var324: Float;
-        var relativeTo12: Entity;
-        var relativeTo13: Entity;
-        var var18: Float;
-        var relativeTo14: Entity;
-        var var397: Float;
-        var relativeTo15: Entity;
-        var relativeTo16: Entity;
-        var var439: Float;
-        var var449: Float;
-        var var477: Float;
-        var relativeTo17: Entity;
-        var var507: Float;
-        var relativeTo18: Entity;
-        var var535: Bool;
-        var var538: Float;
-        var relativeTo19: Entity;
-        var relativeTo20: Entity;
-        var var593: Bool;
-        var var596: Float;
-        var relativeTo21: Entity;
-        var relativeTo22: Entity;
         var quadElements: Array<Entity> = ([] : Array<Entity>);
         for (entity in this.skill.owner._level.listCurrentQuadElements) {
+            var var33: Bool;
             if (entity != this.skill.owner) {
+                var area2: tool.Area;
                 area2 = this.area;
                 if (entity.life > 0 && !entity.destroyed) {
                     if (entity.useRectHitbox) {
                         if (area2.isCircle) {
+                            var var19: Float;
                             if (area2.relativeTo == null) {
                                 var19 = area2.x;
                             } else {
+                                var relativeTo2: Entity;
                                 relativeTo2 = area2.relativeTo;
                                 var19 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
+                            var var23: Bool;
                             if (var19 >= (entity.cx + entity.xr) * 24.0 - entity.radius - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                var var64: Float;
                                 if (area2.relativeTo == null) {
                                     var64 = area2.x;
                                 } else {
+                                    var relativeTo3: Entity;
                                     relativeTo3 = area2.relativeTo;
                                     var64 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                                 }
@@ -592,14 +554,18 @@ class SkillArea extends tool.skill.SkillEvent {
                             } else {
                                 var23 = false;
                             }
+                            var var25: Bool;
                             if (var23) {
+                                var var95: Float;
                                 if (area2.relativeTo == null) {
                                     var95 = area2.y;
                                 } else {
                                     if (area2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo4: Entity;
                                         relativeTo4 = area2.relativeTo;
                                         var95 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                     } else {
+                                        var relativeTo5: Entity;
                                         relativeTo5 = area2.relativeTo;
                                         var95 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + area2.y;
                                     }
@@ -609,13 +575,16 @@ class SkillArea extends tool.skill.SkillEvent {
                                 var25 = false;
                             }
                             if (var25) {
+                                var var154: Float;
                                 if (area2.relativeTo == null) {
                                     var154 = area2.y;
                                 } else {
                                     if (area2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo6: Entity;
                                         relativeTo6 = area2.relativeTo;
                                         var154 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                     } else {
+                                        var relativeTo7: Entity;
                                         relativeTo7 = area2.relativeTo;
                                         var154 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + area2.y;
                                     }
@@ -625,16 +594,21 @@ class SkillArea extends tool.skill.SkillEvent {
                                 var33 = false;
                             }
                         } else {
+                            var var216: Float;
                             if (area2.relativeTo == null) {
                                 var216 = area2.x;
                             } else {
+                                var relativeTo8: Entity;
                                 relativeTo8 = area2.relativeTo;
                                 var216 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
+                            var var267: Bool;
                             if (var216 >= (entity.cx + entity.xr) * 24.0 - entity.radius - area2.widPx * 0.5) {
+                                var var242: Float;
                                 if (area2.relativeTo == null) {
                                     var242 = area2.x;
                                 } else {
+                                    var relativeTo9: Entity;
                                     relativeTo9 = area2.relativeTo;
                                     var242 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                                 }
@@ -642,14 +616,18 @@ class SkillArea extends tool.skill.SkillEvent {
                             } else {
                                 var267 = false;
                             }
+                            var var322: Bool;
                             if (var267) {
+                                var var269: Float;
                                 if (area2.relativeTo == null) {
                                     var269 = area2.y;
                                 } else {
                                     if (area2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo10: Entity;
                                         relativeTo10 = area2.relativeTo;
                                         var269 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                     } else {
+                                        var relativeTo11: Entity;
                                         relativeTo11 = area2.relativeTo;
                                         var269 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + area2.y;
                                     }
@@ -659,13 +637,16 @@ class SkillArea extends tool.skill.SkillEvent {
                                 var322 = false;
                             }
                             if (var322) {
+                                var var324: Float;
                                 if (area2.relativeTo == null) {
                                     var324 = area2.y;
                                 } else {
                                     if (area2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo12: Entity;
                                         relativeTo12 = area2.relativeTo;
                                         var324 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                     } else {
+                                        var relativeTo13: Entity;
                                         relativeTo13 = area2.relativeTo;
                                         var324 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + area2.y;
                                     }
@@ -677,37 +658,49 @@ class SkillArea extends tool.skill.SkillEvent {
                         }
                     } else {
                         if (area2.isCircle) {
+                            var var18: Float;
                             if (area2.relativeTo == null) {
                                 var18 = area2.x;
                             } else {
+                                var relativeTo14: Entity;
                                 relativeTo14 = area2.relativeTo;
                                 var18 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
+                            var var397: Float;
                             if (area2.relativeTo == null) {
                                 var397 = area2.y;
                             } else {
                                 if (area2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo15: Entity;
                                     relativeTo15 = area2.relativeTo;
                                     var397 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                 } else {
+                                    var relativeTo16: Entity;
                                     relativeTo16 = area2.relativeTo;
                                     var397 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area2.y;
                                 }
                             }
+                            var var439: Float;
                             var439 = (entity.cx + entity.xr) * 24.0;
+                            var var449: Float;
                             var449 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
                             var33 = (var18 - var439) * (var18 - var439) + (var397 - var449) * (var397 - var449) <= (area2.widPx / 24.0 * 24.0 * 0.5 + entity.radius) * (area2.widPx / 24.0 * 24.0 * 0.5 + entity.radius);
                         } else {
+                            var var477: Float;
                             if (area2.relativeTo == null) {
                                 var477 = area2.x;
                             } else {
+                                var relativeTo17: Entity;
                                 relativeTo17 = area2.relativeTo;
                                 var477 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                             }
+                            var var535: Bool;
                             if ((entity.cx + entity.xr) * 24.0 >= var477 - area2.widPx * 0.5 - entity.radius * 0.75) {
+                                var var507: Float;
                                 if (area2.relativeTo == null) {
                                     var507 = area2.x;
                                 } else {
+                                    var relativeTo18: Entity;
                                     relativeTo18 = area2.relativeTo;
                                     var507 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                                 }
@@ -715,14 +708,18 @@ class SkillArea extends tool.skill.SkillEvent {
                             } else {
                                 var535 = false;
                             }
+                            var var593: Bool;
                             if (var535) {
+                                var var538: Float;
                                 if (area2.relativeTo == null) {
                                     var538 = area2.y;
                                 } else {
                                     if (area2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo19: Entity;
                                         relativeTo19 = area2.relativeTo;
                                         var538 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                     } else {
+                                        var relativeTo20: Entity;
                                         relativeTo20 = area2.relativeTo;
                                         var538 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + area2.y;
                                     }
@@ -732,13 +729,16 @@ class SkillArea extends tool.skill.SkillEvent {
                                 var593 = false;
                             }
                             if (var593) {
+                                var var596: Float;
                                 if (area2.relativeTo == null) {
                                     var596 = area2.y;
                                 } else {
                                     if (area2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo21: Entity;
                                         relativeTo21 = area2.relativeTo;
                                         var596 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                                     } else {
+                                        var relativeTo22: Entity;
                                         relativeTo22 = area2.relativeTo;
                                         var596 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + area2.y;
                                     }
@@ -763,63 +763,25 @@ class SkillArea extends tool.skill.SkillEvent {
     }
 
     public function touches(e: Entity): Bool {
-        var var9: Float;
-        var relativeTo2: Entity;
-        var var51: Float;
-        var relativeTo3: Entity;
-        var var14: Bool;
-        var var82: Float;
-        var relativeTo4: Entity;
-        var relativeTo5: Entity;
-        var var18: Bool;
-        var var139: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
-        var var201: Float;
-        var relativeTo8: Entity;
-        var var227: Float;
-        var relativeTo9: Entity;
-        var var252: Bool;
-        var var254: Float;
-        var relativeTo10: Entity;
-        var relativeTo11: Entity;
-        var var307: Bool;
-        var var309: Float;
-        var relativeTo12: Entity;
-        var relativeTo13: Entity;
-        var var8: Float;
-        var relativeTo14: Entity;
-        var var382: Float;
-        var relativeTo15: Entity;
-        var relativeTo16: Entity;
-        var var424: Float;
-        var var434: Float;
-        var var462: Float;
-        var relativeTo17: Entity;
-        var var492: Float;
-        var relativeTo18: Entity;
-        var var520: Bool;
-        var var523: Float;
-        var relativeTo19: Entity;
-        var relativeTo20: Entity;
-        var var578: Bool;
-        var var581: Float;
-        var relativeTo21: Entity;
-        var relativeTo22: Entity;
         var area2: tool.Area = this.area;
         if (e.life > 0 && !e.destroyed) {
             if (e.useRectHitbox) {
                 if (area2.isCircle) {
+                    var var9: Float;
                     if (area2.relativeTo == null) {
                         var9 = area2.x;
                     } else {
+                        var relativeTo2: Entity;
                         relativeTo2 = area2.relativeTo;
                         var9 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                     }
+                    var var14: Bool;
                     if (var9 >= (e.cx + e.xr) * 24.0 - e.radius - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        var var51: Float;
                         if (area2.relativeTo == null) {
                             var51 = area2.x;
                         } else {
+                            var relativeTo3: Entity;
                             relativeTo3 = area2.relativeTo;
                             var51 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                         }
@@ -827,14 +789,18 @@ class SkillArea extends tool.skill.SkillEvent {
                     } else {
                         var14 = false;
                     }
+                    var var18: Bool;
                     if (var14) {
+                        var var82: Float;
                         if (area2.relativeTo == null) {
                             var82 = area2.y;
                         } else {
                             if (area2.relativeTo.affects[0].length > 0) {
+                                var relativeTo4: Entity;
                                 relativeTo4 = area2.relativeTo;
                                 var82 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                             } else {
+                                var relativeTo5: Entity;
                                 relativeTo5 = area2.relativeTo;
                                 var82 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + area2.y;
                             }
@@ -843,14 +809,17 @@ class SkillArea extends tool.skill.SkillEvent {
                     } else {
                         var18 = false;
                     }
+                    var var139: Float;
                     if (var18) {
                         if (area2.relativeTo == null) {
                             var139 = area2.y;
                         } else {
                             if (area2.relativeTo.affects[0].length > 0) {
+                                var relativeTo6: Entity;
                                 relativeTo6 = area2.relativeTo;
                                 var139 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                             } else {
+                                var relativeTo7: Entity;
                                 relativeTo7 = area2.relativeTo;
                                 var139 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + area2.y;
                             }
@@ -860,16 +829,21 @@ class SkillArea extends tool.skill.SkillEvent {
                     }
                     return var139 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                 }
+                var var201: Float;
                 if (area2.relativeTo == null) {
                     var201 = area2.x;
                 } else {
+                    var relativeTo8: Entity;
                     relativeTo8 = area2.relativeTo;
                     var201 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                 }
+                var var252: Bool;
                 if (var201 >= (e.cx + e.xr) * 24.0 - e.radius - area2.widPx * 0.5) {
+                    var var227: Float;
                     if (area2.relativeTo == null) {
                         var227 = area2.x;
                     } else {
+                        var relativeTo9: Entity;
                         relativeTo9 = area2.relativeTo;
                         var227 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                     }
@@ -877,14 +851,18 @@ class SkillArea extends tool.skill.SkillEvent {
                 } else {
                     var252 = false;
                 }
+                var var307: Bool;
                 if (var252) {
+                    var var254: Float;
                     if (area2.relativeTo == null) {
                         var254 = area2.y;
                     } else {
                         if (area2.relativeTo.affects[0].length > 0) {
+                            var relativeTo10: Entity;
                             relativeTo10 = area2.relativeTo;
                             var254 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                         } else {
+                            var relativeTo11: Entity;
                             relativeTo11 = area2.relativeTo;
                             var254 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + area2.y;
                         }
@@ -893,14 +871,17 @@ class SkillArea extends tool.skill.SkillEvent {
                 } else {
                     var307 = false;
                 }
+                var var309: Float;
                 if (var307) {
                     if (area2.relativeTo == null) {
                         var309 = area2.y;
                     } else {
                         if (area2.relativeTo.affects[0].length > 0) {
+                            var relativeTo12: Entity;
                             relativeTo12 = area2.relativeTo;
                             var309 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                         } else {
+                            var relativeTo13: Entity;
                             relativeTo13 = area2.relativeTo;
                             var309 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + area2.y;
                         }
@@ -911,37 +892,49 @@ class SkillArea extends tool.skill.SkillEvent {
                 return var309 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area2.heiPx * 0.5;
             }
             if (area2.isCircle) {
+                var var8: Float;
                 if (area2.relativeTo == null) {
                     var8 = area2.x;
                 } else {
+                    var relativeTo14: Entity;
                     relativeTo14 = area2.relativeTo;
                     var8 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                 }
+                var var382: Float;
                 if (area2.relativeTo == null) {
                     var382 = area2.y;
                 } else {
                     if (area2.relativeTo.affects[0].length > 0) {
+                        var relativeTo15: Entity;
                         relativeTo15 = area2.relativeTo;
                         var382 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                     } else {
+                        var relativeTo16: Entity;
                         relativeTo16 = area2.relativeTo;
                         var382 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area2.y;
                     }
                 }
+                var var424: Float;
                 var424 = (e.cx + e.xr) * 24.0;
+                var var434: Float;
                 var434 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                 return (var8 - var424) * (var8 - var424) + (var382 - var434) * (var382 - var434) <= (area2.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area2.widPx / 24.0 * 24.0 * 0.5 + e.radius);
             }
+            var var462: Float;
             if (area2.relativeTo == null) {
                 var462 = area2.x;
             } else {
+                var relativeTo17: Entity;
                 relativeTo17 = area2.relativeTo;
                 var462 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + area2.x * area2.relativeTo.dir;
             }
+            var var520: Bool;
             if ((e.cx + e.xr) * 24.0 >= var462 - area2.widPx * 0.5 - e.radius * 0.75) {
+                var var492: Float;
                 if (area2.relativeTo == null) {
                     var492 = area2.x;
                 } else {
+                    var relativeTo18: Entity;
                     relativeTo18 = area2.relativeTo;
                     var492 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                 }
@@ -949,14 +942,18 @@ class SkillArea extends tool.skill.SkillEvent {
             } else {
                 var520 = false;
             }
+            var var578: Bool;
             if (var520) {
+                var var523: Float;
                 if (area2.relativeTo == null) {
                     var523 = area2.y;
                 } else {
                     if (area2.relativeTo.affects[0].length > 0) {
+                        var relativeTo19: Entity;
                         relativeTo19 = area2.relativeTo;
                         var523 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                     } else {
+                        var relativeTo20: Entity;
                         relativeTo20 = area2.relativeTo;
                         var523 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + area2.y;
                     }
@@ -965,14 +962,17 @@ class SkillArea extends tool.skill.SkillEvent {
             } else {
                 var578 = false;
             }
+            var var581: Float;
             if (var578) {
                 if (area2.relativeTo == null) {
                     var581 = area2.y;
                 } else {
                     if (area2.relativeTo.affects[0].length > 0) {
+                        var relativeTo21: Entity;
                         relativeTo21 = area2.relativeTo;
                         var581 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - area2.relativeTo.hei * 0.5 + area2.y;
                     } else {
+                        var relativeTo22: Entity;
                         relativeTo22 = area2.relativeTo;
                         var581 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + area2.y;
                     }

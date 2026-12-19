@@ -8,54 +8,19 @@ import libs.Cooldown.CdInst;
 
 class LevelAreaAffect implements hxbit.Serializable {
     public static function isValidPosFor(level_: pr.Level, a: Int, cx: Int, cy: Int): Bool {
-        var var16: Bool;
-        var var49: Int;
-        var var22: Bool;
-        var var62: SpotFlags;
-        var var66: Int;
-        var isWaterSurface: Bool;
-        var areaAffect: tool.LevelAreaAffect;
-        var level_Map4: LevelMap;
-        var var106: Int;
-        var var109: Bool;
-        var var112: SpotFlags;
-        var var116: Int;
-        var var121: Bool;
-        var var136: Bool;
-        var var139: SpotFlags;
-        var var143: Int;
-        var level_Map8: LevelMap;
-        var var175: Int;
-        var var178: Bool;
-        var var181: SpotFlags;
-        var var185: Int;
-        var var191: Bool;
-        var level_Map10: LevelMap;
-        var var220: Int;
-        var var223: Bool;
-        var var226: SpotFlags;
-        var var230: Int;
-        var var236: Bool;
-        var level_Map12: LevelMap;
-        var var263: Int;
-        var var266: Bool;
-        var var269: SpotFlags;
-        var var273: Int;
-        var var279: Bool;
-        var var289: Bool;
-        var var292: SpotFlags;
-        var var296: Int;
         var level_Map: LevelMap = level_.map;
         if (cx < 0 || cx >= level_Map.wid || cy < 0 || cy >= level_Map.hei || level_Map.collisions[cx + cy * level_Map.wid] & 1 != 0) {
             return false;
         }
         var level_Map2: LevelMap = level_.map;
         var var44: Int = cx + cy * level_Map2.wid;
+        var var16: Bool;
         if (var44 >= level_Map2.fastSpots.length) {
             var16 = false;
         } else {
             var var17: SpotFlags = level_Map2.fastSpots[var44];
             if (var17 != null) {
+                var var49: Int;
                 if (31 < 5) {
                     var49 = var17.high;
                 } else {
@@ -66,14 +31,18 @@ class LevelAreaAffect implements hxbit.Serializable {
                 var16 = false;
             }
         }
+        var isWaterSurface: Bool;
         if (var16) {
             var level_Map3: LevelMap = level_.map;
             var var57: Int = cx + (cy - 1) * level_Map3.wid;
+            var var22: Bool;
             if (var57 >= level_Map3.fastSpots.length) {
                 var22 = false;
             } else {
+                var var62: SpotFlags;
                 var62 = level_Map3.fastSpots[var57];
                 if (var62 != null) {
+                    var var66: Int;
                     if (31 < 5) {
                         var66 = var62.high;
                     } else {
@@ -88,6 +57,13 @@ class LevelAreaAffect implements hxbit.Serializable {
         } else {
             isWaterSurface = false;
         }
+        var areaAffect: tool.LevelAreaAffect;
+        var var121: Bool;
+        var var136: Bool;
+        var var191: Bool;
+        var var236: Bool;
+        var var279: Bool;
+        var var289: Bool;
         switch (a) {
             case 88:
                 if (cx >= 0 && cx < level_.map.wid && cy >= 0 && cy < level_.map.hei) {
@@ -97,13 +73,18 @@ class LevelAreaAffect implements hxbit.Serializable {
                 }
                 var level_Map5: LevelMap = level_.map;
                 if (cx < 0 || cx >= level_Map5.wid || cy + 1 < 0 || cy + 1 >= level_Map5.hei || level_Map5.collisions[cx + (cy + 1) * level_Map5.wid] & 1 != 0) {
+                    var level_Map4: LevelMap;
                     level_Map4 = level_.map;
+                    var var106: Int;
                     var106 = cx + cy * level_Map4.wid;
+                    var var109: Bool;
                     if (var106 >= level_Map4.fastSpots.length) {
                         var109 = false;
                     } else {
+                        var var112: SpotFlags;
                         var112 = level_Map4.fastSpots[var106];
                         if (var112 != null) {
+                            var var116: Int;
                             if (31 < 5) {
                                 var116 = var112.high;
                             } else {
@@ -127,8 +108,10 @@ class LevelAreaAffect implements hxbit.Serializable {
                 if (var133 >= level_Map6.fastSpots.length) {
                     var136 = false;
                 } else {
+                    var var139: SpotFlags;
                     var139 = level_Map6.fastSpots[var133];
                     if (var139 != null) {
+                        var var143: Int;
                         if (31 < 5) {
                             var143 = var139.high;
                         } else {
@@ -145,13 +128,18 @@ class LevelAreaAffect implements hxbit.Serializable {
             case 92:
                 var level_Map7: LevelMap = level_.map;
                 if (!(cx < 0 || cx >= level_Map7.wid || cy + 1 < 0 || cy + 1 >= level_Map7.hei || level_Map7.collisions[cx + (cy + 1) * level_Map7.wid] & 1 != 0)) {
+                    var level_Map8: LevelMap;
                     level_Map8 = level_.map;
+                    var var175: Int;
                     var175 = cx + (cy + 1) * level_Map8.wid;
+                    var var178: Bool;
                     if (var175 >= level_Map8.fastSpots.length) {
                         var178 = false;
                     } else {
+                        var var181: SpotFlags;
                         var181 = level_Map8.fastSpots[var175];
                         if (var181 != null) {
+                            var var185: Int;
                             if (31 < 5) {
                                 var185 = var181.high;
                             } else {
@@ -172,13 +160,18 @@ class LevelAreaAffect implements hxbit.Serializable {
             case 93:
                 var level_Map9: LevelMap = level_.map;
                 if (!(cx < 0 || cx >= level_Map9.wid || cy + 1 < 0 || cy + 1 >= level_Map9.hei || level_Map9.collisions[cx + (cy + 1) * level_Map9.wid] & 1 != 0)) {
+                    var level_Map10: LevelMap;
                     level_Map10 = level_.map;
+                    var var220: Int;
                     var220 = cx + (cy + 1) * level_Map10.wid;
+                    var var223: Bool;
                     if (var220 >= level_Map10.fastSpots.length) {
                         var223 = false;
                     } else {
+                        var var226: SpotFlags;
                         var226 = level_Map10.fastSpots[var220];
                         if (var226 != null) {
+                            var var230: Int;
                             if (31 < 5) {
                                 var230 = var226.high;
                             } else {
@@ -199,13 +192,18 @@ class LevelAreaAffect implements hxbit.Serializable {
             case 94:
                 var level_Map11: LevelMap = level_.map;
                 if (cx < 0 || cx >= level_Map11.wid || cy + 1 < 0 || cy + 1 >= level_Map11.hei || level_Map11.collisions[cx + (cy + 1) * level_Map11.wid] & 1 != 0) {
+                    var level_Map12: LevelMap;
                     level_Map12 = level_.map;
+                    var var263: Int;
                     var263 = cx + cy * level_Map12.wid;
+                    var var266: Bool;
                     if (var263 >= level_Map12.fastSpots.length) {
                         var266 = false;
                     } else {
+                        var var269: SpotFlags;
                         var269 = level_Map12.fastSpots[var263];
                         if (var269 != null) {
+                            var var273: Int;
                             if (31 < 5) {
                                 var273 = var269.high;
                             } else {
@@ -229,8 +227,10 @@ class LevelAreaAffect implements hxbit.Serializable {
                 if (var286 >= level_Map13.fastSpots.length) {
                     var289 = false;
                 } else {
+                    var var292: SpotFlags;
                     var292 = level_Map13.fastSpots[var286];
                     if (var292 != null) {
+                        var var296: Int;
                         if (31 < 5) {
                             var296 = var292.high;
                         } else {
@@ -274,17 +274,10 @@ class LevelAreaAffect implements hxbit.Serializable {
     }
 
     public static function waterPropagation(level_: pr.Level, affect: Int, cx: Int, cy: Int, aoeMinS: Float, aoeMaxS: Float, aDurationS: Float, aValue: Float): Void {
-        var var15: tool.LevelAreaAffect;
-        var var23: Bool;
-        var var53: Int;
-        var var72: Bool;
-        var var83: Bool;
-        var var90: Int;
-        var var115: Bool;
-        var var30: Float;
         if (!tool.LevelAreaAffect.isValidPosFor(level_, affect, cx, cy)) {
             return;
         }
+        var var15: tool.LevelAreaAffect;
         if (cx >= 0 && cx < level_.map.wid && cy >= 0 && cy < level_.map.hei) {
             var15 = level_.fastAoeAccess[cx + cy * level_.map.wid];
         } else {
@@ -299,11 +292,13 @@ class LevelAreaAffect implements hxbit.Serializable {
             var level_Map2: LevelMap = level_.map;
             var wid2: Int = level_Map2.wid;
             var var45: Int = left - 1 + cy * level_Map2.wid;
+            var var23: Bool;
             if (var45 >= level_Map2.fastSpots.length) {
                 var23 = false;
             } else {
                 var var24: SpotFlags = level_Map2.fastSpots[var45];
                 if (var24 != null) {
+                    var var53: Int;
                     if (31 < 5) {
                         var53 = var24.high;
                     } else {
@@ -314,6 +309,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                     var23 = false;
                 }
             }
+            var var72: Bool;
             if (var23) {
                 var level_Map: LevelMap = level_.map;
                 var72 = !(left - 1 < 0 || left - 1 >= level_Map.wid || cy < 0 || cy >= level_Map.hei || level_Map.collisions[left - 1 + cy * level_Map.wid] & 1 != 0);
@@ -329,11 +325,13 @@ class LevelAreaAffect implements hxbit.Serializable {
             var level_Map3: LevelMap = level_.map;
             var wid3: Int = level_Map3.wid;
             var var80: Int = left + 1 + cy * level_Map3.wid;
+            var var83: Bool;
             if (var80 >= level_Map3.fastSpots.length) {
                 var83 = false;
             } else {
                 var var86: SpotFlags = level_Map3.fastSpots[var80];
                 if (var86 != null) {
+                    var var90: Int;
                     if (31 < 5) {
                         var90 = var86.high;
                     } else {
@@ -344,6 +342,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                     var83 = false;
                 }
             }
+            var var115: Bool;
             if (var83) {
                 var level_Map4: LevelMap = level_.map;
                 var115 = !(right + 1 < 0 || right + 1 >= level_Map4.wid || cy < 0 || cy >= level_Map4.hei || level_Map4.collisions[right + 1 + cy * level_Map4.wid] & 1 != 0);
@@ -357,6 +356,7 @@ class LevelAreaAffect implements hxbit.Serializable {
         }
         var var118: Int = right + 1;
         for (ax in left...var118) {
+            var var30: Float;
             var30 = cx - ax;
             if (Math.random() < 1.0 - (var30 < 0.0 ? -var30 : var30) / 16.0) {
                 level_.addAreaAffectS(ax, cy, aoeMinS + Math.random() * (aoeMaxS - aoeMinS), affect, aDurationS, aValue, null);
@@ -437,17 +437,10 @@ class LevelAreaAffect implements hxbit.Serializable {
     }
 
     public function spreadAffectThroughWater(affect: Int, aoeMinS: Float, aoeMaxS: Float, aDurationS: Float, aValue: Float, affixes: Array<String>): Void {
-        var var13: tool.LevelAreaAffect;
-        var var21: tool.LevelAreaAffect;
-        var var79: tool.LevelAreaAffect;
-        var var29: tool.LevelAreaAffect;
-        var var33: Bool;
-        var var121: Int;
-        var var36: Bool;
-        var var152: Int;
         var level2: pr.Level = this.level;
         var var39: Int = this.cx + 1;
         var cy2: Int = this.cy;
+        var var13: tool.LevelAreaAffect;
         if (var39 >= 0 && var39 < level2.map.wid && cy2 >= 0 && cy2 < level2.map.hei) {
             var13 = level2.fastAoeAccess[var39 + cy2 * level2.map.wid];
         } else {
@@ -457,6 +450,7 @@ class LevelAreaAffect implements hxbit.Serializable {
             var level3: pr.Level = this.level;
             var var50: Int = this.cx + 1;
             var cy3: Int = this.cy;
+            var var21: tool.LevelAreaAffect;
             if (var50 >= 0 && var50 < level3.map.wid && cy3 >= 0 && cy3 < level3.map.hei) {
                 var21 = level3.fastAoeAccess[var50 + cy3 * level3.map.wid];
             } else {
@@ -467,6 +461,7 @@ class LevelAreaAffect implements hxbit.Serializable {
         var level5: pr.Level = this.level;
         var var66: Int = this.cx - 1;
         var cy4: Int = this.cy;
+        var var79: tool.LevelAreaAffect;
         if (var66 >= 0 && var66 < level5.map.wid && cy4 >= 0 && cy4 < level5.map.hei) {
             var79 = level5.fastAoeAccess[var66 + cy4 * level5.map.wid];
         } else {
@@ -476,6 +471,7 @@ class LevelAreaAffect implements hxbit.Serializable {
             var level4: pr.Level = this.level;
             var var86: Int = this.cx - 1;
             var cy5: Int = this.cy;
+            var var29: tool.LevelAreaAffect;
             if (var86 >= 0 && var86 < level4.map.wid && cy5 >= 0 && cy5 < level4.map.hei) {
                 var29 = level4.fastAoeAccess[var86 + cy5 * level4.map.wid];
             } else {
@@ -485,11 +481,13 @@ class LevelAreaAffect implements hxbit.Serializable {
         }
         var levelMap: LevelMap = this.level.map;
         var var113: Int = this.cx + 1 + (this.cy + 1) * levelMap.wid;
+        var var33: Bool;
         if (var113 >= levelMap.fastSpots.length) {
             var33 = false;
         } else {
             var var34: SpotFlags = levelMap.fastSpots[var113];
             if (var34 != null) {
+                var var121: Int;
                 if (31 < 5) {
                     var121 = var34.high;
                 } else {
@@ -505,11 +503,13 @@ class LevelAreaAffect implements hxbit.Serializable {
         }
         var levelMap2: LevelMap = this.level.map;
         var var143: Int = this.cx - 1 + (this.cy + 1) * levelMap2.wid;
+        var var36: Bool;
         if (var143 >= levelMap2.fastSpots.length) {
             var36 = false;
         } else {
             var var148: SpotFlags = levelMap2.fastSpots[var143];
             if (var148 != null) {
+                var var152: Int;
                 if (31 < 5) {
                     var152 = var148.high;
                 } else {
@@ -536,19 +536,13 @@ class LevelAreaAffect implements hxbit.Serializable {
     }
 
     public function applyToInternal(e: Entity): Void {
-        var var18: Bool;
-        var var19: SpotFlags;
-        var var53: Int;
-        var tick: Float;
-        var atk: tool.atk.AttackData;
-        var eCd2: tool.Cooldown;
-        var var97: Int;
         if (this.affixes != null) {
             for (affix in this.affixes) {
                 e.addReceivedAffix(affix);
             }
         }
         var a2: Int = this.a;
+        var var18: Bool;
         switch (a2) {
             case 88:
                 if (this.aValue == 0.0) {
@@ -559,8 +553,10 @@ class LevelAreaAffect implements hxbit.Serializable {
                 if (var45 >= levelMap.fastSpots.length) {
                     var18 = false;
                 } else {
+                    var var19: SpotFlags;
                     var19 = levelMap.fastSpots[var45];
                     if (var19 != null) {
+                        var var53: Int;
                         if (31 < 5) {
                             var53 = var19.high;
                         } else {
@@ -572,8 +568,10 @@ class LevelAreaAffect implements hxbit.Serializable {
                     }
                 }
                 if (var18) {
+                    var tick: Float;
                     tick = 0.15;
                     if (!e.cd._hasSetF(350224384, tick * e.cd.baseFps, false)) {
+                        var atk: tool.atk.AttackData;
                         if (e._team == this.level.teamMob) {
                             atk = tool.atk.AttackUtils.createFromHero(null, this.aValue * tick * 2.0, null);
                         } else {
@@ -591,7 +589,9 @@ class LevelAreaAffect implements hxbit.Serializable {
                     }
                 } else {
                     e.setAffectS(this.a, this.aDurationS, this.aValue, null);
+                    var eCd2: tool.Cooldown;
                     eCd2 = e.cd;
+                    var var97: Int;
                     var97 = 348127232 | (this.a & 2097151);
                     eCd2._setF(var97, 0.7 * e.cd.baseFps, false);
                 }
@@ -633,32 +633,6 @@ class LevelAreaAffect implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var out12: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var out13: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out14: haxe.io.BytesBuffer;
-        var out21: haxe.io.BytesBuffer;
-        var b13: hl.Bytes;
-        var pos13: Int;
-        var out22: haxe.io.BytesBuffer;
-        var b14: hl.Bytes;
-        var pos14: Int;
-        var out23: haxe.io.BytesBuffer;
-        var out24: haxe.io.BytesBuffer;
-        var b15: hl.Bytes;
-        var pos15: Int;
-        var ofString2: haxe.io.Bytes;
-        var var320: Int;
-        var out25: haxe.io.BytesBuffer;
-        var b16: hl.Bytes;
-        var pos16: Int;
-        var out26: haxe.io.BytesBuffer;
-        var b17: hl.Bytes;
-        var pos17: Int;
-        var out27: haxe.io.BytesBuffer;
         __ctx.addKnownRef(this.level);
         var cx2: Int = this.cx;
         if (cx2 >= 0 && cx2 < 128) {
@@ -758,23 +732,30 @@ class LevelAreaAffect implements hxbit.Serializable {
             b7[pos7] = 1;
             var prevAffect2: Int = cast(this.prevAffect, Int);
             if (prevAffect2 >= 0 && prevAffect2 < 128) {
+                var out12: haxe.io.BytesBuffer;
                 out12 = __ctx.out;
                 if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
                     (@:privateAccess out12.__expand(0));
                 }
+                var b8: hl.Bytes;
                 b8 = (@:privateAccess out12.b);
+                var pos8: Int;
                 pos8 = (@:privateAccess out12.pos);
                 @:privateAccess out12.pos = pos8 + 1;
                 b8[pos8] = prevAffect2;
             } else {
+                var out13: haxe.io.BytesBuffer;
                 out13 = __ctx.out;
                 if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
                     (@:privateAccess out13.__expand(0));
                 }
+                var b9: hl.Bytes;
                 b9 = (@:privateAccess out13.b);
+                var pos9: Int;
                 pos9 = (@:privateAccess out13.pos);
                 @:privateAccess out13.pos = pos9 + 1;
                 b9[pos9] = 128;
+                var out14: haxe.io.BytesBuffer;
                 out14 = __ctx.out;
                 if ((@:privateAccess out14.size) < (@:privateAccess out14.pos) + 4) {
                     (@:privateAccess out14.__expand(0));
@@ -848,23 +829,30 @@ class LevelAreaAffect implements hxbit.Serializable {
         } else {
             var var275: Int = affixes2.length + 1;
             if (var275 >= 0 && var275 < 128) {
+                var out21: haxe.io.BytesBuffer;
                 out21 = __ctx.out;
                 if ((@:privateAccess out21.pos) == (@:privateAccess out21.size)) {
                     (@:privateAccess out21.__expand(0));
                 }
+                var b13: hl.Bytes;
                 b13 = (@:privateAccess out21.b);
+                var pos13: Int;
                 pos13 = (@:privateAccess out21.pos);
                 @:privateAccess out21.pos = pos13 + 1;
                 b13[pos13] = var275;
             } else {
+                var out22: haxe.io.BytesBuffer;
                 out22 = __ctx.out;
                 if ((@:privateAccess out22.pos) == (@:privateAccess out22.size)) {
                     (@:privateAccess out22.__expand(0));
                 }
+                var b14: hl.Bytes;
                 b14 = (@:privateAccess out22.b);
+                var pos14: Int;
                 pos14 = (@:privateAccess out22.pos);
                 @:privateAccess out22.pos = pos14 + 1;
                 b14[pos14] = 128;
+                var out23: haxe.io.BytesBuffer;
                 out23 = __ctx.out;
                 if ((@:privateAccess out23.size) < (@:privateAccess out23.pos) + 4) {
                     (@:privateAccess out23.__expand(0));
@@ -874,35 +862,47 @@ class LevelAreaAffect implements hxbit.Serializable {
             }
             for (var17 in affixes2) {
                 if (var17 == null) {
+                    var out24: haxe.io.BytesBuffer;
                     out24 = __ctx.out;
                     if ((@:privateAccess out24.pos) == (@:privateAccess out24.size)) {
                         (@:privateAccess out24.__expand(0));
                     }
+                    var b15: hl.Bytes;
                     b15 = (@:privateAccess out24.b);
+                    var pos15: Int;
                     pos15 = (@:privateAccess out24.pos);
                     @:privateAccess out24.pos = pos15 + 1;
                     b15[pos15] = 0;
                 } else {
+                    var ofString2: haxe.io.Bytes;
                     ofString2 = haxe.io.Bytes.ofString(var17, null);
+                    var var320: Int;
                     var320 = ofString2.length + 1;
                     if (var320 >= 0 && var320 < 128) {
+                        var out25: haxe.io.BytesBuffer;
                         out25 = __ctx.out;
                         if ((@:privateAccess out25.pos) == (@:privateAccess out25.size)) {
                             (@:privateAccess out25.__expand(0));
                         }
+                        var b16: hl.Bytes;
                         b16 = (@:privateAccess out25.b);
+                        var pos16: Int;
                         pos16 = (@:privateAccess out25.pos);
                         @:privateAccess out25.pos = pos16 + 1;
                         b16[pos16] = var320;
                     } else {
+                        var out26: haxe.io.BytesBuffer;
                         out26 = __ctx.out;
                         if ((@:privateAccess out26.pos) == (@:privateAccess out26.size)) {
                             (@:privateAccess out26.__expand(0));
                         }
+                        var b17: hl.Bytes;
                         b17 = (@:privateAccess out26.b);
+                        var pos17: Int;
                         pos17 = (@:privateAccess out26.pos);
                         @:privateAccess out26.pos = pos17 + 1;
                         b17[pos17] = 128;
+                        var out27: haxe.io.BytesBuffer;
                         out27 = __ctx.out;
                         if ((@:privateAccess out27.size) < (@:privateAccess out27.pos) + 4) {
                             (@:privateAccess out27.__expand(0));
@@ -946,9 +946,6 @@ class LevelAreaAffect implements hxbit.Serializable {
     }
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
-        var v0: Int;
-        var var19: Array<String>;
-        var var116: Int;
         var e0: String;
         this.level = (cast __ctx.getRef(pr.Level, pr.Level.__clid) : pr.Level);
                 var var31: Int = __ctx.input.get(__ctx.inPos++);
@@ -970,6 +967,7 @@ class LevelAreaAffect implements hxbit.Serializable {
         __ctx.inPos += 4;
         this.initDurationF = float2;
                 var get2: Int = __ctx.input.get(__ctx.inPos++);
+        var v0: Int;
         if (get2 == 0) {
             this.prevAffect = null;
         } else {
@@ -997,12 +995,14 @@ class LevelAreaAffect implements hxbit.Serializable {
             var101 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var19: Array<String>;
         if (var101 == 0) {
             var19 = null;
         } else {
             var19 = ([] : Array<String>);
             var var113: Int = var101 - 1;
             for (var22 in 0...var113) {
+                                var var116: Int;
                                 var116 = __ctx.input.get(__ctx.inPos++);
                 if (var116 == 128) {
                     var116 = __ctx.input.getInt32(__ctx.inPos);

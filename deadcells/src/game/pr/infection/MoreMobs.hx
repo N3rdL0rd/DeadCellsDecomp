@@ -26,7 +26,6 @@ class MoreMobs extends pr.InfectionRule {
     }
 
     public override function onActivate(): Void {
-        var var40: CdInst;
         var cd2: Cooldown = this.cd;
         var var24: Float = Math.ffloor(this.generateCDforMoreMobsRule() * this.cd.baseFps * 1000.0) / 1000.0;
         var var8: CdInst = cd2._getCdObject(734003200);
@@ -51,6 +50,7 @@ class MoreMobs extends pr.InfectionRule {
                 if (var24 <= 0.0) {
                     (null : () -> Dynamic)();
                 } else {
+                    var var40: CdInst;
                     var40 = cd2._getCdObject(734003200);
                     if (var40 == null) {
                         throw 'cannot bind onComplete(${734003200}): cooldown ${734003200} isn\'t running';
@@ -66,10 +66,6 @@ class MoreMobs extends pr.InfectionRule {
 
     public override function onActiveUpdate(): Void {
         var var15: Bool;
-        var cd2: Cooldown;
-        var var84: Float;
-        var var28: CdInst;
-        var var103: CdInst;
         if (!this.infection.isLessThanTenPrctMobsLeft && !this.infection.get_isInGracePeriod()) {
             var var8: Null<Int> = 0;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = super.get_game().curLevel.map.infos.flagsProps;
@@ -101,8 +97,11 @@ class MoreMobs extends pr.InfectionRule {
             var mobSpawningPoint: tool.CPoint = this.findMobSpawningSpot(hero);
             if (mobSpawningPoint != null) {
                 this.spawnMobAtPos(mobSpawningPoint);
+                var cd2: Cooldown;
                 cd2 = this.cd;
+                var var84: Float;
                 var84 = Math.ffloor(this.generateCDforMoreMobsRule() * this.cd.baseFps * 1000.0) / 1000.0;
+                var var28: CdInst;
                 var28 = cd2._getCdObject(734003200);
                 if (var28 != null && var84 < var28.frames && false) {
                 } else {
@@ -125,6 +124,7 @@ class MoreMobs extends pr.InfectionRule {
                         if (var84 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
+                            var var103: CdInst;
                             var103 = cd2._getCdObject(734003200);
                             if (var103 == null) {
                                 throw 'cannot bind onComplete(${734003200}): cooldown ${734003200} isn\'t running';
@@ -139,74 +139,16 @@ class MoreMobs extends pr.InfectionRule {
 
     public function findMobSpawningSpot(hero: en.Hero): tool.CPoint {
         var lMap: LevelMap;
-        var heroRoom: Room;
-        var var6: LevelMap;
-        var curLevelBoss: en.mob.Boss;
-        var var60: Bool;
-        var spot: Marker;
-        var cp: tool.CPoint;
-        var item2: h2d.col.IPoint;
-        var var86: LevelMap;
-        var var90: Int;
-        var var32: Bool;
-        var var33: SpotFlags;
-        var var98: Int;
-        var var103: Bool;
-        var item3: h2d.col.IPoint;
-        var var128: LevelMap;
-        var var135: Int;
-        var var138: Bool;
-        var var141: SpotFlags;
-        var var145: Int;
-        var var150: Bool;
-        var var152: Bool;
-        var item4: h2d.col.IPoint;
-        var var177: LevelMap;
-        var var184: Int;
-        var var187: Bool;
-        var var190: SpotFlags;
-        var var194: Int;
-        var var199: Bool;
-        var var201: Bool;
-        var item5: h2d.col.IPoint;
-        var viewport2: Viewport;
-        var var229: Float;
-        var var240: Float;
-        var var246: Bool;
-        var var248: Bool;
-        var item6: h2d.col.IPoint;
-        var var273: LevelMap;
-        var roomAt: Room;
-        var var282: Bool;
-        var item7: h2d.col.IPoint;
-        var var308: Float;
-        var var316: Float;
-        var var320: Float;
-        var var323: Float;
-        var var326: tool.DecisionHelper.DecisionElement;
-        var var347: tool.DecisionHelper.DecisionElement;
-        var score2: Float;
-        var item8: h2d.col.IPoint;
-        var heroDx: Float;
-        var var363: Float;
-        var var370: Bool;
-        var heroDy: Float;
-        var var377: Float;
-        var var384: Bool;
-        var var388: Float;
-        var var396: Float;
-        var var400: Float;
-        var var404: Float;
-        var var412: Float;
-        var var433: tool.DecisionHelper.DecisionElement;
         if (hero._level == null) {
             lMap = null;
         } else {
             lMap = hero._level.map;
         }
+        var heroRoom: Room;
         if (hero._level == null) {
             heroRoom = null;
         } else {
+            var var6: LevelMap;
             if (hero._level == null) {
                 var6 = null;
             } else {
@@ -214,9 +156,11 @@ class MoreMobs extends pr.InfectionRule {
             }
             heroRoom = var6.getRoomAt(hero.cx, hero.cy);
         }
+        var var60: Bool;
         if (lMap != null && heroRoom != null) {
             if (heroRoom.rType != "Combat" && heroRoom.rType != "Corridor") {
                 if (heroRoom.hasMarker("BossSpot", null) && super.get_game().curLevel.boss != null) {
+                    var curLevelBoss: en.mob.Boss;
                     curLevelBoss = super.get_game().curLevel.boss;
                     var60 = curLevelBoss.life > 0 && !curLevelBoss.destroyed;
                 } else {
@@ -230,29 +174,38 @@ class MoreMobs extends pr.InfectionRule {
         }
         if (var60) {
             if (heroRoom.hasMarker("BossSpot", null)) {
+                var spot: Marker;
                 spot = heroRoom.getMarker("CustomSpot", "mobSpawnSpot", false);
                 if (spot == null) {
                     return null;
                 }
+                var cp: tool.CPoint;
                 cp = new tool.CPoint(heroRoom.x + spot.cx, heroRoom.y + spot.cy);
                 return cp;
             }
             var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(hero.cx, hero.cy, 20) : Array<Dynamic>));
             var dhElementsCount: Int = dh.elementsCount;
             for (var77 in 0...dhElementsCount) {
+                var var103: Bool;
                 if (!dh.all[var77].out) {
+                    var item2: h2d.col.IPoint;
                     item2 = dh.all[var77].item;
+                    var var86: LevelMap;
                     if (hero._level == null) {
                         var86 = null;
                     } else {
                         var86 = hero._level.map;
                     }
+                    var var90: Int;
                     var90 = item2.x + item2.y * var86.wid;
+                    var var32: Bool;
                     if (var90 >= var86.fastSpots.length) {
                         var32 = false;
                     } else {
+                        var var33: SpotFlags;
                         var33 = var86.fastSpots[var90];
                         if (var33 != null) {
+                            var var98: Int;
                             if (31 < 11) {
                                 var98 = var33.high;
                             } else {
@@ -273,19 +226,26 @@ class MoreMobs extends pr.InfectionRule {
             }
             var dhElementsCount2: Int = dh.elementsCount;
             for (var113 in 0...dhElementsCount2) {
+                var var152: Bool;
                 if (!dh.all[var113].out) {
+                    var item3: h2d.col.IPoint;
                     item3 = dh.all[var113].item;
+                    var var128: LevelMap;
                     if (hero._level == null) {
                         var128 = null;
                     } else {
                         var128 = hero._level.map;
                     }
+                    var var135: Int;
                     var135 = item3.x + item3.y * var128.wid;
+                    var var138: Bool;
                     if (var135 >= var128.fastSpots.length) {
                         var138 = false;
                     } else {
+                        var var141: SpotFlags;
                         var141 = var128.fastSpots[var135];
                         if (var141 != null) {
+                            var var145: Int;
                             if (31 < 26) {
                                 var145 = var141.high;
                             } else {
@@ -296,6 +256,7 @@ class MoreMobs extends pr.InfectionRule {
                             var138 = false;
                         }
                     }
+                    var var150: Bool;
                     var150 = !var138;
                     var152 = !var150;
                 } else {
@@ -307,19 +268,26 @@ class MoreMobs extends pr.InfectionRule {
             }
             var dhElementsCount3: Int = dh.elementsCount;
             for (var162 in 0...dhElementsCount3) {
+                var var201: Bool;
                 if (!dh.all[var162].out) {
+                    var item4: h2d.col.IPoint;
                     item4 = dh.all[var162].item;
+                    var var177: LevelMap;
                     if (hero._level == null) {
                         var177 = null;
                     } else {
                         var177 = hero._level.map;
                     }
+                    var var184: Int;
                     var184 = item4.x + item4.y * var177.wid;
+                    var var187: Bool;
                     if (var184 >= var177.fastSpots.length) {
                         var187 = false;
                     } else {
+                        var var190: SpotFlags;
                         var190 = var177.fastSpots[var184];
                         if (var190 != null) {
+                            var var194: Int;
                             if (31 < 17) {
                                 var194 = var190.high;
                             } else {
@@ -330,6 +298,7 @@ class MoreMobs extends pr.InfectionRule {
                             var187 = false;
                         }
                     }
+                    var var199: Bool;
                     var199 = !var187;
                     var201 = !var199;
                 } else {
@@ -341,11 +310,17 @@ class MoreMobs extends pr.InfectionRule {
             }
             var dhElementsCount4: Int = dh.elementsCount;
             for (var211 in 0...dhElementsCount4) {
+                var var248: Bool;
                 if (!dh.all[var211].out) {
+                    var item5: h2d.col.IPoint;
                     item5 = dh.all[var211].item;
+                    var viewport2: Viewport;
                     viewport2 = hero._level.viewport;
+                    var var229: Float;
                     var229 = item5.x * 24 - viewport2.x;
+                    var var246: Bool;
                     if ((viewport2.wid >> 1 : Float) >= (var229 < 0.0 ? -var229 : var229)) {
+                        var var240: Float;
                         var240 = item5.y * 24 - viewport2.y;
                         var246 = (var240 < 0.0 ? -var240 : var240) <= (viewport2.hei >> 1 : Float);
                     } else {
@@ -361,13 +336,17 @@ class MoreMobs extends pr.InfectionRule {
             }
             var dhElementsCount5: Int = dh.elementsCount;
             for (var258 in 0...dhElementsCount5) {
+                var var282: Bool;
                 if (!dh.all[var258].out) {
+                    var item6: h2d.col.IPoint;
                     item6 = dh.all[var258].item;
+                    var var273: LevelMap;
                     if (hero._level == null) {
                         var273 = null;
                     } else {
                         var273 = hero._level.map;
                     }
+                    var roomAt: Room;
                     roomAt = var273.getRoomAt(item6.x, item6.y);
                     var282 = !(roomAt != null && (roomAt.rType == "Combat" || roomAt.rType == "Corridor"));
                 } else {
@@ -380,11 +359,17 @@ class MoreMobs extends pr.InfectionRule {
             var dhElementsCount6: Int = dh.elementsCount;
             for (var291 in 0...dhElementsCount6) {
                 if (!dh.all[var291].out) {
+                    var item7: h2d.col.IPoint;
                     item7 = dh.all[var291].item;
+                    var var308: Float;
                     var308 = hero.cx + hero.xr;
+                    var var316: Float;
                     var316 = hero.cy + hero.yr - 0.020833333333333332 * hero.hei;
+                    var var320: Float;
                     var320 = item7.x + 0.5;
+                    var var323: Float;
                     var323 = item7.y + 0.5;
+                    var var326: tool.DecisionHelper.DecisionElement;
                     var326 = dh.all[var291];
                     var326.score += Math.sqrt((var308 - var320) * (var308 - var320) + (var316 - var323) * (var316 - var323));
                 }
@@ -392,19 +377,28 @@ class MoreMobs extends pr.InfectionRule {
             var dhElementsCount7: Int = dh.elementsCount;
             for (var338 in 0...dhElementsCount7) {
                 if (!dh.all[var338].out) {
+                    var var347: tool.DecisionHelper.DecisionElement;
                     var347 = dh.all[var338];
+                    var score2: Float;
                     score2 = var347.score;
+                    var item8: h2d.col.IPoint;
                     item8 = dh.all[var338].item;
+                    var var370: Bool;
                     if (hero.dx != 0.0) {
+                        var heroDx: Float;
                         heroDx = hero.dx;
+                        var var363: Float;
                         var363 = item8.x - hero.cx;
                         var370 = (heroDx > 0.0 ? 1 : (heroDx < 0.0 ? -1 : 0)) == (var363 > 0.0 ? 1 : (var363 < 0.0 ? -1 : 0));
                     } else {
                         var370 = false;
                     }
+                    var var384: Bool;
                     if (!var370) {
                         if (hero.dy != 0.0) {
+                            var heroDy: Float;
                             heroDy = hero.dy;
+                            var var377: Float;
                             var377 = item8.y - hero.cy;
                             var384 = (heroDy > 0.0 ? 1 : (heroDy < 0.0 ? -1 : 0)) == (var377 > 0.0 ? 1 : (var377 < 0.0 ? -1 : 0));
                         } else {
@@ -413,10 +407,15 @@ class MoreMobs extends pr.InfectionRule {
                     } else {
                         var384 = true;
                     }
+                    var var412: Float;
                     if (var384) {
+                        var var388: Float;
                         var388 = hero.cx + hero.xr;
+                        var var396: Float;
                         var396 = hero.cy + hero.yr - 0.020833333333333332 * hero.hei;
+                        var var400: Float;
                         var400 = item8.x + 0.5;
+                        var var404: Float;
                         var404 = item8.y + 0.5;
                         var412 = Math.sqrt((var388 - var400) * (var388 - var400) + (var396 - var404) * (var396 - var404));
                     } else {
@@ -429,6 +428,7 @@ class MoreMobs extends pr.InfectionRule {
             for (var417 in 0...dhElementsCount8) {
                 if (!dh.all[var417].out) {
                     dh.all[var417].item;
+                    var var433: tool.DecisionHelper.DecisionElement;
                     var433 = dh.all[var417];
                     var433.score += Math.random() * 3.0;
                 }
@@ -443,17 +443,6 @@ class MoreMobs extends pr.InfectionRule {
 
     public function spawnMobAtPos(pos: tool.CPoint): Void {
         var var52: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var cdInst4: tool.Cooldown.CdInst;
-        var var165: String;
-        var mobCd4: tool.Cooldown;
-        var mobCd5: tool.Cooldown;
-        var get5: tool.Cooldown.CdInst;
-        var var176: Float;
-        var var188: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (super.get_game().hero != null) {
             var hero2: en.Hero = super.get_game().hero;
             var52 = !(hero2.life > 0 && !hero2.destroyed);
@@ -483,6 +472,7 @@ class MoreMobs extends pr.InfectionRule {
                     if (get2 != null) {
                         get2.frames = var65;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(505413632, var65);
                         mobCd.fastCheck.set(505413632, cdInst);
                         mobCd.cdList.push(cdInst);
@@ -504,6 +494,7 @@ class MoreMobs extends pr.InfectionRule {
                     if (get3 != null) {
                         get3.frames = var88;
                     } else {
+                        var cdInst3: tool.Cooldown.CdInst;
                         cdInst3 = new tool.Cooldown.CdInst(262144000, var88);
                         mobCd2.fastCheck.set(262144000, cdInst3);
                         mobCd2.cdList.push(cdInst3);
@@ -525,6 +516,7 @@ class MoreMobs extends pr.InfectionRule {
                     if (get4 != null) {
                         get4.frames = var117;
                     } else {
+                        var cdInst4: tool.Cooldown.CdInst;
                         cdInst4 = new tool.Cooldown.CdInst(322961408, var117);
                         mobCd3.fastCheck.set(322961408, cdInst4);
                         mobCd3.cdList.push(cdInst4);
@@ -540,19 +532,26 @@ class MoreMobs extends pr.InfectionRule {
             mob.setAffectS(8, 0.5);
             mob.lockAiS(2.0);
             if (Math.random() < 0.5) {
+                var var165: String;
                 var165 = GetText.inlineL113(Lang.t, "Coucou toi!", null);
                 if (mob.life > 0 && !mob.destroyed) {
                     mob.say(var165, null, null, null);
                     if (mob.lastSay != null) {
+                        var mobCd4: tool.Cooldown;
                         mobCd4 = mob.cd;
+                        var mobCd5: tool.Cooldown;
                         mobCd5 = mob.cd;
+                        var get5: tool.Cooldown.CdInst;
                         get5 = mob.cd.fastCheck.get(226492416);
+                        var var176: Float;
                         if (get5 == null) {
                             var176 = 0.0;
                         } else {
                             var176 = get5.frames;
                         }
+                        var var188: Float;
                         var188 = Math.ffloor(var176 / mob.cd.baseFps * 0.7 * mobCd5.baseFps * 1000.0) / 1000.0;
+                        var get6: tool.Cooldown.CdInst;
                         get6 = mobCd4.fastCheck.get(226492416);
                         if (get6 != null && var188 < get6.frames && false) {
                         } else {
@@ -566,6 +565,7 @@ class MoreMobs extends pr.InfectionRule {
                                 if (get6 != null) {
                                     get6.frames = var188;
                                 } else {
+                                    var cdInst2: tool.Cooldown.CdInst;
                                     cdInst2 = new tool.Cooldown.CdInst(226492416, var188);
                                     mobCd4.fastCheck.set(226492416, cdInst2);
                                     mobCd4.cdList.push(cdInst2);

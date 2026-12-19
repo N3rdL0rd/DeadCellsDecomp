@@ -180,22 +180,22 @@ class WorldMap {
     }
 
     public function getSelectionDLCIfLocked(): tool.DLCId {
-        var dlcId: String;
-        var enumFromCdbId: tool.DLCId;
-        var var16: Bool;
-        var var30: Int;
-        var var31: Int;
-        var var71: Bool;
         var selName: String = this.getSelectedLevelObject().name;
         for (levelCol in this.levels) {
             for (level_ in levelCol) {
                 if (level_.id == selName) {
+                    var dlcId: String;
                     dlcId = level_.level.dlc;
+                    var var71: Bool;
                     if (dlcId != null) {
+                        var enumFromCdbId: tool.DLCId;
                         enumFromCdbId = tool.DLC.getEnumFromCdbId(dlcId);
+                        var var16: Bool;
                         var16 = tool.DLC.installMaskCacheDirty;
                         if (var16) {
+                            var var30: Int;
                             var30 = 0;
+                            var var31: Int;
                             var31 = 1;
                             for (var23 in Type.allEnums(tool.DLCId)) {
                                 if (Api.isDlcInstalled(tool.DLC.getSteamId(var23))) {
@@ -234,20 +234,10 @@ class WorldMap {
     }
 
     public function changeSelection(dir: Direction): Void {
-        var posPct: Float;
-        var curSelectRow: Int;
-        var curSelect2: { var column: Int; var row: Int; var special: Int; };
-        var var68: Int;
-        var var82: { var column: Int; var row: Int; var special: Int; };
-        var curSelectColumn: Int;
-        var curSelect3: { var column: Int; var row: Int; var special: Int; };
-        var curSelect4: { var column: Int; var row: Int; var special: Int; };
-        var curSelectColumn2: Int;
-        var curSelect5: { var column: Int; var row: Int; var special: Int; };
-        var curSelect6: { var column: Int; var row: Int; var special: Int; };
         if (this.levelObjects.length == 0) {
             return;
         }
+        var posPct: Float;
         if (this.curSelect.special != -1) {
             posPct = 1.0;
         } else {
@@ -258,10 +248,16 @@ class WorldMap {
             }
         }
         if (dir != null) {
+            var curSelectRow: Int;
+            var var68: Int;
+            var var82: { var column: Int; var row: Int; var special: Int; };
+            var curSelectColumn: Int;
+            var curSelectColumn2: Int;
             switch (dir) {
                 case Up:
                     curSelectRow = this.curSelect.row;
                     if (curSelectRow > 0 && this.curSelect.special == -1) {
+                        var curSelect2: { var column: Int; var row: Int; var special: Int; };
                         curSelect2 = this.curSelect;
                         curSelect2.row--;
                     }
@@ -289,8 +285,10 @@ class WorldMap {
                 case Left:
                     curSelectColumn = this.curSelect.column;
                     if (curSelectColumn > 0) {
+                        var curSelect3: { var column: Int; var row: Int; var special: Int; };
                         curSelect3 = this.curSelect;
                         curSelect3.column--;
+                        var curSelect4: { var column: Int; var row: Int; var special: Int; };
                         curSelect4 = this.curSelect;
                         posPct *= this.levelObjects[this.curSelect.column].length - 1;
                         curSelect4.row = Math.floor(posPct);
@@ -299,8 +297,10 @@ class WorldMap {
                 case Right:
                     curSelectColumn2 = this.curSelect.column;
                     if (curSelectColumn2 < this.levelObjects.length - 1) {
+                        var curSelect5: { var column: Int; var row: Int; var special: Int; };
                         curSelect5 = this.curSelect;
                         curSelect5.column++;
+                        var curSelect6: { var column: Int; var row: Int; var special: Int; };
                         curSelect6 = this.curSelect;
                         posPct *= this.levelObjects[this.curSelect.column].length - 1;
                         curSelect6.row = Math.ceil(posPct);
@@ -357,7 +357,6 @@ class WorldMap {
     }
 
     public function isLevelVisible(id: String): Bool {
-        var var22: Bool;
         if (this.curLevel.map.id != id && this.getCurrentPath().indexOf(id, null) == -1 && this.curLevel.game.user.userStats.getReachedBiomeCount(id) <= 0) {
             return false;
         }
@@ -368,6 +367,7 @@ class WorldMap {
         var zzShiftLoot1: Null<Int> = null;
         var zzShiftGameplay1: Null<Int> = null;
         var zzShiftVisual1: Null<Int> = null;
+        var var22: Bool;
         if (zzShiftGen1 != null) {
             var22 = flagsProps2.genFlags & 1 << cast(zzShiftGen1, Int) != 0;
         } else {
@@ -389,9 +389,6 @@ class WorldMap {
     }
 
     public function drawLevel(level_: LevelCard, x: Int, y: Int, visible: Bool): h2d.Object<Dynamic> {
-        var var29: Bool;
-        var showBossIcon: Bool;
-        var tile: h2d.Tile;
         var levelCard: h2d.Object<Dynamic> = level_.getLevelCardObject(this.get_bannerWidth(), this.get_bannerHeight(), this.scale, !visible, true);
         if (levelCard == null) {
             return new h2d.Object<Dynamic>(null);
@@ -405,6 +402,7 @@ class WorldMap {
         levelCard.name = level_.id;
         this.container.addChildAt(levelCard, 2);
         var showFlame: Bool = level_.id == this.curLevel.map.id;
+        var showBossIcon: Bool;
         if (visible) {
             var var25: Null<Int> = 0;
             var levelFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = level_.level.flagsProps;
@@ -412,6 +410,7 @@ class WorldMap {
             var zzShiftLoot0: Null<Int> = null;
             var zzShiftGameplay0: Null<Int> = null;
             var zzShiftVisual0: Null<Int> = null;
+            var var29: Bool;
             if (zzShiftGen0 != null) {
                 var29 = levelFlagsProps.genFlags & 1 << cast(zzShiftGen0, Int) != 0;
             } else {
@@ -518,6 +517,7 @@ class WorldMap {
             bossIcon.y = var144;
             levelCard.addChild(bossIcon);
         }
+        var tile: h2d.Tile;
         if (this.curLevel.game.data.isLevelIncentivized(level_.id)) {
             var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("ExplorationBonusIncentiveLevelRand");
             tile = Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size);
@@ -621,13 +621,13 @@ class WorldMap {
     }
 
     public function drawBezier(x1: Float, y1: Float, x2: Float, y2: Float, x3: Float, y3: Float, container: h2d.Object<Dynamic>, color: Int, alpha: Float): Void {
-        var xn: Float;
-        var yn: Float;
         var xp: Float = x1;
         var yp: Float = y1;
         var bezierSteps: Int = this.get_bezierSteps();
         for (t in 0...bezierSteps) {
+            var xn: Float;
             xn = this.bezier(t / this.get_bezierSteps(), x1, x2, x3);
+            var yn: Float;
             yn = this.bezier(t / this.get_bezierSteps(), y1, y2, y3);
             this.drawLine(xp, yp, xn, yn, container, color, alpha);
             xp = xn;
@@ -672,16 +672,6 @@ class WorldMap {
     }
 
     public function drawBankConnections(curLevelName: String): Void {
-        var to: h2d.Object<Dynamic>;
-        var var21: Null<Int>;
-        var var22: Null<Float>;
-        var var23: Null<Float>;
-        var frame: HSprite;
-        var framePivot: SpritePivot;
-        var var49: Float;
-        var var56: Float;
-        var var63: Float;
-        var var70: Float;
         var bankId: String = "Bank";
         var bank: h2d.Object<Dynamic> = this.container.getObjectByName(bankId);
         if (!tool.BankTool.hasGeneratedBank() || bank == null) {
@@ -690,10 +680,14 @@ class WorldMap {
         var bankIsCurrent: Bool = curLevelName == bankId;
         for (levelId in tool.BankTool.getTransitionsFromBank()) {
             if (this.isLevelVisible(levelId) && (bankIsCurrent || curLevelName == levelId)) {
+                var to: h2d.Object<Dynamic>;
                 to = this.container.getObjectByName(levelId);
                 this.drawConnection(bank, to, this.lineContainer, 5419220, 1.0);
+                var var21: Null<Int>;
                 var21 = 0;
+                var var22: Null<Float>;
                 var22 = 0.5;
+                var var23: Null<Float>;
                 var23 = 0.5;
                 if (var23 == null) {
                     var23 = 0.0;
@@ -704,11 +698,13 @@ class WorldMap {
                 if (var21 == null) {
                     var21 = 0;
                 }
+                var frame: HSprite;
                 frame = new HSprite(Assets.ui, "worldMapFrameHighlight", var21, null);
                 var zzParent4: h2d.Object<Dynamic> = null;
                 if (zzParent4 != null) {
                     zzParent4.addChild(frame);
                 }
+                var framePivot: SpritePivot;
                 framePivot = frame.pivot;
                 framePivot.centerFactorX = cast(var22, Float);
                 framePivot.centerFactorY = cast(var23, Float);
@@ -719,16 +715,20 @@ class WorldMap {
                     frame.smooth = zzSmooth4;
                 }
                 if (bankIsCurrent) {
+                    var var49: Float;
                     var49 = to.x + this.get_bannerWidth() * 0.5;
                     frame.posChanged = true;
                     frame.x = var49;
+                    var var56: Float;
                     var56 = to.y + this.get_bannerHeight() * 0.5;
                     frame.posChanged = true;
                     frame.y = var56;
                 } else {
+                    var var63: Float;
                     var63 = bank.x + this.get_bannerWidth() * 0.5;
                     frame.posChanged = true;
                     frame.x = var63;
+                    var var70: Float;
                     var70 = bank.y + this.get_bannerHeight() * 0.5;
                     frame.posChanged = true;
                     frame.y = var70;
@@ -765,17 +765,6 @@ class WorldMap {
     }
 
     public function drawConnections(): Void {
-        var from: h2d.Object<Dynamic>;
-        var to: h2d.Object<Dynamic>;
-        var var21: Null<Int>;
-        var var22: Null<Float>;
-        var var23: Null<Float>;
-        var frame: HSprite;
-        var framePivot: SpritePivot;
-        var var62: Float;
-        var var69: Float;
-        var var76: Float;
-        var var83: Float;
         this.lineContainer.removeChildren();
         this.specialFrameContainer.removeChildren();
         var curLevelObj: h2d.Object<Dynamic> = this.getSelectedLevelObject();
@@ -784,14 +773,19 @@ class WorldMap {
         }
         var curLevelName: String = curLevelObj.name;
         for (link in this.get_levelLinks()) {
+            var from: h2d.Object<Dynamic>;
+            var to: h2d.Object<Dynamic>;
             if (!this.linkExists(link) || link.from != curLevelName && link.to != curLevelName || !this.isLevelVisible(link.from) || !this.isLevelVisible(link.to)) {
                 continue;
             }
             from = this.container.getObjectByName(link.from);
             to = this.container.getObjectByName(link.to);
             this.drawConnection(from, to, this.lineContainer, 5419220, 1.0);
+            var var21: Null<Int>;
             var21 = 0;
+            var var22: Null<Float>;
             var22 = 0.5;
+            var var23: Null<Float>;
             var23 = 0.5;
             if (var23 == null) {
                 var23 = 0.0;
@@ -802,11 +796,13 @@ class WorldMap {
             if (var21 == null) {
                 var21 = 0;
             }
+            var frame: HSprite;
             frame = new HSprite(Assets.ui, "worldMapFrameHighlight", var21, null);
             var zzParent5: h2d.Object<Dynamic> = null;
             if (zzParent5 != null) {
                 zzParent5.addChild(frame);
             }
+            var framePivot: SpritePivot;
             framePivot = frame.pivot;
             framePivot.centerFactorX = cast(var22, Float);
             framePivot.centerFactorY = cast(var23, Float);
@@ -817,16 +813,20 @@ class WorldMap {
                 frame.smooth = zzSmooth5;
             }
             if (link.from == curLevelName) {
+                var var62: Float;
                 var62 = to.x + this.get_bannerWidth() * 0.5;
                 frame.posChanged = true;
                 frame.x = var62;
+                var var69: Float;
                 var69 = to.y + this.get_bannerHeight() * 0.5;
                 frame.posChanged = true;
                 frame.y = var69;
             } else {
+                var var76: Float;
                 var76 = from.x + this.get_bannerWidth() * 0.5;
                 frame.posChanged = true;
                 frame.x = var76;
+                var var83: Float;
                 var83 = from.y + this.get_bannerHeight() * 0.5;
                 frame.posChanged = true;
                 frame.y = var83;
@@ -882,7 +882,6 @@ class WorldMap {
     }
 
     public function drawCurrentPath(): Void {
-        var to: h2d.Object<Dynamic>;
         this.currentPathContainer.removeChildren();
         var currentPath: Array<String> = this.getCurrentPath();
         if (currentPath.length == 0) {
@@ -894,6 +893,7 @@ class WorldMap {
             if (!this.isLevelVisible(currentPath[i])) {
                 from = null;
             } else {
+                var to: h2d.Object<Dynamic>;
                 to = this.container.getObjectByName(currentPath[i]);
                 if (from != null && to != null) {
                     this.drawConnection(from, to, this.currentPathContainer, 16777215, 0.5);
@@ -904,45 +904,33 @@ class WorldMap {
     }
 
     public function drawLevelCards(): { var height: Int; var width: Int; } {
-        var objects: Array<h2d.Object<Dynamic>>;
-        var nonSpecialLevelCount: Int;
-        var rowY: Int;
-        var visible: Bool;
-        var linkedToVisible: Bool;
-        var var24: Null<Int>;
-        var levelFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var var28: Bool;
-        var var95: Bool;
-        var var16: Array<{ var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }>;
-        var levelCard: h2d.Object<Dynamic>;
-        var var164: Null<Int>;
-        var levelFlagsProps3: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var var174: Bool;
-        var var51: Null<Int>;
-        var levelFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var var220: Bool;
-        var offsetY: Int;
-        var var275: Float;
-        var var288: Float;
-        var var299: Float;
         var colX: Int = this.get_baseX();
         var maxY: Int = 0;
         var specialLevelObjects2: Array<h2d.Object<Dynamic>> = cast this.specialLevelObjects;
         specialLevelObjects2.splice(0, specialLevelObjects2.length);
         for (levelCol in this.levels) {
+            var objects: Array<h2d.Object<Dynamic>>;
             objects = new Array();
+            var nonSpecialLevelCount: Int;
             nonSpecialLevelCount = 0;
+            var rowY: Int;
             rowY = 0;
             for (level_ in levelCol) {
+                var visible: Bool;
                 visible = this.isLevelVisible(level_.id);
+                var linkedToVisible: Bool;
                 linkedToVisible = false;
+                var var95: Bool;
                 if (!visible) {
+                    var var24: Null<Int>;
                     var24 = 1;
+                    var levelFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                     levelFlagsProps = level_.level.flagsProps;
                     var zzShiftGen1: Null<Int> = null;
                     var zzShiftLoot1: Null<Int> = null;
                     var zzShiftGameplay1: Null<Int> = null;
                     var zzShiftVisual1: Null<Int> = null;
+                    var var28: Bool;
                     if (zzShiftGen1 != null) {
                         var28 = levelFlagsProps.genFlags & 1 << cast(zzShiftGen1, Int) != 0;
                     } else {
@@ -965,6 +953,7 @@ class WorldMap {
                     var95 = false;
                 }
                 if (var95) {
+                    var var16: Array<{ var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }>;
                     var16 = ([] : Array<{ var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }>);
                     for (var101 in (cast (cast (Data.level.all)) : Array<{ var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }>)) {
                         if (var101.group == 0) {
@@ -1014,13 +1003,17 @@ class WorldMap {
                 if (!visible && !linkedToVisible) {
                     continue;
                 }
+                var levelCard: h2d.Object<Dynamic>;
                 levelCard = this.drawLevel(level_, colX, rowY, visible);
+                var var164: Null<Int>;
                 var164 = 3;
+                var levelFlagsProps3: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                 levelFlagsProps3 = level_.level.flagsProps;
                 var zzShiftGen2: Null<Int> = null;
                 var zzShiftLoot2: Null<Int> = null;
                 var zzShiftGameplay2: Null<Int> = null;
                 var zzShiftVisual2: Null<Int> = null;
+                var var174: Bool;
                 if (zzShiftGen2 != null) {
                     var174 = levelFlagsProps3.genFlags & 1 << cast(zzShiftGen2, Int) != 0;
                 } else {
@@ -1048,12 +1041,15 @@ class WorldMap {
                 if (level_.id == this.curLevel.map.id) {
                     this.curSelect.column = this.levelObjects.length;
                     this.curSelect.row = objects.length - 1;
+                    var var51: Null<Int>;
                     var51 = 3;
+                    var levelFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                     levelFlagsProps2 = level_.level.flagsProps;
                     var zzShiftGen3: Null<Int> = null;
                     var zzShiftLoot3: Null<Int> = null;
                     var zzShiftGameplay3: Null<Int> = null;
                     var zzShiftVisual3: Null<Int> = null;
+                    var var220: Bool;
                     if (zzShiftGen3 != null) {
                         var220 = levelFlagsProps2.genFlags & 1 << cast(zzShiftGen3, Int) != 0;
                     } else {
@@ -1084,20 +1080,24 @@ class WorldMap {
             }
             if (objects.length > 0) {
                 for (object in objects) {
+                    var offsetY: Int;
                     offsetY = Std.int(this.get_rowGap() * (nonSpecialLevelCount - 1) * 0.5);
                     if (object.name == "PrisonDepths") {
+                        var var275: Float;
                         var275 = -this.get_bannerHeight() * 0.5;
                         object.posChanged = true;
                         object.y = var275;
                         offsetY = this.get_colOffsetY() * 2;
                     } else {
                         if (object.name == "PrisonCorrupt") {
+                            var var288: Float;
                             var288 = 2 * this.get_rowGap() - this.get_bannerHeight() * 0.5;
                             object.posChanged = true;
                             object.y = var288;
                             offsetY = this.get_colOffsetY() * 2;
                         } else {
                             if (object.name == "Astrolab") {
+                                var var299: Float;
                                 var299 = -this.get_bannerHeight() * 0.5;
                                 object.posChanged = true;
                                 object.y = var299;

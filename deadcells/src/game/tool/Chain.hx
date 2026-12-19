@@ -168,9 +168,6 @@ class Chain {
     }
 
     public function straighten(): Void {
-        var prevIndex: Int;
-        var segment: tool.Chain.ChainSegment;
-        var prevSegment: tool.Chain.ChainSegment;
         var ang: Float = Math.atan2(this.getEndY() - this.getStartY(), this.getEndX() - this.getStartX());
         var firstSegment: tool.Chain.ChainSegment = this.chainSegments[0];
         firstSegment.attachTo(this.getStartX(), this.getStartY());
@@ -178,8 +175,11 @@ class Chain {
         firstSegment.updateEndPosition();
         var var30: Int = this.lastSegmentIndex + 1;
         for (i in 1...var30) {
+            var prevIndex: Int;
             prevIndex = i - 1;
+            var segment: tool.Chain.ChainSegment;
             segment = this.chainSegments[i];
+            var prevSegment: tool.Chain.ChainSegment;
             prevSegment = this.chainSegments[prevIndex];
             segment.attachTo(prevSegment.endX, prevSegment.endY);
             segment.angle = ang;
@@ -227,14 +227,6 @@ class Chain {
     }
 
     public function update(): Void {
-        var index: Int;
-        var nextIndex: Int;
-        var segment: tool.Chain.ChainSegment;
-        var nextSegment: tool.Chain.ChainSegment;
-        var nextSegmentAttachY: Float;
-        var prevIndex: Int;
-        var prevSegment: tool.Chain.ChainSegment;
-        var prevSegmentEndY: Float;
         var lastSegment: tool.Chain.ChainSegment = this.chainSegments[this.lastSegmentIndex];
         lastSegment.follow(this.getEndX(), this.getEndY());
         if (this.mode == tool.ChainMode.ForwardKinematic) {
@@ -242,11 +234,16 @@ class Chain {
         }
         lastSegment.updateEndPosition();
         var lastSegmentIndex2: Int = this.lastSegmentIndex;
+        var segment: tool.Chain.ChainSegment;
         for (i in 0...lastSegmentIndex2) {
+            var index: Int;
             index = this.lastSegmentIndex - 1 - i;
+            var nextIndex: Int;
             nextIndex = index + 1;
             segment = this.chainSegments[index];
+            var nextSegment: tool.Chain.ChainSegment;
             nextSegment = this.chainSegments[nextIndex];
+            var nextSegmentAttachY: Float;
             nextSegmentAttachY = nextSegment.attachY;
             segment.follow(nextSegment.attachX, nextSegment.attachY);
             if (this.mode == tool.ChainMode.ForwardKinematic) {
@@ -280,9 +277,12 @@ class Chain {
             firstSegment.updatePhysics();
             var var118: Int = this.lastSegmentIndex + 1;
             for (i in 1...var118) {
+                var prevIndex: Int;
                 prevIndex = i - 1;
                 segment = this.chainSegments[i];
+                var prevSegment: tool.Chain.ChainSegment;
                 prevSegment = this.chainSegments[prevIndex];
+                var prevSegmentEndY: Float;
                 prevSegmentEndY = prevSegment.endY;
                 segment.attachTo(prevSegment.endX, prevSegment.endY);
                 segment.updateEndPosition();
@@ -310,9 +310,9 @@ class Chain {
     }
 
     public function setWidth(ratio: Float): Void {
-        var sprite2: HSpriteBE;
         var var13: Int = this.lastSegmentIndex + 1;
         for (index in 0...var13) {
+            var sprite2: HSpriteBE;
             sprite2 = this.chainSegments[index].sprite;
             sprite2.scaleY *= ratio;
         }
@@ -338,7 +338,6 @@ class ChainSegment {
     public var visible: Bool;
 
     public function new(m: tool.Chain, length: Float, lib: SpriteLib, group: String = "anchorChain0", _offsetX: Int = 0) {
-        var var39: LibGroup;
         this.manager = m;
         if (lib == null) {
             lib = Assets.gameElements;
@@ -348,6 +347,7 @@ class ChainSegment {
         if (group == null || 0 < 0 || !lib.groups.exists(group) || (lib.groups.get(group) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + group;
         }
+        var var39: LibGroup;
         if (group == null) {
             var39 = lib.currentGroup;
         } else {
@@ -426,21 +426,15 @@ class ChainSegment {
     }
 
     public function updatePhysics(): Void {
-        var x: Float;
-        var y: Float;
-        var step: Int;
-        var var17: Int;
-        var managerLMap: LevelMap;
-        var var77: Int;
-        var managerLMap2: LevelMap;
-        var var82: Int;
         this.dy += this.manager.gravity;
         var useInverseKinematic: Bool = this.manager.mode == tool.ChainMode.InverseKinematic;
+        var x: Float;
         if (useInverseKinematic) {
             x = this.endX;
         } else {
             x = this.attachX;
         }
+        var y: Float;
         if (useInverseKinematic) {
             y = this.endY;
         } else {
@@ -451,11 +445,14 @@ class ChainSegment {
             var cy: Int = Std.int(y * 0.041666666666666664);
             var yr: Float = y * 0.041666666666666664 - cy;
             var collFound: Bool = false;
+            var step: Int;
             if (this.dy > 0.0) {
                 if (this.manager.getEndY() < y || this.manager.getStartY() < y) {
                     step = Std.int(Math.min(this.dy - (1.0 - yr), 0.0));
+                    var var17: Int;
                     var17 = step + 1;
                     for (i in 0...var17) {
+                        var managerLMap: LevelMap;
                         managerLMap = this.manager.lMap;
                         if (cx < 0 || cx >= managerLMap.wid || cy + i < 0 || cy + i >= managerLMap.hei || managerLMap.collisions[cx + (cy + i) * managerLMap.wid] & 1 != 0) {
                             y = (cy + i) * 24;
@@ -466,9 +463,12 @@ class ChainSegment {
             } else {
                 if (this.dy < 0.0 && (y < this.manager.getEndY() || y < this.manager.getStartY())) {
                     step = Std.int(-this.dy - yr);
+                    var var77: Int;
                     var77 = step + 1;
                     for (i in 0...var77) {
+                        var managerLMap2: LevelMap;
                         managerLMap2 = this.manager.lMap;
+                        var var82: Int;
                         var82 = cy - i - 1;
                         if (cx < 0 || cx >= managerLMap2.wid || cy - i - 1 < 0 || cy - i - 1 >= managerLMap2.hei || managerLMap2.collisions[cx + var82 * managerLMap2.wid] & 1 != 0) {
                             y = (cy - i) * 24;

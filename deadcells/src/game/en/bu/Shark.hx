@@ -39,26 +39,12 @@ class Shark extends en.Bullet {
     }
 
     public override function onTouchValidTarget(e: Entity): Void {
-        var var5: en.Mob;
-        var var12: Bool;
-        var _atk: tool.atk.AttackData;
-        var baseDmg2: Dynamic;
-        var baseDamage: Float;
-        var typeof2: Type.ValueType;
-        var var38: String;
-        var var28: Array<Float>;
-        var var63: Float;
-        var var31: Float;
-        var var73: Float;
-        var var85: Float;
-        var var98: Float;
-        var var116: Float;
-        var var132: Float;
-        var var140: Float;
         if (this.sharknadoed) {
             this.forceRetrieveAmmo = true;
             super.attachFakeBulletBounce();
+            var var12: Bool;
             if (Std.is(e, en.Mob)) {
+                var var5: en.Mob;
                 var5 = (cast e : en.Mob);
                 if (var5._infos == null) {
                     var5._infos = Data.mob.byId.get(var5.type);
@@ -68,11 +54,15 @@ class Shark extends en.Bullet {
                 var12 = false;
             }
             if (var12) {
+                var _atk: tool.atk.AttackData;
                 _atk = this.atk;
+                var baseDmg2: Dynamic;
                 baseDmg2 = _atk.baseDmg;
+                var baseDamage: Float;
                 if (baseDmg2 == null) {
                     baseDamage = 0.0;
                 } else {
+                    var typeof2: Type.ValueType;
                     typeof2 = Type.typeof(baseDmg2);
                     switch (typeof2) {
                         case TInt, TFloat:
@@ -84,6 +74,7 @@ class Shark extends en.Bullet {
                                 if (var25 != String) {
                                     baseDamage = 0.0;
                                 } else {
+                                    var var38: String;
                                     if (baseDmg2 == null) {
                                         var38 = null;
                                     } else {
@@ -92,18 +83,24 @@ class Shark extends en.Bullet {
                                     baseDamage = cast(Std.parseInt("0x" + var38.substr(1, 999)), Int);
                                 }
                             } else {
+                                var var28: Array<Float>;
                                 var28 = baseDmg2;
                                 if (var28.length == 1) {
                                     if (!false && !Cdb.NO_RANDOM) {
+                                        var var63: Float;
                                         var63 = var28[0];
+                                        var var31: Float;
                                         if (null == null) {
                                             var31 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
+                                            var var73: Float;
                                             var73 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var73;
                                             var31 = 0.9 + ((Std.int(var73) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
+                                        var var85: Float;
                                         var85 = var63 * var31;
+                                        var var98: Float;
                                         if (Type.typeof(var28[0]) == Type.ValueType.TInt) {
                                             var98 = Std.int((var85 > 0.0 ? var85 + 0.5 : (var85 < 0.0 ? var85 - 0.5 : 0.0)));
                                         } else {
@@ -118,10 +115,13 @@ class Shark extends en.Bullet {
                                         baseDamage = (var28[0] + var28[1]) * 0.5;
                                     } else {
                                         if (null == null) {
+                                            var var116: Float;
                                             var116 = var28[0];
                                             baseDamage = var116 + Math.random() * (var28[1] - var116);
                                         } else {
+                                            var var132: Float;
                                             var132 = var28[0];
+                                            var var140: Float;
                                             var140 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var140;
                                             baseDamage = var132 + ((Std.int(var140) & 1073741823) : Int) % 10007 / 10007.0 * (var28[1] - var132);

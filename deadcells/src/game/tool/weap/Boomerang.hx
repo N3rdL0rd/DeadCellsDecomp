@@ -3,16 +3,11 @@ package tool.weap;
 
 class Boomerang extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
-        var var17: Bool;
-        var var15: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
-        var var23: Bool;
-        var var28: Int;
-        var var27: Int;
         super(o, i);
         var item2: tool.InventItem = this.item;
         var maxAmmo: Int = this.item.getMaxAmmo();
+        var var17: Bool;
+        var var15: String;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             var17 = false;
         } else {
@@ -47,9 +42,12 @@ class Boomerang extends tool.Cooldown.Weapon {
             }
             var17 = var15 != null;
         }
+        var var23: Bool;
         if (var17) {
             if (item2._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var kind3: tool.InventItemKind;
                 kind3 = item2.kind;
                 switch (kind3) {
                     case Weapon(enumParam79):
@@ -85,8 +83,10 @@ class Boomerang extends tool.Cooldown.Weapon {
         } else {
             var23 = false;
         }
+        var var27: Int;
         if (var23) {
             var maxAmmo2: Int = item2.getMaxAmmo();
+            var var28: Int;
             if (maxAmmo < 0) {
                 var28 = 0;
             } else {

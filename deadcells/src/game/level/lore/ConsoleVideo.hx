@@ -33,12 +33,11 @@ class ConsoleVideo extends LoreManager {
     }
 
     public override function onCustomEvent(id: String, e: en.inter.Examinable): Void {
-        var var88: tool.CPoint;
-        var var92: tool.CPoint;
-        var e1: en.GroundPart;
         var n: Int = 0;
         super.onCustomEvent(id, e);
         var h: en.Hero = pr.Game.ME.hero;
+        var var88: tool.CPoint;
+        var var92: tool.CPoint;
         switch (id) {
             case "end":
                 h.visible = true;
@@ -74,6 +73,7 @@ class ConsoleVideo extends LoreManager {
                     if (var97 >= var100.length) {
                         break;
                     }
+                    var e1: en.GroundPart;
                     e1 = var100[var97];
                     var97++;
                     e1.destroy();
@@ -112,13 +112,10 @@ class ConsoleVideo extends LoreManager {
     }
 
     public override function postUpdate(dt: Float): Void {
-        var var10: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var var43: tool.CPoint;
-        var var52: tool.CPoint;
         super.postUpdate(dt);
         var cd2: tool.Cooldown = this.cd;
         var var24: Float = 0.03 * this.cd.baseFps;
+        var var10: Bool;
         if (cd2.fastCheck.exists(#if deadcells_windows 843055104 #else 849346560 #end)) {
             var10 = true;
         } else {
@@ -135,6 +132,7 @@ class ConsoleVideo extends LoreManager {
                     if (get2 != null) {
                         get2.frames = var27;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(#if deadcells_windows 843055104 #else 849346560 #end, var27);
                         cd2.fastCheck.set(#if deadcells_windows 843055104 #else 849346560 #end, cdInst);
                         cd2.cdList.push(cdInst);
@@ -145,6 +143,7 @@ class ConsoleVideo extends LoreManager {
         }
         if (!var10) {
             var fx: Fx = this.get_fx();
+            var var43: tool.CPoint;
             if (this._pt == null) {
                 var43 = super.getMarkerPoint("treasure");
                 this._pt = var43;
@@ -152,6 +151,7 @@ class ConsoleVideo extends LoreManager {
                 var43 = this._pt;
             }
             var var49: Float = (var43.cx + 0.5) * 24.0;
+            var var52: tool.CPoint;
             if (this._pt == null) {
                 var52 = super.getMarkerPoint("treasure");
                 this._pt = var52;

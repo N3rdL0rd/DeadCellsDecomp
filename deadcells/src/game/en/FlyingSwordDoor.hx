@@ -43,14 +43,10 @@ class FlyingSwordDoor extends Entity {
     }
 
     public function openDoor(offset: Null<Float> = 148.8): Void {
-        var var16: h2d.col.IPoint;
-        var var29: (Void -> Float);
-        var var31: ((Float) -> Void);
-        var var148: (Void -> Float);
-        var var150: ((Float) -> Void);
         this.startingPosX = (this.cx + this.xr) * 24.0;
         var var44: Float = this.cy + this.yr;
         var spr2: HSprite = this.spr;
+        var var16: h2d.col.IPoint;
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
             var frameData2: FrameData = spr2.frameData;
             spr2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -95,24 +91,28 @@ class FlyingSwordDoor extends Entity {
         }
         var tw2: Tweenie = this.tw;
         var var28: (Void -> Dynamic) = () -> this.cachedPosition;
+        var var29: (Void -> Float);
         if (var28 == null) {
             var29 = null;
         } else {
             var29 = () -> cast(var28(), Float);
         }
         var var30: ((Dynamic) -> Void) = (_setV) -> this.cachedPosition = cast(_setV, Float);
+        var var31: ((Float) -> Void);
         var31 = var30;
         var _tween: Tween = tw2.create_(var29, var31, null, this.cachedPosition + cast(offset, Float), TType.TLinear, cast 3000);
         var tweenie: Tween = _tween;
         var targetAng: Float = (this.animDir == -1 ? -2.8 : 2.8);
         var tw3: Tweenie = this.tw;
         var var147: (Void -> Dynamic) = () -> this.ang;
+        var var148: (Void -> Float);
         if (var147 == null) {
             var148 = null;
         } else {
             var148 = () -> cast(var147(), Float);
         }
         var var149: ((Dynamic) -> Void) = (_setV) -> this.ang = cast(_setV, Float);
+        var var150: ((Float) -> Void);
         var150 = var149;
         var _tween1: Tween = tw3.create_(var148, var150, null, targetAng, TType.TLinear, cast 3000);
         _tween.onEnd = () -> this.moveState = false;

@@ -117,8 +117,6 @@ class Ammo extends en.Loot {
     }
 
     public function stickInWall(b: en.Bullet): Void {
-        var var11: LevelMap;
-        var var13: Bool;
         this.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
         super.disableAllPhysics();
         super.cancelVelocities();
@@ -127,7 +125,9 @@ class Ammo extends en.Loot {
         while (true) {
             var var35: Int = tries;
             tries--;
+            var var13: Bool;
             if (var35 > 0) {
+                var var11: LevelMap;
                 if (this._level == null) {
                     var11 = null;
                 } else {
@@ -239,10 +239,6 @@ class Ammo extends en.Loot {
     }
 
     public function droppedByMob(sprId: String): Void {
-        var pivot2: SpritePivot;
-        var var51: LibGroup;
-        var var53: LibGroup;
-        var var56: FrameData;
         var spr2: HSprite = this.spr;
         if (null != null) {
             if (null.pages == null || null.pages.length == 0) {
@@ -261,6 +257,7 @@ class Ammo extends en.Loot {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -274,6 +271,7 @@ class Ammo extends en.Loot {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var51: LibGroup;
             if (groupName2 == null) {
                 var51 = lib3.currentGroup;
             } else {
@@ -282,11 +280,13 @@ class Ammo extends en.Loot {
             spr2.group = var51;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var53: LibGroup;
             if (groupName3 == null) {
                 var53 = lib2.currentGroup;
             } else {
                 var53 = lib2.groups.get(groupName3);
             }
+            var var56: FrameData;
             if (var53 == null) {
                 var56 = null;
             } else {
@@ -753,22 +753,6 @@ class Ammo extends en.Loot {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out10: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var out11: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out12: haxe.io.BytesBuffer;
-        var out13: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out14: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var out15: haxe.io.BytesBuffer;
-        var bytesAlignBuffer5: hl.Bytes;
-        var bytesAlignBuffer6: hl.Bytes;
         super.serialize(__ctx);
         __ctx.addKnownRef(this.item);
         var dr2: Float = this.dr;
@@ -864,23 +848,30 @@ class Ammo extends en.Loot {
             var fbits: Int = 0;
             var var159: Int = fbits + 1;
             if (fbits + 1 >= 0 && fbits + 1 < 128) {
+                var out10: haxe.io.BytesBuffer;
                 out10 = __ctx.out;
                 if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
                     (@:privateAccess out10.__expand(0));
                 }
+                var b5: hl.Bytes;
                 b5 = (@:privateAccess out10.b);
+                var pos5: Int;
                 pos5 = (@:privateAccess out10.pos);
                 @:privateAccess out10.pos = pos5 + 1;
                 b5[pos5] = var159;
             } else {
+                var out11: haxe.io.BytesBuffer;
                 out11 = __ctx.out;
                 if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                     (@:privateAccess out11.__expand(0));
                 }
+                var b6: hl.Bytes;
                 b6 = (@:privateAccess out11.b);
+                var pos6: Int;
                 pos6 = (@:privateAccess out11.pos);
                 @:privateAccess out11.pos = pos6 + 1;
                 b6[pos6] = 128;
+                var out12: haxe.io.BytesBuffer;
                 out12 = __ctx.out;
                 if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
                     (@:privateAccess out12.__expand(0));
@@ -890,23 +881,30 @@ class Ammo extends en.Loot {
             }
             var vDir: Int = v.dir;
             if (vDir >= 0 && vDir < 128) {
+                var out13: haxe.io.BytesBuffer;
                 out13 = __ctx.out;
                 if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
                     (@:privateAccess out13.__expand(0));
                 }
+                var b7: hl.Bytes;
                 b7 = (@:privateAccess out13.b);
+                var pos7: Int;
                 pos7 = (@:privateAccess out13.pos);
                 @:privateAccess out13.pos = pos7 + 1;
                 b7[pos7] = vDir;
             } else {
+                var out14: haxe.io.BytesBuffer;
                 out14 = __ctx.out;
                 if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
                     (@:privateAccess out14.__expand(0));
                 }
+                var b8: hl.Bytes;
                 b8 = (@:privateAccess out14.b);
+                var pos8: Int;
                 pos8 = (@:privateAccess out14.pos);
                 @:privateAccess out14.pos = pos8 + 1;
                 b8[pos8] = 128;
+                var out15: haxe.io.BytesBuffer;
                 out15 = __ctx.out;
                 if ((@:privateAccess out15.size) < (@:privateAccess out15.pos) + 4) {
                     (@:privateAccess out15.__expand(0));
@@ -922,6 +920,7 @@ class Ammo extends en.Loot {
             if ((@:privateAccess out16.pos) & 3 == 0) {
                 (@:privateAccess out16.b).setF32((@:privateAccess out16.pos), vOx);
             } else {
+                var bytesAlignBuffer5: hl.Bytes;
                 bytesAlignBuffer5 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer5.setF32(0, vOx);
                 ((@:privateAccess out16.b)).blit((@:privateAccess out16.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -935,6 +934,7 @@ class Ammo extends en.Loot {
             if ((@:privateAccess out17.pos) & 3 == 0) {
                 (@:privateAccess out17.b).setF32((@:privateAccess out17.pos), vOy);
             } else {
+                var bytesAlignBuffer6: hl.Bytes;
                 bytesAlignBuffer6 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer6.setF32(0, vOy);
                 ((@:privateAccess out17.b)).blit((@:privateAccess out17.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);

@@ -13,13 +13,10 @@ class Crypt extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var var50: Null<Int>;
-        var item2: RoomNode;
-        var var149: Bool;
-        var var167: tool.DecisionHelper.DecisionElement;
         var createNode2: RoomNode = super.createNode("Entrance", null, 44, "start");
         super.createExit("T_TopClockTower", null, null, "exit").set_parent(createNode2);
         var userStory: tool.StoryManager = this.user.story;
+        var var50: Null<Int>;
         if (userStory.counters.exists("giantKilled")) {
             var50 = userStory.counters.get("giantKilled");
         } else {
@@ -40,7 +37,9 @@ class Crypt extends level.LevelStruct {
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast this.all : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var32 in 0...dhElementsCount) {
+            var var149: Bool;
             if (!dh.all[var32].out) {
+                var item2: RoomNode;
                 item2 = dh.all[var32].item;
                 var149 = item2.isInZBranch() || item2.parent == null || item2.children.length == 0 || !item2.isParentOf(exit, null);
             } else {
@@ -53,6 +52,7 @@ class Crypt extends level.LevelStruct {
         var dhElementsCount2: Int = dh.elementsCount;
         for (var158 in 0...dhElementsCount2) {
             if (!dh.all[var158].out) {
+                var var167: tool.DecisionHelper.DecisionElement;
                 var167 = dh.all[var158];
                 var167.score += (dh.all[var158].item : RoomNode).calcDistanceCond((var0) -> var0.rType == "Entrance" || var0.rType == "Exit" || var0.rType == "Special", true);
             }
@@ -148,7 +148,6 @@ class Crypt extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
-        var var19: ((Dynamic, Dynamic) -> Int);
         var var3: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var11 in this.all) {
             if (!var11.isInZBranch() && var11.children.length == 0) {
@@ -182,6 +181,7 @@ class Crypt extends level.LevelStruct {
             }
         }
         var rooms: Array<RoomNode> = var61;
+        var var19: ((Dynamic, Dynamic) -> Int);
         if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
             var19 = null;
         } else {
@@ -197,7 +197,6 @@ class Crypt extends level.LevelStruct {
     }
 
     public override function finalize(): Void {
-        var cross: RoomNode;
         super.finalize();
         var var2: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var10 in this.all) {
@@ -216,6 +215,7 @@ class Crypt extends level.LevelStruct {
         }
         if (!this.user.itemMeta.hasPermanentItem("ExploKey")) {
             var exit: RoomNode = super.getId("exit");
+            var cross: RoomNode;
             if (exit.parent.children.length == 1 && (exit.parent.rType == "Corridor" || exit.parent.rType == "Teleport")) {
                 cross = exit.parent;
             } else {

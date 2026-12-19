@@ -36,13 +36,13 @@ class Throne extends en.Interactive {
 
     public function kingIsDead(): Bool {
         var var2: User;
-        var var6: Null<Int>;
         if (this._level == null) {
             var2 = null;
         } else {
             var2 = this._level.game.user;
         }
         var story2: tool.StoryManager = var2.story;
+        var var6: Null<Int>;
         if (story2.counters.exists("kingKilled")) {
             var6 = story2.counters.get("kingKilled");
         } else {
@@ -65,27 +65,18 @@ class Throne extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var16: User;
-        var var58: Null<Int>;
-        var var59: Bool;
-        var var90: User;
-        var pivot3: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var40: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var128: LibGroup;
-        var var44: FrameData;
         super.initGfx();
         super.initSprite(this._level.slib, (this.kingIsDead() ? "trhoneBroken" : "throne"), 0.42, 1.0, Const.DP_ROOM_BACK, null, null, null);
+        var var59: Bool;
         if (!this.kingIsDead()) {
+            var var16: User;
             if (this._level == null) {
                 var16 = null;
             } else {
                 var16 = this._level.game.user;
             }
             var story2: tool.StoryManager = var16.story;
+            var var58: Null<Int>;
             if (story2.counters.exists("kickedBackByBerserk")) {
                 var58 = story2.counters.get("kickedBackByBerserk");
             } else {
@@ -128,6 +119,7 @@ class Throne extends en.Interactive {
         this.glow.blendMode = h2d.BlendMode.Add;
         this._level.scroller.under(this.glow);
         this._level.scroller.under(this.spr);
+        var var90: User;
         if (this._level == null) {
             var90 = null;
         } else {
@@ -148,6 +140,7 @@ class Throne extends en.Interactive {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
+                    var pivot3: SpritePivot;
                     pivot3 = spr2.pivot;
                     pivot3.centerFactorX = spr2.lib.defaultCenterX;
                     pivot3.centerFactorY = spr2.lib.defaultCenterY;
@@ -159,21 +152,28 @@ class Throne extends en.Interactive {
                 spr2.groupName = "throneEmpty";
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                var lib3: SpriteLib;
                 lib3 = spr2.lib;
+                var groupName2: String;
                 groupName2 = spr2.groupName;
+                var var40: LibGroup;
                 if (groupName2 == null) {
                     var40 = lib3.currentGroup;
                 } else {
                     var40 = lib3.groups.get(groupName2);
                 }
                 spr2.group = var40;
+                var lib2: SpriteLib;
                 lib2 = spr2.lib;
+                var groupName3: String;
                 groupName3 = spr2.groupName;
+                var var128: LibGroup;
                 if (groupName3 == null) {
                     var128 = lib2.currentGroup;
                 } else {
                     var128 = lib2.groups.get(groupName3);
                 }
+                var var44: FrameData;
                 if (var128 == null) {
                     var44 = null;
                 } else {
@@ -200,10 +200,6 @@ class Throne extends en.Interactive {
     }
 
     public function setEndingRTCState(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var51: LibGroup;
-        var var21: FrameData;
         this.isEndingState = true;
         var spr2: HSprite = this.spr;
         if (null != null) {
@@ -218,6 +214,7 @@ class Throne extends en.Interactive {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -231,6 +228,7 @@ class Throne extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var16: LibGroup;
             if (groupName2 == null) {
                 var16 = lib3.currentGroup;
             } else {
@@ -239,11 +237,13 @@ class Throne extends en.Interactive {
             spr2.group = var16;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var51: LibGroup;
             if (groupName3 == null) {
                 var51 = lib2.currentGroup;
             } else {
                 var51 = lib2.groups.get(groupName3);
             }
+            var var21: FrameData;
             if (var51 == null) {
                 var21 = null;
             } else {
@@ -450,12 +450,6 @@ class Throne extends en.Interactive {
 
     public function nextScene(by: en.Hero): Void {
         var var5: User;
-        var pivot2: SpritePivot;
-        var var23: LibGroup;
-        var var66: LibGroup;
-        var var27: FrameData;
-        var var104: User;
-        var var110: User;
         if (this._level == null) {
             var5 = null;
         } else {
@@ -476,6 +470,7 @@ class Throne extends en.Interactive {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -489,6 +484,7 @@ class Throne extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var23: LibGroup;
             if (groupName2 == null) {
                 var23 = lib3.currentGroup;
             } else {
@@ -497,11 +493,13 @@ class Throne extends en.Interactive {
             spr2.group = var23;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var66: LibGroup;
             if (groupName3 == null) {
                 var66 = lib2.currentGroup;
             } else {
                 var66 = lib2.groups.get(groupName3);
             }
+            var var27: FrameData;
             if (var66 == null) {
                 var27 = null;
             } else {
@@ -524,6 +522,7 @@ class Throne extends en.Interactive {
         } else {
             spr2.setEmptyTexture();
         }
+        var var104: User;
         if (this._level == null) {
             var104 = null;
         } else {
@@ -531,6 +530,7 @@ class Throne extends en.Interactive {
         }
         var hasPermanentItem2: Bool = var104.itemMeta.hasPermanentItem("HomKey");
         if (!hasPermanentItem2) {
+            var var110: User;
             if (this._level == null) {
                 var110 = null;
             } else {

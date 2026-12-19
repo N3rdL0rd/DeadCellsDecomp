@@ -26,15 +26,14 @@ class FlowBox extends h2d.Flow {
     }
 
     public static function createBoxValidationWithBiomeParam(p: h2d.Object<Dynamic>, padH: Float = 0.0, padV: Float = 0.0): FlowBox {
-        var biome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<Dynamic>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<Dynamic>; @:optional var lightColors: Array<Dynamic>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; };
-        var var16: Float;
-        var var27: Float;
         var fb: FlowBox = FlowBox.createBoxValidation(p, padH, padV, true, null);
+        var biome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<Dynamic>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<Dynamic>; @:optional var lightColors: Array<Dynamic>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; };
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             biome = pr.Game.ME.curLevel.map.biome;
         } else {
             biome = null;
         }
+        var var16: Float;
         if (biome != null) {
             var16 = biome.uiProps.alphaBlue;
         } else {
@@ -45,6 +44,7 @@ class FlowBox extends h2d.Flow {
             var16 = cast(v02, Float);
         }
         fb.box.alpha = var16;
+        var var27: Float;
         if (biome != null) {
             var27 = biome.uiProps.alphaBlack;
         } else {
@@ -144,9 +144,6 @@ class FlowBox extends h2d.Flow {
 
     public override function reflow(): Void {
         var var6: Int;
-        var var7: Int;
-        var var8: Int;
-        var var9: Int;
         if (this.padTop != null) {
             var padTop2: Float = cast(this.padTop, Float);
             var6 = Std.int(this.get_pixelScale() * padTop2);
@@ -154,6 +151,7 @@ class FlowBox extends h2d.Flow {
             var6 = Std.int(this.get_pixelScale() * this.padV);
         }
         super.set_paddingTop(var6);
+        var var7: Int;
         if (this.padBot != null) {
             var padBot2: Float = cast(this.padBot, Float);
             var7 = Std.int(this.get_pixelScale() * padBot2);
@@ -161,6 +159,7 @@ class FlowBox extends h2d.Flow {
             var7 = Std.int(this.get_pixelScale() * this.padV);
         }
         super.set_paddingBottom(var7);
+        var var8: Int;
         if (this.padLeft != null) {
             var padLeft2: Float = cast(this.padLeft, Float);
             var8 = Std.int(this.get_pixelScale() * padLeft2);
@@ -168,6 +167,7 @@ class FlowBox extends h2d.Flow {
             var8 = Std.int(this.get_pixelScale() * this.padH);
         }
         super.set_paddingLeft(var8);
+        var var9: Int;
         if (this.padRight != null) {
             var padRight2: Float = cast(this.padRight, Float);
             var9 = Std.int(this.get_pixelScale() * padRight2);

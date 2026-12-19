@@ -41,10 +41,6 @@ class DookuRock extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var86: LibGroup;
-        var var90: LibGroup;
-        var var33: FrameData;
         super.initGfx();
         super.initSprite(this._level.slib, "towerProjectile", 0.5, 0.5, Const.DP_FOREGROUND_FX, null, null, null);
         var spr2: HSprite = this.spr;
@@ -65,6 +61,7 @@ class DookuRock extends en.Bullet {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -78,6 +75,7 @@ class DookuRock extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib4: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var86: LibGroup;
             if (groupName2 == null) {
                 var86 = lib4.currentGroup;
             } else {
@@ -86,11 +84,13 @@ class DookuRock extends en.Bullet {
             spr2.group = var86;
             var lib3: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var90: LibGroup;
             if (groupName3 == null) {
                 var90 = lib3.currentGroup;
             } else {
                 var90 = lib3.groups.get(groupName3);
             }
+            var var33: FrameData;
             if (var90 == null) {
                 var33 = null;
             } else {

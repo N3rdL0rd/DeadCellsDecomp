@@ -92,139 +92,10 @@ class TeslaCoil extends en.active.Turret {
     }
 
     public override function getAttackTarget(): Entity {
-        var var8: tool.Team.TeamMobIterator;
-        var e: en.Mob;
-        var exists2: Bool;
-        var var20: Bool;
-        var var18: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var wid2: Int;
-        var eCx2: Int;
-        var var124: Int;
-        var eCy2: Int;
-        var var134: Bool;
-        var cx4: Int;
-        var cx2: Float;
-        var xr2: Float;
-        var var141: Int;
-        var cy3: Int;
-        var cy4: Float;
-        var yr2: Float;
-        var var146: Float;
-        var hei2: Float;
-        var var152: Int;
-        var eCx3: Int;
-        var eCx4: Float;
-        var eXr: Float;
-        var var161: Int;
-        var eCy3: Int;
-        var eCy4: Float;
-        var eYr: Float;
-        var var166: Float;
-        var eHei: Float;
-        var var172: Int;
-        var var173: Int;
-        var var35: Int;
-        var var36: Int;
-        var var37: Int;
-        var var175: LevelMap;
-        var wid3: Int;
-        var var194: Bool;
-        var wid5: Int;
-        var var22: LevelMap;
-        var var43: Bool;
-        var var261: LevelMap;
-        var var263: Int;
-        var wid6: Int;
-        var var266: Int;
-        var var45: Bool;
-        var var46: SpotFlags;
-        var var274: Int;
-        var var280: LevelMap;
-        var wid7: Int;
-        var var302: Bool;
-        var wid8: Int;
-        var var41: LevelMap;
-        var var47: Bool;
-        var var371: LevelMap;
-        var var373: Int;
-        var wid9: Int;
-        var var376: Int;
-        var var48: Bool;
-        var var381: SpotFlags;
-        var var385: Int;
-        var var390: Bool;
-        var var393: Int;
-        var var394: Int;
-        var var396: Int;
-        var var398: Int;
-        var var399: Bool;
-        var var400: Int;
-        var var401: Int;
-        var var402: Int;
-        var var403: Int;
-        var var405: Int;
-        var var409: Int;
-        var var52: Int;
-        var var53: Int;
-        var var410: Bool;
-        var var55: Int;
-        var var413: LevelMap;
-        var wid4: Int;
-        var var432: Bool;
-        var wid10: Int;
-        var var446: LevelMap;
-        var var61: Bool;
-        var var500: LevelMap;
-        var var502: Int;
-        var wid11: Int;
-        var var505: Int;
-        var var63: Bool;
-        var var510: SpotFlags;
-        var var514: Int;
-        var var520: Int;
-        var var526: Int;
-        var var529: LevelMap;
-        var wid12: Int;
-        var var551: Bool;
-        var wid13: Int;
-        var var565: LevelMap;
-        var var620: Bool;
-        var var622: LevelMap;
-        var var624: Int;
-        var wid14: Int;
-        var var627: Int;
-        var var630: Bool;
-        var var633: SpotFlags;
-        var var637: Int;
-        var var643: Int;
-        var var647: Int;
-        var var648: Int;
-        var var649: Int;
-        var var650: Int;
-        var var64: ((Int, Int) -> Bool);
-        var var654: Int;
-        var var655: Int;
-        var var657: Int;
-        var var659: Int;
-        var var660: Bool;
-        var var661: Int;
-        var var662: Int;
-        var var663: Int;
-        var var664: Int;
-        var var668: Int;
-        var var672: Int;
-        var var673: Int;
-        var var674: Int;
-        var var675: Bool;
-        var var678: Int;
-        var var682: Int;
-        var var688: Int;
-        var var692: Int;
         if (this.affects[37].length > 0) {
             return null;
         }
+        var var8: tool.Team.TeamMobIterator;
         if (this._team == null) {
             var8 = null;
         } else {
@@ -248,23 +119,31 @@ class TeslaCoil extends en.active.Turret {
             if (var8.memberIdx >= var8.team.opposingTeams[var8.teamIdx].asMobs.length) {
                 break;
             }
+            var e: en.Mob;
             e = var8.next();
             var cx3: Int = this.cx;
             var var95: Int = e.cx - this.cx;
             var cy2: Int = this.cy;
+            var exists2: Bool;
             exists2 = this.activeCells.exists(Const.coordId(var95, e.cy - this.cy));
+            var var134: Bool;
             if (exists2 && e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {
+                var var20: Bool;
                 if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     var20 = false;
                 } else {
+                    var var18: LevelMap;
                     if (this._level == null) {
                         var18 = null;
                     } else {
                         var18 = this._level.map;
                     }
+                    var eCx: Int;
                     eCx = e.cx;
+                    var eCy: Int;
                     eCy = e.cy;
                     if (eCx >= 0 && eCx < var18.wid && eCy >= 0 && eCy < var18.hei) {
+                        var wid2: Int;
                         wid2 = var18.wid;
                         var20 = var18.collisions[eCx + eCy * var18.wid] & 1 != 0;
                     } else {
@@ -272,49 +151,82 @@ class TeslaCoil extends en.active.Turret {
                     }
                 }
                 if (var20) {
+                    var eCx2: Int;
                     eCx2 = e.cx;
+                    var var124: Int;
                     var124 = e.cx - 1;
+                    var eCy2: Int;
                     eCy2 = e.cy;
                     var134 = super.sightCheckCase(var124, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
                 } else {
+                    var cx4: Int;
                     cx4 = this.cx;
+                    var cx2: Float;
                     cx2 = this.cx;
+                    var xr2: Float;
                     xr2 = this.xr;
+                    var var141: Int;
                     var141 = Std.int((cx2 + this.xr) * 24.0 / 24.0);
+                    var cy3: Int;
                     cy3 = this.cy;
+                    var cy4: Float;
                     cy4 = this.cy;
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var146: Float;
                     var146 = (cy4 + this.yr) * 24.0;
+                    var hei2: Float;
                     hei2 = this.hei;
+                    var var152: Int;
                     var152 = Std.int((var146 - this.hei * 0.5) / 24.0);
+                    var eCx3: Int;
                     eCx3 = e.cx;
+                    var eCx4: Float;
                     eCx4 = e.cx;
+                    var eXr: Float;
                     eXr = e.xr;
+                    var var161: Int;
                     var161 = Std.int((eCx4 + e.xr) * 24.0 / 24.0);
+                    var eCy3: Int;
                     eCy3 = e.cy;
+                    var eCy4: Float;
                     eCy4 = e.cy;
+                    var eYr: Float;
                     eYr = e.yr;
+                    var var166: Float;
                     var166 = (eCy4 + e.yr) * 24.0;
+                    var eHei: Float;
                     eHei = e.hei;
+                    var var172: Int;
                     var172 = Std.int((var166 - e.hei * 0.5) / 24.0);
                     if (null != null) {
+                        var var173: Int;
                         var173 = var141;
+                        var var35: Int;
                         var35 = var152;
+                        var var36: Int;
                         var36 = var161;
+                        var var37: Int;
                         var37 = var172;
+                        var var175: LevelMap;
                         if (this._level == null) {
                             var175 = null;
                         } else {
                             var175 = this._level.map;
                         }
+                        var var22: LevelMap;
+                        var var43: Bool;
                         if (var141 >= 0 && var141 < var175.wid && var152 >= 0 && var152 < var175.hei) {
+                            var var194: Bool;
                             if (var141 >= 0 && var141 < var175.wid && var152 >= 0 && var152 < var175.hei) {
+                                var wid3: Int;
                                 wid3 = var175.wid;
                                 var194 = var175.collisions[var141 + var152 * var175.wid] & 1 != 0;
                             } else {
                                 var194 = true;
                             }
                             if (var194) {
+                                var wid5: Int;
                                 wid5 = var175.wid;
                                 if (var175.collisions[var141 + var152 * var175.wid] & 4 == 0) {
                                     if (false) {
@@ -369,20 +281,27 @@ class TeslaCoil extends en.active.Turret {
                                 var43 = false;
                             }
                         }
+                        var var45: Bool;
                         if (!var43) {
+                            var var261: LevelMap;
                             if (this._level == null) {
                                 var261 = null;
                             } else {
                                 var261 = this._level.map;
                             }
+                            var var263: Int;
                             var263 = cast(null, Int);
+                            var wid6: Int;
                             wid6 = var261.wid;
+                            var var266: Int;
                             var266 = var141 + var152 * var261.wid;
                             if (var266 >= var261.fastSpots.length) {
                                 var45 = false;
                             } else {
+                                var var46: SpotFlags;
                                 var46 = var261.fastSpots[var266];
                                 if (var46 != null) {
+                                    var var274: Int;
                                     if (var263 > 31) {
                                         var274 = var46.high;
                                     } else {
@@ -396,20 +315,27 @@ class TeslaCoil extends en.active.Turret {
                         } else {
                             var45 = true;
                         }
+                        var var390: Bool;
                         if (var45) {
+                            var var280: LevelMap;
                             if (this._level == null) {
                                 var280 = null;
                             } else {
                                 var280 = this._level.map;
                             }
+                            var var41: LevelMap;
+                            var var47: Bool;
                             if (var161 >= 0 && var161 < var280.wid && var172 >= 0 && var172 < var280.hei) {
+                                var var302: Bool;
                                 if (var161 >= 0 && var161 < var280.wid && var172 >= 0 && var172 < var280.hei) {
+                                    var wid7: Int;
                                     wid7 = var280.wid;
                                     var302 = var280.collisions[var161 + var172 * var280.wid] & 1 != 0;
                                 } else {
                                     var302 = true;
                                 }
                                 if (var302) {
+                                    var wid8: Int;
                                     wid8 = var280.wid;
                                     if (var280.collisions[var161 + var172 * var280.wid] & 4 == 0) {
                                         if (false) {
@@ -464,20 +390,27 @@ class TeslaCoil extends en.active.Turret {
                                     var47 = false;
                                 }
                             }
+                            var var48: Bool;
                             if (!var47) {
+                                var var371: LevelMap;
                                 if (this._level == null) {
                                     var371 = null;
                                 } else {
                                     var371 = this._level.map;
                                 }
+                                var var373: Int;
                                 var373 = cast(null, Int);
+                                var wid9: Int;
                                 wid9 = var371.wid;
+                                var var376: Int;
                                 var376 = var161 + var172 * var371.wid;
                                 if (var376 >= var371.fastSpots.length) {
                                     var48 = false;
                                 } else {
+                                    var var381: SpotFlags;
                                     var381 = var371.fastSpots[var376];
                                     if (var381 != null) {
+                                        var var385: Int;
                                         if (var373 > 31) {
                                             var385 = var381.high;
                                         } else {
@@ -498,10 +431,15 @@ class TeslaCoil extends en.active.Turret {
                         if (var390) {
                             var134 = false;
                         } else {
+                            var var393: Int;
                             var393 = var172 - var152;
+                            var var394: Int;
                             var394 = var161 - var141;
+                            var var396: Int;
                             var396 = (var393 < 0 ? -var393 : var393);
+                            var var398: Int;
                             var398 = (var394 < 0 ? -var394 : var394);
+                            var var399: Bool;
                             var399 = var396 > var398;
                             if (var396 > var398) {
                                 var173 = var152;
@@ -510,36 +448,52 @@ class TeslaCoil extends en.active.Turret {
                                 var37 = var161;
                             }
                             if (var36 < var173) {
+                                var var400: Int;
                                 var400 = var173;
                                 var173 = var36;
                                 var36 = var400;
+                                var var401: Int;
                                 var401 = var35;
                                 var35 = var37;
                                 var37 = var401;
                             }
+                            var var402: Int;
                             var402 = var36 - var173;
+                            var var403: Int;
                             var403 = var37 - var35;
+                            var var405: Int;
                             var405 = Math.floor((var37 - var35 < 0 ? -var403 : var403));
+                            var var409: Int;
                             var409 = Math.floor(var402 / 2.0);
+                            var var52: Int;
                             var52 = var35;
+                            var var53: Int;
                             var53 = (var35 < var37 ? 1 : -1);
+                            var var410: Bool;
                             var410 = true;
                             if (var399) {
+                                var var55: Int;
                                 var55 = var36 + 1;
                                 for (var411 in var173...var55) {
+                                    var var413: LevelMap;
                                     if (this._level == null) {
                                         var413 = null;
                                     } else {
                                         var413 = this._level.map;
                                     }
+                                    var var446: LevelMap;
+                                    var var61: Bool;
                                     if (var52 >= 0 && var52 < var413.wid && var411 >= 0 && var411 < var413.hei) {
+                                        var var432: Bool;
                                         if (var52 >= 0 && var52 < var413.wid && var411 >= 0 && var411 < var413.hei) {
+                                            var wid4: Int;
                                             wid4 = var413.wid;
                                             var432 = var413.collisions[var52 + var411 * var413.wid] & 1 != 0;
                                         } else {
                                             var432 = true;
                                         }
                                         if (var432) {
+                                            var wid10: Int;
                                             wid10 = var413.wid;
                                             if (var413.collisions[var52 + var411 * var413.wid] & 4 == 0) {
                                                 if (false) {
@@ -594,20 +548,27 @@ class TeslaCoil extends en.active.Turret {
                                             var61 = false;
                                         }
                                     }
+                                    var var63: Bool;
                                     if (!var61) {
+                                        var var500: LevelMap;
                                         if (this._level == null) {
                                             var500 = null;
                                         } else {
                                             var500 = this._level.map;
                                         }
+                                        var var502: Int;
                                         var502 = cast(null, Int);
+                                        var wid11: Int;
                                         wid11 = var500.wid;
+                                        var var505: Int;
                                         var505 = var52 + var411 * var500.wid;
                                         if (var505 >= var500.fastSpots.length) {
                                             var63 = false;
                                         } else {
+                                            var var510: SpotFlags;
                                             var510 = var500.fastSpots[var505];
                                             if (var510 != null) {
+                                                var var514: Int;
                                                 if (var502 > 31) {
                                                     var514 = var510.high;
                                                 } else {
@@ -625,6 +586,7 @@ class TeslaCoil extends en.active.Turret {
                                         var410 = false;
                                         break;
                                     }
+                                    var var520: Int;
                                     var520 = var409 - var405;
                                     var409 = var520;
                                     if (var520 < 0) {
@@ -633,21 +595,28 @@ class TeslaCoil extends en.active.Turret {
                                     }
                                 }
                             } else {
+                                var var526: Int;
                                 var526 = var36 + 1;
                                 for (var527 in var173...var526) {
+                                    var var529: LevelMap;
                                     if (this._level == null) {
                                         var529 = null;
                                     } else {
                                         var529 = this._level.map;
                                     }
+                                    var var565: LevelMap;
+                                    var var620: Bool;
                                     if (var527 >= 0 && var527 < var529.wid && var52 >= 0 && var52 < var529.hei) {
+                                        var var551: Bool;
                                         if (var527 >= 0 && var527 < var529.wid && var52 >= 0 && var52 < var529.hei) {
+                                            var wid12: Int;
                                             wid12 = var529.wid;
                                             var551 = var529.collisions[var527 + var52 * var529.wid] & 1 != 0;
                                         } else {
                                             var551 = true;
                                         }
                                         if (var551) {
+                                            var wid13: Int;
                                             wid13 = var529.wid;
                                             if (var529.collisions[var527 + var52 * var529.wid] & 4 == 0) {
                                                 if (false) {
@@ -702,20 +671,27 @@ class TeslaCoil extends en.active.Turret {
                                             var620 = false;
                                         }
                                     }
+                                    var var630: Bool;
                                     if (!var620) {
+                                        var var622: LevelMap;
                                         if (this._level == null) {
                                             var622 = null;
                                         } else {
                                             var622 = this._level.map;
                                         }
+                                        var var624: Int;
                                         var624 = cast(null, Int);
+                                        var wid14: Int;
                                         wid14 = var622.wid;
+                                        var var627: Int;
                                         var627 = var527 + var52 * var622.wid;
                                         if (var627 >= var622.fastSpots.length) {
                                             var630 = false;
                                         } else {
+                                            var var633: SpotFlags;
                                             var633 = var622.fastSpots[var627];
                                             if (var633 != null) {
+                                                var var637: Int;
                                                 if (var624 > 31) {
                                                     var637 = var633.high;
                                                 } else {
@@ -733,6 +709,7 @@ class TeslaCoil extends en.active.Turret {
                                         var410 = false;
                                         break;
                                     }
+                                    var var643: Int;
                                     var643 = var409 - var405;
                                     var409 = var643;
                                     if (var643 < 0) {
@@ -744,20 +721,30 @@ class TeslaCoil extends en.active.Turret {
                             var134 = var410;
                         }
                     } else {
+                        var var647: Int;
                         var647 = var141;
+                        var var648: Int;
                         var648 = var152;
+                        var var649: Int;
                         var649 = var161;
+                        var var650: Int;
                         var650 = var172;
+                        var var64: ((Int, Int) -> Bool);
                         if (false) {
                             var64 = this.isPositionEmptyWithoutOneWay;
                         } else {
                             var64 = this.isPositionEmpty;
                         }
                         if (var64(var141, var152) && var64(var161, var172)) {
+                            var var654: Int;
                             var654 = var172 - var152;
+                            var var655: Int;
                             var655 = var161 - var141;
+                            var var657: Int;
                             var657 = (var654 < 0 ? -var654 : var654);
+                            var var659: Int;
                             var659 = (var655 < 0 ? -var655 : var655);
+                            var var660: Bool;
                             var660 = var657 > var659;
                             if (var657 > var659) {
                                 var647 = var152;
@@ -766,27 +753,38 @@ class TeslaCoil extends en.active.Turret {
                                 var650 = var161;
                             }
                             if (var649 < var647) {
+                                var var661: Int;
                                 var661 = var647;
                                 var647 = var649;
                                 var649 = var661;
+                                var var662: Int;
                                 var662 = var648;
                                 var648 = var650;
                                 var650 = var662;
                             }
+                            var var663: Int;
                             var663 = var649 - var647;
+                            var var664: Int;
                             var664 = var650 - var648;
+                            var var668: Int;
                             var668 = Math.floor((var650 - var648 < 0 ? -var664 : var664));
+                            var var672: Int;
                             var672 = Math.floor(var663 / 2.0);
+                            var var673: Int;
                             var673 = var648;
+                            var var674: Int;
                             var674 = (var648 < var650 ? 1 : -1);
+                            var var675: Bool;
                             var675 = true;
                             if (var660) {
+                                var var678: Int;
                                 var678 = var649 + 1;
                                 for (var679 in var647...var678) {
                                     if (!var64(var673, var679)) {
                                         var675 = false;
                                         break;
                                     }
+                                    var var682: Int;
                                     var682 = var672 - var668;
                                     var672 = var682;
                                     if (var682 < 0) {
@@ -795,12 +793,14 @@ class TeslaCoil extends en.active.Turret {
                                     }
                                 }
                             } else {
+                                var var688: Int;
                                 var688 = var649 + 1;
                                 for (var689 in var647...var688) {
                                     if (!var64(var689, var673)) {
                                         var675 = false;
                                         break;
                                     }
+                                    var var692: Int;
                                     var692 = var672 - var668;
                                     var672 = var692;
                                     if (var692 < 0) {
@@ -850,15 +850,6 @@ class TeslaCoil extends en.active.Turret {
     }
 
     public override function fixedUpdate(): Void {
-        var var85: Int;
-        var var14: pr.Level;
-        var var86: Int;
-        var cy2: Int;
-        var var88: Float;
-        var var19: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
-        var item3: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var25: String = "";
         var var106: Float;
         var var29: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
@@ -917,18 +908,27 @@ class TeslaCoil extends en.active.Turret {
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(-1900019712)) {
             if (this.affects[37].length <= 0) {
+                var var85: Int;
                 var85 = Std.int(this.rangeCase + 1);
                 for (d in 2...var85) {
+                    var var14: pr.Level;
                     var14 = this._level;
+                    var var86: Int;
                     var86 = this.cx - d;
+                    var cy2: Int;
                     cy2 = this.cy;
+                    var var88: Float;
                     var88 = 0.8 + Math.random() * 0.30000000000000004;
+                    var var19: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
                     if (this.item == null) {
                         var19 = null;
                     } else {
+                        var item3: tool.InventItem;
                         item3 = this.item;
                         if (item3._itemData == null) {
+                            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                             dataItem = Data.item;
+                            var kind2: tool.InventItemKind;
                             kind2 = item3.kind;
                             switch (kind2) {
                                 case Weapon(enumParam501):

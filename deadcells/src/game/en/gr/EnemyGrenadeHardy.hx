@@ -26,10 +26,6 @@ class EnemyGrenadeHardy extends en.Grenade {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var50: LibGroup;
-        var var21: FrameData;
         super.initGfx();
         var spr2: HSprite = this.spr;
         if (null != null) {
@@ -44,6 +40,7 @@ class EnemyGrenadeHardy extends en.Grenade {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -57,6 +54,7 @@ class EnemyGrenadeHardy extends en.Grenade {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var16: LibGroup;
             if (groupName2 == null) {
                 var16 = lib3.currentGroup;
             } else {
@@ -65,11 +63,13 @@ class EnemyGrenadeHardy extends en.Grenade {
             spr2.group = var16;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var50: LibGroup;
             if (groupName3 == null) {
                 var50 = lib2.currentGroup;
             } else {
                 var50 = lib2.groups.get(groupName3);
             }
+            var var21: FrameData;
             if (var50 == null) {
                 var21 = null;
             } else {
@@ -95,8 +95,6 @@ class EnemyGrenadeHardy extends en.Grenade {
     }
 
     public override function counter(item: tool.InventItem, tier: Int, playSound: Bool = true): Array<Entity> {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var itemKind: tool.InventItemKind;
         var var20: String = "";
         var var62: Bool;
         var tHardy2: en.mob.ThrowableMushroom;
@@ -112,7 +110,9 @@ class EnemyGrenadeHardy extends en.Grenade {
         this.tHardy.finishedLaunchAt(this.cx, this.cy, false, null);
         if (hero != null) {
             if (item._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var itemKind: tool.InventItemKind;
                 itemKind = item.kind;
                 switch (itemKind) {
                     case Weapon(enumParam151):

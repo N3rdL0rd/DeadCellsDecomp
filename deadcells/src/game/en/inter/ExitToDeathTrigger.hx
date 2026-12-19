@@ -31,9 +31,6 @@ class ExitToDeathTrigger extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var45: h2d.col.IPoint;
-        var leftColumns: HSprite;
-        var var238: h2d.col.IPoint;
         super.initGfx();
         Assets.loadAtlas(DynamicLoadAtlas.FxDeath);
         this.sprites = ([] : Array<HSprite>);
@@ -92,6 +89,7 @@ class ExitToDeathTrigger extends en.Interactive {
         exitLight.posChanged = true;
         exitLight.y = posY;
         var var101: Float = this.r.x + this.r.w;
+        var var45: h2d.col.IPoint;
         if (!rightColumns.destroyed && rightColumns.lib != null && rightColumns.groupName != null && rightColumns.frameData != null) {
             var frameData2: FrameData = hSprite.frameData;
             hSprite.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -129,6 +127,7 @@ class ExitToDeathTrigger extends en.Interactive {
         var endPosX: Float = var101 - rightColumns.rawTile.width;
         var i: Int = 0;
         while (posX < endPosX) {
+            var leftColumns: HSprite;
             if (i % 2 == 0) {
                 var var178: Null<Float> = 0.0;
                 var var52: Null<Float> = 1.0;
@@ -178,6 +177,7 @@ class ExitToDeathTrigger extends en.Interactive {
             leftColumns.y = posY;
             this._level.scroller.addChildAt(leftColumns, Const.DP_ROOM_BACK_DECO);
             this.sprites.push(leftColumns);
+            var var238: h2d.col.IPoint;
             if (!leftColumns.destroyed && leftColumns.lib != null && leftColumns.groupName != null && leftColumns.frameData != null) {
                 var leftColumnsFrameData: FrameData = leftColumns.frameData;
                 leftColumns.rawTile.setPosition(leftColumnsFrameData.x, leftColumnsFrameData.y);
@@ -242,14 +242,14 @@ class ExitToDeathTrigger extends en.Interactive {
     }
 
     public override function destroy(): Void {
-        var sprites2: Array<HSprite>;
-        var length2: Int;
         super.destroy();
         for (spr in this.sprites) {
             if (spr != null && spr.parent != null) {
                 spr.parent.removeChild(spr);
             }
+            var sprites2: Array<HSprite>;
             sprites2 = cast this.sprites;
+            var length2: Int;
             length2 = sprites2.length;
             sprites2.splice(0, sprites2.length);
         }
@@ -282,17 +282,6 @@ class ExitToDeathTrigger extends en.Interactive {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var out6: haxe.io.BytesBuffer;
-        var bytesAlignBuffer: hl.Bytes;
-        var bytesAlignBuffer2: hl.Bytes;
-        var bytesAlignBuffer3: hl.Bytes;
-        var bytesAlignBuffer4: hl.Bytes;
         super.serialize(__ctx);
         var var3: Int = (this.used ? 1 : 0);
         var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -317,23 +306,30 @@ class ExitToDeathTrigger extends en.Interactive {
             var fbits: Int = 0;
             var var30: Int = fbits + 1;
             if (fbits + 1 >= 0 && fbits + 1 < 128) {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = var30;
             } else {
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
                     (@:privateAccess out5.__expand(0));
                 }
+                var b5: hl.Bytes;
                 b5 = (@:privateAccess out5.b);
+                var pos5: Int;
                 pos5 = (@:privateAccess out5.pos);
                 @:privateAccess out5.pos = pos5 + 1;
                 b5[pos5] = 128;
+                var out6: haxe.io.BytesBuffer;
                 out6 = __ctx.out;
                 if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
                     (@:privateAccess out6.__expand(0));
@@ -349,6 +345,7 @@ class ExitToDeathTrigger extends en.Interactive {
             if ((@:privateAccess out7.pos) & 3 == 0) {
                 (@:privateAccess out7.b).setF32((@:privateAccess out7.pos), vH);
             } else {
+                var bytesAlignBuffer: hl.Bytes;
                 bytesAlignBuffer = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer.setF32(0, vH);
                 ((@:privateAccess out7.b)).blit((@:privateAccess out7.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -362,6 +359,7 @@ class ExitToDeathTrigger extends en.Interactive {
             if ((@:privateAccess out8.pos) & 3 == 0) {
                 (@:privateAccess out8.b).setF32((@:privateAccess out8.pos), vW);
             } else {
+                var bytesAlignBuffer2: hl.Bytes;
                 bytesAlignBuffer2 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer2.setF32(0, vW);
                 ((@:privateAccess out8.b)).blit((@:privateAccess out8.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -375,6 +373,7 @@ class ExitToDeathTrigger extends en.Interactive {
             if ((@:privateAccess out9.pos) & 3 == 0) {
                 (@:privateAccess out9.b).setF32((@:privateAccess out9.pos), vX);
             } else {
+                var bytesAlignBuffer3: hl.Bytes;
                 bytesAlignBuffer3 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer3.setF32(0, vX);
                 ((@:privateAccess out9.b)).blit((@:privateAccess out9.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -388,6 +387,7 @@ class ExitToDeathTrigger extends en.Interactive {
             if ((@:privateAccess out10.pos) & 3 == 0) {
                 (@:privateAccess out10.b).setF32((@:privateAccess out10.pos), vY);
             } else {
+                var bytesAlignBuffer4: hl.Bytes;
                 bytesAlignBuffer4 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer4.setF32(0, vY);
                 ((@:privateAccess out10.b)).blit((@:privateAccess out10.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);

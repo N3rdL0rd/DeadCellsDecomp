@@ -53,39 +53,19 @@ class Paw extends tool.Chain {
     }
 
     public override function update(): Void {
-        var segment: tool.Chain.ChainSegment;
-        var segmentSprite: HSpriteBE;
-        var lib2: SpriteLib;
-        var clawSpriteName2: String;
-        var var37: Bool;
-        var pivot2: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName2: String;
-        var var58: LibGroup;
-        var lib3: SpriteLib;
-        var groupName3: String;
-        var var61: LibGroup;
-        var var64: FrameData;
-        var segmentSprite2: HSpriteBE;
-        var lib5: SpriteLib;
-        var random2: Int;
-        var var94: Bool;
-        var pivot3: SpritePivot;
-        var lib6: SpriteLib;
-        var groupName4: String;
-        var var122: LibGroup;
-        var lib7: SpriteLib;
-        var groupName5: String;
-        var var127: LibGroup;
-        var var130: FrameData;
         super.update();
         if (this.hasClaw) {
+            var segment: tool.Chain.ChainSegment;
             if (this.lastSegmentIndex > 0) {
                 segment = this.chainSegments[this.lastSegmentIndex];
                 if (segment.sprite.groupName != this.clawSpriteName) {
+                    var segmentSprite: HSpriteBE;
                     segmentSprite = segment.sprite;
+                    var lib2: SpriteLib;
                     lib2 = this.lib;
+                    var clawSpriteName2: String;
                     clawSpriteName2 = this.clawSpriteName;
+                    var var37: Bool;
                     var37 = false;
                     if (lib2 != null && segmentSprite.lib != lib2) {
                         var37 = true;
@@ -102,6 +82,7 @@ class Paw extends tool.Chain {
                             segmentSprite.lib.addChild(segmentSprite);
                         }
                         if (segmentSprite.pivot.isUndefined) {
+                            var pivot2: SpritePivot;
                             pivot2 = segmentSprite.pivot;
                             pivot2.centerFactorX = segmentSprite.lib.defaultCenterX;
                             pivot2.centerFactorY = segmentSprite.lib.defaultCenterY;
@@ -119,21 +100,28 @@ class Paw extends tool.Chain {
                         segmentSprite.frame = 0;
                     }
                     if (!segmentSprite.destroyed && segmentSprite.groupName != null && var37) {
+                        var lib4: SpriteLib;
                         lib4 = segmentSprite.lib;
+                        var groupName2: String;
                         groupName2 = segmentSprite.groupName;
+                        var var58: LibGroup;
                         if (groupName2 == null) {
                             var58 = lib4.currentGroup;
                         } else {
                             var58 = lib4.groups.get(groupName2);
                         }
                         segmentSprite.group = var58;
+                        var lib3: SpriteLib;
                         lib3 = segmentSprite.lib;
+                        var groupName3: String;
                         groupName3 = segmentSprite.groupName;
+                        var var61: LibGroup;
                         if (groupName3 == null) {
                             var61 = lib3.currentGroup;
                         } else {
                             var61 = lib3.groups.get(groupName3);
                         }
+                        var var64: FrameData;
                         if (var61 == null) {
                             var64 = null;
                         } else {
@@ -155,9 +143,13 @@ class Paw extends tool.Chain {
             for (i in 0...(this.lastSegmentIndex)) {
                 segment = this.chainSegments[i];
                 if (segment.sprite.groupName != "paw") {
+                    var segmentSprite2: HSpriteBE;
                     segmentSprite2 = segment.sprite;
+                    var lib5: SpriteLib;
                     lib5 = this.lib;
+                    var random2: Int;
                     random2 = Std.random(5);
+                    var var94: Bool;
                     var94 = false;
                     if (lib5 != null && segmentSprite2.lib != lib5) {
                         var94 = true;
@@ -169,6 +161,7 @@ class Paw extends tool.Chain {
                             segmentSprite2.lib.addChild(segmentSprite2);
                         }
                         if (segmentSprite2.pivot.isUndefined) {
+                            var pivot3: SpritePivot;
                             pivot3 = segmentSprite2.pivot;
                             pivot3.centerFactorX = segmentSprite2.lib.defaultCenterX;
                             pivot3.centerFactorY = segmentSprite2.lib.defaultCenterY;
@@ -186,21 +179,28 @@ class Paw extends tool.Chain {
                         segmentSprite2.frame = random2;
                     }
                     if (!segmentSprite2.destroyed && segmentSprite2.groupName != null && var94) {
+                        var lib6: SpriteLib;
                         lib6 = segmentSprite2.lib;
+                        var groupName4: String;
                         groupName4 = segmentSprite2.groupName;
+                        var var122: LibGroup;
                         if (groupName4 == null) {
                             var122 = lib6.currentGroup;
                         } else {
                             var122 = lib6.groups.get(groupName4);
                         }
                         segmentSprite2.group = var122;
+                        var lib7: SpriteLib;
                         lib7 = segmentSprite2.lib;
+                        var groupName5: String;
                         groupName5 = segmentSprite2.groupName;
+                        var var127: LibGroup;
                         if (groupName5 == null) {
                             var127 = lib7.currentGroup;
                         } else {
                             var127 = lib7.groups.get(groupName5);
                         }
+                        var var130: FrameData;
                         if (var127 == null) {
                             var130 = null;
                         } else {

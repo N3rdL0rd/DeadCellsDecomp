@@ -19,11 +19,6 @@ class EnterDualBehemoth extends GameCinematic {
     public var secondBoss: en.mob.boss.Behemoth;
 
     public function new(hero: en.Hero) {
-        var var76: Int;
-        var var90: Int;
-        var var286: Int;
-        var var50: en.inter.ForceField;
-        var e3: en.inter.ForceField;
         super();
         var game: pr.Game = pr.Game.ME;
         var boss3: en.mob.Boss = hero._level.boss;
@@ -47,6 +42,7 @@ class EnterDualBehemoth extends GameCinematic {
             var name: String = langT.get(boss5._infos.name, null);
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
+            var var76: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var76 = Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -55,6 +51,7 @@ class EnterDualBehemoth extends GameCinematic {
             var var84: Int = Std.int(var76 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
             nameBossTxt.posChanged = true;
             nameBossTxt.x = var84;
+            var var90: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var90 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -368,11 +365,14 @@ class EnterDualBehemoth extends GameCinematic {
 
     
         }, 2000, null);
+                var var286: Int;
                 var286 = 0;
                 while (var286 < forceFields.length) {
+                    var var50: en.inter.ForceField;
                     if ((var286 : UInt) >= (forceFields.length : UInt)) {
                         var50 = null;
                     } else {
+                        var e3: en.inter.ForceField;
                         e3 = forceFields[var286];
                         var50 = e3;
                     }

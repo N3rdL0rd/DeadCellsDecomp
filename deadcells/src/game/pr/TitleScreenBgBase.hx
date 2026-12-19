@@ -161,18 +161,17 @@ class TitleScreenBgBase extends Process {
     }
 
     public override function postUpdate(): Void {
-        var var10: Bool;
-        var var27: Float;
-        var var14: CdInst;
-        var var46: CdInst;
         super.postUpdate();
         if (this.pool != null) {
             var cd2: Cooldown = this.cd;
             var var24: Float = 0.06 * this.cd.baseFps;
+            var var10: Bool;
             if (cd2.fastCheck.exists(209715200)) {
                 var10 = true;
             } else {
+                var var27: Float;
                 var27 = Math.ffloor(var24 * 1000.0) / 1000.0;
+                var var14: CdInst;
                 var14 = cd2._getCdObject(209715200);
                 if (var14 != null && var27 < var14.frames && false) {
                 } else {
@@ -195,6 +194,7 @@ class TitleScreenBgBase extends Process {
                         if (var27 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
+                            var var46: CdInst;
                             var46 = cd2._getCdObject(209715200);
                             if (var46 == null) {
                                 throw 'cannot bind onComplete(${209715200}): cooldown ${209715200} isn\'t running';

@@ -35,40 +35,40 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function passivePreUpdate(): Void {
-        var var4: LevelMap;
-        var var26: LevelMap;
-        var cx2: Int;
-        var var28: Int;
-        var yr2: Float;
-        var var10: LevelMap;
-        var groundYr: Float;
-        var var20: Bool;
-        var var51: LevelMap;
-        var var53: Int;
-        var var54: Int;
         super.passivePreUpdate();
         var hero2: en.Hero = this.hero;
+        var var20: Bool;
         if (hero2._level != null) {
+            var var4: LevelMap;
             if (hero2._level == null) {
                 var4 = null;
             } else {
                 var4 = hero2._level.map;
             }
             if (var4 != null) {
+                var var26: LevelMap;
                 if (hero2._level == null) {
                     var26 = null;
                 } else {
                     var26 = hero2._level.map;
                 }
+                var cx2: Int;
                 cx2 = hero2.cx;
+                var var28: Int;
                 var28 = hero2.cy + 1;
+                var var51: LevelMap;
+                var var53: Int;
+                var var54: Int;
                 if (cx2 < 0 || cx2 >= var26.wid || var28 < 0 || var28 >= var26.hei || var26.collisions[cx2 + var28 * var26.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = hero2.yr;
+                    var var10: LevelMap;
                     if (hero2._level == null) {
                         var10 = null;
                     } else {
                         var10 = hero2._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var10.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                     if (yr2 >= groundYr && hero2.dy == 0.0) {
                         var20 = true;
@@ -225,36 +225,25 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function isUsingInputs(): Bool {
-        var var55: Int;
-        var var63: Bool;
-        var var67: Int;
-        var var18: Bool;
-        var var79: Int;
-        var var20: Bool;
-        var var89: Bool;
-        var heroController2: tool.Controller.ControllerAccess;
-        var parent3: tool.Controller;
-        var var111: Int;
-        var padIsDown2: Bool;
-        var var135: Int;
-        var var145: Bool;
-        var var149: Int;
-        var var158: Bool;
-        var var162: Int;
         if (!super.isEnabled()) {
             return false;
         }
         var heroController: tool.Controller.ControllerAccess = this.hero.controller;
+        var var89: Bool;
         if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
             var parent2: tool.Controller = heroController.parent;
             if (!parent2.padIsPressed(parent2.get_bindings().padA[0]) && !parent2.padIsPressed(parent2.get_bindings().padB[0]) && !parent2.padIsPressed(parent2.get_bindings().padC[0])) {
+                var var55: Int;
                 var55 = parent2.get_bindings().primary[0];
+                var var63: Bool;
                 if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var55 >= 0) {
                     var63 = hxd.Key.isPressed(var55);
                 } else {
                     var63 = false;
                 }
+                var var18: Bool;
                 if (!var63) {
+                    var var67: Int;
                     var67 = parent2.get_bindings().secondary[0];
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var67 >= 0) {
                         var18 = hxd.Key.isPressed(var67);
@@ -265,7 +254,9 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
                     var18 = true;
                 }
                 if (!var18) {
+                    var var79: Int;
                     var79 = parent2.get_bindings().third[0];
+                    var var20: Bool;
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var79 >= 0) {
                         var20 = hxd.Key.isPressed(var79);
                     } else {
@@ -283,22 +274,30 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
         }
         if (!var89) {
             if (Main.ME.options.holdToJump) {
+                var heroController2: tool.Controller.ControllerAccess;
                 heroController2 = this.hero.controller;
+                var parent3: tool.Controller;
+                var var111: Int;
                 if (!heroController2.manualLock && !heroController2.parent.isLocked && (heroController2.parent.exclusiveId == null || heroController2.parent.exclusiveId == heroController2.id) && !(Sys.time() < heroController2.parent.suspendTimer)) {
                     parent3 = heroController2.parent;
                     var111 = parent3.get_bindings().padA[0];
                 } else {
                     return false;
                 }
+                var padIsDown2: Bool;
                 padIsDown2 = parent3.padIsDown(var111);
                 if (!padIsDown2 && !parent3.padIsDown(parent3.get_bindings().padB[0]) && !parent3.padIsDown(parent3.get_bindings().padC[0])) {
+                    var var135: Int;
                     var135 = parent3.get_bindings().primary[0];
+                    var var145: Bool;
                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var135 >= 0) {
                         var145 = hxd.Key.isDown(var135);
                     } else {
                         var145 = false;
                     }
+                    var var158: Bool;
                     if (!var145) {
+                        var var149: Int;
                         var149 = parent3.get_bindings().secondary[0];
                         if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var149 >= 0) {
                             var158 = hxd.Key.isDown(var149);
@@ -308,6 +307,7 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
                     } else {
                         var158 = true;
                     }
+                    var var162: Int;
                     if (!var158) {
                         var162 = parent3.get_bindings().third[0];
                     } else {
@@ -326,10 +326,10 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function onStart(): Void {
-        var var8: User;
         super.onStart();
         this.hero.heroSignals.jumpSignal.dispatch(true);
         var hero2: en.Hero = this.hero;
+        var var8: User;
         if (hero2._level == null) {
             var8 = null;
         } else {

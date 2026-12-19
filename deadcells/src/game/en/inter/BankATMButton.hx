@@ -51,21 +51,16 @@ class BankATMButton extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var userStory: tool.StoryManager;
-        var var13: Null<Int>;
-        var var53: Bool;
-        var banker: en.inter.npc.Banker;
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var40: Float;
         if (this.locked) {
             return;
         }
         if (super.canBeActivated(by) && (0 : UInt) < (this.useLeft : UInt)) {
             super.onActivate(by, lp);
+            var var53: Bool;
             if (!this.onShop) {
+                var userStory: tool.StoryManager;
                 userStory = this._level.game.user.story;
+                var var13: Null<Int>;
                 if (userStory.counters.exists("BankAtmFirstTimeInteract")) {
                     var13 = userStory.counters.get("BankAtmFirstTimeInteract");
                 } else {
@@ -76,6 +71,7 @@ class BankATMButton extends en.Interactive {
                 var53 = false;
             }
             if (var53) {
+                var banker: en.inter.npc.Banker;
                 banker = (pr.Level.inlineL41(this._level.entitiesByClass, 37380) : Array<Dynamic>)[0];
                 if (banker != null) {
                     new BankAtm(by, banker, this);
@@ -97,9 +93,13 @@ class BankATMButton extends en.Interactive {
         if (this.life > 0 && !this.destroyed) {
             super.say(var73, null, null, null);
             if (this.lastSay != null) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
+                var var40: Float;
                 if (get2 == null) {
                     var40 = 0.0;
                 } else {
@@ -113,14 +113,6 @@ class BankATMButton extends en.Interactive {
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var18: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var53: LibGroup;
-        var var23: FrameData;
         super.onCooldownEnd(k, subIndex);
         if (k == "giveMoney") {
             var spr2: HSprite = this.spr;
@@ -136,6 +128,7 @@ class BankATMButton extends en.Interactive {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = spr2.pivot;
                     pivot2.centerFactorX = spr2.lib.defaultCenterX;
                     pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -147,21 +140,28 @@ class BankATMButton extends en.Interactive {
                 spr2.groupName = "givingMachine";
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                var lib3: SpriteLib;
                 lib3 = spr2.lib;
+                var groupName2: String;
                 groupName2 = spr2.groupName;
+                var var18: LibGroup;
                 if (groupName2 == null) {
                     var18 = lib3.currentGroup;
                 } else {
                     var18 = lib3.groups.get(groupName2);
                 }
                 spr2.group = var18;
+                var lib2: SpriteLib;
                 lib2 = spr2.lib;
+                var groupName3: String;
                 groupName3 = spr2.groupName;
+                var var53: LibGroup;
                 if (groupName3 == null) {
                     var53 = lib2.currentGroup;
                 } else {
                     var53 = lib2.groups.get(groupName3);
                 }
+                var var23: FrameData;
                 if (var53 == null) {
                     var23 = null;
                 } else {

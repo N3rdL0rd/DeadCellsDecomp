@@ -55,12 +55,11 @@ class FireBall extends en.Bullet {
     }
 
     public override function onStep(): Void {
-        var var9: Bool;
-        var get2: tool.Cooldown.CdInst;
         super.onStep();
         if (this.useAreaFire && !this.cd._hasSetF(1468006400, 0.1 * this.cd.baseFps, false) && !this.destroyed) {
             Bresenham.iterateDisc(this.cx, this.cy, Std.int(this.legAffixRadius), function(x: Int, y: Int) {
         var var11: LevelMap;
+        var get2: tool.Cooldown.CdInst;
         var get2: Bool;
         var var56: LevelMap;
         var var17: LevelMap;
@@ -119,6 +118,7 @@ class FireBall extends en.Bullet {
         var var609: Float;
         var var7: Int = this.cx;
         var var8: Int = this.cy;
+        var var9: Bool;
         var var9: Int = x;
         var var10: Int = y;
         if (this._level == null) {

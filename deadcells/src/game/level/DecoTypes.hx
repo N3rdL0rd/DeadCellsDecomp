@@ -25,19 +25,15 @@ class DecoZone {
     }
 
     public function init(lmap: LevelMap): Void {
-        var ymax2: Int;
-        var f: Int;
-        var r: Room;
-        var var39: Int;
-        var var40: Int;
-        var var23: Bool;
         this.flags = 0;
         this.gFlags = -1;
         this.rooms = ([] : Array<Room>);
         var xmax2: Int = this.xmax;
         for (cx in this.xmin...xmax2) {
+            var ymax2: Int;
             ymax2 = this.ymax;
             for (cy in this.ymin...ymax2) {
+                var f: Int;
                 if (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei) {
                     f = lmap.decoGrid[cx + cy * lmap.wid];
                 } else {
@@ -45,9 +41,13 @@ class DecoZone {
                 }
                 this.flags = this.flags | f;
                 this.gFlags = this.gFlags & f;
+                var r: Room;
                 r = lmap.getRoomAt(cx, cy);
+                var var23: Bool;
                 if (r != null) {
+                    var var39: Int;
                     var39 = -1;
+                    var var40: Int;
                     var40 = -1;
                     for (var18 in this.rooms) {
                         var40++;
@@ -68,11 +68,11 @@ class DecoZone {
     }
 
     public function updateFlags(lmap: LevelMap): Void {
-        var f: Int;
         this.flags = 0;
         this.gFlags = -1;
         for (cx in this.xmin...this.xmax) {
             for (cy in this.ymin...this.ymax) {
+                var f: Int;
                 if (cx >= 0 && cx < lmap.wid && cy >= 0 && cy < lmap.hei) {
                     f = lmap.decoGrid[cx + cy * lmap.wid];
                 } else {

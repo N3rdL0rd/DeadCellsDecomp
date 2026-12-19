@@ -24,12 +24,8 @@ class Fountain extends en.Interactive {
     public var broken: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, broken: Bool) {
-        var var9: Null<Float>;
-        var var15: Room;
-        var var16: LevelMap;
-        var var32: Room;
-        var var34: LevelMap;
         super(lvl, x, y);
+        var var9: Null<Float>;
         if (this.get_isADlcPLevel()) {
             var9 = 0.6;
         } else {
@@ -40,9 +36,11 @@ class Fountain extends en.Interactive {
         this.radius = 24.0;
         this.hei = 96.0;
         this.darkPow = 0.0;
+        var var15: Room;
         if (this._level == null) {
             var15 = null;
         } else {
+            var var16: LevelMap;
             if (this._level == null) {
                 var16 = null;
             } else {
@@ -51,9 +49,11 @@ class Fountain extends en.Interactive {
             var15 = var16.getRoomAt(this.cx, this.cy);
         }
         if (var15.genData != null) {
+            var var32: Room;
             if (this._level == null) {
                 var32 = null;
             } else {
+                var var34: LevelMap;
                 if (this._level == null) {
                     var34 = null;
                 } else {
@@ -72,30 +72,10 @@ class Fountain extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var24: Null<Int>;
-        var var41: Float;
-        var var45: Float;
-        var var51: Float;
-        var var56: Float;
-        var var204: Float;
-        var var64: Float;
-        var var243: Int;
-        var var244: Int;
-        var var245: Int;
-        var var260: Float;
-        var var261: Float;
-        var var262: Float;
-        var pivot3: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var306: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var310: LibGroup;
-        var var90: FrameData;
         super.initGfx();
         super.initSprite(Assets.common, "alambic", 0.5, 1.0, Const.DP_ROOM_BACK, false, null, null);
         var assetsFx2: SpriteLib = Assets.fx;
+        var var24: Null<Int>;
         if (this.used) {
             var assetsFx: SpriteLib = Assets.fx;
             if (0 < 0 || !assetsFx.groups.exists("fxAlambic") || (assetsFx.groups.get("fxAlambic") : LibGroup).frames.length <= 0) {
@@ -143,6 +123,7 @@ class Fountain extends en.Interactive {
         var l: tool.EntityLight = super.createConfLight((this.used ? "FountainEmpty" : "FountainFull"));
         var scrollerFogColor: h3d.Vector = this._level.lDisp.level.scroller.fogColor;
         var w2: Float = scrollerFogColor.w;
+        var var41: Float;
         if (w2 < 0.0) {
             var41 = 0.0;
         } else {
@@ -154,6 +135,7 @@ class Fountain extends en.Interactive {
         }
         var var169: Int = Std.int(var41 * 255.0 + 0.499) << 24;
         var x2: Float = scrollerFogColor.x;
+        var var45: Float;
         if (x2 < 0.0) {
             var45 = 0.0;
         } else {
@@ -165,6 +147,7 @@ class Fountain extends en.Interactive {
         }
         var var175: Int = var169 | Std.int(var45 * 255.0 + 0.499) << 16;
         var y2: Float = scrollerFogColor.y;
+        var var51: Float;
         if (y2 < 0.0) {
             var51 = 0.0;
         } else {
@@ -176,6 +159,7 @@ class Fountain extends en.Interactive {
         }
         var var182: Int = var175 | Std.int(var51 * 255.0 + 0.499) << 8;
         var z2: Float = scrollerFogColor.z;
+        var var56: Float;
         if (z2 < 0.0) {
             var56 = 0.0;
         } else {
@@ -189,6 +173,7 @@ class Fountain extends en.Interactive {
         var var199: Float = (var190 >> 16 & 255) / 255.0;
         var var201: Float = (var190 >> 8 & 255) / 255.0;
         var var203: Float = (var190 & 255) / 255.0;
+        var var204: Float;
         if (var201 >= var199 && var203 >= var199) {
             var204 = var199;
         } else {
@@ -198,6 +183,7 @@ class Fountain extends en.Interactive {
                 var204 = var203;
             }
         }
+        var var64: Float;
         if (var199 >= var201 && var199 >= var203) {
             var64 = var199;
         } else {
@@ -233,6 +219,9 @@ class Fountain extends en.Interactive {
                 var66 -= 1.0;
             }
         }
+        var var243: Int;
+        var var244: Int;
+        var var245: Int;
         if (var67 == 0.0) {
             var var76: Int = Math.round(0.2 * 255.0);
             var243 = var76;
@@ -244,6 +233,9 @@ class Fountain extends en.Interactive {
             var var250: Float = 0.2 * (1.0 - var67);
             var var252: Float = 0.2 * (1.0 - var67 * (var247 - var248));
             var var258: Float = 0.2 * (1.0 - var67 * (1.0 - (var247 - var248)));
+            var var260: Float;
+            var var261: Float;
+            var var262: Float;
             if (var248 != 0 && var248 != 6) {
                 switch (var248) {
                     case 1:
@@ -291,6 +283,7 @@ class Fountain extends en.Interactive {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
+                    var pivot3: SpritePivot;
                     pivot3 = spr2.pivot;
                     pivot3.centerFactorX = spr2.lib.defaultCenterX;
                     pivot3.centerFactorY = spr2.lib.defaultCenterY;
@@ -302,21 +295,28 @@ class Fountain extends en.Interactive {
                 spr2.groupName = "alambicBroken";
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                var lib3: SpriteLib;
                 lib3 = spr2.lib;
+                var groupName2: String;
                 groupName2 = spr2.groupName;
+                var var306: LibGroup;
                 if (groupName2 == null) {
                     var306 = lib3.currentGroup;
                 } else {
                     var306 = lib3.groups.get(groupName2);
                 }
                 spr2.group = var306;
+                var lib2: SpriteLib;
                 lib2 = spr2.lib;
+                var groupName3: String;
                 groupName3 = spr2.groupName;
+                var var310: LibGroup;
                 if (groupName3 == null) {
                     var310 = lib2.currentGroup;
                 } else {
                     var310 = lib2.groups.get(groupName3);
                 }
+                var var90: FrameData;
                 if (var310 == null) {
                     var90 = null;
                 } else {
@@ -379,12 +379,8 @@ class Fountain extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var var8: Bool;
-        var byCd: tool.Cooldown;
-        var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var48: Float;
         super.onActivate(by, lp);
+        var var8: Bool;
         if (!this._level.game.hero.canUseInteractive(this)) {
             var gameHero: en.Hero = this._level.game.hero;
             var8 = gameHero.life < gameHero.maxLife;
@@ -396,9 +392,13 @@ class Fountain extends en.Interactive {
             if (by.life > 0 && !by.destroyed) {
                 by.say(var42, null, null, null);
                 if (by.lastSay != null) {
+                    var byCd: tool.Cooldown;
                     byCd = by.cd;
+                    var byCd2: tool.Cooldown;
                     byCd2 = by.cd;
+                    var get2: tool.Cooldown.CdInst;
                     get2 = by.cd.fastCheck.get(226492416);
+                    var var48: Float;
                     if (get2 == null) {
                         var48 = 0.0;
                     } else {
@@ -432,14 +432,14 @@ class Fountain extends en.Interactive {
     }
 
     public override function onFocus(): Void {
-        var gameHero: en.Hero;
-        var var6: Bool;
-        var var31: Bool;
         super.onFocus();
+        var var31: Bool;
         if (!(!this.used && !this.broken)) {
             var31 = false;
         } else {
+            var var6: Bool;
             if (!this._level.game.hero.canUseInteractive(this)) {
+                var gameHero: en.Hero;
                 gameHero = this._level.game.hero;
                 var6 = gameHero.life < gameHero.maxLife;
             } else {

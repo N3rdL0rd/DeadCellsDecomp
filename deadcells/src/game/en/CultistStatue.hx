@@ -41,11 +41,11 @@ class CultistStatue extends Entity {
     }
 
     public override function postUpdate(): Void {
-        var group2: String;
         super.postUpdate();
         if (!this.lock) {
             var var8: AnimInstance = this.spr.get_anim().stack[0];
             if (var8 != null) {
+                var group2: String;
                 group2 = this.spr.get_anim().stack[0].group;
                 if (group2 == "Lock") {
                     this.open(30);

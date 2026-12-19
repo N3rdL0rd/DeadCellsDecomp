@@ -62,13 +62,6 @@ class CollectorPanel extends Process {
     public var adds: Int;
 
     public function new(collectorNpc: en.inter.npc.CollectorPanelNpc) {
-        var titleText: String;
-        var var218: String;
-        var var260: Int;
-        var var92: (Void -> Float);
-        var var94: ((Float) -> Void);
-        var var272: Int;
-        var i: Int;
         this.adds = 0;
         this.cpBaseX = Math.NaN;
         super(Main.ME);
@@ -84,6 +77,7 @@ class CollectorPanel extends Process {
         this.mainFlow.set_isVertical(true);
         this.mainFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
         this.root.addChild(this.mainFlow);
+        var titleText: String;
         if (Std.is(collectorNpc, en.inter.npc.Collector)) {
             titleText = GetText.inlineL113(Lang.t, "LE COLLECTEUR", null);
         } else {
@@ -146,6 +140,7 @@ class CollectorPanel extends Process {
         }
         this.fxPool = new ParticlePool(assetsFx.pages[0], 2048, 30);
         var var77: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
+        var var218: String;
         if (this.filterEntries) {
             var218 = Lang.t.get("Afficher objets débloqués", null);
         } else {
@@ -158,6 +153,7 @@ class CollectorPanel extends Process {
         var228[2] = cast { acts: [16], label: get2, cond: null };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var228));
         var mainFlow3: FlowBox = this.mainFlow;
+        var var260: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var260 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -168,6 +164,7 @@ class CollectorPanel extends Process {
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
         var var91: (Void -> Dynamic) = () -> this.mainFlow.y;
+        var var92: (Void -> Float);
         if (var91 == null) {
             var92 = null;
         } else {
@@ -178,8 +175,10 @@ class CollectorPanel extends Process {
         arg0MainFlow.posChanged = true;
         arg0MainFlow.y = cast(_setV, Float);
     };
+        var var94: ((Float) -> Void);
         var94 = var93;
         var mainFlowY: Float = this.mainFlow.y;
+        var var272: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var272 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -202,6 +201,7 @@ class CollectorPanel extends Process {
     };
         this.toHighlight = cast hl.types.ArrayBase.allocI32(new hl.Bytes(0), 0);
         for (b in pr.Game.ME.hero.blueprints) {
+            var i: Int;
             i = this.metaList.getIndex(b);
             if (i >= 0 && this.toHighlight.indexOf(i, null) < 0) {
                 if (this.metaList.entries[i].visible) {
@@ -297,24 +297,24 @@ class CollectorPanel extends Process {
     }
 
     public function updateEntry(data: tool.ItemMetaManager.ItemProgress, e: ListEntry, showAsDone: Bool): Void {
-        var eStateBar: Bar;
-        var dataInvestedCells: Float;
-        var var28: Int;
-        var eStateBar2: Bar;
-        var langT: GetText;
-        var var33: Int;
         if (!data.unlocked && !showAsDone) {
             if (pr.Game.ME.user.itemMeta.canInvestOnItem(data.itemId)) {
+                var eStateBar: Bar;
                 eStateBar = e.stateBar;
+                var dataInvestedCells: Float;
                 dataInvestedCells = data.investedCells;
+                var var28: Int;
                 if (data.unlocked) {
                     var28 = -1;
                 } else {
                     var28 = (cast Data.item.byId.get(data.itemId) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).cellCost;
                 }
                 eStateBar.updatePrimary(0.0, dataInvestedCells / var28);
+                var eStateBar2: Bar;
                 eStateBar2 = e.stateBar;
+                var langT: GetText;
                 langT = Lang.t;
+                var var33: Int;
                 if (data.unlocked) {
                     var33 = -1;
                 } else {
@@ -1850,12 +1850,6 @@ class CollectorPanel extends Process {
     }
 
     public function makeItem(k: String): tool.InventItem {
-        var tries: Int;
-        var r: Float;
-        var var112: Float;
-        var comp: Float;
-        var var122: Int;
-        var var139: Int;
         var itemGen: ItemGen = new ItemGen(pr.Game.ME.curLevel.map.seed + this.get_itemPops(), pr.Game.ME.isScoring());
         var i: tool.InventItem = tool.InventItem.fromItem(k, null);
         if (this.collectorNpc._level.map.id == "T_Bank" && pr.Game.ME.data.bankReplacedLevel != null) {
@@ -1864,12 +1858,14 @@ class CollectorPanel extends Process {
             i.setItemLevel(this.collectorNpc._level.map.lootLevel + 1);
         }
         var canReceiveAffixes2: Bool = i.canReceiveAffixes();
+        var tries: Int;
         if (canReceiveAffixes2) {
             tries = 50;
             var upFinal: Int = 0;
             var rng: Rand = new Rand(pr.Game.ME.curLevel.map.seed + this.get_itemPops());
             var var77: Int = pr.Game.ME.user.itemMeta.f_getMaxUpgradeLevel() + 1;
             for (up in 1...var77) {
+                var r: Float;
                 if (pr.Game.ME != null && pr.Game.ME.data.cgData != null) {
                     if (pr.Game.ME.data.cgData.prctForge[up - 1] >= 0.0) {
                         r = pr.Game.ME.data.cgData.prctForge[up - 1];
@@ -1890,13 +1886,16 @@ class CollectorPanel extends Process {
                 if (r <= 0.0) {
                     continue;
                 }
+                var var112: Float;
                 var112 = (rng.seed * 16807.0) % 2147483647.0;
                 rng.seed = var112;
+                var comp: Float;
                 comp = ((Std.int(var112) & 1073741823) : Int) % 10007 / 10007.0;
                 if (r >= comp) {
                     upFinal = up;
                 }
             }
+            var var122: Int;
             do {
                 if (itemGen.generateStats(i, pr.Game.ME.user, upFinal, false, true, false, 0, null)) {
                     break;
@@ -1915,6 +1914,7 @@ class CollectorPanel extends Process {
             var45 = otherItem.canReceiveAffixes();
             if (var45) {
                 tries = 50;
+                var var139: Int;
                 do {
                     if (itemGen.generateStats(otherItem, pr.Game.ME.user, i.getUpgradeLevel(), false, true, false, 0, null)) {
                         break;
@@ -1931,15 +1931,15 @@ class CollectorPanel extends Process {
     }
 
     public function applyEffect(k: String): Void {
-        var i1: tool.InventItem;
-        var ei: en.inter.ItemDrop;
         var i: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; } = Data.item.byId.get(k);
         var hero: en.Hero = pr.Game.ME.hero;
         var iGroup: Int = i.group;
         switch (iGroup) {
             case 0, 1, 2, 3, 4, 5, 6, 7:
                 if (pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.itemIsLocked(i.id)) {
+                    var i1: tool.InventItem;
                     i1 = this.makeItem(k);
+                    var ei: en.inter.ItemDrop;
                     ei = new en.inter.ItemDrop(pr.Game.ME.curLevel, this.collectorNpc.cx, this.collectorNpc.cy, i1, true, false);
                     ei.init();
                     ei.dx = (0.15 + 0.1 * this.get_itemPops()) * ((this.get_itemPops() : Int) % 2 == 0 ? 1 : -1);
@@ -1959,32 +1959,6 @@ class CollectorPanel extends Process {
     }
 
     public function unlockedFx(e: ListEntry): Float {
-        var fxTile: tool.FxTileCache.FxTile;
-        var metaListListFlow: h2d.Flow;
-        var x2: Float;
-        var p: HParticle;
-        var var80: Float;
-        var pFps: Int;
-        var pFps2: Float;
-        var var83: Float;
-        var var85: Float;
-        var fxTile2: tool.FxTileCache.FxTile;
-        var metaListListFlow2: h2d.Flow;
-        var x3: Float;
-        var var127: Float;
-        var pFps3: Int;
-        var pFps4: Float;
-        var var130: Float;
-        var var132: Float;
-        var fxTile3: tool.FxTileCache.FxTile;
-        var metaListListFlow3: h2d.Flow;
-        var x4: Float;
-        var pFps5: Int;
-        var pFps6: Float;
-        var var178: Float;
-        var var180: Float;
-        var var184: (Void -> Float);
-        var var59: ((Float) -> Void);
         Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/upgrade_new_blueprint.wav", hxd.res.Sound) : hxd.res.Sound), null);
         var r: { var hei: Int; var wid: Int; var x: Float; var y: Float; } = this.getEntryRect(e);
         var d: Float = 0.25;
@@ -1993,75 +1967,98 @@ class CollectorPanel extends Process {
         var pad: Int = Std.int(this.get_pixelScale() * 10.0);
         var n: Int = 150;
         var finalizeBorder: ((HParticle) -> Void) = (__lam0: HParticle) -> __anon_36508(__ClosureCtx_23726.Ctx(c0, c1, this), __lam0);
+        var p: HParticle;
         for (i in 0...n) {
+            var fxTile: tool.FxTileCache.FxTile;
             fxTile = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", 0.0, 0.0, null, null));
+            var metaListListFlow: h2d.Flow;
             metaListListFlow = this.metaList.listFlow;
+            var x2: Float;
             x2 = metaListListFlow.x;
             p = this.fxPool.alloc(this.fxSb, fxTile, metaListListFlow.x + r.x + pad + (r.wid - pad * 2) * i / (n - 1), r.y, false, null, null);
             finalizeBorder(p);
+            var var80: Float;
             var80 = d * i / n;
+            var pFps: Int;
             pFps = p.fps;
+            var pFps2: Float;
             pFps2 = p.fps;
+            var var83: Float;
             var83 = var80 * pFps2;
+            var var85: Float;
             var85 = (var80 * pFps2 < 0.0 ? 0.0 : var83);
             p.visible = !p.killed && var85 <= 0.0;
             p.delayF = var85;
+            var fxTile2: tool.FxTileCache.FxTile;
             fxTile2 = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", 0.0, 0.0, null, null));
+            var metaListListFlow2: h2d.Flow;
             metaListListFlow2 = this.metaList.listFlow;
+            var x3: Float;
             x3 = metaListListFlow2.x;
             p = this.fxPool.alloc(this.fxSb, fxTile2, metaListListFlow2.x + r.x + pad + (r.wid - pad * 2) * i / (n - 1), r.y + r.hei, false, null, null);
             finalizeBorder(p);
+            var var127: Float;
             var127 = d * i / n;
+            var pFps3: Int;
             pFps3 = p.fps;
+            var pFps4: Float;
             pFps4 = p.fps;
+            var var130: Float;
             var130 = var127 * pFps4;
+            var var132: Float;
             var132 = (var127 * pFps4 < 0.0 ? 0.0 : var130);
             p.visible = !p.killed && var132 <= 0.0;
             p.delayF = var132;
         }
         n = 5;
         for (i in 0...n) {
+            var fxTile3: tool.FxTileCache.FxTile;
             fxTile3 = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", 0.0, 0.0, null, null));
+            var metaListListFlow3: h2d.Flow;
             metaListListFlow3 = this.metaList.listFlow;
+            var x4: Float;
             x4 = metaListListFlow3.x;
             p = this.fxPool.alloc(this.fxSb, fxTile3, metaListListFlow3.x + r.x + r.wid, r.y + pad + (r.hei - pad * 2) * i / (n - 1), false, null, null);
             p.rotation = 1.57;
             finalizeBorder(p);
+            var pFps5: Int;
             pFps5 = p.fps;
+            var pFps6: Float;
             pFps6 = p.fps;
+            var var178: Float;
             var178 = d * pFps6;
+            var var180: Float;
             var180 = (d * pFps6 < 0.0 ? 0.0 : var178);
             p.visible = !p.killed && var180 <= 0.0;
             p.delayF = var180;
         }
         var tw2: Tweenie = this.tw;
         var var57: (Void -> Dynamic) = () -> e.content.alpha;
+        var var184: (Void -> Float);
         if (var57 == null) {
             var184 = null;
         } else {
             var184 = () -> cast(var57(), Float);
         }
         var var58: ((Dynamic) -> Void) = (_setV) -> e.content.alpha = cast(_setV, Float);
+        var var59: ((Float) -> Void);
         var59 = var58;
         var _tween: Tween = Tweenie.inlineL357(tw2, var184, var59, cast 0, 1.0, d * 1000.0);
         return d + 0.75;
     }
 
     public function updateItemDesc(): Void {
-        var var11: ListEntry;
-        var var14: ListEntry;
-        var var36: ListEntry;
-        var var16: ListEntry;
-        var var17: (Void -> Void);
         if (this.itemDesc == null) {
             return;
         }
         this.itemDesc.set_visible(true);
         this.itemDesc.content.removeChildren();
         var metaList2: MetaList = this.metaList;
+        var var11: ListEntry;
         if (metaList2.entries.length == 0) {
             var11 = null;
         } else {
+            var var14: ListEntry;
             if (metaList2.entries[metaList2.selIndex].visible == false) {
                 var14 = null;
             } else {
@@ -2069,11 +2066,14 @@ class CollectorPanel extends Process {
             }
             var11 = var14;
         }
+        var var17: (Void -> Void);
         if (var11 != null) {
             var metaList3: MetaList = this.metaList;
+            var var36: ListEntry;
             if (metaList3.entries.length == 0) {
                 var36 = null;
             } else {
+                var var16: ListEntry;
                 if (metaList3.entries[metaList3.selIndex].visible == false) {
                     var16 = null;
                 } else {
@@ -2094,25 +2094,15 @@ class CollectorPanel extends Process {
     }
 
     public function tryInvest(): Int {
-        var entry: ListEntry;
-        var var10: ListEntry;
-        var var28: Bool;
-        var var94: CdInst;
-        var var119: (Void -> Float);
-        var var60: ((Float) -> Void);
-        var var126: (Void -> Float);
-        var var128: ((Float) -> Void);
-        var var139: (Void -> Float);
-        var var141: ((Float) -> Void);
-        var var149: (Void -> Float);
-        var var151: ((Float) -> Void);
         if (this.metaList.nVisibleEntries == 0) {
             return 0;
         }
         var metaList2: MetaList = this.metaList;
+        var entry: ListEntry;
         if (metaList2.entries.length == 0) {
             entry = null;
         } else {
+            var var10: ListEntry;
             if (metaList2.entries[metaList2.selIndex].visible == false) {
                 var10 = null;
             } else {
@@ -2129,6 +2119,7 @@ class CollectorPanel extends Process {
         pr.Game.ME.hero.substractCells(1);
         var cd2: Cooldown = this.cd;
         var var82: Float = 0.05 * this.cd.baseFps;
+        var var28: Bool;
         if (cd2.fastCheck.exists(50331648)) {
             var28 = true;
         } else {
@@ -2156,6 +2147,7 @@ class CollectorPanel extends Process {
                     if (var30 <= 0.0) {
                         (zzCb0 : () -> Dynamic)();
                     } else {
+                        var var94: CdInst;
                         var94 = cd2._getCdObject(50331648);
                         if (var94 == null) {
                             throw 'cannot bind onComplete(${50331648}): cooldown ${50331648} isn\'t running';
@@ -2185,6 +2177,7 @@ class CollectorPanel extends Process {
             icon.y = from.y;
             var tw2: Tweenie = this.tw;
             var var58: (Void -> Dynamic) = () -> icon.scaleX;
+            var var119: (Void -> Float);
             if (var58 == null) {
                 var119 = null;
             } else {
@@ -2194,10 +2187,12 @@ class CollectorPanel extends Process {
         icon.posChanged = true;
         icon.scaleX = cast(_setV, Float);
     };
+            var var60: ((Float) -> Void);
             var60 = var59;
             var _tween: Tween = Tweenie.inlineL357(tw2, var119, var60, null, icon.scaleX * 0.5, 100.0);
             var tw3: Tweenie = this.tw;
             var var125: (Void -> Dynamic) = () -> icon.scaleY;
+            var var126: (Void -> Float);
             if (var125 == null) {
                 var126 = null;
             } else {
@@ -2207,10 +2202,12 @@ class CollectorPanel extends Process {
         icon.posChanged = true;
         icon.scaleY = cast(_setV, Float);
     };
+            var var128: ((Float) -> Void);
             var128 = var127;
             _tween = Tweenie.inlineL357(tw3, var126, var128, null, icon.scaleY * 0.5, 100.0);
             var tw4: Tweenie = this.tw;
             var var138: (Void -> Dynamic) = () -> icon.x;
+            var var139: (Void -> Float);
             if (var138 == null) {
                 var139 = null;
             } else {
@@ -2220,10 +2217,12 @@ class CollectorPanel extends Process {
         icon.posChanged = true;
         icon.x = cast(_setV, Float);
     };
+            var var141: ((Float) -> Void);
             var141 = var140;
             _tween = Tweenie.inlineL357(tw4, var139, var141, null, tx, 100.0);
             var tw5: Tweenie = this.tw;
             var var148: (Void -> Dynamic) = () -> icon.y;
+            var var149: (Void -> Float);
             if (var148 == null) {
                 var149 = null;
             } else {
@@ -2233,6 +2232,7 @@ class CollectorPanel extends Process {
         icon.posChanged = true;
         icon.y = cast(_setV, Float);
     };
+            var var151: ((Float) -> Void);
             var151 = var150;
             _tween = Tweenie.inlineL357(tw5, var149, var151, null, to.y, 100.0);
             var tween: Tween = _tween;
@@ -2245,43 +2245,12 @@ class CollectorPanel extends Process {
     }
 
     public function completeFx(data: tool.ItemMetaManager.ItemProgress): Float {
-        var var8: ListEntry;
-        var var12: ListEntry;
-        var fxTile: tool.FxTileCache.FxTile;
-        var var78: Float;
-        var rY: Float;
-        var var82: Float;
-        var var83: Float;
-        var p: HParticle;
-        var pixelScale: Float;
-        var var104: Float;
-        var var119: Float;
-        var var124: Float;
-        var pFps: Int;
-        var pFps2: Float;
-        var var127: Float;
-        var var129: Float;
-        var fxTile3: tool.FxTileCache.FxTile;
-        var var174: Float;
-        var pFps3: Int;
-        var pFps4: Float;
-        var var177: Float;
-        var var179: Float;
-        var fxTile2: tool.FxTileCache.FxTile;
-        var var222: Float;
-        var pFps5: Int;
-        var pFps6: Float;
-        var var225: Float;
-        var var227: Float;
-        var fxTile4: tool.FxTileCache.FxTile;
-        var pFps7: Int;
-        var pFps8: Float;
-        var var268: Float;
-        var var270: Float;
         var metaList2: MetaList = this.metaList;
+        var var8: ListEntry;
         if (metaList2.entries.length == 0) {
             var8 = null;
         } else {
+            var var12: ListEntry;
             if (metaList2.entries[metaList2.selIndex].visible == false) {
                 var12 = null;
             } else {
@@ -2296,29 +2265,43 @@ class CollectorPanel extends Process {
         var pad: Float = 3.0 * this.get_pixelScale();
         var n: Int = 150;
         var j: Int = 0;
+        var p: HParticle;
         while (j < 5) {
             j++;
             for (i in 0...n) {
+                var fxTile: tool.FxTileCache.FxTile;
                 fxTile = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxDotLarge", 0.0, 0.0, null, null));
+                var var78: Float;
                 var78 = r.x + pad + (r.wid - 40 - pad * 2.0) * i / (n - 1);
+                var rY: Float;
                 rY = r.y;
+                var var82: Float;
                 var82 = r.hei - pad;
+                var var83: Float;
                 var83 = Math.random() * (var82 - pad);
                 p = this.fxPool.alloc(this.fxSb, fxTile, var78, rY + (pad + var83), false, null, null);
                 p.setFadeS(0.3 + Math.random() * 0.10000000000000003, 0.0, 0.2 + Math.random() * 0.09999999999999998);
                 p.colorAnimS(c0, c1, 0.3 + Math.random() * 0.5);
+                var pixelScale: Float;
                 pixelScale = this.get_pixelScale();
+                var var104: Float;
                 var104 = 1.0 + Math.random();
                 p.scaleX = p.scaleY = pixelScale * var104;
                 p.scaleMul = 0.97 + Math.random() * 0.020000000000000018;
                 p.set_lifeS(0.4);
                 p.dx = Math.random() * 3.0;
+                var var119: Float;
                 var119 = Math.random() * 0.010000000000000009;
                 p.frictX = p.frictY = 0.97 + var119;
+                var var124: Float;
                 var124 = d * i / n;
+                var pFps: Int;
                 pFps = p.fps;
+                var pFps2: Float;
                 pFps2 = p.fps;
+                var var127: Float;
                 var127 = var124 * pFps2;
+                var var129: Float;
                 var129 = (var124 * pFps2 < 0.0 ? 0.0 : var127);
                 p.visible = !p.killed && var129 <= 0.0;
                 p.delayF = var129;
@@ -2328,36 +2311,53 @@ class CollectorPanel extends Process {
         n = 150;
         var finalizeBorder: ((HParticle) -> Void) = (__lam0: HParticle) -> __anon_36520(__ClosureCtx_23726.Ctx(c0, c1, this), __lam0);
         for (i1 in 0...n) {
+            var fxTile3: tool.FxTileCache.FxTile;
             fxTile3 = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", 0.0, 0.0, null, null));
             p = this.fxPool.alloc(this.fxSb, fxTile3, r.x + r.wid - pad - (r.wid - pad * 2.0) * i1 / (n - 1), r.y, false, null, null);
             finalizeBorder(p);
+            var var174: Float;
             var174 = d * i1 / n;
+            var pFps3: Int;
             pFps3 = p.fps;
+            var pFps4: Float;
             pFps4 = p.fps;
+            var var177: Float;
             var177 = var174 * pFps4;
+            var var179: Float;
             var179 = (var174 * pFps4 < 0.0 ? 0.0 : var177);
             p.visible = !p.killed && var179 <= 0.0;
             p.delayF = var179;
+            var fxTile2: tool.FxTileCache.FxTile;
             fxTile2 = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", 0.0, 0.0, null, null));
             p = this.fxPool.alloc(this.fxSb, fxTile2, r.x + r.wid - pad - (r.wid - pad * 2.0) * i1 / (n - 1), r.y + r.hei, false, null, null);
             finalizeBorder(p);
+            var var222: Float;
             var222 = d * i1 / n;
+            var pFps5: Int;
             pFps5 = p.fps;
+            var pFps6: Float;
             pFps6 = p.fps;
+            var var225: Float;
             var225 = var222 * pFps6;
+            var var227: Float;
             var227 = (var222 * pFps6 < 0.0 ? 0.0 : var225);
             p.visible = !p.killed && var227 <= 0.0;
             p.delayF = var227;
         }
         n = 5;
         for (i in 0...n) {
+            var fxTile4: tool.FxTileCache.FxTile;
             fxTile4 = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", 0.0, 0.0, null, null));
             p = this.fxPool.alloc(this.fxSb, fxTile4, r.x, r.y + pad + (r.hei - pad * 2.0) * i / (n - 1), false, null, null);
             p.rotation = 1.57;
             finalizeBorder(p);
+            var pFps7: Int;
             pFps7 = p.fps;
+            var pFps8: Float;
             pFps8 = p.fps;
+            var var268: Float;
             var268 = d * pFps8;
+            var var270: Float;
             var270 = (d * pFps8 < 0.0 ? 0.0 : var268);
             p.visible = !p.killed && var270 <= 0.0;
             p.delayF = var270;
@@ -2384,12 +2384,12 @@ class CollectorPanel extends Process {
     }
 
     public function investAutoFire(): Bool {
-        var var36: Float;
         if (this.cd.fastCheck.exists(62914560)) {
             return false;
         }
         var cd3: Cooldown = this.cd;
         var cd2: Cooldown = this.cd;
+        var var36: Float;
         if (this.cd.fastCheck.exists(67108864)) {
             var var31: Float = this.adds / 30.0;
             var36 = 0.06 * (1.0 - 0.95 * (var31 < 0.0 ? 0.0 : (var31 > 1.0 ? 1.0 : var31)));
@@ -2425,27 +2425,25 @@ class CollectorPanel extends Process {
     }
 
     public function close(): Void {
-        var var7: (Void -> Float);
-        var var9: ((Float) -> Void);
-        var var40: (Void -> Float);
-        var var42: ((Float) -> Void);
-        var var46: Int;
         if (this.controller != null) {
             this.controller.dispose();
         }
         this.controller = null;
         var tw2: Tweenie = this.tw;
         var var6: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
+        var var7: (Void -> Float);
         if (var6 == null) {
             var7 = null;
         } else {
             var7 = () -> cast(var6(), Float);
         }
         var var8: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
+        var var9: ((Float) -> Void);
         var9 = var8;
         var _tween: Tween = Tweenie.inlineL357(tw2, var7, var9, null, 0.0, 100.0);
         var tw3: Tweenie = this.tw;
         var var39: (Void -> Dynamic) = () -> this.mainFlow.y;
+        var var40: (Void -> Float);
         if (var39 == null) {
             var40 = null;
         } else {
@@ -2456,8 +2454,10 @@ class CollectorPanel extends Process {
         arg0MainFlow.posChanged = true;
         arg0MainFlow.y = cast(_setV, Float);
     };
+        var var42: ((Float) -> Void);
         var42 = var41;
         var mainFlowY: Float = this.mainFlow.y;
+        var var46: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var46 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -2479,41 +2479,20 @@ class CollectorPanel extends Process {
     }
 
     public function onValidate(): Void {
-        var r: Int;
-        var cd2: Cooldown;
-        var var44: Float;
-        var var15: Bool;
-        var metaList2: MetaList;
-        var var38: ListEntry;
-        var var41: ListEntry;
-        var cd3: Cooldown;
-        var var105: Float;
-        var var106: (Void -> Void);
-        var var111: Float;
-        var var112: Float;
-        var var114: CdInst;
-        var metaList3: MetaList;
-        var var139: ListEntry;
-        var var42: ListEntry;
-        var var154: Bool;
-        var metaList4: MetaList;
-        var var160: ListEntry;
-        var var168: ListEntry;
-        var cpBaseX2: Float;
-        var var177: CdInst;
-        var cd4: Cooldown;
-        var var197: Float;
-        var var201: Bool;
         if (this.investAutoFire()) {
             var n: Int = 0;
             var addsPerFrame: Int = this.getAddsPerFrame();
             while (n < addsPerFrame) {
                 n++;
+                var r: Int;
                 r = this.tryInvest();
+                var cd2: Cooldown;
                 if (r > 0) {
                     this.cellCount.update();
                     cd2 = this.cd;
+                    var var44: Float;
                     var44 = 0.066 * this.cd.baseFps;
+                    var var15: Bool;
                     if (cd2.fastCheck.exists(71303168)) {
                         var15 = true;
                     } else {
@@ -2528,10 +2507,13 @@ class CollectorPanel extends Process {
                     }
                 } else {
                     if (!this.cd.fastCheck.exists(75497472)) {
+                        var metaList2: MetaList;
                         metaList2 = this.metaList;
+                        var var38: ListEntry;
                         if (metaList2.entries.length == 0) {
                             var38 = null;
                         } else {
+                            var var41: ListEntry;
                             if (metaList2.entries[metaList2.selIndex].visible == false) {
                                 var41 = null;
                             } else {
@@ -2540,8 +2522,11 @@ class CollectorPanel extends Process {
                             var38 = var41;
                         }
                         this.cpBaseX = var38.x;
+                        var cd3: Cooldown;
                         cd3 = this.cd;
+                        var var105: Float;
                         var105 = 0.4 * this.cd.baseFps;
+                        var var106: (Void -> Void);
                         var106 = function() {
         var var6: ListEntry;
         var cd2: ListEntry;
@@ -2581,8 +2566,11 @@ class CollectorPanel extends Process {
             var32.x = arg0CpBaseX;
         }
     };
+                        var var111: Float;
                         var111 = Math.ffloor(var105 * 1000.0) / 1000.0;
+                        var var112: Float;
                         var112 = var111;
+                        var var114: CdInst;
                         var114 = cd3._getCdObject(75497472);
                         if (var114 == null || !(var111 < var114.frames) || !false) {
                             if (var111 <= 0.0) {
@@ -2602,11 +2590,15 @@ class CollectorPanel extends Process {
                             }
                             if (var106 != null) {
                                 if (var112 <= 0.0) {
+                                    var var154: Bool;
                                     if (this.metaList != null) {
+                                        var metaList3: MetaList;
                                         metaList3 = this.metaList;
+                                        var var139: ListEntry;
                                         if (metaList3.entries.length == 0) {
                                             var139 = null;
                                         } else {
+                                            var var42: ListEntry;
                                             if (metaList3.entries[metaList3.selIndex].visible == false) {
                                                 var42 = null;
                                             } else {
@@ -2619,10 +2611,13 @@ class CollectorPanel extends Process {
                                         var154 = false;
                                     }
                                     if (var154) {
+                                        var metaList4: MetaList;
                                         metaList4 = this.metaList;
+                                        var var160: ListEntry;
                                         if (metaList4.entries.length == 0) {
                                             var160 = null;
                                         } else {
+                                            var var168: ListEntry;
                                             if (metaList4.entries[metaList4.selIndex].visible == false) {
                                                 var168 = null;
                                             } else {
@@ -2630,11 +2625,13 @@ class CollectorPanel extends Process {
                                             }
                                             var160 = var168;
                                         }
+                                        var cpBaseX2: Float;
                                         cpBaseX2 = this.cpBaseX;
                                         var160.posChanged = true;
                                         var160.x = cpBaseX2;
                                     }
                                 } else {
+                                    var var177: CdInst;
                                     var177 = cd3._getCdObject(75497472);
                                     if (var177 == null) {
                                         throw 'cannot bind onComplete(${75497472}): cooldown ${75497472} isn\'t running';
@@ -2644,8 +2641,11 @@ class CollectorPanel extends Process {
                             }
                         }
                     }
+                    var cd4: Cooldown;
                     cd4 = this.cd;
+                    var var197: Float;
                     var197 = 0.1 * this.cd.baseFps;
+                    var var201: Bool;
                     if (cd4.fastCheck.exists(79691776)) {
                         var201 = true;
                     } else {
@@ -2662,11 +2662,9 @@ class CollectorPanel extends Process {
     }
 
     public override function onResize(): Void {
-        var var46: Int;
-        var var111: Int;
-        var var134: Int;
         super.onResize();
         var leftRightRatio: Float = 0.6;
+        var var46: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var46 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -2702,6 +2700,7 @@ class CollectorPanel extends Process {
         this.mainFlow.reflow();
         if (this.mainFlowTween != null) {
             var mainFlow2: FlowBox = this.mainFlow;
+            var var111: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                 var111 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -2715,6 +2714,7 @@ class CollectorPanel extends Process {
             mainFlow2.y = var125;
         } else {
             var mainFlow3: FlowBox = this.mainFlow;
+            var var134: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                 var134 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -2730,144 +2730,6 @@ class CollectorPanel extends Process {
     }
 
     public override function update(): Void {
-        var parent2: tool.Controller;
-        var var96: Int;
-        var var104: Bool;
-        var var108: Int;
-        var var22: Bool;
-        var var120: Int;
-        var var24: Bool;
-        var var130: Bool;
-        var metaList4: MetaList;
-        var var140: Bool;
-        var var141: Int;
-        var var142: Int;
-        var entriesLength: Int;
-        var controller2: tool.Controller.ControllerAccess;
-        var parent3: tool.Controller;
-        var var187: Int;
-        var var197: Bool;
-        var var201: Int;
-        var var33: Bool;
-        var var213: Int;
-        var var34: Bool;
-        var var223: Bool;
-        var var243: Bool;
-        var var248: Bool;
-        var controller5: tool.Controller.ControllerAccess;
-        var parent4: tool.Controller;
-        var var290: Int;
-        var var300: Bool;
-        var var304: Int;
-        var var314: Bool;
-        var var318: Int;
-        var var37: Bool;
-        var var328: Bool;
-        var var350: Bool;
-        var cd2: Cooldown;
-        var cdList2: Array<CdInst>;
-        var k2: Int;
-        var metaList2: MetaList;
-        var var368: ListEntry;
-        var var45: ListEntry;
-        var cd3: Cooldown;
-        var cd4: Cooldown;
-        var metaList5: MetaList;
-        var var488: Bool;
-        var var492: Int;
-        var var493: Int;
-        var entriesLength2: Int;
-        var controller6: tool.Controller.ControllerAccess;
-        var parent5: tool.Controller;
-        var var544: Int;
-        var var554: Bool;
-        var var558: Int;
-        var var568: Bool;
-        var var572: Int;
-        var var51: Bool;
-        var var582: Bool;
-        var var602: Bool;
-        var var609: Bool;
-        var controller7: tool.Controller.ControllerAccess;
-        var parent6: tool.Controller;
-        var var651: Int;
-        var var661: Bool;
-        var var665: Int;
-        var var675: Bool;
-        var var679: Int;
-        var var52: Bool;
-        var var689: Bool;
-        var var711: Bool;
-        var cd5: Cooldown;
-        var cdList3: Array<CdInst>;
-        var k3: Int;
-        var metaList3: MetaList;
-        var var733: ListEntry;
-        var var742: ListEntry;
-        var cd6: Cooldown;
-        var cd7: Cooldown;
-        var controller8: tool.Controller.ControllerAccess;
-        var parent7: tool.Controller;
-        var var899: Int;
-        var var909: Bool;
-        var var913: Int;
-        var var923: Bool;
-        var var927: Int;
-        var var937: Bool;
-        var var938: Bool;
-        var var958: Bool;
-        var controller3: tool.Controller.ControllerAccess;
-        var parent8: tool.Controller;
-        var var1000: Int;
-        var var1010: Bool;
-        var var1014: Int;
-        var var1024: Bool;
-        var var1028: Int;
-        var var53: Bool;
-        var var1038: Bool;
-        var var1058: Bool;
-        var var1061: Bool;
-        var cd8: Cooldown;
-        var cdList4: Array<CdInst>;
-        var k4: Int;
-        var controller9: tool.Controller.ControllerAccess;
-        var parent9: tool.Controller;
-        var var1121: Int;
-        var var1131: Bool;
-        var var1135: Int;
-        var var1145: Bool;
-        var var1149: Int;
-        var var1159: Bool;
-        var var1160: Bool;
-        var controller10: tool.Controller.ControllerAccess;
-        var parent10: tool.Controller;
-        var var1205: Int;
-        var var1215: Bool;
-        var var1219: Int;
-        var var1229: Bool;
-        var var1233: Int;
-        var var1243: Bool;
-        var var1244: Bool;
-        var var1253: Bool;
-        var metaList6: MetaList;
-        var var1260: ListEntry;
-        var var1269: ListEntry;
-        var cd9: Cooldown;
-        var cdList5: Array<CdInst>;
-        var k5: Int;
-        var parent11: tool.Controller;
-        var var1335: Int;
-        var var1345: Bool;
-        var var1349: Int;
-        var var1359: Bool;
-        var var1363: Int;
-        var var1373: Bool;
-        var var1374: Bool;
-        var filterEntries2: Bool;
-        var var54: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
-        var var1400: String;
-        var get2: String;
-        var var1411: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
         super.update();
         if (!this.metaList.isBatchProcessingDone) {
             this.metaList.processEntriesBatch();
@@ -2876,16 +2738,22 @@ class CollectorPanel extends Process {
         this.fxPool.update(this.tmod * 0.5, null);
         if (this.controller != null) {
             var controller4: tool.Controller.ControllerAccess = this.controller;
+            var var130: Bool;
             if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
+                var parent2: tool.Controller;
                 parent2 = controller4.parent;
                 if (!parent2.padIsPressed(parent2.get_bindings().padA[16]) && !parent2.padIsPressed(parent2.get_bindings().padB[16]) && !parent2.padIsPressed(parent2.get_bindings().padC[16])) {
+                    var var96: Int;
                     var96 = parent2.get_bindings().primary[16];
+                    var var104: Bool;
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var96 >= 0) {
                         var104 = hxd.Key.isPressed(var96);
                     } else {
                         var104 = false;
                     }
+                    var var22: Bool;
                     if (!var104) {
+                        var var108: Int;
                         var108 = parent2.get_bindings().secondary[16];
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var108 >= 0) {
                             var22 = hxd.Key.isPressed(var108);
@@ -2896,7 +2764,9 @@ class CollectorPanel extends Process {
                         var22 = true;
                     }
                     if (!var22) {
+                        var var120: Int;
                         var120 = parent2.get_bindings().third[16];
+                        var var24: Bool;
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var120 >= 0) {
                             var24 = hxd.Key.isPressed(var120);
                         } else {
@@ -2917,12 +2787,17 @@ class CollectorPanel extends Process {
                 return;
             }
             if (this.metaList.nVisibleEntries != 0) {
+                var metaList4: MetaList;
                 metaList4 = this.metaList;
+                var var140: Bool;
                 if (metaList4.nVisibleEntries == 0) {
                     var140 = false;
                 } else {
+                    var var141: Int;
                     var141 = 0;
+                    var var142: Int;
                     var142 = 0;
+                    var entriesLength: Int;
                     entriesLength = metaList4.entries.length;
                     while (var142 < entriesLength) {
                         var142++;
@@ -2933,18 +2808,27 @@ class CollectorPanel extends Process {
                     }
                     var140 = metaList4.selIndex == var141;
                 }
+                var var248: Bool;
                 if (!var140) {
+                    var controller2: tool.Controller.ControllerAccess;
                     controller2 = this.controller;
+                    var var243: Bool;
                     if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
+                        var parent3: tool.Controller;
                         parent3 = controller2.parent;
+                        var var223: Bool;
                         if (!parent3.padIsDown(parent3.get_bindings().padA[10]) && !parent3.padIsDown(parent3.get_bindings().padB[10]) && !parent3.padIsDown(parent3.get_bindings().padC[10])) {
+                            var var187: Int;
                             var187 = parent3.get_bindings().primary[10];
+                            var var197: Bool;
                             if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var187 >= 0) {
                                 var197 = hxd.Key.isDown(var187);
                             } else {
                                 var197 = false;
                             }
+                            var var33: Bool;
                             if (!var197) {
+                                var var201: Int;
                                 var201 = parent3.get_bindings().secondary[10];
                                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var201 >= 0) {
                                     var33 = hxd.Key.isDown(var201);
@@ -2955,7 +2839,9 @@ class CollectorPanel extends Process {
                                 var33 = true;
                             }
                             if (!var33) {
+                                var var213: Int;
                                 var213 = parent3.get_bindings().third[10];
+                                var var34: Bool;
                                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var213 >= 0) {
                                     var34 = hxd.Key.isDown(var213);
                                 } else {
@@ -2974,17 +2860,24 @@ class CollectorPanel extends Process {
                     }
                     var248 = var243 && !this.cd.fastCheck.exists(54525952);
                 } else {
+                    var controller5: tool.Controller.ControllerAccess;
                     controller5 = this.controller;
                     if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
+                        var parent4: tool.Controller;
                         parent4 = controller5.parent;
+                        var var328: Bool;
                         if (!parent4.padIsPressed(parent4.get_bindings().padA[10]) && !parent4.padIsPressed(parent4.get_bindings().padB[10]) && !parent4.padIsPressed(parent4.get_bindings().padC[10])) {
+                            var var290: Int;
                             var290 = parent4.get_bindings().primary[10];
+                            var var300: Bool;
                             if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var290 >= 0) {
                                 var300 = hxd.Key.isPressed(var290);
                             } else {
                                 var300 = false;
                             }
+                            var var314: Bool;
                             if (!var300) {
+                                var var304: Int;
                                 var304 = parent4.get_bindings().secondary[10];
                                 if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var304 >= 0) {
                                     var314 = hxd.Key.isPressed(var304);
@@ -2995,7 +2888,9 @@ class CollectorPanel extends Process {
                                 var314 = true;
                             }
                             if (!var314) {
+                                var var318: Int;
                                 var318 = parent4.get_bindings().third[10];
+                                var var37: Bool;
                                 if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var318 >= 0) {
                                     var37 = hxd.Key.isPressed(var318);
                                 } else {
@@ -3014,24 +2909,31 @@ class CollectorPanel extends Process {
                     }
                 }
                 if (var248) {
+                    var var350: Bool;
                     var350 = Math.isNaN(this.cpBaseX);
                     if (!var350) {
+                        var cd2: Cooldown;
                         cd2 = this.cd;
                         for (var40 in cd2.cdList) {
                             if (var40.k == 75497472) {
+                                var cdList2: Array<CdInst>;
                                 cdList2 = cast cd2.cdList;
                                 cd2.cdList.remove(var40);
                                 var40.frames = 0.0;
                                 var40.cb = null;
+                                var k2: Int;
                                 k2 = var40.k;
                                 cd2.fastCheck.remove(var40.k);
                                 break;
                             }
                         }
+                        var metaList2: MetaList;
                         metaList2 = this.metaList;
+                        var var368: ListEntry;
                         if (metaList2.entries.length == 0) {
                             var368 = null;
                         } else {
+                            var var45: ListEntry;
                             if (metaList2.entries[metaList2.selIndex].visible == false) {
                                 var45 = null;
                             } else {
@@ -3044,17 +2946,24 @@ class CollectorPanel extends Process {
                         this.cpBaseX = Math.NaN;
                     }
                     this.metaList.tryDecSel();
+                    var cd3: Cooldown;
                     cd3 = this.cd;
                     cd3._setCd(54525952, (this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                    var cd4: Cooldown;
                     cd4 = this.cd;
                     cd4._setCd(58720256, 0.3 * this.cd.baseFps, null);
                 }
+                var metaList5: MetaList;
                 metaList5 = this.metaList;
+                var var488: Bool;
                 if (metaList5.nVisibleEntries == 0) {
                     var488 = false;
                 } else {
+                    var var492: Int;
                     var492 = metaList5.entries.length - 1;
+                    var var493: Int;
                     var493 = 0;
+                    var entriesLength2: Int;
                     entriesLength2 = metaList5.entries.length;
                     while (var493 < entriesLength2) {
                         var493++;
@@ -3065,18 +2974,27 @@ class CollectorPanel extends Process {
                     }
                     var488 = metaList5.selIndex == var492;
                 }
+                var var609: Bool;
                 if (!var488) {
+                    var controller6: tool.Controller.ControllerAccess;
                     controller6 = this.controller;
+                    var var602: Bool;
                     if (!controller6.manualLock && !controller6.parent.isLocked && (controller6.parent.exclusiveId == null || controller6.parent.exclusiveId == controller6.id) && !(Sys.time() < controller6.parent.suspendTimer)) {
+                        var parent5: tool.Controller;
                         parent5 = controller6.parent;
+                        var var582: Bool;
                         if (!parent5.padIsDown(parent5.get_bindings().padA[12]) && !parent5.padIsDown(parent5.get_bindings().padB[12]) && !parent5.padIsDown(parent5.get_bindings().padC[12])) {
+                            var var544: Int;
                             var544 = parent5.get_bindings().primary[12];
+                            var var554: Bool;
                             if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var544 >= 0) {
                                 var554 = hxd.Key.isDown(var544);
                             } else {
                                 var554 = false;
                             }
+                            var var568: Bool;
                             if (!var554) {
+                                var var558: Int;
                                 var558 = parent5.get_bindings().secondary[12];
                                 if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var558 >= 0) {
                                     var568 = hxd.Key.isDown(var558);
@@ -3087,7 +3005,9 @@ class CollectorPanel extends Process {
                                 var568 = true;
                             }
                             if (!var568) {
+                                var var572: Int;
                                 var572 = parent5.get_bindings().third[12];
+                                var var51: Bool;
                                 if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var572 >= 0) {
                                     var51 = hxd.Key.isDown(var572);
                                 } else {
@@ -3106,17 +3026,24 @@ class CollectorPanel extends Process {
                     }
                     var609 = var602 && !this.cd.fastCheck.exists(54525952);
                 } else {
+                    var controller7: tool.Controller.ControllerAccess;
                     controller7 = this.controller;
                     if (!controller7.manualLock && !controller7.parent.isLocked && (controller7.parent.exclusiveId == null || controller7.parent.exclusiveId == controller7.id) && !(Sys.time() < controller7.parent.suspendTimer)) {
+                        var parent6: tool.Controller;
                         parent6 = controller7.parent;
+                        var var689: Bool;
                         if (!parent6.padIsPressed(parent6.get_bindings().padA[12]) && !parent6.padIsPressed(parent6.get_bindings().padB[12]) && !parent6.padIsPressed(parent6.get_bindings().padC[12])) {
+                            var var651: Int;
                             var651 = parent6.get_bindings().primary[12];
+                            var var661: Bool;
                             if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var651 >= 0) {
                                 var661 = hxd.Key.isPressed(var651);
                             } else {
                                 var661 = false;
                             }
+                            var var675: Bool;
                             if (!var661) {
+                                var var665: Int;
                                 var665 = parent6.get_bindings().secondary[12];
                                 if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var665 >= 0) {
                                     var675 = hxd.Key.isPressed(var665);
@@ -3127,7 +3054,9 @@ class CollectorPanel extends Process {
                                 var675 = true;
                             }
                             if (!var675) {
+                                var var679: Int;
                                 var679 = parent6.get_bindings().third[12];
+                                var var52: Bool;
                                 if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var679 >= 0) {
                                     var52 = hxd.Key.isPressed(var679);
                                 } else {
@@ -3146,24 +3075,31 @@ class CollectorPanel extends Process {
                     }
                 }
                 if (var609) {
+                    var var711: Bool;
                     var711 = Math.isNaN(this.cpBaseX);
                     if (!var711) {
+                        var cd5: Cooldown;
                         cd5 = this.cd;
                         for (var717 in cd5.cdList) {
                             if (var717.k == 75497472) {
+                                var cdList3: Array<CdInst>;
                                 cdList3 = cast cd5.cdList;
                                 cd5.cdList.remove(var717);
                                 var717.frames = 0.0;
                                 var717.cb = null;
+                                var k3: Int;
                                 k3 = var717.k;
                                 cd5.fastCheck.remove(var717.k);
                                 break;
                             }
                         }
+                        var metaList3: MetaList;
                         metaList3 = this.metaList;
+                        var var733: ListEntry;
                         if (metaList3.entries.length == 0) {
                             var733 = null;
                         } else {
+                            var var742: ListEntry;
                             if (metaList3.entries[metaList3.selIndex].visible == false) {
                                 var742 = null;
                             } else {
@@ -3176,22 +3112,32 @@ class CollectorPanel extends Process {
                         this.cpBaseX = Math.NaN;
                     }
                     this.metaList.tryIncSel();
+                    var cd6: Cooldown;
                     cd6 = this.cd;
                     cd6._setCd(54525952, (this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * this.cd.baseFps, null);
+                    var cd7: Cooldown;
                     cd7 = this.cd;
                     cd7._setCd(58720256, 0.3 * this.cd.baseFps, null);
                 } else {
+                    var controller8: tool.Controller.ControllerAccess;
                     controller8 = this.controller;
+                    var var958: Bool;
                     if (!controller8.manualLock && !controller8.parent.isLocked && (controller8.parent.exclusiveId == null || controller8.parent.exclusiveId == controller8.id) && !(Sys.time() < controller8.parent.suspendTimer)) {
+                        var parent7: tool.Controller;
                         parent7 = controller8.parent;
+                        var var938: Bool;
                         if (!parent7.padIsDown(parent7.get_bindings().padA[10]) && !parent7.padIsDown(parent7.get_bindings().padB[10]) && !parent7.padIsDown(parent7.get_bindings().padC[10])) {
+                            var var899: Int;
                             var899 = parent7.get_bindings().primary[10];
+                            var var909: Bool;
                             if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var899 >= 0) {
                                 var909 = hxd.Key.isDown(var899);
                             } else {
                                 var909 = false;
                             }
+                            var var923: Bool;
                             if (!var909) {
+                                var var913: Int;
                                 var913 = parent7.get_bindings().secondary[10];
                                 if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var913 >= 0) {
                                     var923 = hxd.Key.isDown(var913);
@@ -3202,7 +3148,9 @@ class CollectorPanel extends Process {
                                 var923 = true;
                             }
                             if (!var923) {
+                                var var927: Int;
                                 var927 = parent7.get_bindings().third[10];
+                                var var937: Bool;
                                 if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var927 >= 0) {
                                     var937 = hxd.Key.isDown(var927);
                                 } else {
@@ -3219,18 +3167,27 @@ class CollectorPanel extends Process {
                     } else {
                         var958 = false;
                     }
+                    var var1061: Bool;
                     if (!var958) {
+                        var controller3: tool.Controller.ControllerAccess;
                         controller3 = this.controller;
+                        var var1058: Bool;
                         if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
+                            var parent8: tool.Controller;
                             parent8 = controller3.parent;
+                            var var1038: Bool;
                             if (!parent8.padIsDown(parent8.get_bindings().padA[12]) && !parent8.padIsDown(parent8.get_bindings().padB[12]) && !parent8.padIsDown(parent8.get_bindings().padC[12])) {
+                                var var1000: Int;
                                 var1000 = parent8.get_bindings().primary[12];
+                                var var1010: Bool;
                                 if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1000 >= 0) {
                                     var1010 = hxd.Key.isDown(var1000);
                                 } else {
                                     var1010 = false;
                                 }
+                                var var1024: Bool;
                                 if (!var1010) {
+                                    var var1014: Int;
                                     var1014 = parent8.get_bindings().secondary[12];
                                     if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1014 >= 0) {
                                         var1024 = hxd.Key.isDown(var1014);
@@ -3241,7 +3198,9 @@ class CollectorPanel extends Process {
                                     var1024 = true;
                                 }
                                 if (!var1024) {
+                                    var var1028: Int;
                                     var1028 = parent8.get_bindings().third[12];
+                                    var var53: Bool;
                                     if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1028 >= 0) {
                                         var53 = hxd.Key.isDown(var1028);
                                     } else {
@@ -3263,13 +3222,16 @@ class CollectorPanel extends Process {
                         var1061 = false;
                     }
                     if (var1061) {
+                        var cd8: Cooldown;
                         cd8 = this.cd;
                         for (var1068 in cd8.cdList) {
                             if (var1068.k == 58720256) {
+                                var cdList4: Array<CdInst>;
                                 cdList4 = cast cd8.cdList;
                                 cd8.cdList.remove(var1068);
                                 var1068.frames = 0.0;
                                 var1068.cb = null;
+                                var k4: Int;
                                 k4 = var1068.k;
                                 cd8.fastCheck.remove(var1068.k);
                                 break;
@@ -3277,17 +3239,24 @@ class CollectorPanel extends Process {
                         }
                     }
                 }
+                var controller9: tool.Controller.ControllerAccess;
                 controller9 = this.controller;
+                var var1160: Bool;
                 if (!controller9.manualLock && !controller9.parent.isLocked && (controller9.parent.exclusiveId == null || controller9.parent.exclusiveId == controller9.id) && !(Sys.time() < controller9.parent.suspendTimer)) {
+                    var parent9: tool.Controller;
                     parent9 = controller9.parent;
                     if (!parent9.padIsPressed(parent9.get_bindings().padA[14]) && !parent9.padIsPressed(parent9.get_bindings().padB[14]) && !parent9.padIsPressed(parent9.get_bindings().padC[14])) {
+                        var var1121: Int;
                         var1121 = parent9.get_bindings().primary[14];
+                        var var1131: Bool;
                         if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1121 >= 0) {
                             var1131 = hxd.Key.isPressed(var1121);
                         } else {
                             var1131 = false;
                         }
+                        var var1145: Bool;
                         if (!var1131) {
+                            var var1135: Int;
                             var1135 = parent9.get_bindings().secondary[14];
                             if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1135 >= 0) {
                                 var1145 = hxd.Key.isPressed(var1135);
@@ -3298,7 +3267,9 @@ class CollectorPanel extends Process {
                             var1145 = true;
                         }
                         if (!var1145) {
+                            var var1149: Int;
                             var1149 = parent9.get_bindings().third[14];
+                            var var1159: Bool;
                             if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1149 >= 0) {
                                 var1159 = hxd.Key.isPressed(var1149);
                             } else {
@@ -3314,18 +3285,26 @@ class CollectorPanel extends Process {
                 } else {
                     var1160 = false;
                 }
+                var var1253: Bool;
                 if (!var1160) {
+                    var controller10: tool.Controller.ControllerAccess;
                     controller10 = this.controller;
+                    var var1244: Bool;
                     if (!controller10.manualLock && !controller10.parent.isLocked && (controller10.parent.exclusiveId == null || controller10.parent.exclusiveId == controller10.id) && !(Sys.time() < controller10.parent.suspendTimer)) {
+                        var parent10: tool.Controller;
                         parent10 = controller10.parent;
                         if (!parent10.padIsDown(parent10.get_bindings().padA[14]) && !parent10.padIsDown(parent10.get_bindings().padB[14]) && !parent10.padIsDown(parent10.get_bindings().padC[14])) {
+                            var var1205: Int;
                             var1205 = parent10.get_bindings().primary[14];
+                            var var1215: Bool;
                             if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1205 >= 0) {
                                 var1215 = hxd.Key.isDown(var1205);
                             } else {
                                 var1215 = false;
                             }
+                            var var1229: Bool;
                             if (!var1215) {
+                                var var1219: Int;
                                 var1219 = parent10.get_bindings().secondary[14];
                                 if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1219 >= 0) {
                                     var1229 = hxd.Key.isDown(var1219);
@@ -3336,7 +3315,9 @@ class CollectorPanel extends Process {
                                 var1229 = true;
                             }
                             if (!var1229) {
+                                var var1233: Int;
                                 var1233 = parent10.get_bindings().third[14];
+                                var var1243: Bool;
                                 if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1233 >= 0) {
                                     var1243 = hxd.Key.isDown(var1233);
                                 } else {
@@ -3359,10 +3340,13 @@ class CollectorPanel extends Process {
                 if (var1253) {
                     this.onValidate();
                 } else {
+                    var metaList6: MetaList;
                     metaList6 = this.metaList;
+                    var var1260: ListEntry;
                     if (metaList6.entries.length == 0) {
                         var1260 = null;
                     } else {
+                        var var1269: ListEntry;
                         if (metaList6.entries[metaList6.selIndex].visible == false) {
                             var1269 = null;
                         } else {
@@ -3371,13 +3355,16 @@ class CollectorPanel extends Process {
                         var1260 = var1269;
                     }
                     if (!var1260.isPush) {
+                        var cd9: Cooldown;
                         cd9 = this.cd;
                         for (var1281 in cd9.cdList) {
                             if (var1281.k == 67108864) {
+                                var cdList5: Array<CdInst>;
                                 cdList5 = cast cd9.cdList;
                                 cd9.cdList.remove(var1281);
                                 var1281.frames = 0.0;
                                 var1281.cb = null;
+                                var k5: Int;
                                 k5 = var1281.k;
                                 cd9.fastCheck.remove(var1281.k);
                                 break;
@@ -3388,16 +3375,22 @@ class CollectorPanel extends Process {
                 }
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
+            var var1374: Bool;
             if (!controller11.manualLock && !controller11.parent.isLocked && (controller11.parent.exclusiveId == null || controller11.parent.exclusiveId == controller11.id) && !(Sys.time() < controller11.parent.suspendTimer)) {
+                var parent11: tool.Controller;
                 parent11 = controller11.parent;
                 if (!parent11.padIsPressed(parent11.get_bindings().padA[21]) && !parent11.padIsPressed(parent11.get_bindings().padB[21]) && !parent11.padIsPressed(parent11.get_bindings().padC[21])) {
+                    var var1335: Int;
                     var1335 = parent11.get_bindings().primary[21];
+                    var var1345: Bool;
                     if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1335 >= 0) {
                         var1345 = hxd.Key.isPressed(var1335);
                     } else {
                         var1345 = false;
                     }
+                    var var1359: Bool;
                     if (!var1345) {
+                        var var1349: Int;
                         var1349 = parent11.get_bindings().secondary[21];
                         if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1349 >= 0) {
                             var1359 = hxd.Key.isPressed(var1349);
@@ -3408,7 +3401,9 @@ class CollectorPanel extends Process {
                         var1359 = true;
                     }
                     if (!var1359) {
+                        var var1363: Int;
                         var1363 = parent11.get_bindings().third[21];
+                        var var1373: Bool;
                         if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1363 >= 0) {
                             var1373 = hxd.Key.isPressed(var1363);
                         } else {
@@ -3425,16 +3420,21 @@ class CollectorPanel extends Process {
                 var1374 = false;
             }
             if (var1374) {
+                var filterEntries2: Bool;
                 filterEntries2 = this.filterEntries;
                 this.filterEntries = !filterEntries2;
                 this.metaList.filterEntries(this.filterEntries, null);
+                var var54: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
                 var54 = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
+                var var1400: String;
                 if (this.filterEntries) {
                     var1400 = Lang.t.get("Afficher objets débloqués", null);
                 } else {
                     var1400 = Lang.t.get("Masquer objets débloqués", null);
                 }
+                var get2: String;
                 get2 = Lang.t.get("Retour", null);
+                var var1411: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
                 var1411 = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
                 var1411[0] = cast var54;
                 var1411[1] = cast { acts: [21], label: var1400, cond: null };
@@ -3446,17 +3446,15 @@ class CollectorPanel extends Process {
     }
 
     public override function postUpdate(): Void {
-        var var6: ListEntry;
-        var var10: ListEntry;
-        var var30: Bool;
-        var var38: ListEntry;
-        var var46: ListEntry;
         super.postUpdate();
+        var var30: Bool;
         if (this.metaList != null) {
             var metaList2: MetaList = this.metaList;
+            var var6: ListEntry;
             if (metaList2.entries.length == 0) {
                 var6 = null;
             } else {
+                var var10: ListEntry;
                 if (metaList2.entries[metaList2.selIndex].visible == false) {
                     var10 = null;
                 } else {
@@ -3470,9 +3468,11 @@ class CollectorPanel extends Process {
         }
         if (var30 && this.cd.fastCheck.exists(75497472)) {
             var metaList3: MetaList = this.metaList;
+            var var38: ListEntry;
             if (metaList3.entries.length == 0) {
                 var38 = null;
             } else {
+                var var46: ListEntry;
                 if (metaList3.entries[metaList3.selIndex].visible == false) {
                     var46 = null;
                 } else {
@@ -3500,60 +3500,60 @@ class CollectorPanel extends Process {
     }
 
     public static function __anon_36519(entry: __ClosureCtx_23733): Void {
-        var assetsFxTile: tool.FxTileCache;
-        var var19: Array<Dynamic>;
-        var var21: tool.FxTileCache.FxTile;
-        var tX: Float;
-        var tY: Float;
-        var var73: Bar;
-        var innerHei2: Int;
-        var var78: Float;
-        var var81: Float;
-        var p: HParticle;
-        var get2: Int;
-        var var90: Float;
-        var var41: Float;
-        var var31: Float;
-        var var108: Float;
-        var var43: Float;
-        var var115: Float;
-        var var127: Float;
-        var var45: Float;
-        var var132: Float;
-        var var167: CollectorPanel;
-        var pixelScale: (Void -> Float);
         var leftFlow2: h2d.Flow = (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, _, __param): __param; }).leftFlow;
         var var4: Bar = (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, __param, _, _): __param; });
         var var5: Float = (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, __param, _, _): __param; }).padX;
         var5 += (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, __param, _, _): __param; }).innerWid * (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, __param, _, _): __param; }).primaryPos.to;
         var t: h2d.col.Point = leftFlow2.globalToLocal(var4.localToGlobal(new h2d.col.Point(var5, (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, __param, _, _): __param; }).padY)));
         for (i in 0...20) {
+            var assetsFxTile: tool.FxTileCache;
             assetsFxTile = Assets.fxTile;
+            var var19: Array<Dynamic>;
             var19 = assetsFxTile._fxDotWhite;
+            var var21: tool.FxTileCache.FxTile;
             var21 = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
+            var tX: Float;
             tX = t.x;
+            var tY: Float;
             tY = t.y;
+            var var73: Bar;
             var73 = (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, __param, _, _): __param; });
+            var innerHei2: Int;
             innerHei2 = var73.innerHei;
+            var var78: Float;
             var78 = tY + var73.innerHei / 20.0 * i;
+            var var81: Float;
             var81 = Math.random() * 3.0;
+            var p: HParticle;
             p = (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, _, __param): __param; }).fxPool.alloc((switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, _, __param): __param; }).fxSb, var21, tX, var78 + var81, false, null, null);
+            var get2: Int;
             get2 = cast(Text.COLORS.get("CE"), Int);
+            var var90: Float;
             var90 = 16777215 >>> 16;
+            var var41: Float;
             var41 = get2 >>> 16;
+            var var31: Float;
             var31 = var90 + (var41 - var90) * 1.0;
             p.r = Std.int((var90 + (var41 - var90) * 1.0 > 0.0 ? var31 + 0.5 : (var31 < 0.0 ? var31 - 0.5 : 0.0))) / 255.0;
+            var var108: Float;
             var108 = 16777215 >>> 8 & 255;
+            var var43: Float;
             var43 = get2 >>> 8 & 255;
+            var var115: Float;
             var115 = var108 + (var43 - var108) * 1.0;
             p.g = Std.int((var108 + (var43 - var108) * 1.0 > 0.0 ? var115 + 0.5 : (var115 < 0.0 ? var115 - 0.5 : 0.0))) / 255.0;
+            var var127: Float;
             var127 = 16777215 & 255;
+            var var45: Float;
             var45 = get2 & 255;
+            var var132: Float;
             var132 = var127 + (var45 - var127) * 1.0;
             p.b = Std.int((var127 + (var45 - var127) * 1.0 > 0.0 ? var132 + 0.5 : (var132 < 0.0 ? var132 - 0.5 : 0.0))) / 255.0;
             p.dx = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
             p.dy = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
+            var var167: CollectorPanel;
             var167 = (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, _, __param): __param; });
+            var pixelScale: (Void -> Float);
             pixelScale = var167.get_pixelScale;
             p.scaleX = p.scaleY = var167.get_pixelScale();
             p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
@@ -3614,7 +3614,6 @@ class MetaList extends h2d.Flow {
     public var userFilter: ((tool.ItemMetaManager.ItemProgress) -> Bool);
 
     public function new(p: h2d.Flow, baseFilter: ((tool.ItemMetaManager.ItemProgress) -> Bool), userFilter: ((tool.ItemMetaManager.ItemProgress) -> Bool), emptyStr: String, collectorNpc: en.inter.npc.CollectorPanelNpc) {
-        var var50: ((Dynamic, Dynamic) -> Int);
         super(p);
         this.parentFlow = p;
         this.baseFilter = baseFilter;
@@ -3651,6 +3650,7 @@ class MetaList extends h2d.Flow {
         }
         this.metaItems = var93;
         var metaItems2: Array<tool.ItemMetaManager.ItemProgress> = cast this.metaItems;
+        var var50: ((Dynamic, Dynamic) -> Int);
         if (__anon_36529 == null) {
             var50 = null;
         } else {
@@ -3803,7 +3803,6 @@ class MetaList extends h2d.Flow {
     }
 
     public function filterEntries(activated: Bool, keep: String): Void {
-        var e2: ListHeader;
         if (!activated) {
             for (e1001 in this.headers) {
                 e1001.set_visible(true);
@@ -3827,6 +3826,7 @@ class MetaList extends h2d.Flow {
             }
             var e: { function hasNext(): Bool; function next(): ListHeader; } = headerRefs.keys();
             while (e.hasNext()) {
+                var e2: ListHeader;
                 e2 = e.next();
                 e2.set_visible(cast(headerRefs.get(e2), Int) > 0);
             }
@@ -3868,56 +3868,13 @@ class MetaList extends h2d.Flow {
     }
 
     public function select(index: Int, instant: Bool = false, scroll: Bool = true, callback: (Void -> Void) = null): Void {
-        var var12: ListEntry;
-        var var16: ListEntry;
-        var var95: ListEntry;
-        var var31: ListEntry;
-        var var114: ListEntry;
-        var var33: ListEntry;
-        var var134: ListEntry;
-        var var36: ListEntry;
-        var var155: ListEntry;
-        var var39: ListEntry;
-        var var40: h2d.Tile;
-        var var188: ListEntry;
-        var var48: ListEntry;
-        var var215: ListEntry;
-        var var55: ListEntry;
-        var var246: ListEntry;
-        var var57: ListEntry;
-        var var278: ListEntry;
-        var var60: ListEntry;
-        var listFlow2: h2d.Flow;
-        var tw2: Tweenie;
-        var v02: Null<Float>;
-        var var69: (Void -> Dynamic);
-        var var70: (Void -> Float);
-        var var71: ((Dynamic) -> Void);
-        var var72: ((Float) -> Void);
-        var _tween: Tween;
-        var var347: ListEntry;
-        var var356: ListEntry;
-        var var380: ListEntry;
-        var var389: ListEntry;
-        var tw3: Tweenie;
-        var v03: Null<Float>;
-        var var415: (Void -> Dynamic);
-        var var416: (Void -> Float);
-        var var417: ((Dynamic) -> Void);
-        var var418: ((Float) -> Void);
-        var tw4: Tweenie;
-        var v04: Null<Float>;
-        var var441: (Void -> Dynamic);
-        var var442: (Void -> Float);
-        var var443: ((Dynamic) -> Void);
-        var var444: ((Float) -> Void);
-        var var463: (Void -> Float);
-        var var465: ((Float) -> Void);
         var prevIndex: Int = this.selIndex;
         this.selIndex = index;
+        var var12: ListEntry;
         if (this.entries.length == 0) {
             var12 = null;
         } else {
+            var var16: ListEntry;
             if (this.entries[this.selIndex].visible == false) {
                 var16 = null;
             } else {
@@ -3931,9 +3888,11 @@ class MetaList extends h2d.Flow {
         if (prevIndex != this.selIndex) {
             Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound) : hxd.res.Sound), 0.5);
         }
+        var var95: ListEntry;
         if (this.entries.length == 0) {
             var95 = null;
         } else {
+            var var31: ListEntry;
             if (this.entries[this.selIndex].visible == false) {
                 var31 = null;
             } else {
@@ -3942,9 +3901,11 @@ class MetaList extends h2d.Flow {
             var95 = var31;
         }
         var95.data.isNew = false;
+        var var114: ListEntry;
         if (this.entries.length == 0) {
             var114 = null;
         } else {
+            var var33: ListEntry;
             if (this.entries[this.selIndex].visible == false) {
                 var33 = null;
             } else {
@@ -3954,9 +3915,11 @@ class MetaList extends h2d.Flow {
         }
         var114.newTag.set_visible(false);
         var newY: Float = this.listFlow.y;
+        var var134: ListEntry;
         if (this.entries.length == 0) {
             var134 = null;
         } else {
+            var var36: ListEntry;
             if (this.entries[this.selIndex].visible == false) {
                 var36 = null;
             } else {
@@ -3965,9 +3928,11 @@ class MetaList extends h2d.Flow {
             var134 = var36;
         }
         var ptY: Float = this.listFlow.globalToLocal(var134.localToGlobal(null)).y;
+        var var155: ListEntry;
         if (this.entries.length == 0) {
             var155 = null;
         } else {
+            var var39: ListEntry;
             if (this.entries[this.selIndex].visible == false) {
                 var39 = null;
             } else {
@@ -3975,6 +3940,7 @@ class MetaList extends h2d.Flow {
             }
             var155 = var39;
         }
+        var var40: h2d.Tile;
         if (CollectorPanel.ME.canInvest(var155.data)) {
             var40 = Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null);
         } else {
@@ -3983,9 +3949,11 @@ class MetaList extends h2d.Flow {
         this.selCursor.tile = var40;
         CollectorPanel.ME.updateItemDesc();
         var selCursor3: h2d.TileGroup.ScaleGrid = this.selCursor;
+        var var188: ListEntry;
         if (this.entries.length == 0) {
             var188 = null;
         } else {
+            var var48: ListEntry;
             if (this.entries[this.selIndex].visible == false) {
                 var48 = null;
             } else {
@@ -3995,9 +3963,11 @@ class MetaList extends h2d.Flow {
         }
         selCursor3.set_width(Std.int((var188.get_wid() + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale));
         var selCursor2: h2d.TileGroup.ScaleGrid = this.selCursor;
+        var var215: ListEntry;
         if (this.entries.length == 0) {
             var215 = null;
         } else {
+            var var55: ListEntry;
             if (this.entries[this.selIndex].visible == false) {
                 var55 = null;
             } else {
@@ -4006,10 +3976,13 @@ class MetaList extends h2d.Flow {
             var215 = var55;
         }
         selCursor2.set_height(Std.int((var215.get_hei() + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale));
+        var _tween: Tween;
         if (scroll) {
+            var var246: ListEntry;
             if (this.entries.length == 0) {
                 var246 = null;
             } else {
+                var var57: ListEntry;
                 if (this.entries[this.selIndex].visible == false) {
                     var57 = null;
                 } else {
@@ -4019,9 +3992,11 @@ class MetaList extends h2d.Flow {
             }
             var var263: Float = newY + ptY + var246.get_hei();
             if (this.listMask.height * 0.75 < var263 && -(this.listFlow.get_outerHeight() - this.listMask.height) < newY) {
+                var var278: ListEntry;
                 if (this.entries.length == 0) {
                     var278 = null;
                 } else {
+                    var var60: ListEntry;
                     if (this.entries[this.selIndex].visible == false) {
                         var60 = null;
                     } else {
@@ -4042,33 +4017,42 @@ class MetaList extends h2d.Flow {
                 newY = 0.0;
             }
             if (instant) {
+                var listFlow2: h2d.Flow;
                 listFlow2 = this.listFlow;
                 listFlow2.posChanged = true;
                 listFlow2.y = newY;
             } else {
+                var tw2: Tweenie;
                 tw2 = CollectorPanel.ME.tw;
+                var v02: Null<Float>;
                 v02 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
                 }
+                var var69: (Void -> Dynamic);
                 var69 = () -> this.listFlow.y;
+                var var70: (Void -> Float);
                 if (var69 == null) {
                     var70 = null;
                 } else {
                     var70 = () -> cast(var69(), Float);
                 }
+                var var71: ((Dynamic) -> Void);
                 var71 = function(_setV: Dynamic) {
         var arg0ListFlow: h2d.Flow = this.listFlow;
         arg0ListFlow.posChanged = true;
         arg0ListFlow.y = cast(_setV, Float);
     };
+                var var72: ((Float) -> Void);
                 var72 = var71;
                 _tween = tw2.create_(var70, var72, null, newY, TType.TEaseOut, cast(v02, Float) * 1000.0);
             }
         } else {
+            var var347: ListEntry;
             if (this.entries.length == 0) {
                 var347 = null;
             } else {
+                var var356: ListEntry;
                 if (this.entries[this.selIndex].visible == false) {
                     var356 = null;
                 } else {
@@ -4078,9 +4062,11 @@ class MetaList extends h2d.Flow {
             }
             var var365: Float = newY + ptY + var347.get_hei();
             if (this.listMask.height < var365 && -(this.listFlow.get_outerHeight() - this.listMask.height) < newY) {
+                var var380: ListEntry;
                 if (this.entries.length == 0) {
                     var380 = null;
                 } else {
+                    var var389: ListEntry;
                     if (this.entries[this.selIndex].visible == false) {
                         var389 = null;
                     } else {
@@ -4089,43 +4075,55 @@ class MetaList extends h2d.Flow {
                     var380 = var389;
                 }
                 newY = -(ptY + var380.get_hei() - this.listMask.height);
+                var tw3: Tweenie;
                 tw3 = CollectorPanel.ME.tw;
+                var v03: Null<Float>;
                 v03 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v03 == null) {
                     throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
                 }
+                var var415: (Void -> Dynamic);
                 var415 = () -> this.listFlow.y;
+                var var416: (Void -> Float);
                 if (var415 == null) {
                     var416 = null;
                 } else {
                     var416 = () -> cast(var415(), Float);
                 }
+                var var417: ((Dynamic) -> Void);
                 var417 = function(_setV: Dynamic) {
         var arg0ListFlow: h2d.Flow = this.listFlow;
         arg0ListFlow.posChanged = true;
         arg0ListFlow.y = cast(_setV, Float);
     };
+                var var418: ((Float) -> Void);
                 var418 = var417;
                 _tween = tw3.create_(var416, var418, null, newY, TType.TEaseOut, cast(v03, Float) * 1000.0);
             } else {
                 if (newY + ptY < 0.0 && newY < 0.0) {
                     newY = -ptY;
+                    var tw4: Tweenie;
                     tw4 = CollectorPanel.ME.tw;
+                    var v04: Null<Float>;
                     v04 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                     if (v04 == null) {
                         throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
                     }
+                    var var441: (Void -> Dynamic);
                     var441 = () -> this.listFlow.y;
+                    var var442: (Void -> Float);
                     if (var441 == null) {
                         var442 = null;
                     } else {
                         var442 = () -> cast(var441(), Float);
                     }
+                    var var443: ((Dynamic) -> Void);
                     var443 = function(_setV: Dynamic) {
         var arg0ListFlow: h2d.Flow = this.listFlow;
         arg0ListFlow.posChanged = true;
         arg0ListFlow.y = cast(_setV, Float);
     };
+                    var var444: ((Float) -> Void);
                     var444 = var443;
                     _tween = tw4.create_(var442, var444, null, -ptY, TType.TEaseOut, cast(v04, Float) * 1000.0);
                 }
@@ -4137,6 +4135,7 @@ class MetaList extends h2d.Flow {
         var hei2: Int = boxScroller2.hei;
         var var461: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
         var var462: (Void -> Dynamic) = () -> this.sliderScroller.y;
+        var var463: (Void -> Float);
         if (var462 == null) {
             var463 = null;
         } else {
@@ -4147,6 +4146,7 @@ class MetaList extends h2d.Flow {
         arg0SliderScroller.posChanged = true;
         arg0SliderScroller.y = cast(_setV, Float);
     };
+        var var465: ((Float) -> Void);
         var465 = var464;
         _tween = Tweenie.inlineL357(tw5, var463, var465, null, boxScrollerY + (hei2 + Std.int(var461) * 2) * -(newY / (this.listFlow.get_outerHeight() - this.listMask.height)), 200.0);
         if (callback != null) {
@@ -4155,16 +4155,6 @@ class MetaList extends h2d.Flow {
     }
 
     public function onResize(): Void {
-        var var193: Float;
-        var var42: h2d.col.IPoint;
-        var var347: h2d.col.IPoint;
-        var var509: Bool;
-        var var511: Float;
-        var var35: ListEntry;
-        var var66: ListEntry;
-        var var546: ListEntry;
-        var var68: ListEntry;
-        var var67: Bool;
         super.set_minWidth(super.set_maxWidth(this.parentFlow.get_innerWidth()));
         super.set_minHeight(super.set_maxHeight(this.parentFlow.get_innerHeight()));
         this.listMask.width = super.get_innerWidth();
@@ -4200,6 +4190,7 @@ class MetaList extends h2d.Flow {
         this.boxScroller.set_visible(this.sliderScroller.set_visible(this.listFlow.get_outerHeight() > this.listMask.height));
         var listFlow2: h2d.Flow = this.listFlow;
         var outerHeight: Int = this.listFlow.get_outerHeight();
+        var var193: Float;
         if (this.listMask.height < outerHeight) {
             var boxScroller6: UIBox = this.boxScroller;
             var193 = boxScroller6.wid + Std.int(boxScroller6.padH * boxScroller6.get_pixelScale()) * 2 + this.boxScroller.x + Std.int(Main.ME.pixelScale * 10.0);
@@ -4227,6 +4218,7 @@ class MetaList extends h2d.Flow {
         var var231: Int = Std.int(Main.ME.pixelScale * panelPixelOffset);
         var ownerSpriteScaleX: Float = this.ownerSprite.scaleX;
         var ownerSprite4: HSprite = this.ownerSprite;
+        var var42: h2d.col.IPoint;
         if (!ownerSprite4.destroyed && ownerSprite4.lib != null && ownerSprite4.groupName != null && ownerSprite4.frameData != null) {
             var frameData2: FrameData = ownerSprite4.frameData;
             ownerSprite4.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -4269,6 +4261,7 @@ class MetaList extends h2d.Flow {
         var emptyMessage2: Text = this.emptyMessage;
         var ownerSpriteX: Float = this.ownerSprite.x;
         var ownerSprite6: HSprite = this.ownerSprite;
+        var var347: h2d.col.IPoint;
         if (!ownerSprite6.destroyed && ownerSprite6.lib != null && ownerSprite6.groupName != null && ownerSprite6.frameData != null) {
             var frameData3: FrameData = ownerSprite6.frameData;
             ownerSprite6.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -4328,12 +4321,14 @@ class MetaList extends h2d.Flow {
         }
         this.inter.width = super.get_innerWidth();
         this.inter.height = super.get_innerHeight();
+        var var509: Bool;
         if (CollectorPanel.ME != null && CollectorPanel.ME.controller != null) {
             var controller2: tool.Controller.ControllerAccess = CollectorPanel.ME.controller;
             var509 = controller2.manualLock || controller2.parent.isLocked || controller2.parent.exclusiveId != null && controller2.parent.exclusiveId != controller2.id || Sys.time() < controller2.parent.suspendTimer;
         } else {
             var509 = true;
         }
+        var var511: Float;
         if (var509) {
             var511 = 0.0;
         } else {
@@ -4346,9 +4341,11 @@ class MetaList extends h2d.Flow {
         }
         this.selCursor.alpha = var511;
         super.reflow();
+        var var35: ListEntry;
         if (this.entries.length == 0) {
             var35 = null;
         } else {
+            var var66: ListEntry;
             if (this.entries[this.selIndex].visible == false) {
                 var66 = null;
             } else {
@@ -4356,10 +4353,13 @@ class MetaList extends h2d.Flow {
             }
             var35 = var66;
         }
+        var var67: Bool;
         if (var35 != null) {
+            var var546: ListEntry;
             if (this.entries.length == 0) {
                 var546 = null;
             } else {
+                var var68: ListEntry;
                 if (this.entries[this.selIndex].visible == false) {
                     var68 = null;
                 } else {
@@ -4385,21 +4385,21 @@ class MetaList extends h2d.Flow {
     }
 
     public function processEntriesBatch(): Void {
-        var endBatch: Int;
-        var lastHeader: ListHeader;
-        var group: Int;
         var isLastBatch: Bool = this.metaItems.length - this.batchIndex < MetaList.BATCH_SIZE;
+        var endBatch: Int;
         if (isLastBatch) {
             endBatch = this.metaItems.length;
         } else {
             endBatch = this.batchIndex + MetaList.BATCH_SIZE;
         }
+        var lastHeader: ListHeader;
         if (this.headers.length > 0) {
             lastHeader = this.headers[this.headers.length - 1];
         } else {
             lastHeader = null;
         }
         for (i in this.batchIndex...endBatch) {
+            var group: Int;
             group = (cast Data.item.byId.get(this.metaItems[i].itemId) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).group;
             if (group != this.lastEntriesGroup) {
                 lastHeader = new ListHeader((cast Data.item.byId.get(this.metaItems[i].itemId) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).group, this.listFlow);
@@ -4422,8 +4422,6 @@ class MetaList extends h2d.Flow {
     }
 
     public override function sync(ctx: h2d.RenderContext): Void {
-        var var73: Bool;
-        var var75: Float;
         super.sync(ctx);
         if (this.nVisibleEntries == 0) {
             return;
@@ -4440,12 +4438,14 @@ class MetaList extends h2d.Flow {
         this.time += ctx.elapsedTime;
         var selCursor4: h2d.TileGroup.ScaleGrid = this.selCursor;
         var alpha2: Float = selCursor4.alpha;
+        var var73: Bool;
         if (CollectorPanel.ME != null && CollectorPanel.ME.controller != null) {
             var controller2: tool.Controller.ControllerAccess = CollectorPanel.ME.controller;
             var73 = controller2.manualLock || controller2.parent.isLocked || controller2.parent.exclusiveId != null && controller2.parent.exclusiveId != controller2.id || Sys.time() < controller2.parent.suspendTimer;
         } else {
             var73 = true;
         }
+        var var75: Float;
         if (var73) {
             var75 = 0.0;
         } else {
@@ -4686,11 +4686,11 @@ class ListEntry extends ListItem {
     }
 
     public override function sync(ctx: h2d.RenderContext): Void {
-        var var34: Bool;
         super.sync(ctx);
         this.time += ctx.elapsedTime;
         var var20: Float = 0.4 * Math.cos(this.time * 15.0);
         this.newTag.alpha = 0.6 + var20;
+        var var34: Bool;
         if (this.isPush && CollectorPanel.ME.controller != null) {
             var controller2: tool.Controller.ControllerAccess = CollectorPanel.ME.controller;
             var34 = !(controller2.manualLock || controller2.parent.isLocked || controller2.parent.exclusiveId != null && controller2.parent.exclusiveId != controller2.id || Sys.time() < controller2.parent.suspendTimer);

@@ -10,9 +10,9 @@ class MariaDoor extends en.inter.door.LockedDoor {
     }
 
     public override function init(): Void {
-        var var6: Null<Int>;
         super.init();
         var userStory: tool.StoryManager = this._level.game.user.story;
+        var var6: Null<Int>;
         if (userStory.counters.exists("mariaFree")) {
             var6 = userStory.counters.get("mariaFree");
         } else {

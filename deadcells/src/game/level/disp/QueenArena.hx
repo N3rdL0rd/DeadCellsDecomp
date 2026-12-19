@@ -105,48 +105,14 @@ class QueenArena extends BiomeDisp {
     }
 
     public override function renderParallax(inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, parallaxName: String): Void {
-        var assetsFx: SpriteLib;
-        var tmp: { var p: Parallax; var sb: HSpriteBatch; };
-        var var118: Int;
-        var nbFlames: Int;
-        var var123: Int;
-        var last: Bool;
-        var infTileName: String;
-        var fx1: HSpriteBE;
-        var fx1Pivot: SpritePivot;
-        var parallax_Bounds3: h2d.col.Bounds;
-        var xMin2: Float;
-        var posX: Float;
-        var fx1Pivot2: SpritePivot;
-        var scalingScaleX: Float;
-        var var55: Float;
-        var scalingScaleY: Float;
-        var var171: Float;
-        var var185: AnimManager;
-        var var190: Float;
-        var stack2: Array<AnimInstance>;
-        var var41: Int;
-        var var59: { var baseScale: Float; var hbe: HSpriteBE; };
-        var fx1ScaleY: Float;
-        var infTileName2: String;
-        var fx2: HSpriteBE;
-        var fx2Pivot: SpritePivot;
-        var var228: AnimManager;
-        var fx2Pivot2: SpritePivot;
-        var scalingScaleX2: Float;
-        var var241: Float;
-        var scalingScaleY2: Float;
-        var var248: Float;
-        var var263: AnimManager;
-        var var268: Float;
-        var var281: { var baseScale: Float; var hbe: HSpriteBE; };
-        var fx2ScaleY: Float;
         if (inf.name != "QA_fire_front" && inf.name != "QA_fire_back" && inf.name != "QA_fire_under") {
             if (inf.name == "QA_comets") {
+                var assetsFx: SpriteLib;
                 assetsFx = Assets.fx;
                 if (assetsFx.pages.length > 1) {
                     throw "Cannot access tile when there is multiple pages";
                 }
+                var tmp: { var p: Parallax; var sb: HSpriteBatch; };
                 tmp = this.initParallaxFXSpritebatch(inf, assetsFx.pages[0]);
                 this.cometsInf = inf;
                 this.parallaxComets = tmp.p;
@@ -180,11 +146,14 @@ class QueenArena extends BiomeDisp {
             var parallax_Bounds2: h2d.col.Bounds = parallax_.bounds;
             var boundsWidth: Float = (parallax_Bounds.xMax - parallax_Bounds.xMin) * cast(inf.fill.toX, Float) - (parallax_Bounds2.xMax - parallax_Bounds2.xMin) * cast(inf.fill.fromX, Float);
             var var115: Float = boundsWidth / width;
+            var nbFlames: Int;
             if (var115 > 0.0) {
+                var var118: Int;
                 var118 = Std.int(var115 + 0.5);
                 nbFlames = (var118 < var115 ? var118 + 1 : var118);
             } else {
                 if (var115 < 0.0) {
+                    var var123: Int;
                     var123 = Std.int(var115 - 0.5);
                     nbFlames = (var123 < var115 ? var123 + 1 : var123);
                 } else {
@@ -192,12 +161,16 @@ class QueenArena extends BiomeDisp {
                 }
             }
             for (i in 0...nbFlames) {
+                var last: Bool;
                 last = i >= nbFlames - 1;
+                var infTileName: String;
                 infTileName = inf.tileName;
                 if (spriteBatch.tile.isDisposed() && fxLevelFire.pages.length == 1) {
                     spriteBatch.tile.setTexture(fxLevelFire.pages[0].innerTex);
                 }
+                var fx1: HSpriteBE;
                 fx1 = new HSpriteBE(spriteBatch, fxLevelFire, infTileName, 0);
+                var fx1Pivot: SpritePivot;
                 fx1Pivot = fx1.pivot;
                 fx1Pivot.centerFactorX = 0.0;
                 fx1Pivot.centerFactorY = 0.0;
@@ -214,23 +187,31 @@ class QueenArena extends BiomeDisp {
                     }
                 }
                 fx1._animManager.play(infTileName, 99999, null);
+                var parallax_Bounds3: h2d.col.Bounds;
                 parallax_Bounds3 = parallax_.bounds;
+                var xMin2: Float;
                 xMin2 = parallax_Bounds3.xMin;
+                var posX: Float;
                 posX = (parallax_Bounds3.xMax - parallax_Bounds3.xMin) * cast(inf.fill.fromX, Float) + i * width;
+                var fx1Pivot2: SpritePivot;
                 fx1Pivot2 = fx1.pivot;
                 fx1Pivot2.centerFactorX = inf.pivotX;
                 fx1Pivot2.centerFactorY = inf.pivotY;
                 fx1Pivot2.usingFactor = true;
                 fx1Pivot2.isUndefined = false;
                 fx1.updateTile();
+                var scalingScaleX: Float;
                 scalingScaleX = cast(inf.scaling.scaleX, Float);
+                var var55: Float;
                 if (last) {
                     var55 = 1.0;
                 } else {
                     var55 = 0.5 + Math.random();
                 }
                 fx1.scaleX = scalingScaleX * var55;
+                var scalingScaleY: Float;
                 scalingScaleY = cast(inf.scaling.scaleY, Float);
+                var var171: Float;
                 if (last) {
                     var171 = 1.0;
                 } else {
@@ -248,25 +229,34 @@ class QueenArena extends BiomeDisp {
                         fx1.onAnimManAlloc(fx1._animManager);
                     }
                 }
+                var var185: AnimManager;
                 var185 = fx1._animManager;
+                var var190: Float;
                 var190 = 0.4 + Math.random() * 0.19999999999999996;
                 if (!var185.destroyed && var185.stack.length > 0) {
+                    var stack2: Array<AnimInstance>;
                     stack2 = cast var185.stack;
+                    var var41: Int;
                     var41 = var185.stack.length;
                     var41 = var185.stack.length - 1;
                     stack2[var41].speed = var190;
                 }
+                var var59: { var baseScale: Float; var hbe: HSpriteBE; };
                 var59 = cast {};
                 var59.hbe = fx1;
+                var fx1ScaleY: Float;
                 fx1ScaleY = fx1.scaleY;
                 var59.baseScale = fx1.scaleY;
                 fxArray.push(var59);
                 fx1.scaleY = 0.0;
+                var infTileName2: String;
                 infTileName2 = inf.tileName;
                 if (spriteBatch.tile.isDisposed() && fxLevelFire.pages.length == 1) {
                     spriteBatch.tile.setTexture(fxLevelFire.pages[0].innerTex);
                 }
+                var fx2: HSpriteBE;
                 fx2 = new HSpriteBE(spriteBatch, fxLevelFire, infTileName2, 0);
+                var fx2Pivot: SpritePivot;
                 fx2Pivot = fx2.pivot;
                 fx2Pivot.centerFactorX = 0.0;
                 fx2Pivot.centerFactorY = 0.0;
@@ -282,22 +272,28 @@ class QueenArena extends BiomeDisp {
                         fx2.onAnimManAlloc(fx2._animManager);
                     }
                 }
+                var var228: AnimManager;
                 var228 = fx2._animManager;
                 fx2._animManager.play(infTileName2, 99999, null);
+                var fx2Pivot2: SpritePivot;
                 fx2Pivot2 = fx2.pivot;
                 fx2Pivot2.centerFactorX = inf.pivotX;
                 fx2Pivot2.centerFactorY = inf.pivotY;
                 fx2Pivot2.usingFactor = true;
                 fx2Pivot2.isUndefined = false;
                 fx2.updateTile();
+                var scalingScaleX2: Float;
                 scalingScaleX2 = cast(inf.scaling.scaleX, Float);
+                var var241: Float;
                 if (last) {
                     var241 = 1.0;
                 } else {
                     var241 = 0.5 + Math.random();
                 }
                 fx2.scaleX = scalingScaleX2 * var241;
+                var scalingScaleY2: Float;
                 scalingScaleY2 = cast(inf.scaling.scaleY, Float);
+                var var248: Float;
                 if (last) {
                     var248 = 1.0;
                 } else {
@@ -315,13 +311,17 @@ class QueenArena extends BiomeDisp {
                         fx2.onAnimManAlloc(fx2._animManager);
                     }
                 }
+                var var263: AnimManager;
                 var263 = fx2._animManager;
+                var var268: Float;
                 var268 = 0.4 + Math.random() * 0.19999999999999996;
                 if (!var263.destroyed && var263.stack.length > 0) {
                     var263.stack[var263.stack.length - 1].speed = var268;
                 }
+                var var281: { var baseScale: Float; var hbe: HSpriteBE; };
                 var281 = cast {};
                 var281.hbe = fx2;
+                var fx2ScaleY: Float;
                 fx2ScaleY = fx2.scaleY;
                 var281.baseScale = fx2.scaleY;
                 fxArray.push(var281);
@@ -331,13 +331,13 @@ class QueenArena extends BiomeDisp {
     }
 
     public override function onAddParallax(inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, p: Parallax, pg: ParallaxGroup): Void {
-        var nrmTex: h3d.mat.Texture;
-        var nrmShader: NormalMap;
         if (inf.props.rotation != null && p != null) {
             this.parallaxToRotate.push({ p: p, speed: inf.props.rotation });
         } else {
             if (inf.name == "QA_rempart1") {
+                var nrmTex: h3d.mat.Texture;
                 nrmTex = ImageExtender.toNormalMap((cast hxd.Res.get_loader().loadCache("atlas/queenArena_n.png", hxd.res.Image) : hxd.res.Image));
+                var nrmShader: NormalMap;
                 nrmShader = new NormalMap(nrmTex);
                 (cast pg.addShader(nrmShader) : NormalMap);
             } else {
@@ -717,36 +717,32 @@ class QueenArena extends BiomeDisp {
     }
 
     public override function update(): Void {
-        var var26: Float;
-        var var59: Float;
         super.update();
         var var15: Int = this.flameFxBefore.length - 1;
         for (i in 1...var15) {
+            var var26: Float;
             var26 = this.flameFxBefore[i].baseScale + (0.01 + Math.random() * 0.01) * (Std.random(2) * 2 - 1);
             this.flameFxBefore[i].baseScale = (var26 < 0.5 ? 0.5 : (var26 > 1.5 ? 1.5 : var26));
         }
         var var39: Int = this.flameFxBehind.length - 1;
         for (i in 1...var39) {
+            var var59: Float;
             var59 = this.flameFxBehind[i].baseScale + (0.01 + Math.random() * 0.01) * (Std.random(2) * 2 - 1);
             this.flameFxBehind[i].baseScale = (var59 < 0.5 ? 0.5 : (var59 > 1.5 ? 1.5 : var59));
         }
     }
 
     public override function postUpdate(): Void {
-        var toRotateP: Parallax;
-        var rotation2: Float;
-        var ratioLightUp: Float;
-        var ratioFx: Float;
-        var ratioFlame: Float;
-        var fx: HSpriteBE;
-        var scale: Float;
         super.postUpdate();
         for (toRotate in this.parallaxToRotate) {
+            var toRotateP: Parallax;
             toRotateP = toRotate.p;
             toRotateP.posChanged = true;
+            var rotation2: Float;
             rotation2 = toRotateP.rotation;
             toRotateP.rotation += this.tmod * toRotate.speed;
         }
+        var ratioLightUp: Float;
         if (this.cd.fastCheck.exists(260046848)) {
             if (this.cd.fastCheck.exists(423624704)) {
                 ratioLightUp = Cooldown.inlineL215(1.0, this.cd, 423624704);
@@ -757,6 +753,10 @@ class QueenArena extends BiomeDisp {
             ratioLightUp = -1.0;
         }
         var flameFxBeforeLength: Int = this.flameFxBefore.length;
+        var ratioFx: Float;
+        var ratioFlame: Float;
+        var fx: HSpriteBE;
+        var scale: Float;
         for (i in 0...flameFxBeforeLength) {
             ratioFx = i / this.flameFxBefore.length;
             ratioFlame = this.invLerp(0.0, 0.5, ratioLightUp);

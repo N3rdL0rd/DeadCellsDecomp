@@ -64,8 +64,6 @@ class NewsPanel extends Process {
     }
 
     public function updateVisible(): Void {
-        var tile: h2d.Tile;
-        var string3: String;
         if (NewsPanel.data != null && !this.hidden) {
             if (this.root != null) {
                 return;
@@ -79,10 +77,12 @@ class NewsPanel extends Process {
             this.title = Assets.makeText(string2, 16777215, true, this.flow);
             this.title.set_textAlign(h2d.Align.MultilineCenter);
             if (NewsPanel.data.image != null) {
+                var tile: h2d.Tile;
                 tile = (new hxd.res.Image(new hxd.fs.BytesFileSystem.BytesFileEntry("", haxe.crypto.Base64.decode(NewsPanel.data.image)))).toTile();
                 this.bmp = new h2d.Bitmap(tile, this.flow);
             }
             if (NewsPanel.data.text != null) {
+                var string3: String;
                 string3 = Std.string(NewsPanel.data.text);
                 this.text = Assets.makeText(string3, 13421772, false, this.flow);
             }
@@ -138,7 +138,6 @@ class NewsPanel extends Process {
     }
 
     public override function onResize(): Void {
-        var var123: Int;
         if (this.root == null || this.flow == null) {
             return;
         }
@@ -189,6 +188,7 @@ class NewsPanel extends Process {
         }
     };
         var root2: h2d.Layers = this.root;
+        var var123: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var123 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {

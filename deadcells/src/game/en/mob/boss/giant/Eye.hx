@@ -55,8 +55,6 @@ class Eye extends en.Mob {
     public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.giant.Eye);
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
-        var var11: User;
-        var var40: User;
         super.tryToPreventDeath(a, prevLife);
         this.giant.leftHand.lockAiS(99999.0);
         this.giant.rightHand.lockAiS(99999.0);
@@ -64,6 +62,7 @@ class Eye extends en.Mob {
         this.giant.rightHand.resetAction();
         this.giant.leftHand.setAffectS(5, 99999.0);
         this.giant.rightHand.setAffectS(5, 99999.0);
+        var var11: User;
         if (this._level == null) {
             var11 = null;
         } else {
@@ -71,6 +70,7 @@ class Eye extends en.Mob {
         }
         var br_numActivated2: Int = var11.br_numActivated();
         if (br_numActivated2 == 4) {
+            var var40: User;
             if (this._level == null) {
                 var40 = null;
             } else {
@@ -178,10 +178,10 @@ class Eye extends en.Mob {
     }
 
     public function popOut(right: Bool): Void {
-        var orig: h2d.col.Point;
         this.right = right;
         this.poppedOut = true;
         super.set_targetable(true);
+        var orig: h2d.col.Point;
         if (right) {
             orig = this.giant.rightEyePoint;
         } else {
@@ -211,16 +211,6 @@ class Eye extends en.Mob {
 
     public override function fixedUpdate(): Void {
         var orig: h2d.col.Point;
-        var a: Float;
-        var origX: Float;
-        var origY: Float;
-        var var65: Float;
-        var var73: Float;
-        var d: Float;
-        var maxLength: Float;
-        var q: Float;
-        var var142: Float;
-        var var141: Float;
         if (this.right) {
             orig = this.giant.rightEyePoint;
         } else {
@@ -237,17 +227,27 @@ class Eye extends en.Mob {
                 this.hasGravity = false;
             } else {
                 this.hasGravity = true;
+                var a: Float;
                 a = Math.atan2(orig.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), orig.x - (this.cx + this.xr) * 24.0);
+                var origX: Float;
                 origX = orig.x;
+                var origY: Float;
                 origY = orig.y;
+                var var65: Float;
                 var65 = (this.cx + this.xr) * 24.0;
+                var var73: Float;
                 var73 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var d: Float;
                 d = Math.sqrt((var65 - origX) * (var65 - origX) + (var73 - origY) * (var73 - origY));
+                var maxLength: Float;
                 maxLength = 48.0;
+                var q: Float;
                 q = d / maxLength;
+                var var142: Float;
                 if (q < 0.0) {
                     var142 = 0.0;
                 } else {
+                    var var141: Float;
                     var141 = (q > 1.0 ? 1.0 : q);
                     var142 = var141;
                 }
@@ -287,8 +287,6 @@ class Eye extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var orig: h2d.col.Point;
-        var var35: h2d.col.IPoint;
         super.postUpdate();
         if (this.lifeBar != null) {
             var lifeBar2: LifeBar = this.lifeBar;
@@ -303,6 +301,7 @@ class Eye extends en.Mob {
         spr2.posChanged = true;
         spr2.y -= this.hei * 0.5;
         this.updateScale();
+        var orig: h2d.col.Point;
         if (this.right) {
             orig = this.giant.rightEyePoint;
         } else {
@@ -329,6 +328,7 @@ class Eye extends en.Mob {
         var d: Float = Math.sqrt((var93 - origX) * (var93 - origX) + (var101 - origY) * (var101 - origY));
         var nerve5: HSprite = this.nerve;
         var nerve2: HSprite = this.nerve;
+        var var35: h2d.col.IPoint;
         if (!nerve2.destroyed && nerve2.lib != null && nerve2.groupName != null && nerve2.frameData != null) {
             var frameData2: FrameData = nerve2.frameData;
             nerve2.rawTile.setPosition(frameData2.x, frameData2.y);

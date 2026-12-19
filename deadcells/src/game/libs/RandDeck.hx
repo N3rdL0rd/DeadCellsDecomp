@@ -72,12 +72,12 @@ class RandDeck {
     }
 
     public function shuffle(): Void {
-        var j: Int;
-        var tmp: Dynamic;
         this.cur = 0;
         var var14: Int = this.size - 1;
         for (i in 0...var14) {
+            var j: Int;
             j = this.rnd(this.size - i);
+            var tmp: Dynamic;
             tmp = this.a[i];
             this.a[i] = this.a[i + j];
             this.a[i + j] = tmp;

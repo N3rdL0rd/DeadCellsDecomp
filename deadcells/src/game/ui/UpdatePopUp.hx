@@ -37,35 +37,10 @@ class UpdatePopUp extends Process {
     public var closing: Bool;
 
     public function new(from: Process, validSfx: hxd.res.Sound) {
-        var var7: hxd.res.Sound;
-        var var239: Int;
-        var var241: (Void -> Float);
-        var var103: ((Float) -> Void);
-        var var249: Int;
-        var var262: Int;
-        var var269: (Void -> Float);
-        var var271: ((Float) -> Void);
-        var var279: Int;
-        var var293: Int;
-        var var300: (Void -> Float);
-        var var302: ((Float) -> Void);
-        var var310: Int;
-        var var324: Int;
-        var var331: (Void -> Float);
-        var var333: ((Float) -> Void);
-        var var341: Int;
-        var sprY: Float;
-        var var359: Int;
-        var tw6: Tweenie;
-        var var365: (Void -> Dynamic);
-        var var366: (Void -> Float);
-        var var367: ((Dynamic) -> Void);
-        var var368: ((Float) -> Void);
-        var sprY2: Float;
-        var var375: Int;
         this.closing = false;
         super(Main.ME);
         this.from = from;
+        var var7: hxd.res.Sound;
         if (validSfx == null) {
             var7 = (cast hxd.Res.get_loader().loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound);
         } else {
@@ -210,6 +185,7 @@ class UpdatePopUp extends Process {
         this.onResize();
         var fb3: FlowBox = this.fb;
         var y2: Float = fb3.y;
+        var var239: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var239 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -219,6 +195,7 @@ class UpdatePopUp extends Process {
         fb3.y = y2 + var239;
         var tw2: Tweenie = this.tw;
         var var101: (Void -> Dynamic) = () -> this.fb.y;
+        var var241: (Void -> Float);
         if (var101 == null) {
             var241 = null;
         } else {
@@ -229,8 +206,10 @@ class UpdatePopUp extends Process {
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
     };
+        var var103: ((Float) -> Void);
         var103 = var102;
         var fbY: Float = this.fb.y;
+        var var249: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var249 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -239,6 +218,7 @@ class UpdatePopUp extends Process {
         var _tween: Tween = Tweenie.inlineL357(tw2, var241, var103, null, fbY - var249, 200.0);
         var leftCorner2: HSprite = this.leftCorner;
         var y3: Float = leftCorner2.y;
+        var var262: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var262 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -248,6 +228,7 @@ class UpdatePopUp extends Process {
         leftCorner2.y = y3 + var262;
         var tw3: Tweenie = this.tw;
         var var268: (Void -> Dynamic) = () -> this.leftCorner.y;
+        var var269: (Void -> Float);
         if (var268 == null) {
             var269 = null;
         } else {
@@ -258,8 +239,10 @@ class UpdatePopUp extends Process {
         arg0LeftCorner.posChanged = true;
         arg0LeftCorner.y = cast(_setV, Float);
     };
+        var var271: ((Float) -> Void);
         var271 = var270;
         var leftCornerY: Float = this.leftCorner.y;
+        var var279: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var279 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -268,6 +251,7 @@ class UpdatePopUp extends Process {
         _tween = Tweenie.inlineL357(tw3, var269, var271, null, leftCornerY - var279, 200.0);
         var rightCornerTop2: HSprite = this.rightCornerTop;
         var y4: Float = rightCornerTop2.y;
+        var var293: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var293 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -277,6 +261,7 @@ class UpdatePopUp extends Process {
         rightCornerTop2.y = y4 + var293;
         var tw4: Tweenie = this.tw;
         var var299: (Void -> Dynamic) = () -> this.rightCornerTop.y;
+        var var300: (Void -> Float);
         if (var299 == null) {
             var300 = null;
         } else {
@@ -287,8 +272,10 @@ class UpdatePopUp extends Process {
         arg0RightCornerTop.posChanged = true;
         arg0RightCornerTop.y = cast(_setV, Float);
     };
+        var var302: ((Float) -> Void);
         var302 = var301;
         var rightCornerTopY: Float = this.rightCornerTop.y;
+        var var310: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var310 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -297,6 +284,7 @@ class UpdatePopUp extends Process {
         _tween = Tweenie.inlineL357(tw4, var300, var302, null, rightCornerTopY - var310, 200.0);
         var rightCornerBot2: HSprite = this.rightCornerBot;
         var y5: Float = rightCornerBot2.y;
+        var var324: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var324 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -306,6 +294,7 @@ class UpdatePopUp extends Process {
         rightCornerBot2.y = y5 + var324;
         var tw5: Tweenie = this.tw;
         var var330: (Void -> Dynamic) = () -> this.rightCornerBot.y;
+        var var331: (Void -> Float);
         if (var330 == null) {
             var331 = null;
         } else {
@@ -316,8 +305,10 @@ class UpdatePopUp extends Process {
         arg0RightCornerBot.posChanged = true;
         arg0RightCornerBot.y = cast(_setV, Float);
     };
+        var var333: ((Float) -> Void);
         var333 = var332;
         var rightCornerBotY: Float = this.rightCornerBot.y;
+        var var341: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var341 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -325,7 +316,9 @@ class UpdatePopUp extends Process {
         }
         _tween = Tweenie.inlineL357(tw5, var331, var333, null, rightCornerBotY - var341, 200.0);
         for (spr in this.rightMidSprites) {
+            var sprY: Float;
             sprY = spr.y;
+            var var359: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var359 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -333,19 +326,26 @@ class UpdatePopUp extends Process {
             }
             spr.posChanged = true;
             spr.y = sprY + var359;
+            var tw6: Tweenie;
             tw6 = this.tw;
+            var var365: (Void -> Dynamic);
             var365 = () -> spr.y;
+            var var366: (Void -> Float);
             if (var365 == null) {
                 var366 = null;
             } else {
                 var366 = () -> cast(var365(), Float);
             }
+            var var367: ((Dynamic) -> Void);
             var367 = function(_setV: Dynamic) {
         spr.posChanged = true;
         spr.y = cast(_setV, Float);
     };
+            var var368: ((Float) -> Void);
             var368 = var367;
+            var sprY2: Float;
             sprY2 = spr.y;
+            var var375: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var375 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -356,22 +356,9 @@ class UpdatePopUp extends Process {
     }
 
     public override function onResize(): Void {
-        var var50: Int;
-        var var56: Int;
-        var var64: Int;
-        var var78: Int;
-        var var92: Int;
-        var var22: h2d.col.IPoint;
-        var var202: h2d.col.IPoint;
-        var var292: h2d.col.IPoint;
-        var var382: h2d.col.IPoint;
-        var var472: h2d.col.IPoint;
-        var var562: h2d.col.IPoint;
-        var var636: Int;
-        var var649: Int;
-        var var660: Int;
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
+        var var50: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var50 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -380,6 +367,7 @@ class UpdatePopUp extends Process {
         blackBG2.posChanged = true;
         blackBG2.scaleX = var50;
         var blackBG3: HSprite = this.blackBG;
+        var var56: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var56 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -387,6 +375,7 @@ class UpdatePopUp extends Process {
         }
         blackBG3.posChanged = true;
         blackBG3.scaleY = var56;
+        var var64: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var64 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -399,6 +388,7 @@ class UpdatePopUp extends Process {
         bmp2.posChanged = true;
         bmp2.scaleY = s;
         var line2: HSprite = this.line;
+        var var78: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var78 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -412,6 +402,7 @@ class UpdatePopUp extends Process {
         line3.scaleY = pixelScale;
         this.title.onResize();
         this.text.onResize();
+        var var92: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var92 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -434,6 +425,7 @@ class UpdatePopUp extends Process {
         rightCornerBot2.posChanged = true;
         rightCornerBot2.scaleY = scale;
         var leftCorner3: HSprite = this.leftCorner;
+        var var22: h2d.col.IPoint;
         if (!leftCorner3.destroyed && leftCorner3.lib != null && leftCorner3.groupName != null && leftCorner3.frameData != null) {
             var frameData2: FrameData = leftCorner3.frameData;
             leftCorner3.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -470,6 +462,7 @@ class UpdatePopUp extends Process {
         leftCorner3.rawTile.dy = var22.y;
         var leftCornerWidth: Float = leftCorner3.rawTile.width * this.leftCorner.scaleX;
         var leftCorner4: HSprite = this.leftCorner;
+        var var202: h2d.col.IPoint;
         if (!leftCorner4.destroyed && leftCorner4.lib != null && leftCorner4.groupName != null && leftCorner4.frameData != null) {
             var frameData3: FrameData = leftCorner4.frameData;
             leftCorner4.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -506,6 +499,7 @@ class UpdatePopUp extends Process {
         leftCorner4.rawTile.dy = var202.y;
         var leftCornerHeight: Float = leftCorner4.rawTile.height * this.leftCorner.scaleY;
         var rightCornerTop3: HSprite = this.rightCornerTop;
+        var var292: h2d.col.IPoint;
         if (!rightCornerTop3.destroyed && rightCornerTop3.lib != null && rightCornerTop3.groupName != null && rightCornerTop3.frameData != null) {
             var frameData4: FrameData = rightCornerTop3.frameData;
             rightCornerTop3.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -542,6 +536,7 @@ class UpdatePopUp extends Process {
         rightCornerTop3.rawTile.dy = var292.y;
         var rightCornerTopWidth: Float = rightCornerTop3.rawTile.width * this.rightCornerTop.scaleX;
         var rightCornerTop4: HSprite = this.rightCornerTop;
+        var var382: h2d.col.IPoint;
         if (!rightCornerTop4.destroyed && rightCornerTop4.lib != null && rightCornerTop4.groupName != null && rightCornerTop4.frameData != null) {
             var frameData5: FrameData = rightCornerTop4.frameData;
             rightCornerTop4.rawTile.setPosition(frameData5.x, frameData5.y);
@@ -578,6 +573,7 @@ class UpdatePopUp extends Process {
         rightCornerTop4.rawTile.dy = var382.y;
         var rightCornerTopHeight: Float = rightCornerTop4.rawTile.height * this.rightCornerTop.scaleY;
         var rightCornerBot3: HSprite = this.rightCornerBot;
+        var var472: h2d.col.IPoint;
         if (!rightCornerBot3.destroyed && rightCornerBot3.lib != null && rightCornerBot3.groupName != null && rightCornerBot3.frameData != null) {
             var frameData6: FrameData = rightCornerBot3.frameData;
             rightCornerBot3.rawTile.setPosition(frameData6.x, frameData6.y);
@@ -614,6 +610,7 @@ class UpdatePopUp extends Process {
         rightCornerBot3.rawTile.dy = var472.y;
         var rightCornerBotWidth: Float = rightCornerBot3.rawTile.width * this.rightCornerBot.scaleX;
         var rightCornerBot4: HSprite = this.rightCornerBot;
+        var var562: h2d.col.IPoint;
         if (!rightCornerBot4.destroyed && rightCornerBot4.lib != null && rightCornerBot4.groupName != null && rightCornerBot4.frameData != null) {
             var frameData7: FrameData = rightCornerBot4.frameData;
             rightCornerBot4.rawTile.setPosition(frameData7.x, frameData7.y);
@@ -651,6 +648,7 @@ class UpdatePopUp extends Process {
         var rightCornerBotHeight: Float = rightCornerBot4.rawTile.height * this.rightCornerBot.scaleY;
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
+        var var636: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var636 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -659,12 +657,14 @@ class UpdatePopUp extends Process {
         fb2.set_minWidth(fb3.set_maxWidth(Std.int(var636 * 0.45)));
         this.fb.reflow();
         var fb4: FlowBox = this.fb;
+        var var649: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var649 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
             var649 = hxd.Window.getInstance().get_width();
         }
         var var655: Float = var649 - this.fb.get_outerWidth() >> 1;
+        var var660: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var660 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -699,33 +699,13 @@ class UpdatePopUp extends Process {
     }
 
     public function fillScrollSprites(): Void {
-        var var73: Int;
-        var var27: h2d.col.IPoint;
-        var var167: h2d.col.IPoint;
-        var var255: h2d.col.IPoint;
-        var spr: HSprite;
-        var sprPivot: SpritePivot;
-        var sprFrameData: FrameData;
-        var realX5: Float;
-        var realY5: Float;
-        var realWid5: Float;
-        var realHei3: Float;
-        var var381: h2d.col.IPoint;
-        var rawTileWidth4: Float;
-        var rawTileHeight4: Float;
-        var sprRawTile: h2d.Tile;
-        var sprRawTile2: h2d.Tile;
-        var sprRawTile3: h2d.Tile;
-        var height: Float;
-        var var463: String;
-        var var472: LibGroup;
-        var var508: h2d.col.IPoint;
         for (s in this.rightMidSprites) {
             if (s != null && s.parent != null) {
                 s.parent.removeChild(s);
             }
         }
         this.rightMidSprites = ([] : Array<HSprite>);
+        var var73: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var73 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -734,6 +714,8 @@ class UpdatePopUp extends Process {
         var scale: Float = 2.0 * (var73 / 1920.0);
         var tolerance: Int = Std.int(this.get_pixelScale() * 5.0);
         var rightCornerTop2: HSprite = this.rightCornerTop;
+        var var27: h2d.col.IPoint;
+        var height: Float;
         if (!rightCornerTop2.destroyed && rightCornerTop2.lib != null && rightCornerTop2.groupName != null && rightCornerTop2.frameData != null) {
             var frameData2: FrameData = rightCornerTop2.frameData;
             rightCornerTop2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -770,6 +752,7 @@ class UpdatePopUp extends Process {
         rightCornerTop2.rawTile.dy = var27.y;
         var rightCornerTopWidth: Float = rightCornerTop2.rawTile.width * this.rightCornerTop.scaleX;
         var rightCornerTop3: HSprite = this.rightCornerTop;
+        var var167: h2d.col.IPoint;
         if (!rightCornerTop3.destroyed && rightCornerTop3.lib != null && rightCornerTop3.groupName != null && rightCornerTop3.frameData != null) {
             var frameData3: FrameData = rightCornerTop3.frameData;
             rightCornerTop3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -806,6 +789,7 @@ class UpdatePopUp extends Process {
         rightCornerTop3.rawTile.dy = var167.y;
         var rightCornerTopHeight: Float = rightCornerTop3.rawTile.height * this.rightCornerTop.scaleY;
         var rightCornerBot2: HSprite = this.rightCornerBot;
+        var var255: h2d.col.IPoint;
         if (!rightCornerBot2.destroyed && rightCornerBot2.lib != null && rightCornerBot2.groupName != null && rightCornerBot2.frameData != null) {
             var frameData4: FrameData = rightCornerBot2.frameData;
             rightCornerBot2.rawTile.setPosition(frameData4.x, frameData4.y);
@@ -847,11 +831,13 @@ class UpdatePopUp extends Process {
         var spriteNames: Array<String> = ["mid_big", "mid_medium", "mid_small", "mid_verySmall"];
         var spriteHeights: Array<Float> = ([] : Array<Float>);
         for (name in spriteNames) {
+            var spr: HSprite;
             spr = new HSprite(Assets.ui, name, 0, null);
             var zzParent4: h2d.Object<Dynamic> = null;
             if (zzParent4 != null) {
                 zzParent4.addChild(spr);
             }
+            var sprPivot: SpritePivot;
             sprPivot = spr.pivot;
             sprPivot.centerFactorX = 0.0;
             sprPivot.centerFactorY = 0.0;
@@ -861,13 +847,19 @@ class UpdatePopUp extends Process {
             if (zzSmooth5 != null) {
                 spr.smooth = zzSmooth5;
             }
+            var var381: h2d.col.IPoint;
             if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
+                var sprFrameData: FrameData;
                 sprFrameData = spr.frameData;
                 spr.rawTile.setPosition(sprFrameData.x, sprFrameData.y);
                 spr.rawTile.setSize(sprFrameData.wid, sprFrameData.hei);
+                var realX5: Float;
                 realX5 = sprFrameData.realX;
+                var realY5: Float;
                 realY5 = sprFrameData.realY;
+                var realWid5: Float;
                 realWid5 = sprFrameData.realWid;
+                var realHei3: Float;
                 realHei3 = sprFrameData.realHei;
                 var381 = new h2d.col.IPoint();
                 if (!spr.pivot.isUndefined && !spr.pivot.usingFactor) {
@@ -880,7 +872,9 @@ class UpdatePopUp extends Process {
                     }
                 }
             } else {
+                var rawTileWidth4: Float;
                 rawTileWidth4 = spr.rawTile.width;
+                var rawTileHeight4: Float;
                 rawTileHeight4 = spr.rawTile.height;
                 var381 = new h2d.col.IPoint();
                 if (!spr.pivot.isUndefined && !spr.pivot.usingFactor) {
@@ -893,10 +887,13 @@ class UpdatePopUp extends Process {
                     }
                 }
             }
+            var sprRawTile: h2d.Tile;
             sprRawTile = spr.rawTile;
             spr.rawTile.dx = var381.x;
+            var sprRawTile2: h2d.Tile;
             sprRawTile2 = spr.rawTile;
             spr.rawTile.dy = var381.y;
+            var sprRawTile3: h2d.Tile;
             sprRawTile3 = spr.rawTile;
             spriteHeights.push(spr.rawTile.height * scale);
         }
@@ -914,6 +911,7 @@ class UpdatePopUp extends Process {
             }
             var assetsUi: SpriteLib = Assets.ui;
             var random2: Dynamic = ArrayStd.getRandom((cast usableSpriteNames : Array<Dynamic>), null);
+            var var463: String;
             if (random2 == null) {
                 var463 = null;
             } else {
@@ -922,6 +920,7 @@ class UpdatePopUp extends Process {
             if (var463 == null || 0 < 0 || !assetsUi.groups.exists(var463) || (assetsUi.groups.get(var463) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + var463;
             }
+            var var472: LibGroup;
             if (var463 == null) {
                 var472 = assetsUi.currentGroup;
             } else {
@@ -958,6 +957,7 @@ class UpdatePopUp extends Process {
             spr1.y = curPosY;
             this.rightMidSprites.push(spr1);
             this.root.addChildAt(spr1, 2);
+            var var508: h2d.col.IPoint;
             if (!spr1.destroyed && spr1.lib != null && spr1.groupName != null && spr1.frameData != null) {
                 var spr1FrameData: FrameData = spr1.frameData;
                 spr1.rawTile.setPosition(spr1FrameData.x, spr1FrameData.y);
@@ -1000,28 +1000,6 @@ class UpdatePopUp extends Process {
     }
 
     public function close(): Void {
-        var var9: (Void -> Float);
-        var var11: ((Float) -> Void);
-        var var51: (Void -> Float);
-        var var53: ((Float) -> Void);
-        var var57: Int;
-        var var66: (Void -> Float);
-        var var68: ((Float) -> Void);
-        var var75: Int;
-        var var85: (Void -> Float);
-        var var87: ((Float) -> Void);
-        var var95: Int;
-        var var105: (Void -> Float);
-        var var107: ((Float) -> Void);
-        var var115: Int;
-        var tw7: Tweenie;
-        var var126: (Void -> Dynamic);
-        var var127: (Void -> Float);
-        var var128: ((Dynamic) -> Void);
-        var var129: ((Float) -> Void);
-        var sprY: Float;
-        var var136: Int;
-        var var170: CdInst;
         if (this.from != null && !this.from.destroyed) {
             this.from.unblur();
         }
@@ -1031,16 +1009,19 @@ class UpdatePopUp extends Process {
         this.controller = null;
         var tw2: Tweenie = this.tw;
         var var8: (Void -> Dynamic) = () -> this.blackBG.alpha;
+        var var9: (Void -> Float);
         if (var8 == null) {
             var9 = null;
         } else {
             var9 = () -> cast(var8(), Float);
         }
         var var10: ((Dynamic) -> Void) = (_setV) -> this.blackBG.alpha = cast(_setV, Float);
+        var var11: ((Float) -> Void);
         var11 = var10;
         var _tween: Tween = Tweenie.inlineL357(tw2, var9, var11, null, 0.0, 200.0);
         var tw3: Tweenie = this.tw;
         var var50: (Void -> Dynamic) = () -> this.fb.y;
+        var var51: (Void -> Float);
         if (var50 == null) {
             var51 = null;
         } else {
@@ -1051,8 +1032,10 @@ class UpdatePopUp extends Process {
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
     };
+        var var53: ((Float) -> Void);
         var53 = var52;
         var fbY: Float = this.fb.y;
+        var var57: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var57 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -1061,6 +1044,7 @@ class UpdatePopUp extends Process {
         _tween = Tweenie.inlineL357(tw3, var51, var53, null, fbY + var57, 200.0);
         var tw4: Tweenie = this.tw;
         var var65: (Void -> Dynamic) = () -> this.leftCorner.y;
+        var var66: (Void -> Float);
         if (var65 == null) {
             var66 = null;
         } else {
@@ -1071,8 +1055,10 @@ class UpdatePopUp extends Process {
         arg0LeftCorner.posChanged = true;
         arg0LeftCorner.y = cast(_setV, Float);
     };
+        var var68: ((Float) -> Void);
         var68 = var67;
         var leftCornerY: Float = this.leftCorner.y;
+        var var75: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var75 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -1081,6 +1067,7 @@ class UpdatePopUp extends Process {
         _tween = Tweenie.inlineL357(tw4, var66, var68, null, leftCornerY + var75, 200.0);
         var tw5: Tweenie = this.tw;
         var var84: (Void -> Dynamic) = () -> this.rightCornerTop.y;
+        var var85: (Void -> Float);
         if (var84 == null) {
             var85 = null;
         } else {
@@ -1091,8 +1078,10 @@ class UpdatePopUp extends Process {
         arg0RightCornerTop.posChanged = true;
         arg0RightCornerTop.y = cast(_setV, Float);
     };
+        var var87: ((Float) -> Void);
         var87 = var86;
         var rightCornerTopY: Float = this.rightCornerTop.y;
+        var var95: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var95 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -1101,6 +1090,7 @@ class UpdatePopUp extends Process {
         _tween = Tweenie.inlineL357(tw5, var85, var87, null, rightCornerTopY + var95, 200.0);
         var tw6: Tweenie = this.tw;
         var var104: (Void -> Dynamic) = () -> this.rightCornerBot.y;
+        var var105: (Void -> Float);
         if (var104 == null) {
             var105 = null;
         } else {
@@ -1111,8 +1101,10 @@ class UpdatePopUp extends Process {
         arg0RightCornerBot.posChanged = true;
         arg0RightCornerBot.y = cast(_setV, Float);
     };
+        var var107: ((Float) -> Void);
         var107 = var106;
         var rightCornerBotY: Float = this.rightCornerBot.y;
+        var var115: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var115 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -1120,19 +1112,26 @@ class UpdatePopUp extends Process {
         }
         _tween = Tweenie.inlineL357(tw6, var105, var107, null, rightCornerBotY + var115, 200.0);
         for (spr in this.rightMidSprites) {
+            var tw7: Tweenie;
             tw7 = this.tw;
+            var var126: (Void -> Dynamic);
             var126 = () -> spr.y;
+            var var127: (Void -> Float);
             if (var126 == null) {
                 var127 = null;
             } else {
                 var127 = () -> cast(var126(), Float);
             }
+            var var128: ((Dynamic) -> Void);
             var128 = function(_setV: Dynamic) {
         spr.posChanged = true;
         spr.y = cast(_setV, Float);
     };
+            var var129: ((Float) -> Void);
             var129 = var128;
+            var sprY: Float;
             sprY = spr.y;
+            var var136: Int;
             if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var136 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -1165,6 +1164,7 @@ class UpdatePopUp extends Process {
                 if (var150 <= 0.0) {
                     destroy2();
                 } else {
+                    var var170: CdInst;
                     var170 = cd2._getCdObject(268435456);
                     if (var170 == null) {
                         throw 'cannot bind onComplete(${268435456}): cooldown ${268435456} isn\'t running';

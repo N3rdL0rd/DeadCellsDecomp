@@ -182,80 +182,57 @@ class TeleJump extends tool.skill.OldMobSkill {
     }
 
     public dynamic function chooseDestination(): { var x: Int; var y: Int; } {
-        var item2: h2d.col.IPoint;
-        var owner3: Entity;
-        var var19: LevelMap;
-        var x2: Int;
-        var var59: Int;
-        var owner2: Entity;
-        var var24: LevelMap;
-        var x3: Int;
-        var y2: Int;
-        var var91: Bool;
-        var owner4: Entity;
-        var var94: LevelMap;
-        var x4: Int;
-        var var99: Int;
-        var var31: Bool;
-        var var116: Bool;
-        var item3: h2d.col.IPoint;
-        var aTarget2: Entity;
-        var var143: Float;
-        var var149: Float;
-        var var153: Float;
-        var var156: Float;
-        var var159: tool.DecisionHelper.DecisionElement;
-        var item4: h2d.col.IPoint;
-        var aTarget3: Entity;
-        var var192: Float;
-        var var200: Float;
-        var var204: Float;
-        var var208: Float;
-        var var211: tool.DecisionHelper.DecisionElement;
-        var item5: h2d.col.IPoint;
-        var owner5: Entity;
-        var var244: LevelMap;
-        var var248: tool.DecisionHelper.DecisionElement;
-        var item6: h2d.col.IPoint;
-        var owner6: Entity;
-        var var284: LevelMap;
-        var var288: tool.DecisionHelper.DecisionElement;
-        var var328: tool.DecisionHelper.DecisionElement;
         var maxDistance2: Float = this.maxDistance;
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(this.owner.cx, this.owner.cy, Std.int(maxDistance2)) : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var48 in 0...dhElementsCount) {
+            var var116: Bool;
             if (!dh.all[var48].out) {
+                var item2: h2d.col.IPoint;
                 item2 = dh.all[var48].item;
+                var owner3: Entity;
                 owner3 = this.owner;
+                var var19: LevelMap;
                 if (owner3._level == null) {
                     var19 = null;
                 } else {
                     var19 = owner3._level.map;
                 }
+                var x2: Int;
                 x2 = item2.x;
+                var var59: Int;
                 var59 = item2.y - 1;
+                var var91: Bool;
                 if (!(x2 < 0 || x2 >= var19.wid || var59 < 0 || var59 >= var19.hei || var19.collisions[x2 + var59 * var19.wid] & 1 != 0)) {
+                    var owner2: Entity;
                     owner2 = this.owner;
+                    var var24: LevelMap;
                     if (owner2._level == null) {
                         var24 = null;
                     } else {
                         var24 = owner2._level.map;
                     }
+                    var x3: Int;
                     x3 = item2.x;
+                    var y2: Int;
                     y2 = item2.y;
                     var91 = !(x3 < 0 || x3 >= var24.wid || y2 < 0 || y2 >= var24.hei || var24.collisions[x3 + y2 * var24.wid] & 1 != 0);
                 } else {
                     var91 = false;
                 }
+                var var31: Bool;
                 if (var91) {
+                    var owner4: Entity;
                     owner4 = this.owner;
+                    var var94: LevelMap;
                     if (owner4._level == null) {
                         var94 = null;
                     } else {
                         var94 = owner4._level.map;
                     }
+                    var x4: Int;
                     x4 = item2.x;
+                    var var99: Int;
                     var99 = item2.y + 1;
                     var31 = x4 < 0 || x4 >= var94.wid || var99 < 0 || var99 >= var94.hei || var94.collisions[x4 + var99 * var94.wid] & 1 != 0;
                 } else {
@@ -272,12 +249,19 @@ class TeleJump extends tool.skill.OldMobSkill {
         var dhElementsCount2: Int = dh.elementsCount;
         for (var126 in 0...dhElementsCount2) {
             if (!dh.all[var126].out) {
+                var item3: h2d.col.IPoint;
                 item3 = dh.all[var126].item;
+                var aTarget2: Entity;
                 aTarget2 = (cast this.owner : en.Mob).aTarget;
+                var var143: Float;
                 var143 = aTarget2.cx + aTarget2.xr;
+                var var149: Float;
                 var149 = aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei;
+                var var153: Float;
                 var153 = item3.x + 0.5;
+                var var156: Float;
                 var156 = item3.y + 0.5;
+                var var159: tool.DecisionHelper.DecisionElement;
                 var159 = dh.all[var126];
                 var159.score += -Math.sqrt((var143 - var153) * (var143 - var153) + (var149 - var156) * (var149 - var156));
             }
@@ -285,12 +269,19 @@ class TeleJump extends tool.skill.OldMobSkill {
         var dhElementsCount3: Int = dh.elementsCount;
         for (var172 in 0...dhElementsCount3) {
             if (!dh.all[var172].out) {
+                var item4: h2d.col.IPoint;
                 item4 = dh.all[var172].item;
+                var aTarget3: Entity;
                 aTarget3 = (cast this.owner : en.Mob).aTarget;
+                var var192: Float;
                 var192 = aTarget3.cx + aTarget3.xr;
+                var var200: Float;
                 var200 = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei;
+                var var204: Float;
                 var204 = item4.x + 0.5;
+                var var208: Float;
                 var208 = item4.y + 0.5;
+                var var211: tool.DecisionHelper.DecisionElement;
                 var211 = dh.all[var172];
                 var211.score += (Math.sqrt((var192 - var204) * (var192 - var204) + (var200 - var208) * (var200 - var208)) > 4.0 ? 5.0 : 0.0);
             }
@@ -298,13 +289,17 @@ class TeleJump extends tool.skill.OldMobSkill {
         var dhElementsCount4: Int = dh.elementsCount;
         for (var228 in 0...dhElementsCount4) {
             if (!dh.all[var228].out) {
+                var item5: h2d.col.IPoint;
                 item5 = dh.all[var228].item;
+                var owner5: Entity;
                 owner5 = this.owner;
+                var var244: LevelMap;
                 if (owner5._level == null) {
                     var244 = null;
                 } else {
                     var244 = owner5._level.map;
                 }
+                var var248: tool.DecisionHelper.DecisionElement;
                 var248 = dh.all[var228];
                 var248.score += (var244.platformGrid[item5.x + (item5.y + 1) * var244.wid] != this.owner.get_pf() ? 3.0 : 0.0);
             }
@@ -312,13 +307,17 @@ class TeleJump extends tool.skill.OldMobSkill {
         var dhElementsCount5: Int = dh.elementsCount;
         for (var268 in 0...dhElementsCount5) {
             if (!dh.all[var268].out) {
+                var item6: h2d.col.IPoint;
                 item6 = dh.all[var268].item;
+                var owner6: Entity;
                 owner6 = this.owner;
+                var var284: LevelMap;
                 if (owner6._level == null) {
                     var284 = null;
                 } else {
                     var284 = owner6._level.map;
                 }
+                var var288: tool.DecisionHelper.DecisionElement;
                 var288 = dh.all[var268];
                 var288.score += (var284.platformGrid[item6.x + (item6.y + 1) * var284.wid] == (cast this.owner : en.Mob).aTarget.get_pf() ? 10.0 : 0.0);
             }
@@ -327,6 +326,7 @@ class TeleJump extends tool.skill.OldMobSkill {
         for (var312 in 0...dhElementsCount6) {
             if (!dh.all[var312].out) {
                 dh.all[var312].item;
+                var var328: tool.DecisionHelper.DecisionElement;
                 var328 = dh.all[var312];
                 var328.score += Math.random();
             }
@@ -356,196 +356,27 @@ class TeleJump extends tool.skill.OldMobSkill {
     }
 
     public dynamic function onJumpEnd(): Void {
-        var var113: Float;
-        var var117: Float;
-        var var119: Int;
-        var pf: Platform;
-        var var126: Float;
-        var e: tool.Team.TeamIterator;
-        var var195: Float;
-        var var197: Float;
-        var cx2: Int;
-        var cx3: Float;
-        var xr2: Float;
-        var var202: Float;
-        var e1Cx: Int;
-        var e1Cx2: Float;
-        var e1Xr: Float;
-        var var207: Float;
-        var cy2: Int;
-        var cy3: Float;
-        var yr2: Float;
-        var var211: Float;
-        var hei2: Float;
-        var var214: Float;
-        var e1Cy: Int;
-        var e1Cy2: Float;
-        var e1Yr: Float;
-        var var218: Float;
-        var e1Hei: Float;
-        var var220: Float;
-        var var42: Bool;
-        var var49: Bool;
-        var var47: LevelMap;
-        var e1Cx3: Int;
-        var e1Cy3: Int;
-        var wid2: Int;
-        var e1Cx4: Int;
-        var var249: Int;
-        var e1Cy4: Int;
-        var var260: Bool;
-        var cx4: Int;
-        var cx5: Float;
-        var xr3: Float;
-        var var269: Int;
-        var cy4: Int;
-        var cy5: Float;
-        var yr3: Float;
-        var var275: Float;
-        var hei3: Float;
-        var var282: Int;
-        var e1Cx5: Int;
-        var e1Cx6: Float;
-        var e1Xr2: Float;
-        var var291: Int;
-        var e1Cy5: Int;
-        var e1Cy6: Float;
-        var e1Yr2: Float;
-        var var297: Float;
-        var e1Hei2: Float;
-        var var304: Int;
-        var var305: Int;
-        var var56: Int;
-        var var57: Int;
-        var var58: Int;
-        var var307: LevelMap;
-        var wid3: Int;
-        var var326: Bool;
-        var wid5: Int;
-        var var50: LevelMap;
-        var var64: Bool;
-        var var393: LevelMap;
-        var var395: Int;
-        var wid6: Int;
-        var var398: Int;
-        var var66: Bool;
-        var fastSpots2: Array<SpotFlags>;
-        var var67: SpotFlags;
-        var var405: Int;
-        var var411: LevelMap;
-        var wid7: Int;
-        var var433: Bool;
-        var wid8: Int;
-        var var62: LevelMap;
-        var var69: Bool;
-        var var502: LevelMap;
-        var var504: Int;
-        var wid9: Int;
-        var var507: Int;
-        var var70: Bool;
-        var fastSpots3: Array<SpotFlags>;
-        var var512: SpotFlags;
-        var var516: Int;
-        var var521: Bool;
-        var var524: Int;
-        var var525: Int;
-        var var527: Int;
-        var var529: Int;
-        var var530: Bool;
-        var var531: Int;
-        var var532: Int;
-        var var533: Int;
-        var var534: Int;
-        var var536: Int;
-        var var540: Int;
-        var var74: Int;
-        var var75: Int;
-        var var541: Bool;
-        var var77: Int;
-        var var544: LevelMap;
-        var wid4: Int;
-        var var563: Bool;
-        var wid10: Int;
-        var var577: LevelMap;
-        var var83: Bool;
-        var var631: LevelMap;
-        var var633: Int;
-        var wid11: Int;
-        var var636: Int;
-        var var85: Bool;
-        var fastSpots4: Array<SpotFlags>;
-        var var641: SpotFlags;
-        var var645: Int;
-        var var651: Int;
-        var var657: Int;
-        var var660: LevelMap;
-        var wid12: Int;
-        var var682: Bool;
-        var wid13: Int;
-        var var696: LevelMap;
-        var var751: Bool;
-        var var753: LevelMap;
-        var var755: Int;
-        var wid14: Int;
-        var var758: Int;
-        var var761: Bool;
-        var fastSpots5: Array<SpotFlags>;
-        var var764: SpotFlags;
-        var var768: Int;
-        var var774: Int;
-        var var778: Int;
-        var var779: Int;
-        var var780: Int;
-        var var781: Int;
-        var var86: ((Int, Int) -> Bool);
-        var var785: Int;
-        var var786: Int;
-        var var788: Int;
-        var var790: Int;
-        var var791: Bool;
-        var var792: Int;
-        var var793: Int;
-        var var794: Int;
-        var var795: Int;
-        var var799: Int;
-        var var803: Int;
-        var var804: Int;
-        var var805: Int;
-        var var806: Bool;
-        var var809: Int;
-        var var813: Int;
-        var var819: Int;
-        var var823: Int;
-        var owner7: Entity;
-        var owner8: en.Mob;
-        var mobById: haxe.ds.StringMap<Dynamic>;
-        var type2: String;
-        var var840: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; };
-        var var843: Bool;
-        var var855: Int;
-        var cx6: Int;
-        var cx7: Float;
-        var xr4: Float;
-        var var859: Float;
-        var e1Cx7: Int;
-        var e1Cx8: Float;
-        var e1Xr3: Float;
         this.owner.setPosPixel(this.jumpData.jumpTo.x, this.jumpData.jumpTo.y);
         var owner4: Entity = this.owner;
         var var101: Float = 0.15 * this.owner.dir;
         if (owner4.life > 0 && !owner4.destroyed) {
             var var103: Int = (var101 > 0.0 ? 1 : -1);
             var var111: Float = 0.5 + (owner4.dx + owner4.bdx + (var101 < 0.0 ? -var101 : var101)) * 5.0;
+            var var113: Float;
             if (owner4.get_pf() == null) {
                 var113 = 0.0;
             } else {
+                var var117: Float;
                 var117 = owner4.cx + owner4.xr;
+                var var119: Int;
                 if (var103 == -1) {
                     var119 = owner4.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = owner4.get_pf();
                     var119 = pf.left + pf.wid - 1 + 1;
                 }
+                var var126: Float;
                 var126 = var117 - var119;
                 var113 = (var126 < 0.0 ? -var126 : var126);
             }
@@ -567,6 +398,7 @@ class TeleJump extends tool.skill.OldMobSkill {
         var ownerCd3: tool.Cooldown = this.owner.cd;
         ownerCd3._setF(65011712, this.infos.lockAiAfter * this.owner.cd.baseFps, false);
         var owner5: Entity = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner5._team == null) {
             e = null;
         } else {
@@ -576,33 +408,56 @@ class TeleJump extends tool.skill.OldMobSkill {
         while (e.hasNext()) {
             var e1: Entity = e.next();
             var owner3: Entity = this.owner;
+            var var42: Bool;
             if (e1.canBeHitBy(this.owner)) {
                 var owner2: Entity = this.owner;
+                var var195: Float;
                 if (e1 == null) {
                     var195 = 99999.0;
                 } else {
+                    var var197: Float;
                     if (e1 == null) {
                         var197 = 99999.0;
                     } else {
+                        var cx2: Int;
                         cx2 = owner2.cx;
+                        var cx3: Float;
                         cx3 = owner2.cx;
+                        var xr2: Float;
                         xr2 = owner2.xr;
+                        var var202: Float;
                         var202 = cx3 + owner2.xr;
+                        var e1Cx: Int;
                         e1Cx = e1.cx;
+                        var e1Cx2: Float;
                         e1Cx2 = e1.cx;
+                        var e1Xr: Float;
                         e1Xr = e1.xr;
+                        var var207: Float;
                         var207 = var202 - (e1Cx2 + e1.xr);
+                        var cy2: Int;
                         cy2 = owner2.cy;
+                        var cy3: Float;
                         cy3 = owner2.cy;
+                        var yr2: Float;
                         yr2 = owner2.yr;
+                        var var211: Float;
                         var211 = cy3 + owner2.yr;
+                        var hei2: Float;
                         hei2 = owner2.hei;
+                        var var214: Float;
                         var214 = var211 - 0.020833333333333332 * owner2.hei;
+                        var e1Cy: Int;
                         e1Cy = e1.cy;
+                        var e1Cy2: Float;
                         e1Cy2 = e1.cy;
+                        var e1Yr: Float;
                         e1Yr = e1.yr;
+                        var var218: Float;
                         var218 = e1Cy2 + e1.yr;
+                        var e1Hei: Float;
                         e1Hei = e1.hei;
+                        var var220: Float;
                         var220 = var218 - 0.020833333333333332 * e1.hei;
                         var197 = var207 * var207 + (var214 - var220) * (var214 - var220);
                     }
@@ -612,19 +467,25 @@ class TeleJump extends tool.skill.OldMobSkill {
             } else {
                 var42 = false;
             }
+            var var260: Bool;
             if (var42) {
                 var owner6: Entity = this.owner;
+                var var49: Bool;
                 if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
                     var49 = false;
                 } else {
+                    var var47: LevelMap;
                     if (owner6._level == null) {
                         var47 = null;
                     } else {
                         var47 = owner6._level.map;
                     }
+                    var e1Cx3: Int;
                     e1Cx3 = e1.cx;
+                    var e1Cy3: Int;
                     e1Cy3 = e1.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < var47.wid && e1Cy3 >= 0 && e1Cy3 < var47.hei) {
+                        var wid2: Int;
                         wid2 = var47.wid;
                         var49 = var47.collisions[e1Cx3 + e1Cy3 * var47.wid] & 1 != 0;
                     } else {
@@ -632,49 +493,82 @@ class TeleJump extends tool.skill.OldMobSkill {
                     }
                 }
                 if (var49) {
+                    var e1Cx4: Int;
                     e1Cx4 = e1.cx;
+                    var var249: Int;
                     var249 = e1.cx - 1;
+                    var e1Cy4: Int;
                     e1Cy4 = e1.cy;
                     var260 = owner6.sightCheckCase(var249, e1.cy, false, null) || owner6.sightCheckCase(e1.cx + 1, e1.cy, false, null);
                 } else {
+                    var cx4: Int;
                     cx4 = owner6.cx;
+                    var cx5: Float;
                     cx5 = owner6.cx;
+                    var xr3: Float;
                     xr3 = owner6.xr;
+                    var var269: Int;
                     var269 = Std.int((cx5 + owner6.xr) * 24.0 / 24.0);
+                    var cy4: Int;
                     cy4 = owner6.cy;
+                    var cy5: Float;
                     cy5 = owner6.cy;
+                    var yr3: Float;
                     yr3 = owner6.yr;
+                    var var275: Float;
                     var275 = (cy5 + owner6.yr) * 24.0;
+                    var hei3: Float;
                     hei3 = owner6.hei;
+                    var var282: Int;
                     var282 = Std.int((var275 - owner6.hei * 0.5) / 24.0);
+                    var e1Cx5: Int;
                     e1Cx5 = e1.cx;
+                    var e1Cx6: Float;
                     e1Cx6 = e1.cx;
+                    var e1Xr2: Float;
                     e1Xr2 = e1.xr;
+                    var var291: Int;
                     var291 = Std.int((e1Cx6 + e1.xr) * 24.0 / 24.0);
+                    var e1Cy5: Int;
                     e1Cy5 = e1.cy;
+                    var e1Cy6: Float;
                     e1Cy6 = e1.cy;
+                    var e1Yr2: Float;
                     e1Yr2 = e1.yr;
+                    var var297: Float;
                     var297 = (e1Cy6 + e1.yr) * 24.0;
+                    var e1Hei2: Float;
                     e1Hei2 = e1.hei;
+                    var var304: Int;
                     var304 = Std.int((var297 - e1.hei * 0.5) / 24.0);
                     if (null != null) {
+                        var var305: Int;
                         var305 = var269;
+                        var var56: Int;
                         var56 = var282;
+                        var var57: Int;
                         var57 = var291;
+                        var var58: Int;
                         var58 = var304;
+                        var var307: LevelMap;
                         if (owner6._level == null) {
                             var307 = null;
                         } else {
                             var307 = owner6._level.map;
                         }
+                        var var50: LevelMap;
+                        var var64: Bool;
                         if (var269 >= 0 && var269 < var307.wid && var282 >= 0 && var282 < var307.hei) {
+                            var var326: Bool;
                             if (var269 >= 0 && var269 < var307.wid && var282 >= 0 && var282 < var307.hei) {
+                                var wid3: Int;
                                 wid3 = var307.wid;
                                 var326 = var307.collisions[var269 + var282 * var307.wid] & 1 != 0;
                             } else {
                                 var326 = true;
                             }
                             if (var326) {
+                                var wid5: Int;
                                 wid5 = var307.wid;
                                 if (var307.collisions[var269 + var282 * var307.wid] & 4 == 0) {
                                     if (false) {
@@ -729,21 +623,29 @@ class TeleJump extends tool.skill.OldMobSkill {
                                 var64 = false;
                             }
                         }
+                        var var66: Bool;
                         if (!var64) {
+                            var var393: LevelMap;
                             if (owner6._level == null) {
                                 var393 = null;
                             } else {
                                 var393 = owner6._level.map;
                             }
+                            var var395: Int;
                             var395 = cast(null, Int);
+                            var wid6: Int;
                             wid6 = var393.wid;
+                            var var398: Int;
                             var398 = var269 + var282 * var393.wid;
                             if (var398 >= var393.fastSpots.length) {
                                 var66 = false;
                             } else {
+                                var fastSpots2: Array<SpotFlags>;
                                 fastSpots2 = cast var393.fastSpots;
+                                var var67: SpotFlags;
                                 var67 = var393.fastSpots[var398];
                                 if (var67 != null) {
+                                    var var405: Int;
                                     if (var395 > 31) {
                                         var405 = var67.high;
                                     } else {
@@ -757,20 +659,27 @@ class TeleJump extends tool.skill.OldMobSkill {
                         } else {
                             var66 = true;
                         }
+                        var var521: Bool;
                         if (var66) {
+                            var var411: LevelMap;
                             if (owner6._level == null) {
                                 var411 = null;
                             } else {
                                 var411 = owner6._level.map;
                             }
+                            var var62: LevelMap;
+                            var var69: Bool;
                             if (var291 >= 0 && var291 < var411.wid && var304 >= 0 && var304 < var411.hei) {
+                                var var433: Bool;
                                 if (var291 >= 0 && var291 < var411.wid && var304 >= 0 && var304 < var411.hei) {
+                                    var wid7: Int;
                                     wid7 = var411.wid;
                                     var433 = var411.collisions[var291 + var304 * var411.wid] & 1 != 0;
                                 } else {
                                     var433 = true;
                                 }
                                 if (var433) {
+                                    var wid8: Int;
                                     wid8 = var411.wid;
                                     if (var411.collisions[var291 + var304 * var411.wid] & 4 == 0) {
                                         if (false) {
@@ -825,21 +734,29 @@ class TeleJump extends tool.skill.OldMobSkill {
                                     var69 = false;
                                 }
                             }
+                            var var70: Bool;
                             if (!var69) {
+                                var var502: LevelMap;
                                 if (owner6._level == null) {
                                     var502 = null;
                                 } else {
                                     var502 = owner6._level.map;
                                 }
+                                var var504: Int;
                                 var504 = cast(null, Int);
+                                var wid9: Int;
                                 wid9 = var502.wid;
+                                var var507: Int;
                                 var507 = var291 + var304 * var502.wid;
                                 if (var507 >= var502.fastSpots.length) {
                                     var70 = false;
                                 } else {
+                                    var fastSpots3: Array<SpotFlags>;
                                     fastSpots3 = cast var502.fastSpots;
+                                    var var512: SpotFlags;
                                     var512 = var502.fastSpots[var507];
                                     if (var512 != null) {
+                                        var var516: Int;
                                         if (var504 > 31) {
                                             var516 = var512.high;
                                         } else {
@@ -860,10 +777,15 @@ class TeleJump extends tool.skill.OldMobSkill {
                         if (var521) {
                             var260 = false;
                         } else {
+                            var var524: Int;
                             var524 = var304 - var282;
+                            var var525: Int;
                             var525 = var291 - var269;
+                            var var527: Int;
                             var527 = (var524 < 0 ? -var524 : var524);
+                            var var529: Int;
                             var529 = (var525 < 0 ? -var525 : var525);
+                            var var530: Bool;
                             var530 = var527 > var529;
                             if (var527 > var529) {
                                 var305 = var282;
@@ -872,36 +794,52 @@ class TeleJump extends tool.skill.OldMobSkill {
                                 var58 = var291;
                             }
                             if (var57 < var305) {
+                                var var531: Int;
                                 var531 = var305;
                                 var305 = var57;
                                 var57 = var531;
+                                var var532: Int;
                                 var532 = var56;
                                 var56 = var58;
                                 var58 = var532;
                             }
+                            var var533: Int;
                             var533 = var57 - var305;
+                            var var534: Int;
                             var534 = var58 - var56;
+                            var var536: Int;
                             var536 = Math.floor((var58 - var56 < 0 ? -var534 : var534));
+                            var var540: Int;
                             var540 = Math.floor(var533 / 2.0);
+                            var var74: Int;
                             var74 = var56;
+                            var var75: Int;
                             var75 = (var56 < var58 ? 1 : -1);
+                            var var541: Bool;
                             var541 = true;
                             if (var530) {
+                                var var77: Int;
                                 var77 = var57 + 1;
                                 for (var542 in var305...var77) {
+                                    var var544: LevelMap;
                                     if (owner6._level == null) {
                                         var544 = null;
                                     } else {
                                         var544 = owner6._level.map;
                                     }
+                                    var var577: LevelMap;
+                                    var var83: Bool;
                                     if (var74 >= 0 && var74 < var544.wid && var542 >= 0 && var542 < var544.hei) {
+                                        var var563: Bool;
                                         if (var74 >= 0 && var74 < var544.wid && var542 >= 0 && var542 < var544.hei) {
+                                            var wid4: Int;
                                             wid4 = var544.wid;
                                             var563 = var544.collisions[var74 + var542 * var544.wid] & 1 != 0;
                                         } else {
                                             var563 = true;
                                         }
                                         if (var563) {
+                                            var wid10: Int;
                                             wid10 = var544.wid;
                                             if (var544.collisions[var74 + var542 * var544.wid] & 4 == 0) {
                                                 if (false) {
@@ -956,21 +894,29 @@ class TeleJump extends tool.skill.OldMobSkill {
                                             var83 = false;
                                         }
                                     }
+                                    var var85: Bool;
                                     if (!var83) {
+                                        var var631: LevelMap;
                                         if (owner6._level == null) {
                                             var631 = null;
                                         } else {
                                             var631 = owner6._level.map;
                                         }
+                                        var var633: Int;
                                         var633 = cast(null, Int);
+                                        var wid11: Int;
                                         wid11 = var631.wid;
+                                        var var636: Int;
                                         var636 = var74 + var542 * var631.wid;
                                         if (var636 >= var631.fastSpots.length) {
                                             var85 = false;
                                         } else {
+                                            var fastSpots4: Array<SpotFlags>;
                                             fastSpots4 = cast var631.fastSpots;
+                                            var var641: SpotFlags;
                                             var641 = var631.fastSpots[var636];
                                             if (var641 != null) {
+                                                var var645: Int;
                                                 if (var633 > 31) {
                                                     var645 = var641.high;
                                                 } else {
@@ -988,6 +934,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                         var541 = false;
                                         break;
                                     }
+                                    var var651: Int;
                                     var651 = var540 - var536;
                                     var540 = var651;
                                     if (var651 < 0) {
@@ -996,21 +943,28 @@ class TeleJump extends tool.skill.OldMobSkill {
                                     }
                                 }
                             } else {
+                                var var657: Int;
                                 var657 = var57 + 1;
                                 for (var658 in var305...var657) {
+                                    var var660: LevelMap;
                                     if (owner6._level == null) {
                                         var660 = null;
                                     } else {
                                         var660 = owner6._level.map;
                                     }
+                                    var var696: LevelMap;
+                                    var var751: Bool;
                                     if (var658 >= 0 && var658 < var660.wid && var74 >= 0 && var74 < var660.hei) {
+                                        var var682: Bool;
                                         if (var658 >= 0 && var658 < var660.wid && var74 >= 0 && var74 < var660.hei) {
+                                            var wid12: Int;
                                             wid12 = var660.wid;
                                             var682 = var660.collisions[var658 + var74 * var660.wid] & 1 != 0;
                                         } else {
                                             var682 = true;
                                         }
                                         if (var682) {
+                                            var wid13: Int;
                                             wid13 = var660.wid;
                                             if (var660.collisions[var658 + var74 * var660.wid] & 4 == 0) {
                                                 if (false) {
@@ -1065,21 +1019,29 @@ class TeleJump extends tool.skill.OldMobSkill {
                                             var751 = false;
                                         }
                                     }
+                                    var var761: Bool;
                                     if (!var751) {
+                                        var var753: LevelMap;
                                         if (owner6._level == null) {
                                             var753 = null;
                                         } else {
                                             var753 = owner6._level.map;
                                         }
+                                        var var755: Int;
                                         var755 = cast(null, Int);
+                                        var wid14: Int;
                                         wid14 = var753.wid;
+                                        var var758: Int;
                                         var758 = var658 + var74 * var753.wid;
                                         if (var758 >= var753.fastSpots.length) {
                                             var761 = false;
                                         } else {
+                                            var fastSpots5: Array<SpotFlags>;
                                             fastSpots5 = cast var753.fastSpots;
+                                            var var764: SpotFlags;
                                             var764 = var753.fastSpots[var758];
                                             if (var764 != null) {
+                                                var var768: Int;
                                                 if (var755 > 31) {
                                                     var768 = var764.high;
                                                 } else {
@@ -1097,6 +1059,7 @@ class TeleJump extends tool.skill.OldMobSkill {
                                         var541 = false;
                                         break;
                                     }
+                                    var var774: Int;
                                     var774 = var540 - var536;
                                     var540 = var774;
                                     if (var774 < 0) {
@@ -1108,20 +1071,30 @@ class TeleJump extends tool.skill.OldMobSkill {
                             var260 = var541;
                         }
                     } else {
+                        var var778: Int;
                         var778 = var269;
+                        var var779: Int;
                         var779 = var282;
+                        var var780: Int;
                         var780 = var291;
+                        var var781: Int;
                         var781 = var304;
+                        var var86: ((Int, Int) -> Bool);
                         if (false) {
                             var86 = owner6.isPositionEmptyWithoutOneWay;
                         } else {
                             var86 = owner6.isPositionEmpty;
                         }
                         if (var86(var269, var282) && var86(var291, var304)) {
+                            var var785: Int;
                             var785 = var304 - var282;
+                            var var786: Int;
                             var786 = var291 - var269;
+                            var var788: Int;
                             var788 = (var785 < 0 ? -var785 : var785);
+                            var var790: Int;
                             var790 = (var786 < 0 ? -var786 : var786);
+                            var var791: Bool;
                             var791 = var788 > var790;
                             if (var788 > var790) {
                                 var778 = var282;
@@ -1130,27 +1103,38 @@ class TeleJump extends tool.skill.OldMobSkill {
                                 var781 = var291;
                             }
                             if (var780 < var778) {
+                                var var792: Int;
                                 var792 = var778;
                                 var778 = var780;
                                 var780 = var792;
+                                var var793: Int;
                                 var793 = var779;
                                 var779 = var781;
                                 var781 = var793;
                             }
+                            var var794: Int;
                             var794 = var780 - var778;
+                            var var795: Int;
                             var795 = var781 - var779;
+                            var var799: Int;
                             var799 = Math.floor((var781 - var779 < 0 ? -var795 : var795));
+                            var var803: Int;
                             var803 = Math.floor(var794 / 2.0);
+                            var var804: Int;
                             var804 = var779;
+                            var var805: Int;
                             var805 = (var779 < var781 ? 1 : -1);
+                            var var806: Bool;
                             var806 = true;
                             if (var791) {
+                                var var809: Int;
                                 var809 = var780 + 1;
                                 for (var810 in var778...var809) {
                                     if (!var86(var804, var810)) {
                                         var806 = false;
                                         break;
                                     }
+                                    var var813: Int;
                                     var813 = var803 - var799;
                                     var803 = var813;
                                     if (var813 < 0) {
@@ -1159,12 +1143,14 @@ class TeleJump extends tool.skill.OldMobSkill {
                                     }
                                 }
                             } else {
+                                var var819: Int;
                                 var819 = var780 + 1;
                                 for (var820 in var778...var819) {
                                     if (!var86(var820, var804)) {
                                         var806 = false;
                                         break;
                                     }
+                                    var var823: Int;
                                     var823 = var803 - var799;
                                     var803 = var823;
                                     if (var823 < 0) {
@@ -1182,16 +1168,22 @@ class TeleJump extends tool.skill.OldMobSkill {
             } else {
                 var260 = false;
             }
+            var var843: Bool;
             if (var260) {
                 var e1Affects: Array<Dynamic> = e1.affects;
                 if (e1.affects[3].length <= 0) {
+                    var owner7: Entity;
                     owner7 = this.owner;
+                    var owner8: en.Mob;
                     owner8 = (cast this.owner : en.Mob);
                     if (owner8._infos == null) {
+                        var mobById: haxe.ds.StringMap<Dynamic>;
                         mobById = Data.mob.byId;
+                        var type2: String;
                         type2 = owner8.type;
                         owner8._infos = mobById.get(owner8.type);
                     }
+                    var var840: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; };
                     var840 = owner8._infos;
                     var843 = owner8._infos.props.noContactAttack == false;
                 } else {
@@ -1210,15 +1202,23 @@ class TeleJump extends tool.skill.OldMobSkill {
                 var infosProps2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; } = this.infos.props;
                 var bump2: Null<Float> = infosProps2.bump;
                 var bump3: Float = cast(infosProps2.bump, Float);
+                var var855: Int;
                 if (e1 == null) {
                     var855 = owner9.dir;
                 } else {
+                    var cx6: Int;
                     cx6 = owner9.cx;
+                    var cx7: Float;
                     cx7 = owner9.cx;
+                    var xr4: Float;
                     xr4 = owner9.xr;
+                    var var859: Float;
                     var859 = cx7 + owner9.xr;
+                    var e1Cx7: Int;
                     e1Cx7 = e1.cx;
+                    var e1Cx8: Float;
                     e1Cx8 = e1.cx;
+                    var e1Xr3: Float;
                     e1Xr3 = e1.xr;
                     var855 = ((e1Cx8 + e1.xr) * 24.0 < var859 * 24.0 ? -1 : 1);
                 }

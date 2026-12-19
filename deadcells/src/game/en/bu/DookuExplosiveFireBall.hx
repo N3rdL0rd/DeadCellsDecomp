@@ -29,10 +29,6 @@ class DookuExplosiveFireBall extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var61: LibGroup;
-        var var21: FrameData;
         super.initGfx();
         var spr2: HSprite = this.spr;
         if (null != null) {
@@ -47,6 +43,7 @@ class DookuExplosiveFireBall extends en.Bullet {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -60,6 +57,7 @@ class DookuExplosiveFireBall extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var16: LibGroup;
             if (groupName2 == null) {
                 var16 = lib3.currentGroup;
             } else {
@@ -68,11 +66,13 @@ class DookuExplosiveFireBall extends en.Bullet {
             spr2.group = var16;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var61: LibGroup;
             if (groupName3 == null) {
                 var61 = lib2.currentGroup;
             } else {
                 var61 = lib2.groups.get(groupName3);
             }
+            var var21: FrameData;
             if (var61 == null) {
                 var21 = null;
             } else {
@@ -125,15 +125,6 @@ class DookuExplosiveFireBall extends en.Bullet {
     }
 
     public function explode(): Void {
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var var86: Float;
-        var var92: Float;
-        var var101: Float;
-        var var107: Float;
-        var var115: Float;
-        var var30: Bool;
-        var var127: Int;
         var r: Float = this.explosionRadius * 24.0;
         this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r, 16711680, 10027008);
         this._level.fx.magicBallVanish((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.color);
@@ -141,6 +132,7 @@ class DookuExplosiveFireBall extends en.Bullet {
         if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
             gameController.parent.gc.rumble(0.1, 0.1);
         }
+        var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
         } else {
@@ -148,14 +140,21 @@ class DookuExplosiveFireBall extends en.Bullet {
             e = var80.opponentsIterator.reset(var80);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
+            var var30: Bool;
             if (e1.canBeHitBy(this)) {
+                var var86: Float;
                 if (e1 == null) {
                     var86 = 99999.0;
                 } else {
+                    var var92: Float;
                     var92 = (this.cx + this.xr) * 24.0;
+                    var var101: Float;
                     var101 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var var107: Float;
                     var107 = (e1.cx + e1.xr) * 24.0;
+                    var var115: Float;
                     var115 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
                     var86 = (var92 - var107) * (var92 - var107) + (var101 - var115) * (var101 - var115);
                 }
@@ -167,6 +166,7 @@ class DookuExplosiveFireBall extends en.Bullet {
                 this.atk.addTag(9);
                 tool.atk.AttackUtils.hit(this.atk, e1);
                 if (this.atk.isSuccess()) {
+                    var var127: Int;
                     if (e1 == null) {
                         var127 = this.dir;
                     } else {

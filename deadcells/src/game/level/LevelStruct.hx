@@ -420,21 +420,18 @@ class LevelStruct {
     }
 
     public function createExit(dest: String, templateId: String, group: Null<Int>, id: String): RoomNode {
-        var ex1: String;
-        var var15: String;
-        var moddedExit: RoomNode;
-        var n: RoomNode;
-        var var37: String;
         if (pr.Game.ME.nextLevelOverridenExit != null && pr.Game.ME.nextLevelOverridenExit.exists(dest)) {
             var _newExitMap: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; } = pr.Game.ME.nextLevelOverridenExit.get(dest);
             var _newLvl: String = null;
             var _newId: String = "";
             var ex: { function hasNext(): Bool; function next(): String; } = _newExitMap.keys();
             while (ex.hasNext()) {
+                var ex1: String;
                 ex1 = ex.next();
                 _newLvl = ex1;
                 _newId = _newExitMap.get(ex1);
             }
+            var var15: String;
             if (_newId == "") {
                 var15 = id;
             } else {
@@ -442,6 +439,7 @@ class LevelStruct {
             }
             _newId = var15;
             if (_newLvl != null) {
+                var moddedExit: RoomNode;
                 if (templateId != null) {
                     moddedExit = this.createNode(null, templateId, null, _newId);
                 } else {
@@ -452,9 +450,11 @@ class LevelStruct {
                 return moddedExit;
             }
         }
+        var n: RoomNode;
         if (templateId != null) {
             n = this.createNode(null, templateId, null, id);
         } else {
+            var var37: String;
             if (id == null) {
                 var37 = dest;
             } else {
@@ -475,31 +475,27 @@ class LevelStruct {
     }
 
     public function listBetween(start: String, ends: Dynamic, minSpawnDist: Null<Int> = 0): Array<RoomNode> {
-        var ends1: Array<Dynamic>;
-        var var6: String;
-        var e: RoomNode;
-        var var31: String;
-        var var32: String;
-        var p: RoomNode;
-        var var35: String;
-        var var36: String;
-        var indexOf2: Int;
         var s: RoomNode = this.getId(start);
         var a: Array<RoomNode> = ([] : Array<RoomNode>);
+        var ends1: Array<Dynamic>;
         if (Std.is(ends, String)) {
             ends1 = [ends];
         } else {
             ends1 = ends;
         }
         for (end in ends1) {
+            var var6: String;
             if (end == null) {
                 var6 = null;
             } else {
                 var6 = Std.string(end);
             }
+            var e: RoomNode;
             e = this.getId(var6);
             if (e == s) {
+                var var31: String;
                 var31 = "Start and end are the same room. Start id " + start + " - end id ";
+                var var32: String;
                 if (end == null) {
                     var32 = null;
                 } else {
@@ -508,9 +504,12 @@ class LevelStruct {
                 throw var31 + var32;
             }
             while (e != s) {
+                var p: RoomNode;
                 p = e.parent;
                 if (p == null) {
+                    var var35: String;
                     var35 = start + " is not a parent of ";
+                    var var36: String;
                     if (end == null) {
                         var36 = null;
                     } else {
@@ -518,6 +517,7 @@ class LevelStruct {
                     }
                     throw var35 + var36;
                 }
+                var indexOf2: Int;
                 indexOf2 = a.indexOf(e, null);
                 if (indexOf2 < 0 && e.spawnDistance >= cast(minSpawnDist, Int)) {
                     a.push(e);
@@ -607,7 +607,6 @@ class LevelStruct {
     }
 
     public function createCursedChestNodes(baseChance: Float): Array<RoomNode> {
-        var var32: Float;
         var spawnMul: Int = 1;
         var bonusChance: Float = 0.0;
         if (this.user != null && this.user.game != null) {
@@ -621,6 +620,7 @@ class LevelStruct {
             i++;
             var rng2: Rand = this.rng;
             var seed2: Float = rng2.seed;
+            var var32: Float;
             var32 = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var32;
             if (((Std.int(var32) & 1073741823) : Int) % 10007 / 10007.0 < (chance < 0.0 ? 0.0 : (chance > 1.0 ? 1.0 : chance))) {
@@ -703,11 +703,9 @@ class LevelStruct {
     }
 
     public function addTeleports(): Void {
-        var var10: Bool;
-        var var23: ((Dynamic, Dynamic) -> Int);
-        var nRType: String;
         var var2: Null<Int> = 12;
         var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
+        var var10: Bool;
         if (var2 != null) {
             var10 = lInfosFlagsProps.genFlags & 1 << cast(var2, Int) != 0;
         } else {
@@ -735,6 +733,7 @@ class LevelStruct {
             }
         }
         var sorted: Array<RoomNode> = var15;
+        var var23: ((Dynamic, Dynamic) -> Int);
         if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
             var23 = null;
         } else {
@@ -752,6 +751,7 @@ class LevelStruct {
         for (n_it in sorted) {
             n = n_it;
             if (n.calcTypeDistance("Teleport", true) > 2) {
+                var nRType: String;
                 nRType = n.rType;
                 switch (nRType) {
                     case "ATInterRoom", "AncientTempleCells", "AncientTempleSwitch", "BankEntrance", "BossRushTreasure", "BuyableTreasure", "BuyableCellBonus", "CellTreasure", "TimedTreasure", "EliteJail", "EntranceTeleport", "GenericZDoor", "Lore", "NoScrollsParent", "ScoreDoor", "ScoringTreasure", "Special", "SpecialPauseGameTime", "SubTeleport", "Teleport", "TimedDoor", "TubeEntrance", "TwitchDoor":
@@ -800,10 +800,6 @@ class LevelStruct {
     }
 
     public function pickRandomLoreRoom(a: Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }>): { @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; } {
-        var var91: Int;
-        var proba: Int;
-        var var93: Int;
-        var var92: Int;
         var rlist: RandList = new RandList(this.rng.random, cast null);
         var var8: Int = 0;
         while (var8 < a.length) {
@@ -813,8 +809,11 @@ class LevelStruct {
             if (!tool.StoryManager.DEBUG_LORE && !this.canGenerateThisLoreRoom(e)) {
                 continue;
             }
+            var proba: Int;
+            var var93: Int;
             if (tool.StoryManager.DEBUG_LORE) {
                 var9 = e.rarity;
+                var var91: Int;
                 switch (var9) {
                     case 0:
                         proba = 1;
@@ -837,6 +836,7 @@ class LevelStruct {
                 var93 = var91;
             } else {
                 var eRarity: Int = e.rarity;
+                var var92: Int;
                 switch (eRarity) {
                     case 0:
                         proba = 100;
@@ -962,9 +962,6 @@ class LevelStruct {
     }
 
     public function buildLoreRooms(): Void {
-        var var31: Bool;
-        var var95: Bool;
-        var id2: String;
         var all: Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }> = ([] : Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }>);
         var e: { @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; } = null;
         for (e_it in (cast (cast (Data.loreRoom.all)) : Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }>)) {
@@ -987,9 +984,11 @@ class LevelStruct {
         if (l1 != null) {
             this.addLoreRoom(l1, null);
         }
+        var var95: Bool;
         if (this.user != null && this.user.game != null && this.user.game.spawnMimicInNextLevel && !this.user.game.get_isInSubMode()) {
             var var28: Null<Int> = 0;
             var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
+            var var31: Bool;
             if (null != null) {
                 var31 = lInfosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
             } else {
@@ -1014,6 +1013,7 @@ class LevelStruct {
         if (var95) {
             var var99: Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }> = ([] : Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }>);
             for (var15 in (cast (cast (Data.loreRoom.all)) : Array<{ @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<Dynamic>; @:optional var fxEmitters: Array<Dynamic>; @:optional var levels: Array<Dynamic>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<Dynamic>; var status: Int; var structMode: Int; }>)) {
+                var id2: String;
                 id2 = (var15 : Data.LoreRoom).room.id;
                 if (id2 == "MimicEscapedRoom") {
                     var99.push(var15);
@@ -1228,7 +1228,6 @@ class LevelStruct {
     }
 
     public function applyDifficulty(): Void {
-        var n: Int;
         if (this.user.br_exitsLocked()) {
             var var4: Array<RoomNode> = ([] : Array<RoomNode>);
             for (var11 in this.all) {
@@ -1238,6 +1237,7 @@ class LevelStruct {
             }
             var exits: Array<RoomNode> = var4;
             if (exits.length > 1) {
+                var n: Int;
                 n = 1;
                 while (n > 0) {
                     if (exits.length <= 0) {

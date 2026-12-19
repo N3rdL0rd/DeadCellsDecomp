@@ -137,13 +137,13 @@ class MLib {
     }
 
     public static function floatToStringPrecision(n: Float, prec: Int): String {
-        var var16: String;
         var var2: Int = Math.round(n * Math.pow(10.0, prec));
         n = var2;
         var str: String = "" + n;
         var len: Int = str.length;
         if (prec >= len) {
             while (len < prec) {
+                var var16: String;
                 var16 = "0" + str;
                 str = var16;
                 len++;

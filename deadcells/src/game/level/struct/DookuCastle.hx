@@ -169,17 +169,17 @@ class DookuCastle extends level.LevelStruct {
     }
 
     public function getSpecialRoom(floor: SpecialRoomFloor, uid: String, outside: Bool = false): RoomNode {
-        var rn: RoomNode;
-        var nodes: Array<RoomNode>;
-        var canHaveBlackBridge: Bool;
-        var corridor: RoomNode;
-        var room: RoomNode;
-        var treasure: RoomNode;
         var id: String = (this.chosenSpecialRooms.get(floor) : Array<Dynamic>).shift();
         var group: Int = (outside ? 121 : 119);
+        var rn: RoomNode;
         if (id == null) {
             rn = super.createNode("Teleport", null, group, uid);
         } else {
+            var nodes: Array<RoomNode>;
+            var canHaveBlackBridge: Bool;
+            var corridor: RoomNode;
+            var room: RoomNode;
+            var treasure: RoomNode;
             switch (id) {
                 case "cursed treasure":
                     nodes = super.createCursedChestNodes(0.1);
@@ -249,8 +249,6 @@ class DookuCastle extends level.LevelStruct {
     }
 
     public function buildBigRoomAfter(ref: RoomNode, minSize: Int, maxSize: Int, numberOfExits: Int, endRoom: Bool = true, endExit: Bool = true): { var exits: Array<RoomNode>; var rooms: Array<RoomNode>; var size: Int; } {
-        var room: RoomNode;
-        var exit: RoomNode;
         var bigRoom: { var exits: Array<RoomNode>; var rooms: Array<RoomNode>; var size: Int; } = { rooms: ([] : Array<RoomNode>), exits: ([] : Array<RoomNode>), size: 0 };
         var roomsToExitFrom: Array<RoomNode> = ([] : Array<RoomNode>);
         var rng2: Rand = this.rng;
@@ -264,6 +262,7 @@ class DookuCastle extends level.LevelStruct {
         lastRoomCreated = roomTrans;
         bigRoom.rooms.push(roomTrans);
         var i: Int = 0;
+        var room: RoomNode;
         while (i < segmentCount) {
             i++;
             room = super.createNode("Combat", null, 122, null).addAfter(lastRoomCreated, null);
@@ -274,6 +273,7 @@ class DookuCastle extends level.LevelStruct {
         roomTrans = super.createNode("Corridor", null, 122, "bigRoom" + this.bigRoomCount + "-TransEnd").addAfter(lastRoomCreated, null);
         lastRoomCreated = roomTrans;
         bigRoom.rooms.push(roomTrans);
+        var exit: RoomNode;
         if (endRoom) {
             var roomEnd: RoomNode = super.createNode("Combat", null, 123, "bigRoom" + this.bigRoomCount + "-End").addAfter(roomTrans, null);
             bigRoom.rooms.push(roomEnd);
@@ -306,10 +306,6 @@ class DookuCastle extends level.LevelStruct {
     }
 
     public override function addTeleports(): Void {
-        var var14: ((Dynamic, Dynamic) -> Int);
-        var group: Int;
-        var tp: RoomNode;
-        var nRType: String;
         var var1: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var9 in this.all) {
             if (!var9.isInZBranch()) {
@@ -317,6 +313,7 @@ class DookuCastle extends level.LevelStruct {
             }
         }
         var sorted: Array<RoomNode> = var1;
+        var var14: ((Dynamic, Dynamic) -> Int);
         if (((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance)) == null) {
             var14 = null;
         } else {
@@ -324,8 +321,11 @@ class DookuCastle extends level.LevelStruct {
         }
         sorted.sort(var14);
         for (n in sorted) {
+            var group: Int;
             group = (n.flags & 8 != 0 ? 121 : 119);
+            var tp: RoomNode;
             tp = null;
+            var nRType: String;
             nRType = n.rType;
             switch (nRType) {
                 case "CursedTreasure", "Shop", "ShopMimic", "Treasure":

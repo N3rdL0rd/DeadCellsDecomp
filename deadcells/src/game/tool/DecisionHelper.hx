@@ -73,10 +73,10 @@ class DecisionHelper {
     }
 
     public function score(cb: ((Dynamic) -> Float)): Void {
-        var var17: tool.DecisionHelper.DecisionElement;
         var elementsCount2: Int = this.elementsCount;
         for (i in 0...elementsCount2) {
             if (!this.all[i].out) {
+                var var17: tool.DecisionHelper.DecisionElement;
                 var17 = this.all[i];
                 var17.score += cb(this.all[i].item);
             }
@@ -164,7 +164,6 @@ class DecisionHelper {
     }
 
     public function getScoredRandom<T>(rnd: ((Float, Float, ?Null<Bool>) -> Float)): T {
-        var curEntryPct: Float;
         var totalScore: Float = 0.0;
         var elementsCount2: Int = this.elementsCount;
         for (i in 0...elementsCount2) {
@@ -184,6 +183,7 @@ class DecisionHelper {
             if (this.all[i].out) {
                 continue;
             }
+            var curEntryPct: Float;
             curEntryPct = this.all[i].score * pct;
             if (chance >= total && chance < total + curEntryPct) {
                 return cast (this.all[i].item);

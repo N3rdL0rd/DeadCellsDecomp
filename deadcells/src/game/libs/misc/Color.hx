@@ -5,8 +5,6 @@ class Color {
     public static var WHITE: { var b: Int; var g: Int; var r: Int; } = {r: 255, g: 255, b: 255};
 
     public static function capInt(c: Int, sat: Float, lum: Float): Int {
-        var var44: Float;
-        var var11: Float;
         var var82: Int = 0;
         var var83: Int = 0;
         var var84: Int = 0;
@@ -19,6 +17,7 @@ class Color {
         var var39: Float = var39i / 255.0;
         var var41: Float = var41i / 255.0;
         var var43: Float = var43i / 255.0;
+        var var44: Float;
         if (var41 >= var39 && var43 >= var39) {
             var44 = var39;
         } else {
@@ -28,6 +27,7 @@ class Color {
                 var44 = var43;
             }
         }
+        var var11: Float;
         if (var39 >= var41 && var39 >= var43) {
             var11 = var39;
         } else {
@@ -115,11 +115,10 @@ class Color {
         return var84 << 16 | var83 << 8 | var82;
     }
     public static function hue(c: { var b: Int; var g: Int; var r: Int; }, f: Float): { var b: Int; var g: Int; var r: Int; } {
-        var var34: Float;
-        var var8: Float;
         var var27: Float = c.r / 255.0;
         var var30: Float = c.g / 255.0;
         var var33: Float = c.b / 255.0;
+        var var34: Float;
         if (var30 >= var27 && var33 >= var27) {
             var34 = var27;
         } else {
@@ -129,6 +128,7 @@ class Color {
                 var34 = var33;
             }
         }
+        var var8: Float;
         if (var27 >= var30 && var27 >= var33) {
             var8 = var27;
         } else {
@@ -224,16 +224,13 @@ class Color {
     }
 
     public static function brightness(c: { var b: Int; var g: Int; var r: Int; }, delta: Float): { var b: Int; var g: Int; var r: Int; } {
-        var var34: Float;
-        var var8: Float;
-        var var66: Float;
-        var var73: Float;
         var var100: Float = 0.0;
         var var101: Float = 0.0;
         var var102: Float = 0.0;
         var var27: Float = c.r / 255.0;
         var var30: Float = c.g / 255.0;
         var var33: Float = c.b / 255.0;
+        var var34: Float;
         if (var30 >= var27 && var33 >= var27) {
             var34 = var27;
         } else {
@@ -243,6 +240,7 @@ class Color {
                 var34 = var33;
             }
         }
+        var var8: Float;
         if (var27 >= var30 && var27 >= var33) {
             var8 = var27;
         } else {
@@ -278,6 +276,7 @@ class Color {
                 var10 -= 1.0;
             }
         }
+        var var66: Float;
         if (delta < 0.0) {
             var66 = var8 + delta;
             if (var8 + delta < 0.0) {
@@ -289,6 +288,7 @@ class Color {
                 var66 = var8 + delta;
             } else {
                 var66 = 1.0;
+                var var73: Float;
                 var73 = var11 - (delta - d);
                 var11 = var73;
                 if (var73 < 0.0) {

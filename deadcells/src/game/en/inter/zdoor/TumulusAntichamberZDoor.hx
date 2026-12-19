@@ -60,22 +60,22 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
     }
 
     public function close(delayMs: Null<Int> = 2000): Void {
-        var var8: (Void -> Float);
-        var var10: ((Float) -> Void);
-        var var14: Null<Float>;
         this.state = 2;
         this.lockFactor = 1.0;
         var tw2: Tweenie = this.tw;
         var var7: (Void -> Dynamic) = () -> this.fxLockFactor;
+        var var8: (Void -> Float);
         if (var7 == null) {
             var8 = null;
         } else {
             var8 = () -> cast(var7(), Float);
         }
         var var9: ((Dynamic) -> Void) = (_setV) -> this.fxLockFactor = cast(_setV, Float);
+        var var10: ((Float) -> Void);
         var10 = var9;
         var lockFactor2: Float = this.lockFactor;
         var var12: TType = TType.TLinear;
+        var var14: Null<Float>;
         if (delayMs != null) {
             var14 = (cast(delayMs, Int) : Float);
         } else {
@@ -197,22 +197,10 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
 
     public function getGlowColorAccordingCurrentRoom(): Int {
         var var2: Room;
-        var var4: LevelMap;
-        var var13: Room;
-        var var15: LevelMap;
-        var var22: Room;
-        var var24: LevelMap;
-        var var29: Room;
-        var var31: LevelMap;
-        var var38: Room;
-        var var40: LevelMap;
-        var var48: Room;
-        var var50: LevelMap;
-        var var57: Room;
-        var var59: LevelMap;
         if (this._level == null) {
             var2 = null;
         } else {
+            var var4: LevelMap;
             if (this._level == null) {
                 var4 = null;
             } else {
@@ -221,9 +209,11 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
             var2 = var4.getRoomAt(this.cx, this.cy);
         }
         if (var2.rGroup != 88) {
+            var var13: Room;
             if (this._level == null) {
                 var13 = null;
             } else {
+                var var15: LevelMap;
                 if (this._level == null) {
                     var15 = null;
                 } else {
@@ -232,9 +222,11 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                 var13 = var15.getRoomAt(this.cx, this.cy);
             }
             if (var13.rGroup != 90) {
+                var var22: Room;
                 if (this._level == null) {
                     var22 = null;
                 } else {
+                    var var24: LevelMap;
                     if (this._level == null) {
                         var24 = null;
                     } else {
@@ -243,9 +235,11 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                     var22 = var24.getRoomAt(this.cx, this.cy);
                 }
                 if (var22.rTemplate != "TumulusSalleTresor") {
+                    var var29: Room;
                     if (this._level == null) {
                         var29 = null;
                     } else {
+                        var var31: LevelMap;
                         if (this._level == null) {
                             var31 = null;
                         } else {
@@ -254,9 +248,11 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                         var29 = var31.getRoomAt(this.cx, this.cy);
                     }
                     if (var29.rTemplate != "TumulusSalleTresorLoot") {
+                        var var38: Room;
                         if (this._level == null) {
                             var38 = null;
                         } else {
+                            var var40: LevelMap;
                             if (this._level == null) {
                                 var40 = null;
                             } else {
@@ -265,9 +261,11 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                             var38 = var40.getRoomAt(this.cx, this.cy);
                         }
                         if (var38.rTemplate != "TumulusPlantsBlood") {
+                            var var48: Room;
                             if (this._level == null) {
                                 var48 = null;
                             } else {
+                                var var50: LevelMap;
                                 if (this._level == null) {
                                     var50 = null;
                                 } else {
@@ -276,9 +274,11 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                 var48 = var50.getRoomAt(this.cx, this.cy);
                             }
                             if (var48.rTemplate != "FlyingSword") {
+                                var var57: Room;
                                 if (this._level == null) {
                                     var57 = null;
                                 } else {
+                                    var var59: LevelMap;
                                     if (this._level == null) {
                                         var59 = null;
                                     } else {
@@ -313,15 +313,15 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
     }
 
     public override function minimapTracking(): Void {
-        var var9: Bool;
-        var var19: Int;
         var map2: LevelMap = this._level.map;
         var var14: Int = this.cx + this.cy * map2.wid;
+        var var9: Bool;
         if (var14 >= map2.fastSpots.length) {
             var9 = false;
         } else {
             var var10: SpotFlags = map2.fastSpots[var14];
             if (var10 != null) {
+                var var19: Int;
                 if (31 < 24) {
                     var19 = var10.high;
                 } else {
@@ -372,14 +372,10 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
     }
 
     public override function postUpdate(): Void {
-        var var4: Float;
-        var var23: Float;
-        var var38: Float;
-        var var49: Float;
-        var frame: Int;
         super.postUpdate();
         var hsFront2: HSprite = this.hsFront;
         hsFront2.posChanged = true;
+        var var4: Float;
         if (this.spr != null) {
             var4 = this.spr.x;
         } else {
@@ -387,6 +383,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
         }
         hsFront2.x = var4;
         hsFront2.posChanged = true;
+        var var23: Float;
         if (this.spr != null) {
             var23 = this.spr.y;
         } else {
@@ -399,6 +396,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
         if (this.hsDoor != null) {
             var hsDoor2: HSprite = this.hsDoor;
             hsDoor2.posChanged = true;
+            var var38: Float;
             if (this.spr != null) {
                 var38 = this.spr.x;
             } else {
@@ -406,6 +404,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
             }
             hsDoor2.x = var38 + 131.0;
             hsDoor2.posChanged = true;
+            var var49: Float;
             if (this.spr != null) {
                 var49 = this.spr.y;
             } else {
@@ -415,6 +414,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
             var animLength: Int = this.hsDoor.group.anim.length;
             var var10: Int = Math.round(animLength * (1.0 - this.fxLockFactor));
             var var12: Int = animLength - 1;
+            var frame: Int;
             if (var10 < 0) {
                 frame = 0;
             } else {
@@ -431,142 +431,54 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
     }
 
     public override function fixedUpdate(): Void {
-        var var14: Bool;
-        var var13: LevelMap;
-        var hCx: Int;
-        var hCy: Int;
-        var var96: Bool;
-        var var103: Int;
-        var var114: Int;
-        var var123: Int;
-        var var134: Int;
-        var var135: Int;
-        var var30: Int;
-        var var31: Int;
-        var var32: Int;
-        var var137: LevelMap;
-        var var17: LevelMap;
-        var var38: Bool;
-        var var223: LevelMap;
-        var var225: Int;
-        var var228: Int;
-        var var41: Bool;
-        var var42: SpotFlags;
-        var var233: Int;
-        var var239: LevelMap;
-        var var36: LevelMap;
-        var var45: Bool;
-        var var330: LevelMap;
-        var var332: Int;
-        var var335: Int;
-        var var46: Bool;
-        var var340: SpotFlags;
-        var var344: Int;
-        var var349: Bool;
-        var var352: Int;
-        var var353: Int;
-        var var355: Int;
-        var var357: Int;
-        var var358: Bool;
-        var var359: Int;
-        var var360: Int;
-        var var361: Int;
-        var var362: Int;
-        var var364: Int;
-        var var368: Int;
-        var var50: Int;
-        var var51: Int;
-        var var369: Bool;
-        var var53: Int;
-        var var372: LevelMap;
-        var wid2: Int;
-        var var391: Bool;
-        var wid3: Int;
-        var var405: LevelMap;
-        var var59: Bool;
-        var var459: LevelMap;
-        var var461: Int;
-        var wid4: Int;
-        var var464: Int;
-        var var61: Bool;
-        var var469: SpotFlags;
-        var var473: Int;
-        var var479: Int;
-        var var485: Int;
-        var var488: LevelMap;
-        var wid5: Int;
-        var var510: Bool;
-        var wid6: Int;
-        var var524: LevelMap;
-        var var579: Bool;
-        var var581: LevelMap;
-        var var583: Int;
-        var wid7: Int;
-        var var586: Int;
-        var var589: Bool;
-        var var592: SpotFlags;
-        var var596: Int;
-        var var602: Int;
-        var var606: Int;
-        var var607: Int;
-        var var608: Int;
-        var var609: Int;
-        var var62: ((Int, Int) -> Bool);
-        var var613: Int;
-        var var614: Int;
-        var var616: Int;
-        var var618: Int;
-        var var619: Bool;
-        var var620: Int;
-        var var621: Int;
-        var var622: Int;
-        var var623: Int;
-        var var627: Int;
-        var var631: Int;
-        var var632: Int;
-        var var633: Int;
-        var var634: Bool;
-        var var637: Int;
-        var var641: Int;
-        var var647: Int;
-        var var651: Int;
-        var var657: Float;
-        var var659: Float;
-        var var669: Float;
-        var var682: Float;
-        var var688: Bool;
         super.fixedUpdate();
         var h: en.Hero = this._level.game.hero;
+        var var96: Bool;
         if (h != null && h.life > 0 && !h.destroyed && this.state == 0) {
+            var var14: Bool;
             if (!Std.is(h, en.inter.Door) && !Std.is(h, en.active.EtheralDoorSocle)) {
                 var14 = false;
             } else {
+                var var13: LevelMap;
                 if (this._level == null) {
                     var13 = null;
                 } else {
                     var13 = this._level.map;
                 }
+                var hCx: Int;
                 hCx = h.cx;
+                var hCy: Int;
                 hCy = h.cy;
                 var14 = hCx < 0 || hCx >= var13.wid || hCy < 0 || hCy >= var13.hei || var13.collisions[hCx + hCy * var13.wid] & 1 != 0;
             }
             if (var14) {
                 var96 = super.sightCheckCase(h.cx - 1, h.cy, false, null) || super.sightCheckCase(h.cx + 1, h.cy, false, null);
             } else {
+                var var103: Int;
                 var103 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var var114: Int;
                 var114 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var var123: Int;
                 var123 = Std.int((h.cx + h.xr) * 24.0 / 24.0);
+                var var134: Int;
                 var134 = Std.int(((h.cy + h.yr) * 24.0 - h.hei * 0.5) / 24.0);
                 if (null != null) {
+                    var var135: Int;
                     var135 = var103;
+                    var var30: Int;
                     var30 = var114;
+                    var var31: Int;
                     var31 = var123;
+                    var var32: Int;
                     var32 = var134;
+                    var var137: LevelMap;
                     if (this._level == null) {
                         var137 = null;
                     } else {
                         var137 = this._level.map;
                     }
+                    var var17: LevelMap;
+                    var var38: Bool;
                     if (var103 >= 0 && var103 < var137.wid && var114 >= 0 && var114 < var137.hei) {
                         if (var103 < 0 || var103 >= var137.wid || var114 < 0 || var114 >= var137.hei || var137.collisions[var103 + var114 * var137.wid] & 1 != 0 && var137.collisions[var103 + var114 * var137.wid] & 4 == 0) {
                             if (false) {
@@ -618,19 +530,25 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                             var38 = false;
                         }
                     }
+                    var var41: Bool;
                     if (!var38) {
+                        var var223: LevelMap;
                         if (this._level == null) {
                             var223 = null;
                         } else {
                             var223 = this._level.map;
                         }
+                        var var225: Int;
                         var225 = cast(null, Int);
+                        var var228: Int;
                         var228 = var103 + var114 * var223.wid;
                         if (var228 >= var223.fastSpots.length) {
                             var41 = false;
                         } else {
+                            var var42: SpotFlags;
                             var42 = var223.fastSpots[var228];
                             if (var42 != null) {
+                                var var233: Int;
                                 if (var225 > 31) {
                                     var233 = var42.high;
                                 } else {
@@ -644,12 +562,16 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                     } else {
                         var41 = true;
                     }
+                    var var349: Bool;
                     if (var41) {
+                        var var239: LevelMap;
                         if (this._level == null) {
                             var239 = null;
                         } else {
                             var239 = this._level.map;
                         }
+                        var var36: LevelMap;
+                        var var45: Bool;
                         if (var123 >= 0 && var123 < var239.wid && var134 >= 0 && var134 < var239.hei) {
                             if (var123 < 0 || var123 >= var239.wid || var134 < 0 || var134 >= var239.hei || var239.collisions[var123 + var134 * var239.wid] & 1 != 0 && var239.collisions[var123 + var134 * var239.wid] & 4 == 0) {
                                 if (false) {
@@ -701,19 +623,25 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                 var45 = false;
                             }
                         }
+                        var var46: Bool;
                         if (!var45) {
+                            var var330: LevelMap;
                             if (this._level == null) {
                                 var330 = null;
                             } else {
                                 var330 = this._level.map;
                             }
+                            var var332: Int;
                             var332 = cast(null, Int);
+                            var var335: Int;
                             var335 = var123 + var134 * var330.wid;
                             if (var335 >= var330.fastSpots.length) {
                                 var46 = false;
                             } else {
+                                var var340: SpotFlags;
                                 var340 = var330.fastSpots[var335];
                                 if (var340 != null) {
+                                    var var344: Int;
                                     if (var332 > 31) {
                                         var344 = var340.high;
                                     } else {
@@ -734,10 +662,15 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                     if (var349) {
                         var96 = false;
                     } else {
+                        var var352: Int;
                         var352 = var134 - var114;
+                        var var353: Int;
                         var353 = var123 - var103;
+                        var var355: Int;
                         var355 = (var352 < 0 ? -var352 : var352);
+                        var var357: Int;
                         var357 = (var353 < 0 ? -var353 : var353);
+                        var var358: Bool;
                         var358 = var355 > var357;
                         if (var355 > var357) {
                             var135 = var114;
@@ -746,36 +679,52 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                             var32 = var123;
                         }
                         if (var31 < var135) {
+                            var var359: Int;
                             var359 = var135;
                             var135 = var31;
                             var31 = var359;
+                            var var360: Int;
                             var360 = var30;
                             var30 = var32;
                             var32 = var360;
                         }
+                        var var361: Int;
                         var361 = var31 - var135;
+                        var var362: Int;
                         var362 = var32 - var30;
+                        var var364: Int;
                         var364 = Math.floor((var32 - var30 < 0 ? -var362 : var362));
+                        var var368: Int;
                         var368 = Math.floor(var361 / 2.0);
+                        var var50: Int;
                         var50 = var30;
+                        var var51: Int;
                         var51 = (var30 < var32 ? 1 : -1);
+                        var var369: Bool;
                         var369 = true;
                         if (var358) {
+                            var var53: Int;
                             var53 = var31 + 1;
                             for (var370 in var135...var53) {
+                                var var372: LevelMap;
                                 if (this._level == null) {
                                     var372 = null;
                                 } else {
                                     var372 = this._level.map;
                                 }
+                                var var405: LevelMap;
+                                var var59: Bool;
                                 if (var50 >= 0 && var50 < var372.wid && var370 >= 0 && var370 < var372.hei) {
+                                    var var391: Bool;
                                     if (var50 >= 0 && var50 < var372.wid && var370 >= 0 && var370 < var372.hei) {
+                                        var wid2: Int;
                                         wid2 = var372.wid;
                                         var391 = var372.collisions[var50 + var370 * var372.wid] & 1 != 0;
                                     } else {
                                         var391 = true;
                                     }
                                     if (var391) {
+                                        var wid3: Int;
                                         wid3 = var372.wid;
                                         if (var372.collisions[var50 + var370 * var372.wid] & 4 == 0) {
                                             if (false) {
@@ -830,20 +779,27 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                         var59 = false;
                                     }
                                 }
+                                var var61: Bool;
                                 if (!var59) {
+                                    var var459: LevelMap;
                                     if (this._level == null) {
                                         var459 = null;
                                     } else {
                                         var459 = this._level.map;
                                     }
+                                    var var461: Int;
                                     var461 = cast(null, Int);
+                                    var wid4: Int;
                                     wid4 = var459.wid;
+                                    var var464: Int;
                                     var464 = var50 + var370 * var459.wid;
                                     if (var464 >= var459.fastSpots.length) {
                                         var61 = false;
                                     } else {
+                                        var var469: SpotFlags;
                                         var469 = var459.fastSpots[var464];
                                         if (var469 != null) {
+                                            var var473: Int;
                                             if (var461 > 31) {
                                                 var473 = var469.high;
                                             } else {
@@ -861,6 +817,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                     var369 = false;
                                     break;
                                 }
+                                var var479: Int;
                                 var479 = var368 - var364;
                                 var368 = var479;
                                 if (var479 < 0) {
@@ -869,21 +826,28 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                 }
                             }
                         } else {
+                            var var485: Int;
                             var485 = var31 + 1;
                             for (var486 in var135...var485) {
+                                var var488: LevelMap;
                                 if (this._level == null) {
                                     var488 = null;
                                 } else {
                                     var488 = this._level.map;
                                 }
+                                var var524: LevelMap;
+                                var var579: Bool;
                                 if (var486 >= 0 && var486 < var488.wid && var50 >= 0 && var50 < var488.hei) {
+                                    var var510: Bool;
                                     if (var486 >= 0 && var486 < var488.wid && var50 >= 0 && var50 < var488.hei) {
+                                        var wid5: Int;
                                         wid5 = var488.wid;
                                         var510 = var488.collisions[var486 + var50 * var488.wid] & 1 != 0;
                                     } else {
                                         var510 = true;
                                     }
                                     if (var510) {
+                                        var wid6: Int;
                                         wid6 = var488.wid;
                                         if (var488.collisions[var486 + var50 * var488.wid] & 4 == 0) {
                                             if (false) {
@@ -938,20 +902,27 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                         var579 = false;
                                     }
                                 }
+                                var var589: Bool;
                                 if (!var579) {
+                                    var var581: LevelMap;
                                     if (this._level == null) {
                                         var581 = null;
                                     } else {
                                         var581 = this._level.map;
                                     }
+                                    var var583: Int;
                                     var583 = cast(null, Int);
+                                    var wid7: Int;
                                     wid7 = var581.wid;
+                                    var var586: Int;
                                     var586 = var486 + var50 * var581.wid;
                                     if (var586 >= var581.fastSpots.length) {
                                         var589 = false;
                                     } else {
+                                        var var592: SpotFlags;
                                         var592 = var581.fastSpots[var586];
                                         if (var592 != null) {
+                                            var var596: Int;
                                             if (var583 > 31) {
                                                 var596 = var592.high;
                                             } else {
@@ -969,6 +940,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                     var369 = false;
                                     break;
                                 }
+                                var var602: Int;
                                 var602 = var368 - var364;
                                 var368 = var602;
                                 if (var602 < 0) {
@@ -980,20 +952,30 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                         var96 = var369;
                     }
                 } else {
+                    var var606: Int;
                     var606 = var103;
+                    var var607: Int;
                     var607 = var114;
+                    var var608: Int;
                     var608 = var123;
+                    var var609: Int;
                     var609 = var134;
+                    var var62: ((Int, Int) -> Bool);
                     if (false) {
                         var62 = this.isPositionEmptyWithoutOneWay;
                     } else {
                         var62 = this.isPositionEmpty;
                     }
                     if (var62(var103, var114) && var62(var123, var134)) {
+                        var var613: Int;
                         var613 = var134 - var114;
+                        var var614: Int;
                         var614 = var123 - var103;
+                        var var616: Int;
                         var616 = (var613 < 0 ? -var613 : var613);
+                        var var618: Int;
                         var618 = (var614 < 0 ? -var614 : var614);
+                        var var619: Bool;
                         var619 = var616 > var618;
                         if (var616 > var618) {
                             var606 = var114;
@@ -1002,27 +984,38 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                             var609 = var123;
                         }
                         if (var608 < var606) {
+                            var var620: Int;
                             var620 = var606;
                             var606 = var608;
                             var608 = var620;
+                            var var621: Int;
                             var621 = var607;
                             var607 = var609;
                             var609 = var621;
                         }
+                        var var622: Int;
                         var622 = var608 - var606;
+                        var var623: Int;
                         var623 = var609 - var607;
+                        var var627: Int;
                         var627 = Math.floor((var609 - var607 < 0 ? -var623 : var623));
+                        var var631: Int;
                         var631 = Math.floor(var622 / 2.0);
+                        var var632: Int;
                         var632 = var607;
+                        var var633: Int;
                         var633 = (var607 < var609 ? 1 : -1);
+                        var var634: Bool;
                         var634 = true;
                         if (var619) {
+                            var var637: Int;
                             var637 = var608 + 1;
                             for (var638 in var606...var637) {
                                 if (!var62(var632, var638)) {
                                     var634 = false;
                                     break;
                                 }
+                                var var641: Int;
                                 var641 = var631 - var627;
                                 var631 = var641;
                                 if (var641 < 0) {
@@ -1031,12 +1024,14 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
                                 }
                             }
                         } else {
+                            var var647: Int;
                             var647 = var608 + 1;
                             for (var648 in var606...var647) {
                                 if (!var62(var648, var632)) {
                                     var634 = false;
                                     break;
                                 }
+                                var var651: Int;
                                 var651 = var631 - var627;
                                 var631 = var651;
                                 if (var651 < 0) {
@@ -1054,14 +1049,19 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
         } else {
             var96 = false;
         }
+        var var688: Bool;
         if (var96) {
+            var var657: Float;
             if (h == null) {
                 var657 = 99999.0;
             } else {
+                var var659: Float;
                 if (h == null) {
                     var659 = 99999.0;
                 } else {
+                    var var669: Float;
                     var669 = this.cx + this.xr - (h.cx + h.xr);
+                    var var682: Float;
                     var682 = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
                     var659 = var669 * var669 + var682 * var682;
                 }
@@ -1081,13 +1081,6 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out6: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var state2: Int = this.state;
         if (state2 >= 0 && state2 < 128) {
@@ -1129,23 +1122,30 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(frozenLabelValue2, null);
             var var52: Int = ofString2.length + 1;
             if (var52 >= 0 && var52 < 128) {
+                var out6: haxe.io.BytesBuffer;
                 out6 = __ctx.out;
                 if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                     (@:privateAccess out6.__expand(0));
                 }
+                var b5: hl.Bytes;
                 b5 = (@:privateAccess out6.b);
+                var pos5: Int;
                 pos5 = (@:privateAccess out6.pos);
                 @:privateAccess out6.pos = pos5 + 1;
                 b5[pos5] = var52;
             } else {
+                var out7: haxe.io.BytesBuffer;
                 out7 = __ctx.out;
                 if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                     (@:privateAccess out7.__expand(0));
                 }
+                var b6: hl.Bytes;
                 b6 = (@:privateAccess out7.b);
+                var pos6: Int;
                 pos6 = (@:privateAccess out7.pos);
                 @:privateAccess out7.pos = pos6 + 1;
                 b6[pos6] = 128;
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
                     (@:privateAccess out8.__expand(0));
@@ -1226,7 +1226,6 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var9: String;
         super.unserialize(__ctx);
         var var15: Int = __ctx.input.get(__ctx.inPos++);
         if (var15 == 128) {
@@ -1239,6 +1238,7 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
             var26 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var9: String;
         if (var26 == 0) {
             var9 = null;
         } else {

@@ -39,25 +39,6 @@ class MobStatue extends Entity {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var114: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var118: LibGroup;
-        var var28: FrameData;
-        var var162: LibGroup;
-        var pivot3: SpritePivot;
-        var lib5: SpriteLib;
-        var groupName5: String;
-        var var193: LibGroup;
-        var lib6: SpriteLib;
-        var groupName6: String;
-        var var198: LibGroup;
-        var var201: FrameData;
-        var var59: h2d.col.IPoint;
-        var var359: h2d.col.IPoint;
         super.initGfx();
         var var70: Int = (Std.random(2) * 2 - 1 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var70) {
@@ -88,6 +69,7 @@ class MobStatue extends Entity {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = spr2.pivot;
                     pivot2.centerFactorX = spr2.lib.defaultCenterX;
                     pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -99,21 +81,28 @@ class MobStatue extends Entity {
                 spr2.groupName = "atkA";
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                var lib3: SpriteLib;
                 lib3 = spr2.lib;
+                var groupName2: String;
                 groupName2 = spr2.groupName;
+                var var114: LibGroup;
                 if (groupName2 == null) {
                     var114 = lib3.currentGroup;
                 } else {
                     var114 = lib3.groups.get(groupName2);
                 }
                 spr2.group = var114;
+                var lib2: SpriteLib;
                 lib2 = spr2.lib;
+                var groupName3: String;
                 groupName3 = spr2.groupName;
+                var var118: LibGroup;
                 if (groupName3 == null) {
                     var118 = lib2.currentGroup;
                 } else {
                     var118 = lib2.groups.get(groupName3);
                 }
+                var var28: FrameData;
                 if (var118 == null) {
                     var28 = null;
                 } else {
@@ -145,6 +134,7 @@ class MobStatue extends Entity {
             if (groupName4 == null || 0 < 0 || !lib4.groups.exists(groupName4) || (lib4.groups.get(groupName4) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName4;
             }
+            var var162: LibGroup;
             if (groupName4 == null) {
                 var162 = lib4.currentGroup;
             } else {
@@ -168,6 +158,7 @@ class MobStatue extends Entity {
                     spr3.lib.addChild(spr3);
                 }
                 if (spr3.pivot.isUndefined) {
+                    var pivot3: SpritePivot;
                     pivot3 = spr3.pivot;
                     pivot3.centerFactorX = spr3.lib.defaultCenterX;
                     pivot3.centerFactorY = spr3.lib.defaultCenterY;
@@ -179,21 +170,28 @@ class MobStatue extends Entity {
                 spr3.groupName = groupName4;
             }
             if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null) {
+                var lib5: SpriteLib;
                 lib5 = spr3.lib;
+                var groupName5: String;
                 groupName5 = spr3.groupName;
+                var var193: LibGroup;
                 if (groupName5 == null) {
                     var193 = lib5.currentGroup;
                 } else {
                     var193 = lib5.groups.get(groupName5);
                 }
                 spr3.group = var193;
+                var lib6: SpriteLib;
                 lib6 = spr3.lib;
+                var groupName6: String;
                 groupName6 = spr3.groupName;
+                var var198: LibGroup;
                 if (groupName6 == null) {
                     var198 = lib6.currentGroup;
                 } else {
                     var198 = lib6.groups.get(groupName6);
                 }
+                var var201: FrameData;
                 if (var198 == null) {
                     var201 = null;
                 } else {
@@ -231,6 +229,7 @@ class MobStatue extends Entity {
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
         var spr4: HSprite = this.spr;
+        var var59: h2d.col.IPoint;
         if (!spr4.destroyed && spr4.lib != null && spr4.groupName != null && spr4.frameData != null) {
             var frameData2: FrameData = spr4.frameData;
             spr4.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -267,6 +266,7 @@ class MobStatue extends Entity {
         spr4.rawTile.dy = var59.y;
         this.hei = spr4.rawTile.height;
         var spr5: HSprite = this.spr;
+        var var359: h2d.col.IPoint;
         if (!spr5.destroyed && spr5.lib != null && spr5.groupName != null && spr5.frameData != null) {
             var frameData3: FrameData = spr5.frameData;
             spr5.rawTile.setPosition(frameData3.x, frameData3.y);

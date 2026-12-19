@@ -65,39 +65,6 @@ class Richter extends en.Hero {
     }
 
     public override function initAnims(): Void {
-        var anim2: AnimManager;
-        var var40: Array<String>;
-        var var347: Null<Float>;
-        var anim3: AnimManager;
-        var var377: Array<String>;
-        var var379: Null<Float>;
-        var anim4: AnimManager;
-        var var412: Array<String>;
-        var var414: Null<Float>;
-        var anim5: AnimManager;
-        var var447: Array<String>;
-        var var449: Null<Float>;
-        var anim6: AnimManager;
-        var var525: Array<String>;
-        var var528: Null<Float>;
-        var anim7: AnimManager;
-        var var561: Array<String>;
-        var var564: Null<Float>;
-        var anim8: AnimManager;
-        var var597: Array<String>;
-        var var600: Null<Float>;
-        var anim9: AnimManager;
-        var var633: Array<String>;
-        var var636: Null<Float>;
-        var anim10: AnimManager;
-        var var669: Array<String>;
-        var var672: Null<Float>;
-        var anim11: AnimManager;
-        var var705: Array<String>;
-        var var708: Null<Float>;
-        var anim12: AnimManager;
-        var var741: Array<String>;
-        var var744: Null<Float>;
         super.initAnims();
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.load("atlas/beheadedRichterROB_tracks.json"));
         var get2: SpriteLib = Assets.lib.get("atlas/beheadedRichterROB.atlas");
@@ -1018,8 +985,11 @@ class Richter extends en.Hero {
         this.spr.get_anim().registerTransition("idle", "castA", "idleCastA", 1.5, null, null);
         this.spr.get_anim().registerTransition("castA", "idle", "castAIdle", 1.5, null, null);
         for (id in this.runAnims) {
+            var anim2: AnimManager;
             anim2 = this.spr.get_anim();
+            var var40: Array<String>;
             var40 = ["idle", id];
+            var var347: Null<Float>;
             var347 = 1.5;
             if (var347 == null) {
                 var347 = 1.0;
@@ -1030,8 +1000,11 @@ class Richter extends en.Hero {
                     anim2.registerTransition(var352, var357, "castAIdle", var347, false, null);
                 }
             }
+            var anim3: AnimManager;
             anim3 = this.spr.get_anim();
+            var var377: Array<String>;
             var377 = ["idle", id];
+            var var379: Null<Float>;
             var379 = 1.5;
             if (var379 == null) {
                 var379 = 1.0;
@@ -1042,8 +1015,11 @@ class Richter extends en.Hero {
                     anim3.registerTransition(var385, var391, "rise", var379, false, null);
                 }
             }
+            var anim4: AnimManager;
             anim4 = this.spr.get_anim();
+            var var412: Array<String>;
             var412 = ["idle", id];
+            var var414: Null<Float>;
             var414 = 1.5;
             if (var414 == null) {
                 var414 = 1.0;
@@ -1054,8 +1030,11 @@ class Richter extends en.Hero {
                     anim4.registerTransition(var420, var426, "rise", var414, false, null);
                 }
             }
+            var anim5: AnimManager;
             anim5 = this.spr.get_anim();
+            var var447: Array<String>;
             var447 = ["idle", id];
+            var var449: Null<Float>;
             var449 = 1.25;
             if (var449 == null) {
                 var449 = 1.0;
@@ -1072,8 +1051,11 @@ class Richter extends en.Hero {
             this.spr.get_anim().registerTransition("idle", id, "idleRun", null, null, null);
             this.spr.get_anim().registerTransition("runIdle", id, "idleRun", null, null, null);
             this.spr.get_anim().registerTransition("rollEnd", id, "rollRun", 0.75, null, null);
+            var anim6: AnimManager;
             anim6 = this.spr.get_anim();
+            var var525: Array<String>;
             var525 = ["idle", id];
+            var var528: Null<Float>;
             var528 = cast 2;
             if (var528 == null) {
                 var528 = 1.0;
@@ -1084,8 +1066,11 @@ class Richter extends en.Hero {
                     anim6.registerTransition(var534, var540, "blockEndDashShield", var528, false, null);
                 }
             }
+            var anim7: AnimManager;
             anim7 = this.spr.get_anim();
+            var var561: Array<String>;
             var561 = ["idle", id];
+            var var564: Null<Float>;
             var564 = cast 2;
             if (var564 == null) {
                 var564 = 1.0;
@@ -1096,8 +1081,11 @@ class Richter extends en.Hero {
                     anim7.registerTransition(var570, var576, "fightIdle", var564, false, null);
                 }
             }
+            var anim8: AnimManager;
             anim8 = this.spr.get_anim();
+            var var597: Array<String>;
             var597 = ["idle", id];
+            var var600: Null<Float>;
             var600 = cast 2;
             if (var600 == null) {
                 var600 = 1.0;
@@ -1108,8 +1096,11 @@ class Richter extends en.Hero {
                     anim8.registerTransition(var606, var612, "fightIdle", var600, false, null);
                 }
             }
+            var anim9: AnimManager;
             anim9 = this.spr.get_anim();
+            var var633: Array<String>;
             var633 = ["idle", id];
+            var var636: Null<Float>;
             var636 = cast 2;
             if (var636 == null) {
                 var636 = 1.0;
@@ -1120,8 +1111,11 @@ class Richter extends en.Hero {
                     anim9.registerTransition(var642, var648, "fightIdle", var636, false, null);
                 }
             }
+            var anim10: AnimManager;
             anim10 = this.spr.get_anim();
+            var var669: Array<String>;
             var669 = ["idle", id];
+            var var672: Null<Float>;
             var672 = cast 2;
             if (var672 == null) {
                 var672 = 1.0;
@@ -1132,8 +1126,11 @@ class Richter extends en.Hero {
                     anim10.registerTransition(var678, var684, "fightIdle", var672, false, null);
                 }
             }
+            var anim11: AnimManager;
             anim11 = this.spr.get_anim();
+            var var705: Array<String>;
             var705 = ["idle", id];
+            var var708: Null<Float>;
             var708 = cast 2;
             if (var708 == null) {
                 var708 = 1.0;
@@ -1144,8 +1141,11 @@ class Richter extends en.Hero {
                     anim11.registerTransition(var714, var720, "fightIdle", var708, false, null);
                 }
             }
+            var anim12: AnimManager;
             anim12 = this.spr.get_anim();
+            var var741: Array<String>;
             var741 = ["idle", id];
+            var var744: Null<Float>;
             var744 = cast 2;
             if (var744 == null) {
                 var744 = 1.0;
@@ -1173,39 +1173,39 @@ class Richter extends en.Hero {
     }
 
     public override function preUpdate(): Void {
-        var var3: LevelMap;
-        var var27: LevelMap;
-        var cx2: Int;
-        var var29: Int;
-        var yr2: Float;
-        var var9: LevelMap;
-        var groundYr: Float;
-        var var19: Bool;
-        var var52: LevelMap;
-        var var54: Int;
-        var var55: Int;
         super.preUpdate();
+        var var19: Bool;
         if (this._level != null) {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {
                 var3 = this._level.map;
             }
             if (var3 != null) {
+                var var27: LevelMap;
                 if (this._level == null) {
                     var27 = null;
                 } else {
                     var27 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var29: Int;
                 var29 = this.cy + 1;
+                var var52: LevelMap;
+                var var54: Int;
+                var var55: Int;
                 if (cx2 < 0 || cx2 >= var27.wid || var29 < 0 || var29 >= var27.hei || var27.collisions[cx2 + var29 * var27.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var9: LevelMap;
                     if (this._level == null) {
                         var9 = null;
                     } else {
                         var9 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var19 = true;
@@ -1249,10 +1249,8 @@ class Richter extends en.Hero {
     }
 
     public override function fixedUpdate(): Void {
-        var var2: LevelMap;
-        var var14: Bool;
-        var var8: LevelMap;
         super.fixedUpdate();
+        var var2: LevelMap;
         if (this._level == null) {
             var2 = null;
         } else {
@@ -1260,6 +1258,7 @@ class Richter extends en.Hero {
         }
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
+        var var14: Bool;
         if (cx2 >= 0 && cx2 < var2.wid && cy2 >= 0 && cy2 < var2.hei) {
             if (cx2 >= 0 && cx2 < var2.wid && cy2 >= 0 && cy2 < var2.hei) {
                 if (var2.collisions[cx2 + cy2 * var2.wid] & 8 != 0) {
@@ -1279,6 +1278,7 @@ class Richter extends en.Hero {
         }
         if (var14 && this.dy >= 0.0 && this.yr < 0.5 && (this.ignoreGround == null || this.cy >= this.ignoreGround.untilY)) {
             this.cy--;
+            var var8: LevelMap;
             if (this._level == null) {
                 var8 = null;
             } else {
@@ -1289,7 +1289,6 @@ class Richter extends en.Hero {
     }
 
     public override function postUpdate(): Void {
-        var var85: Float;
         super.postUpdate();
         var isRunning: Bool = super.isPlayingRunAnim();
         if (!isRunning) {
@@ -1302,6 +1301,7 @@ class Richter extends en.Hero {
         }
         if (this.cd.fastCheck.exists(-1793064960) && !this.cd._hasSetS(1577058304, 0.06, false)) {
             var get5: tool.Cooldown.CdInst = this.cd.fastCheck.get(-1793064960);
+            var var85: Float;
             if (get5 == null) {
                 var85 = 0.0;
             } else {
@@ -1345,10 +1345,9 @@ class Richter extends en.Hero {
     }
 
     public override function onTouchWall(wDir: Int): Void {
-        var var8: LevelMap;
         var var40: Bool;
-        var var44: LevelMap;
         if (this.affects[3].length > 0) {
+            var var8: LevelMap;
             if (this._level == null) {
                 var8 = null;
             } else {
@@ -1362,6 +1361,7 @@ class Richter extends en.Hero {
         }
         if (var40 && this.yr < 0.5) {
             this.cy--;
+            var var44: LevelMap;
             if (this._level == null) {
                 var44 = null;
             } else {
@@ -1377,16 +1377,16 @@ class Richter extends en.Hero {
     }
 
     public override function onPickupLoot(loot: en.Loot): Void {
-        var heartValue: Int;
-        var var16: Int;
-        var var11: Int;
-        var var12: Int;
         var activesManager: tool.hero.activeSkills.RichterActiveSkillsManager = (cast this.activeSkillsManager : tool.hero.activeSkills.RichterActiveSkillsManager);
         if (activesManager != null && Std.is(loot, en.loot.Heart)) {
             if (activesManager.hearts < tool.hero.activeSkills.RichterActiveSkillsManager.MAX_HEARTS) {
+                var heartValue: Int;
                 heartValue = ((cast loot : en.loot.Heart).big ? 5 : 1);
+                var var16: Int;
                 var16 = activesManager.hearts + heartValue;
+                var var11: Int;
                 var11 = tool.hero.activeSkills.RichterActiveSkillsManager.MAX_HEARTS;
+                var var12: Int;
                 if (var16 < var11) {
                     var12 = var16;
                 } else {

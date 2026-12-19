@@ -465,87 +465,24 @@ class KunaiMaster extends en.Mob {
 
     public override function inDetectArea(e: Entity): Bool {
         var var3: Float;
-        var var62: Float;
-        var var68: Float;
-        var var81: Float;
-        var var16: LevelMap;
-        var var108: Bool;
-        var var109: Bool;
-        var var25: Null<Int>;
-        var var2: Entity;
-        var var29: Bool;
-        var var112: LevelMap;
-        var eCx2: Int;
-        var eCy2: Int;
-        var var191: LevelMap;
-        var var21: LevelMap;
-        var var40: Bool;
-        var var277: LevelMap;
-        var var279: Int;
-        var var282: Int;
-        var var42: Bool;
-        var var43: SpotFlags;
-        var var290: Int;
-        var var296: LevelMap;
-        var var38: LevelMap;
-        var var44: Bool;
-        var var387: LevelMap;
-        var var389: Int;
-        var var392: Int;
-        var var45: Bool;
-        var var397: SpotFlags;
-        var var401: Int;
-        var var406: Bool;
-        var var416: Int;
-        var var417: Int;
-        var var52: Int;
-        var var429: LevelMap;
-        var wid2: Int;
-        var var448: Bool;
-        var wid3: Int;
-        var var462: LevelMap;
-        var var58: Bool;
-        var var516: LevelMap;
-        var var518: Int;
-        var wid4: Int;
-        var var521: Int;
-        var var60: Bool;
-        var var526: SpotFlags;
-        var var530: Int;
-        var var536: Int;
-        var var542: Int;
-        var var545: LevelMap;
-        var wid5: Int;
-        var var567: Bool;
-        var wid6: Int;
-        var var581: LevelMap;
-        var var636: Bool;
-        var var638: LevelMap;
-        var var640: Int;
-        var wid7: Int;
-        var var643: Int;
-        var var646: Bool;
-        var var649: SpotFlags;
-        var var653: Int;
-        var var659: Int;
-        var var61: ((Int, Int) -> Bool);
-        var var671: Int;
-        var var673: Int;
-        var var698: Int;
-        var var708: Int;
         if (e == null) {
             var3 = 99999.0;
         } else {
+            var var62: Float;
             if (e == null) {
                 var62 = 99999.0;
             } else {
+                var var68: Float;
                 var68 = this.cx + this.xr - (e.cx + e.xr);
+                var var81: Float;
                 var81 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                 var62 = var68 * var68 + var81 * var81;
             }
             var3 = Math.sqrt(var62);
         }
+        var var108: Bool;
         if ((cast 15) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= var3) {
+            var var16: LevelMap;
             if (this._level == null) {
                 var16 = null;
             } else {
@@ -557,6 +494,10 @@ class KunaiMaster extends en.Mob {
         } else {
             var108 = false;
         }
+        var var109: Bool;
+        var var25: Null<Int>;
+        var var2: Entity;
+        var var29: Bool;
         if (var108) {
             var109 = false;
             var25 = null;
@@ -564,12 +505,15 @@ class KunaiMaster extends en.Mob {
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var29 = false;
             } else {
+                var var112: LevelMap;
                 if (this._level == null) {
                     var112 = null;
                 } else {
                     var112 = this._level.map;
                 }
+                var eCx2: Int;
                 eCx2 = e.cx;
+                var eCy2: Int;
                 eCy2 = e.cy;
                 var29 = eCx2 < 0 || eCx2 >= var112.wid || eCy2 < 0 || eCy2 >= var112.hei || var112.collisions[eCx2 + eCy2 * var112.wid] & 1 != 0;
             }
@@ -591,11 +535,14 @@ class KunaiMaster extends en.Mob {
             var var32: Int = var166;
             var var33: Int = var175;
             var var34: Int = var188;
+            var var191: LevelMap;
             if (this._level == null) {
                 var191 = null;
             } else {
                 var191 = this._level.map;
             }
+            var var21: LevelMap;
+            var var40: Bool;
             if (var153 >= 0 && var153 < var191.wid && var166 >= 0 && var166 < var191.hei) {
                 if (var153 < 0 || var153 >= var191.wid || var166 < 0 || var166 >= var191.hei || var191.collisions[var153 + var166 * var191.wid] & 1 != 0 && var191.collisions[var153 + var166 * var191.wid] & 4 == 0) {
                     if (var109) {
@@ -647,19 +594,25 @@ class KunaiMaster extends en.Mob {
                     var40 = false;
                 }
             }
+            var var42: Bool;
             if (!var40) {
+                var var277: LevelMap;
                 if (this._level == null) {
                     var277 = null;
                 } else {
                     var277 = this._level.map;
                 }
+                var var279: Int;
                 var279 = cast(var25, Int);
+                var var282: Int;
                 var282 = var153 + var166 * var277.wid;
                 if (var282 >= var277.fastSpots.length) {
                     var42 = false;
                 } else {
+                    var var43: SpotFlags;
                     var43 = var277.fastSpots[var282];
                     if (var43 != null) {
+                        var var290: Int;
                         if (var279 > 31) {
                             var290 = var43.high;
                         } else {
@@ -673,12 +626,16 @@ class KunaiMaster extends en.Mob {
             } else {
                 var42 = true;
             }
+            var var406: Bool;
             if (var42) {
+                var var296: LevelMap;
                 if (this._level == null) {
                     var296 = null;
                 } else {
                     var296 = this._level.map;
                 }
+                var var38: LevelMap;
+                var var44: Bool;
                 if (var175 >= 0 && var175 < var296.wid && var188 >= 0 && var188 < var296.hei) {
                     if (var175 < 0 || var175 >= var296.wid || var188 < 0 || var188 >= var296.hei || var296.collisions[var175 + var188 * var296.wid] & 1 != 0 && var296.collisions[var175 + var188 * var296.wid] & 4 == 0) {
                         if (var109) {
@@ -730,19 +687,25 @@ class KunaiMaster extends en.Mob {
                         var44 = false;
                     }
                 }
+                var var45: Bool;
                 if (!var44) {
+                    var var387: LevelMap;
                     if (this._level == null) {
                         var387 = null;
                     } else {
                         var387 = this._level.map;
                     }
+                    var var389: Int;
                     var389 = cast(var25, Int);
+                    var var392: Int;
                     var392 = var175 + var188 * var387.wid;
                     if (var392 >= var387.fastSpots.length) {
                         var45 = false;
                     } else {
+                        var var397: SpotFlags;
                         var397 = var387.fastSpots[var392];
                         if (var397 != null) {
+                            var var401: Int;
                             if (var389 > 31) {
                                 var401 = var397.high;
                             } else {
@@ -775,9 +738,11 @@ class KunaiMaster extends en.Mob {
                 var34 = var175;
             }
             if (var33 < var189) {
+                var var416: Int;
                 var416 = var189;
                 var189 = var33;
                 var33 = var416;
+                var var417: Int;
                 var417 = var32;
                 var32 = var34;
                 var34 = var417;
@@ -790,21 +755,28 @@ class KunaiMaster extends en.Mob {
             var var50: Int = (var32 < var34 ? 1 : -1);
             var var426: Bool = true;
             if (var415) {
+                var var52: Int;
                 var52 = var33 + 1;
                 for (var427 in var189...var52) {
+                    var var429: LevelMap;
                     if (var2._level == null) {
                         var429 = null;
                     } else {
                         var429 = var2._level.map;
                     }
+                    var var462: LevelMap;
+                    var var58: Bool;
                     if (var49 >= 0 && var49 < var429.wid && var427 >= 0 && var427 < var429.hei) {
+                        var var448: Bool;
                         if (var49 >= 0 && var49 < var429.wid && var427 >= 0 && var427 < var429.hei) {
+                            var wid2: Int;
                             wid2 = var429.wid;
                             var448 = var429.collisions[var49 + var427 * var429.wid] & 1 != 0;
                         } else {
                             var448 = true;
                         }
                         if (var448) {
+                            var wid3: Int;
                             wid3 = var429.wid;
                             if (var429.collisions[var49 + var427 * var429.wid] & 4 == 0) {
                                 if (var109) {
@@ -859,20 +831,27 @@ class KunaiMaster extends en.Mob {
                             var58 = false;
                         }
                     }
+                    var var60: Bool;
                     if (!var58) {
+                        var var516: LevelMap;
                         if (var2._level == null) {
                             var516 = null;
                         } else {
                             var516 = var2._level.map;
                         }
+                        var var518: Int;
                         var518 = cast(var25, Int);
+                        var wid4: Int;
                         wid4 = var516.wid;
+                        var var521: Int;
                         var521 = var49 + var427 * var516.wid;
                         if (var521 >= var516.fastSpots.length) {
                             var60 = false;
                         } else {
+                            var var526: SpotFlags;
                             var526 = var516.fastSpots[var521];
                             if (var526 != null) {
+                                var var530: Int;
                                 if (var518 > 31) {
                                     var530 = var526.high;
                                 } else {
@@ -890,6 +869,7 @@ class KunaiMaster extends en.Mob {
                         var426 = false;
                         break;
                     }
+                    var var536: Int;
                     var536 = var425 - var421;
                     var425 = var536;
                     if (var536 < 0) {
@@ -898,21 +878,28 @@ class KunaiMaster extends en.Mob {
                     }
                 }
             } else {
+                var var542: Int;
                 var542 = var33 + 1;
                 for (var543 in var189...var542) {
+                    var var545: LevelMap;
                     if (var2._level == null) {
                         var545 = null;
                     } else {
                         var545 = var2._level.map;
                     }
+                    var var581: LevelMap;
+                    var var636: Bool;
                     if (var543 >= 0 && var543 < var545.wid && var49 >= 0 && var49 < var545.hei) {
+                        var var567: Bool;
                         if (var543 >= 0 && var543 < var545.wid && var49 >= 0 && var49 < var545.hei) {
+                            var wid5: Int;
                             wid5 = var545.wid;
                             var567 = var545.collisions[var543 + var49 * var545.wid] & 1 != 0;
                         } else {
                             var567 = true;
                         }
                         if (var567) {
+                            var wid6: Int;
                             wid6 = var545.wid;
                             if (var545.collisions[var543 + var49 * var545.wid] & 4 == 0) {
                                 if (var109) {
@@ -967,20 +954,27 @@ class KunaiMaster extends en.Mob {
                             var636 = false;
                         }
                     }
+                    var var646: Bool;
                     if (!var636) {
+                        var var638: LevelMap;
                         if (var2._level == null) {
                             var638 = null;
                         } else {
                             var638 = var2._level.map;
                         }
+                        var var640: Int;
                         var640 = cast(var25, Int);
+                        var wid7: Int;
                         wid7 = var638.wid;
+                        var var643: Int;
                         var643 = var543 + var49 * var638.wid;
                         if (var643 >= var638.fastSpots.length) {
                             var646 = false;
                         } else {
+                            var var649: SpotFlags;
                             var649 = var638.fastSpots[var643];
                             if (var649 != null) {
+                                var var653: Int;
                                 if (var640 > 31) {
                                     var653 = var649.high;
                                 } else {
@@ -998,6 +992,7 @@ class KunaiMaster extends en.Mob {
                         var426 = false;
                         break;
                     }
+                    var var659: Int;
                     var659 = var425 - var421;
                     var425 = var659;
                     if (var659 < 0) {
@@ -1012,11 +1007,14 @@ class KunaiMaster extends en.Mob {
         var var664: Int = var166;
         var var665: Int = var175;
         var var666: Int = var188;
+        var var61: ((Int, Int) -> Bool);
         if (var109) {
             var61 = this.isPositionEmptyWithoutOneWay;
         } else {
             var61 = this.isPositionEmpty;
         }
+        var var671: Int;
+        var var673: Int;
         if (var61(var153, var166) && var61(var175, var188)) {
             var var670: Int = var188 - var166;
             var671 = var175 - var153;
@@ -1054,6 +1052,7 @@ class KunaiMaster extends en.Mob {
                     var691 = false;
                     break;
                 }
+                var var698: Int;
                 var698 = var688 - var684;
                 var688 = var698;
                 if (var698 < 0) {
@@ -1068,6 +1067,7 @@ class KunaiMaster extends en.Mob {
                     var691 = false;
                     break;
                 }
+                var var708: Int;
                 var708 = var688 - var684;
                 var688 = var708;
                 if (var708 < 0) {
@@ -1080,27 +1080,26 @@ class KunaiMaster extends en.Mob {
     }
 
     public function getClampedShootAng(e: Entity, baseAng: Float, maxAngDelta: Float): Float {
-        var var5: Int;
-        var var26: Float;
-        var var28: Float;
-        var var35: Float;
-        var var48: Float;
-        var var14: Bool;
-        var var69: Float;
         var dir2: Int = this.dir;
+        var var5: Int;
         if (e == null) {
             var5 = this.dir;
         } else {
             var5 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
         }
+        var var14: Bool;
         if (dir2 == var5) {
+            var var26: Float;
             if (e == null) {
                 var26 = 99999.0;
             } else {
+                var var28: Float;
                 if (e == null) {
                     var28 = 99999.0;
                 } else {
+                    var var35: Float;
                     var35 = this.cx + this.xr - (e.cx + e.xr);
+                    var var48: Float;
                     var48 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     var28 = var35 * var35 + var48 * var48;
                 }
@@ -1113,6 +1112,7 @@ class KunaiMaster extends en.Mob {
         if (var14) {
             return (this.dir == 1 ? 0.0 : 3.14) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
         }
+        var var69: Float;
         if (e == null) {
             var69 = 0.0;
         } else {
@@ -1161,10 +1161,6 @@ class KunaiMaster extends en.Mob {
     }
 
     public function shoot(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, ang: Float): Void {
-        var pivot2: SpritePivot;
-        var var34: LibGroup;
-        var var91: LibGroup;
-        var var39: FrameData;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         var var7: Null<Float> = inf.props.speed;
         if (var7 == null) {
@@ -1190,6 +1186,7 @@ class KunaiMaster extends en.Mob {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = bSpr.pivot;
                 pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                 pivot2.centerFactorY = bSpr.lib.defaultCenterY;
@@ -1203,6 +1200,7 @@ class KunaiMaster extends en.Mob {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
+            var var34: LibGroup;
             if (groupName2 == null) {
                 var34 = lib3.currentGroup;
             } else {
@@ -1211,11 +1209,13 @@ class KunaiMaster extends en.Mob {
             bSpr.group = var34;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
+            var var91: LibGroup;
             if (groupName3 == null) {
                 var91 = lib2.currentGroup;
             } else {
                 var91 = lib2.groups.get(groupName3);
             }
+            var var39: FrameData;
             if (var91 == null) {
                 var39 = null;
             } else {
@@ -1243,76 +1243,38 @@ class KunaiMaster extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var3: LevelMap;
-        var var44: LevelMap;
-        var cx2: Int;
-        var var46: Int;
-        var yr2: Float;
-        var var9: LevelMap;
-        var groundYr: Float;
         var var19: Bool;
-        var var69: LevelMap;
-        var var71: Int;
-        var var72: Int;
-        var var87: Bool;
-        var aTarget4: Entity;
-        var distToTarget: Float;
-        var var94: Float;
-        var var101: Float;
-        var var114: Float;
-        var aTarget2: Entity;
-        var var119: Int;
-        var var134: Float;
-        var var138: Float;
-        var var142: Int;
-        var pf: Platform;
-        var var151: Float;
-        var hasSpaceToJumpBack: Bool;
-        var aTarget3: Entity;
-        var swapSkill2: OldSkill;
-        var var161: Int;
-        var aTarget5: Entity;
-        var var197: Int;
-        var var212: Float;
-        var var216: Float;
-        var var219: Int;
-        var pf2: Platform;
-        var var228: Float;
-        var var242: Float;
-        var aTarget6: Entity;
-        var var250: Int;
-        var var265: Float;
-        var var269: Float;
-        var var272: Int;
-        var pf3: Platform;
-        var var281: Float;
-        var move2: tool.AutoMove;
-        var pf4: Platform;
-        var aTarget7: Entity;
-        var var288: Int;
-        var var302: Int;
-        var pf5: Platform;
         if (this._level != null) {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {
                 var3 = this._level.map;
             }
             if (var3 != null) {
+                var var44: LevelMap;
                 if (this._level == null) {
                     var44 = null;
                 } else {
                     var44 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var46: Int;
                 var46 = this.cy + 1;
+                var var69: LevelMap;
+                var var71: Int;
+                var var72: Int;
                 if (cx2 < 0 || cx2 >= var44.wid || var46 < 0 || var46 >= var44.hei || var44.collisions[cx2 + var46 * var44.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var9: LevelMap;
                     if (this._level == null) {
                         var9 = null;
                     } else {
                         var9 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var19 = true;
@@ -1353,6 +1315,7 @@ class KunaiMaster extends en.Mob {
         if (!var19 || super.get_pf() == null) {
             return;
         }
+        var var87: Bool;
         if (this.queuedOldSkill == null) {
             var87 = false;
         } else {
@@ -1365,42 +1328,58 @@ class KunaiMaster extends en.Mob {
             super.behaviour_platformPatrol();
         } else {
             if (this.aTarget.get_pf() == super.get_pf()) {
+                var aTarget4: Entity;
                 aTarget4 = this.aTarget;
+                var distToTarget: Float;
                 if (aTarget4 == null) {
                     distToTarget = 99999.0;
                 } else {
+                    var var94: Float;
                     if (aTarget4 == null) {
                         var94 = 99999.0;
                     } else {
+                        var var101: Float;
                         var101 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                        var var114: Float;
                         var114 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
                         var94 = var101 * var101 + var114 * var114;
                     }
                     distToTarget = Math.sqrt(var94);
                 }
+                var aTarget2: Entity;
                 aTarget2 = this.aTarget;
+                var var119: Int;
                 if (aTarget2 == null) {
                     var119 = this.dir;
                 } else {
                     var119 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }
+                var var134: Float;
                 if (super.get_pf() == null) {
                     var134 = 0.0;
                 } else {
+                    var var138: Float;
                     var138 = this.cx + this.xr;
+                    var var142: Int;
                     if (-var119 == -1) {
                         var142 = super.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = super.get_pf();
                         var142 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var151: Float;
                     var151 = var138 - var142;
                     var134 = (var151 < 0.0 ? -var151 : var151);
                 }
+                var hasSpaceToJumpBack: Bool;
                 hasSpaceToJumpBack = var134 > 3.0;
                 if (distToTarget <= 3.0 && this.swapSkill.isReady() && super.get_pf().wid >= 4 && !hasSpaceToJumpBack && !super.moveBlocked()) {
+                    var aTarget3: Entity;
                     aTarget3 = this.aTarget;
+                    var swapSkill2: OldSkill;
                     swapSkill2 = this.swapSkill;
+                    var var161: Int;
                     if (aTarget3 == null) {
                         var161 = this.dir;
                     } else {
@@ -1423,66 +1402,87 @@ class KunaiMaster extends en.Mob {
                     }
                 }
             } else {
+                var aTarget5: Entity;
                 aTarget5 = this.aTarget;
+                var var197: Int;
                 if (aTarget5 == null) {
                     var197 = this.dir;
                 } else {
                     var197 = ((aTarget5.cx + aTarget5.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }
+                var var212: Float;
                 if (super.get_pf() == null) {
                     var212 = 0.0;
                 } else {
+                    var var216: Float;
                     var216 = this.cx + this.xr;
+                    var var219: Int;
                     if (var197 == -1) {
                         var219 = super.get_pf().left;
                     } else {
+                        var pf2: Platform;
                         pf2 = super.get_pf();
                         var219 = pf2.left + pf2.wid - 1 + 1;
                     }
+                    var var228: Float;
                     var228 = var216 - var219;
                     var212 = (var228 < 0.0 ? -var228 : var228);
                 }
                 if (var212 <= 2.0 && super.getOldSkill("flee").isReady()) {
                     super.getOldSkill("flee").prepare(null);
                 } else {
+                    var var242: Float;
                     var242 = this.cx - this.aTarget.cx;
                     if ((var242 < 0.0 ? -var242 : var242) <= 4.0) {
                         super.lookAtDelayed(this.aTarget);
                         this.move.stop();
                     } else {
+                        var aTarget6: Entity;
                         aTarget6 = this.aTarget;
+                        var var250: Int;
                         if (aTarget6 == null) {
                             var250 = this.dir;
                         } else {
                             var250 = ((aTarget6.cx + aTarget6.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                         }
+                        var var265: Float;
                         if (super.get_pf() == null) {
                             var265 = 0.0;
                         } else {
+                            var var269: Float;
                             var269 = this.cx + this.xr;
+                            var var272: Int;
                             if (var250 == -1) {
                                 var272 = super.get_pf().left;
                             } else {
+                                var pf3: Platform;
                                 pf3 = super.get_pf();
                                 var272 = pf3.left + pf3.wid - 1 + 1;
                             }
+                            var var281: Float;
                             var281 = var269 - var272;
                             var265 = (var281 < 0.0 ? -var281 : var281);
                         }
                         if (var265 > 5.0) {
+                            var move2: tool.AutoMove;
                             move2 = this.move;
+                            var pf4: Platform;
                             pf4 = super.get_pf();
+                            var aTarget7: Entity;
                             aTarget7 = this.aTarget;
+                            var var288: Int;
                             if (aTarget7 == null) {
                                 var288 = this.dir;
                             } else {
                                 var288 = ((aTarget7.cx + aTarget7.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                             }
+                            var var302: Int;
                             if (var288 == -1) {
                                 var302 = pf4.left;
                             } else {
                                 var302 = pf4.left + pf4.wid - 1;
                             }
+                            var pf5: Platform;
                             pf5 = super.get_pf();
                             move2.goto(var302, pf5.walkY);
                         } else {

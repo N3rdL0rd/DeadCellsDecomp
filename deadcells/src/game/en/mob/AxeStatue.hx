@@ -43,15 +43,13 @@ class AxeStatue extends en.Mob {
     }
 
     public override function init(): Void {
-        var var11: Room;
-        var var12: LevelMap;
-        var var13: Room;
-        var var23: LevelMap;
         super.init();
         for (zDoor in (cast pr.Level.inlineL41(this._level.entitiesByClass, 48490) : Array<en.inter.zdoor.TumulusAntichamberZDoor>)) {
+            var var11: Room;
             if (this._level == null) {
                 var11 = null;
             } else {
+                var var12: LevelMap;
                 if (this._level == null) {
                     var12 = null;
                 } else {
@@ -59,9 +57,11 @@ class AxeStatue extends en.Mob {
                 }
                 var11 = var12.getRoomAt(this.cx, this.cy);
             }
+            var var13: Room;
             if (zDoor._level == null) {
                 var13 = null;
             } else {
+                var var23: LevelMap;
                 if (zDoor._level == null) {
                     var23 = null;
                 } else {
@@ -1150,7 +1150,6 @@ class AxeStatue extends en.Mob {
     }
 
     public override function playDamageSounds(a: tool.atk.AttackData): Void {
-        var snd: hxd.res.Sound;
         if (this.life <= 0) {
             var audioTmp1 = this._level.lAudio;
             var loaderTmp1 = hxd.Res.get_loader();
@@ -1158,6 +1157,7 @@ class AxeStatue extends en.Mob {
         } else {
             var dotCd: Float = 0.25;
             var var44: Int = Type.enumIndex(a.dmgType);
+            var snd: hxd.res.Sound;
             switch (var44) {
                 case 2, 11:
                     if (!this.cd._hasSetF(583008256, dotCd * this.cd.baseFps, false)) {
@@ -1191,21 +1191,15 @@ class AxeStatue extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var aTarget2: Entity;
-        var dir2: Int;
-        var var6: Int;
-        var var4: Bool;
-        var aTarget3: Entity;
-        var var32: Float;
-        var var34: Float;
-        var var41: Float;
-        var var54: Float;
-        var var17: Bool;
         if (this.isAwake) {
             super.behaviourAi();
+            var var4: Bool;
             if (this.aTarget != null) {
+                var aTarget2: Entity;
                 aTarget2 = this.aTarget;
+                var dir2: Int;
                 dir2 = this.dir;
+                var var6: Int;
                 if (aTarget2 == null) {
                     var6 = this.dir;
                 } else {
@@ -1215,15 +1209,21 @@ class AxeStatue extends en.Mob {
             } else {
                 var4 = false;
             }
+            var var17: Bool;
             if (var4 && super.get_pf() == this.aTarget.get_pf()) {
+                var aTarget3: Entity;
                 aTarget3 = this.aTarget;
+                var var32: Float;
                 if (aTarget3 == null) {
                     var32 = 99999.0;
                 } else {
+                    var var34: Float;
                     if (aTarget3 == null) {
                         var34 = 99999.0;
                     } else {
+                        var var41: Float;
                         var41 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                        var var54: Float;
                         var54 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
                         var34 = var41 * var41 + var54 * var54;
                     }

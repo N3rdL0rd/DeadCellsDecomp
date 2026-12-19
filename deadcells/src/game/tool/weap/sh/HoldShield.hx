@@ -9,12 +9,12 @@ class HoldShield extends tool.weap.BaseShield {
     public var parriedOnce: Bool;
 
     public function new(o: en.Hero, i: tool.InventItem) {
-        var var11: String;
         super(o, i);
         var item2: tool.InventItem = this.item;
         if (item2._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item2.kind;
+            var var11: String;
             switch (kind2) {
                 case Weapon(enumParam37):
                     var11 = enumParam37;
@@ -52,13 +52,13 @@ class HoldShield extends tool.weap.BaseShield {
     }
 
     public override function onShieldChargeStart(): Void {
-        var var10: String;
         super.onShieldChargeStart();
         this.parriedOnce = false;
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item3.kind;
+            var var10: String;
             switch (kind2) {
                 case Weapon(enumParam73):
                     var10 = enumParam73;
@@ -97,8 +97,8 @@ class HoldShield extends tool.weap.BaseShield {
     }
 
     public override function onOwnerAttackResultReceived(a: tool.atk.AttackData): Void {
-        var var30: Bool;
         super.onOwnerAttackResultReceived(a);
+        var var30: Bool;
         if (a.hitResult == HitResult.Block && this.owner != null) {
             var owner2: en.Hero = this.owner;
             var30 = owner2.life > 0 && !owner2.destroyed;
@@ -115,15 +115,15 @@ class HoldShield extends tool.weap.BaseShield {
     }
 
     public override function onShieldBlock(sourceAtk: tool.atk.AttackData, fullParry: Bool): Void {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var11: String;
         super.onShieldBlock(sourceAtk, fullParry);
         if (fullParry) {
             var item2: tool.InventItem = this.item;
             if (item2._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var kind2: tool.InventItemKind;
                 kind2 = item2.kind;
+                var var11: String;
                 switch (kind2) {
                     case Weapon(enumParam34):
                         var11 = enumParam34;
@@ -169,26 +169,8 @@ class HoldShield extends tool.weap.BaseShield {
     }
 
     public override function onShieldHolding(ratio: Float): Void {
-        var var54: Bool;
-        var item3: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var var30: String;
-        var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var var156: Float;
-        var var196: Float;
-        var int: Float;
-        var var241: Float;
-        var var248: Float;
-        var var254: Float;
-        var var262: Float;
-        var var266: Float;
-        var var48: Float;
-        var ownerCd5: tool.Cooldown;
-        var var309: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         super.onShieldHolding(ratio);
+        var var54: Bool;
         if (this.owner != null) {
             var owner2: en.Hero = this.owner;
             var54 = !(owner2.life > 0 && !owner2.destroyed);
@@ -203,10 +185,14 @@ class HoldShield extends tool.weap.BaseShield {
         }
         if (!this.owner.cd.fastCheck.exists(1482686464)) {
             if (this.shieldFrames > 0.0) {
+                var item3: tool.InventItem;
                 item3 = this.item;
                 if (item3._itemData == null) {
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
+                    var kind2: tool.InventItemKind;
                     kind2 = item3.kind;
+                    var var30: String;
                     switch (kind2) {
                         case Weapon(enumParam331):
                             var30 = enumParam331;
@@ -237,11 +223,13 @@ class HoldShield extends tool.weap.BaseShield {
                     }
                     item3._itemData = dataItem.byId.get(var30);
                 }
+                var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
                 inf = item3._itemData;
                 if (!this.owner.cd._hasSetS(1480589312, 99999.0, false)) {
                     super.playReleaseSfx(null, null, false, null, null);
                 }
                 this.owner.setAffectS(28, 0.1);
+                var var156: Float;
                 if (pr.Game.ME == null) {
                     var156 = 1.0;
                 } else {
@@ -250,20 +238,31 @@ class HoldShield extends tool.weap.BaseShield {
                 this.addFrames(-1.0 * var156 * this.getRatioLoss());
                 this.owner.cd._setS(1488977920, cast(inf.props.lock, Float), false);
                 this.owner.onInvisibilityBreakingAction();
+                var var196: Float;
                 var196 = this.shieldFrames / 30.0;
+                var int: Float;
                 int = 1.0 - (var196 < 0.0 ? 0.0 : (var196 > 1.0 ? 1.0 : var196));
                 if (int > 0.0 && !this.owner.cd._hasSetS(1491075072, (0.15 - int * 0.09), false)) {
+                    var var241: Float;
                     var241 = 2080480 >>> 16;
+                    var var248: Float;
                     var248 = var241 + ((16711680 >>> 16) - var241) * int;
+                    var var254: Float;
                     var254 = 2080480 >>> 8 & 255;
+                    var var262: Float;
                     var262 = var254 + ((16711680 >>> 8 & 255) - var254) * int;
+                    var var266: Float;
                     var266 = 2080480 & 255;
+                    var var48: Float;
                     var48 = var266 + ((16711680 & 255) - var266) * int;
                     this.owner._level.fx.shieldWarning(this.owner, Std.int((var248 > 0.0 ? var248 + 0.5 : (var248 < 0.0 ? var248 - 0.5 : 0.0))) << 16 | Std.int((var262 > 0.0 ? var262 + 0.5 : (var262 < 0.0 ? var262 - 0.5 : 0.0))) << 8 | Std.int((var48 > 0.0 ? var48 + 0.5 : (var48 < 0.0 ? var48 - 0.5 : 0.0))), int);
                 }
             } else {
+                var ownerCd5: tool.Cooldown;
                 ownerCd5 = this.owner.cd;
+                var var309: Float;
                 var309 = Math.ffloor(0.2 * this.owner.cd.baseFps * 1000.0) / 1000.0;
+                var get6: tool.Cooldown.CdInst;
                 get6 = ownerCd5.fastCheck.get(1488977920);
                 if (get6 == null || var309 >= get6.frames) {
                     if (var309 <= 0.0 && get6 != null) {
@@ -276,6 +275,7 @@ class HoldShield extends tool.weap.BaseShield {
                         if (get6 != null) {
                             get6.frames = var309;
                         } else {
+                            var cdInst5: tool.Cooldown.CdInst;
                             cdInst5 = new tool.Cooldown.CdInst(1488977920, var309);
                             ownerCd5.fastCheck.set(1488977920, cdInst5);
                             ownerCd5.cdList.push(cdInst5);
@@ -287,19 +287,10 @@ class HoldShield extends tool.weap.BaseShield {
     }
 
     public function addFrames(f: Float): Void {
-        var var13: String;
-        var var57: Float;
-        var var25: Int;
-        var var96: Int;
-        var var33: Bool;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind5: tool.InventItemKind;
-        var var34: Bool;
-        var var145: Int;
-        var var146: Int;
         var var41: Float = this.shieldFrames + f;
         this.shieldFrames = var41;
         var item2: tool.InventItem = this.item;
+        var var13: String;
         if (item2._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item2.kind;
@@ -334,6 +325,7 @@ class HoldShield extends tool.weap.BaseShield {
             item2._itemData = dataItem.byId.get(var13);
         }
         var var56: Float = cast(item2._itemData.props.duration, Float) * 30.0;
+        var var57: Float;
         if (var41 < 0.0) {
             var57 = 0.0;
         } else {
@@ -381,17 +373,20 @@ class HoldShield extends tool.weap.BaseShield {
             item4._itemData = dataItem2.byId.get(var13);
         }
         var var87: Float = shieldFrames2 / (cast(item4._itemData.props.duration, Float) * 30.0) * this.item.getMaxAmmo();
+        var var25: Int;
         if (var87 > 0.0) {
             var var91: Int = Std.int(var87 + 0.5);
             var25 = (var91 < var87 ? var91 + 1 : var91);
         } else {
             if (var87 < 0.0) {
+                var var96: Int;
                 var96 = Std.int(var87 - 0.5);
                 var25 = (var96 < var87 ? var96 + 1 : var96);
             } else {
                 var25 = 0;
             }
         }
+        var var33: Bool;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             var33 = false;
         } else {
@@ -426,9 +421,12 @@ class HoldShield extends tool.weap.BaseShield {
             }
             var33 = var13 != null;
         }
+        var var34: Bool;
         if (var33) {
             if (item3._itemData == null) {
+                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem3 = Data.item;
+                var kind5: tool.InventItemKind;
                 kind5 = item3.kind;
                 switch (kind5) {
                     case Weapon(enumParam185):
@@ -464,8 +462,10 @@ class HoldShield extends tool.weap.BaseShield {
         } else {
             var34 = false;
         }
+        var var146: Int;
         if (var34) {
             var maxAmmo: Int = item3.getMaxAmmo();
+            var var145: Int;
             if (var25 < 0) {
                 var145 = 0;
             } else {
@@ -484,12 +484,10 @@ class HoldShield extends tool.weap.BaseShield {
     }
 
     public override function fixedUpdate(): Void {
-        var var11: String;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         super.fixedUpdate();
         var shieldFrames2: Float = this.shieldFrames;
         var item3: tool.InventItem = this.item;
+        var var11: String;
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item3.kind;
@@ -527,7 +525,9 @@ class HoldShield extends tool.weap.BaseShield {
         if (shieldFrames2 < var37 && !this.owner.cd.fastCheck.exists(1488977920)) {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
+                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem2 = Data.item;
+                var kind3: tool.InventItemKind;
                 kind3 = item4.kind;
                 switch (kind3) {
                     case Weapon(enumParam80):

@@ -9,13 +9,6 @@ class BleedCrit extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var45: Float;
-        var var49: Float;
-        var var51: Int;
-        var pf: Platform;
-        var var58: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
         var owner2: en.Hero = this.owner;
@@ -23,16 +16,21 @@ class BleedCrit extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var var35: Int = (var32 > 0.0 ? 1 : -1);
             var var43: Float = 0.5 + (owner2.dx + owner2.bdx + (var32 < 0.0 ? -var32 : var32)) * 5.0;
+            var var45: Float;
             if (owner2.get_pf() == null) {
                 var45 = 0.0;
             } else {
+                var var49: Float;
                 var49 = owner2.cx + owner2.xr;
+                var var51: Int;
                 if (var35 == -1) {
                     var51 = owner2.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = owner2.get_pf();
                     var51 = pf.left + pf.wid - 1 + 1;
                 }
+                var var58: Float;
                 var58 = var49 - var51;
                 var45 = (var58 < 0.0 ? -var58 : var58);
             }
@@ -42,6 +40,7 @@ class BleedCrit extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner3: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner3._team == null) {
             e = null;
         } else {
@@ -49,6 +48,7 @@ class BleedCrit extends tool.Cooldown.Weapon {
             e = var63.opponentsIterator.reset(var63);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);

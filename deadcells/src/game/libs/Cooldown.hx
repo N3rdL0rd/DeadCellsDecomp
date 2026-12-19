@@ -86,9 +86,8 @@ import cine.EDBR_Maria;
     }
 
     public function _getRatio(k: Int): Float {
-        var max: Float;
-        var var7: Float;
         var var2: CdInst = this._getCdObject(k);
+        var max: Float;
         if (var2 == null) {
             max = 0.0;
         } else {
@@ -98,6 +97,7 @@ import cine.EDBR_Maria;
             return 0.0;
         }
         var var4: CdInst = this._getCdObject(k);
+        var var7: Float;
         if (var4 == null) {
             var7 = 0.0;
         } else {
@@ -150,9 +150,9 @@ import cine.EDBR_Maria;
     }
 
     public function update(dt: Float): Void {
-        var cd: CdInst;
         var i: Int = 0;
         while (i < this.cdList.length) {
+            var cd: CdInst;
             cd = this.cdList[i];
             cd.frames = Math.ffloor((cd.frames - dt) * 1000.0) / 1000.0;
             if (cd.frames <= 0.0) {

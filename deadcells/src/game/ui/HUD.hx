@@ -89,9 +89,6 @@ class HUD extends Process {
     public var rightUIIsSemiHidden: Bool;
 
     public function new(game: pr.Game) {
-        var var103: Float;
-        var var148: Null<Int>;
-        var var76: Float;
         super(Main.ME);
         this.game = game;
         var assetsFx: SpriteLib = Assets.fx;
@@ -103,6 +100,7 @@ class HUD extends Process {
         this.tmpPoint = new h2d.col.Point();
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_HUD);
         this.alpha = this.get_maxAlpha();
+        var var103: Float;
         if (ui.Console.ME.flags.exists(ui.Console.HIDE_UI)) {
             var103 = 0.0;
         } else {
@@ -133,6 +131,7 @@ class HUD extends Process {
         this.perkStock.set_verticalAlign(h2d.FlowAlign.Middle);
         var perkStock2: h2d.Flow = this.perkStock;
         var perkStock3: h2d.Flow = this.perkStock;
+        var var148: Null<Int>;
         if (game.hero.inventory.hasPerk()) {
             var148 = 24;
         } else {
@@ -191,6 +190,7 @@ class HUD extends Process {
         var var280: Float = bossCellCount2.icon.tile.height * bossCellCount2.icon.scaleY;
         var text2: Text = bossCellCount2.text;
         var var285: Float = Std.int(text2.get_textHeight() * text2.scaleY);
+        var var76: Float;
         if (var285 < var280) {
             var76 = var280;
         } else {
@@ -285,8 +285,6 @@ class HUD extends Process {
     }
 
     public function initLeftFlowT(): Void {
-        var skillWeapon: Skill;
-        var skillPower: Skill;
         if (this.leftFlowT != null) {
             var leftFlowT2: h2d.Flow = this.leftFlowT;
             if (leftFlowT2 != null && leftFlowT2.parent != null) {
@@ -306,6 +304,7 @@ class HUD extends Process {
         this.skillWeapons = ([] : Array<Skill>);
         if (this.game.hero != null && this.game.hero.weaponsManager.weaponInputs != null) {
             for (input in this.game.hero.weaponsManager.weaponInputs) {
+                var skillWeapon: Skill;
                 skillWeapon = new Skill(input, this.leftFlowT, true, true);
                 skillWeapon.get_pixelScale = this.get_pixelScale;
                 this.skillWeapons.push(skillWeapon);
@@ -319,6 +318,7 @@ class HUD extends Process {
             var activeSkills: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill> = cast this.game.hero.activeSkillsManager.activeSkills.copy();
             activeSkills.reverse();
             for (skill in activeSkills) {
+                var skillPower: Skill;
                 skillPower = new Skill(skill.key, this.leftFlowT, true, true);
                 skillPower.get_pixelScale = this.get_pixelScale;
                 this.skillPowers.push(skillPower);
@@ -355,72 +355,6 @@ class HUD extends Process {
     }
 
     public function initSpeedrunPanel(): Void {
-        var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var lvl: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
-        var gameUser: User;
-        var userStats2: UserStats;
-        var anchoredDeltaT: Null<Float>;
-        var gameUser2: User;
-        var userStats3: UserStats;
-        var levelTDelta: Null<Float>;
-        var parentFlow: h2d.Flow;
-        var var109: Int;
-        var dataGui: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId3: haxe.ds.StringMap<Dynamic>;
-        var get2: Dynamic;
-        var v02: Null<Float>;
-        var maxWidth: Null<Int>;
-        var dataGui2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId4: haxe.ds.StringMap<Dynamic>;
-        var get3: Dynamic;
-        var v03: Null<Float>;
-        var pixelScale: Float;
-        var var47: Float;
-        var var131: Int;
-        var textF1: h2d.Flow;
-        var var141: Int;
-        var dataGui3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId5: haxe.ds.StringMap<Dynamic>;
-        var get4: Dynamic;
-        var v05: Null<Float>;
-        var maxWidth2: Null<Int>;
-        var dataGui4: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId6: haxe.ds.StringMap<Dynamic>;
-        var get5: Dynamic;
-        var v04: Null<Float>;
-        var t: Text;
-        var var175: Int;
-        var textDelta: h2d.Flow;
-        var var186: Int;
-        var dataGui5: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId7: haxe.ds.StringMap<Dynamic>;
-        var get6: Dynamic;
-        var v06: Null<Float>;
-        var var60: Float;
-        var maxWidth3: Null<Int>;
-        var dataGui6: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId8: haxe.ds.StringMap<Dynamic>;
-        var get7: Dynamic;
-        var v07: Null<Float>;
-        var tTimeDelta: Text;
-        var var220: String;
-        var var61: Float;
-        var sprTime2: String;
-        var textF2: h2d.Flow;
-        var var241: Int;
-        var dataGui7: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId9: haxe.ds.StringMap<Dynamic>;
-        var get8: Dynamic;
-        var v08: Null<Float>;
-        var maxWidth4: Null<Int>;
-        var dataGui8: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId10: haxe.ds.StringMap<Dynamic>;
-        var get9: Dynamic;
-        var v09: Null<Float>;
-        var tTime: Text;
-        var var303: Int;
-        var var322: Int;
         if (this.speedrunTimer != null) {
             this.speedrunTimer.removeChildren();
             this.speedrunTimer.set_backgroundTile(null);
@@ -440,113 +374,165 @@ class HUD extends Process {
         var i: Int = 0;
         if (this.game.data != null && this.game.user.userStats.speedrunData != null) {
             for (time in this.game.data.gameTimePerLevel) {
+                var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataLevel = Data.level;
+                var byId2: haxe.ds.StringMap<Dynamic>;
                 byId2 = dataLevel.byId;
+                var lvl: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
                 lvl = dataLevel.byId.get(time.id);
                 if (lvl.group == 0) {
+                    var gameUser: User;
                     gameUser = this.game.user;
+                    var userStats2: UserStats;
                     userStats2 = gameUser.userStats;
+                    var anchoredDeltaT: Null<Float>;
                     anchoredDeltaT = gameUser.userStats.speedrunData.getAnchoredLevelDelta(time.id);
+                    var gameUser2: User;
                     gameUser2 = this.game.user;
+                    var userStats3: UserStats;
                     userStats3 = gameUser2.userStats;
+                    var levelTDelta: Null<Float>;
                     levelTDelta = gameUser2.userStats.speedrunData.getLevelDelta(time.id);
+                    var parentFlow: h2d.Flow;
                     parentFlow = new h2d.Flow(this.speedrunTimer);
                     parentFlow.set_isVertical(false);
                     parentFlow.set_horizontalAlign(h2d.FlowAlign.Left);
                     parentFlow.set_verticalAlign(h2d.FlowAlign.Middle);
+                    var var109: Int;
                     if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                         var109 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
                     } else {
                         var109 = hxd.Window.getInstance().get_width();
                     }
+                    var dataGui: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataGui = Data.gui;
+                    var byId3: haxe.ds.StringMap<Dynamic>;
                     byId3 = dataGui.byId;
+                    var get2: Dynamic;
                     get2 = dataGui.byId.get("shp_levelParentFlowWidth");
+                    var v02: Null<Float>;
                     v02 = (cast get2 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                     if (v02 == null) {
                         throw "Castle - GUI : there is no float value for " + "shp_levelParentFlowWidth";
                     }
+                    var maxWidth: Null<Int>;
                     maxWidth = parentFlow.set_maxWidth(Std.int(var109 * cast(v02, Float)));
                     parentFlow.set_minWidth(maxWidth);
+                    var dataGui2: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataGui2 = Data.gui;
+                    var byId4: haxe.ds.StringMap<Dynamic>;
                     byId4 = dataGui2.byId;
+                    var get3: Dynamic;
                     get3 = dataGui2.byId.get("shp_levelParentFlowVPad");
+                    var v03: Null<Float>;
                     v03 = (cast get3 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                     if (v03 == null) {
                         throw "Castle - GUI : there is no float value for " + "shp_levelParentFlowVPad";
                     }
+                    var pixelScale: Float;
                     pixelScale = this.get_pixelScale();
+                    var var47: Float;
                     var47 = cast(v03, Float);
+                    var var131: Int;
                     var131 = Std.int(pixelScale * var47);
                     parentFlow.set_paddingTop(var131);
                     parentFlow.set_paddingBottom(var131);
+                    var textF1: h2d.Flow;
                     textF1 = new h2d.Flow(parentFlow);
                     textF1.set_isVertical(false);
                     textF1.set_horizontalAlign(h2d.FlowAlign.Left);
                     textF1.set_verticalAlign(h2d.FlowAlign.Middle);
+                    var var141: Int;
                     if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                         var141 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
                     } else {
                         var141 = hxd.Window.getInstance().get_width();
                     }
+                    var dataGui3: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataGui3 = Data.gui;
+                    var byId5: haxe.ds.StringMap<Dynamic>;
                     byId5 = dataGui3.byId;
+                    var get4: Dynamic;
                     get4 = dataGui3.byId.get("shp_levelNameWidth");
+                    var v05: Null<Float>;
                     v05 = (cast get4 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                     if (v05 == null) {
                         throw "Castle - GUI : there is no float value for " + "shp_levelNameWidth";
                     }
                     var47 = cast(v05, Float);
+                    var maxWidth2: Null<Int>;
                     maxWidth2 = textF1.set_maxWidth(Std.int(var141 * var47));
                     textF1.set_minWidth(maxWidth2);
+                    var dataGui4: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataGui4 = Data.gui;
+                    var byId6: haxe.ds.StringMap<Dynamic>;
                     byId6 = dataGui4.byId;
+                    var get5: Dynamic;
                     get5 = dataGui4.byId.get("shp_levelNameTextSize");
+                    var v04: Null<Float>;
                     v04 = (cast get5 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                     if (v04 == null) {
                         throw "Castle - GUI : there is no float value for " + "shp_levelNameTextSize";
                     }
                     var47 = cast(v04, Float);
+                    var t: Text;
                     t = new Text(textF1, null, null, var47, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
                     t.set_text(Lang.t.get(lvl.name, null) + "\t\t");
+                    var var175: Int;
                     if (i % 2 == 0) {
                         var175 = Cdb.getGUIColor("shp_levelColorEven");
                     } else {
                         var175 = Cdb.getGUIColor("shp_levelColorOdd");
                     }
                     t.set_textColor(var175);
+                    var textDelta: h2d.Flow;
                     textDelta = new h2d.Flow(parentFlow);
                     textDelta.set_isVertical(false);
                     textDelta.set_horizontalAlign(h2d.FlowAlign.Left);
                     textDelta.set_verticalAlign(h2d.FlowAlign.Middle);
+                    var var186: Int;
                     if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                         var186 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
                     } else {
                         var186 = hxd.Window.getInstance().get_width();
                     }
+                    var dataGui5: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataGui5 = Data.gui;
+                    var byId7: haxe.ds.StringMap<Dynamic>;
                     byId7 = dataGui5.byId;
+                    var get6: Dynamic;
                     get6 = dataGui5.byId.get("shp_levelDeltaTWidth");
+                    var v06: Null<Float>;
                     v06 = (cast get6 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                     if (v06 == null) {
                         throw "Castle - GUI : there is no float value for " + "shp_levelDeltaTWidth";
                     }
+                    var var60: Float;
                     var60 = cast(v06, Float);
+                    var maxWidth3: Null<Int>;
                     maxWidth3 = textDelta.set_maxWidth(Std.int(var186 * var60));
                     textDelta.set_minWidth(maxWidth3);
+                    var dataGui6: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataGui6 = Data.gui;
+                    var byId8: haxe.ds.StringMap<Dynamic>;
                     byId8 = dataGui6.byId;
+                    var get7: Dynamic;
                     get7 = dataGui6.byId.get("shp_levelDeltaTTextSize");
+                    var v07: Null<Float>;
                     v07 = (cast get7 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                     if (v07 == null) {
                         throw "Castle - GUI : there is no float value for " + "shp_levelDeltaTTextSize";
                     }
                     var60 = cast(v07, Float);
+                    var tTimeDelta: Text;
                     tTimeDelta = new Text(textDelta, null, null, var60, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
+                    var var61: Float;
                     if (anchoredDeltaT != null && anchoredDeltaT != (cast 0)) {
+                        var var220: String;
                         var220 = (cast(anchoredDeltaT, Float) >= 0.0 ? "+ " : "- ");
                         var61 = cast(anchoredDeltaT, Float);
                         var61 = Math.abs(var61);
+                        var sprTime2: String;
                         sprTime2 = Lang.sprTime(var61, true, false);
                         tTimeDelta.set_text(var220 + sprTime2);
                         var61 = cast(anchoredDeltaT, Float);
@@ -558,33 +544,45 @@ class HUD extends Process {
                     } else {
                         tTimeDelta.set_text("---");
                     }
+                    var textF2: h2d.Flow;
                     textF2 = new h2d.Flow(parentFlow);
                     textF2.set_isVertical(false);
                     textF2.set_horizontalAlign(h2d.FlowAlign.Right);
                     textF2.set_verticalAlign(h2d.FlowAlign.Middle);
+                    var var241: Int;
                     if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                         var241 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
                     } else {
                         var241 = hxd.Window.getInstance().get_width();
                     }
+                    var dataGui7: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataGui7 = Data.gui;
+                    var byId9: haxe.ds.StringMap<Dynamic>;
                     byId9 = dataGui7.byId;
+                    var get8: Dynamic;
                     get8 = dataGui7.byId.get("shp_levelTimeWidth");
+                    var v08: Null<Float>;
                     v08 = (cast get8 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                     if (v08 == null) {
                         throw "Castle - GUI : there is no float value for " + "shp_levelTimeWidth";
                     }
                     var61 = cast(v08, Float);
+                    var maxWidth4: Null<Int>;
                     maxWidth4 = textF2.set_maxWidth(Std.int(var241 * var61));
                     textF2.set_minWidth(maxWidth4);
+                    var dataGui8: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataGui8 = Data.gui;
+                    var byId10: haxe.ds.StringMap<Dynamic>;
                     byId10 = dataGui8.byId;
+                    var get9: Dynamic;
                     get9 = dataGui8.byId.get("shp_levelTimeTextSize");
+                    var v09: Null<Float>;
                     v09 = (cast get9 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                     if (v09 == null) {
                         throw "Castle - GUI : there is no float value for " + "shp_levelTimeTextSize";
                     }
                     var61 = cast(v09, Float);
+                    var tTime: Text;
                     tTime = new Text(textF2, null, null, var61, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
                     tTime.set_text(Lang.sprTime(time.t, true, false));
                     if (cast(levelTDelta, Float) < 0.0) {
@@ -608,6 +606,7 @@ class HUD extends Process {
             timeFlowP.set_verticalAlign(h2d.FlowAlign.Middle);
             timeFlowP.set_horizontalAlign(h2d.FlowAlign.Right);
             if (i > 0) {
+                var var303: Int;
                 if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                     var303 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
                 } else {
@@ -616,6 +615,7 @@ class HUD extends Process {
                 timeFlowP.set_minWidth(timeFlowP.set_maxWidth(Std.int(var303 * 0.17)));
                 timeFlowP.set_paddingTop(Std.int(this.get_pixelScale() * 2.0));
             } else {
+                var var322: Int;
                 if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
                     var322 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
                 } else {
@@ -767,15 +767,13 @@ class HUD extends Process {
     }
 
     public function showBuffFor(hero: en.Hero, tier: String): Void {
-        var var14: Skill;
-        var var28: hl.NativeArray<h2d.Tile>;
-        var var39: Skill;
-        var var44: hl.NativeArray<h2d.Tile>;
         var inv: tool.Inventory = hero.inventory;
         var skillWeaponsLength: Int = this.skillWeapons.length;
         for (i in 0...skillWeaponsLength) {
             if (inv.getEquippedWeaponOn(i) != null && inv.getEquippedWeaponOn(i).isAffectedByTier(hero, tier)) {
+                var var14: Skill;
                 var14 = this.skillWeapons[i];
+                var var28: hl.NativeArray<h2d.Tile>;
                 var28 = new hl.NativeArray<h2d.Tile>(1);
                 var28[0] = Assets.gameElements.getTile("buffLow", 0, (null : libs.heaps.slib.TileFlipMode));
                 var14.showBuff(cast hl.types.ArrayObj.alloc(var28));
@@ -784,7 +782,9 @@ class HUD extends Process {
         var skillPowersLength: Int = this.skillPowers.length;
         for (i in 0...skillPowersLength) {
             if (inv.getActiveOn(i) != null && inv.getActiveOn(i).isAffectedByTier(hero, tier)) {
+                var var39: Skill;
                 var39 = this.skillPowers[i];
+                var var44: hl.NativeArray<h2d.Tile>;
                 var44 = new hl.NativeArray<h2d.Tile>(1);
                 var44[0] = Assets.gameElements.getTile("buffLow", 0, (null : libs.heaps.slib.TileFlipMode));
                 var39.showBuff(cast hl.types.ArrayObj.alloc(var44));
@@ -901,8 +901,8 @@ class HUD extends Process {
     }
 
     public function initBossBar(e: en.Mob, _additionnalBoss: Array<en.Mob>): Void {
-        var life: Int;
         this.currentBoss = e;
+        var life: Int;
         if (this.currentBoss != null) {
             life = e.life;
         } else {
@@ -922,10 +922,10 @@ class HUD extends Process {
     }
 
     public function hideBossBar(force: Bool = false): Void {
-        var currentBoss2: en.Mob;
-        var var19: Bool;
         if (!force) {
+            var var19: Bool;
             if (this.currentBoss != null) {
+                var currentBoss2: en.Mob;
                 currentBoss2 = this.currentBoss;
                 var19 = currentBoss2.life > 0 && !currentBoss2.destroyed;
             } else {
@@ -1066,10 +1066,10 @@ class HUD extends Process {
     }
 
     public function updateSkillBgs(): Void {
-        var iKind: tool.InventItemKind;
-        var k: String;
         for (i in this.game.hero.inventory.items) {
+            var iKind: tool.InventItemKind;
             iKind = i.kind;
+            var k: String;
             switch (iKind) {
                 case Weapon(enumParam42):
                     k = enumParam42;
@@ -1100,12 +1100,6 @@ class HUD extends Process {
     }
 
     public function setHealings(cur: Int, max: Int): Void {
-        var var13: h2d.Tile;
-        var assetsUi: SpriteLib;
-        var assetsUi2: SpriteLib;
-        var var39: LibGroup;
-        var var44: Int;
-        var var18: Int;
         var k: String = switch (max) {
             case 0: null;
             case 1: "flaskA";
@@ -1117,20 +1111,26 @@ class HUD extends Process {
             this.skillPotion.setIcon(Assets.getItem("SpecialFlask"));
         } else {
             var skillPotion2: Skill = this.skillPotion;
+            var var13: h2d.Tile;
             if (k == null) {
                 var13 = null;
             } else {
+                var assetsUi: SpriteLib;
                 assetsUi = Assets.ui;
+                var assetsUi2: SpriteLib;
                 assetsUi2 = Assets.ui;
                 if (k == null || 0 < 0 || !assetsUi2.groups.exists(k) || (assetsUi2.groups.get(k) : LibGroup).frames.length <= 0) {
                     throw "Unknown group " + k;
                 }
+                var var39: LibGroup;
                 if (k == null) {
                     var39 = assetsUi2.currentGroup;
                 } else {
                     var39 = assetsUi2.groups.get(k);
                 }
+                var var44: Int;
                 var44 = var39.frames.length - 1;
+                var var18: Int;
                 if (cur < var44) {
                     var18 = cur;
                 } else {
@@ -1170,11 +1170,6 @@ class HUD extends Process {
     }
 
     public function initItems(hero: en.Hero): Void {
-        var iKind: tool.InventItemKind;
-        var k: String;
-        var kind3: tool.InventItemKind;
-        var var54: Bool;
-        var kind4: tool.InventItemKind;
         var var53: String = "";
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind5: tool.InventItemKind;
@@ -1196,7 +1191,9 @@ class HUD extends Process {
             s.useItem(null);
         }
         for (i in hero.inventory.items) {
+            var iKind: tool.InventItemKind;
             iKind = i.kind;
+            var k: String;
             switch (iKind) {
                 case Weapon(enumParam358):
                     k = enumParam358;
@@ -1263,7 +1260,9 @@ class HUD extends Process {
         this.setBrutalityTier(hero.brutalityTier, false);
         this.keyStock.removeChildren();
         for (var183 in this.game.hero.inventory.items) {
+            var var54: Bool;
             if (!var183.hasTag("Key")) {
+                var kind3: tool.InventItemKind;
                 kind3 = var183.kind;
                 switch (kind3) {
                     case Weapon(enumParam360):
@@ -1298,6 +1297,7 @@ class HUD extends Process {
                 var54 = true;
             }
             if (var54) {
+                var kind4: tool.InventItemKind;
                 kind4 = var183.kind;
                 switch (kind4) {
                     case Weapon(var204):
@@ -1841,37 +1841,37 @@ class HUD extends Process {
     }
 
     public function toggleVisibilityLeftUI(b: Bool): Void {
-        var var7: (Void -> Float);
-        var var9: ((Float) -> Void);
         var _tween: Tween;
-        var tw3: Tweenie;
-        var var20: (Void -> Dynamic);
-        var var21: (Void -> Float);
-        var var22: ((Dynamic) -> Void);
-        var var23: ((Float) -> Void);
         if (b && !this.leftUIIsSemiHidden) {
             this.leftUIIsSemiHidden = b;
             var tw2: Tweenie = this.tw;
             var var6: (Void -> Dynamic) = () -> this.leftFlow.alpha;
+            var var7: (Void -> Float);
             if (var6 == null) {
                 var7 = null;
             } else {
                 var7 = () -> cast(var6(), Float);
             }
             var var8: ((Dynamic) -> Void) = (_setV) -> this.leftFlow.alpha = cast(_setV, Float);
+            var var9: ((Float) -> Void);
             var9 = var8;
             _tween = Tweenie.inlineL357(tw2, var7, var9, null, this.get_maxAlpha() / 3.0, 200.0);
         } else {
             if (!b && this.leftUIIsSemiHidden) {
                 this.leftUIIsSemiHidden = b;
+                var tw3: Tweenie;
                 tw3 = this.tw;
+                var var20: (Void -> Dynamic);
                 var20 = () -> this.leftFlow.alpha;
+                var var21: (Void -> Float);
                 if (var20 == null) {
                     var21 = null;
                 } else {
                     var21 = () -> cast(var20(), Float);
                 }
+                var var22: ((Dynamic) -> Void);
                 var22 = (_setV) -> this.leftFlow.alpha = cast(_setV, Float);
+                var var23: ((Float) -> Void);
                 var23 = var22;
                 _tween = Tweenie.inlineL357(tw3, var21, var23, null, this.get_maxAlpha(), 200.0);
             }
@@ -1951,20 +1951,14 @@ class HUD extends Process {
     }
 
     public override function onResize(): Void {
-        var wid: Int;
-        var hei: Int;
-        var var39: Null<Int>;
-        var var52: Float;
-        var var60: h2d.Align;
-        var var267: Int;
-        var var69: h2d.Object<Dynamic>;
-        var var502: Float;
         super.onResize();
+        var wid: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             wid = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
             wid = hxd.Window.getInstance().get_width();
         }
+        var hei: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             hei = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -2018,6 +2012,7 @@ class HUD extends Process {
         this.bossCellCount.onResize();
         var aboveMapFlow2: h2d.Flow = this.aboveMapFlow;
         var aboveMapFlow3: h2d.Flow = this.aboveMapFlow;
+        var var39: Null<Int>;
         if (this.minimap != null) {
             var39 = this.minimap.get_outerWid();
         } else {
@@ -2034,6 +2029,7 @@ class HUD extends Process {
         var var216: Float = bossCellCount2.icon.tile.height * bossCellCount2.icon.scaleY;
         var text3: Text = bossCellCount2.text;
         var var221: Float = Std.int(text3.get_textHeight() * text3.scaleY);
+        var var52: Float;
         if (var221 < var216) {
             var52 = var216;
         } else {
@@ -2047,6 +2043,7 @@ class HUD extends Process {
         this.aboveMapFlow.set_minHeight(bossCellBG3.hei + Std.int(bossCellBG3.padV * bossCellBG3.get_pixelScale()) * 2);
         this.gameTime.get_pixelScale = this.get_pixelScale;
         var gameTime2: Text = this.gameTime;
+        var var60: h2d.Align;
         if (this.bossCellCount.visible) {
             var60 = h2d.Align.Center;
         } else {
@@ -2055,6 +2052,7 @@ class HUD extends Process {
         gameTime2.set_textAlign(var60);
         var gameTime3: Text = this.gameTime;
         var aboveMapFlowMinWidth: Null<Int> = this.aboveMapFlow.minWidth;
+        var var267: Int;
         if (this.bossCellCount.visible) {
             var bossCellCount4: Count = this.bossCellCount;
             var var255: Float = bossCellCount4.widTile * bossCellCount4.icon.scaleX;
@@ -2069,6 +2067,7 @@ class HUD extends Process {
         this.aboveMapFlow.getProperties(this.bossCellCount).horizontalAlign = null;
         this.aboveMapFlow.getProperties(this.gameTime).horizontalAlign = null;
         var aboveMapFlow4: h2d.Flow = this.aboveMapFlow;
+        var var69: h2d.Object<Dynamic>;
         if (this.bossCellCount.visible) {
             var69 = this.bossCellCount;
         } else {
@@ -2182,6 +2181,7 @@ class HUD extends Process {
         var oldStateOuterHei: Float = heroLifeBar2.oldState.outerHei;
         bossLifebar2.setSize(var472, Std.int((heroLifeBar2.curState.outerHei - oldStateOuterHei) * heroLifeBar2.stateFade + oldStateOuterHei));
         var bossLifebar3: LifeBar = this.bossLifebar;
+        var var502: Float;
         if (this.scoringInfo != null) {
             var bossLifebar4: LifeBar = this.bossLifebar;
             var oldStateOuterWid: Float = bossLifebar4.oldState.outerWid;
@@ -2235,44 +2235,8 @@ class HUD extends Process {
     }
 
     public override function postUpdate(): Void {
-        var var2: Float;
-        var oldStateLife: Float;
-        var var104: Float;
-        var oldStateLife2: Float;
-        var oldStateLife3: Float;
-        var oldStateLife4: Float;
-        var oldStateLife5: Float;
-        var var36: Bool;
-        var gameTime2: Text;
-        var var199: String;
-        var bossCellBG4: UIBox;
-        var outerWidth: Int;
-        var bossCellBG2: UIBox;
-        var var217: Float;
-        var bossCellCountY: Float;
-        var bossCellBG3: UIBox;
-        var var226: Float;
-        var var261: Bool;
-        var curSeed2: Text;
-        var text2: String;
-        var game2: pr.Game;
-        var var334: String;
-        var hero2: en.Hero;
-        var var341: Bool;
-        var hero3: en.Hero;
-        var var71: Room;
-        var var345: LevelMap;
-        var var70: Bool;
-        var hero4: en.Hero;
-        var var352: Room;
-        var var354: LevelMap;
-        var var359: String;
-        var globalSprY: Float;
-        var tmpPoint3: h2d.col.Point;
-        var globalSprX: Float;
-        var globalSprY2: Float;
-        var timeT: String;
         super.postUpdate();
+        var var2: Float;
         if (ui.Console.ME.flags.exists(ui.Console.HIDE_UI)) {
             var2 = 0.0;
         } else {
@@ -2298,18 +2262,24 @@ class HUD extends Process {
             }
             var bossLifebar3: LifeBar = this.bossLifebar;
             if (bossLifebar3.curState.life != life) {
+                var oldStateLife: Float;
                 oldStateLife = bossLifebar3.oldState.life;
+                var var104: Float;
                 var104 = (bossLifebar3.curState.life - oldStateLife) * bossLifebar3.stateFade + oldStateLife;
                 bossLifebar3.curState.life = life;
                 bossLifebar3.updateContent();
                 if (!bossLifebar3.isInit) {
+                    var oldStateLife2: Float;
                     oldStateLife2 = bossLifebar3.oldState.life;
                     if (var104 < (bossLifebar3.curState.life - oldStateLife2) * bossLifebar3.stateFade + oldStateLife2) {
+                        var oldStateLife3: Float;
                         oldStateLife3 = bossLifebar3.oldState.life;
                         bossLifebar3.onHeal(var104, (bossLifebar3.curState.life - oldStateLife3) * bossLifebar3.stateFade + oldStateLife3);
                     }
+                    var oldStateLife4: Float;
                     oldStateLife4 = bossLifebar3.oldState.life;
                     if ((bossLifebar3.curState.life - oldStateLife4) * bossLifebar3.stateFade + oldStateLife4 < var104) {
+                        var oldStateLife5: Float;
                         oldStateLife5 = bossLifebar3.oldState.life;
                         bossLifebar3.onDamage(var104, (bossLifebar3.curState.life - oldStateLife5) * bossLifebar3.stateFade + oldStateLife5);
                     }
@@ -2323,6 +2293,7 @@ class HUD extends Process {
         if (this.gameTime.visible) {
             var cd2: Cooldown = this.cd;
             var var146: Float = 0.33 * this.cd.baseFps;
+            var var36: Bool;
             if (cd2.fastCheck.exists(725614592)) {
                 var36 = true;
             } else {
@@ -2331,7 +2302,9 @@ class HUD extends Process {
             }
             if (!var36) {
                 this.gameTime.set_textColor((this.game.isGameTimeRunning() ? 5460819 : 8228778));
+                var gameTime2: Text;
                 gameTime2 = this.gameTime;
+                var var199: String;
                 if (!this.game.isGameTimeRunning()) {
                     var199 = "[" + GetText.inlineL113(Lang.t, "Pause", null) + "]\n";
                 } else {
@@ -2339,12 +2312,19 @@ class HUD extends Process {
                 }
                 gameTime2.set_text(var199 + Lang.ftime(this.game.data.gameTimeS, false, false));
                 if (this.bossCellBG != null) {
+                    var bossCellBG4: UIBox;
                     bossCellBG4 = this.bossCellBG;
+                    var outerWidth: Int;
                     outerWidth = this.aboveMapFlow.get_outerWidth();
+                    var bossCellBG2: UIBox;
                     bossCellBG2 = this.bossCellBG;
+                    var var217: Float;
                     var217 = outerWidth - (bossCellBG2.wid + Std.int(bossCellBG2.padH * bossCellBG2.get_pixelScale()) * 2);
+                    var bossCellCountY: Float;
                     bossCellCountY = this.bossCellCount.y;
+                    var bossCellBG3: UIBox;
                     bossCellBG3 = this.bossCellBG;
+                    var var226: Float;
                     var226 = bossCellCountY - Std.int(bossCellBG3.padV * bossCellBG3.get_pixelScale());
                     bossCellBG4.posChanged = true;
                     bossCellBG4.x = var217;
@@ -2362,6 +2342,7 @@ class HUD extends Process {
             var cd3: Cooldown = this.cd;
             var cdBaseFps: Float = this.cd.baseFps;
             var31 = cd3.fastCheck.exists(729808896);
+            var var261: Bool;
             if (var31) {
                 var261 = true;
             } else {
@@ -2371,21 +2352,31 @@ class HUD extends Process {
             if (!var261 && this.game.curLevel != null) {
                 this.curSeed.set_textColor(4540523);
                 this.curSeed.set_text(GetText.inlineL113(Lang.t, "Seed : ::seed::", { _seed: StringTools.lpad(Std.string(this.game.data.gameSeed), "0", 6) }));
+                var curSeed2: Text;
                 curSeed2 = this.curSeed;
+                var text2: String;
                 text2 = curSeed2.text;
+                var game2: pr.Game;
                 game2 = this.game;
+                var var334: String;
                 var334 = "#" + StringTools.lpad(Std.string(game2.curLevel.map.seed), "0", 6);
+                var var341: Bool;
                 if (game2.hero != null && game2.hero.awake) {
+                    var hero2: en.Hero;
                     hero2 = game2.hero;
                     var341 = hero2.life > 0 && !hero2.destroyed;
                 } else {
                     var341 = false;
                 }
+                var var70: Bool;
                 if (var341) {
+                    var hero3: en.Hero;
                     hero3 = game2.hero;
+                    var var71: Room;
                     if (hero3._level == null) {
                         var71 = null;
                     } else {
+                        var var345: LevelMap;
                         if (hero3._level == null) {
                             var345 = null;
                         } else {
@@ -2397,11 +2388,15 @@ class HUD extends Process {
                 } else {
                     var70 = false;
                 }
+                var var359: String;
                 if (var70) {
+                    var hero4: en.Hero;
                     hero4 = game2.hero;
+                    var var352: Room;
                     if (hero4._level == null) {
                         var352 = null;
                     } else {
+                        var var354: LevelMap;
                         if (hero4._level == null) {
                             var354 = null;
                         } else {
@@ -2422,6 +2417,7 @@ class HUD extends Process {
             tmpPoint2.y = 0.0;
             var pmin: h2d.col.Point = this.leftFlowT.localToGlobal(this.tmpPoint);
             if (this.game.hero.get_globalSprX() < pmin.x + this.leftFlowT.get_outerWidth()) {
+                var globalSprY: Float;
                 globalSprY = this.game.hero.get_globalSprY();
                 var31 = pmin.y < globalSprY;
             } else {
@@ -2429,12 +2425,15 @@ class HUD extends Process {
             }
             this.toggleVisibilityLeftUI(var31);
             if (this.minimap != null && !this.minimap.destroyed && !this.minimap.isFullscreen) {
+                var tmpPoint3: h2d.col.Point;
                 tmpPoint3 = this.tmpPoint;
                 tmpPoint3.x = 0.0;
                 tmpPoint3.y = 0.0;
                 pmin = this.minimapCont.localToGlobal(this.tmpPoint);
+                var globalSprX: Float;
                 globalSprX = this.game.hero.get_globalSprX();
                 if (pmin.x < globalSprX) {
+                    var globalSprY2: Float;
                     globalSprY2 = this.game.hero.get_globalSprY();
                     var31 = pmin.y < globalSprY2;
                 } else {
@@ -2443,6 +2442,7 @@ class HUD extends Process {
                 this.toggleVisibilityRightUI(var31);
             }
             if (this.speedrunLastTime != null) {
+                var timeT: String;
                 timeT = Lang.sprTime(this.game.data.gameTimeS, true);
                 this.speedrunLastTime.set_text(timeT);
             }
@@ -2597,10 +2597,6 @@ class HUD extends Process {
     }
 
     public static function __anon_37007(item: __ClosureCtx_24051): Void {
-        var var112: Int;
-        var inventoryItems: Array<Dynamic>;
-        var var118: tool.InventItem;
-        var kind3: tool.InventItemKind;
         var var12: String = "";
         var var31: Bool;
         var kind5: tool.InventItemKind;
@@ -2752,15 +2748,19 @@ class HUD extends Process {
                         default:
                             if ((switch (item) { case __ClosureCtx_24051.Ctx(__param, _, _, _): __param; }).hasTag("Key")) {
                                 (switch (item) { case __ClosureCtx_24051.Ctx(_, _, _, __param): __param; }).keyStock.removeChildren();
+                                var var112: Int;
                                 var112 = 0;
+                                var inventoryItems: Array<Dynamic>;
                                 inventoryItems = (switch (item) { case __ClosureCtx_24051.Ctx(_, _, _, __param): __param; }).game.hero.inventory.items;
                                 while (true) {
                                     if (var112 >= inventoryItems.length) {
                                         break;
                                     }
+                                    var var118: tool.InventItem;
                                     var118 = inventoryItems[var112];
                                     var112++;
                                     if (!var118.hasTag("Key")) {
+                                        var kind3: tool.InventItemKind;
                                         kind3 = var118.kind;
                                         switch (kind3) {
                                             case Weapon(enumParam362):

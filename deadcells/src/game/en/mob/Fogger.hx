@@ -51,10 +51,6 @@ class Fogger extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var var21: Bool;
-        var fx2: Fx;
-        var var100: Float;
-        var var112: Float;
         super.postUpdate();
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
@@ -65,6 +61,7 @@ class Fogger extends en.Mob {
         var var54: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var var57: Int = Std.int(range * 2.0);
         var var59: Float = var44 * 24.0 - viewport2.x;
+        var var21: Bool;
         if (((viewport2.wid >> 1) + var57 : Float) >= (var59 < 0.0 ? -var59 : var59)) {
             var var65: Float = var54 - viewport2.y;
             var21 = (var65 < 0.0 ? -var65 : var65) <= ((viewport2.hei >> 1) + var57 : Float);
@@ -75,8 +72,11 @@ class Fogger extends en.Mob {
             var smokeEmitInterval: Float = 0.2;
             var allowSmoke: Bool = true;
             if (allowSmoke && !this.cd._hasSetF(417333248, smokeEmitInterval * this.cd.baseFps, false)) {
+                var fx2: Fx;
                 fx2 = this._level.fx;
+                var var100: Float;
                 var100 = this.cx + this.xr;
+                var var112: Float;
                 var112 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
@@ -102,13 +102,6 @@ class Fogger extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var propsRange: Null<Float>;
-        var d2: Float;
-        var var138: Float;
-        var var145: Float;
-        var var158: Float;
-        var var39: Bool;
-        var e1: en.Mob;
         super.fixedUpdate();
         if (!super.isUnconscious()) {
             if (this.affects[23].length <= 0) {
@@ -119,20 +112,26 @@ class Fogger extends en.Mob {
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
+                    var propsRange: Null<Float>;
                     propsRange = this._infos.props.range;
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
+                    var d2: Float;
                     d2 = cast(propsRange, Float) * cast(this._infos.props.range, Float);
                     for (e in this._team.members) {
                         if (e == this) {
                             continue;
                         }
+                        var var39: Bool;
                         if (!super.isOpponent(e)) {
+                            var var138: Float;
                             if (e == null) {
                                 var138 = 99999.0;
                             } else {
+                                var var145: Float;
                                 var145 = this.cx + this.xr - (e.cx + e.xr);
+                                var var158: Float;
                                 var158 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                                 var138 = var145 * var145 + var158 * var158;
                             }
@@ -141,6 +140,7 @@ class Fogger extends en.Mob {
                             var39 = true;
                         }
                         if (!var39 && Std.is(e, en.Mob)) {
+                            var e1: en.Mob;
                             e1 = (cast e : en.Mob);
                             if (e1._infos == null) {
                                 e1._infos = Data.mob.byId.get(e1.type);

@@ -34,15 +34,10 @@ class MIChallengeRoom extends Entity {
 
     public function getRespawnSpot(): Void {
         var var4: Room;
-        var var6: LevelMap;
-        var var23: Room;
-        var var25: LevelMap;
-        var var31: Int;
-        var var33: Room;
-        var var35: LevelMap;
         if (this._level == null) {
             var4 = null;
         } else {
+            var var6: LevelMap;
             if (this._level == null) {
                 var6 = null;
             } else {
@@ -52,9 +47,11 @@ class MIChallengeRoom extends Entity {
         }
         for (m in var4.markers) {
             if (m.kind == "SubTeleportTarget" && m.customId == "MI_BankChallenge") {
+                var var23: Room;
                 if (this._level == null) {
                     var23 = null;
                 } else {
+                    var var25: LevelMap;
                     if (this._level == null) {
                         var25 = null;
                     } else {
@@ -62,10 +59,13 @@ class MIChallengeRoom extends Entity {
                     }
                     var23 = var25.getRoomAt(this.cx, this.cy);
                 }
+                var var31: Int;
                 var31 = var23.x + m.cx;
+                var var33: Room;
                 if (this._level == null) {
                     var33 = null;
                 } else {
+                    var var35: LevelMap;
                     if (this._level == null) {
                         var35 = null;
                     } else {
@@ -90,7 +90,6 @@ class MIChallengeRoom extends Entity {
     }
 
     public function populateChest(): Void {
-        var var15: User;
         var var1: Array<en.inter.TreasureChest> = ([] : Array<en.inter.TreasureChest>);
         for (var12 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 5789) : Array<en.inter.TreasureChest>)) {
             if (var12.hasMultipleInvItem()) {
@@ -99,6 +98,7 @@ class MIChallengeRoom extends Entity {
         }
         var tc: en.inter.TreasureChest = var1[0];
         if (tc != null) {
+            var var15: User;
             if (this._level == null) {
                 var15 = null;
             } else {
@@ -144,19 +144,16 @@ class MIChallengeRoom extends Entity {
     }
 
     public function closeDoor(): Void {
-        var var12: Room;
-        var var13: LevelMap;
-        var hero2: en.Hero;
-        var var15: Room;
-        var var26: LevelMap;
         if (this.mainDoor != null) {
             this.mainDoor.closeAndLock(null);
             return;
         }
         for (door in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+            var var12: Room;
             if (door._level == null) {
                 var12 = null;
             } else {
+                var var13: LevelMap;
                 if (door._level == null) {
                     var13 = null;
                 } else {
@@ -164,10 +161,13 @@ class MIChallengeRoom extends Entity {
                 }
                 var12 = var13.getRoomAt(door.cx, door.cy);
             }
+            var hero2: en.Hero;
             hero2 = this.hero;
+            var var15: Room;
             if (hero2._level == null) {
                 var15 = null;
             } else {
+                var var26: LevelMap;
                 if (hero2._level == null) {
                     var26 = null;
                 } else {
@@ -183,19 +183,16 @@ class MIChallengeRoom extends Entity {
     }
 
     public function openDoor(): Void {
-        var var12: Room;
-        var var13: LevelMap;
-        var hero2: en.Hero;
-        var var15: Room;
-        var var26: LevelMap;
         if (this.mainDoor != null) {
             this.mainDoor.openAndUnlock();
             return;
         }
         for (door in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+            var var12: Room;
             if (door._level == null) {
                 var12 = null;
             } else {
+                var var13: LevelMap;
                 if (door._level == null) {
                     var13 = null;
                 } else {
@@ -203,10 +200,13 @@ class MIChallengeRoom extends Entity {
                 }
                 var12 = var13.getRoomAt(door.cx, door.cy);
             }
+            var hero2: en.Hero;
             hero2 = this.hero;
+            var var15: Room;
             if (hero2._level == null) {
                 var15 = null;
             } else {
+                var var26: LevelMap;
                 if (hero2._level == null) {
                     var26 = null;
                 } else {
@@ -233,12 +233,10 @@ class MIChallengeRoom extends Entity {
     }
 
     public function endChallenge(win: Bool = false): Void {
-        var hero2: en.Hero;
-        var var39: Bool;
-        var gc: GameCinematic;
-        var gc1: GameCinematic;
         if (!win) {
+            var var39: Bool;
             if (this.hero.life > 0) {
+                var hero2: en.Hero;
                 hero2 = this.hero;
                 var39 = (hero2.affects[32].length > 0 || hero2.hasWeaponEquipped("EvilSword") || hero2.hasWeaponEquippedInBackpack("EvilSword")) && !this.hero.inventory.hasItem("ASP_Damned");
             } else {
@@ -257,6 +255,7 @@ class MIChallengeRoom extends Entity {
             this.retryCount++;
             this.hero.spr.get_anim().stopWithStateAnims();
             if (this.retryCount < 3) {
+                var gc: GameCinematic;
                 gc = new GameCinematic();
                 gc.cm.__beginNewQueue();
                 gc.cm.__add(() -> {}, 800, null);
@@ -284,6 +283,7 @@ class MIChallengeRoom extends Entity {
             }
             if (this.retryCount > 2) {
                 this.hero.spr.get_anim().stopWithStateAnims();
+                var gc1: GameCinematic;
                 gc1 = new GameCinematic();
                 gc1.cm.__beginNewQueue();
                 gc1.cm.__add(() -> {}, 1000, null);

@@ -18,12 +18,6 @@ class ThrowingKnife extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var ang: Float;
-        var var84: Float;
-        var pivot2: SpritePivot;
-        var var40: LibGroup;
-        var var141: LibGroup;
-        var var45: FrameData;
         super.onExecute();
         super.consumeAmmo();
         var c: Null<Int> = super.get_curSkillInf().glowColor;
@@ -59,10 +53,12 @@ class ThrowingKnife extends tool.Cooldown.Weapon {
         th.importantMob(2.0);
         th.is(en.Mob, cast 10);
         var t: Entity = th.getBest();
+        var ang: Float;
         if (t == null) {
             ang = (this.owner.dir == 1 ? 0.0 : 3.14);
         } else {
             var owner3: en.Hero = this.owner;
+            var var84: Float;
             if (t == null) {
                 var84 = 0.0;
             } else {
@@ -95,6 +91,7 @@ class ThrowingKnife extends tool.Cooldown.Weapon {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = bSpr.pivot;
                 pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                 pivot2.centerFactorY = bSpr.lib.defaultCenterY;
@@ -108,6 +105,7 @@ class ThrowingKnife extends tool.Cooldown.Weapon {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib3: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
+            var var40: LibGroup;
             if (groupName2 == null) {
                 var40 = lib3.currentGroup;
             } else {
@@ -116,11 +114,13 @@ class ThrowingKnife extends tool.Cooldown.Weapon {
             bSpr.group = var40;
             var lib2: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
+            var var141: LibGroup;
             if (groupName3 == null) {
                 var141 = lib2.currentGroup;
             } else {
                 var141 = lib2.groups.get(groupName3);
             }
+            var var45: FrameData;
             if (var141 == null) {
                 var45 = null;
             } else {

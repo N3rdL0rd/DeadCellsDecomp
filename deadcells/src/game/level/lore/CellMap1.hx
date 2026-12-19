@@ -10,12 +10,9 @@ class CellMap1 extends LoreManager {
     public var _pile: tool.CPoint;
 
     public function new(l: pr.Level, r: Room) {
-        var var12: tool.CPoint;
-        var var22: tool.CPoint;
-        var var28: tool.CPoint;
-        var var42: tool.CPoint;
         super(l, r);
         var level2: pr.Level = this.level;
+        var var12: tool.CPoint;
         if (this._pile == null) {
             var12 = super.getMarkerPoint("pile");
             this._pile = var12;
@@ -23,6 +20,7 @@ class CellMap1 extends LoreManager {
             var12 = this._pile;
         }
         var var19: Int = var12.cx + Std.random(2) * (Std.random(2) * 2 - 1);
+        var var22: tool.CPoint;
         if (this._pile == null) {
             var22 = super.getMarkerPoint("pile");
             this._pile = var22;
@@ -31,6 +29,7 @@ class CellMap1 extends LoreManager {
         }
         new Rat(level2, var19, var22.cy);
         var level3: pr.Level = this.level;
+        var var28: tool.CPoint;
         if (this._pile == null) {
             var28 = super.getMarkerPoint("pile");
             this._pile = var28;
@@ -38,6 +37,7 @@ class CellMap1 extends LoreManager {
             var28 = this._pile;
         }
         var var39: Int = var28.cx + Std.random(2) * (Std.random(2) * 2 - 1);
+        var var42: tool.CPoint;
         if (this._pile == null) {
             var42 = super.getMarkerPoint("pile");
             this._pile = var42;
@@ -57,15 +57,10 @@ class CellMap1 extends LoreManager {
     }
 
     public override function postUpdate(dt: Float): Void {
-        var var48: tool.CPoint;
-        var var68: tool.CPoint;
-        var var27: Bool;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var121: tool.CPoint;
-        var var142: tool.CPoint;
         super.postUpdate(dt);
         if (!this.cd._hasSetS(417333248, 0.1, false)) {
             var fx: Fx = this.get_fx();
+            var var48: tool.CPoint;
             if (this._pile == null) {
                 var48 = super.getMarkerPoint("pile");
                 this._pile = var48;
@@ -73,6 +68,7 @@ class CellMap1 extends LoreManager {
                 var48 = this._pile;
             }
             var var65: Float = (var48.cx + 0.5) * 24.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1);
+            var var68: tool.CPoint;
             if (this._pile == null) {
                 var68 = super.getMarkerPoint("pile");
                 this._pile = var68;
@@ -85,6 +81,7 @@ class CellMap1 extends LoreManager {
         }
         var cd3: tool.Cooldown = this.cd;
         var var89: Float = 0.06 * this.cd.baseFps;
+        var var27: Bool;
         if (cd3.fastCheck.exists(#if deadcells_windows 843055104 #else 849346560 #end)) {
             var27 = true;
         } else {
@@ -101,6 +98,7 @@ class CellMap1 extends LoreManager {
                     if (get3 != null) {
                         get3.frames = var97;
                     } else {
+                        var cdInst2: tool.Cooldown.CdInst;
                         cdInst2 = new tool.Cooldown.CdInst(#if deadcells_windows 843055104 #else 849346560 #end, var97);
                         cd3.fastCheck.set(#if deadcells_windows 843055104 #else 849346560 #end, cdInst2);
                         cd3.cdList.push(cdInst2);
@@ -111,6 +109,7 @@ class CellMap1 extends LoreManager {
         }
         if (!var27) {
             var fx2: Fx = this.get_fx();
+            var var121: tool.CPoint;
             if (this._pile == null) {
                 var121 = super.getMarkerPoint("pile");
                 this._pile = var121;
@@ -118,6 +117,7 @@ class CellMap1 extends LoreManager {
                 var121 = this._pile;
             }
             var var139: Float = (var121.cx + 0.5) * 24.0 + Math.random() * 25.0 * (Std.random(2) * 2 - 1);
+            var var142: tool.CPoint;
             if (this._pile == null) {
                 var142 = super.getMarkerPoint("pile");
                 this._pile = var142;

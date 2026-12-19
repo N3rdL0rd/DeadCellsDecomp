@@ -460,11 +460,11 @@ class Runner extends en.Mob {
     }
 
     public function getPlatformAge(x: Int, y: Int): Int {
-        var var16: Platform;
-        var var11: Bool;
         var pfHistoryLength: Int = this.pfHistory.length;
         for (i in 0...pfHistoryLength) {
+            var var11: Bool;
             if (this.pfHistory[i] != null) {
+                var var16: Platform;
                 var16 = this.pfHistory[i];
                 var11 = x >= var16.left && var16.left + var16.wid - 1 >= x && y >= var16.walkY && var16.collY >= y;
             } else {
@@ -784,20 +784,10 @@ class Runner extends en.Mob {
     }
 
     public function walkToTarget(): Void {
-        var var6: Int;
-        var aTarget4: Entity;
-        var var33: Float;
-        var var35: Float;
-        var var42: Float;
-        var var55: Float;
-        var aTarget2: Entity;
-        var move2: tool.AutoMove;
-        var aTargetCx: Int;
-        var var62: Int;
-        var pf: Platform;
         if (super.get_pf() == this.aTarget.get_pf()) {
             var aTarget3: Entity = this.aTarget;
             var dir2: Int = this.dir;
+            var var6: Int;
             if (aTarget3 == null) {
                 var6 = this.dir;
             } else {
@@ -806,28 +796,38 @@ class Runner extends en.Mob {
             if (dir2 != var6) {
                 super.lookAtDelayed(this.aTarget);
             } else {
+                var aTarget4: Entity;
                 aTarget4 = this.aTarget;
+                var var33: Float;
                 if (aTarget4 == null) {
                     var33 = 99999.0;
                 } else {
+                    var var35: Float;
                     if (aTarget4 == null) {
                         var35 = 99999.0;
                     } else {
+                        var var42: Float;
                         var42 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                        var var55: Float;
                         var55 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
                         var35 = var42 * var42 + var55 * var55;
                     }
                     var33 = Math.sqrt(var35);
                 }
                 if (var33 > 2.0) {
+                    var aTarget2: Entity;
                     aTarget2 = this.aTarget;
+                    var move2: tool.AutoMove;
                     move2 = this.move;
+                    var aTargetCx: Int;
                     aTargetCx = this.aTarget.cx;
+                    var var62: Int;
                     if (aTarget2 == null) {
                         var62 = this.dir;
                     } else {
                         var62 = ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                     }
+                    var pf: Platform;
                     pf = super.get_pf();
                     move2.goto(aTargetCx - var62 * 2, pf.walkY);
                 } else {

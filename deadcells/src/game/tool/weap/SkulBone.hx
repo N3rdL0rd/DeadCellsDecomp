@@ -16,8 +16,6 @@ class SkulBone extends tool.Cooldown.Weapon {
     }
 
     public override function initSkill(idx: Int, chainInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }, s: tool.Weapon.WeaponSkill): Void {
-        var var21: (Void -> Void);
-        var var24: ((Float) -> Void);
         super.initSkill(idx, chainInf, s);
         if (idx == this.wInfos.strikeChain.length - 1) {
             s.dynOnChargeStart = () -> {
@@ -37,6 +35,7 @@ class SkulBone extends tool.Cooldown.Weapon {
         this.owner.spr.get_anim().stopWithStateAnims();
         return this.set_cycle(0);
     };
+            var var21: (Void -> Void);
             var21 = var13;
             s.dynOnChargeComplete = var21;
             s.dynOnAttackAnim = __anon_36258;
@@ -47,6 +46,7 @@ class SkulBone extends tool.Cooldown.Weapon {
         this.stopCritFeedback();
         return this.set_cycle(0);
     };
+            var var24: ((Float) -> Void);
             var24 = var14;
             s.dynOnInterrupt = var24;
             this.whirlwindDelayBetweenAttacks = (chainInf.charge - cast(chainInf.props.duration, Float)) / ((cast(chainInf.props.count, Int) : Int) - 1);
@@ -73,15 +73,13 @@ class SkulBone extends tool.Cooldown.Weapon {
     }
 
     public function updateWhirlwindAttack(ratio: Float): Void {
-        var var8: Float;
-        var loop2: AnimManager;
-        var animSpd2: Float;
         if (this.destroyed) {
             return;
         }
         var curSkill: tool.Weapon.WeaponSkill = super.get_curSkill();
         var var28: Float = curSkill.chargeMaxF - curSkill.chargeF;
         var chargeMaxF2: Float = curSkill.chargeMaxF;
+        var var8: Float;
         if (var28 < 0.0) {
             var8 = 0.0;
         } else {
@@ -95,7 +93,9 @@ class SkulBone extends tool.Cooldown.Weapon {
         if (this.curWhirlwindAttackCounter == 0) {
             var propsDuration: Float = cast(super.get_curSkillInf().props.duration, Float);
             if (propsDuration < elapsedCharge) {
+                var loop2: AnimManager;
                 loop2 = this.owner.spr.get_anim().play(super.get_curSkillInf().animId, null, null).loop(null);
+                var animSpd2: Float;
                 animSpd2 = cast(super.get_curSkillInf().animSpd, Float);
                 if (!loop2.destroyed && loop2.stack.length > 0) {
                     loop2.stack[loop2.stack.length - 1].speed = animSpd2;
@@ -115,29 +115,27 @@ class SkulBone extends tool.Cooldown.Weapon {
     }
 
     public function playAttack(): Bool {
-        var var47: Float;
-        var var51: Float;
-        var var53: Int;
-        var pf: Platform;
-        var var60: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
         var owner2: en.Hero = this.owner;
         var var35: Float = cast(super.get_curSkillInf().props.range, Float) * this.owner.dir;
         if (owner2.life > 0 && !owner2.destroyed) {
             var var37: Int = (var35 > 0.0 ? 1 : -1);
             var var45: Float = 0.5 + (owner2.dx + owner2.bdx + (var35 < 0.0 ? -var35 : var35)) * 5.0;
+            var var47: Float;
             if (owner2.get_pf() == null) {
                 var47 = 0.0;
             } else {
+                var var51: Float;
                 var51 = owner2.cx + owner2.xr;
+                var var53: Int;
                 if (var37 == -1) {
                     var53 = owner2.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = owner2.get_pf();
                     var53 = pf.left + pf.wid - 1 + 1;
                 }
+                var var60: Float;
                 var60 = var51 - var53;
                 var47 = (var60 < 0.0 ? -var60 : var60);
             }
@@ -147,6 +145,7 @@ class SkulBone extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner3: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner3._team == null) {
             e = null;
         } else {
@@ -154,6 +153,7 @@ class SkulBone extends tool.Cooldown.Weapon {
             e = var65.opponentsIterator.reset(var65);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
@@ -168,12 +168,6 @@ class SkulBone extends tool.Cooldown.Weapon {
     }
 
     public function playWhirlwindIntermediateAttack(): Void {
-        var var12: tool.Area;
-        var ownerCd: tool.Cooldown;
-        var var55: Int;
-        var ownerCd2: tool.Cooldown;
-        var ownerCd3: tool.Cooldown;
-        var var86: Int;
         if (this.skills == null) {
             return;
         }
@@ -186,6 +180,7 @@ class SkulBone extends tool.Cooldown.Weapon {
             }
         }
         if (!this.destroyed && !this.owner.destroyed) {
+            var var12: tool.Area;
             if (this.areas != null) {
                 var12 = this.areas[super.get_cycle()];
             } else {
@@ -199,11 +194,16 @@ class SkulBone extends tool.Cooldown.Weapon {
                     super.playHitSfx(null, null, false, null, null);
                 }
                 if (super.canComboNextSkillEarly()) {
+                    var ownerCd: tool.Cooldown;
                     ownerCd = this.owner.cd;
+                    var var55: Int;
                     var55 = 387973120 | (this.item.permanentId & 2097151);
+                    var ownerCd2: tool.Cooldown;
                     ownerCd2 = this.owner.cd;
                     ownerCd._setF(var55, cast(super.get_curSkillInf().earlyCombo, Float) * ownerCd2.baseFps, false);
+                    var ownerCd3: tool.Cooldown;
                     ownerCd3 = this.owner.cd;
+                    var var86: Int;
                     var86 = 390070272 | (this.item.permanentId & 2097151);
                     ownerCd3._setF(var86, this.owner.cd.baseFps, false);
                 }

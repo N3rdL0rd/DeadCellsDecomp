@@ -75,24 +75,6 @@ class ExitToQueenTrigger extends en.Interactive {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var out6: haxe.io.BytesBuffer;
-        var bytesAlignBuffer: hl.Bytes;
-        var bytesAlignBuffer2: hl.Bytes;
-        var bytesAlignBuffer3: hl.Bytes;
-        var bytesAlignBuffer4: hl.Bytes;
-        var out12: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out13: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var out14: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var var3: Int = (this.used ? 1 : 0);
         var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -117,23 +99,30 @@ class ExitToQueenTrigger extends en.Interactive {
             var fbits: Int = 0;
             var var33: Int = fbits + 1;
             if (fbits + 1 >= 0 && fbits + 1 < 128) {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = var33;
             } else {
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
                     (@:privateAccess out5.__expand(0));
                 }
+                var b5: hl.Bytes;
                 b5 = (@:privateAccess out5.b);
+                var pos5: Int;
                 pos5 = (@:privateAccess out5.pos);
                 @:privateAccess out5.pos = pos5 + 1;
                 b5[pos5] = 128;
+                var out6: haxe.io.BytesBuffer;
                 out6 = __ctx.out;
                 if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
                     (@:privateAccess out6.__expand(0));
@@ -149,6 +138,7 @@ class ExitToQueenTrigger extends en.Interactive {
             if ((@:privateAccess out7.pos) & 3 == 0) {
                 (@:privateAccess out7.b).setF32((@:privateAccess out7.pos), vH);
             } else {
+                var bytesAlignBuffer: hl.Bytes;
                 bytesAlignBuffer = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer.setF32(0, vH);
                 ((@:privateAccess out7.b)).blit((@:privateAccess out7.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -162,6 +152,7 @@ class ExitToQueenTrigger extends en.Interactive {
             if ((@:privateAccess out8.pos) & 3 == 0) {
                 (@:privateAccess out8.b).setF32((@:privateAccess out8.pos), vW);
             } else {
+                var bytesAlignBuffer2: hl.Bytes;
                 bytesAlignBuffer2 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer2.setF32(0, vW);
                 ((@:privateAccess out8.b)).blit((@:privateAccess out8.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -175,6 +166,7 @@ class ExitToQueenTrigger extends en.Interactive {
             if ((@:privateAccess out9.pos) & 3 == 0) {
                 (@:privateAccess out9.b).setF32((@:privateAccess out9.pos), vX);
             } else {
+                var bytesAlignBuffer3: hl.Bytes;
                 bytesAlignBuffer3 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer3.setF32(0, vX);
                 ((@:privateAccess out9.b)).blit((@:privateAccess out9.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -188,6 +180,7 @@ class ExitToQueenTrigger extends en.Interactive {
             if ((@:privateAccess out10.pos) & 3 == 0) {
                 (@:privateAccess out10.b).setF32((@:privateAccess out10.pos), vY);
             } else {
+                var bytesAlignBuffer4: hl.Bytes;
                 bytesAlignBuffer4 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer4.setF32(0, vY);
                 ((@:privateAccess out10.b)).blit((@:privateAccess out10.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -208,23 +201,30 @@ class ExitToQueenTrigger extends en.Interactive {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(levelId2, null);
             var var177: Int = ofString2.length + 1;
             if (var177 >= 0 && var177 < 128) {
+                var out12: haxe.io.BytesBuffer;
                 out12 = __ctx.out;
                 if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
                     (@:privateAccess out12.__expand(0));
                 }
+                var b7: hl.Bytes;
                 b7 = (@:privateAccess out12.b);
+                var pos7: Int;
                 pos7 = (@:privateAccess out12.pos);
                 @:privateAccess out12.pos = pos7 + 1;
                 b7[pos7] = var177;
             } else {
+                var out13: haxe.io.BytesBuffer;
                 out13 = __ctx.out;
                 if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
                     (@:privateAccess out13.__expand(0));
                 }
+                var b8: hl.Bytes;
                 b8 = (@:privateAccess out13.b);
+                var pos8: Int;
                 pos8 = (@:privateAccess out13.pos);
                 @:privateAccess out13.pos = pos8 + 1;
                 b8[pos8] = 128;
+                var out14: haxe.io.BytesBuffer;
                 out14 = __ctx.out;
                 if ((@:privateAccess out14.size) < (@:privateAccess out14.pos) + 4) {
                     (@:privateAccess out14.__expand(0));
@@ -255,7 +255,6 @@ class ExitToQueenTrigger extends en.Interactive {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var v0: String;
         super.unserialize(__ctx);
         this.used = __ctx.input.get(__ctx.inPos++) != 0;
         var var23: Int = __ctx.input.get(__ctx.inPos++);
@@ -283,6 +282,7 @@ class ExitToQueenTrigger extends en.Interactive {
             var55 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var v0: String;
         if (var55 == 0) {
             v0 = null;
         } else {

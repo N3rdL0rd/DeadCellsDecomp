@@ -57,8 +57,6 @@ class FlyingSword extends en.Pet {
     public var savedDepopCd: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, p: Entity, i: tool.InventItem) {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var16: String = "";
         var var19: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         var item4: tool.InventItem;
@@ -73,7 +71,9 @@ class FlyingSword extends en.Pet {
         if (this._baseInfCache == null) {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var kind2: tool.InventItemKind;
                 kind2 = item3.kind;
                 switch (kind2) {
                     case Weapon(enumParam101):
@@ -696,8 +696,6 @@ class FlyingSword extends en.Pet {
     }
 
     public function hitCurrentTarget(chargeCD: Float, areas: Array<tool.Area>): Void {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var13: String = "";
         var var16: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         var var21: Float;
@@ -1267,7 +1265,9 @@ class FlyingSword extends en.Pet {
         if (this._baseInfCache == null) {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var kind2: tool.InventItemKind;
                 kind2 = item3.kind;
                 switch (kind2) {
                     case Weapon(enumParam1687):
@@ -2535,34 +2535,34 @@ class FlyingSword extends en.Pet {
     }
 
     public function onMoveTargetReached(): Void {
-        var parent4: Entity;
-        var newY: Float;
-        var parent5: Entity;
-        var backOrForth2: Bool;
-        var parent6: Entity;
-        var newX: Float;
-        var parent7: Entity;
-        var backOrForth3: Bool;
         if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
             var parent2: Entity = this.parent;
             var parent3: Entity = this.parent;
             this.move.gotoPixel((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5);
         } else {
             if (this.isImpatient()) {
+                var parent4: Entity;
                 parent4 = this.parent;
+                var newY: Float;
                 newY = (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5 + this.offsetY;
                 newY += 12.0 * (this.backOrForth ? 1 : -1);
                 this.move.speed = 0.3;
+                var parent5: Entity;
                 parent5 = this.parent;
                 this.move.gotoPixel((parent5.cx + parent5.xr) * 24.0 - this.parent.dir * this.offsetX, newY);
+                var backOrForth2: Bool;
                 backOrForth2 = this.backOrForth;
                 this.backOrForth = !backOrForth2;
             } else {
+                var parent6: Entity;
                 parent6 = this.parent;
+                var newX: Float;
                 newX = (parent6.cx + parent6.xr) * 24.0 - this.parent.dir * this.offsetX + 12.0 * (this.backOrForth ? 1 : -1);
                 this.move.speed = 0.65;
+                var parent7: Entity;
                 parent7 = this.parent;
                 this.move.gotoPixel(newX, (parent7.cy + parent7.yr) * 24.0 - parent7.hei * 0.5 + this.offsetY * (0.75 + Math.random() * 0.5));
+                var backOrForth3: Bool;
                 backOrForth3 = this.backOrForth;
                 this.backOrForth = !backOrForth3;
             }
@@ -2577,7 +2577,6 @@ class FlyingSword extends en.Pet {
     }
 
     public function setDepopTimer(time: Float): Void {
-        var cdInst: tool.Cooldown.CdInst;
         if (this.cd != null) {
             var cd2: tool.Cooldown = this.cd;
             var var19: Float = Math.ffloor(time * this.cd.baseFps * 1000.0) / 1000.0;
@@ -2593,6 +2592,7 @@ class FlyingSword extends en.Pet {
                     if (get2 != null) {
                         get2.frames = var19;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(1268776960, var19);
                         cd2.fastCheck.set(1268776960, cdInst);
                         cd2.cdList.push(cdInst);
@@ -2924,10 +2924,6 @@ class FlyingSword extends en.Pet {
     }
 
     public function swordSay(textDeck: Array<String>, textColor: Int = 16723744, bgColor: Int = 1118481, forced: Bool = false): Void {
-        var cd3: tool.Cooldown;
-        var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var27: Float;
         if (this.cd == null || this.cd.fastCheck.exists(1321205760) && !forced) {
             return;
         }
@@ -2940,9 +2936,13 @@ class FlyingSword extends en.Pet {
         if (this.life > 0 && !this.destroyed) {
             super.say(text, null, null, null);
             if (this.lastSay != null) {
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
+                var var27: Float;
                 if (get2 == null) {
                     var27 = 0.0;
                 } else {
@@ -2968,24 +2968,6 @@ class FlyingSword extends en.Pet {
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
-        var parent2: en.Hero;
-        var var80: Int;
-        var var91: Int;
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var lAudio2: LevelAudio;
-        var loadCache2: hxd.res.Sound;
-        var currentPetToKill3: Entity;
-        var currentPetToKill2: Entity;
-        var cat: en.mob.S_Cat;
-        var var185: Float;
-        var var190: Int;
-        var var199: Float;
-        var var201: Float;
-        var var205: Float;
-        var var207: Int;
-        var pf: Platform;
-        var var214: Float;
         super.onCooldownEnd(k, subIndex);
         switch (k) {
             case "aiLocked":
@@ -2997,20 +2979,25 @@ class FlyingSword extends en.Pet {
             case "noCombatCD":
                 if (this.cd == null || !this.cd.fastCheck.exists(230686720)) {
                     this.swordSay(this.disappearDeck);
+                    var parent2: en.Hero;
                     parent2 = (cast this.parent : en.Hero);
+                    var var80: Int;
                     if (parent2 == null) {
                         var80 = this.dir;
                     } else {
                         var80 = ((parent2.cx + parent2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                     }
+                    var var91: Int;
                     var91 = (var80 >= 0 ? 1 : -1);
                     if (this.onDirChange != null && this.dir != var91) {
                         this.onDirChange(var91);
                     }
                     this.dir = var91;
                     this.move.stop();
+                    var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     cd2._setF(1549795328, 1.5 * this.cd.baseFps, false);
+                    var cd3: tool.Cooldown;
                     cd3 = this.cd;
                     cd3._setF(486539264, 1.5 * this.cd.baseFps, false);
                 }
@@ -3028,31 +3015,44 @@ class FlyingSword extends en.Pet {
                         if (Std.is(this.currentPetToKill, en.mob.S_LilStaphy)) {
                             (cast this.currentPetToKill : en.pet.PetMob).restoreItem();
                             this.currentPetToKill.kill();
+                            var lAudio2: LevelAudio;
                             lAudio2 = this._level.lAudio;
+                            var loadCache2: hxd.res.Sound;
                             loadCache2 = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_zmb_die.wav", hxd.res.Sound) : hxd.res.Sound);
+                            var currentPetToKill3: Entity;
                             currentPetToKill3 = this.currentPetToKill;
+                            var currentPetToKill2: Entity;
                             currentPetToKill2 = this.currentPetToKill;
                             lAudio2.playEventAt(loadCache2, (currentPetToKill3.cx + currentPetToKill3.xr) * 24.0, (currentPetToKill2.cy + currentPetToKill2.yr) * 24.0 - currentPetToKill2.hei * 0.5, null, null, null);
                         } else {
                             if (Std.is(this.currentPetToKill, en.mob.S_Cat)) {
+                                var cat: en.mob.S_Cat;
                                 cat = (cast this.currentPetToKill : en.mob.S_Cat);
                                 if (cat.attached) {
                                     cat.detach();
                                 } else {
+                                    var var185: Float;
                                     var185 = 0.2 * this.dir;
                                     if (cat.life > 0 && !cat.destroyed) {
+                                        var var190: Int;
                                         var190 = (var185 > 0.0 ? 1 : -1);
+                                        var var199: Float;
                                         var199 = 0.5 + (cat.dx + cat.bdx + (var185 < 0.0 ? -var185 : var185)) * 5.0;
+                                        var var201: Float;
                                         if (cat.get_pf() == null) {
                                             var201 = 0.0;
                                         } else {
+                                            var var205: Float;
                                             var205 = cat.cx + cat.xr;
+                                            var var207: Int;
                                             if (var190 == -1) {
                                                 var207 = cat.get_pf().left;
                                             } else {
+                                                var pf: Platform;
                                                 pf = cat.get_pf();
                                                 var207 = pf.left + pf.wid - 1 + 1;
                                             }
+                                            var var214: Float;
                                             var214 = var205 - var207;
                                             var201 = (var214 < 0.0 ? -var214 : var214);
                                         }
@@ -3075,8 +3075,6 @@ class FlyingSword extends en.Pet {
     }
 
     public override function initTarget(): Void {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var10: String = "";
         var var13: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         var dhAll: Array<tool.DecisionHelper.DecisionElement>;
@@ -3345,7 +3343,9 @@ class FlyingSword extends en.Pet {
         if (this._baseInfCache == null) {
             var item3: tool.InventItem = this.item;
             if (item3._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var kind2: tool.InventItemKind;
                 kind2 = item3.kind;
                 switch (kind2) {
                     case Weapon(enumParam1009):
@@ -4739,7 +4739,6 @@ class FlyingSword extends en.Pet {
     }
 
     public function overrideEquipedWeapon(withFeedbacks: Bool): Void {
-        var var35: Int;
         var chosenWeapon: tool.Cooldown.Weapon = this.chooseWeaponToReplace();
         if (chosenWeapon != null && chosenWeapon.wInfos.item != "NotFlyingSword") {
             this.replacedWeaponItem = chosenWeapon.item;
@@ -4758,6 +4757,7 @@ class FlyingSword extends en.Pet {
             var fx2: Fx = this._level.fx;
             var parent4: en.Hero = (cast this.parent : en.Hero);
             var fxColor2: Int = this.fxColor;
+            var var35: Int;
             if (parent3 == null) {
                 var35 = this.dir;
             } else {
@@ -4771,7 +4771,6 @@ class FlyingSword extends en.Pet {
     }
 
     public function initReplacedWeapon(): Void {
-        var var19: Bool;
         var var17: String = "";
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
@@ -4790,6 +4789,7 @@ class FlyingSword extends en.Pet {
         this.replacedWeaponItem.restoreAmmoOnReload(this._level);
         var replacedWeaponItem2: tool.InventItem = this.replacedWeaponItem;
         var ammo2: Int = replacedWeaponItem2.ammo;
+        var var19: Bool;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             var19 = false;
         } else {
@@ -4991,17 +4991,17 @@ class FlyingSword extends en.Pet {
     }
 
     public override function noPetReaction(): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var18: Float;
         var var25: String = GetText.inlineL113(Lang.t, "U30_SERENADE_NOPAT", null);
         if (this.life > 0 && !this.destroyed) {
             super.say(var25, null, null, null);
             if (this.lastSay != null) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
+                var var18: Float;
                 if (get2 == null) {
                     var18 = 0.0;
                 } else {
@@ -5015,23 +5015,6 @@ class FlyingSword extends en.Pet {
     }
 
     public override function petReaction(): Void {
-        var cd3: tool.Cooldown;
-        var cd4: tool.Cooldown;
-        var get5: tool.Cooldown.CdInst;
-        var var62: Float;
-        var var103: String;
-        var cd5: tool.Cooldown;
-        var cd6: tool.Cooldown;
-        var get7: tool.Cooldown.CdInst;
-        var var118: Float;
-        var var159: String;
-        var cd7: tool.Cooldown;
-        var cd8: tool.Cooldown;
-        var get9: tool.Cooldown.CdInst;
-        var var174: Float;
-        var parent2: Entity;
-        var var211: Int;
-        var var225: Int;
         this._level.fx.attackAnnounce(this);
         this.cd._setS(1321205760, 2.0, false);
         if (this.petCount == 0) {
@@ -5039,9 +5022,13 @@ class FlyingSword extends en.Pet {
             if (this.life > 0 && !this.destroyed) {
                 super.say(var52, null, null, null);
                 if (this.lastSay != null) {
+                    var cd3: tool.Cooldown;
                     cd3 = this.cd;
+                    var cd4: tool.Cooldown;
                     cd4 = this.cd;
+                    var get5: tool.Cooldown.CdInst;
                     get5 = this.cd.fastCheck.get(226492416);
+                    var var62: Float;
                     if (get5 == null) {
                         var62 = 0.0;
                     } else {
@@ -5054,13 +5041,18 @@ class FlyingSword extends en.Pet {
             }
         } else {
             if (this.petCount == 1) {
+                var var103: String;
                 var103 = GetText.inlineL113(Lang.t, "U30_SERENADE_PAT_2", null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var103, null, null, null);
                     if (this.lastSay != null) {
+                        var cd5: tool.Cooldown;
                         cd5 = this.cd;
+                        var cd6: tool.Cooldown;
                         cd6 = this.cd;
+                        var get7: tool.Cooldown.CdInst;
                         get7 = this.cd.fastCheck.get(226492416);
+                        var var118: Float;
                         if (get7 == null) {
                             var118 = 0.0;
                         } else {
@@ -5072,13 +5064,18 @@ class FlyingSword extends en.Pet {
                     }
                 }
             } else {
+                var var159: String;
                 var159 = GetText.inlineL113(Lang.t, "U30_SERENADE_PAT_3", null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var159, null, null, null);
                     if (this.lastSay != null) {
+                        var cd7: tool.Cooldown;
                         cd7 = this.cd;
+                        var cd8: tool.Cooldown;
                         cd8 = this.cd;
+                        var get9: tool.Cooldown.CdInst;
                         get9 = this.cd.fastCheck.get(226492416);
+                        var var174: Float;
                         if (get9 == null) {
                             var174 = 0.0;
                         } else {
@@ -5089,12 +5086,15 @@ class FlyingSword extends en.Pet {
                         this.lastSay.tf.set_textColor(16777215);
                     }
                 }
+                var parent2: Entity;
                 parent2 = this.parent;
+                var var211: Int;
                 if (parent2 == null) {
                     var211 = this.dir;
                 } else {
                     var211 = ((parent2.cx + parent2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }
+                var var225: Int;
                 var225 = (var211 >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var225) {
                     this.onDirChange(var225);
@@ -5266,8 +5266,6 @@ class FlyingSword extends en.Pet {
     }
 
     public static function __anon_30363(attack: __ClosureCtx_15583, newX: Float): Void {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var19: String = "";
         var var21: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -5284,7 +5282,9 @@ class FlyingSword extends en.Pet {
         if ((switch (attack) { case __ClosureCtx_15583.Ctx(_, _, _, __param): __param; })._baseInfCache == null) {
             var item3: tool.InventItem = (switch (attack) { case __ClosureCtx_15583.Ctx(_, _, _, __param): __param; }).item;
             if (item3._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var kind2: tool.InventItemKind;
                 kind2 = item3.kind;
                 switch (kind2) {
                     case Weapon(enumParam153):

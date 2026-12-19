@@ -19,9 +19,6 @@ class DeadCorpse extends en.deco.Pendulum {
     }
 
     public override function initGfx(): Void {
-        var var48: LibGroup;
-        var var60: Bool;
-        var get2: LibGroup;
         this.sbChain = this._level.sbPendulum_ChainBack;
         super.initGfx();
         var dcName: String = "chainBot";
@@ -30,18 +27,21 @@ class DeadCorpse extends en.deco.Pendulum {
         if (dcName == null || 0 < 0 || !slib2.groups.exists(dcName) || (slib2.groups.get(dcName) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + dcName;
         }
+        var var48: LibGroup;
         if (dcName == null) {
             var48 = slib2.currentGroup;
         } else {
             var48 = slib2.groups.get(dcName);
         }
         var dcFrame: Int = (null == null ? Std.random : null)(var48.frames.length);
+        var var60: Bool;
         if (Main.ME != null && Main.ME.options.noBlood == false) {
             var60 = false;
         } else {
             var slib3: SpriteLib = this._level.slib;
             var var57: String = dcName + "_noblood";
             if (var57 != null && dcFrame >= 0 && slib3.groups.exists(var57)) {
+                var get2: LibGroup;
                 get2 = slib3.groups.get(var57);
                 var60 = dcFrame < get2.frames.length && get2.frames[dcFrame] != null;
             } else {
@@ -100,8 +100,6 @@ class DeadCorpse extends en.deco.Pendulum {
     }
 
     public override function initTingle(dir: Int, fromHero: Bool): Void {
-        var var29: Float;
-        var var68: Float;
         super.initTingle(dir, fromHero);
         if (en.deco.DeadCorpse.tingleSounds == null) {
             en.deco.DeadCorpse.tingleSounds = [(cast hxd.Res.get_loader().loadCache("sfx/env/chain_flesh1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_flesh2.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_flesh3.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_flesh4.wav", hxd.res.Sound) : hxd.res.Sound)];
@@ -109,11 +107,13 @@ class DeadCorpse extends en.deco.Pendulum {
         if (fromHero && !this.cd.fastCheck.exists(832569344)) {
             var lAudio2: LevelAudio = this._level.lAudio;
             var var59: hxd.res.Sound = en.deco.DeadCorpse.tingleSounds[Std.random(en.deco.DeadCorpse.tingleSounds.length)];
+            var var29: Float;
             if (this.spr != null) {
                 var29 = this.spr.x;
             } else {
                 var29 = (this.cx + this.xr) * 24.0;
             }
+            var var68: Float;
             if (this.spr != null) {
                 var68 = this.spr.y;
             } else {

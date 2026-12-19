@@ -6,9 +6,6 @@ import libs.Rand;
 
 class ItemUtils {
     public static function dropAndUnlockItem(game: pr.Game, itemKind: String, cx: Int, cy: Int): en.inter.ItemDrop {
-        var var34: Float;
-        var r: Float;
-        var var80: Float;
         var isCustomMode: (Void -> Bool) = () -> pr.Game.ME != null && pr.Game.ME.data.cgData != null;
         var isScoring: (Void -> Bool) = __anon_36131;
         var cgData: (Void -> CustomGameData) = function(): CustomGameData {
@@ -25,7 +22,9 @@ class ItemUtils {
         var rseed: Rand = new Rand(game.curLevel.map.seed);
         var var61: Int = game.user.itemMeta.f_getMaxUpgradeLevel() + 1;
         for (up in 1...var61) {
+            var r: Float;
             if (isCustomMode()) {
+                var var34: Float;
                 var34 = cgData().prctForge[up - 1];
                 if (var34 >= 0.0) {
                     r = cgData().prctForge[up - 1];
@@ -46,6 +45,7 @@ class ItemUtils {
             if (r <= 0.0) {
                 continue;
             }
+            var var80: Float;
             var80 = (rseed.seed * 16807.0) % 2147483647.0;
             rseed.seed = var80;
             if (r >= ((Std.int(var80) & 1073741823) : Int) % 10007 / 10007.0) {

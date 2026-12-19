@@ -174,9 +174,7 @@ class Tutorial implements hxbit.Serializable {
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: haxe.ds.StringMap<Bool>;
         var var29: Int;
-        var k0: String;
         var get2: Int;
-        var v0: Bool;
                 var var16: Int = __ctx.input.get(__ctx.inPos++);
         if (var16 == 128) {
             var16 = __ctx.input.getInt32(__ctx.inPos);
@@ -197,6 +195,7 @@ class Tutorial implements hxbit.Serializable {
                     var29 = __ctx.input.getInt32(__ctx.inPos);
                     __ctx.inPos += 4;
                 }
+                var k0: String;
                 if (var29 == 0) {
                     k0 = null;
                 } else {
@@ -204,6 +203,7 @@ class Tutorial implements hxbit.Serializable {
                     __ctx.inPos += var29 - 1;
                 }
                                 get2 = __ctx.input.get(__ctx.inPos++);
+                var v0: Bool;
                 v0 = get2 != 0;
                 var8.set(k0, v0);
             }

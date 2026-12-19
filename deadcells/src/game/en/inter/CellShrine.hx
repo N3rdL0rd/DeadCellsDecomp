@@ -49,15 +49,9 @@ class CellShrine extends en.Interactive {
     }
 
     public function initCellIcons(): Void {
-        var eE: HSprite;
-        var var14: Null<Int>;
-        var var16: Null<Float>;
-        var var17: Null<Float>;
-        var e1: HSprite;
-        var e1Pivot: SpritePivot;
-        var var71: Dynamic;
         if (this.cellIcons != null) {
             for (e in this.cellIcons) {
+                var eE: HSprite;
                 eE = e.e;
                 if (eE != null && eE.parent != null) {
                     eE.parent.removeChild(eE);
@@ -68,8 +62,11 @@ class CellShrine extends en.Interactive {
         var cells2: Int = this.cells;
         var var47: Int = (cells2 > 9 ? 9 : cells2);
         for (i in 0...var47) {
+            var var14: Null<Int>;
             var14 = 0;
+            var var16: Null<Float>;
             var16 = 0.5;
+            var var17: Null<Float>;
             var17 = 0.5;
             if (var17 == null) {
                 var17 = 0.0;
@@ -80,10 +77,12 @@ class CellShrine extends en.Interactive {
             if (var14 == null) {
                 var14 = 0;
             }
+            var e1: HSprite;
             e1 = new HSprite(Assets.gameElements, "cell", var14, null);
             if (null != null) {
                 null.addChild(e1);
             }
+            var e1Pivot: SpritePivot;
             e1Pivot = e1.pivot;
             e1Pivot.centerFactorX = cast(var16, Float);
             e1Pivot.centerFactorY = cast(var17, Float);
@@ -103,6 +102,7 @@ class CellShrine extends en.Interactive {
         if (this.pText != null) {
             var pText2: Text = this.pText;
             var langT: GetText = Lang.t;
+            var var71: Dynamic;
             if (this.cells > 0) {
                 var71 = this.cells;
             } else {
@@ -295,7 +295,6 @@ class CellShrine extends en.Interactive {
     }
 
     public override function dispose(): Void {
-        var e1E: HSprite;
         super.dispose();
         for (e in this.glows) {
             if (e != null && e.parent != null) {
@@ -304,6 +303,7 @@ class CellShrine extends en.Interactive {
         }
         this.glows = null;
         for (e1 in this.cellIcons) {
+            var e1E: HSprite;
             e1E = e1.e;
             if (e1E != null && e1E.parent != null) {
                 e1E.parent.removeChild(e1E);
@@ -313,114 +313,39 @@ class CellShrine extends en.Interactive {
     }
 
     public override function canBeActivated(by: en.Hero): Bool {
-        var var6: LevelMap;
-        var var75: LevelMap;
-        var cx2: Int;
-        var var79: Int;
-        var yr2: Float;
-        var var9: LevelMap;
-        var groundYr: Float;
         var var19: Bool;
-        var var102: LevelMap;
-        var var104: Int;
-        var var105: Int;
-        var var122: LevelMap;
-        var var125: LevelMap;
-        var byCx: Int;
-        var var130: Int;
-        var byYr: Float;
-        var var150: LevelMap;
-        var groundYr2: Float;
-        var var25: Bool;
-        var var162: LevelMap;
-        var var164: Int;
-        var var165: Int;
-        var var185: LevelMap;
-        var var206: Bool;
-        var var26: Null<Int>;
-        var var27: Entity;
-        var var31: Bool;
-        var var209: LevelMap;
-        var cx4: Int;
-        var cy3: Int;
-        var var284: LevelMap;
-        var var21: LevelMap;
-        var var47: Bool;
-        var var370: LevelMap;
-        var var372: Int;
-        var var375: Int;
-        var var50: Bool;
-        var var51: SpotFlags;
-        var var380: Int;
-        var var386: LevelMap;
-        var var45: LevelMap;
-        var var53: Bool;
-        var var477: LevelMap;
-        var var479: Int;
-        var var482: Int;
-        var var54: Bool;
-        var var487: SpotFlags;
-        var var491: Int;
-        var var496: Bool;
-        var var506: Int;
-        var var507: Int;
-        var var61: Int;
-        var var519: LevelMap;
-        var wid2: Int;
-        var var538: Bool;
-        var wid3: Int;
-        var var552: LevelMap;
-        var var67: Bool;
-        var var606: LevelMap;
-        var var608: Int;
-        var wid4: Int;
-        var var611: Int;
-        var var69: Bool;
-        var var616: SpotFlags;
-        var var620: Int;
-        var var626: Int;
-        var var632: Int;
-        var var635: LevelMap;
-        var wid5: Int;
-        var var657: Bool;
-        var wid6: Int;
-        var var671: LevelMap;
-        var var726: Bool;
-        var var728: LevelMap;
-        var var730: Int;
-        var wid7: Int;
-        var var733: Int;
-        var var736: Bool;
-        var var739: SpotFlags;
-        var var743: Int;
-        var var749: Int;
-        var var70: ((Int, Int) -> Bool);
-        var var761: Int;
-        var var763: Int;
-        var var788: Int;
-        var var798: Int;
         if (super.canBeActivated(by) && !this.spouting && this.cells > 0) {
             if (this._level != null) {
+                var var6: LevelMap;
                 if (this._level == null) {
                     var6 = null;
                 } else {
                     var6 = this._level.map;
                 }
                 if (var6 != null) {
+                    var var75: LevelMap;
                     if (this._level == null) {
                         var75 = null;
                     } else {
                         var75 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var79: Int;
                     var79 = this.cy + 1;
+                    var var102: LevelMap;
+                    var var104: Int;
+                    var var105: Int;
                     if (cx2 < 0 || cx2 >= var75.wid || var79 < 0 || var79 >= var75.hei || var75.collisions[cx2 + var79 * var75.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var9: LevelMap;
                         if (this._level == null) {
                             var9 = null;
                         } else {
                             var9 = this._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
                             var19 = true;
@@ -461,28 +386,39 @@ class CellShrine extends en.Interactive {
         } else {
             var19 = false;
         }
+        var var25: Bool;
         if (var19) {
             if (by._level != null) {
+                var var122: LevelMap;
                 if (by._level == null) {
                     var122 = null;
                 } else {
                     var122 = by._level.map;
                 }
                 if (var122 != null) {
+                    var var125: LevelMap;
                     if (by._level == null) {
                         var125 = null;
                     } else {
                         var125 = by._level.map;
                     }
+                    var byCx: Int;
                     byCx = by.cx;
+                    var var130: Int;
                     var130 = by.cy + 1;
+                    var var162: LevelMap;
+                    var var164: Int;
+                    var var165: Int;
                     if (byCx < 0 || byCx >= var125.wid || var130 < 0 || var130 >= var125.hei || var125.collisions[byCx + var130 * var125.wid] & 1 != 0) {
+                        var byYr: Float;
                         byYr = by.yr;
+                        var var150: LevelMap;
                         if (by._level == null) {
                             var150 = null;
                         } else {
                             var150 = by._level.map;
                         }
+                        var groundYr2: Float;
                         groundYr2 = var150.getGroundYr(by.cx, by.cy, by.xr, by.yr);
                         if (byYr >= groundYr2 && by.dy == 0.0) {
                             var25 = true;
@@ -523,6 +459,7 @@ class CellShrine extends en.Interactive {
         } else {
             var25 = false;
         }
+        var var185: LevelMap;
         if (var25 && by.cy == this.cy) {
             if (this._level == null) {
                 var185 = null;
@@ -534,6 +471,10 @@ class CellShrine extends en.Interactive {
         }
         var cx3: Int = this.cx;
         var cy2: Int = this.cy;
+        var var206: Bool;
+        var var26: Null<Int>;
+        var var27: Entity;
+        var var31: Bool;
         if (!(cx3 < 0 || cx3 >= var185.wid || cy2 < 0 || cy2 >= var185.hei || var185.collisions[cx3 + cy2 * var185.wid] & 1 != 0)) {
             var206 = false;
             var26 = null;
@@ -541,12 +482,15 @@ class CellShrine extends en.Interactive {
             if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
                 var31 = false;
             } else {
+                var var209: LevelMap;
                 if (by._level == null) {
                     var209 = null;
                 } else {
                     var209 = by._level.map;
                 }
+                var cx4: Int;
                 cx4 = this.cx;
+                var cy3: Int;
                 cy3 = this.cy;
                 var31 = cx4 < 0 || cx4 >= var209.wid || cy3 < 0 || cy3 >= var209.hei || var209.collisions[cx4 + cy3 * var209.wid] & 1 != 0;
             }
@@ -568,11 +512,14 @@ class CellShrine extends en.Interactive {
             var var39: Int = var261;
             var var40: Int = var270;
             var var41: Int = var281;
+            var var284: LevelMap;
             if (by._level == null) {
                 var284 = null;
             } else {
                 var284 = by._level.map;
             }
+            var var21: LevelMap;
+            var var47: Bool;
             if (var250 >= 0 && var250 < var284.wid && var261 >= 0 && var261 < var284.hei) {
                 if (var250 < 0 || var250 >= var284.wid || var261 < 0 || var261 >= var284.hei || var284.collisions[var250 + var261 * var284.wid] & 1 != 0 && var284.collisions[var250 + var261 * var284.wid] & 4 == 0) {
                     if (var206) {
@@ -624,19 +571,25 @@ class CellShrine extends en.Interactive {
                     var47 = false;
                 }
             }
+            var var50: Bool;
             if (!var47) {
+                var var370: LevelMap;
                 if (by._level == null) {
                     var370 = null;
                 } else {
                     var370 = by._level.map;
                 }
+                var var372: Int;
                 var372 = cast(var26, Int);
+                var var375: Int;
                 var375 = var250 + var261 * var370.wid;
                 if (var375 >= var370.fastSpots.length) {
                     var50 = false;
                 } else {
+                    var var51: SpotFlags;
                     var51 = var370.fastSpots[var375];
                     if (var51 != null) {
+                        var var380: Int;
                         if (var372 > 31) {
                             var380 = var51.high;
                         } else {
@@ -650,12 +603,16 @@ class CellShrine extends en.Interactive {
             } else {
                 var50 = true;
             }
+            var var496: Bool;
             if (var50) {
+                var var386: LevelMap;
                 if (by._level == null) {
                     var386 = null;
                 } else {
                     var386 = by._level.map;
                 }
+                var var45: LevelMap;
+                var var53: Bool;
                 if (var270 >= 0 && var270 < var386.wid && var281 >= 0 && var281 < var386.hei) {
                     if (var270 < 0 || var270 >= var386.wid || var281 < 0 || var281 >= var386.hei || var386.collisions[var270 + var281 * var386.wid] & 1 != 0 && var386.collisions[var270 + var281 * var386.wid] & 4 == 0) {
                         if (var206) {
@@ -707,19 +664,25 @@ class CellShrine extends en.Interactive {
                         var53 = false;
                     }
                 }
+                var var54: Bool;
                 if (!var53) {
+                    var var477: LevelMap;
                     if (by._level == null) {
                         var477 = null;
                     } else {
                         var477 = by._level.map;
                     }
+                    var var479: Int;
                     var479 = cast(var26, Int);
+                    var var482: Int;
                     var482 = var270 + var281 * var477.wid;
                     if (var482 >= var477.fastSpots.length) {
                         var54 = false;
                     } else {
+                        var var487: SpotFlags;
                         var487 = var477.fastSpots[var482];
                         if (var487 != null) {
+                            var var491: Int;
                             if (var479 > 31) {
                                 var491 = var487.high;
                             } else {
@@ -752,9 +715,11 @@ class CellShrine extends en.Interactive {
                 var41 = var270;
             }
             if (var40 < var282) {
+                var var506: Int;
                 var506 = var282;
                 var282 = var40;
                 var40 = var506;
+                var var507: Int;
                 var507 = var39;
                 var39 = var41;
                 var41 = var507;
@@ -767,21 +732,28 @@ class CellShrine extends en.Interactive {
             var var59: Int = (var39 < var41 ? 1 : -1);
             var var516: Bool = true;
             if (var505) {
+                var var61: Int;
                 var61 = var40 + 1;
                 for (var517 in var282...var61) {
+                    var var519: LevelMap;
                     if (var27._level == null) {
                         var519 = null;
                     } else {
                         var519 = var27._level.map;
                     }
+                    var var552: LevelMap;
+                    var var67: Bool;
                     if (var58 >= 0 && var58 < var519.wid && var517 >= 0 && var517 < var519.hei) {
+                        var var538: Bool;
                         if (var58 >= 0 && var58 < var519.wid && var517 >= 0 && var517 < var519.hei) {
+                            var wid2: Int;
                             wid2 = var519.wid;
                             var538 = var519.collisions[var58 + var517 * var519.wid] & 1 != 0;
                         } else {
                             var538 = true;
                         }
                         if (var538) {
+                            var wid3: Int;
                             wid3 = var519.wid;
                             if (var519.collisions[var58 + var517 * var519.wid] & 4 == 0) {
                                 if (var206) {
@@ -836,20 +808,27 @@ class CellShrine extends en.Interactive {
                             var67 = false;
                         }
                     }
+                    var var69: Bool;
                     if (!var67) {
+                        var var606: LevelMap;
                         if (var27._level == null) {
                             var606 = null;
                         } else {
                             var606 = var27._level.map;
                         }
+                        var var608: Int;
                         var608 = cast(var26, Int);
+                        var wid4: Int;
                         wid4 = var606.wid;
+                        var var611: Int;
                         var611 = var58 + var517 * var606.wid;
                         if (var611 >= var606.fastSpots.length) {
                             var69 = false;
                         } else {
+                            var var616: SpotFlags;
                             var616 = var606.fastSpots[var611];
                             if (var616 != null) {
+                                var var620: Int;
                                 if (var608 > 31) {
                                     var620 = var616.high;
                                 } else {
@@ -867,6 +846,7 @@ class CellShrine extends en.Interactive {
                         var516 = false;
                         break;
                     }
+                    var var626: Int;
                     var626 = var515 - var511;
                     var515 = var626;
                     if (var626 < 0) {
@@ -875,21 +855,28 @@ class CellShrine extends en.Interactive {
                     }
                 }
             } else {
+                var var632: Int;
                 var632 = var40 + 1;
                 for (var633 in var282...var632) {
+                    var var635: LevelMap;
                     if (var27._level == null) {
                         var635 = null;
                     } else {
                         var635 = var27._level.map;
                     }
+                    var var671: LevelMap;
+                    var var726: Bool;
                     if (var633 >= 0 && var633 < var635.wid && var58 >= 0 && var58 < var635.hei) {
+                        var var657: Bool;
                         if (var633 >= 0 && var633 < var635.wid && var58 >= 0 && var58 < var635.hei) {
+                            var wid5: Int;
                             wid5 = var635.wid;
                             var657 = var635.collisions[var633 + var58 * var635.wid] & 1 != 0;
                         } else {
                             var657 = true;
                         }
                         if (var657) {
+                            var wid6: Int;
                             wid6 = var635.wid;
                             if (var635.collisions[var633 + var58 * var635.wid] & 4 == 0) {
                                 if (var206) {
@@ -944,20 +931,27 @@ class CellShrine extends en.Interactive {
                             var726 = false;
                         }
                     }
+                    var var736: Bool;
                     if (!var726) {
+                        var var728: LevelMap;
                         if (var27._level == null) {
                             var728 = null;
                         } else {
                             var728 = var27._level.map;
                         }
+                        var var730: Int;
                         var730 = cast(var26, Int);
+                        var wid7: Int;
                         wid7 = var728.wid;
+                        var var733: Int;
                         var733 = var633 + var58 * var728.wid;
                         if (var733 >= var728.fastSpots.length) {
                             var736 = false;
                         } else {
+                            var var739: SpotFlags;
                             var739 = var728.fastSpots[var733];
                             if (var739 != null) {
+                                var var743: Int;
                                 if (var730 > 31) {
                                     var743 = var739.high;
                                 } else {
@@ -975,6 +969,7 @@ class CellShrine extends en.Interactive {
                         var516 = false;
                         break;
                     }
+                    var var749: Int;
                     var749 = var515 - var511;
                     var515 = var749;
                     if (var749 < 0) {
@@ -989,11 +984,14 @@ class CellShrine extends en.Interactive {
         var var754: Int = var261;
         var var755: Int = var270;
         var var756: Int = var281;
+        var var70: ((Int, Int) -> Bool);
         if (var206) {
             var70 = by.isPositionEmptyWithoutOneWay;
         } else {
             var70 = by.isPositionEmpty;
         }
+        var var761: Int;
+        var var763: Int;
         if (var70(var250, var261) && var70(var270, var281)) {
             var var760: Int = var281 - var261;
             var761 = var270 - var250;
@@ -1031,6 +1029,7 @@ class CellShrine extends en.Interactive {
                     var781 = false;
                     break;
                 }
+                var var788: Int;
                 var788 = var778 - var774;
                 var778 = var788;
                 if (var788 < 0) {
@@ -1045,6 +1044,7 @@ class CellShrine extends en.Interactive {
                     var781 = false;
                     break;
                 }
+                var var798: Int;
                 var798 = var778 - var774;
                 var778 = var798;
                 if (var798 < 0) {
@@ -1057,12 +1057,6 @@ class CellShrine extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var pivot2: SpritePivot;
-        var var36: LibGroup;
-        var var117: LibGroup;
-        var var41: FrameData;
-        var var55: Room;
-        var var56: LevelMap;
         super.onActivate(by, lp);
         this._level.fx.brokenGlass((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         var audioRecv = this._level.lAudio;
@@ -1083,6 +1077,7 @@ class CellShrine extends en.Interactive {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -1096,6 +1091,7 @@ class CellShrine extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var36: LibGroup;
             if (groupName2 == null) {
                 var36 = lib3.currentGroup;
             } else {
@@ -1104,11 +1100,13 @@ class CellShrine extends en.Interactive {
             spr2.group = var36;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var117: LibGroup;
             if (groupName3 == null) {
                 var117 = lib2.currentGroup;
             } else {
                 var117 = lib2.groups.get(groupName3);
             }
+            var var41: FrameData;
             if (var117 == null) {
                 var41 = null;
             } else {
@@ -1136,9 +1134,11 @@ class CellShrine extends en.Interactive {
         super.removeAllLights(false);
         if (this._level.slm != null) {
             for (var54 in (cast this._level.slm.lvl.entitiesByClass.get(45184) : Array<en.inter.Portal>)) {
+                var var55: Room;
                 if (var54._level == null) {
                     var55 = null;
                 } else {
+                    var var56: LevelMap;
                     if (var54._level == null) {
                         var56 = null;
                     } else {
@@ -1154,39 +1154,38 @@ class CellShrine extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var e: HSprite;
-        var off: Float;
-        var r: Float;
-        var var46: Float;
-        var var51: Float;
-        var var57: Float;
-        var var81: Float;
-        var var110: Float;
         super.postUpdate();
         if (this.cells > 0 && (this.cachedLights == null || this.cachedLights.length == 0)) {
             super.createConfLight("CellShrine");
         }
         this.floatCpt += super.get_tmod();
         var cellIconsLength: Int = this.cellIcons.length;
+        var e: HSprite;
         for (i in 0...cellIconsLength) {
             e = this.cellIcons[i].e;
+            var off: Float;
             off = this.cellIcons[i].off;
+            var r: Float;
             r = off * 2.0 + pr.Game.ME.ftime * (0.06 + 0.06 * off);
+            var var46: Float;
             if (this.spr != null) {
                 var46 = this.spr.x;
             } else {
                 var46 = (this.cx + this.xr) * 24.0;
             }
+            var var51: Float;
             var51 = Math.cos(r);
             e.posChanged = true;
             e.x = var46 + var51 * 5.0;
             e.posChanged = true;
+            var var57: Float;
             if (this.spr != null) {
                 var57 = this.spr.y;
             } else {
                 var57 = (this.cy + this.yr) * 24.0;
             }
             e.y = var57 - 33.599999999999994 - 16.799999999999997 * i / this.cellIcons.length;
+            var var81: Float;
             var81 = (0.3 + 0.3 * off) * (0.8 + 0.2 * Math.sin(r));
             e.posChanged = true;
             e.scaleX = var81;
@@ -1197,6 +1196,7 @@ class CellShrine extends en.Interactive {
         for (i in 0...glowsLength) {
             e = this.glows[i];
             if (this.cells > 0) {
+                var var110: Float;
                 var110 = 0.7 + 0.2 * Math.sin(6.28 * i / this.glows.length + pr.Game.ME.ftime * 0.03);
                 e.posChanged = true;
                 e.scaleX = var110;
@@ -1285,8 +1285,6 @@ class CellShrine extends en.Interactive {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var bytesAlignBuffer4: hl.Bytes;
-        var bytesAlignBuffer5: hl.Bytes;
         super.serialize(__ctx);
         var floatCpt2: Float = this.floatCpt;
         var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -1362,6 +1360,7 @@ class CellShrine extends en.Interactive {
             if ((@:privateAccess out8.pos) & 3 == 0) {
                 (@:privateAccess out8.b).setF32((@:privateAccess out8.pos), dxAfterFloat2);
             } else {
+                var bytesAlignBuffer4: hl.Bytes;
                 bytesAlignBuffer4 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer4.setF32(0, dxAfterFloat2);
                 ((@:privateAccess out8.b)).blit((@:privateAccess out8.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
@@ -1394,6 +1393,7 @@ class CellShrine extends en.Interactive {
             if ((@:privateAccess out11.pos) & 3 == 0) {
                 (@:privateAccess out11.b).setF32((@:privateAccess out11.pos), dyAfterFloat2);
             } else {
+                var bytesAlignBuffer5: hl.Bytes;
                 bytesAlignBuffer5 = (@:privateAccess haxe.io.Bytes.alignBuffer);
                 bytesAlignBuffer5.setF32(0, dyAfterFloat2);
                 ((@:privateAccess out11.b)).blit((@:privateAccess out11.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);

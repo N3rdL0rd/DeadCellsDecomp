@@ -106,15 +106,15 @@ class ShovelCampFire extends en.Interactive {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var i: tool.InventItem;
-        var id: en.inter.ItemDrop;
-        var id1: en.inter.ItemDrop;
-        var id11: en.inter.ItemDrop;
         if (!this.activated || a.sourceWeapon == null || !Std.is(a.sourceWeapon, tool.weap.Shovel)) {
             return;
         }
         super.colorBlink(16767334, cast 1, 0.25);
         var life2: Int = this.life;
+        var i: tool.InventItem;
+        var id: en.inter.ItemDrop;
+        var id1: en.inter.ItemDrop;
+        var id11: en.inter.ItemDrop;
         switch (life2) {
             case 0:
                 i = tool.InventItem.fromItem("BigGem", null);

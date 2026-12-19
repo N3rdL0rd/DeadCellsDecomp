@@ -25,9 +25,6 @@ class Bat extends Critter {
     }
 
     public override function init(): Void {
-        var levelMap: LevelMap;
-        var cx2: Int;
-        var var75: Int;
         super.init();
         this.spd = 0.3 + Math.random() * 0.10000000000000003;
         this.scale = 0.25 + Math.random() * 0.2;
@@ -43,8 +40,11 @@ class Bat extends Critter {
         this.foe = null;
         var d: Int = 0;
         while (true) {
+            var levelMap: LevelMap;
             levelMap = this.level.map;
+            var cx2: Int;
             cx2 = this.cx;
+            var var75: Int;
             var75 = this.cy - d - 1;
             if (cx2 < 0 || cx2 >= levelMap.wid || var75 < 0 || var75 >= levelMap.hei || levelMap.collisions[cx2 + var75 * levelMap.wid] & 1 != 0 || d >= 10) {
                 break;
@@ -125,8 +125,6 @@ class Bat extends Critter {
     }
 
     public function flee(e: Entity): Void {
-        var var122: CdInst;
-        var var188: CdInst;
         if (this.fleeing) {
             return;
         }
@@ -165,6 +163,7 @@ class Bat extends Critter {
                 if (var104 <= 0.0) {
                     (null : () -> Dynamic)();
                 } else {
+                    var var122: CdInst;
                     var122 = cd2._getCdObject(905969664);
                     if (var122 == null) {
                         throw 'cannot bind onComplete(${905969664}): cooldown ${905969664} isn\'t running';
@@ -203,6 +202,7 @@ class Bat extends Critter {
                     if (var164 <= 0.0) {
                         (null : () -> Dynamic)();
                     } else {
+                        var var188: CdInst;
                         var188 = levelCd._getCdObject(910163968);
                         if (var188 == null) {
                             throw 'cannot bind onComplete(${910163968}): cooldown ${910163968} isn\'t running';
@@ -215,36 +215,14 @@ class Bat extends Critter {
     }
 
     public override function fixedUpdate(): Void {
-        var cd2: Cooldown;
-        var var52: Float;
-        var var11: CdInst;
-        var var71: CdInst;
-        var var90: Float;
-        var var97: Float;
-        var var101: Float;
-        var var107: Float;
-        var var29: Bool;
-        var s: Float;
-        var ang2: Float;
-        var ang3: Float;
-        var var150: Float;
-        var var158: Float;
-        var var164: Float;
-        var var174: Float;
-        var d2: Int;
-        var cd3: Cooldown;
-        var var195: Float;
-        var var198: CdInst;
-        var var219: CdInst;
-        var var244: Float;
-        var var252: Float;
-        var var256: Float;
-        var var266: Float;
         super.fixedUpdate();
         if (this.fleeing) {
             if (!this.cd.fastCheck.exists(905969664) && !this.cd.fastCheck.exists(914358272)) {
+                var cd2: Cooldown;
                 cd2 = this.cd;
+                var var52: Float;
                 var52 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
+                var var11: CdInst;
                 var11 = cd2._getCdObject(914358272);
                 if (var11 != null && var52 < var11.frames && false) {
                 } else {
@@ -267,6 +245,7 @@ class Bat extends Critter {
                         if (var52 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
+                            var var71: CdInst;
                             var71 = cd2._getCdObject(914358272);
                             if (var71 == null) {
                                 throw 'cannot bind onComplete(${914358272}): cooldown ${914358272} isn\'t running';
@@ -276,10 +255,15 @@ class Bat extends Critter {
                     }
                 }
                 for (e in this.level.critters) {
+                    var var29: Bool;
                     if (Std.is(e, Bat) && e != this) {
+                        var var90: Float;
                         var90 = this.cx + this.xr;
+                        var var97: Float;
                         var97 = this.cy + this.yr - this.radius / 24.0;
+                        var var101: Float;
                         var101 = e.cx + e.xr;
+                        var var107: Float;
                         var107 = e.cy + e.yr - e.radius / 24.0;
                         var29 = (var90 - var101) * (var90 - var101) + (var97 - var107) * (var97 - var107) <= 100.0;
                     } else {
@@ -297,11 +281,15 @@ class Bat extends Critter {
                 this.dx = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
                 this.dy = 0.05 + Math.random() * 0.020000000000000004 + 0.1;
             } else {
+                var s: Float;
                 s = this.spd * this.accel;
                 this.dx = Math.cos(this.ang) * s;
                 this.dy = Math.sin(this.ang) * s;
+                var ang2: Float;
                 ang2 = this.ang;
+                var ang3: Float;
                 ang3 = this.ang;
+                var var150: Float;
                 var150 = this.tang;
                 while (var150 < -3.141592653589793) {
                     var150 += 6.283185307179586;
@@ -309,6 +297,7 @@ class Bat extends Critter {
                 while (var150 > 3.141592653589793) {
                     var150 -= 6.283185307179586;
                 }
+                var var158: Float;
                 var158 = ang3;
                 while (var158 < -3.141592653589793) {
                     var158 += 6.283185307179586;
@@ -316,6 +305,7 @@ class Bat extends Critter {
                 while (var158 > 3.141592653589793) {
                     var158 -= 6.283185307179586;
                 }
+                var var164: Float;
                 var164 = var150 - var158;
                 while (var164 < -3.141592653589793) {
                     var164 += 6.283185307179586;
@@ -324,14 +314,19 @@ class Bat extends Critter {
                     var164 -= 6.283185307179586;
                 }
                 this.ang = ang2 + var164 * 0.02;
+                var var174: Float;
                 var174 = this.accel + 0.15;
                 this.accel = (var174 > 1.0 ? 1.0 : var174);
             }
         } else {
             if (!this.cd.fastCheck.exists(339738624)) {
+                var d2: Int;
                 d2 = 49;
+                var cd3: Cooldown;
                 cd3 = this.cd;
+                var var195: Float;
                 var195 = Math.ffloor((0.15 + Math.random() * 0.1) * this.cd.baseFps * 1000.0) / 1000.0;
+                var var198: CdInst;
                 var198 = cd3._getCdObject(339738624);
                 if (var198 != null && var195 < var198.frames && false) {
                 } else {
@@ -354,6 +349,7 @@ class Bat extends Critter {
                         if (var195 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
+                            var var219: CdInst;
                             var219 = cd3._getCdObject(339738624);
                             if (var219 == null) {
                                 throw 'cannot bind onComplete(${339738624}): cooldown ${339738624} isn\'t running';
@@ -363,9 +359,13 @@ class Bat extends Critter {
                     }
                 }
                 for (e1 in this.level.teamHero.members) {
+                    var var244: Float;
                     var244 = this.cx + this.xr;
+                    var var252: Float;
                     var252 = this.cy + this.yr - this.radius / 24.0;
+                    var var256: Float;
                     var256 = e1.cx + e1.xr;
+                    var var266: Float;
                     var266 = e1.cy + e1.yr - 0.5 * e1.hei / 24.0;
                     if (d2 >= (var244 - var256) * (var244 - var256) + (var252 - var266) * (var252 - var266) && e1.sightCheckCase(this.cx, this.cy, false, null)) {
                         this.flee(e1);

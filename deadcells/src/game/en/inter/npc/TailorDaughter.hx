@@ -41,9 +41,9 @@ class TailorDaughter extends en.inter.Npc {
     }
 
     public override function initGfx(): Void {
-        var animIndex: Int;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/barber.atlas"), "barber_standing", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
+        var animIndex: Int;
         if (this.progress == 0) {
             animIndex = 0;
         } else {
@@ -86,30 +86,24 @@ class TailorDaughter extends en.inter.Npc {
     }
 
     public override function onGreet(h: en.Hero): Void {
-        var var29: String;
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var21: Float;
-        var random2: Int;
-        var var70: String;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
-        var var101: Float;
         super.onGreet(h);
         if (this.progress == 0) {
             this.checkHeads();
             new TailorDaughterCine(h, this);
         } else {
             if (this.checkHeads()) {
+                var var29: String;
                 var29 = GetText.inlineL113(Lang.t, "U35_TAILORDAUGHTER_NEWHEADS", null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var29, null, null, null);
                     if (this.lastSay != null) {
+                        var cd2: tool.Cooldown;
                         cd2 = this.cd;
+                        var cd3: tool.Cooldown;
                         cd3 = this.cd;
+                        var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
+                        var var21: Float;
                         if (get2 == null) {
                             var21 = 0.0;
                         } else {
@@ -121,7 +115,9 @@ class TailorDaughter extends en.inter.Npc {
                     }
                 }
             } else {
+                var random2: Int;
                 random2 = Std.random(4);
+                var var70: String;
                 var70 = switch (random2) {
                     case 0: GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_GREET_1", null);
                     case 1: GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_GREET_2", null);
@@ -132,9 +128,13 @@ class TailorDaughter extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var70, null, null, null);
                     if (this.lastSay != null) {
+                        var cd4: tool.Cooldown;
                         cd4 = this.cd;
+                        var cd5: tool.Cooldown;
                         cd5 = this.cd;
+                        var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
+                        var var101: Float;
                         if (get4 == null) {
                             var101 = 0.0;
                         } else {
@@ -150,16 +150,12 @@ class TailorDaughter extends en.inter.Npc {
     }
 
     public function onEndCine(): Void {
-        var var11: Room;
-        var var12: LevelMap;
-        var var13: Room;
-        var var29: LevelMap;
-        var var16: User;
-        var var36: User;
         for (fe in (cast pr.Level.inlineL41(this._level.entitiesByClass, 8781) : Array<en.FocusEntity>)) {
+            var var11: Room;
             if (fe._level == null) {
                 var11 = null;
             } else {
+                var var12: LevelMap;
                 if (fe._level == null) {
                     var12 = null;
                 } else {
@@ -167,9 +163,11 @@ class TailorDaughter extends en.inter.Npc {
                 }
                 var11 = var12.getRoomAt(fe.cx, fe.cy);
             }
+            var var13: Room;
             if (this._level == null) {
                 var13 = null;
             } else {
+                var var29: LevelMap;
                 if (this._level == null) {
                     var29 = null;
                 } else {
@@ -181,12 +179,14 @@ class TailorDaughter extends en.inter.Npc {
                 fe.isActive = true;
             }
         }
+        var var16: User;
         if (this._level == null) {
             var16 = null;
         } else {
             var16 = this._level.game.user;
         }
         var16.story.incNpcProgress(this.npcId);
+        var var36: User;
         if (this._level == null) {
             var36 = null;
         } else {
@@ -205,17 +205,13 @@ class TailorDaughter extends en.inter.Npc {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var t: String;
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var26: Float;
         super.onActivate(by, lp);
         if (by.heroHead.heroHasHead && !by.getSkinInfo().onlyDefaultHead) {
             this.openHeadSelectUI();
             return;
         }
         var var9: hl.NativeArray<String> = new hl.NativeArray<String>(5);
+        var t: String;
         var langT: GetText = Lang.t;
         var9[0] = GetText.inlineL113(langT, "U34_TAILORDAUGHTER_TEXT_1", null);
         var langT2: GetText = Lang.t;
@@ -235,9 +231,13 @@ class TailorDaughter extends en.inter.Npc {
         if (this.life > 0 && !this.destroyed) {
             super.say(t, null, null, null);
             if (this.lastSay != null) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
+                var var26: Float;
                 if (get2 == null) {
                     var26 = 0.0;
                 } else {
@@ -252,15 +252,9 @@ class TailorDaughter extends en.inter.Npc {
     }
 
     public function openHeadSelectUI(): Void {
-        var var9: Bool;
-        var var21: (Void -> Float);
-        var var23: ((Float) -> Void);
-        var var106: (Void -> Float);
-        var var108: ((Float) -> Void);
-        var var117: (Void -> Float);
-        var var119: ((Float) -> Void);
         var cd2: tool.Cooldown = this.cd;
         var var44: Float = 1.5 * this.cd.baseFps;
+        var var9: Bool;
         if (cd2.fastCheck.exists(1021313024)) {
             var9 = true;
         } else {
@@ -271,12 +265,14 @@ class TailorDaughter extends en.inter.Npc {
             var viewport2: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport2.tw;
             var var20: (Void -> Dynamic) = () -> viewport2.zoom;
+            var var21: (Void -> Float);
             if (var20 == null) {
                 var21 = null;
             } else {
                 var21 = () -> cast(var20(), Float);
             }
             var var22: ((Dynamic) -> Void) = (cd2) -> viewport2.set_zoom(cast(cd2, Float));
+            var var23: ((Float) -> Void);
             var23 = var22;
             tw2.create_(var21, var23, null, 1.25, null, 250.0).update(viewport2.updateSizes);
             this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0);
@@ -285,22 +281,26 @@ class TailorDaughter extends en.inter.Npc {
             var var103: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
             var tw3: Tweenie = viewport3.tw;
             var var105: (Void -> Dynamic) = () -> viewport3.realX;
+            var var106: (Void -> Float);
             if (var105 == null) {
                 var106 = null;
             } else {
                 var106 = () -> cast(var105(), Float);
             }
             var var107: ((Dynamic) -> Void) = (cd2) -> viewport3.realX = cast(cd2, Float);
+            var var108: ((Float) -> Void);
             var108 = var107;
             tw3.create_(var106, var108, null, var91, null, 500.0);
             var tw4: Tweenie = viewport3.tw;
             var var116: (Void -> Dynamic) = () -> viewport3.realY;
+            var var117: (Void -> Float);
             if (var116 == null) {
                 var117 = null;
             } else {
                 var117 = () -> cast(var116(), Float);
             }
             var var118: ((Dynamic) -> Void) = (cd2) -> viewport3.realY = cast(cd2, Float);
+            var var119: ((Float) -> Void);
             var119 = var118;
             tw4.create_(var117, var119, null, var103, null, 500.0);
             var cd3: Cooldown = viewport3.cd;
@@ -311,15 +311,8 @@ class TailorDaughter extends en.inter.Npc {
     }
 
     public function checkHeads(): Bool {
-        var var8: User;
-        var var34: User;
-        var var41: User;
-        var var69: User;
-        var var92: User;
-        var var102: User;
-        var var27: (Void -> Void);
-        var var31: Float;
         var newHeads: Array<String> = ([] : Array<String>);
+        var var8: User;
         if (this._level == null) {
             var8 = null;
         } else {
@@ -327,6 +320,7 @@ class TailorDaughter extends en.inter.Npc {
         }
         var hasUnlockedItem2: Bool = var8.itemMeta.hasUnlockedItem("BobbyFlame");
         if (hasUnlockedItem2) {
+            var var34: User;
             if (this._level == null) {
                 var34 = null;
             } else {
@@ -334,6 +328,7 @@ class TailorDaughter extends en.inter.Npc {
             }
             var hasUnlockedItem3: Bool = var34.itemMeta.hasUnlockedItem("Bobby");
             if (hasUnlockedItem3) {
+                var var41: User;
                 if (this._level == null) {
                     var41 = null;
                 } else {
@@ -359,6 +354,7 @@ class TailorDaughter extends en.inter.Npc {
             }
         }
         for (head in var12) {
+            var var69: User;
             if (this._level == null) {
                 var69 = null;
             } else {
@@ -370,6 +366,7 @@ class TailorDaughter extends en.inter.Npc {
         }
         var headsArray: Array<String> = ["BlackHoleRed", "VortexFoundry", "GlitchyHeadDeepSpace", "Pecheur"];
         for (headKind in headsArray) {
+            var var92: User;
             if (this._level == null) {
                 var92 = null;
             } else {
@@ -378,6 +375,7 @@ class TailorDaughter extends en.inter.Npc {
             if (var92.itemMeta.hasUnlockedItem(headKind) || unlockedHeadCount < cast((cast Data.item.byId.get(headKind) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).props.count, Int)) {
                 continue;
             }
+            var var102: User;
             if (this._level == null) {
                 var102 = null;
             } else {
@@ -388,7 +386,9 @@ class TailorDaughter extends en.inter.Npc {
         }
         var t: Int = 0;
         for (newHead in newHeads) {
+            var var27: (Void -> Void);
             var27 = () -> this.giveHeadFeedback(newHead);
+            var var31: Float;
             var31 = t;
             this.delayer.addS(null, var27, var31);
             t += 2;

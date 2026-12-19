@@ -9,12 +9,11 @@ class Comb extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
         var anyHit: Bool = false;
         var owner2: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner2._team == null) {
             e = null;
         } else {
@@ -22,6 +21,7 @@ class Comb extends tool.Cooldown.Weapon {
             e = var22.opponentsIterator.reset(var22);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
@@ -36,147 +36,40 @@ class Comb extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var var9: LevelMap;
-        var var80: LevelMap;
-        var eCx: Int;
-        var var82: Int;
-        var eYr: Float;
-        var var15: LevelMap;
-        var groundYr: Float;
-        var var25: Bool;
-        var var104: LevelMap;
-        var var106: Int;
-        var var107: Int;
-        var var131: LevelMap;
-        var var134: LevelMap;
-        var eCx2: Int;
-        var var139: Int;
-        var eYr2: Float;
-        var var159: LevelMap;
-        var groundYr2: Float;
-        var var31: Bool;
-        var var170: LevelMap;
-        var var172: Int;
-        var var173: Int;
-        var var195: LevelMap;
-        var var198: LevelMap;
-        var cx2: Int;
-        var var203: Int;
-        var yr2: Float;
-        var var223: LevelMap;
-        var groundYr3: Float;
-        var var38: Bool;
-        var var234: LevelMap;
-        var var236: Int;
-        var var237: Int;
-        var var256: LevelMap;
-        var var259: LevelMap;
-        var eCx3: Int;
-        var var264: Int;
-        var eYr3: Float;
-        var var284: LevelMap;
-        var groundYr4: Float;
-        var var41: Bool;
-        var var295: LevelMap;
-        var var297: Int;
-        var var298: Int;
-        var var315: Bool;
-        var atkDmgMultiplier: Float;
-        var propsPrct2: Null<Float>;
-        var var40: Float;
-        var typeof2: Type.ValueType;
-        var var68: String;
-        var var59: Array<Float>;
-        var var337: Float;
-        var var61: Float;
-        var var344: Float;
-        var var353: Float;
-        var var63: Float;
-        var typeof3: Type.ValueType;
-        var var379: Float;
-        var var392: Float;
-        var owner3: en.Hero;
-        var var423: LevelMap;
-        var var426: LevelMap;
-        var cx3: Int;
-        var var431: Int;
-        var yr3: Float;
-        var var451: LevelMap;
-        var var483: Bool;
-        var var463: LevelMap;
-        var var465: Int;
-        var var466: Int;
-        var var486: LevelMap;
-        var var489: LevelMap;
-        var eCx4: Int;
-        var var494: Int;
-        var eYr4: Float;
-        var var514: LevelMap;
-        var var546: Bool;
-        var var526: LevelMap;
-        var var528: Int;
-        var var529: Int;
-        var atkDmgMultiplier2: Float;
-        var propsPrct: Null<Float>;
-        var typeof4: Type.ValueType;
-        var var677: String;
-        var var571: Array<Float>;
-        var var584: Float;
-        var var65: Float;
-        var var594: Float;
-        var var606: Float;
-        var var622: Float;
-        var var638: Float;
-        var var653: Float;
-        var var692: LevelMap;
-        var var695: LevelMap;
-        var eCx5: Int;
-        var var700: Int;
-        var eYr5: Float;
-        var var720: LevelMap;
-        var var752: Bool;
-        var var732: LevelMap;
-        var var734: Int;
-        var var735: Int;
-        var var762: LevelMap;
-        var var765: LevelMap;
-        var eCx6: Int;
-        var var770: Int;
-        var eYr6: Float;
-        var var790: LevelMap;
-        var var824: Bool;
-        var var804: LevelMap;
-        var var806: Int;
-        var var807: Int;
-        var propsBump2: Null<Float>;
-        var owner4: en.Hero;
-        var var829: Float;
-        var var830: Int;
-        var var844: Float;
-        var propsBump: Float;
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
+        var var25: Bool;
         if (e._level != null) {
+            var var9: LevelMap;
             if (e._level == null) {
                 var9 = null;
             } else {
                 var9 = e._level.map;
             }
             if (var9 != null) {
+                var var80: LevelMap;
                 if (e._level == null) {
                     var80 = null;
                 } else {
                     var80 = e._level.map;
                 }
+                var eCx: Int;
                 eCx = e.cx;
+                var var82: Int;
                 var82 = e.cy + 1;
+                var var104: LevelMap;
+                var var106: Int;
+                var var107: Int;
                 if (eCx < 0 || eCx >= var80.wid || var82 < 0 || var82 >= var80.hei || var80.collisions[eCx + var82 * var80.wid] & 1 != 0) {
+                    var eYr: Float;
                     eYr = e.yr;
+                    var var15: LevelMap;
                     if (e._level == null) {
                         var15 = null;
                     } else {
                         var15 = e._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var15.getGroundYr(e.cx, e.cy, e.xr, e.yr);
                     if (eYr >= groundYr && e.dy == 0.0) {
                         var25 = true;
@@ -217,27 +110,38 @@ class Comb extends tool.Cooldown.Weapon {
         atk.setTag(2, !var25);
         atk.setTag(15, true);
         e.setAffectS(63, 3.0);
+        var var31: Bool;
         if (e._level != null) {
+            var var131: LevelMap;
             if (e._level == null) {
                 var131 = null;
             } else {
                 var131 = e._level.map;
             }
             if (var131 != null) {
+                var var134: LevelMap;
                 if (e._level == null) {
                     var134 = null;
                 } else {
                     var134 = e._level.map;
                 }
+                var eCx2: Int;
                 eCx2 = e.cx;
+                var var139: Int;
                 var139 = e.cy + 1;
+                var var170: LevelMap;
+                var var172: Int;
+                var var173: Int;
                 if (eCx2 < 0 || eCx2 >= var134.wid || var139 < 0 || var139 >= var134.hei || var134.collisions[eCx2 + var139 * var134.wid] & 1 != 0) {
+                    var eYr2: Float;
                     eYr2 = e.yr;
+                    var var159: LevelMap;
                     if (e._level == null) {
                         var159 = null;
                     } else {
                         var159 = e._level.map;
                     }
+                    var groundYr2: Float;
                     groundYr2 = var159.getGroundYr(e.cx, e.cy, e.xr, e.yr);
                     if (eYr2 >= groundYr2 && e.dy == 0.0) {
                         var31 = true;
@@ -276,29 +180,42 @@ class Comb extends tool.Cooldown.Weapon {
             var31 = false;
         }
         atk.setTag(2, !var31);
+        var var63: Float;
+        var var65: Float;
         if (this.item.hasAffix("DevilMayComb")) {
             var owner2: en.Hero = this.owner;
+            var var38: Bool;
             if (owner2._level != null) {
+                var var195: LevelMap;
                 if (owner2._level == null) {
                     var195 = null;
                 } else {
                     var195 = owner2._level.map;
                 }
                 if (var195 != null) {
+                    var var198: LevelMap;
                     if (owner2._level == null) {
                         var198 = null;
                     } else {
                         var198 = owner2._level.map;
                     }
+                    var cx2: Int;
                     cx2 = owner2.cx;
+                    var var203: Int;
                     var203 = owner2.cy + 1;
+                    var var234: LevelMap;
+                    var var236: Int;
+                    var var237: Int;
                     if (cx2 < 0 || cx2 >= var198.wid || var203 < 0 || var203 >= var198.hei || var198.collisions[cx2 + var203 * var198.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = owner2.yr;
+                        var var223: LevelMap;
                         if (owner2._level == null) {
                             var223 = null;
                         } else {
                             var223 = owner2._level.map;
                         }
+                        var groundYr3: Float;
                         groundYr3 = var223.getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr);
                         if (yr2 >= groundYr3 && owner2.dy == 0.0) {
                             var38 = true;
@@ -336,28 +253,40 @@ class Comb extends tool.Cooldown.Weapon {
             } else {
                 var38 = false;
             }
+            var var315: Bool;
             if (!var38) {
+                var var41: Bool;
                 if (e._level != null) {
+                    var var256: LevelMap;
                     if (e._level == null) {
                         var256 = null;
                     } else {
                         var256 = e._level.map;
                     }
                     if (var256 != null) {
+                        var var259: LevelMap;
                         if (e._level == null) {
                             var259 = null;
                         } else {
                             var259 = e._level.map;
                         }
+                        var eCx3: Int;
                         eCx3 = e.cx;
+                        var var264: Int;
                         var264 = e.cy + 1;
+                        var var295: LevelMap;
+                        var var297: Int;
+                        var var298: Int;
                         if (eCx3 < 0 || eCx3 >= var259.wid || var264 < 0 || var264 >= var259.hei || var259.collisions[eCx3 + var264 * var259.wid] & 1 != 0) {
+                            var eYr3: Float;
                             eYr3 = e.yr;
+                            var var284: LevelMap;
                             if (e._level == null) {
                                 var284 = null;
                             } else {
                                 var284 = e._level.map;
                             }
+                            var groundYr4: Float;
                             groundYr4 = var284.getGroundYr(e.cx, e.cy, e.xr, e.yr);
                             if (eYr3 >= groundYr4 && e.dy == 0.0) {
                                 var41 = true;
@@ -399,12 +328,17 @@ class Comb extends tool.Cooldown.Weapon {
             } else {
                 var315 = false;
             }
+            var var40: Float;
+            var var61: Float;
             if (var315) {
+                var atkDmgMultiplier: Float;
                 atkDmgMultiplier = atk.dmgMultiplier;
+                var propsPrct2: Null<Float>;
                 propsPrct2 = (cast Data.affix.byId.get("DevilMayComb") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct2;
                 if (propsPrct2 == null) {
                     var40 = 0.0;
                 } else {
+                    var typeof2: Type.ValueType;
                     typeof2 = Type.typeof(propsPrct2);
                     switch (typeof2) {
                         case TInt, TFloat:
@@ -416,6 +350,7 @@ class Comb extends tool.Cooldown.Weapon {
                                 if (var56 != String) {
                                     var40 = 0.0;
                                 } else {
+                                    var var68: String;
                                     if (propsPrct2 == null) {
                                         var68 = null;
                                     } else {
@@ -424,19 +359,24 @@ class Comb extends tool.Cooldown.Weapon {
                                     var40 = cast(Std.parseInt("0x" + var68.substr(1, 999)), Int);
                                 }
                             } else {
+                                var var59: Array<Float>;
                                 var59 = cast cast propsPrct2;
                                 if (var59.length == 1) {
                                     if (!false && !Cdb.NO_RANDOM) {
+                                        var var337: Float;
                                         var337 = var59[0];
                                         if (null == null) {
                                             var61 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
+                                            var var344: Float;
                                             var344 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var344;
                                             var61 = 0.9 + ((Std.int(var344) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
+                                        var var353: Float;
                                         var353 = var337 * var61;
                                         var63 = var59[0];
+                                        var typeof3: Type.ValueType;
                                         typeof3 = Type.typeof(var63);
                                         if (typeof3 == Type.ValueType.TInt) {
                                             var63 = Std.int((var353 > 0.0 ? var353 + 0.5 : (var353 < 0.0 ? var353 - 0.5 : 0.0)));
@@ -452,9 +392,11 @@ class Comb extends tool.Cooldown.Weapon {
                                         var40 = (var59[0] + var59[1]) * 0.5;
                                     } else {
                                         if (null == null) {
+                                            var var379: Float;
                                             var379 = var59[0];
                                             var40 = var379 + Math.random() * (var59[1] - var379);
                                         } else {
+                                            var var392: Float;
                                             var392 = var59[0];
                                             var61 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var61;
@@ -469,23 +411,34 @@ class Comb extends tool.Cooldown.Weapon {
                 }
                 atk.dmgMultiplier = atkDmgMultiplier + var40;
             } else {
+                var owner3: en.Hero;
                 owner3 = this.owner;
+                var var483: Bool;
                 if (owner3._level != null) {
+                    var var423: LevelMap;
                     if (owner3._level == null) {
                         var423 = null;
                     } else {
                         var423 = owner3._level.map;
                     }
                     if (var423 != null) {
+                        var var426: LevelMap;
                         if (owner3._level == null) {
                             var426 = null;
                         } else {
                             var426 = owner3._level.map;
                         }
+                        var cx3: Int;
                         cx3 = owner3.cx;
+                        var var431: Int;
                         var431 = owner3.cy + 1;
+                        var var463: LevelMap;
+                        var var465: Int;
+                        var var466: Int;
                         if (cx3 < 0 || cx3 >= var426.wid || var431 < 0 || var431 >= var426.hei || var426.collisions[cx3 + var431 * var426.wid] & 1 != 0) {
+                            var yr3: Float;
                             yr3 = owner3.yr;
+                            var var451: LevelMap;
                             if (owner3._level == null) {
                                 var451 = null;
                             } else {
@@ -529,22 +482,32 @@ class Comb extends tool.Cooldown.Weapon {
                     var483 = false;
                 }
                 if (!var483) {
+                    var var546: Bool;
                     if (e._level != null) {
+                        var var486: LevelMap;
                         if (e._level == null) {
                             var486 = null;
                         } else {
                             var486 = e._level.map;
                         }
                         if (var486 != null) {
+                            var var489: LevelMap;
                             if (e._level == null) {
                                 var489 = null;
                             } else {
                                 var489 = e._level.map;
                             }
+                            var eCx4: Int;
                             eCx4 = e.cx;
+                            var var494: Int;
                             var494 = e.cy + 1;
+                            var var526: LevelMap;
+                            var var528: Int;
+                            var var529: Int;
                             if (eCx4 < 0 || eCx4 >= var489.wid || var494 < 0 || var494 >= var489.hei || var489.collisions[eCx4 + var494 * var489.wid] & 1 != 0) {
+                                var eYr4: Float;
                                 eYr4 = e.yr;
+                                var var514: LevelMap;
                                 if (e._level == null) {
                                     var514 = null;
                                 } else {
@@ -591,11 +554,14 @@ class Comb extends tool.Cooldown.Weapon {
                         atk.setTag(2, true);
                         atk.critMul = 1.0;
                     }
+                    var atkDmgMultiplier2: Float;
                     atkDmgMultiplier2 = atk.dmgMultiplier;
+                    var propsPrct: Null<Float>;
                     propsPrct = (cast Data.affix.byId.get("DevilMayComb") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.prct;
                     if (propsPrct == null) {
                         var63 = 0.0;
                     } else {
+                        var typeof4: Type.ValueType;
                         typeof4 = Type.typeof(propsPrct);
                         switch (typeof4) {
                             case TInt, TFloat:
@@ -607,6 +573,7 @@ class Comb extends tool.Cooldown.Weapon {
                                     if (var567 != String) {
                                         var63 = 0.0;
                                     } else {
+                                        var var677: String;
                                         if (propsPrct == null) {
                                             var677 = null;
                                         } else {
@@ -615,18 +582,23 @@ class Comb extends tool.Cooldown.Weapon {
                                         var63 = cast(Std.parseInt("0x" + var677.substr(1, 999)), Int);
                                     }
                                 } else {
+                                    var var571: Array<Float>;
                                     var571 = cast cast propsPrct;
                                     if (var571.length == 1) {
                                         if (!false && !Cdb.NO_RANDOM) {
+                                            var var584: Float;
                                             var584 = var571[0];
                                             if (null == null) {
                                                 var65 = 0.9 + Math.random() * 0.20000000000000007;
                                             } else {
+                                                var var594: Float;
                                                 var594 = (null.seed * 16807.0) % 2147483647.0;
                                                 null.seed = var594;
                                                 var65 = 0.9 + ((Std.int(var594) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                             }
+                                            var var606: Float;
                                             var606 = var584 * var65;
+                                            var var622: Float;
                                             if (Type.typeof(var571[0]) == Type.ValueType.TInt) {
                                                 var622 = Std.int((var606 > 0.0 ? var606 + 0.5 : (var606 < 0.0 ? var606 - 0.5 : 0.0)));
                                             } else {
@@ -642,10 +614,12 @@ class Comb extends tool.Cooldown.Weapon {
                                             var63 = (var571[0] + var65) * 0.5;
                                         } else {
                                             if (null == null) {
+                                                var var638: Float;
                                                 var638 = var571[0];
                                                 var65 = var571[1];
                                                 var63 = var638 + Math.random() * (var65 - var638);
                                             } else {
+                                                var var653: Float;
                                                 var653 = var571[0];
                                                 var65 = (null.seed * 16807.0) % 2147483647.0;
                                                 null.seed = var65;
@@ -665,22 +639,32 @@ class Comb extends tool.Cooldown.Weapon {
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess()) {
             if (super.get_cycle() == 0) {
+                var var752: Bool;
                 if (e._level != null) {
+                    var var692: LevelMap;
                     if (e._level == null) {
                         var692 = null;
                     } else {
                         var692 = e._level.map;
                     }
                     if (var692 != null) {
+                        var var695: LevelMap;
                         if (e._level == null) {
                             var695 = null;
                         } else {
                             var695 = e._level.map;
                         }
+                        var eCx5: Int;
                         eCx5 = e.cx;
+                        var var700: Int;
                         var700 = e.cy + 1;
+                        var var732: LevelMap;
+                        var var734: Int;
+                        var var735: Int;
                         if (eCx5 < 0 || eCx5 >= var695.wid || var700 < 0 || var700 >= var695.hei || var695.collisions[eCx5 + var700 * var695.wid] & 1 != 0) {
+                            var eYr5: Float;
                             eYr5 = e.yr;
+                            var var720: LevelMap;
                             if (e._level == null) {
                                 var720 = null;
                             } else {
@@ -730,22 +714,32 @@ class Comb extends tool.Cooldown.Weapon {
                 }
                 e.bump(0.0, var65, null);
             } else {
+                var var824: Bool;
                 if (e._level != null) {
+                    var var762: LevelMap;
                     if (e._level == null) {
                         var762 = null;
                     } else {
                         var762 = e._level.map;
                     }
                     if (var762 != null) {
+                        var var765: LevelMap;
                         if (e._level == null) {
                             var765 = null;
                         } else {
                             var765 = e._level.map;
                         }
+                        var eCx6: Int;
                         eCx6 = e.cx;
+                        var var770: Int;
                         var770 = e.cy + 1;
+                        var var804: LevelMap;
+                        var var806: Int;
+                        var var807: Int;
                         if (eCx6 < 0 || eCx6 >= var765.wid || var770 < 0 || var770 >= var765.hei || var765.collisions[eCx6 + var770 * var765.wid] & 1 != 0) {
+                            var eYr6: Float;
                             eYr6 = e.yr;
+                            var var790: LevelMap;
                             if (e._level == null) {
                                 var790 = null;
                             } else {
@@ -789,15 +783,21 @@ class Comb extends tool.Cooldown.Weapon {
                     var824 = false;
                 }
                 if (!var824) {
+                    var propsBump2: Null<Float>;
                     propsBump2 = super.get_curSkillInf().props.bump2;
+                    var owner4: en.Hero;
                     owner4 = this.owner;
+                    var var829: Float;
                     var829 = cast(propsBump2, Float);
+                    var var830: Int;
                     if (e == null) {
                         var830 = owner4.dir;
                     } else {
                         var830 = ((e.cx + e.xr) * 24.0 < (owner4.cx + owner4.xr) * 24.0 ? -1 : 1);
                     }
+                    var var844: Float;
                     var844 = var829 * var830;
+                    var propsBump: Float;
                     propsBump = cast(super.get_curSkillInf().props.bump, Float);
                     e.bump(var844, propsBump, null);
                 }

@@ -14,8 +14,8 @@ class ModedLevel extends level.LevelStruct {
     }
 
     public override function buildMainRooms(): RoomNode {
-        var startNode: RoomNode;
         var scriptManager: tool.mod.script.ScriptManager = tool.mod.script.ScriptManager.get_instance();
+        var startNode: RoomNode;
         if (scriptManager.doesOverrideStructure()) {
             scriptManager.struct.callBuildMainRooms();
             startNode = this.nodes.get("start");

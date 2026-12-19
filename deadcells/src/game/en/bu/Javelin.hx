@@ -45,10 +45,6 @@ class Javelin extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var17: LibGroup;
-        var var60: LibGroup;
-        var var22: FrameData;
         super.initGfx();
         var spr2: HSprite = this.spr;
         var assetsGameElements: SpriteLib = Assets.gameElements;
@@ -64,6 +60,7 @@ class Javelin extends en.Bullet {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -77,6 +74,7 @@ class Javelin extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var17: LibGroup;
             if (groupName2 == null) {
                 var17 = lib3.currentGroup;
             } else {
@@ -85,11 +83,13 @@ class Javelin extends en.Bullet {
             spr2.group = var17;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var60: LibGroup;
             if (groupName3 == null) {
                 var60 = lib2.currentGroup;
             } else {
                 var60 = lib2.groups.get(groupName3);
             }
+            var var22: FrameData;
             if (var60 == null) {
                 var22 = null;
             } else {
@@ -141,10 +141,6 @@ class Javelin extends en.Bullet {
     }
 
     public function initJavelinAmmo(a: en.bu.JavelinAmmo): Void {
-        var pivot2: SpritePivot;
-        var var89: LibGroup;
-        var var91: LibGroup;
-        var var94: FrameData;
         var var38: Int = (this.dir >= 0 ? 1 : -1);
         if (a.onDirChange != null && a.dir != var38) {
             a.onDirChange(var38);
@@ -177,6 +173,7 @@ class Javelin extends en.Bullet {
                 aSpr.lib.addChild(aSpr);
             }
             if (aSpr.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = aSpr.pivot;
                 pivot2.centerFactorX = aSpr.lib.defaultCenterX;
                 pivot2.centerFactorY = aSpr.lib.defaultCenterY;
@@ -190,6 +187,7 @@ class Javelin extends en.Bullet {
         if (!aSpr.destroyed && aSpr.lib != null && aSpr.groupName != null) {
             var lib3: SpriteLib = aSpr.lib;
             var groupName2: String = aSpr.groupName;
+            var var89: LibGroup;
             if (groupName2 == null) {
                 var89 = lib3.currentGroup;
             } else {
@@ -198,11 +196,13 @@ class Javelin extends en.Bullet {
             aSpr.group = var89;
             var lib2: SpriteLib = aSpr.lib;
             var groupName3: String = aSpr.groupName;
+            var var91: LibGroup;
             if (groupName3 == null) {
                 var91 = lib2.currentGroup;
             } else {
                 var91 = lib2.groups.get(groupName3);
             }
+            var var94: FrameData;
             if (var91 == null) {
                 var94 = null;
             } else {
@@ -269,8 +269,6 @@ class Javelin extends en.Bullet {
     }
 
     public function getProgress(): Float {
-        var var101: Float;
-        var var140: Float;
         var oa: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.origin.y, (this.cx + this.xr) * 24.0 - this.origin.x);
         var ta: Float = Math.atan2(this.target.y - this.origin.y, this.target.x - this.origin.x);
         var var7: Float = oa;
@@ -298,6 +296,7 @@ class Javelin extends en.Bullet {
         var origin3: tool.FPoint = this.origin;
         var var15: Null<Float> = (this.cx + this.xr) * 24.0;
         var var16: Null<Float> = (this.cy + this.yr) * 24.0;
+        var var101: Float;
         if (null != null) {
             var x2: Float = origin3.x;
             var y2: Float = origin3.y;
@@ -315,6 +314,7 @@ class Javelin extends en.Bullet {
         var origin2: tool.FPoint = this.origin;
         var targetX: Null<Float> = this.target.x;
         var targetY: Null<Float> = this.target.y;
+        var var140: Float;
         if (null != null) {
             var x4: Float = origin2.x;
             var y4: Float = origin2.y;
@@ -340,21 +340,21 @@ class Javelin extends en.Bullet {
     }
 
     public override function fixedUpdate(): Void {
-        var a: Float;
-        var r: Float;
-        var sf: Float;
-        var tdt: Float;
         super.fixedUpdate();
         if (this.useFakePhysics) {
             if (this.getProgress() >= 0.95) {
                 this.disableFakePhysics();
             } else {
+                var a: Float;
                 a = Math.atan2(this.target.y - (this.cy + this.yr) * 24.0, this.target.x - (this.cx + this.xr) * 24.0);
+                var r: Float;
                 r = this.getProgress();
+                var sf: Float;
                 sf = 1.0;
                 if (this.target.y < this.origin.y - 48.0) {
                     sf *= 0.55 + 0.45 * Math.sin(3.141592653589793 * (0.5 + 0.5 * r));
                 }
+                var tdt: Float;
                 tdt = (this.affects[24].length > 0 ? 0.05 : 1.0);
                 this.dx = Math.cos(a) * this.baseSpd * sf * tdt;
                 this.dy = (Math.sin(a) * this.baseSpd * sf - this.curvePow * 0.6) * tdt;

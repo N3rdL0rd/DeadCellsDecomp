@@ -10,11 +10,6 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
     public var __uid: Int;
 
     public function new(magmaBall: en.mob.boss.dooku.DookuMagmaBall, rx: Float, ry: Float) {
-        var var59: Float;
-        var var90: Int;
-        var var95: Float;
-        var var96: Float;
-        var skin2: spine.Skin;
         var index3: Int = 0;
         var name5: String = null;
         var keyPool2: spine.support.utils.Pool = cast null;
@@ -375,6 +370,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
             animData.imagesPath = get2.getString("images", null);
         }
         var var35: CrashlinkStructs.Rec14778 = parse2.getChild("bones");
+        var var59: Float;
         while (var35 != null) {
             var var42: spine.BoneData = null;
             var string2: String = var35.getString("parent", null);
@@ -583,6 +579,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
             var369 = var369.get_next();
         }
         var var418: CrashlinkStructs.Rec14778 = parse2.getChild("path");
+        var var90: Int;
         while (var418 != null) {
             var string16: String = var418.getString("name", null);
             var pathConstraintData: spine.PathConstraintData = new spine.PathConstraintData(string16);
@@ -634,6 +631,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
             var var93: Float = cast 0;
             var93 = var418.getFloat("position", var93);
             pathConstraintData.position = var93;
+            var var95: Float;
             if (pathConstraintData.positionMode == 0) {
                 var95 = pathConstraintData.position;
                 pathConstraintData.position *= scale2;
@@ -641,6 +639,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
             var95 = cast 0;
             var95 = var418.getFloat("spacing", var95);
             pathConstraintData.spacing = var95;
+            var var96: Float;
             if (pathConstraintData.spacingMode == 0 || pathConstraintData.spacingMode == 1) {
                 var96 = pathConstraintData.spacing;
                 pathConstraintData.spacing *= scale2;
@@ -658,6 +657,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
         var var507: CrashlinkStructs.Rec14778 = parse2.getChild("skins");
         while (var507 != null) {
             var name2: String = var507.get_name();
+            var skin2: spine.Skin;
             skin2 = new spine.Skin(name2);
             var var509: CrashlinkStructs.Rec14778 = var507.get_child();
             while (var509 != null) {

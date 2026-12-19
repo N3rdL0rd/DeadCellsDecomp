@@ -27,14 +27,6 @@ class LifeBar {
     public var lastV: Float;
 
     public function new(col: Int, wid: Int, hei: Int, sb: HSpriteBatch) {
-        var var188: Float;
-        var var189: Float;
-        var var232: Int;
-        var var233: Int;
-        var var234: Int;
-        var var249: Float;
-        var var250: Float;
-        var var251: Float;
         this.lineAlpha = 0.5;
         this.padding = 1;
         this.lastPause = 0.0;
@@ -88,6 +80,7 @@ class LifeBar {
         var var181: Float = (col >> 16 & 255) / 255.0;
         var var184: Float = (col >> 8 & 255) / 255.0;
         var var187: Float = (col & 255) / 255.0;
+        var var188: Float;
         if (var184 >= var181 && var187 >= var181) {
             var188 = var181;
         } else {
@@ -97,6 +90,7 @@ class LifeBar {
                 var188 = var187;
             }
         }
+        var var189: Float;
         if (var181 >= var184 && var181 >= var187) {
             var189 = var181;
         } else {
@@ -132,6 +126,9 @@ class LifeBar {
                 var191 -= 1.0;
             }
         }
+        var var232: Int;
+        var var233: Int;
+        var var234: Int;
         if (var192 == 0.0) {
             var var48: Int = Math.round(0.3 * 255.0);
             var232 = var48;
@@ -143,6 +140,9 @@ class LifeBar {
             var var239: Float = 0.3 * (1.0 - var192);
             var var241: Float = 0.3 * (1.0 - var192 * (var236 - var237));
             var var247: Float = 0.3 * (1.0 - var192 * (1.0 - (var236 - var237)));
+            var var249: Float;
+            var var250: Float;
+            var var251: Float;
             if (var237 != 0 && var237 != 6) {
                 switch (var237) {
                     case 1:

@@ -109,9 +109,9 @@ class HomonFountain extends en.Interactive {
     }
 
     public override function onFocus(): Void {
-        var var10: User;
         super.onFocus();
         if (this._level.game.hero.inventory.hasItem("HomKey") && !this._level.game.hasCinematic() && !this._level.game.hero.controlsLocked()) {
+            var var10: User;
             if (this._level == null) {
                 var10 = null;
             } else {
@@ -133,8 +133,8 @@ class HomonFountain extends en.Interactive {
     }
 
     public override function onActivateHomunculus(by: en.Homunculus): Void {
-        var var4: User;
         super.onActivateHomunculus(by);
+        var var4: User;
         if (this._level == null) {
             var4 = null;
         } else {
@@ -148,13 +148,10 @@ class HomonFountain extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var4: Float;
-        var var39: Float;
-        var var67: Float;
-        var var76: Float;
         super.postUpdate();
         var glow2: HSprite = this.glow;
         glow2.posChanged = true;
+        var var4: Float;
         if (this.spr != null) {
             var4 = this.spr.x;
         } else {
@@ -162,6 +159,7 @@ class HomonFountain extends en.Interactive {
         }
         glow2.x = var4;
         glow2.posChanged = true;
+        var var39: Float;
         if (this.spr != null) {
             var39 = this.spr.y;
         } else {
@@ -173,6 +171,7 @@ class HomonFountain extends en.Interactive {
         this.glow.alpha = var50 + var60;
         var flowers2: HSprite = this.flowers;
         flowers2.posChanged = true;
+        var var67: Float;
         if (this.spr != null) {
             var67 = this.spr.x;
         } else {
@@ -180,6 +179,7 @@ class HomonFountain extends en.Interactive {
         }
         flowers2.x = var67;
         flowers2.posChanged = true;
+        var var76: Float;
         if (this.spr != null) {
             var76 = this.spr.y;
         } else {
@@ -198,21 +198,21 @@ class HomonFountain extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var6: Float;
-        var var19: Float;
-        var var27: Float;
-        var var33: Float;
-        var var41: Float;
-        var var15: Bool;
         super.fixedUpdate();
+        var var15: Bool;
         if (this.homonTip != null) {
             var gameHero: en.Hero = this._level.game.hero;
+            var var6: Float;
             if (gameHero == null) {
                 var6 = 99999.0;
             } else {
+                var var19: Float;
                 var19 = (this.cx + this.xr) * 24.0;
+                var var27: Float;
                 var27 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var var33: Float;
                 var33 = (gameHero.cx + gameHero.xr) * 24.0;
+                var var41: Float;
                 var41 = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
                 var6 = Math.sqrt((var19 - var33) * (var19 - var33) + (var27 - var41) * (var27 - var41));
             }

@@ -41,7 +41,6 @@ class CustomItemManager extends Process {
     public var metaItems: Array<String>;
 
     public function new(cg: CustomGame, group: Null<Int>, metaItems: Array<String>) {
-        var var96: String;
         super(Main.ME);
         this.cg = cg;
         this.group = group;
@@ -79,6 +78,7 @@ class CustomItemManager extends Process {
         this.blackBG.alpha = 0.85;
         this.title = new Text(null, false, true);
         var title2: Text = this.title;
+        var var96: String;
         if (group != null) {
             var96 = Lang.getGroupName(cast(group, Int), true);
         } else {
@@ -349,9 +349,6 @@ class CustomItemManager extends Process {
     }
 
     public function updateSelection(): Void {
-        var var29: tool.InventItem;
-        var var88: Int;
-        var var107: Int;
         this.updateScrollingBox();
         var selectionSG2: h2d.TileGroup.ScaleGrid = this.selectionSG;
         var outerWidth: Int = this.getItemAt(this.curX, this.curY).f.get_outerWidth();
@@ -373,6 +370,7 @@ class CustomItemManager extends Process {
         selectionSG5.posChanged = true;
         selectionSG5.y = var75;
         var itemDesc2: NewItemDesc = this.itemDesc;
+        var var29: tool.InventItem;
         if (this.getItemAt(this.curX, this.curY).isLocked) {
             var29 = null;
         } else {
@@ -380,6 +378,7 @@ class CustomItemManager extends Process {
         }
         itemDesc2.setItem(var29);
         var itemDesc3: NewItemDesc = this.itemDesc;
+        var var88: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var88 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -390,6 +389,7 @@ class CustomItemManager extends Process {
         itemDesc3.posChanged = true;
         itemDesc3.x = var99;
         var itemDesc4: NewItemDesc = this.itemDesc;
+        var var107: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var107 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -402,7 +402,6 @@ class CustomItemManager extends Process {
     }
 
     public function updateScrollingBox(): Void {
-        var var104: Int;
         var ratio: Float = this.getItemAt(this.curX, this.curY).cy / (this.hei - 1);
         var sliderScroller2: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
@@ -430,6 +429,7 @@ class CustomItemManager extends Process {
             var y: Int = -Std.int(this.getItemAt(this.curX, this.curY).f.y) + Std.int(this.get_pixelScale() * 125.0);
             var wrapperItem3: h2d.Object<Dynamic> = this.wrapperItem;
             wrapperItem3.posChanged = true;
+            var var104: Int;
             if (y < minY) {
                 var104 = minY;
             } else {
@@ -462,19 +462,9 @@ class CustomItemManager extends Process {
     }
 
     public override function onResize(): Void {
-        var var63: Int;
-        var var69: Int;
-        var iF: h2d.Flow;
-        var var84: Float;
-        var var91: Float;
-        var var114: Int;
-        var var138: Int;
-        var scrollerHeight: Float;
-        var var288: Int;
-        var var303: Int;
-        var var328: Int;
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
+        var var63: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var63 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -483,6 +473,7 @@ class CustomItemManager extends Process {
         blackBG2.posChanged = true;
         blackBG2.scaleX = var63;
         var blackBG3: HSprite = this.blackBG;
+        var var69: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var69 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -498,8 +489,11 @@ class CustomItemManager extends Process {
         selectionSG2.scaleY = pixelScale;
         for (i in this.items) {
             i.f.reflow();
+            var iF: h2d.Flow;
             iF = i.f;
+            var var84: Float;
             var84 = (i.cx : Int) * (i.f.get_outerWidth() + Std.int(this.get_pixelScale() * 10.0));
+            var var91: Float;
             var91 = (i.cy : Int) * (i.f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0));
             iF.posChanged = true;
             iF.x = var84;
@@ -510,6 +504,7 @@ class CustomItemManager extends Process {
         this.fbItems.set_minHeight(this.fbItems.set_maxHeight(Std.int(this.get_pixelScale() * 250.0)));
         this.fbItems.reflow();
         var fbItems2: FlowBox = this.fbItems;
+        var var114: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var114 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -522,6 +517,7 @@ class CustomItemManager extends Process {
         fbItems2.posChanged = true;
         fbItems2.x = var130;
         var fbItems3: FlowBox = this.fbItems;
+        var var138: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var138 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -563,6 +559,7 @@ class CustomItemManager extends Process {
         var var234: Float = this.mask.height - Std.int(this.get_pixelScale() * 20.0);
         var bounds: h2d.col.Bounds = this.wrapperItem.getBounds(null, null);
         var var239: Float = bounds.yMax - bounds.yMin;
+        var scrollerHeight: Float;
         if (var234 < var239) {
             scrollerHeight = var234;
         } else {
@@ -594,6 +591,7 @@ class CustomItemManager extends Process {
         this.selectItem(0, 0);
         this.title.onResize();
         var title3: Text = this.title;
+        var var288: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var288 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -601,6 +599,7 @@ class CustomItemManager extends Process {
         }
         var title2: Text = this.title;
         var var298: Float = var288 - Std.int(title2.get_textWidth() * title2.scaleX) >> 1;
+        var var303: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var303 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -615,6 +614,7 @@ class CustomItemManager extends Process {
         this.flowHelp.reflow();
         var flowHelp2: h2d.Flow = this.flowHelp;
         var var323: Float = Std.int(this.fbItems.x - this.flowHelp.get_outerWidth()) >> 1;
+        var var328: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var328 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -629,17 +629,17 @@ class CustomItemManager extends Process {
     }
 
     public function toggleAll(): Void {
-        var userItemMeta: tool.ItemMetaManager;
-        var itemAt: { var cx: Int; var cy: Int; var f: h2d.Flow; var id: String; var isLocked: Bool; };
-        var id2: String;
         if (this.getItemAt(this.curX, this.curY).isLocked) {
             Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound) : hxd.res.Sound), null);
             return;
         }
         var isUnavailable: Bool = this.cg.cgData.itemIsLocked(this.getItemAt(this.curX, this.curY).id);
         for (i in this.items) {
+            var userItemMeta: tool.ItemMetaManager;
             userItemMeta = this.cg.user.itemMeta;
+            var itemAt: { var cx: Int; var cy: Int; var f: h2d.Flow; var id: String; var isLocked: Bool; };
             itemAt = this.getItemAt(this.curX, this.curY);
+            var id2: String;
             id2 = itemAt.id;
             if (!userItemMeta.hasUnlockedItem(id2)) {
                 continue;
@@ -1173,12 +1173,12 @@ class CustomItemManager extends Process {
 
     public static function __anon_6724(var0: ((String, String) -> Int), var1: Dynamic, var2: Dynamic): Int {
         var var3: String;
-        var var4: String;
         if (var1 == null) {
             var3 = null;
         } else {
             var3 = Std.string(var1);
         }
+        var var4: String;
         if (var2 == null) {
             var4 = null;
         } else {

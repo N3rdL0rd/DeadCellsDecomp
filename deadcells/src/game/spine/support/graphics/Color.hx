@@ -16,14 +16,13 @@ class Color {
 
     public static function valueOf(hex: String): spine.support.graphics.Color {
         var var22: String;
-        var var29: String;
-        var a: Float;
         if (hex.charAt(0) == "#") {
             var22 = hex.substring(1, null);
         } else {
             var22 = hex;
         }
         hex = var22;
+        var var29: String;
         if (hex.substr(0, 2) == "0x") {
             var29 = hex.substring(2, null);
         } else {
@@ -33,6 +32,7 @@ class Color {
         var r: Float = cast(Std.parseInt("0x" + hex.substring(0, 2)), Int);
         var g: Float = cast(Std.parseInt("0x" + hex.substring(2, 4)), Int);
         var b: Float = cast(Std.parseInt("0x" + hex.substring(4, 6)), Int);
+        var a: Float;
         if (hex.length != 8) {
             a = 255.0;
         } else {

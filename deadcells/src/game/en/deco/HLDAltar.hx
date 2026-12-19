@@ -28,7 +28,6 @@ class HLDAltar extends en.Deco {
     }
 
     public override function initGfx(): Void {
-        var normalMapTexture: h3d.mat.Texture;
         super.initGfx();
         var friendAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Friends);
         super.initSprite(friendAtlas, "hyperLightDrifterRoom", 0.5, 1.0, Const.DP_ROOM_BACK, null, null, null);
@@ -37,6 +36,7 @@ class HLDAltar extends en.Deco {
         if (cfg != null && cfg.lightType != 0) {
             var friendAtlas1: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Friends);
             if (friendAtlas1 != null) {
+                var normalMapTexture: h3d.mat.Texture;
                 normalMapTexture = friendAtlas1.getNormalMapFromSprite(this.spr);
                 if (normalMapTexture != null) {
                     this.spr.addOrUpdateNormalMapTexture(normalMapTexture);
@@ -75,50 +75,44 @@ class HLDAltar extends en.Deco {
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
-        var var9: (Void -> Float);
-        var var11: ((Float) -> Void);
-        var _tween: Tween;
-        var tw3: Tweenie;
-        var var52: (Void -> Dynamic);
-        var var53: (Void -> Float);
-        var var54: ((Dynamic) -> Void);
-        var var55: ((Float) -> Void);
-        var cd3: tool.Cooldown;
-        var var75: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var tw4: Tweenie;
-        var var97: (Void -> Dynamic);
-        var var98: (Void -> Float);
-        var var99: ((Dynamic) -> Void);
-        var var100: ((Float) -> Void);
         super.onCooldownEnd(k, subIndex);
+        var _tween: Tween;
         if (k == "startOffToOn") {
             var tw2: Tweenie = this.tw;
             var var8: (Void -> Dynamic) = () -> this.glow.alpha;
+            var var9: (Void -> Float);
             if (var8 == null) {
                 var9 = null;
             } else {
                 var9 = () -> cast(var8(), Float);
             }
             var var10: ((Dynamic) -> Void) = (_setV) -> this.glow.alpha = cast(_setV, Float);
+            var var11: ((Float) -> Void);
             var11 = var10;
             _tween = tw2.create_(var9, var11, null, this.force, TType.TEaseIn, this.transitionTime * 1000.0);
             this.cd._setS(1151336448, (this.transitionTime + this.onTime), false);
         } else {
             if (k == "startOnToOff") {
+                var tw3: Tweenie;
                 tw3 = this.tw;
+                var var52: (Void -> Dynamic);
                 var52 = () -> this.glow.alpha;
+                var var53: (Void -> Float);
                 if (var52 == null) {
                     var53 = null;
                 } else {
                     var53 = () -> cast(var52(), Float);
                 }
+                var var54: ((Dynamic) -> Void);
                 var54 = (_setV) -> this.glow.alpha = cast(_setV, Float);
+                var var55: ((Float) -> Void);
                 var55 = var54;
                 _tween = tw3.create_(var53, var55, null, 0.0, TType.TEaseIn, this.transitionTime * 1000.0);
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var var75: Float;
                 var75 = Math.ffloor((this.transitionTime + this.offTime) * this.cd.baseFps * 1000.0) / 1000.0;
+                var get3: tool.Cooldown.CdInst;
                 get3 = cd3.fastCheck.get(#if deadcells_windows 847249408 #else 845152256 #end);
                 if (get3 == null || !(var75 < get3.frames) || !false) {
                     if (var75 <= 0.0 && get3 != null) {
@@ -131,6 +125,7 @@ class HLDAltar extends en.Deco {
                         if (get3 != null) {
                             get3.frames = var75;
                         } else {
+                            var cdInst2: tool.Cooldown.CdInst;
                             cdInst2 = new tool.Cooldown.CdInst(#if deadcells_windows 847249408 #else 845152256 #end, var75);
                             cd3.fastCheck.set(#if deadcells_windows 847249408 #else 845152256 #end, cdInst2);
                             cd3.cdList.push(cdInst2);
@@ -139,14 +134,19 @@ class HLDAltar extends en.Deco {
                 }
             } else {
                 if (k == "fadePulse") {
+                    var tw4: Tweenie;
                     tw4 = this.tw;
+                    var var97: (Void -> Dynamic);
                     var97 = () -> this.force;
+                    var var98: (Void -> Float);
                     if (var97 == null) {
                         var98 = null;
                     } else {
                         var98 = () -> cast(var97(), Float);
                     }
+                    var var99: ((Dynamic) -> Void);
                     var99 = (_setV) -> this.force = cast(_setV, Float);
+                    var var100: ((Float) -> Void);
                     var100 = var99;
                     _tween = tw4.create_(var98, var100, null, 0.0, TType.TEaseIn, cast 15000);
                     this.playSound = false;
@@ -156,8 +156,6 @@ class HLDAltar extends en.Deco {
     }
 
     public function startPulse(transitionTime: Float, offTime: Float, onTime: Float, snd: hxd.res.Sound, fadeTime: Float, volume: Null<Float>): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var var9: Null<Float>;
         this.transitionTime = transitionTime;
         this.offTime = offTime;
         this.onTime = onTime;
@@ -176,6 +174,7 @@ class HLDAltar extends en.Deco {
                 if (get2 != null) {
                     get2.frames = var31;
                 } else {
+                    var cdInst: tool.Cooldown.CdInst;
                     cdInst = new tool.Cooldown.CdInst(#if deadcells_windows 847249408 #else 845152256 #end, var31);
                     cd2.fastCheck.set(#if deadcells_windows 847249408 #else 845152256 #end, cdInst);
                     cd2.cdList.push(cdInst);
@@ -185,6 +184,7 @@ class HLDAltar extends en.Deco {
         this.playSound = true;
         if (snd != null) {
             var lAudio2: LevelAudio = this._level.lAudio;
+            var var9: Null<Float>;
             if (volume == null) {
                 var9 = 1.0;
             } else {

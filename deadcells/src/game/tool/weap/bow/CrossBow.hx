@@ -26,14 +26,6 @@ class CrossBow extends tool.weap.BaseBow {
     }
 
     public override function onBowCharging(r: Float): Void {
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var31: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var95: LibGroup;
-        var var36: FrameData;
         super.onBowCharging(r);
         var propsPct: Float = cast(super.get_curSkillInf().props.pct, Float);
         if (r >= propsPct && !this.hookSent) {
@@ -68,6 +60,7 @@ class CrossBow extends tool.weap.BaseBow {
                     bSpr.lib.addChild(bSpr);
                 }
                 if (bSpr.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = bSpr.pivot;
                     pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                     pivot2.centerFactorY = bSpr.lib.defaultCenterY;
@@ -79,21 +72,28 @@ class CrossBow extends tool.weap.BaseBow {
                 bSpr.groupName = "kunai";
             }
             if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
+                var lib3: SpriteLib;
                 lib3 = bSpr.lib;
+                var groupName2: String;
                 groupName2 = bSpr.groupName;
+                var var31: LibGroup;
                 if (groupName2 == null) {
                     var31 = lib3.currentGroup;
                 } else {
                     var31 = lib3.groups.get(groupName2);
                 }
                 bSpr.group = var31;
+                var lib2: SpriteLib;
                 lib2 = bSpr.lib;
+                var groupName3: String;
                 groupName3 = bSpr.groupName;
+                var var95: LibGroup;
                 if (groupName3 == null) {
                     var95 = lib2.currentGroup;
                 } else {
                     var95 = lib2.groups.get(groupName3);
                 }
+                var var36: FrameData;
                 if (var95 == null) {
                     var36 = null;
                 } else {
@@ -212,26 +212,11 @@ class CrossBow extends tool.weap.BaseBow {
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
-        var initialDmg: Float;
-        var var36: String;
-        var var87: Array<Float>;
-        var var97: Float;
-        var var28: Float;
-        var var107: Float;
-        var var119: Float;
-        var var132: Float;
-        var var150: Float;
-        var var166: Float;
-        var var174: Float;
-        var ang: Float;
-        var pivot2: SpritePivot;
-        var var288: LibGroup;
-        var var292: LibGroup;
-        var var64: FrameData;
         this.owner._level.viewport.bumpDir(-this.owner.dir, cast 1);
         var n: Int = this.angs.length;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var power2: Dynamic = super.get_curSkillInf().power;
+        var initialDmg: Float;
         if (power2 == null) {
             initialDmg = 0.0;
         } else {
@@ -246,6 +231,7 @@ class CrossBow extends tool.weap.BaseBow {
                         if (var22 != String) {
                             initialDmg = 0.0;
                         } else {
+                            var var36: String;
                             if (power2 == null) {
                                 var36 = null;
                             } else {
@@ -254,18 +240,24 @@ class CrossBow extends tool.weap.BaseBow {
                             initialDmg = cast(Std.parseInt("0x" + var36.substr(1, 999)), Int);
                         }
                     } else {
+                        var var87: Array<Float>;
                         var87 = power2;
                         if (var87.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var97: Float;
                                 var97 = var87[0];
+                                var var28: Float;
                                 if (null == null) {
                                     var28 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var107: Float;
                                     var107 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var107;
                                     var28 = 0.9 + ((Std.int(var107) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var119: Float;
                                 var119 = var97 * var28;
+                                var var132: Float;
                                 if (Type.typeof(var87[0]) == Type.ValueType.TInt) {
                                     var132 = Std.int((var119 > 0.0 ? var119 + 0.5 : (var119 < 0.0 ? var119 - 0.5 : 0.0)));
                                 } else {
@@ -280,10 +272,13 @@ class CrossBow extends tool.weap.BaseBow {
                                 initialDmg = (var87[0] + var87[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var150: Float;
                                     var150 = var87[0];
                                     initialDmg = var150 + Math.random() * (var87[1] - var150);
                                 } else {
+                                    var var166: Float;
                                     var166 = var87[0];
+                                    var var174: Float;
                                     var174 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var174;
                                     initialDmg = var166 + ((Std.int(var174) & 1073741823) : Int) % 10007 / 10007.0 * (var87[1] - var166);
@@ -306,6 +301,7 @@ class CrossBow extends tool.weap.BaseBow {
             if (!super.consumeAmmo()) {
                 break;
             }
+            var ang: Float;
             if (this.owner.dir == 1) {
                 ang = this.angs[i];
             } else {
@@ -343,6 +339,7 @@ class CrossBow extends tool.weap.BaseBow {
                     bSpr.lib.addChild(bSpr);
                 }
                 if (bSpr.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = bSpr.pivot;
                     pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                     pivot2.centerFactorY = bSpr.lib.defaultCenterY;
@@ -356,6 +353,7 @@ class CrossBow extends tool.weap.BaseBow {
             if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
                 var lib4: SpriteLib = bSpr.lib;
                 var groupName2: String = bSpr.groupName;
+                var var288: LibGroup;
                 if (groupName2 == null) {
                     var288 = lib4.currentGroup;
                 } else {
@@ -364,11 +362,13 @@ class CrossBow extends tool.weap.BaseBow {
                 bSpr.group = var288;
                 var lib3: SpriteLib = bSpr.lib;
                 var groupName3: String = bSpr.groupName;
+                var var292: LibGroup;
                 if (groupName3 == null) {
                     var292 = lib3.currentGroup;
                 } else {
                     var292 = lib3.groups.get(groupName3);
                 }
+                var var64: FrameData;
                 if (var292 == null) {
                     var64 = null;
                 } else {

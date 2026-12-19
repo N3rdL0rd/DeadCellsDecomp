@@ -30,8 +30,6 @@ class DoubleHero extends GameCinematic {
     public var fxPool: ParticlePool;
 
     public function new() {
-        var var28: Float;
-        var var105: Float;
         super();
         this.root = new h2d.Layers(null);
         pr.Game.ME.root.addChildAt(this.root, Const.ROOT_DP_MENU);
@@ -53,11 +51,13 @@ class DoubleHero extends GameCinematic {
         this.king.collisionMode = CollisionMode.None;
         this.king.hasGravity = false;
         var king4: en.KingSkin = this.king;
+        var var28: Float;
         if (throne.spr != null) {
             var28 = throne.spr.x;
         } else {
             var28 = (throne.cx + throne.xr) * 24.0;
         }
+        var var105: Float;
         if (throne.spr != null) {
             var105 = throne.spr.y;
         } else {
@@ -765,24 +765,18 @@ class DoubleHero extends GameCinematic {
     }
 
     public function showLogo(): Void {
-        var var9: (Void -> Float);
-        var var11: ((Float) -> Void);
-        var var60: (Void -> Float);
-        var var62: ((Float) -> Void);
-        var var72: (Void -> Float);
-        var var74: ((Float) -> Void);
-        var var96: (Void -> Float);
-        var var98: ((Float) -> Void);
         super.disableBars();
         this.hero.applySkin(this.previousSkin);
         var tw2: Tweenie = Main.ME.tw;
         var var8: (Void -> Dynamic) = () -> this.whiteFlash.alpha;
+        var var9: (Void -> Float);
         if (var8 == null) {
             var9 = null;
         } else {
             var9 = () -> cast(var8(), Float);
         }
         var var10: ((Dynamic) -> Void) = (_setV) -> this.whiteFlash.alpha = cast(_setV, Float);
+        var var11: ((Float) -> Void);
         var11 = var10;
         var _tween: Tween = Tweenie.inlineL357(tw2, var9, var11, null, 0.0, 200.0);
         this.blackMask.alpha = 1.0;
@@ -817,16 +811,19 @@ class DoubleHero extends GameCinematic {
         this.onResize();
         var tw3: Tweenie = this.tw;
         var var59: (Void -> Dynamic) = () -> this.logo.alpha;
+        var var60: (Void -> Float);
         if (var59 == null) {
             var60 = null;
         } else {
             var60 = () -> cast(var59(), Float);
         }
         var var61: ((Dynamic) -> Void) = (_setV) -> this.logo.alpha = cast(_setV, Float);
+        var var62: ((Float) -> Void);
         var62 = var61;
         _tween = Tweenie.inlineL357(tw3, var60, var62, cast 0, 1.0, 200.0);
         var tw4: Tweenie = this.tw;
         var var71: (Void -> Dynamic) = () -> this.logo.scaleX;
+        var var72: (Void -> Float);
         if (var71 == null) {
             var72 = null;
         } else {
@@ -837,10 +834,12 @@ class DoubleHero extends GameCinematic {
         arg0Logo.posChanged = true;
         arg0Logo.scaleX = cast(_setV, Float);
     };
+        var var74: ((Float) -> Void);
         var74 = var73;
         _tween = tw4.create_(var72, var74, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);
         var tw5: Tweenie = this.tw;
         var var95: (Void -> Dynamic) = () -> this.logo.scaleY;
+        var var96: (Void -> Float);
         if (var95 == null) {
             var96 = null;
         } else {
@@ -851,6 +850,7 @@ class DoubleHero extends GameCinematic {
         arg0Logo.posChanged = true;
         arg0Logo.scaleY = cast(_setV, Float);
     };
+        var var98: ((Float) -> Void);
         var98 = var97;
         _tween = tw5.create_(var96, var98, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);
         this.delayer.addS(null, function() {
@@ -914,10 +914,6 @@ class DoubleHero extends GameCinematic {
     }
 
     public override function onResize(): Void {
-        var var41: Int;
-        var var48: Int;
-        var var62: Int;
-        var var67: Int;
         super.onResize();
         if (this.whiteFlash != null) {
             this.whiteFlash.clear();
@@ -943,12 +939,14 @@ class DoubleHero extends GameCinematic {
             this.blackMask.clear();
             this.blackMask.beginFill(0);
             var blackMask2: h2d.Graphics = this.blackMask;
+            var var41: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var41 = Process.CUSTOM_STAGE_WIDTH;
             } else {
                 var41 = hxd.Window.getInstance().get_width();
             }
             var var43: Float = var41;
+            var var48: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var48 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -965,11 +963,13 @@ class DoubleHero extends GameCinematic {
             logo2.posChanged = true;
             logo2.scaleY = var55;
             var logo3: HSprite = this.logo;
+            var var62: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var62 = Process.CUSTOM_STAGE_WIDTH;
             } else {
                 var62 = hxd.Window.getInstance().get_width();
             }
+            var var67: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var67 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -997,62 +997,9 @@ class DoubleHero extends GameCinematic {
     }
 
     public override function postUpdate(): Void {
-        var var33: Bool;
-        var var20: Float;
-        var var35: CdInst;
-        var var178: CdInst;
-        var curLevelFx2: Fx;
-        var hero6: en.Hero;
-        var var5: Float;
-        var hero7: en.Hero;
-        var hero8: en.Hero;
-        var hero9: en.Hero;
-        var curLevelFx: Fx;
-        var king6: en.KingSkin;
-        var king7: en.KingSkin;
-        var king8: en.KingSkin;
-        var king9: en.KingSkin;
-        var var312: Bool;
-        var var317: CdInst;
-        var var337: CdInst;
-        var z: Float;
-        var assetsFxTile: tool.FxTileCache;
-        var var373: Array<tool.FxTileCache.FxTile>;
-        var var70: Array<tool.FxTileCache.FxTile>;
-        var random2: Int;
-        var var72: tool.FxTileCache.FxTile;
-        var var380: Int;
-        var random3: Float;
-        var var387: Int;
-        var var393: Float;
-        var p: HParticle;
-        var var402: Int;
-        var var406: Float;
-        var var411: Float;
-        var var412: Float;
-        var var426: Float;
-        var var433: Float;
-        var var445: Float;
-        var var449: Float;
-        var var450: Float;
-        var var87: Main;
-        var pixelScale2: Float;
-        var var486: Float;
-        var var488: Main;
-        var pixelScale3: Float;
-        var var495: Float;
-        var var498: Main;
-        var pixelScale4: Float;
-        var var511: Float;
-        var var513: Main;
-        var pixelScale5: Float;
-        var var520: Float;
-        var var523: Main;
-        var pixelScale6: Float;
-        var pDx: Float;
-        var var529: Float;
         super.postUpdate();
         this.fxPool.update(this.tmod * 0.5, null);
+        var var20: Float;
         if (this.cd.fastCheck.exists(826277888)) {
             var offX: Int = 20;
             var hero2: en.Hero = this.hero;
@@ -1069,11 +1016,13 @@ class DoubleHero extends GameCinematic {
             pr.Game.ME.curLevel.fx.chargeCircleToDot((king4.cx + king4.xr) * 24.0 + offX, (king5.cy + king5.yr) * 24.0 - king5.hei * 0.5, 50.0, Cooldown.inlineL215(1.0, this.cd, 826277888), 16711680, null);
             var cd2: Cooldown = this.cd;
             var var156: Float = 0.1 * this.cd.baseFps;
+            var var33: Bool;
             if (cd2.fastCheck.exists(838860800)) {
                 var33 = true;
             } else {
                 var20 = Math.ffloor(var156 * 1000.0);
                 var20 /= 1000.0;
+                var var35: CdInst;
                 var35 = cd2._getCdObject(838860800);
                 if (var35 != null && var20 < var35.frames && false) {
                 } else {
@@ -1096,6 +1045,7 @@ class DoubleHero extends GameCinematic {
                         if (var20 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
+                            var var178: CdInst;
                             var178 = cd2._getCdObject(838860800);
                             if (var178 == null) {
                                 throw 'cannot bind onComplete(${838860800}): cooldown ${838860800} isn\'t running';
@@ -1107,21 +1057,32 @@ class DoubleHero extends GameCinematic {
                 var33 = false;
             }
             if (!var33) {
+                var curLevelFx2: Fx;
                 curLevelFx2 = pr.Game.ME.curLevel.fx;
+                var hero6: en.Hero;
                 hero6 = this.hero;
+                var var5: Float;
                 var5 = (hero6.cx + hero6.xr) * 24.0 - offX;
                 var20 = Math.random() * 50.0;
                 var20 *= Std.random(2) * 2 - 1;
                 var5 += var20;
+                var hero7: en.Hero;
                 hero7 = this.hero;
+                var hero8: en.Hero;
                 hero8 = this.hero;
+                var hero9: en.Hero;
                 hero9 = this.hero;
                 curLevelFx2.lightningBolt(var5, (hero7.cy + hero7.yr) * 24.0, (hero8.cx + hero8.xr) * 24.0 - offX, (hero9.cy + hero9.yr) * 24.0 - hero9.hei * 0.5, 5.0, 16777215, 16711680, cast 1, true, false);
+                var curLevelFx: Fx;
                 curLevelFx = pr.Game.ME.curLevel.fx;
+                var king6: en.KingSkin;
                 king6 = this.king;
                 var20 = (king6.cx + king6.xr) * 24.0 + offX + Math.random() * 50.0 * (Std.random(2) * 2 - 1);
+                var king7: en.KingSkin;
                 king7 = this.king;
+                var king8: en.KingSkin;
                 king8 = this.king;
+                var king9: en.KingSkin;
                 king9 = this.king;
                 curLevelFx.lightningBolt(var20, (king7.cy + king7.yr) * 24.0, (king8.cx + king8.xr) * 24.0 + offX, (king9.cy + king9.yr) * 24.0 - king9.hei * 0.5, 5.0, 16777215, 16711680, cast 1, true, false);
             }
@@ -1131,11 +1092,13 @@ class DoubleHero extends GameCinematic {
             pr.Game.ME.curLevel.fx.tailLineDots(this.king, 16711680, 1.0, 2.0, cast 1);
             var cd3: Cooldown = this.cd;
             var var308: Float = 0.06 * this.cd.baseFps;
+            var var312: Bool;
             if (cd3.fastCheck.exists(#if deadcells_windows 845152256 #else 843055104 #end)) {
                 var312 = true;
             } else {
                 var20 = Math.ffloor(var308 * 1000.0);
                 var20 /= 1000.0;
+                var var317: CdInst;
                 var317 = cd3._getCdObject(#if deadcells_windows 845152256 #else 843055104 #end);
                 if (var317 != null && var20 < var317.frames && false) {
                 } else {
@@ -1158,6 +1121,7 @@ class DoubleHero extends GameCinematic {
                         if (var20 <= 0.0) {
                             (null : () -> Dynamic)();
                         } else {
+                            var var337: CdInst;
                             var337 = cd3._getCdObject(#if deadcells_windows 845152256 #else 843055104 #end);
                             if (var337 == null) {
                                 throw 'cannot bind onComplete(${#if deadcells_windows 845152256 #else 843055104 #end}): cooldown ${#if deadcells_windows 845152256 #else 843055104 #end} isn\'t running';
@@ -1179,64 +1143,100 @@ class DoubleHero extends GameCinematic {
             var i: Int = 0;
             while (i < 3) {
                 i++;
+                var z: Float;
                 z = Math.random() * 0.9;
+                var assetsFxTile: tool.FxTileCache;
                 assetsFxTile = Assets.fxTile;
+                var var373: Array<tool.FxTileCache.FxTile>;
                 var373 = cast assetsFxTile._fxDotLarge;
+                var var70: Array<tool.FxTileCache.FxTile>;
                 var70 = cast assetsFxTile._fxDotLarge;
+                var random2: Int;
                 random2 = Std.random(assetsFxTile._fxDotLarge.length);
+                var var72: tool.FxTileCache.FxTile;
                 var72 = var373[random2];
+                var var380: Int;
                 if (Process.CUSTOM_STAGE_WIDTH > 0) {
                     var380 = Process.CUSTOM_STAGE_WIDTH;
                 } else {
                     var380 = hxd.Window.getInstance().get_width();
                 }
+                var random3: Float;
                 random3 = Std.random(var380);
+                var var387: Int;
                 if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                     var387 = Process.CUSTOM_STAGE_HEIGHT;
                 } else {
                     var387 = hxd.Window.getInstance().get_height();
                 }
+                var var393: Float;
                 var393 = 0.9 + Math.random() * 0.4999999999999999;
+                var p: HParticle;
                 p = this.fxPool.alloc(this.fxSbAdd, var72, random3, var387 * var393, false, null, null);
+                var var402: Int;
                 if (Std.random(2) == 0) {
                     var402 = c1;
                 } else {
                     var402 = c2;
                 }
+                var var406: Float;
                 var406 = 16777215 >>> 16;
+                var var411: Float;
                 var411 = ((var402 >>> 16) - var406) * 1.0;
+                var var412: Float;
                 var412 = var406 + var411;
                 p.r = Std.int((var406 + var411 > 0.0 ? var412 + 0.5 : (var412 < 0.0 ? var412 - 0.5 : 0.0))) / 255.0;
+                var var426: Float;
                 var426 = 16777215 >>> 8 & 255;
+                var var433: Float;
                 var433 = var426 + ((var402 >>> 8 & 255) - var426) * 1.0;
                 p.g = Std.int((var433 > 0.0 ? var433 + 0.5 : (var433 < 0.0 ? var433 - 0.5 : 0.0))) / 255.0;
+                var var445: Float;
                 var445 = 16777215 & 255;
+                var var449: Float;
                 var449 = ((var402 & 255) - var445) * 1.0;
+                var var450: Float;
                 var450 = var445 + var449;
                 p.b = Std.int((var445 + var449 > 0.0 ? var450 + 0.5 : (var450 < 0.0 ? var450 - 0.5 : 0.0))) / 255.0;
                 p.setFadeS((0.6 + Math.random() * 0.4) * (0.2 + 0.8 * (1.0 - z)), 0.9, 1.0);
                 p.alphaFlicker = 0.1;
+                var var87: Main;
                 var87 = Main.ME;
+                var pixelScale2: Float;
                 pixelScale2 = var87.pixelScale;
                 p.scaleX = p.scaleY = (1.0 + z) * var87.pixelScale;
+                var var486: Float;
                 var486 = Math.random() * (Std.random(2) * 2 - 1);
+                var var488: Main;
                 var488 = Main.ME;
+                var pixelScale3: Float;
                 pixelScale3 = var488.pixelScale;
                 p.dx = var486 * var488.pixelScale;
+                var var495: Float;
                 var495 = 3.0 + Math.random() * 4.0;
+                var var498: Main;
                 var498 = Main.ME;
+                var pixelScale4: Float;
                 pixelScale4 = var498.pixelScale;
                 p.dy = -var495 * var498.pixelScale;
+                var var511: Float;
                 var511 = Math.random() * 0.04 * (Std.random(2) * 2 - 1);
+                var var513: Main;
                 var513 = Main.ME;
+                var pixelScale5: Float;
                 pixelScale5 = var513.pixelScale;
                 p.gx = var511 * var513.pixelScale;
+                var var520: Float;
                 var520 = 0.03 + Math.random() * 0.04000000000000001;
+                var var523: Main;
                 var523 = Main.ME;
+                var pixelScale6: Float;
                 pixelScale6 = var523.pixelScale;
                 p.gy = -var520 * var523.pixelScale;
                 p.frictX = p.frictY = 0.94;
+                var pDx: Float;
                 pDx = p.dx;
+                var var529: Float;
                 var529 = Math.atan2(p.dy, p.dx);
                 p.rotation = var529;
                 p.set_lifeS(1.0 + Math.random() * 2.0);

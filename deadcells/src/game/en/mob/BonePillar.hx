@@ -100,18 +100,18 @@ class BonePillar extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var var4: Float;
-        var var13: Float;
-        var var20: Float;
-        var var33: Float;
         var d: Float = cast 15;
+        var var4: Float;
         if (e == null) {
             var4 = 99999.0;
         } else {
+            var var13: Float;
             if (e == null) {
                 var13 = 99999.0;
             } else {
+                var var20: Float;
                 var20 = this.cx + this.xr - (e.cx + e.xr);
+                var var33: Float;
                 var33 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                 var13 = var20 * var20 + var33 * var33;
             }
@@ -129,9 +129,6 @@ class BonePillar extends en.Mob {
     }
 
     public static function __anon_27558(inf: __ClosureCtx_12498, this_: Float): Void {
-        var ang: Float;
-        var startX: Float;
-        var startY: Float;
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }), (switch (inf) { case __ClosureCtx_12498.Ctx(__param, _): __param; }).power, null);
         a.onHit = function(this_: Entity, f: Entity) {
         var fCd: tool.Cooldown = f.cd;
@@ -139,18 +136,21 @@ class BonePillar extends en.Mob {
         fCd._setF(var20, f.cd.baseFps, false);
     };
         var atkDir2: Int = (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).atkDir;
+        var ang: Float;
         if (atkDir2 == 1) {
             ang = 0.0;
         } else {
             ang = Math.PI;
         }
         var atkDir3: Int = (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).atkDir;
+        var startX: Float;
         if (atkDir3 == (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).dir) {
             startX = (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).get_frontShootX();
         } else {
             startX = (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).get_backShootX();
         }
         var atkDir4: Int = (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).atkDir;
+        var startY: Float;
         if (atkDir4 == (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).dir) {
             startY = (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).get_frontShootY();
         } else {

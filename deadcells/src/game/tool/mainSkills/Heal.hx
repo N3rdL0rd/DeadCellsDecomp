@@ -140,38 +140,25 @@ class Heal extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function isUsingInputs(): Bool {
-        var var61: Int;
-        var var69: Bool;
-        var var73: Int;
-        var var17: Bool;
-        var var85: Int;
-        var var19: Bool;
-        var var95: Bool;
-        var var21: LevelMap;
-        var var103: LevelMap;
-        var cx2: Int;
-        var var108: Int;
-        var yr2: Float;
-        var var22: LevelMap;
-        var groundYr: Float;
-        var var154: Bool;
-        var var136: LevelMap;
-        var var138: Int;
-        var var139: Int;
         if (!this.isEnabled()) {
             return false;
         }
         var heroController: tool.Controller.ControllerAccess = this.hero.controller;
+        var var95: Bool;
         if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
             var parent2: tool.Controller = heroController.parent;
             if (!parent2.padIsDown(parent2.get_bindings().padA[7]) && !parent2.padIsDown(parent2.get_bindings().padB[7]) && !parent2.padIsDown(parent2.get_bindings().padC[7])) {
+                var var61: Int;
                 var61 = parent2.get_bindings().primary[7];
+                var var69: Bool;
                 if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var61 >= 0) {
                     var69 = hxd.Key.isDown(var61);
                 } else {
                     var69 = false;
                 }
+                var var17: Bool;
                 if (!var69) {
+                    var var73: Int;
                     var73 = parent2.get_bindings().secondary[7];
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var73 >= 0) {
                         var17 = hxd.Key.isDown(var73);
@@ -182,7 +169,9 @@ class Heal extends tool.Cooldown.HeroMainSkill {
                     var17 = true;
                 }
                 if (!var17) {
+                    var var85: Int;
                     var85 = parent2.get_bindings().third[7];
+                    var var19: Bool;
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var85 >= 0) {
                         var19 = hxd.Key.isDown(var85);
                     } else {
@@ -198,29 +187,40 @@ class Heal extends tool.Cooldown.HeroMainSkill {
         } else {
             var95 = false;
         }
+        var var154: Bool;
         if (var95) {
             var hero2: en.Hero = this.hero;
             if (hero2._level != null) {
+                var var21: LevelMap;
                 if (hero2._level == null) {
                     var21 = null;
                 } else {
                     var21 = hero2._level.map;
                 }
                 if (var21 != null) {
+                    var var103: LevelMap;
                     if (hero2._level == null) {
                         var103 = null;
                     } else {
                         var103 = hero2._level.map;
                     }
+                    var cx2: Int;
                     cx2 = hero2.cx;
+                    var var108: Int;
                     var108 = hero2.cy + 1;
+                    var var136: LevelMap;
+                    var var138: Int;
+                    var var139: Int;
                     if (cx2 < 0 || cx2 >= var103.wid || var108 < 0 || var108 >= var103.hei || var103.collisions[cx2 + var108 * var103.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = hero2.yr;
+                        var var22: LevelMap;
                         if (hero2._level == null) {
                             var22 = null;
                         } else {
                             var22 = hero2._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var22.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                         if (yr2 >= groundYr && hero2.dy == 0.0) {
                             var154 = true;
@@ -276,9 +276,8 @@ class Heal extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function onPickItem(from: Entity, i: tool.InventItem): Void {
-        var var8: String;
-        var iKind2: tool.InventItemKind;
         var iKind: tool.InventItemKind = i.kind;
+        var var8: String;
         switch (iKind) {
             case Weapon(enumParam37):
                 var8 = enumParam37;
@@ -310,6 +309,7 @@ class Heal extends tool.Cooldown.HeroMainSkill {
         if (var8 != null) {
             var var9: String = "FlaskRefill";
             if (var8 == "FlaskRefill") {
+                var iKind2: tool.InventItemKind;
                 iKind2 = i.kind;
                 switch (iKind2) {
                     case Weapon(enumParam49):
@@ -345,29 +345,29 @@ class Heal extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function onMobDeath(mob: en.Mob): Void {
-        var var55: Float;
-        var var58: Int;
-        var max: Int;
-        var var63: Int;
         if (!this.isEnabled()) {
             return;
         }
         if (mob != null && !mob.isTrashMob() && mob.elite && this.get_healings() < this.get_maxHealings() && this.hero.inventory.hasItem("P_CorruptedHealing")) {
+            var max: Int;
             var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get("P_CorruptedHealing");
             var gameData: tool.GameData = this.hero._level.game.data;
             gameData.corruptedHealingKillCount++;
             var propsLimit: Float = cast(inf.props.limit, Float);
             var var54: Float = cast(inf.props.count, Int) * Math.pow(cast(inf.props.frict, Float), this.hero._level.game.hero.getRelevantPerkTier(inf.id) - 1);
+            var var55: Float;
             if (var54 < propsLimit) {
                 var55 = propsLimit;
             } else {
                 var55 = var54;
             }
             if (var55 > 0.0) {
+                var var58: Int;
                 var58 = Std.int(var55 + 0.5);
                 max = (var58 < var55 ? var58 + 1 : var58);
             } else {
                 if (var55 < 0.0) {
+                    var var63: Int;
                     var63 = Std.int(var55 - 0.5);
                     max = (var63 < var55 ? var63 + 1 : var63);
                 } else {
@@ -421,10 +421,10 @@ class Heal extends tool.Cooldown.HeroMainSkill {
     }
 
     public override function isItemUseful(item: tool.InventItem): Bool {
-        var var6: String;
         var var8: Bool;
         if (this.isEnabled()) {
             var itemKind: tool.InventItemKind = item.kind;
+            var var6: String;
             switch (itemKind) {
                 case Weapon(enumParam25):
                     var6 = enumParam25;

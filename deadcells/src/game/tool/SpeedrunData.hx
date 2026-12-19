@@ -70,11 +70,11 @@ class SpeedrunData implements hxbit.Serializable {
     }
 
     public function saveBestTimePerLevel(id: String): Void {
-        var lT: Float;
         this.saveTimePerLevel(id);
         for (l in this.bestTimePerLevel) {
             if (id == l.id) {
                 this.saveLevelDelta(id, pr.Game.ME.data.gameTimeS - this.previousLevelTime - l.t);
+                var lT: Float;
                 lT = l.t;
                 if (pr.Game.ME.data.gameTimeS < lT) {
                     l.t = pr.Game.ME.data.gameTimeS - this.previousLevelTime;
@@ -89,9 +89,9 @@ class SpeedrunData implements hxbit.Serializable {
     }
 
     public function saveTimePerLevel(id: String): Void {
-        var lT: Float;
         for (l in this.runTimePerLevel) {
             if (id == l.id) {
+                var lT: Float;
                 lT = l.t;
                 if (pr.Game.ME.data.gameTimeS < lT) {
                     l.t = pr.Game.ME.data.gameTimeS - this.previousLevelTime;
@@ -103,10 +103,10 @@ class SpeedrunData implements hxbit.Serializable {
     }
 
     public function saveAnchoredLevelGameTime(id: String): Void {
-        var lT: Float;
         for (l in this.bestAnchoredTimePerLevel) {
             if (id == l.id) {
                 this.saveAnchoredDelta(id, pr.Game.ME.data.gameTimeS - l.t);
+                var lT: Float;
                 lT = l.t;
                 if (pr.Game.ME.data.gameTimeS < lT) {
                     l.t = pr.Game.ME.data.gameTimeS;
@@ -184,20 +184,20 @@ class SpeedrunData implements hxbit.Serializable {
     }
 
     public function getRunSumOfBest(): Float {
-        var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var v: Null<Float>;
         var sum: Float = 0.0;
         if (pr.Game.ME != null && pr.Game.ME.data != null) {
             var var6: Array<{ var id: String; var t: Float; }> = ([] : Array<{ var id: String; var t: Float; }>);
             for (var13 in pr.Game.ME.data.gameTimePerLevel) {
+                var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataLevel = Data.level;
+                var byId2: haxe.ds.StringMap<Dynamic>;
                 byId2 = dataLevel.byId;
                 if ((cast dataLevel.byId.get(var13.id) : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }).group == 0) {
                     var6.push(var13);
                 }
             }
             for (l in var6) {
+                var v: Null<Float>;
                 v = this.getLevelBestTime(l.id);
                 if (v != null) {
                     sum += cast(v, Float);
@@ -221,17 +221,6 @@ class SpeedrunData implements hxbit.Serializable {
     }
 
     public function serialize(__ctx: hxbit.Serializer): Void {
-        var var71: Int;
-        var var75: Int;
-        var var235: Int;
-        var var240: Int;
-        var var408: Int;
-        var var413: Int;
-        var var581: Int;
-        var var586: Int;
-        var var754: Int;
-        var var759: Int;
-        var var928: Int;
         var bestAnchoredTimePerLevel2: Array<{ var id: String; var t: Float; }> = cast this.bestAnchoredTimePerLevel;
         if (bestAnchoredTimePerLevel2 == null) {
             var out2 = __ctx.out;
@@ -276,10 +265,12 @@ class SpeedrunData implements hxbit.Serializable {
                         out6.b[out6.pos++] = 0;
                     }
                 } else {
+                    var var71: Int;
                     var var71 = 0;
                     if (var11.id != null) {
                         var71 = var71 | 1;
                     }
+                    var var75: Int;
                     var var75 = var71 + 1;
                     if (var75 >= 0 && var75 < 128) {
                         var out7 = __ctx.out;
@@ -404,10 +395,12 @@ class SpeedrunData implements hxbit.Serializable {
                         out19.b[out19.pos++] = 0;
                     }
                 } else {
+                    var var235: Int;
                     var var235 = 0;
                     if (var223.id != null) {
                         var235 = var235 | 1;
                     }
+                    var var240: Int;
                     var var240 = var235 + 1;
                     if (var240 >= 0 && var240 < 128) {
                         var out20 = __ctx.out;
@@ -532,10 +525,12 @@ class SpeedrunData implements hxbit.Serializable {
                         out32.b[out32.pos++] = 0;
                     }
                 } else {
+                    var var408: Int;
                     var var408 = 0;
                     if (var396.id != null) {
                         var408 = var408 | 1;
                     }
+                    var var413: Int;
                     var var413 = var408 + 1;
                     if (var413 >= 0 && var413 < 128) {
                         var out33 = __ctx.out;
@@ -660,10 +655,12 @@ class SpeedrunData implements hxbit.Serializable {
                         out45.b[out45.pos++] = 0;
                     }
                 } else {
+                    var var581: Int;
                     var var581 = 0;
                     if (var569.id != null) {
                         var581 = var581 | 1;
                     }
+                    var var586: Int;
                     var var586 = var581 + 1;
                     if (var586 >= 0 && var586 < 128) {
                         var out46 = __ctx.out;
@@ -788,10 +785,12 @@ class SpeedrunData implements hxbit.Serializable {
                         out58.b[out58.pos++] = 0;
                     }
                 } else {
+                    var var754: Int;
                     var var754 = 0;
                     if (var742.id != null) {
                         var754 = var754 | 1;
                     }
+                    var var759: Int;
                     var var759 = var754 + 1;
                     if (var759 >= 0 && var759 < 128) {
                         var out59 = __ctx.out;
@@ -917,6 +916,7 @@ class SpeedrunData implements hxbit.Serializable {
                     }
                 } else {
                     var fbits = 0;
+                    var var928: Int;
                     var var928 = fbits + 1;
                     if (var928 >= 0 && var928 < 128) {
                         var out72 = __ctx.out;
@@ -1021,46 +1021,23 @@ class SpeedrunData implements hxbit.Serializable {
 
     public function unserialize(__ctx: hxbit.Serializer): Void {
         var var8: Array<{ var id: String; var t: Float; }>;
-        var var39: Int;
-        var e0: { var id: String; var t: Float; };
-        var var17: String;
-        var var55: Int;
         var var20: String;
-        var float: Float;
         var var89: Array<{ var id: String; var t: Float; }>;
-        var var101: Int;
         var var16: { var id: String; var t: Float; };
-        var var112: String;
-        var var120: Int;
         var var130: String;
-        var float2: Float;
-        var e02: { var id: String; var t: Float; };
         var var159: Array<{ var id: String; var t: Float; }>;
-        var var171: Int;
         var var1610: { var id: String; var t: Float; };
-        var var182: String;
-        var var190: Int;
         var var200: String;
-        var float3: Float;
         var var229: Array<{ var id: String; var t: Float; }>;
-        var var241: Int;
         var var1611: { var id: String; var t: Float; };
-        var var252: String;
-        var var260: Int;
         var var270: String;
-        var float4: Float;
         var var299: Array<{ var id: String; var t: Float; }>;
-        var var311: Int;
         var var1612: { var id: String; var t: Float; };
-        var var322: String;
-        var var330: Int;
         var var340: String;
-        var float5: Float;
         var var369: Array<{ var bc: Int; var t: Float; }>;
-        var var381: Int;
         var e01: { var bc: Int; var t: Float; };
-        var var396: Int;
         var float6: Float;
+                var e0: { var id: String; var t: Float; };
                 var var25: Int = __ctx.input.get(__ctx.inPos++);
         if (var25 == 128) {
             var25 = __ctx.input.getInt32(__ctx.inPos);
@@ -1072,6 +1049,7 @@ class SpeedrunData implements hxbit.Serializable {
             var8 = ([] : Array<{ var id: String; var t: Float; }>);
             var var36: Int = var25 - 1;
             for (var11 in 0...var36) {
+                                var var39: Int;
                                 var39 = __ctx.input.get(__ctx.inPos++);
                 if (var39 == 128) {
                     var39 = __ctx.input.getInt32(__ctx.inPos);
@@ -1080,8 +1058,10 @@ class SpeedrunData implements hxbit.Serializable {
                 if (var39 == 0) {
                     e0 = null;
                 } else {
+                    var var17: String;
                     var17 = null;
                     if (var39 - 1 & 1 != 0) {
+                                                var var55: Int;
                                                 var55 = __ctx.input.get(__ctx.inPos++);
                         if (var55 == 128) {
                             var55 = __ctx.input.getInt32(__ctx.inPos);
@@ -1095,6 +1075,7 @@ class SpeedrunData implements hxbit.Serializable {
                         }
                         var17 = var20;
                     }
+                    var float: Float;
                     float = __ctx.input.getFloat(__ctx.inPos);
                     __ctx.inPos += 4;
                     e0 = { id: var17, t: float };
@@ -1103,6 +1084,7 @@ class SpeedrunData implements hxbit.Serializable {
             }
         }
         this.bestAnchoredTimePerLevel = var8;
+                var e02: { var id: String; var t: Float; };
                 var var79: Int = __ctx.input.get(__ctx.inPos++);
         if (var79 == 128) {
             var79 = __ctx.input.getInt32(__ctx.inPos);
@@ -1114,6 +1096,7 @@ class SpeedrunData implements hxbit.Serializable {
             var89 = ([] : Array<{ var id: String; var t: Float; }>);
             var var95: Int = var79 - 1;
             for (var96 in 0...var95) {
+                                var var101: Int;
                                 var101 = __ctx.input.get(__ctx.inPos++);
                 if (var101 == 128) {
                     var101 = __ctx.input.getInt32(__ctx.inPos);
@@ -1123,8 +1106,10 @@ class SpeedrunData implements hxbit.Serializable {
                     e0 = null;
                     var16 = e0;
                 } else {
+                    var var112: String;
                     var112 = null;
                     if (var101 - 1 & 1 != 0) {
+                                                var var120: Int;
                                                 var120 = __ctx.input.get(__ctx.inPos++);
                         if (var120 == 128) {
                             var120 = __ctx.input.getInt32(__ctx.inPos);
@@ -1138,6 +1123,7 @@ class SpeedrunData implements hxbit.Serializable {
                         }
                         var112 = var130;
                     }
+                    var float2: Float;
                     float2 = __ctx.input.getFloat(__ctx.inPos);
                     __ctx.inPos += 4;
                     e02 = { id: var112, t: float2 };
@@ -1158,6 +1144,7 @@ class SpeedrunData implements hxbit.Serializable {
             var159 = ([] : Array<{ var id: String; var t: Float; }>);
             var var165: Int = var149 - 1;
             for (var166 in 0...var165) {
+                                var var171: Int;
                                 var171 = __ctx.input.get(__ctx.inPos++);
                 if (var171 == 128) {
                     var171 = __ctx.input.getInt32(__ctx.inPos);
@@ -1167,8 +1154,10 @@ class SpeedrunData implements hxbit.Serializable {
                     e0 = null;
                     var1610 = e0;
                 } else {
+                    var var182: String;
                     var182 = null;
                     if (var171 - 1 & 1 != 0) {
+                                                var var190: Int;
                                                 var190 = __ctx.input.get(__ctx.inPos++);
                         if (var190 == 128) {
                             var190 = __ctx.input.getInt32(__ctx.inPos);
@@ -1182,6 +1171,7 @@ class SpeedrunData implements hxbit.Serializable {
                         }
                         var182 = var200;
                     }
+                    var float3: Float;
                     float3 = __ctx.input.getFloat(__ctx.inPos);
                     __ctx.inPos += 4;
                     e02 = { id: var182, t: float3 };
@@ -1202,6 +1192,7 @@ class SpeedrunData implements hxbit.Serializable {
             var229 = ([] : Array<{ var id: String; var t: Float; }>);
             var var235: Int = var219 - 1;
             for (var236 in 0...var235) {
+                                var var241: Int;
                                 var241 = __ctx.input.get(__ctx.inPos++);
                 if (var241 == 128) {
                     var241 = __ctx.input.getInt32(__ctx.inPos);
@@ -1211,8 +1202,10 @@ class SpeedrunData implements hxbit.Serializable {
                     e0 = null;
                     var1611 = e0;
                 } else {
+                    var var252: String;
                     var252 = null;
                     if (var241 - 1 & 1 != 0) {
+                                                var var260: Int;
                                                 var260 = __ctx.input.get(__ctx.inPos++);
                         if (var260 == 128) {
                             var260 = __ctx.input.getInt32(__ctx.inPos);
@@ -1226,6 +1219,7 @@ class SpeedrunData implements hxbit.Serializable {
                         }
                         var252 = var270;
                     }
+                    var float4: Float;
                     float4 = __ctx.input.getFloat(__ctx.inPos);
                     __ctx.inPos += 4;
                     e02 = { id: var252, t: float4 };
@@ -1246,6 +1240,7 @@ class SpeedrunData implements hxbit.Serializable {
             var299 = ([] : Array<{ var id: String; var t: Float; }>);
             var var305: Int = var289 - 1;
             for (var306 in 0...var305) {
+                                var var311: Int;
                                 var311 = __ctx.input.get(__ctx.inPos++);
                 if (var311 == 128) {
                     var311 = __ctx.input.getInt32(__ctx.inPos);
@@ -1255,8 +1250,10 @@ class SpeedrunData implements hxbit.Serializable {
                     e0 = null;
                     var1612 = e0;
                 } else {
+                    var var322: String;
                     var322 = null;
                     if (var311 - 1 & 1 != 0) {
+                                                var var330: Int;
                                                 var330 = __ctx.input.get(__ctx.inPos++);
                         if (var330 == 128) {
                             var330 = __ctx.input.getInt32(__ctx.inPos);
@@ -1270,6 +1267,7 @@ class SpeedrunData implements hxbit.Serializable {
                         }
                         var322 = var340;
                     }
+                    var float5: Float;
                     float5 = __ctx.input.getFloat(__ctx.inPos);
                     __ctx.inPos += 4;
                     e02 = { id: var322, t: float5 };
@@ -1290,6 +1288,7 @@ class SpeedrunData implements hxbit.Serializable {
             var369 = ([] : Array<{ var bc: Int; var t: Float; }>);
             var var375: Int = var359 - 1;
             for (var376 in 0...var375) {
+                                var var381: Int;
                                 var381 = __ctx.input.get(__ctx.inPos++);
                 if (var381 == 128) {
                     var381 = __ctx.input.getInt32(__ctx.inPos);
@@ -1298,6 +1297,7 @@ class SpeedrunData implements hxbit.Serializable {
                 if (var381 == 0) {
                     e01 = null;
                 } else {
+                                        var var396: Int;
                                         var396 = __ctx.input.get(__ctx.inPos++);
                     if (var396 == 128) {
                         var396 = __ctx.input.getInt32(__ctx.inPos);

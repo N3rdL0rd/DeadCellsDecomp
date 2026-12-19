@@ -29,16 +29,16 @@ class FireBomb extends en.gr.GrenadeSkill {
     }
 
     public override function postUpdate(): Void {
-        var var4: Float;
-        var var32: Float;
         super.postUpdate();
         var fx2: Fx = this._level.fx;
+        var var4: Float;
         if (this.spr != null) {
             var4 = this.spr.x;
         } else {
             var4 = (this.cx + this.xr) * 24.0;
         }
         var var29: Float = var4 + this.radius * this.dir;
+        var var32: Float;
         if (this.spr != null) {
             var32 = this.spr.y;
         } else {

@@ -57,13 +57,12 @@ class PurpleElevator extends SimpleElevator {
     }
 
     public override function onActivate(by: en.Hero, longPress: Bool): Void {
-        var var24: Int;
-        var playEventOn2: Event;
         if (!this.activated) {
             this.refusal(by);
             return;
         }
         if (this.cy != this.yTop && this.cy != this.yBottom) {
+            var var24: Int;
             if (this.isGoingTo(this.yTop)) {
                 var24 = this.yBottom;
             } else {
@@ -73,6 +72,7 @@ class PurpleElevator extends SimpleElevator {
             this.moveDir = ((this.cy + this.yr) * 24.0 < this.ty ? 1 : -1);
             if ((this.cy + this.yr) * 24.0 != this.ty) {
                 this._level.lAudio.playEventAt(this.sfxElevatorStart, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+                var playEventOn2: Event;
                 playEventOn2 = this._level.lAudio.playEventOn(this.sfxElevatorLoop, this, null, null, null);
                 playEventOn2.fadeInTime = 1.5;
                 playEventOn2.holdWhile(this.isMoving, true, 0.0, null);
@@ -94,9 +94,9 @@ class PurpleElevator extends SimpleElevator {
     }
 
     public override function onFocus(): Void {
-        var var18: String;
         var lt: LightTip = super.createLightTip(null);
         lt.distance = Std.int(lt.get_pixelScale() * 14.0);
+        var var18: String;
         if (this.isGoingTo(this.yTop)) {
             var18 = GetText.inlineL113(Lang.t, "U28_ELEVATOR_GO_DOWN", null);
         } else {
@@ -110,17 +110,16 @@ class PurpleElevator extends SimpleElevator {
     }
 
     public override function onArrival(aDir: Int): Void {
-        var var6: User;
-        var var10: Null<Int>;
         var var21: Bool;
-        var var23: User;
         if (aDir == 1) {
+            var var6: User;
             if (this._level == null) {
                 var6 = null;
             } else {
                 var6 = this._level.game.user;
             }
             var story2: tool.StoryManager = var6.story;
+            var var10: Null<Int>;
             if (story2.counters.exists("purpleElevatorFirstStop")) {
                 var10 = story2.counters.get("purpleElevatorFirstStop");
             } else {
@@ -131,6 +130,7 @@ class PurpleElevator extends SimpleElevator {
             var21 = false;
         }
         if (var21) {
+            var var23: User;
             if (this._level == null) {
                 var23 = null;
             } else {
@@ -145,16 +145,16 @@ class PurpleElevator extends SimpleElevator {
     }
 
     public function cineShake(): Void {
-        var var5: (Void -> Float);
-        var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = () -> this.cineRotation;
+        var var5: (Void -> Float);
         if (var4 == null) {
             var5 = null;
         } else {
             var5 = () -> cast(var4(), Float);
         }
         var var6: ((Dynamic) -> Void) = (_setV) -> this.cineRotation = cast(_setV, Float);
+        var var7: ((Float) -> Void);
         var7 = var6;
         var _tween: Tween = tw2.create_(var5, var7, null, 0.03, TType.TShakeBoth, cast 1000);
         var cd2: tool.Cooldown = this.cd;

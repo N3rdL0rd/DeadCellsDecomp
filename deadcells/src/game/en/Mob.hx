@@ -166,8 +166,6 @@ class Mob extends Entity {
     public var pawGroundOffset: Int;
 
     public function new(lvl: pr.Level, x: Int, y: Int, kind: String, dmgTier: Int, lifeTier: Int) {
-        var var28: Float;
-        var var29: Float;
         this.pawGroundOffset = 4;
         this.breachDamage = 0.0;
         this.thawMaxStacks = 99999;
@@ -211,6 +209,7 @@ class Mob extends Entity {
             this._infos = Data.mob.byId.get(this.type);
         }
         var props2: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; } = this._infos.props;
+        var var28: Float;
         if (props2.bumpResistance != null) {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -223,6 +222,7 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
+        var var29: Float;
         if (this._infos.weight == null) {
             var29 = 0.0;
         } else {
@@ -644,12 +644,11 @@ class Mob extends Entity {
     }
 
     public override function init(): Void {
-        var var10: Float;
-        var var11: Float;
         this.initCDBData();
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
+        var var10: Float;
         if (this._infos.props.moveSpeedMul == null) {
             var10 = 1.0;
         } else {
@@ -662,6 +661,7 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
+        var var11: Float;
         if (this._infos.props.movePauseMul == null) {
             var11 = 1.0;
         } else {
@@ -697,91 +697,30 @@ class Mob extends Entity {
     }
 
     public function initCDBData(): Void {
-        var var69: Float;
-        var var72: Float;
-        var var13: Float;
-        var var82: Float;
-        var var94: Float;
-        var var107: Float;
-        var var110: Float;
-        var var126: Float;
-        var var134: Float;
-        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var var158: Float;
-        var typeof2: Type.ValueType;
-        var var37: String;
-        var var8: Array<Float>;
-        var var180: Float;
-        var var189: Float;
-        var var194: Float;
-        var var206: Float;
-        var var220: Float;
-        var var223: Float;
-        var var239: Float;
-        var var247: Float;
-        var var333: Float;
-        var var336: Float;
-        var var345: Float;
-        var var350: Float;
-        var var362: Float;
-        var var378: Float;
-        var var381: Float;
-        var var397: Float;
-        var var405: Float;
-        var var441: Float;
-        var var444: Float;
-        var var453: Float;
-        var var458: Float;
-        var var470: Float;
-        var var486: Float;
-        var var489: Float;
-        var var505: Float;
-        var var513: Float;
-        var var549: Float;
-        var var552: Float;
-        var var561: Float;
-        var var566: Float;
-        var var578: Float;
-        var var594: Float;
-        var var597: Float;
-        var var613: Float;
-        var var621: Float;
-        var var657: Float;
-        var var660: Float;
-        var var669: Float;
-        var var674: Float;
-        var var686: Float;
-        var var702: Float;
-        var var705: Float;
-        var var721: Float;
-        var var729: Float;
-        var var771: Float;
-        var var774: Float;
-        var var783: Float;
-        var var788: Float;
-        var var800: Float;
-        var var816: Float;
-        var var819: Float;
-        var var835: Float;
-        var var843: Float;
         this.thawMaxStacks = Std.int(cast 5);
         this.thawMinDiminushingFactor = Std.int(cast 15);
         this.thawMaxDiminushingFactor = Std.int(cast 25);
         this.moveWalkSpeed = 0.07;
         var var3: Array<Float> = [0.3];
+        var var69: Float;
         if (var3.length == 1) {
             if (Cdb.NO_RANDOM) {
                 var69 = var3[0];
             } else {
+                var var72: Float;
                 var72 = var3[0];
+                var var13: Float;
                 if (null == null) {
                     var13 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
+                    var var82: Float;
                     var82 = (null.seed * 16807.0) % 2147483647.0;
                     null.seed = var82;
                     var13 = 0.9 + ((Std.int(var82) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
+                var var94: Float;
                 var94 = var72 * var13;
+                var var107: Float;
                 if (Type.typeof(var3[0]) == Type.ValueType.TInt) {
                     var107 = Std.int((var94 > 0.0 ? var94 + 0.5 : (var94 < 0.0 ? var94 - 0.5 : 0.0)));
                 } else {
@@ -791,10 +730,13 @@ class Mob extends Entity {
             }
         } else {
             if (null == null) {
+                var var110: Float;
                 var110 = var3[0];
                 var69 = var110 + Math.random() * (var3[1] - var110);
             } else {
+                var var126: Float;
                 var126 = var3[0];
+                var var134: Float;
                 var134 = (null.seed * 16807.0) % 2147483647.0;
                 null.seed = var134;
                 var69 = var126 + ((Std.int(var134) & 1073741823) : Int) % 10007 / 10007.0 * (var3[1] - var126);
@@ -802,11 +744,13 @@ class Mob extends Entity {
         }
         this.moveWalkPause = var69;
         this.threatDistanceAttack = cast 15;
+        var c: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
         if (Data.truelle == null) {
             c = null;
         } else {
             c = Data.truelle.byId.get("ChangeTargetThreshold");
         }
+        var var158: Float;
         if (c == null) {
             var158 = 0.0;
         } else {
@@ -814,6 +758,7 @@ class Mob extends Entity {
             if (cValue1 == null) {
                 var158 = 0.0;
             } else {
+                var typeof2: Type.ValueType;
                 typeof2 = Type.typeof(cValue1);
                 switch (typeof2) {
                     case TInt, TFloat:
@@ -825,6 +770,7 @@ class Mob extends Entity {
                             if (var29 != String) {
                                 var158 = 0.0;
                             } else {
+                                var var37: String;
                                 if (cValue1 == null) {
                                     var37 = null;
                                 } else {
@@ -833,20 +779,26 @@ class Mob extends Entity {
                                 var158 = cast(Std.parseInt("0x" + var37.substr(1, 999)), Int);
                             }
                         } else {
+                            var var8: Array<Float>;
                             var8 = cValue1;
                             if (var8.length == 1) {
                                 if (Cdb.NO_RANDOM) {
                                     var158 = var8[0];
                                 } else {
+                                    var var180: Float;
                                     var180 = var8[0];
+                                    var var189: Float;
                                     if (null == null) {
                                         var189 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
+                                        var var194: Float;
                                         var194 = (null.seed * 16807.0) % 2147483647.0;
                                         null.seed = var194;
                                         var189 = 0.9 + ((Std.int(var194) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
+                                    var var206: Float;
                                     var206 = var180 * var189;
+                                    var var220: Float;
                                     if (Type.typeof(var8[0]) == Type.ValueType.TInt) {
                                         var220 = Std.int((var206 > 0.0 ? var206 + 0.5 : (var206 < 0.0 ? var206 - 0.5 : 0.0)));
                                     } else {
@@ -856,10 +808,13 @@ class Mob extends Entity {
                                 }
                             } else {
                                 if (null == null) {
+                                    var var223: Float;
                                     var223 = var8[0];
                                     var158 = var223 + Math.random() * (var8[1] - var223);
                                 } else {
+                                    var var239: Float;
                                     var239 = var8[0];
+                                    var var247: Float;
                                     var247 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var247;
                                     var158 = var239 + ((Std.int(var247) & 1073741823) : Int) % 10007 / 10007.0 * (var8[1] - var239);
@@ -895,19 +850,25 @@ class Mob extends Entity {
         this.fallSplashDamageFactor = 0.5;
         this.fallSplashDamageRange = cast 2;
         var var321: Array<Float> = [100.0];
+        var var333: Float;
         if (var321.length == 1) {
             if (Cdb.NO_RANDOM) {
                 var333 = var321[0];
             } else {
+                var var336: Float;
                 var336 = var321[0];
+                var var345: Float;
                 if (null == null) {
                     var345 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
+                    var var350: Float;
                     var350 = (null.seed * 16807.0) % 2147483647.0;
                     null.seed = var350;
                     var345 = 0.9 + ((Std.int(var350) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
+                var var362: Float;
                 var362 = var336 * var345;
+                var var378: Float;
                 if (Type.typeof(var321[0]) == Type.ValueType.TInt) {
                     var378 = Std.int((var362 > 0.0 ? var362 + 0.5 : (var362 < 0.0 ? var362 - 0.5 : 0.0)));
                 } else {
@@ -917,10 +878,13 @@ class Mob extends Entity {
             }
         } else {
             if (null == null) {
+                var var381: Float;
                 var381 = var321[0];
                 var333 = var381 + Math.random() * (var321[1] - var381);
             } else {
+                var var397: Float;
                 var397 = var321[0];
+                var var405: Float;
                 var405 = (null.seed * 16807.0) % 2147483647.0;
                 null.seed = var405;
                 var333 = var397 + ((Std.int(var405) & 1073741823) : Int) % 10007 / 10007.0 * (var321[1] - var397);
@@ -928,19 +892,25 @@ class Mob extends Entity {
         }
         this.fallMobLowDamage = var333;
         var var32: Array<Float> = [250.0];
+        var var441: Float;
         if (var32.length == 1) {
             if (Cdb.NO_RANDOM) {
                 var441 = var32[0];
             } else {
+                var var444: Float;
                 var444 = var32[0];
+                var var453: Float;
                 if (null == null) {
                     var453 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
+                    var var458: Float;
                     var458 = (null.seed * 16807.0) % 2147483647.0;
                     null.seed = var458;
                     var453 = 0.9 + ((Std.int(var458) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
+                var var470: Float;
                 var470 = var444 * var453;
+                var var486: Float;
                 if (Type.typeof(var32[0]) == Type.ValueType.TInt) {
                     var486 = Std.int((var470 > 0.0 ? var470 + 0.5 : (var470 < 0.0 ? var470 - 0.5 : 0.0)));
                 } else {
@@ -950,10 +920,13 @@ class Mob extends Entity {
             }
         } else {
             if (null == null) {
+                var var489: Float;
                 var489 = var32[0];
                 var441 = var489 + Math.random() * (var32[1] - var489);
             } else {
+                var var505: Float;
                 var505 = var32[0];
+                var var513: Float;
                 var513 = (null.seed * 16807.0) % 2147483647.0;
                 null.seed = var513;
                 var441 = var505 + ((Std.int(var513) & 1073741823) : Int) % 10007 / 10007.0 * (var32[1] - var505);
@@ -961,19 +934,25 @@ class Mob extends Entity {
         }
         this.fallMobHighDamage = var441;
         var var39: Array<Float> = [45.0];
+        var var549: Float;
         if (var39.length == 1) {
             if (Cdb.NO_RANDOM) {
                 var549 = var39[0];
             } else {
+                var var552: Float;
                 var552 = var39[0];
+                var var561: Float;
                 if (null == null) {
                     var561 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
+                    var var566: Float;
                     var566 = (null.seed * 16807.0) % 2147483647.0;
                     null.seed = var566;
                     var561 = 0.9 + ((Std.int(var566) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
+                var var578: Float;
                 var578 = var552 * var561;
+                var var594: Float;
                 if (Type.typeof(var39[0]) == Type.ValueType.TInt) {
                     var594 = Std.int((var578 > 0.0 ? var578 + 0.5 : (var578 < 0.0 ? var578 - 0.5 : 0.0)));
                 } else {
@@ -983,10 +962,13 @@ class Mob extends Entity {
             }
         } else {
             if (null == null) {
+                var var597: Float;
                 var597 = var39[0];
                 var549 = var597 + Math.random() * (var39[1] - var597);
             } else {
+                var var613: Float;
                 var613 = var39[0];
+                var var621: Float;
                 var621 = (null.seed * 16807.0) % 2147483647.0;
                 null.seed = var621;
                 var549 = var613 + ((Std.int(var621) & 1073741823) : Int) % 10007 / 10007.0 * (var39[1] - var613);
@@ -994,19 +976,25 @@ class Mob extends Entity {
         }
         this.fallMobForceDamage = var549;
         var var42: Array<Float> = [45.0];
+        var var657: Float;
         if (var42.length == 1) {
             if (Cdb.NO_RANDOM) {
                 var657 = var42[0];
             } else {
+                var var660: Float;
                 var660 = var42[0];
+                var var669: Float;
                 if (null == null) {
                     var669 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
+                    var var674: Float;
                     var674 = (null.seed * 16807.0) % 2147483647.0;
                     null.seed = var674;
                     var669 = 0.9 + ((Std.int(var674) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
+                var var686: Float;
                 var686 = var660 * var669;
+                var var702: Float;
                 if (Type.typeof(var42[0]) == Type.ValueType.TInt) {
                     var702 = Std.int((var686 > 0.0 ? var686 + 0.5 : (var686 < 0.0 ? var686 - 0.5 : 0.0)));
                 } else {
@@ -1016,10 +1004,13 @@ class Mob extends Entity {
             }
         } else {
             if (null == null) {
+                var var705: Float;
                 var705 = var42[0];
                 var657 = var705 + Math.random() * (var42[1] - var705);
             } else {
+                var var721: Float;
                 var721 = var42[0];
+                var var729: Float;
                 var729 = (null.seed * 16807.0) % 2147483647.0;
                 null.seed = var729;
                 var657 = var721 + ((Std.int(var729) & 1073741823) : Int) % 10007 / 10007.0 * (var42[1] - var721);
@@ -1031,19 +1022,25 @@ class Mob extends Entity {
         this.modDeathGrenadeTimer = cast 1;
         this.modDeathGrenadeRadius = 2.5;
         var var45: Array<Float> = [5.0];
+        var var771: Float;
         if (var45.length == 1) {
             if (Cdb.NO_RANDOM) {
                 var771 = var45[0];
             } else {
+                var var774: Float;
                 var774 = var45[0];
+                var var783: Float;
                 if (null == null) {
                     var783 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
+                    var var788: Float;
                     var788 = (null.seed * 16807.0) % 2147483647.0;
                     null.seed = var788;
                     var783 = 0.9 + ((Std.int(var788) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
+                var var800: Float;
                 var800 = var774 * var783;
+                var var816: Float;
                 if (Type.typeof(var45[0]) == Type.ValueType.TInt) {
                     var816 = Std.int((var800 > 0.0 ? var800 + 0.5 : (var800 < 0.0 ? var800 - 0.5 : 0.0)));
                 } else {
@@ -1053,10 +1050,13 @@ class Mob extends Entity {
             }
         } else {
             if (null == null) {
+                var var819: Float;
                 var819 = var45[0];
                 var771 = var819 + Math.random() * (var45[1] - var819);
             } else {
+                var var835: Float;
                 var835 = var45[0];
+                var var843: Float;
                 var843 = (null.seed * 16807.0) % 2147483647.0;
                 null.seed = var843;
                 var771 = var835 + ((Std.int(var843) & 1073741823) : Int) % 10007 / 10007.0 * (var45[1] - var835);
@@ -1095,21 +1095,11 @@ class Mob extends Entity {
     }
 
     public function callInitLife(): Void {
-        var var11: Float;
-        var var32: String;
-        var var21: Array<Float>;
-        var var55: Float;
-        var var25: Float;
-        var var65: Float;
-        var var77: Float;
-        var var90: Float;
-        var var108: Float;
-        var var124: Float;
-        var var132: Float;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
         var life2: Dynamic = this._infos.life;
+        var var11: Float;
         if (life2 == null) {
             var11 = 0.0;
         } else {
@@ -1124,6 +1114,7 @@ class Mob extends Entity {
                         if (var18 != String) {
                             var11 = 0.0;
                         } else {
+                            var var32: String;
                             if (life2 == null) {
                                 var32 = null;
                             } else {
@@ -1132,18 +1123,24 @@ class Mob extends Entity {
                             var11 = cast(Std.parseInt("0x" + var32.substr(1, 999)), Int);
                         }
                     } else {
+                        var var21: Array<Float>;
                         var21 = life2;
                         if (var21.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var55: Float;
                                 var55 = var21[0];
+                                var var25: Float;
                                 if (null == null) {
                                     var25 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var65: Float;
                                     var65 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var65;
                                     var25 = 0.9 + ((Std.int(var65) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var77: Float;
                                 var77 = var55 * var25;
+                                var var90: Float;
                                 if (Type.typeof(var21[0]) == Type.ValueType.TInt) {
                                     var90 = Std.int((var77 > 0.0 ? var77 + 0.5 : (var77 < 0.0 ? var77 - 0.5 : 0.0)));
                                 } else {
@@ -1158,10 +1155,13 @@ class Mob extends Entity {
                                 var11 = (var21[0] + var21[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var108: Float;
                                     var108 = var21[0];
                                     var11 = var108 + Math.random() * (var21[1] - var108);
                                 } else {
+                                    var var124: Float;
                                     var124 = var21[0];
+                                    var var132: Float;
                                     var132 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var132;
                                     var11 = var124 + ((Std.int(var132) & 1073741823) : Int) % 10007 / 10007.0 * (var21[1] - var124);
@@ -1371,38 +1371,38 @@ class Mob extends Entity {
     }
 
     public function isWalking(): Bool {
-        var var2: LevelMap;
-        var var25: LevelMap;
-        var cx2: Int;
-        var var27: Int;
-        var yr2: Float;
-        var var8: LevelMap;
-        var groundYr: Float;
         var var18: Bool;
-        var var50: LevelMap;
-        var var52: Int;
-        var var53: Int;
         if (this._level != null) {
+            var var2: LevelMap;
             if (this._level == null) {
                 var2 = null;
             } else {
                 var2 = this._level.map;
             }
             if (var2 != null) {
+                var var25: LevelMap;
                 if (this._level == null) {
                     var25 = null;
                 } else {
                     var25 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var27: Int;
                 var27 = this.cy + 1;
+                var var50: LevelMap;
+                var var52: Int;
+                var var53: Int;
                 if (cx2 < 0 || cx2 >= var25.wid || var27 < 0 || var27 >= var25.hei || var25.collisions[cx2 + var27 * var25.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var8: LevelMap;
                     if (this._level == null) {
                         var8 = null;
                     } else {
                         var8 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var18 = true;
@@ -1477,8 +1477,6 @@ class Mob extends Entity {
     }
 
     public function reveal(): Void {
-        var var5: Int;
-        var var66: Float;
         if (!this.hidden) {
             return;
         }
@@ -1486,6 +1484,7 @@ class Mob extends Entity {
         super.enableRepelling();
         if (this.revealer != null) {
             var revealer2: Entity = this.revealer;
+            var var5: Int;
             if (revealer2 == null) {
                 var5 = this.dir;
             } else {
@@ -1504,6 +1503,7 @@ class Mob extends Entity {
         var cd3: tool.Cooldown = this.cd;
         var cd4: tool.Cooldown = this.cd;
         var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(262144000);
+        var var66: Float;
         if (get3 == null) {
             var66 = 0.0;
         } else {
@@ -1654,10 +1654,10 @@ class Mob extends Entity {
     }
 
     public function turnIntoPokebombElite(): en.Mob {
-        var outType: String;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
+        var outType: String;
         if (this._infos.canBeElite) {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -1808,10 +1808,10 @@ class Mob extends Entity {
     }
 
     public function canTeleportNow(): Bool {
-        var var17: Bool;
         if (this.life > 0 && !this.destroyed && !this.isUnconscious()) {
             if (this.affects[28].length <= 0 && !this.hasSkillCharging()) {
                 var unavailableSkill: tool.skill.OldMobSkill = null;
+                var var17: Bool;
                 if (this.queuedOldSkill == null) {
                     var17 = false;
                 } else {
@@ -1825,14 +1825,6 @@ class Mob extends Entity {
 
     public function canUseAggressiveTeleport(): Bool {
         var var17: Bool;
-        var var19: Bool;
-        var var20: Null<Int>;
-        var var21: Null<Int>;
-        var var22: Null<Int>;
-        var var23: Null<Int>;
-        var var24: Null<Int>;
-        var var27: LevelMap;
-        var var63: Bool;
         if (this.life > 0 && !this.destroyed && (this._level.game.user.br_hasAggressiveMobs() || this.cd.fastCheck.exists(58720256)) && this._team == this._level.teamMob) {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -1841,6 +1833,7 @@ class Mob extends Entity {
         } else {
             var17 = false;
         }
+        var var19: Bool;
         if (var17 && !this.elite) {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -1849,6 +1842,12 @@ class Mob extends Entity {
         } else {
             var19 = false;
         }
+        var var20: Null<Int>;
+        var var21: Null<Int>;
+        var var22: Null<Int>;
+        var var23: Null<Int>;
+        var var24: Null<Int>;
+        var var27: LevelMap;
         if (var19) {
             var20 = null;
             var21 = null;
@@ -1864,6 +1863,7 @@ class Mob extends Entity {
             return false;
         }
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = var27.infos.flagsProps;
+        var var63: Bool;
         if (var20 != null) {
             var63 = infosFlagsProps.genFlags & 1 << cast(var20, Int) != 0;
         } else {
@@ -1899,32 +1899,6 @@ class Mob extends Entity {
     }
 
     public function initSkills(): Void {
-        var var39: User;
-        var var56: Null<Int>;
-        var var215: Null<Int>;
-        var var223: Null<Int>;
-        var var231: Null<Int>;
-        var var240: Null<Int>;
-        var var250: Null<Int>;
-        var var259: Null<Int>;
-        var var277: Null<Int>;
-        var var285: Null<Int>;
-        var eliteNearby: Bool;
-        var var310: Int;
-        var var69: LevelMap;
-        var cx6: Int;
-        var cy6: Int;
-        var var319: Int;
-        var var324: Int;
-        var var326: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var var338: Int;
-        var var343: Float;
-        var var345: Float;
-        var var352: Float;
-        var var365: Float;
-        var var82: Bool;
         if (this.oldSkills != null) {
             for (e1001 in this.oldSkills) {
                 e1001.destroyed = true;
@@ -1958,6 +1932,7 @@ class Mob extends Entity {
                 this.aggrTeleport.setTimers(inf.charge, 0.0, inf.lockAiAfter);
             }
         }
+        var var39: User;
         if (this._level == null) {
             var39 = null;
         } else {
@@ -2366,12 +2341,15 @@ class Mob extends Entity {
         arg0Cd._unsetK(71303168);
         };
     };
+            var var56: Null<Int>;
             if (this.eliteSkillId != null && this.eliteSkillId != "rotor" || Std.is(this, en.mob.AggressiveZombie) || Std.is(this, en.mob.Bomber) || Std.is(this, en.mob.Demon)) {
                 var56 = 0;
             } else {
                 var56 = 1;
             }
             skillList.add(var202, var56);
+            var var240: Null<Int>;
+            var var338: Int;
             var var210: (Void -> Void) = function() {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = this.getEliteSkillInfos("aoeShock");
         this.eSpecialInfos = inf;
@@ -2545,12 +2523,18 @@ class Mob extends Entity {
         arg0Cd._unsetK(77594624);
         };
     };
+            var var215: Null<Int>;
             if (this.eliteSkillId != null && this.eliteSkillId != "aoeShock") {
                 var215 = 0;
             } else {
                 var215 = 1;
             }
             skillList.add(var210, var215);
+            var var250: Null<Int>;
+            var var69: LevelMap;
+            var cy6: Int;
+            var eCx: Int;
+            var var345: Float;
             var var218: (Void -> Void) = function() {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = this.getEliteSkillInfos("groundShock");
         this.eSpecialInfos = inf;
@@ -3625,6 +3609,7 @@ class Mob extends Entity {
         arg0Cd._unsetK(83886080);
         };
     };
+            var var223: Null<Int>;
             if (this.eliteSkillId != null && this.eliteSkillId != "groundShock") {
                 var223 = 0;
             } else {
@@ -3683,12 +3668,14 @@ class Mob extends Entity {
         return;
         };
     };
+            var var231: Null<Int>;
             if (this.eliteSkillId != null && this.eliteSkillId != "firefly") {
                 var231 = 0;
             } else {
                 var231 = 1;
             }
             skillList.add(var226, var231);
+            var var82: Bool;
             var var234: (Void -> Void) = function() {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = this.getEliteSkillInfos("cage");
         this.eSpecialInfos = inf;
@@ -4907,6 +4894,7 @@ class Mob extends Entity {
         this.setAffectResist(49, 1.0);
         };
     };
+            var var259: Null<Int>;
             if (this.eliteSkillId != null && this.eliteSkillId != "invisibility" || Std.is(this, en.mob.Rampager)) {
                 var259 = 0;
             } else {
@@ -4921,6 +4909,7 @@ class Mob extends Entity {
         this.eliteSkillId = "shieldPylon";
         this.eSpecialAtkUpdate = () -> __anon_21283(__ClosureCtx_7993.Ctx(this, inf));
     };
+            var var277: Null<Int>;
             if (this.eliteSkillId != null && this.eliteSkillId != "shieldPylon" || Std.is(this, en.mob.Shield) || Std.is(this, en.mob.Rampager) || Std.is(this, en.mob.Stomper) || Std.is(this, en.mob.Bomber) || Std.is(this, en.mob.Demon) || Std.is(this, en.mob.Golem)) {
                 var277 = 0;
             } else {
@@ -5153,6 +5142,7 @@ class Mob extends Entity {
         arg0Cd._unsetK(119537664);
         };
     };
+            var var285: Null<Int>;
             if (this.eliteSkillId != null && this.eliteSkillId != "horizontalWall") {
                 var285 = 0;
             } else {
@@ -5160,9 +5150,11 @@ class Mob extends Entity {
             }
             skillList.add(var280, var285);
             if (!this.cd.fastCheck.exists(102760448) && skillList.drawList.length > 0) {
+                var eliteNearby: Bool;
                 eliteNearby = false;
                 for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
                     if (e != this && e.life > 0 && !e.destroyed && e.elite) {
+                        var var310: Int;
                         if (this._level == null) {
                             var310 = -1;
                         } else {
@@ -5171,8 +5163,10 @@ class Mob extends Entity {
                             } else {
                                 var69 = this._level.map;
                             }
+                            var cx6: Int;
                             cx6 = this.cx;
                             cy6 = this.cy;
+                            var var319: Int;
                             if (cx6 >= 0 && cx6 < var69.wid && cy6 >= 0 && cy6 < var69.hei) {
                                 var319 = var69.cellToRoom[cx6 + cy6 * var69.wid];
                             } else {
@@ -5180,15 +5174,18 @@ class Mob extends Entity {
                             }
                             var310 = var319;
                         }
+                        var var324: Int;
                         if (e._level == null) {
                             var324 = -1;
                         } else {
+                            var var326: LevelMap;
                             if (e._level == null) {
                                 var326 = null;
                             } else {
                                 var326 = e._level.map;
                             }
                             eCx = e.cx;
+                            var eCy: Int;
                             eCy = e.cy;
                             if (eCx >= 0 && eCx < var326.wid && eCy >= 0 && eCy < var326.hei) {
                                 var338 = var326.cellToRoom[eCx + eCy * var326.wid];
@@ -5198,13 +5195,16 @@ class Mob extends Entity {
                             var324 = var338;
                         }
                         if (var310 != var324) {
+                            var var343: Float;
                             if (e == null) {
                                 var343 = 99999.0;
                             } else {
                                 if (e == null) {
                                     var345 = 99999.0;
                                 } else {
+                                    var var352: Float;
                                     var352 = this.cx + this.xr - (e.cx + e.xr);
+                                    var var365: Float;
                                     var365 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                                     var345 = var352 * var352 + var365 * var365;
                                 }
@@ -5363,12 +5363,6 @@ class Mob extends Entity {
     }
 
     public function addThreat(source: Entity, v: Float, max: Float = 999.0): Void {
-        var move2: tool.AutoMove;
-        var canGoto2: Bool;
-        var o: en.Mob.MobThreat;
-        var threatList2: Array<en.Mob.MobThreat>;
-        var e: en.Mob.MobThreat;
-        var threatList3: Array<en.Mob.MobThreat>;
         var cd2: tool.Cooldown = cast null;
         var var67: Float = 0.0;
         var get2: Dynamic = null;
@@ -5390,8 +5384,10 @@ class Mob extends Entity {
             var var33: Array<Dynamic> = sourceAffects[var6];
             var6 = var33.length;
             if (var6 <= 0) {
+                var move2: tool.AutoMove;
                 move2 = this.move;
                 var6 = source.cx;
+                var canGoto2: Bool;
                 canGoto2 = move2.canGoto(var6, source.cy);
                 if (!canGoto2) {
                     v *= 0.4;
@@ -5399,13 +5395,16 @@ class Mob extends Entity {
                 if (this.nemesisTarget != source && (!source._targetable || !super.isOpponent(source) || !source.canBeHit())) {
                     return;
                 }
+                var o: en.Mob.MobThreat;
                 o = null;
                 var6 = 0;
+                var threatList2: Array<en.Mob.MobThreat>;
                 threatList2 = cast this.threatList;
                 while (true) {
                     if (var6 >= threatList2.length) {
                         break;
                     }
+                    var e: en.Mob.MobThreat;
                     e = threatList2[var6];
                     var6++;
                     if (e.e == source) {
@@ -5414,6 +5413,7 @@ class Mob extends Entity {
                     }
                 }
                 if (o == null) {
+                    var threatList3: Array<en.Mob.MobThreat>;
                     threatList3 = cast this.threatList;
                     o = new en.Mob.MobThreat(source, 0.0, 0.0);
                     var6 = threatList3.push(o);
@@ -5522,30 +5522,6 @@ class Mob extends Entity {
     }
 
     public function onAttackTargetChange(old: Entity): Void {
-        var gameCd: Cooldown;
-        var var88: Float;
-        var var92: Bool;
-        var var130: Bool;
-        var gameLog: LogManager;
-        var langT: GetText;
-        var var43: Room;
-        var var44: LevelMap;
-        var var152: Room;
-        var var154: LevelMap;
-        var hasMarkerAt2: Bool;
-        var var169: Int;
-        var var171: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var var179: Int;
-        var var185: Int;
-        var var187: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var199: Int;
-        var var203: Bool;
-        var var205: Room;
-        var var207: LevelMap;
         if (old != null) {
             old.onLoseAggro(this);
         }
@@ -5556,9 +5532,13 @@ class Mob extends Entity {
                 this.lookAtDelayed(this.aTarget);
                 this.lockAiS(0.25);
             }
+            var var130: Bool;
             if (this.elite && !this.cd._hasSetF(104857600, 99999.0 * this.cd.baseFps, false)) {
+                var gameCd: Cooldown;
                 gameCd = this._level.game.cd;
+                var var88: Float;
                 var88 = 3.0 * this._level.game.cd.baseFps;
+                var var92: Bool;
                 if (gameCd.fastCheck.exists(16777216)) {
                     var92 = true;
                 } else {
@@ -5570,7 +5550,9 @@ class Mob extends Entity {
                 var130 = false;
             }
             if (var130) {
+                var gameLog: LogManager;
                 gameLog = this._level.game.log;
+                var langT: GetText;
                 langT = Lang.t;
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
@@ -5581,9 +5563,11 @@ class Mob extends Entity {
                 }
             }
             if (this.elite) {
+                var var43: Room;
                 if (this._level == null) {
                     var43 = null;
                 } else {
+                    var var44: LevelMap;
                     if (this._level == null) {
                         var44 = null;
                     } else {
@@ -5592,9 +5576,11 @@ class Mob extends Entity {
                     var43 = var44.getRoomAt(this.cx, this.cy);
                 }
                 if (var43 != null) {
+                    var var152: Room;
                     if (this._level == null) {
                         var152 = null;
                     } else {
+                        var var154: LevelMap;
                         if (this._level == null) {
                             var154 = null;
                         } else {
@@ -5602,20 +5588,27 @@ class Mob extends Entity {
                         }
                         var152 = var154.getRoomAt(this.cx, this.cy);
                     }
+                    var hasMarkerAt2: Bool;
                     hasMarkerAt2 = var152.hasMarkerAt("ForcedMob", this.cx, this.cy);
                     if (hasMarkerAt2) {
                         for (e in this._team.asMobs) {
+                            var var203: Bool;
                             if (e != this && e.elite) {
+                                var var169: Int;
                                 if (e._level == null) {
                                     var169 = -1;
                                 } else {
+                                    var var171: LevelMap;
                                     if (e._level == null) {
                                         var171 = null;
                                     } else {
                                         var171 = e._level.map;
                                     }
+                                    var eCx: Int;
                                     eCx = e.cx;
+                                    var eCy: Int;
                                     eCy = e.cy;
+                                    var var179: Int;
                                     if (eCx >= 0 && eCx < var171.wid && eCy >= 0 && eCy < var171.hei) {
                                         var179 = var171.cellToRoom[eCx + eCy * var171.wid];
                                     } else {
@@ -5623,16 +5616,21 @@ class Mob extends Entity {
                                     }
                                     var169 = var179;
                                 }
+                                var var185: Int;
                                 if (this._level == null) {
                                     var185 = -1;
                                 } else {
+                                    var var187: LevelMap;
                                     if (this._level == null) {
                                         var187 = null;
                                     } else {
                                         var187 = this._level.map;
                                     }
+                                    var cx2: Int;
                                     cx2 = this.cx;
+                                    var cy2: Int;
                                     cy2 = this.cy;
+                                    var var199: Int;
                                     if (cx2 >= 0 && cx2 < var187.wid && cy2 >= 0 && cy2 < var187.hei) {
                                         var199 = var187.cellToRoom[cx2 + cy2 * var187.wid];
                                     } else {
@@ -5645,9 +5643,11 @@ class Mob extends Entity {
                                 var203 = false;
                             }
                             if (var203) {
+                                var var205: Room;
                                 if (this._level == null) {
                                     var205 = null;
                                 } else {
+                                    var var207: LevelMap;
                                     if (this._level == null) {
                                         var207 = null;
                                     } else {
@@ -5675,21 +5675,21 @@ class Mob extends Entity {
     }
 
     public function shouldDecideAttackAngle(atk: tool.skill.OldMobSkill): Bool {
-        var var21: Float;
-        var cd2: tool.Cooldown;
-        var var24: Int;
-        var cdBaseFps: Float;
-        var var13: Bool;
         if (this.aTarget != null) {
+            var var21: Float;
             if (atk.chargeF > 0.0) {
                 var21 = atk.framesToSec(atk.chargeF);
             } else {
                 var21 = 0.0;
             }
             if (this.lockAttackAngleDelay >= var21) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var var24: Int;
                 var24 = 1713373184 | (atk.index & 2097151);
+                var cdBaseFps: Float;
                 cdBaseFps = this.cd.baseFps;
+                var var13: Bool;
                 if (cd2.fastCheck.exists(var24)) {
                     var13 = true;
                 } else {
@@ -5733,11 +5733,11 @@ class Mob extends Entity {
     }
 
     public function addToLoot(k: LootType, isFlawlessLoot: Bool = false): Void {
-        var var14: Bool;
         if (isFlawlessLoot) {
             this.flawlessLoots.push(k);
         }
         this.loots.push(k);
+        var var14: Bool;
         if (this.hasImportantLoot()) {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -5772,10 +5772,8 @@ class Mob extends Entity {
     }
 
     public function addMoneyToLoot(v: Int, isGold: Bool): Void {
-        var stacks: Int;
-        var var13: LootType;
-        var var20: LootType;
         var var3: Int = (isGold ? 25 : 6);
+        var stacks: Int;
         if (v < var3) {
             stacks = v;
         } else {
@@ -5785,6 +5783,7 @@ class Mob extends Entity {
         var stack: Int = Const.getIdealMobTier(Std.int((var15 > 0.0 ? var15 + 0.5 : (var15 < 0.0 ? var15 - 0.5 : 0.0))));
         while (v > 0) {
             if (v >= stack) {
+                var var13: LootType;
                 if (isGold) {
                     var13 = LootType.MoneyGold(stack);
                 } else {
@@ -5793,6 +5792,7 @@ class Mob extends Entity {
                 this.addToLoot(var13);
                 v -= stack;
             } else {
+                var var20: LootType;
                 if (isGold) {
                     var20 = LootType.MoneyGold(v);
                 } else {
@@ -5815,12 +5815,6 @@ class Mob extends Entity {
     }
 
     public override function minimapTracking(): Void {
-        var map2: LevelMap;
-        var var78: Int;
-        var var36: Bool;
-        var var37: SpotFlags;
-        var var86: Int;
-        var var91: Bool;
         if (this.cd._hasSetF(346030080, this.cd.baseFps, false)) {
             return;
         }
@@ -5833,14 +5827,20 @@ class Mob extends Entity {
         if (this.hasImportantLoot()) {
             HUD.ME.minimap.track(this, null, "affectStar", null, null, null, null, null);
         } else {
+            var var91: Bool;
             if (this._level.game != null && this._level.game.hero != null && this._level.game.hero.isExplorersInstinctActive() && this._team != this._level.game.hero._team) {
+                var map2: LevelMap;
                 map2 = this._level.map;
+                var var78: Int;
                 var78 = this.cx + this.cy * map2.wid;
+                var var36: Bool;
                 if (var78 >= map2.fastSpots.length) {
                     var36 = false;
                 } else {
+                    var var37: SpotFlags;
                     var37 = map2.fastSpots[var78];
                     if (var37 != null) {
+                        var var86: Int;
                         if (31 < 24) {
                             var86 = var37.high;
                         } else {
@@ -5878,10 +5878,9 @@ class Mob extends Entity {
     }
 
     public function dropLoot(): Void {
-        var var24: Bool;
-        var var13: LootType;
         this.customStatuses.remove("affectStar");
         this.refreshIcons();
+        var var24: Bool;
         if (this._level.game != null && this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
             var24 = gameHero.life > 0 && !gameHero.destroyed;
@@ -5890,6 +5889,7 @@ class Mob extends Entity {
         }
         if (var24) {
             if (this._level.game.hero.affects[39].length > 0 && !this.isTrashMob()) {
+                var var13: LootType;
                 var13 = LootType.GenericCellBonus;
                 this.addToLoot(var13);
             }
@@ -5943,9 +5943,9 @@ class Mob extends Entity {
     }
 
     public function onTemporaryDeath(): Void {
-        var a: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
         for (list in super.getAllAffects().copy()) {
             if (list.length > 0) {
+                var a: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
                 a = super.getShortestAffect(null, cast list);
                 if (a.t < 59940.0) {
                     super.removeAllAffects(a.a);
@@ -5978,11 +5978,6 @@ class Mob extends Entity {
     }
 
     public function onTemporaryDeathRevive(r: Float): Void {
-        var maxLife2: Int;
-        var var50: Float;
-        var var53: Int;
-        var var56: Float;
-        var var59: Int;
         this.revivals++;
         var cd2: tool.Cooldown = this.cd;
         cd2._unsetK(46137344);
@@ -5994,17 +5989,22 @@ class Mob extends Entity {
         if (props2.immortalityLifeMul == null) {
             this.initLife(this.maxLife, null);
         } else {
+            var var56: Float;
             if (this.revivals == 1) {
+                var maxLife2: Int;
                 maxLife2 = this.maxLife;
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
+                var var50: Float;
                 var50 = maxLife2 * cast(this._infos.props.immortalityLifeMul, Float);
                 if (var50 > 0.0) {
+                    var var53: Int;
                     var53 = Std.int(var50 + 0.5);
                     var56 = (var53 < var50 ? var53 + 1 : var53);
                 } else {
                     if (var50 < 0.0) {
+                        var var59: Int;
                         var59 = Std.int(var50 - 0.5);
                         var56 = (var59 < var50 ? var59 + 1 : var59);
                     } else {
@@ -6035,27 +6035,6 @@ class Mob extends Entity {
     }
 
     public override function onDie(): Void {
-        var var7: pr.Level;
-        var var190: Float;
-        var var10: Float;
-        var var11: Float;
-        var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
-        var var25: Array<LootType>;
-        var goldInLoot: Array<LootType>;
-        var i: Int;
-        var infProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
-        var var234: Int;
-        var v: Int;
-        var var31: LootType;
-        var var235: LootType;
-        var var298: Bool;
-        var pct: Float;
-        var var347: Bool;
-        var var57: Bool;
-        var var58: Bool;
-        var var59: Bool;
-        var typeof2: Type.ValueType;
-        var var492: String;
         var var77: String = "";
         var var69: Array<Float>;
         var var414: Float;
@@ -6338,9 +6317,13 @@ class Mob extends Entity {
         var var2339: Int;
         var dItem: tool.InventItem;
         var itemKind2: tool.InventItemKind;
+        var var10: Float;
+        var var11: Float;
         if (!this.disableDeathSplatter && !this.disableSplatter) {
             if (this.lastAtkData != null && this.lastAtkData.hitResult == HitResult.Critical) {
+                var var7: pr.Level;
                 var7 = this._level;
+                var var190: Float;
                 var190 = this.cx + this.xr;
                 var10 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 var11 = (this.lastAtkData.dirSourceToTarget() == 1 ? 0.0 : 3.14);
@@ -6348,10 +6331,13 @@ class Mob extends Entity {
             }
             Splatter.explosion(this);
         }
+        var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
+        var i: Int;
         if (this._level.game.hero.inventory.hasItem("P_U28_PerkGoldSpeed")) {
             var var202: Bool = this._level.game.hero.hasAnySpeedBuff();
             if (var202) {
                 inf = Data.item.byId.get("P_U28_PerkGoldSpeed");
+                var var25: Array<LootType>;
                 var25 = ([] : Array<LootType>);
                 for (var30 in this.loots) {
                     switch ((var30 : LootType)) {
@@ -6380,13 +6366,19 @@ class Mob extends Entity {
                         var25.push(var30);
                     }
                 }
+                var goldInLoot: Array<LootType>;
                 goldInLoot = var25;
                 for (g2 in goldInLoot) {
                     i = 0;
+                    var infProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
                     infProps = inf.props;
+                    var var234: Int;
                     var234 = (cast(inf.props.count, Int) : Int) - 1;
                     while (i < var234) {
                         i++;
+                        var v: Int;
+                        var var31: LootType;
+                        var var235: LootType;
                         switch (g2) {
                             case MoneyGold(enumParam2533):
                                 v = enumParam2533;
@@ -6422,12 +6414,14 @@ class Mob extends Entity {
                 e.onMobDeath();
             }
         }
+        var var298: Bool;
         if (this._team == this._level.teamMob && this._level.game.hero != null) {
             var gameHero2: en.Hero = this._level.game.hero;
             var298 = gameHero2.life > 0 && !gameHero2.destroyed;
         } else {
             var298 = false;
         }
+        var pct: Float;
         if (var298 && this._level.game.hero.inventory.hasItem("P_DeathShield") && this.cd.fastCheck.exists(570425344)) {
             inf = Data.item.byId.get("P_DeathShield");
             var commonPropsScaledValueCap: Float = cast(inf.commonProps.scaledValueCap, Float);
@@ -6439,18 +6433,21 @@ class Mob extends Entity {
             }
             this._level.game.hero.setAffectS(134, cast(inf.props.duration, Float), pct, null);
         }
+        var var347: Bool;
         if (!this.cd.fastCheck.exists(668991488) && !this.isTrashMob() && this._team == this._level.teamMob && this._level.game.hero != null) {
             var gameHero3: en.Hero = this._level.game.hero;
             var347 = gameHero3.life > 0 && !gameHero3.destroyed;
         } else {
             var347 = false;
         }
+        var var57: Bool;
         if (var347) {
             var gameHero4: en.Hero = this._level.game.hero;
             var57 = gameHero4.life < gameHero4.maxLife;
         } else {
             var57 = false;
         }
+        var var58: Bool;
         if (var57 && this._level.game.hero.inventory.hasItem("P_HealOnKill") && !this._level.game.hero.inventory.hasItem("P_Health")) {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -6459,6 +6456,7 @@ class Mob extends Entity {
         } else {
             var58 = false;
         }
+        var var59: Bool;
         if (var58) {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -6474,6 +6472,7 @@ class Mob extends Entity {
             if (propsPrct == null) {
                 var10 = 0.0;
             } else {
+                var typeof2: Type.ValueType;
                 typeof2 = Type.typeof(propsPrct);
                 switch (typeof2) {
                     case TInt, TFloat:
@@ -6485,6 +6484,7 @@ class Mob extends Entity {
                             if (var66 != String) {
                                 var10 = 0.0;
                             } else {
+                                var var492: String;
                                 if (propsPrct == null) {
                                     var492 = null;
                                 } else {
@@ -7847,7 +7847,6 @@ class Mob extends Entity {
 
     public function reduceHeroInfection(): Void {
         var var3: User;
-        var var31: Bool;
         if (this._level == null) {
             var3 = null;
         } else {
@@ -7856,6 +7855,7 @@ class Mob extends Entity {
         if (!var3.br_hasInfection()) {
             return;
         }
+        var var31: Bool;
         if (this._team == this._level.teamMob && this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
             var31 = !(gameHero.life > 0 && !gameHero.destroyed);
@@ -7882,16 +7882,16 @@ class Mob extends Entity {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var cd2: tool.Cooldown;
-        var var31: Float;
-        var var18: Bool;
-        var var53: Bool;
         super.applyAttackResult(a);
         this.setAffectS(49, 0.8);
+        var var53: Bool;
         if (a.hitResult == HitResult.Block) {
             if (this.affects[28].length > 0) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var var31: Float;
                 var31 = 0.1 * this.cd.baseFps;
+                var var18: Bool;
                 if (cd2.fastCheck.exists(513802240)) {
                     var18 = true;
                 } else {
@@ -7916,19 +7916,19 @@ class Mob extends Entity {
     }
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
-        var var20: Entity;
-        var var22: Entity;
         if (this.cd.fastCheck.exists(713031680)) {
             this.life = 1;
             return true;
         }
         if (a.source != null && Std.is(a.source, en.Hero) && a.sourceWeapon != null && a.sourceWeapon.wInfos.item == "HeavyBow") {
+            var var20: Entity;
             if (a.carrier != null) {
                 var20 = a.carrier;
             } else {
                 var20 = a.source;
             }
             if (var20 != null) {
+                var var22: Entity;
                 if (a.carrier != null) {
                     var22 = a.carrier;
                 } else {
@@ -7987,12 +7987,6 @@ class Mob extends Entity {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var cd2: tool.Cooldown;
-        var var105: Float;
-        var var21: Bool;
-        var var127: Bool;
-        var onlyName: String;
-        var var44: String;
         var var43: String = "";
         var onlyName2: String;
         var var143: String;
@@ -8038,12 +8032,16 @@ class Mob extends Entity {
         var f: Float;
         var var98: User;
         super.onDamage(a);
+        var var127: Bool;
         if (this.affects[60].length > 0) {
             var lifeRatio: Float = super.getLifeRatio();
             var propsPrct: Float = cast((cast Data.item.byId.get("Pokecharge") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).props.prct, Float);
             if (propsPrct >= lifeRatio) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var var105: Float;
                 var105 = 99999.0 * this.cd.baseFps;
+                var var21: Bool;
                 if (cd2.fastCheck.exists(564133888)) {
                     var21 = true;
                 } else {
@@ -8063,6 +8061,8 @@ class Mob extends Entity {
             var gameLog: LogManager = this._level.game.log;
             var langT: GetText = Lang.t;
             var iKind: tool.InventItemKind = i.kind;
+            var onlyName: String;
+            var var44: String;
             switch (iKind) {
                 case Weapon(_):
                     onlyName = i.getOnlyName(false);
@@ -8398,13 +8398,12 @@ class Mob extends Entity {
     }
 
     public function checkForBreach(a: tool.atk.AttackData): Void {
-        var skillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var skillInfos1: { var area: Array<Dynamic>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Dynamic>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Dynamic>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Dynamic>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<Dynamic>; var triggerFlags: Int; };
         if (this.canBeBreach(a)) {
             var breachResistance: Float = 0.0;
             var foundSkill: Bool = false;
             var s: OldSkill = this.getChargingOldSkill();
             if (s != null) {
+                var skillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                 skillInfos = this.getOldSkillInfos(s.id);
                 if (skillInfos != null) {
                     breachResistance = skillInfos.breachResistance;
@@ -8413,6 +8412,7 @@ class Mob extends Entity {
             }
             var s1: tool.skill.Skill = this.getChargingNewSkill();
             if (s1 != null) {
+                var skillInfos1: { var area: Array<Dynamic>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Dynamic>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Dynamic>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Dynamic>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<Dynamic>; var triggerFlags: Int; };
                 skillInfos1 = this.getSkillInfos(s1.id);
                 if (skillInfos1 != null) {
                     breachResistance = skillInfos1.breachResistance;
@@ -8437,7 +8437,6 @@ class Mob extends Entity {
     }
 
     public function playDamageSounds(a: tool.atk.AttackData): Void {
-        var snd: hxd.res.Sound;
         if (this.life <= 0) {
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -8445,6 +8444,7 @@ class Mob extends Entity {
         } else {
             var dotCd: Float = 0.25;
             var var44: Int = Type.enumIndex(a.dmgType);
+            var snd: hxd.res.Sound;
             switch (var44) {
                 case 2, 11:
                     if (!this.cd._hasSetF(583008256, dotCd * this.cd.baseFps, false)) {
@@ -8474,104 +8474,6 @@ class Mob extends Entity {
     }
 
     public function onDirectHitFromHero(a: tool.atk.AttackData): Void {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
-        var infProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
-        var propsPower: Dynamic;
-        var infId: String;
-        var a1: tool.atk.AttackData;
-        var propsPrct: Null<Float>;
-        var var203: Float;
-        var typeof2: Type.ValueType;
-        var var52: String;
-        var var43: Array<Float>;
-        var var48: Float;
-        var var217: Float;
-        var var218: Float;
-        var seed2: Float;
-        var var220: Float;
-        var var221: Float;
-        var var231: Float;
-        var var35: Dynamic;
-        var var241: Int;
-        var var261: Float;
-        var var266: Float;
-        var var276: Float;
-        var var290: Float;
-        var pct: Float;
-        var aBaseDmg: Dynamic;
-        var var303: Float;
-        var typeof3: Type.ValueType;
-        var var332: String;
-        var var311: Array<Float>;
-        var var321: Float;
-        var var330: Float;
-        var dmg: Float;
-        var var342: Float;
-        var var346: Float;
-        var var349: Int;
-        var var351: Int;
-        var var355: Int;
-        var propsPrct2: Null<Float>;
-        var var379: Float;
-        var typeof4: Type.ValueType;
-        var var483: String;
-        var var387: Array<Float>;
-        var var404: Float;
-        var var405: Float;
-        var seed3: Float;
-        var var407: Float;
-        var var408: Float;
-        var var419: Float;
-        var var425: Dynamic;
-        var var432: Int;
-        var var452: Float;
-        var var457: Float;
-        var var467: Float;
-        var var481: Float;
-        var aBaseDmg2: Dynamic;
-        var var498: Float;
-        var typeof5: Type.ValueType;
-        var var527: String;
-        var var506: Array<Float>;
-        var var516: Float;
-        var var525: Float;
-        var var539: Float;
-        var var546: Float;
-        var var550: Int;
-        var var554: Int;
-        var var558: Int;
-        var propsPrct3: Null<Float>;
-        var typeof6: Type.ValueType;
-        var var694: String;
-        var var598: Array<Float>;
-        var var615: Float;
-        var var616: Float;
-        var seed4: Float;
-        var var618: Float;
-        var var619: Float;
-        var var630: Float;
-        var var636: Dynamic;
-        var var643: Int;
-        var var663: Float;
-        var var668: Float;
-        var var678: Float;
-        var var692: Float;
-        var var709: Int;
-        var var713: Int;
-        var var717: Int;
-        var d: Float;
-        var var63: hl.Ref<Float>;
-        var lAudio2: LevelAudio;
-        var loadCache2: hxd.res.Sound;
-        var gameHero2: en.Hero;
-        var gameHero: en.Hero;
-        var lAudio3: LevelAudio;
-        var loadCache3: hxd.res.Sound;
-        var gameHero3: en.Hero;
-        var gameHero4: en.Hero;
-        var var864: Float;
         var cd2: tool.Cooldown = this.cd;
         var var5: Float = Math.ffloor(1.5 * this.cd.baseFps * 1000.0);
         var5 /= 1000.0;
@@ -8587,6 +8489,7 @@ class Mob extends Entity {
                 if (get2 != null) {
                     get2.frames = var5;
                 } else {
+                    var cdInst: tool.Cooldown.CdInst;
                     cdInst = new tool.Cooldown.CdInst(570425344, var5);
                     cd2.fastCheck.set(570425344, cdInst);
                     cd2.cdList.push(cdInst);
@@ -8609,6 +8512,7 @@ class Mob extends Entity {
                     if (get3 != null) {
                         get3.frames = var5;
                     } else {
+                        var cdInst2: tool.Cooldown.CdInst;
                         cdInst2 = new tool.Cooldown.CdInst(572522496, var5);
                         cd3.fastCheck.set(572522496, cdInst2);
                         cd3.cdList.push(cdInst2);
@@ -8620,6 +8524,7 @@ class Mob extends Entity {
         if (hero == null || hero.life <= 0 || hero.destroyed) {
             return;
         }
+        var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; };
         if (hero.inventory.hasItem("P_AmmoOnHit")) {
             inf = Data.item.byId.get("P_AmmoOnHit");
             var n: Null<Int> = inf.props.count;
@@ -8630,23 +8535,33 @@ class Mob extends Entity {
                 if (!en.loot.Ammo.dropFromEntity(this, 1, false)) {
                     break;
                 }
+                var infProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
                 infProps = inf.props;
+                var propsPower: Dynamic;
                 propsPower = inf.props.power;
+                var infId: String;
                 infId = inf.id;
+                var a1: tool.atk.AttackData;
                 a1 = tool.atk.AttackUtils.createFromHero(null, Const.scaleHeroValueToTier(propsPower, hero.getRelevantPerkTier(inf.id)), null);
                 a1.dmgType = DamageType.ExtraDamage;
                 tool.atk.AttackUtils.hit(a1, this);
                 cast(n, Int) - 1;
             }
         }
+        var var48: Float;
         if (!hero.inventory.hasItem("P_Health")) {
+            var pct: Float;
+            var dmg: Float;
             if (hero.life < hero.maxLife && hero.inventory.hasItem("P_DodgeHeal")) {
                 if (hero.affects[41].length > 0) {
                     inf = Data.item.byId.get("P_DodgeHeal");
+                    var propsPrct: Null<Float>;
                     propsPrct = inf.props.prct;
+                    var var203: Float;
                     if (propsPrct == null) {
                         var203 = 0.0;
                     } else {
+                        var typeof2: Type.ValueType;
                         typeof2 = Type.typeof(propsPrct);
                         switch (typeof2) {
                             case TInt, TFloat:
@@ -8658,6 +8573,7 @@ class Mob extends Entity {
                                     if (var40 != String) {
                                         var203 = 0.0;
                                     } else {
+                                        var var52: String;
                                         if (propsPrct == null) {
                                             var52 = null;
                                         } else {
@@ -8666,31 +8582,40 @@ class Mob extends Entity {
                                         var203 = cast(Std.parseInt("0x" + var52.substr(1, 999)), Int);
                                     }
                                 } else {
+                                    var var43: Array<Float>;
                                     var43 = cast cast propsPrct;
                                     if (var43.length == 1) {
                                         if (!false && !Cdb.NO_RANDOM) {
                                             var5 = var43[0];
+                                            var var218: Float;
                                             if (null == null) {
                                                 var48 = Math.random();
                                                 var48 *= 0.20000000000000007;
+                                                var var217: Float;
                                                 var217 = 0.9 + var48;
                                                 var218 = var217;
                                             } else {
+                                                var seed2: Float;
                                                 seed2 = null.seed;
                                                 var48 = 16807.0;
+                                                var var220: Float;
                                                 var220 = seed2 * var48;
                                                 var48 = 2147483647.0;
+                                                var var221: Float;
                                                 var221 = var220 % var48;
                                                 null.seed = var221;
                                                 var48 = 0.9;
                                                 var48 += ((Std.int(var221) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                                 var218 = var48;
                                             }
+                                            var var231: Float;
                                             var231 = var5 * var218;
                                             var48 = var43[0];
+                                            var var35: Dynamic;
                                             var35 = var48;
                                             if (Type.typeof(var35) == Type.ValueType.TInt) {
                                                 var48 = (var231 > 0.0 ? var231 + 0.5 : (var231 < 0.0 ? var231 - 0.5 : 0.0));
+                                                var var241: Int;
                                                 var241 = Std.int(var48);
                                                 var48 = var241;
                                             } else {
@@ -8706,18 +8631,22 @@ class Mob extends Entity {
                                         } else {
                                             if (null == null) {
                                                 var5 = var43[0];
+                                                var var261: Float;
                                                 var261 = var43[1];
                                                 var48 = Math.random();
                                                 var48 *= var261 - var5;
+                                                var var266: Float;
                                                 var266 = var5 + var48;
                                                 var203 = var266;
                                             } else {
                                                 var5 = var43[0];
+                                                var var276: Float;
                                                 var276 = (null.seed * 16807.0) % 2147483647.0;
                                                 null.seed = var276;
                                                 var48 = ((Std.int(var276) & 1073741823) : Int) % 10007;
                                                 var48 /= 10007.0;
                                                 var48 *= var43[1] - var5;
+                                                var var290: Float;
                                                 var290 = var5 + var48;
                                                 var203 = var290;
                                             }
@@ -8729,10 +8658,13 @@ class Mob extends Entity {
                         }
                     }
                     pct = Const.scaleValueToTier(var203, hero.getRelevantPerkTier(inf.id), cast(inf.commonProps.customScaling, Float));
+                    var aBaseDmg: Dynamic;
                     aBaseDmg = a.baseDmg;
+                    var var303: Float;
                     if (aBaseDmg == null) {
                         var303 = 0.0;
                     } else {
+                        var typeof3: Type.ValueType;
                         typeof3 = Type.typeof(aBaseDmg);
                         switch (typeof3) {
                             case TInt, TFloat:
@@ -8744,6 +8676,7 @@ class Mob extends Entity {
                                     if (var308 != String) {
                                         var303 = 0.0;
                                     } else {
+                                        var var332: String;
                                         if (aBaseDmg == null) {
                                             var332 = null;
                                         } else {
@@ -8752,12 +8685,15 @@ class Mob extends Entity {
                                         var303 = cast(Std.parseInt("0x" + var332.substr(1, 999)), Int);
                                     }
                                 } else {
+                                    var var311: Array<Float>;
                                     var311 = aBaseDmg;
                                     if (var311.length == 1) {
                                         var303 = var311[0];
                                     } else {
+                                        var var321: Float;
                                         var321 = var311[0];
                                         var48 = var311[1];
+                                        var var330: Float;
                                         var330 = var321 + var48;
                                         var48 = 0.5;
                                         var303 = var330 * var48;
@@ -8774,18 +8710,23 @@ class Mob extends Entity {
                     }
                     dmg = var303 * var48;
                     var48 = cast(inf.commonProps.scaledValueCap, Float);
+                    var var342: Float;
                     if (var48 < pct) {
                         var342 = var48;
                     } else {
                         var342 = pct;
                     }
                     pct = var342 * dmg;
+                    var var346: Float;
                     var346 = this._level.game.hero.maxLife * pct;
+                    var var351: Int;
                     if (var346 > 0.0) {
+                        var var349: Int;
                         var349 = Std.int(var346 + 0.5);
                         var351 = (var349 < var346 ? var349 + 1 : var349);
                     } else {
                         if (var346 < 0.0) {
+                            var var355: Int;
                             var355 = Std.int(var346 - 0.5);
                             var351 = (var355 < var346 ? var355 + 1 : var355);
                         } else {
@@ -8797,10 +8738,13 @@ class Mob extends Entity {
             }
             if (hero.life < hero.maxLife && hero.inventory.hasItem("P_SpeedHeal") && hero.hasAnySpeedBuff()) {
                 inf = Data.item.byId.get("P_SpeedHeal");
+                var propsPrct2: Null<Float>;
                 propsPrct2 = inf.props.prct;
+                var var379: Float;
                 if (propsPrct2 == null) {
                     var379 = 0.0;
                 } else {
+                    var typeof4: Type.ValueType;
                     typeof4 = Type.typeof(propsPrct2);
                     switch (typeof4) {
                         case TInt, TFloat:
@@ -8812,6 +8756,7 @@ class Mob extends Entity {
                                 if (var384 != String) {
                                     var379 = 0.0;
                                 } else {
+                                    var var483: String;
                                     if (propsPrct2 == null) {
                                         var483 = null;
                                     } else {
@@ -8820,31 +8765,40 @@ class Mob extends Entity {
                                     var379 = cast(Std.parseInt("0x" + var483.substr(1, 999)), Int);
                                 }
                             } else {
+                                var var387: Array<Float>;
                                 var387 = cast cast propsPrct2;
                                 if (var387.length == 1) {
                                     if (!false && !Cdb.NO_RANDOM) {
                                         var5 = var387[0];
+                                        var var405: Float;
                                         if (null == null) {
                                             var48 = Math.random();
                                             var48 *= 0.20000000000000007;
+                                            var var404: Float;
                                             var404 = 0.9 + var48;
                                             var405 = var404;
                                         } else {
+                                            var seed3: Float;
                                             seed3 = null.seed;
                                             var48 = 16807.0;
+                                            var var407: Float;
                                             var407 = seed3 * var48;
                                             var48 = 2147483647.0;
+                                            var var408: Float;
                                             var408 = var407 % var48;
                                             null.seed = var408;
                                             var48 = 0.9;
                                             var48 += ((Std.int(var408) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                             var405 = var48;
                                         }
+                                        var var419: Float;
                                         var419 = var5 * var405;
                                         var48 = var387[0];
+                                        var var425: Dynamic;
                                         var425 = var48;
                                         if (Type.typeof(var425) == Type.ValueType.TInt) {
                                             var48 = (var419 > 0.0 ? var419 + 0.5 : (var419 < 0.0 ? var419 - 0.5 : 0.0));
+                                            var var432: Int;
                                             var432 = Std.int(var48);
                                             var48 = var432;
                                         } else {
@@ -8860,18 +8814,22 @@ class Mob extends Entity {
                                     } else {
                                         if (null == null) {
                                             var5 = var387[0];
+                                            var var452: Float;
                                             var452 = var387[1];
                                             var48 = Math.random();
                                             var48 *= var452 - var5;
+                                            var var457: Float;
                                             var457 = var5 + var48;
                                             var379 = var457;
                                         } else {
                                             var5 = var387[0];
+                                            var var467: Float;
                                             var467 = (null.seed * 16807.0) % 2147483647.0;
                                             null.seed = var467;
                                             var48 = ((Std.int(var467) & 1073741823) : Int) % 10007;
                                             var48 /= 10007.0;
                                             var48 *= var387[1] - var5;
+                                            var var481: Float;
                                             var481 = var5 + var48;
                                             var379 = var481;
                                         }
@@ -8883,10 +8841,13 @@ class Mob extends Entity {
                     }
                 }
                 pct = Const.scaleValueToTier(var379, hero.getRelevantPerkTier(inf.id), cast(inf.commonProps.customScaling, Float));
+                var aBaseDmg2: Dynamic;
                 aBaseDmg2 = a.baseDmg;
+                var var498: Float;
                 if (aBaseDmg2 == null) {
                     var498 = 0.0;
                 } else {
+                    var typeof5: Type.ValueType;
                     typeof5 = Type.typeof(aBaseDmg2);
                     switch (typeof5) {
                         case TInt, TFloat:
@@ -8898,6 +8859,7 @@ class Mob extends Entity {
                                 if (var503 != String) {
                                     var498 = 0.0;
                                 } else {
+                                    var var527: String;
                                     if (aBaseDmg2 == null) {
                                         var527 = null;
                                     } else {
@@ -8906,12 +8868,15 @@ class Mob extends Entity {
                                     var498 = cast(Std.parseInt("0x" + var527.substr(1, 999)), Int);
                                 }
                             } else {
+                                var var506: Array<Float>;
                                 var506 = aBaseDmg2;
                                 if (var506.length == 1) {
                                     var498 = var506[0];
                                 } else {
+                                    var var516: Float;
                                     var516 = var506[0];
                                     var48 = var506[1];
+                                    var var525: Float;
                                     var525 = var516 + var48;
                                     var48 = 0.5;
                                     var498 = var525 * var48;
@@ -8928,18 +8893,23 @@ class Mob extends Entity {
                 }
                 dmg = var498 * var48;
                 var48 = cast(inf.commonProps.scaledValueCap, Float);
+                var var539: Float;
                 if (var48 < pct) {
                     var539 = var48;
                 } else {
                     var539 = pct;
                 }
                 pct = var539 * dmg;
+                var var546: Float;
                 var546 = this._level.game.hero.maxLife * pct;
+                var var554: Int;
                 if (var546 > 0.0) {
+                    var var550: Int;
                     var550 = Std.int(var546 + 0.5);
                     var554 = (var550 < var546 ? var550 + 1 : var550);
                 } else {
                     if (var546 < 0.0) {
+                        var var558: Int;
                         var558 = Std.int(var546 - 0.5);
                         var554 = (var558 < var546 ? var558 + 1 : var558);
                     } else {
@@ -8951,10 +8921,12 @@ class Mob extends Entity {
             if (hero.life < hero.maxLife && hero.inventory.hasItem("ASP_BloodDrinker")) {
                 if (this.affects[89].length > 0) {
                     inf = Data.item.byId.get("ASP_BloodDrinker");
+                    var propsPrct3: Null<Float>;
                     propsPrct3 = inf.props.prct;
                     if (propsPrct3 == null) {
                         pct = 0.0;
                     } else {
+                        var typeof6: Type.ValueType;
                         typeof6 = Type.typeof(propsPrct3);
                         switch (typeof6) {
                             case TInt, TFloat:
@@ -8966,6 +8938,7 @@ class Mob extends Entity {
                                     if (var595 != String) {
                                         pct = 0.0;
                                     } else {
+                                        var var694: String;
                                         if (propsPrct3 == null) {
                                             var694 = null;
                                         } else {
@@ -8974,31 +8947,40 @@ class Mob extends Entity {
                                         pct = cast(Std.parseInt("0x" + var694.substr(1, 999)), Int);
                                     }
                                 } else {
+                                    var var598: Array<Float>;
                                     var598 = cast cast propsPrct3;
                                     if (var598.length == 1) {
                                         if (!false && !Cdb.NO_RANDOM) {
                                             var5 = var598[0];
+                                            var var616: Float;
                                             if (null == null) {
                                                 var48 = Math.random();
                                                 var48 *= 0.20000000000000007;
+                                                var var615: Float;
                                                 var615 = 0.9 + var48;
                                                 var616 = var615;
                                             } else {
+                                                var seed4: Float;
                                                 seed4 = null.seed;
                                                 var48 = 16807.0;
+                                                var var618: Float;
                                                 var618 = seed4 * var48;
                                                 var48 = 2147483647.0;
+                                                var var619: Float;
                                                 var619 = var618 % var48;
                                                 null.seed = var619;
                                                 var48 = 0.9;
                                                 var48 += ((Std.int(var619) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                                 var616 = var48;
                                             }
+                                            var var630: Float;
                                             var630 = var5 * var616;
                                             var48 = var598[0];
+                                            var var636: Dynamic;
                                             var636 = var48;
                                             if (Type.typeof(var636) == Type.ValueType.TInt) {
                                                 var48 = (var630 > 0.0 ? var630 + 0.5 : (var630 < 0.0 ? var630 - 0.5 : 0.0));
+                                                var var643: Int;
                                                 var643 = Std.int(var48);
                                                 var48 = var643;
                                             } else {
@@ -9014,18 +8996,22 @@ class Mob extends Entity {
                                         } else {
                                             if (null == null) {
                                                 var5 = var598[0];
+                                                var var663: Float;
                                                 var663 = var598[1];
                                                 var48 = Math.random();
                                                 var48 *= var663 - var5;
+                                                var var668: Float;
                                                 var668 = var5 + var48;
                                                 pct = var668;
                                             } else {
                                                 var5 = var598[0];
+                                                var var678: Float;
                                                 var678 = (null.seed * 16807.0) % 2147483647.0;
                                                 null.seed = var678;
                                                 var48 = ((Std.int(var678) & 1073741823) : Int) % 10007;
                                                 var48 /= 10007.0;
                                                 var48 *= var598[1] - var5;
+                                                var var692: Float;
                                                 var692 = var5 + var48;
                                                 pct = var692;
                                             }
@@ -9037,11 +9023,14 @@ class Mob extends Entity {
                         }
                     }
                     var5 = this._level.game.hero.maxLife * pct;
+                    var var713: Int;
                     if (var5 > 0.0) {
+                        var var709: Int;
                         var709 = Std.int(var5 + 0.5);
                         var713 = (var709 < var5 ? var709 + 1 : var709);
                     } else {
                         if (var5 < 0.0) {
+                            var var717: Int;
                             var717 = Std.int(var5 - 0.5);
                             var713 = (var717 < var5 ? var717 + 1 : var717);
                         } else {
@@ -9056,6 +9045,7 @@ class Mob extends Entity {
             inf = Data.item.byId.get("P_ManyMobsAround");
             var commonPropsScaledValueCap: Float = cast(inf.commonProps.scaledValueCap, Float);
             var5 = Const.scaleHeroValueToTier(inf.props.duration, this._level.game.hero.getRelevantPerkTier(inf.id));
+            var d: Float;
             if (commonPropsScaledValueCap < var5) {
                 d = commonPropsScaledValueCap;
             } else {
@@ -9066,6 +9056,7 @@ class Mob extends Entity {
             var48 += 0.8 * diminishingFactor;
             var d1: Float = d * var48;
             var propsCount: Null<Int> = inf.props.count;
+            var var63: hl.Ref<Float>;
             if (propsCount == null) {
                 var63 = null;
             } else {
@@ -9088,16 +9079,25 @@ class Mob extends Entity {
                 gameHud.comboCount.setValue(count, 1.0 + var810);
             }
             if (count % 10 == 0) {
+                var lAudio2: LevelAudio;
                 lAudio2 = this._level.lAudio;
+                var loadCache2: hxd.res.Sound;
                 loadCache2 = (cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/perk_combo_hit10.wav", hxd.res.Sound) : hxd.res.Sound);
+                var gameHero2: en.Hero;
                 gameHero2 = this._level.game.hero;
+                var gameHero: en.Hero;
                 gameHero = this._level.game.hero;
                 lAudio2.playEventAt(loadCache2, (gameHero2.cx + gameHero2.xr) * 24.0, (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5, null, null, null);
             } else {
+                var lAudio3: LevelAudio;
                 lAudio3 = this._level.lAudio;
+                var loadCache3: hxd.res.Sound;
                 loadCache3 = (cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/perk_combo_hit.wav", hxd.res.Sound) : hxd.res.Sound);
+                var gameHero3: en.Hero;
                 gameHero3 = this._level.game.hero;
+                var gameHero4: en.Hero;
                 gameHero4 = this._level.game.hero;
+                var var864: Float;
                 var864 = (count - 1) * 0.5;
                 lAudio3.playEventAt(loadCache3, (gameHero3.cx + gameHero3.xr) * 24.0, (gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5, 1.0, 1.0 + (var864 < 0.0 ? 0.0 : (var864 > 12.0 ? 12.0 : var864)), null);
             }
@@ -9182,170 +9182,10 @@ class Mob extends Entity {
     }
 
     public override function onTouch(e: Entity): Void {
-        var var112: Bool;
-        var cd2: tool.Cooldown;
-        var var25: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var177: Int;
-        var atk: tool.atk.AttackData;
-        var var218: Int;
-        var bumpDir: Int;
-        var eCx: Int;
-        var eCx2: Float;
-        var eXr: Float;
-        var var268: Float;
-        var eCy: Int;
-        var eCy2: Float;
-        var eYr: Float;
-        var var274: Float;
-        var eHei: Float;
-        var var278: Float;
-        var mCx: Int;
-        var mCx2: Float;
-        var mXr: Float;
-        var var284: Float;
-        var mCy: Int;
-        var mCy2: Float;
-        var mYr: Float;
-        var var289: Float;
-        var mHei: Float;
-        var var291: Float;
-        var var301: Bool;
-        var var49: Bool;
-        var var48: LevelMap;
-        var mCx3: Int;
-        var mCy3: Int;
-        var wid2: Int;
-        var mCx4: Int;
-        var var323: Int;
-        var mCy4: Int;
-        var var333: Bool;
-        var eCx3: Int;
-        var eCx4: Float;
-        var eXr2: Float;
-        var var342: Int;
-        var eCy3: Int;
-        var eCy4: Float;
-        var eYr2: Float;
-        var var348: Float;
-        var eHei2: Float;
-        var var355: Int;
-        var mCx5: Int;
-        var mCx6: Float;
-        var mXr2: Float;
-        var var364: Int;
-        var mCy5: Int;
-        var mCy6: Float;
-        var mYr2: Float;
-        var var370: Float;
-        var mHei2: Float;
-        var var377: Int;
-        var var378: Int;
-        var var59: Int;
-        var var60: Int;
-        var var61: Int;
-        var var380: LevelMap;
-        var wid3: Int;
-        var var399: Bool;
-        var wid5: Int;
-        var var52: LevelMap;
-        var var67: Bool;
-        var var466: LevelMap;
-        var var468: Int;
-        var wid6: Int;
-        var var471: Int;
-        var var69: Bool;
-        var fastSpots2: Array<SpotFlags>;
-        var var70: SpotFlags;
-        var var478: Int;
-        var var484: LevelMap;
-        var wid7: Int;
-        var var506: Bool;
-        var wid8: Int;
-        var var65: LevelMap;
-        var var71: Bool;
-        var var575: LevelMap;
-        var var577: Int;
-        var wid9: Int;
-        var var580: Int;
-        var var72: Bool;
-        var fastSpots3: Array<SpotFlags>;
-        var var585: SpotFlags;
-        var var589: Int;
-        var var594: Bool;
-        var var597: Int;
-        var var598: Int;
-        var var600: Int;
-        var var602: Int;
-        var var603: Bool;
-        var var604: Int;
-        var var605: Int;
-        var var606: Int;
-        var var607: Int;
-        var var609: Int;
-        var var613: Int;
-        var var76: Int;
-        var var77: Int;
-        var var614: Bool;
-        var var79: Int;
-        var var617: LevelMap;
-        var wid4: Int;
-        var var636: Bool;
-        var wid10: Int;
-        var var650: LevelMap;
-        var var85: Bool;
-        var var704: LevelMap;
-        var var706: Int;
-        var wid11: Int;
-        var var709: Int;
-        var var87: Bool;
-        var fastSpots4: Array<SpotFlags>;
-        var var714: SpotFlags;
-        var var718: Int;
-        var var724: Int;
-        var var730: Int;
-        var var733: LevelMap;
-        var wid12: Int;
-        var var755: Bool;
-        var wid13: Int;
-        var var769: LevelMap;
-        var var824: Bool;
-        var var826: LevelMap;
-        var var828: Int;
-        var wid14: Int;
-        var var831: Int;
-        var var834: Bool;
-        var fastSpots5: Array<SpotFlags>;
-        var var837: SpotFlags;
-        var var841: Int;
-        var var847: Int;
-        var var851: Int;
-        var var852: Int;
-        var var853: Int;
-        var var854: Int;
-        var var88: ((Int, Int) -> Bool);
-        var var858: Int;
-        var var859: Int;
-        var var861: Int;
-        var var863: Int;
-        var var864: Bool;
-        var var865: Int;
-        var var866: Int;
-        var var867: Int;
-        var var868: Int;
-        var var872: Int;
-        var var876: Int;
-        var var877: Int;
-        var var878: Int;
-        var var879: Bool;
-        var var882: Int;
-        var var886: Int;
-        var var892: Int;
-        var var896: Int;
         super.onTouch(e);
         if (!this.isUnconscious() && Std.is(e, en.Hero) && e.life > 0 && !e.destroyed && e._targetable && super.isOpponent(e)) {
             if (e.affects[48].length <= 0 && e.hasRepelling) {
+                var var112: Bool;
                 if (!this.cd.fastCheck.exists(591396864) && !e.cd.fastCheck.exists(69206016) && !this.cd.fastCheck.exists(69206016)) {
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
@@ -9355,10 +9195,13 @@ class Mob extends Entity {
                     var112 = false;
                 }
                 if (var112 && !this._level.game.hasCinematic() && e.get_weight() * e.getAdjustedWeightFactor(this) < 99999.0) {
+                    var cd2: tool.Cooldown;
                     cd2 = this.cd;
+                    var var25: Float;
                     var25 = (0.6 + Math.random() * 0.20000000000000007) * this.cd.baseFps * 1000.0;
                     var25 = Math.ffloor(var25);
                     var25 /= 1000.0;
+                    var get2: tool.Cooldown.CdInst;
                     get2 = cd2.fastCheck.get(591396864);
                     if (get2 == null || !(var25 < get2.frames) || !false) {
                         if (var25 <= 0.0 && get2 != null) {
@@ -9371,6 +9214,7 @@ class Mob extends Entity {
                             if (get2 != null) {
                                 get2.frames = var25;
                             } else {
+                                var cdInst: tool.Cooldown.CdInst;
                                 cdInst = new tool.Cooldown.CdInst(591396864, var25);
                                 cd2.fastCheck.set(591396864, cdInst);
                                 cd2.cdList.push(cdInst);
@@ -9383,8 +9227,10 @@ class Mob extends Entity {
                 }
             }
         }
+        var atk: tool.atk.AttackData;
         if (this.cd.fastCheck.exists(593494016) && Math.abs(this.bdx) > 0.1 && !e.cd._hasSetS(593494016, 0.5, false)) {
             var bdx2: Float = this.bdx;
+            var var177: Int;
             if (e == null) {
                 var177 = this.dir;
             } else {
@@ -9402,12 +9248,14 @@ class Mob extends Entity {
         }
         if (this.affects[105].length > 0 && Math.abs(this.bdx) > 0.1) {
             var bdx3: Float = this.bdx;
+            var var218: Int;
             if (e == null) {
                 var218 = this.dir;
             } else {
                 var218 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
             }
             if (bdx3 * var218 > 0.0 && Std.is(e, en.Mob)) {
+                var bumpDir: Int;
                 if (e == null) {
                     bumpDir = this.dir;
                 } else {
@@ -9417,43 +9265,70 @@ class Mob extends Entity {
                 atk.addTag(2);
                 atk.critMul = 1.0;
                 for (m in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+                    var var301: Bool;
                     if (m != this && m != e && !m.isOutOfGame) {
+                        var eCx: Int;
                         eCx = e.cx;
+                        var eCx2: Float;
                         eCx2 = e.cx;
+                        var eXr: Float;
                         eXr = e.xr;
+                        var var268: Float;
                         var268 = (eCx2 + e.xr) * 24.0;
+                        var eCy: Int;
                         eCy = e.cy;
+                        var eCy2: Float;
                         eCy2 = e.cy;
+                        var eYr: Float;
                         eYr = e.yr;
+                        var var274: Float;
                         var274 = (eCy2 + e.yr) * 24.0;
+                        var eHei: Float;
                         eHei = e.hei;
+                        var var278: Float;
                         var278 = var274 - e.hei * 0.5;
+                        var mCx: Int;
                         mCx = m.cx;
+                        var mCx2: Float;
                         mCx2 = m.cx;
+                        var mXr: Float;
                         mXr = m.xr;
+                        var var284: Float;
                         var284 = (mCx2 + m.xr) * 24.0;
+                        var mCy: Int;
                         mCy = m.cy;
+                        var mCy2: Float;
                         mCy2 = m.cy;
+                        var mYr: Float;
                         mYr = m.yr;
+                        var var289: Float;
                         var289 = (mCy2 + m.yr) * 24.0;
+                        var mHei: Float;
                         mHei = m.hei;
+                        var var291: Float;
                         var291 = m.hei * 0.5;
                         var301 = Math.sqrt((var268 - var284) * (var268 - var284) + (var278 - (var289 - var291)) * (var278 - (var289 - var291))) < 48.0;
                     } else {
                         var301 = false;
                     }
+                    var var333: Bool;
                     if (var301) {
+                        var var49: Bool;
                         if (!Std.is(m, en.inter.Door) && !Std.is(m, en.active.EtheralDoorSocle)) {
                             var49 = false;
                         } else {
+                            var var48: LevelMap;
                             if (e._level == null) {
                                 var48 = null;
                             } else {
                                 var48 = e._level.map;
                             }
+                            var mCx3: Int;
                             mCx3 = m.cx;
+                            var mCy3: Int;
                             mCy3 = m.cy;
                             if (mCx3 >= 0 && mCx3 < var48.wid && mCy3 >= 0 && mCy3 < var48.hei) {
+                                var wid2: Int;
                                 wid2 = var48.wid;
                                 var49 = var48.collisions[mCx3 + mCy3 * var48.wid] & 1 != 0;
                             } else {
@@ -9461,49 +9336,82 @@ class Mob extends Entity {
                             }
                         }
                         if (var49) {
+                            var mCx4: Int;
                             mCx4 = m.cx;
+                            var var323: Int;
                             var323 = m.cx - 1;
+                            var mCy4: Int;
                             mCy4 = m.cy;
                             var333 = e.sightCheckCase(var323, m.cy, false, null) || e.sightCheckCase(m.cx + 1, m.cy, false, null);
                         } else {
+                            var eCx3: Int;
                             eCx3 = e.cx;
+                            var eCx4: Float;
                             eCx4 = e.cx;
+                            var eXr2: Float;
                             eXr2 = e.xr;
+                            var var342: Int;
                             var342 = Std.int((eCx4 + e.xr) * 24.0 / 24.0);
+                            var eCy3: Int;
                             eCy3 = e.cy;
+                            var eCy4: Float;
                             eCy4 = e.cy;
+                            var eYr2: Float;
                             eYr2 = e.yr;
+                            var var348: Float;
                             var348 = (eCy4 + e.yr) * 24.0;
+                            var eHei2: Float;
                             eHei2 = e.hei;
+                            var var355: Int;
                             var355 = Std.int((var348 - e.hei * 0.5) / 24.0);
+                            var mCx5: Int;
                             mCx5 = m.cx;
+                            var mCx6: Float;
                             mCx6 = m.cx;
+                            var mXr2: Float;
                             mXr2 = m.xr;
+                            var var364: Int;
                             var364 = Std.int((mCx6 + m.xr) * 24.0 / 24.0);
+                            var mCy5: Int;
                             mCy5 = m.cy;
+                            var mCy6: Float;
                             mCy6 = m.cy;
+                            var mYr2: Float;
                             mYr2 = m.yr;
+                            var var370: Float;
                             var370 = (mCy6 + m.yr) * 24.0;
+                            var mHei2: Float;
                             mHei2 = m.hei;
+                            var var377: Int;
                             var377 = Std.int((var370 - m.hei * 0.5) / 24.0);
                             if (null != null) {
+                                var var378: Int;
                                 var378 = var342;
+                                var var59: Int;
                                 var59 = var355;
+                                var var60: Int;
                                 var60 = var364;
+                                var var61: Int;
                                 var61 = var377;
+                                var var380: LevelMap;
                                 if (e._level == null) {
                                     var380 = null;
                                 } else {
                                     var380 = e._level.map;
                                 }
+                                var var52: LevelMap;
+                                var var67: Bool;
                                 if (var342 >= 0 && var342 < var380.wid && var355 >= 0 && var355 < var380.hei) {
+                                    var var399: Bool;
                                     if (var342 >= 0 && var342 < var380.wid && var355 >= 0 && var355 < var380.hei) {
+                                        var wid3: Int;
                                         wid3 = var380.wid;
                                         var399 = var380.collisions[var342 + var355 * var380.wid] & 1 != 0;
                                     } else {
                                         var399 = true;
                                     }
                                     if (var399) {
+                                        var wid5: Int;
                                         wid5 = var380.wid;
                                         if (var380.collisions[var342 + var355 * var380.wid] & 4 == 0) {
                                             if (false) {
@@ -9558,21 +9466,29 @@ class Mob extends Entity {
                                         var67 = false;
                                     }
                                 }
+                                var var69: Bool;
                                 if (!var67) {
+                                    var var466: LevelMap;
                                     if (e._level == null) {
                                         var466 = null;
                                     } else {
                                         var466 = e._level.map;
                                     }
+                                    var var468: Int;
                                     var468 = cast(null, Int);
+                                    var wid6: Int;
                                     wid6 = var466.wid;
+                                    var var471: Int;
                                     var471 = var342 + var355 * var466.wid;
                                     if (var471 >= var466.fastSpots.length) {
                                         var69 = false;
                                     } else {
+                                        var fastSpots2: Array<SpotFlags>;
                                         fastSpots2 = cast var466.fastSpots;
+                                        var var70: SpotFlags;
                                         var70 = var466.fastSpots[var471];
                                         if (var70 != null) {
+                                            var var478: Int;
                                             if (var468 > 31) {
                                                 var478 = var70.high;
                                             } else {
@@ -9586,20 +9502,27 @@ class Mob extends Entity {
                                 } else {
                                     var69 = true;
                                 }
+                                var var594: Bool;
                                 if (var69) {
+                                    var var484: LevelMap;
                                     if (e._level == null) {
                                         var484 = null;
                                     } else {
                                         var484 = e._level.map;
                                     }
+                                    var var65: LevelMap;
+                                    var var71: Bool;
                                     if (var364 >= 0 && var364 < var484.wid && var377 >= 0 && var377 < var484.hei) {
+                                        var var506: Bool;
                                         if (var364 >= 0 && var364 < var484.wid && var377 >= 0 && var377 < var484.hei) {
+                                            var wid7: Int;
                                             wid7 = var484.wid;
                                             var506 = var484.collisions[var364 + var377 * var484.wid] & 1 != 0;
                                         } else {
                                             var506 = true;
                                         }
                                         if (var506) {
+                                            var wid8: Int;
                                             wid8 = var484.wid;
                                             if (var484.collisions[var364 + var377 * var484.wid] & 4 == 0) {
                                                 if (false) {
@@ -9654,21 +9577,29 @@ class Mob extends Entity {
                                             var71 = false;
                                         }
                                     }
+                                    var var72: Bool;
                                     if (!var71) {
+                                        var var575: LevelMap;
                                         if (e._level == null) {
                                             var575 = null;
                                         } else {
                                             var575 = e._level.map;
                                         }
+                                        var var577: Int;
                                         var577 = cast(null, Int);
+                                        var wid9: Int;
                                         wid9 = var575.wid;
+                                        var var580: Int;
                                         var580 = var364 + var377 * var575.wid;
                                         if (var580 >= var575.fastSpots.length) {
                                             var72 = false;
                                         } else {
+                                            var fastSpots3: Array<SpotFlags>;
                                             fastSpots3 = cast var575.fastSpots;
+                                            var var585: SpotFlags;
                                             var585 = var575.fastSpots[var580];
                                             if (var585 != null) {
+                                                var var589: Int;
                                                 if (var577 > 31) {
                                                     var589 = var585.high;
                                                 } else {
@@ -9689,10 +9620,15 @@ class Mob extends Entity {
                                 if (var594) {
                                     var333 = false;
                                 } else {
+                                    var var597: Int;
                                     var597 = var377 - var355;
+                                    var var598: Int;
                                     var598 = var364 - var342;
+                                    var var600: Int;
                                     var600 = (var597 < 0 ? -var597 : var597);
+                                    var var602: Int;
                                     var602 = (var598 < 0 ? -var598 : var598);
+                                    var var603: Bool;
                                     var603 = var600 > var602;
                                     if (var600 > var602) {
                                         var378 = var355;
@@ -9701,36 +9637,52 @@ class Mob extends Entity {
                                         var61 = var364;
                                     }
                                     if (var60 < var378) {
+                                        var var604: Int;
                                         var604 = var378;
                                         var378 = var60;
                                         var60 = var604;
+                                        var var605: Int;
                                         var605 = var59;
                                         var59 = var61;
                                         var61 = var605;
                                     }
+                                    var var606: Int;
                                     var606 = var60 - var378;
+                                    var var607: Int;
                                     var607 = var61 - var59;
+                                    var var609: Int;
                                     var609 = Math.floor((var61 - var59 < 0 ? -var607 : var607));
+                                    var var613: Int;
                                     var613 = Math.floor(var606 / 2.0);
+                                    var var76: Int;
                                     var76 = var59;
+                                    var var77: Int;
                                     var77 = (var59 < var61 ? 1 : -1);
+                                    var var614: Bool;
                                     var614 = true;
                                     if (var603) {
+                                        var var79: Int;
                                         var79 = var60 + 1;
                                         for (var615 in var378...var79) {
+                                            var var617: LevelMap;
                                             if (e._level == null) {
                                                 var617 = null;
                                             } else {
                                                 var617 = e._level.map;
                                             }
+                                            var var650: LevelMap;
+                                            var var85: Bool;
                                             if (var76 >= 0 && var76 < var617.wid && var615 >= 0 && var615 < var617.hei) {
+                                                var var636: Bool;
                                                 if (var76 >= 0 && var76 < var617.wid && var615 >= 0 && var615 < var617.hei) {
+                                                    var wid4: Int;
                                                     wid4 = var617.wid;
                                                     var636 = var617.collisions[var76 + var615 * var617.wid] & 1 != 0;
                                                 } else {
                                                     var636 = true;
                                                 }
                                                 if (var636) {
+                                                    var wid10: Int;
                                                     wid10 = var617.wid;
                                                     if (var617.collisions[var76 + var615 * var617.wid] & 4 == 0) {
                                                         if (false) {
@@ -9785,21 +9737,29 @@ class Mob extends Entity {
                                                     var85 = false;
                                                 }
                                             }
+                                            var var87: Bool;
                                             if (!var85) {
+                                                var var704: LevelMap;
                                                 if (e._level == null) {
                                                     var704 = null;
                                                 } else {
                                                     var704 = e._level.map;
                                                 }
+                                                var var706: Int;
                                                 var706 = cast(null, Int);
+                                                var wid11: Int;
                                                 wid11 = var704.wid;
+                                                var var709: Int;
                                                 var709 = var76 + var615 * var704.wid;
                                                 if (var709 >= var704.fastSpots.length) {
                                                     var87 = false;
                                                 } else {
+                                                    var fastSpots4: Array<SpotFlags>;
                                                     fastSpots4 = cast var704.fastSpots;
+                                                    var var714: SpotFlags;
                                                     var714 = var704.fastSpots[var709];
                                                     if (var714 != null) {
+                                                        var var718: Int;
                                                         if (var706 > 31) {
                                                             var718 = var714.high;
                                                         } else {
@@ -9817,6 +9777,7 @@ class Mob extends Entity {
                                                 var614 = false;
                                                 break;
                                             }
+                                            var var724: Int;
                                             var724 = var613 - var609;
                                             var613 = var724;
                                             if (var724 < 0) {
@@ -9825,21 +9786,28 @@ class Mob extends Entity {
                                             }
                                         }
                                     } else {
+                                        var var730: Int;
                                         var730 = var60 + 1;
                                         for (var731 in var378...var730) {
+                                            var var733: LevelMap;
                                             if (e._level == null) {
                                                 var733 = null;
                                             } else {
                                                 var733 = e._level.map;
                                             }
+                                            var var769: LevelMap;
+                                            var var824: Bool;
                                             if (var731 >= 0 && var731 < var733.wid && var76 >= 0 && var76 < var733.hei) {
+                                                var var755: Bool;
                                                 if (var731 >= 0 && var731 < var733.wid && var76 >= 0 && var76 < var733.hei) {
+                                                    var wid12: Int;
                                                     wid12 = var733.wid;
                                                     var755 = var733.collisions[var731 + var76 * var733.wid] & 1 != 0;
                                                 } else {
                                                     var755 = true;
                                                 }
                                                 if (var755) {
+                                                    var wid13: Int;
                                                     wid13 = var733.wid;
                                                     if (var733.collisions[var731 + var76 * var733.wid] & 4 == 0) {
                                                         if (false) {
@@ -9894,21 +9862,29 @@ class Mob extends Entity {
                                                     var824 = false;
                                                 }
                                             }
+                                            var var834: Bool;
                                             if (!var824) {
+                                                var var826: LevelMap;
                                                 if (e._level == null) {
                                                     var826 = null;
                                                 } else {
                                                     var826 = e._level.map;
                                                 }
+                                                var var828: Int;
                                                 var828 = cast(null, Int);
+                                                var wid14: Int;
                                                 wid14 = var826.wid;
+                                                var var831: Int;
                                                 var831 = var731 + var76 * var826.wid;
                                                 if (var831 >= var826.fastSpots.length) {
                                                     var834 = false;
                                                 } else {
+                                                    var fastSpots5: Array<SpotFlags>;
                                                     fastSpots5 = cast var826.fastSpots;
+                                                    var var837: SpotFlags;
                                                     var837 = var826.fastSpots[var831];
                                                     if (var837 != null) {
+                                                        var var841: Int;
                                                         if (var828 > 31) {
                                                             var841 = var837.high;
                                                         } else {
@@ -9926,6 +9902,7 @@ class Mob extends Entity {
                                                 var614 = false;
                                                 break;
                                             }
+                                            var var847: Int;
                                             var847 = var613 - var609;
                                             var613 = var847;
                                             if (var847 < 0) {
@@ -9937,20 +9914,30 @@ class Mob extends Entity {
                                     var333 = var614;
                                 }
                             } else {
+                                var var851: Int;
                                 var851 = var342;
+                                var var852: Int;
                                 var852 = var355;
+                                var var853: Int;
                                 var853 = var364;
+                                var var854: Int;
                                 var854 = var377;
+                                var var88: ((Int, Int) -> Bool);
                                 if (false) {
                                     var88 = e.isPositionEmptyWithoutOneWay;
                                 } else {
                                     var88 = e.isPositionEmpty;
                                 }
                                 if (var88(var342, var355) && var88(var364, var377)) {
+                                    var var858: Int;
                                     var858 = var377 - var355;
+                                    var var859: Int;
                                     var859 = var364 - var342;
+                                    var var861: Int;
                                     var861 = (var858 < 0 ? -var858 : var858);
+                                    var var863: Int;
                                     var863 = (var859 < 0 ? -var859 : var859);
+                                    var var864: Bool;
                                     var864 = var861 > var863;
                                     if (var861 > var863) {
                                         var851 = var355;
@@ -9959,27 +9946,38 @@ class Mob extends Entity {
                                         var854 = var364;
                                     }
                                     if (var853 < var851) {
+                                        var var865: Int;
                                         var865 = var851;
                                         var851 = var853;
                                         var853 = var865;
+                                        var var866: Int;
                                         var866 = var852;
                                         var852 = var854;
                                         var854 = var866;
                                     }
+                                    var var867: Int;
                                     var867 = var853 - var851;
+                                    var var868: Int;
                                     var868 = var854 - var852;
+                                    var var872: Int;
                                     var872 = Math.floor((var854 - var852 < 0 ? -var868 : var868));
+                                    var var876: Int;
                                     var876 = Math.floor(var867 / 2.0);
+                                    var var877: Int;
                                     var877 = var852;
+                                    var var878: Int;
                                     var878 = (var852 < var854 ? 1 : -1);
+                                    var var879: Bool;
                                     var879 = true;
                                     if (var864) {
+                                        var var882: Int;
                                         var882 = var853 + 1;
                                         for (var883 in var851...var882) {
                                             if (!var88(var877, var883)) {
                                                 var879 = false;
                                                 break;
                                             }
+                                            var var886: Int;
                                             var886 = var876 - var872;
                                             var876 = var886;
                                             if (var886 < 0) {
@@ -9988,12 +9986,14 @@ class Mob extends Entity {
                                             }
                                         }
                                     } else {
+                                        var var892: Int;
                                         var892 = var853 + 1;
                                         for (var893 in var851...var892) {
                                             if (!var88(var893, var877)) {
                                                 var879 = false;
                                                 break;
                                             }
+                                            var var896: Int;
                                             var896 = var876 - var872;
                                             var876 = var896;
                                             if (var896 < 0) {
@@ -10034,26 +10034,6 @@ class Mob extends Entity {
     }
 
     public override function onAffectChange(x: Int, isActive: Bool): Void {
-        var f: Float;
-        var var85: Null<Int>;
-        var gameHero: en.Hero;
-        var var102: Bool;
-        var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; };
-        var gameHero2: en.Hero;
-        var brutalityTier2: Int;
-        var survivalTier2: Int;
-        var tacticTier2: Int;
-        var var36: Int;
-        var propsDuration: Float;
-        var propsDps: Null<Int>;
-        var var39: Int;
-        var scaleHeroValueToTier2: Float;
-        var var151: Float;
-        var var152: Float;
-        var var159: Float;
-        var var172: Float;
-        var var176: Bool;
-        var var206: Null<Int>;
         super.onAffectChange(x, isActive);
         if (isActive && x == 35) {
             super.removeAllAffects(33);
@@ -10074,6 +10054,7 @@ class Mob extends Entity {
         if (x == 8 && isActive && !pr.Game.ME.hasCinematic()) {
             this.spr.get_anim().stopWithStateAnims();
         }
+        var f: Float;
         if (x == 23) {
             if (isActive) {
                 if (this.delayedVolte != null) {
@@ -10088,6 +10069,7 @@ class Mob extends Entity {
                     } else {
                         super.popText(GetText.inlineL113(Lang.t, "Résiste", null), 2651298);
                     }
+                    var var85: Null<Int>;
                     if (super.hasReceivedAffix("LongThaw")) {
                         var85 = (cast Data.affix.byId.get("LongThaw") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.power;
                     } else {
@@ -10095,30 +10077,42 @@ class Mob extends Entity {
                     }
                     this.setAffectS(133, f * 1.2 * cast(var85, Int), cast 1, null);
                     this.setAffectS(8, f * 0.6);
+                    var var102: Bool;
                     if (super.hasReceivedAffix("IceBleed") && this._level.game.hero != null) {
+                        var gameHero: en.Hero;
                         gameHero = this._level.game.hero;
                         var102 = gameHero.life > 0 && !gameHero.destroyed;
                     } else {
                         var102 = false;
                     }
                     if (var102) {
+                        var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; };
                         inf = Data.affix.byId.get("IceBleed");
+                        var gameHero2: en.Hero;
                         gameHero2 = this._level.game.hero;
+                        var brutalityTier2: Int;
                         brutalityTier2 = gameHero2.brutalityTier;
+                        var survivalTier2: Int;
                         survivalTier2 = gameHero2.survivalTier;
+                        var tacticTier2: Int;
                         tacticTier2 = gameHero2.tacticTier;
+                        var var36: Int;
                         if (tacticTier2 < survivalTier2) {
                             var36 = survivalTier2;
                         } else {
                             var36 = tacticTier2;
                         }
+                        var propsDuration: Float;
                         propsDuration = cast(inf.props.duration, Float);
+                        var propsDps: Null<Int>;
                         propsDps = inf.props.dps;
+                        var var39: Int;
                         if (var36 < brutalityTier2) {
                             var39 = brutalityTier2;
                         } else {
                             var39 = var36;
                         }
+                        var scaleHeroValueToTier2: Float;
                         scaleHeroValueToTier2 = Const.scaleHeroValueToTier(propsDps, var39);
                         this.setAffectS(89, propsDuration, scaleHeroValueToTier2, null);
                     }
@@ -10129,14 +10123,19 @@ class Mob extends Entity {
             var r: Null<Float> = (cast Data.affix.byId.get("ThawArea") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.radius;
             this._level.fx.frostNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(r, Float) * 24.0, null);
             for (e in this._team.members) {
+                var var176: Bool;
                 if (e != this && Std.is(e, en.Mob) && e.canBeHitBy(this) && e.life > 0 && !e.destroyed) {
+                    var var151: Float;
                     if (e == null) {
                         var151 = 99999.0;
                     } else {
+                        var var152: Float;
                         if (e == null) {
                             var152 = 99999.0;
                         } else {
+                            var var159: Float;
                             var159 = this.cx + this.xr - (e.cx + e.xr);
+                            var var172: Float;
                             var172 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                             var152 = var159 * var159 + var172 * var172;
                         }
@@ -10153,6 +10152,7 @@ class Mob extends Entity {
                     } else {
                         e.popText(GetText.inlineL113(Lang.t, "Résiste", null), 2651298);
                     }
+                    var var206: Null<Int>;
                     if (super.hasReceivedAffix("LongThaw")) {
                         var206 = (cast Data.affix.byId.get("LongThaw") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.power;
                     } else {
@@ -10165,15 +10165,11 @@ class Mob extends Entity {
     }
 
     public override function setAffectS(x: Int, sec: Float, val: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
-        var f: Float;
-        var var141: Bool;
-        var cd3: tool.Cooldown;
-        var cdBaseFps2: Float;
-        var var115: Bool;
         if (super.hasReceivedAffix("DoubleStack") && (x == 90 || x == 88 || x == 89 || x == 128 || x == 119)) {
             super.removeAllReceivedAffix("DoubleStack");
             this.setAffectS(x, sec, val, ignoreResist);
         }
+        var f: Float;
         if (x == 133) {
             if (this.affects[23].length <= 0 && val > 0.0 && sec > 0.0) {
                 f = this.getThawDiminishingFactor();
@@ -10190,11 +10186,15 @@ class Mob extends Entity {
         super.setAffectS(x, sec, val, ignoreResist);
         if (x != 90 && x != 88 && x != 89 && x != 91) {
             if (x == 119) {
+                var var141: Bool;
                 if (!(this.getAffectResist(90) >= 1.0) && !(this.getAffectResist(89) >= 1.0)) {
                     var141 = false;
                 } else {
+                    var cd3: tool.Cooldown;
                     cd3 = this.cd;
+                    var cdBaseFps2: Float;
                     cdBaseFps2 = this.cd.baseFps;
+                    var var115: Bool;
                     if (cd3.fastCheck.exists(16777216)) {
                         var115 = true;
                     } else {
@@ -10264,11 +10264,11 @@ class Mob extends Entity {
     }
 
     public function bleedStackExplosion(): Void {
-        var atk: tool.atk.AttackData;
         var totalDamage: Float = 0.0;
         for (p in (cast this.affects[89] : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>)) {
             totalDamage += p.val * (p.t / 60.0);
         }
+        var atk: tool.atk.AttackData;
         if (this._team == this._level.teamMob) {
             atk = tool.atk.AttackUtils.createFromHero(null, totalDamage, null);
         } else {
@@ -10325,7 +10325,6 @@ class Mob extends Entity {
     }
 
     public function getAnimSpeed(): Float {
-        var var21: Float;
         var oldSkill: OldSkill = this.getChargingOldSkill();
         if (oldSkill != null) {
             return 0.5 * oldSkill.getCastSpeed();
@@ -10335,6 +10334,7 @@ class Mob extends Entity {
             return 0.5 * newSkill.getCastSpeed();
         }
         var var17: Float = 0.5;
+        var var21: Float;
         if (!this.spr.get_anim().hasOverlapAnim()) {
             if (this.affects[133].length > 0) {
                 var21 = this.get_slowFactor();
@@ -10348,46 +10348,6 @@ class Mob extends Entity {
     }
 
     public override function postUpdate(): Void {
-        var var18: tool.Cooldown;
-        var var172: Float;
-        var var21: Bool;
-        var var196: Bool;
-        var cd3: tool.Cooldown;
-        var var257: Float;
-        var var261: Bool;
-        var var286: Bool;
-        var var30: Bool;
-        var cd4: tool.Cooldown;
-        var var323: Float;
-        var var33: Bool;
-        var var350: Bool;
-        var offX: Float;
-        var offY: Float;
-        var x: Float;
-        var y: Float;
-        var ang: Float;
-        var p: HParticle;
-        var c: Int;
-        var var461: Float;
-        var var464: Float;
-        var var467: Float;
-        var var481: Float;
-        var var117: Float;
-        var var488: Float;
-        var var500: Float;
-        var var119: Float;
-        var var505: Float;
-        var pT: h2d.Tile;
-        var width2: Int;
-        var height2: Int;
-        var var557: Float;
-        var pT2: h2d.Tile;
-        var var582: Float;
-        var pFps: Int;
-        var pFps2: Float;
-        var var585: Float;
-        var var587: Float;
-        var lifeBar2: LifeBar;
         if (this.affects[48].length > 0 && !this.invisibilitySuspended()) {
             var var8: Float = (pr.Game.ME.hero != null && pr.Game.ME.hero.inventory.hasEquipedAffix("SeeInvisible") ? 0.5 : 0.0);
             this.invisibilityAlpha = (var8 < 0.0 ? 0.0 : (var8 > 1.0 ? 1.0 : var8));
@@ -10399,6 +10359,10 @@ class Mob extends Entity {
         }
         super.postUpdate();
         this.spr.get_anim().genSpeed = this.getAnimSpeed();
+        var var18: tool.Cooldown;
+        var var172: Float;
+        var var21: Bool;
+        var var196: Bool;
         if (this.affects[133].length <= 0) {
             if (this.affects[24].length > 0) {
                 var18 = this.cd;
@@ -10430,10 +10394,14 @@ class Mob extends Entity {
         if (this.affects[33].length > 0 && !this.cd._hasSetF(499122176, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.eliteCage(this, null);
         }
+        var var286: Bool;
         if (this.elite) {
             if (this.affects[33].length <= 0) {
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var var257: Float;
                 var257 = 0.06 * this.cd.baseFps;
+                var var261: Bool;
                 if (cd3.fastCheck.exists(501219328)) {
                     var261 = true;
                 } else {
@@ -10452,16 +10420,21 @@ class Mob extends Entity {
                 this._level.fx.elite(this, this.affects[34].length > 0);
             }
         }
+        var var30: Bool;
         if (this.parent != null) {
             var parent4: Entity = this.parent;
             var30 = parent4.life > 0 && !parent4.destroyed;
         } else {
             var30 = false;
         }
+        var var350: Bool;
         if (var30 && Std.is(this.parent, en.mob.Necromant)) {
             if (this.affects[79].length > 0) {
+                var cd4: tool.Cooldown;
                 cd4 = this.cd;
+                var var323: Float;
                 var323 = 0.4 * this.cd.baseFps;
+                var var33: Bool;
                 if (cd4.fastCheck.exists(503316480)) {
                     var33 = true;
                 } else {
@@ -10545,52 +10518,78 @@ class Mob extends Entity {
             var ly: Float = fromY;
             var n: Int = ceil(d / step);
             for (i in 0...n) {
+                var offX: Float;
                 if (i != 0 && i != n - 1) {
                     offX = rnd(2.0, 4.0, true);
                 } else {
                     offX = 0.0;
                 }
+                var offY: Float;
                 if (i != 0 && i != n - 1) {
                     offY = rnd(2.0, 4.0, true);
                 } else {
                     offY = 0.0;
                 }
+                var x: Float;
                 x = fromX + cos(a) * d * ((1 + i) / n) + offX;
+                var y: Float;
                 y = fromY + sin(a) * d * ((1 + i) / n) + offY;
                 for (j in 0...5) {
+                    var ang: Float;
                     ang = atan2(ly - y, lx - x);
+                    var p: HParticle;
                     p = fx.allocTop(_assetsTile._fxLongLine[Std.random(_assetsTile._fxLongLine.length)], x + rnd(0.0, 1.0, true), y + rnd(0.0, 1.0, true), (null : { var __alloc: Int; }));
+                    var c: Int;
                     c = lerpColor(cast(colorStart, Int), cast(colorEnd, Int), clamp(i / n + 0.5, 0.0, 1.0));
+                    var var461: Float;
                     var461 = 16777215 >>> 16;
+                    var var464: Float;
                     var464 = c >>> 16;
+                    var var467: Float;
                     var467 = var461 + (var464 - var461) * 1.0;
                     p.r = Std.int((var461 + (var464 - var461) * 1.0 > 0.0 ? var467 + 0.5 : (var467 < 0.0 ? var467 - 0.5 : 0.0))) / 255.0;
+                    var var481: Float;
                     var481 = 16777215 >>> 8 & 255;
+                    var var117: Float;
                     var117 = c >>> 8 & 255;
+                    var var488: Float;
                     var488 = var481 + (var117 - var481) * 1.0;
                     p.g = Std.int((var481 + (var117 - var481) * 1.0 > 0.0 ? var488 + 0.5 : (var488 < 0.0 ? var488 - 0.5 : 0.0))) / 255.0;
+                    var var500: Float;
                     var500 = 16777215 & 255;
+                    var var119: Float;
                     var119 = c & 255;
+                    var var505: Float;
                     var505 = var500 + (var119 - var500) * 1.0;
                     p.b = Std.int((var500 + (var119 - var500) * 1.0 > 0.0 ? var505 + 0.5 : (var505 < 0.0 ? var505 - 0.5 : 0.0))) / 255.0;
                     p.setFadeS(rnd(0.6, 0.8) * (1.0 - i / n), 0.1 * j, 0.2 + 0.1 * j);
+                    var pT: h2d.Tile;
                     pT = p.t;
+                    var width2: Int;
                     width2 = pT.width;
                     pT.dx = -Std.int(0.08 * pT.width);
+                    var height2: Int;
                     height2 = pT.height;
                     pT.dy = -Std.int(0.5 * pT.height);
                     p.animXr = 0.08;
                     p.animYr = 0.5;
+                    var var557: Float;
                     var557 = sqrt(dist(x - lx, ly - y)) + step * 0.5 + rnd(0.0, 4.0);
+                    var pT2: h2d.Tile;
                     pT2 = p.t;
                     p.scaleX = var557 / p.t.width;
                     p.scaleY = rnd(1.0, 1.5, true);
                     p.rotation = ang + rnd(0.0, 0.02, true);
                     p.set_lifeS(rnd(0.2, 0.3));
+                    var var582: Float;
                     var582 = j * (0.2 * i / n);
+                    var pFps: Int;
                     pFps = p.fps;
+                    var pFps2: Float;
                     pFps2 = p.fps;
+                    var var585: Float;
                     var585 = var582 * pFps2;
+                    var var587: Float;
                     var587 = (var582 * pFps2 < 0.0 ? 0.0 : var585);
                     p.visible = !p.killed && var587 <= 0.0;
                     p.delayF = var587;
@@ -10604,6 +10603,7 @@ class Mob extends Entity {
         }
         if (this.lifeBar != null && this.lifeBar.visible) {
             if (this.affects[48].length > 0 && !this.invisibilitySuspended() || this.cd != null && this.cd.fastCheck.exists(46137344)) {
+                var lifeBar2: LifeBar;
                 lifeBar2 = this.lifeBar;
                 lifeBar2.visible = false;
                 lifeBar2.outline.visible = lifeBar2.lastMax.visible = lifeBar2.bar.visible = lifeBar2.bg.visible = lifeBar2.visible;
@@ -10640,7 +10640,6 @@ class Mob extends Entity {
     }
 
     public function onHorizontalStep(): Void {
-        var cdInst: tool.Cooldown.CdInst;
         var cd2: tool.Cooldown = this.cd;
         var cooldown = this.cd;
         var var20: Float = Math.ffloor(this.moveWalkPause * this.getMovePauseMul() * cooldown.baseFps * 1000.0) / 1000.0;
@@ -10656,6 +10655,7 @@ class Mob extends Entity {
                 if (get2 != null) {
                     get2.frames = var20;
                 } else {
+                    var cdInst: tool.Cooldown.CdInst;
                     cdInst = new tool.Cooldown.CdInst(1686110208, var20);
                     cd2.fastCheck.set(1686110208, cdInst);
                     cd2.cdList.push(cdInst);
@@ -10665,163 +10665,6 @@ class Mob extends Entity {
     }
 
     public function fallSplashDamage(dmg: Float, radius: Float): Void {
-        var var8: Float;
-        var cx2: Int;
-        var cx3: Float;
-        var xr2: Float;
-        var var82: Float;
-        var cy2: Int;
-        var cy3: Float;
-        var yr2: Float;
-        var var87: Float;
-        var hei2: Float;
-        var var90: Float;
-        var eCx: Int;
-        var eCx2: Float;
-        var eXr: Float;
-        var var96: Float;
-        var eCy: Int;
-        var eCy2: Float;
-        var eYr: Float;
-        var var101: Float;
-        var eHei: Float;
-        var var104: Float;
-        var var24: Bool;
-        var var30: Bool;
-        var var29: LevelMap;
-        var eCx3: Int;
-        var eCy3: Int;
-        var wid2: Int;
-        var eCx4: Int;
-        var var131: Int;
-        var eCy4: Int;
-        var var141: Bool;
-        var cx4: Int;
-        var cx5: Float;
-        var xr3: Float;
-        var var150: Int;
-        var cy4: Int;
-        var cy5: Float;
-        var yr3: Float;
-        var var156: Float;
-        var hei3: Float;
-        var var163: Int;
-        var eCx5: Int;
-        var eCx6: Float;
-        var eXr2: Float;
-        var var172: Int;
-        var eCy5: Int;
-        var eCy6: Float;
-        var eYr2: Float;
-        var var178: Float;
-        var eHei2: Float;
-        var var185: Int;
-        var var186: Int;
-        var var40: Int;
-        var var41: Int;
-        var var42: Int;
-        var var188: LevelMap;
-        var wid3: Int;
-        var var207: Bool;
-        var wid5: Int;
-        var var33: LevelMap;
-        var var48: Bool;
-        var var274: LevelMap;
-        var var276: Int;
-        var wid6: Int;
-        var var279: Int;
-        var var50: Bool;
-        var var51: SpotFlags;
-        var var286: Int;
-        var var292: LevelMap;
-        var wid7: Int;
-        var var314: Bool;
-        var wid8: Int;
-        var var46: LevelMap;
-        var var52: Bool;
-        var var383: LevelMap;
-        var var385: Int;
-        var wid9: Int;
-        var var388: Int;
-        var var53: Bool;
-        var var393: SpotFlags;
-        var var397: Int;
-        var var402: Bool;
-        var var405: Int;
-        var var406: Int;
-        var var408: Int;
-        var var410: Int;
-        var var411: Bool;
-        var var412: Int;
-        var var413: Int;
-        var var414: Int;
-        var var415: Int;
-        var var417: Int;
-        var var421: Int;
-        var var57: Int;
-        var var58: Int;
-        var var422: Bool;
-        var var60: Int;
-        var var425: LevelMap;
-        var wid4: Int;
-        var var444: Bool;
-        var wid10: Int;
-        var var458: LevelMap;
-        var var66: Bool;
-        var var512: LevelMap;
-        var var514: Int;
-        var wid11: Int;
-        var var517: Int;
-        var var68: Bool;
-        var var522: SpotFlags;
-        var var526: Int;
-        var var532: Int;
-        var var538: Int;
-        var var541: LevelMap;
-        var wid12: Int;
-        var var563: Bool;
-        var wid13: Int;
-        var var577: LevelMap;
-        var var632: Bool;
-        var var634: LevelMap;
-        var var636: Int;
-        var wid14: Int;
-        var var639: Int;
-        var var642: Bool;
-        var var645: SpotFlags;
-        var var649: Int;
-        var var655: Int;
-        var var659: Int;
-        var var660: Int;
-        var var661: Int;
-        var var662: Int;
-        var var69: ((Int, Int) -> Bool);
-        var var666: Int;
-        var var667: Int;
-        var var669: Int;
-        var var671: Int;
-        var var672: Bool;
-        var var673: Int;
-        var var674: Int;
-        var var675: Int;
-        var var676: Int;
-        var var680: Int;
-        var var684: Int;
-        var var685: Int;
-        var var686: Int;
-        var var687: Bool;
-        var var690: Int;
-        var var694: Int;
-        var var700: Int;
-        var var704: Int;
-        var eCd: tool.Cooldown;
-        var eCd2: tool.Cooldown;
-        var var718: Float;
-        var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-        var get2: tool.Cooldown.CdInst;
-        var cdList2: Array<tool.Cooldown.CdInst>;
-        var cdInst: tool.Cooldown.CdInst;
-        var fastCheck3: haxe.ds.IntMap<tool.Cooldown.CdInst>;
         if (this._team != this._level.teamMob) {
             return;
         }
@@ -10830,29 +10673,51 @@ class Mob extends Entity {
         }
         var members2: Array<Entity> = cast this._team.members;
         for (e in members2) {
+            var var24: Bool;
             if (e != this) {
+                var var8: Float;
                 if (e == null) {
                     var8 = 99999.0;
                 } else {
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var cx3: Float;
                     cx3 = this.cx;
+                    var xr2: Float;
                     xr2 = this.xr;
+                    var var82: Float;
                     var82 = (cx3 + this.xr) * 24.0;
+                    var cy2: Int;
                     cy2 = this.cy;
+                    var cy3: Float;
                     cy3 = this.cy;
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var87: Float;
                     var87 = (cy3 + this.yr) * 24.0;
+                    var hei2: Float;
                     hei2 = this.hei;
+                    var var90: Float;
                     var90 = var87 - this.hei * 0.5;
+                    var eCx: Int;
                     eCx = e.cx;
+                    var eCx2: Float;
                     eCx2 = e.cx;
+                    var eXr: Float;
                     eXr = e.xr;
+                    var var96: Float;
                     var96 = (eCx2 + e.xr) * 24.0;
+                    var eCy: Int;
                     eCy = e.cy;
+                    var eCy2: Float;
                     eCy2 = e.cy;
+                    var eYr: Float;
                     eYr = e.yr;
+                    var var101: Float;
                     var101 = (eCy2 + e.yr) * 24.0;
+                    var eHei: Float;
                     eHei = e.hei;
+                    var var104: Float;
                     var104 = var101 - e.hei * 0.5;
                     var8 = (var82 - var96) * (var82 - var96) + (var90 - var104) * (var90 - var104);
                 }
@@ -10860,18 +10725,24 @@ class Mob extends Entity {
             } else {
                 var24 = false;
             }
+            var var141: Bool;
             if (var24) {
+                var var30: Bool;
                 if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     var30 = false;
                 } else {
+                    var var29: LevelMap;
                     if (this._level == null) {
                         var29 = null;
                     } else {
                         var29 = this._level.map;
                     }
+                    var eCx3: Int;
                     eCx3 = e.cx;
+                    var eCy3: Int;
                     eCy3 = e.cy;
                     if (eCx3 >= 0 && eCx3 < var29.wid && eCy3 >= 0 && eCy3 < var29.hei) {
+                        var wid2: Int;
                         wid2 = var29.wid;
                         var30 = var29.collisions[eCx3 + eCy3 * var29.wid] & 1 != 0;
                     } else {
@@ -10879,49 +10750,82 @@ class Mob extends Entity {
                     }
                 }
                 if (var30) {
+                    var eCx4: Int;
                     eCx4 = e.cx;
+                    var var131: Int;
                     var131 = e.cx - 1;
+                    var eCy4: Int;
                     eCy4 = e.cy;
                     var141 = this.sightCheckCase(var131, e.cy, false, null) || this.sightCheckCase(e.cx + 1, e.cy, false, null);
                 } else {
+                    var cx4: Int;
                     cx4 = this.cx;
+                    var cx5: Float;
                     cx5 = this.cx;
+                    var xr3: Float;
                     xr3 = this.xr;
+                    var var150: Int;
                     var150 = Std.int((cx5 + this.xr) * 24.0 / 24.0);
+                    var cy4: Int;
                     cy4 = this.cy;
+                    var cy5: Float;
                     cy5 = this.cy;
+                    var yr3: Float;
                     yr3 = this.yr;
+                    var var156: Float;
                     var156 = (cy5 + this.yr) * 24.0;
+                    var hei3: Float;
                     hei3 = this.hei;
+                    var var163: Int;
                     var163 = Std.int((var156 - this.hei * 0.5) / 24.0);
+                    var eCx5: Int;
                     eCx5 = e.cx;
+                    var eCx6: Float;
                     eCx6 = e.cx;
+                    var eXr2: Float;
                     eXr2 = e.xr;
+                    var var172: Int;
                     var172 = Std.int((eCx6 + e.xr) * 24.0 / 24.0);
+                    var eCy5: Int;
                     eCy5 = e.cy;
+                    var eCy6: Float;
                     eCy6 = e.cy;
+                    var eYr2: Float;
                     eYr2 = e.yr;
+                    var var178: Float;
                     var178 = (eCy6 + e.yr) * 24.0;
+                    var eHei2: Float;
                     eHei2 = e.hei;
+                    var var185: Int;
                     var185 = Std.int((var178 - e.hei * 0.5) / 24.0);
                     if (null != null) {
+                        var var186: Int;
                         var186 = var150;
+                        var var40: Int;
                         var40 = var163;
+                        var var41: Int;
                         var41 = var172;
+                        var var42: Int;
                         var42 = var185;
+                        var var188: LevelMap;
                         if (this._level == null) {
                             var188 = null;
                         } else {
                             var188 = this._level.map;
                         }
+                        var var33: LevelMap;
+                        var var48: Bool;
                         if (var150 >= 0 && var150 < var188.wid && var163 >= 0 && var163 < var188.hei) {
+                            var var207: Bool;
                             if (var150 >= 0 && var150 < var188.wid && var163 >= 0 && var163 < var188.hei) {
+                                var wid3: Int;
                                 wid3 = var188.wid;
                                 var207 = var188.collisions[var150 + var163 * var188.wid] & 1 != 0;
                             } else {
                                 var207 = true;
                             }
                             if (var207) {
+                                var wid5: Int;
                                 wid5 = var188.wid;
                                 if (var188.collisions[var150 + var163 * var188.wid] & 4 == 0) {
                                     if (false) {
@@ -10976,20 +10880,27 @@ class Mob extends Entity {
                                 var48 = false;
                             }
                         }
+                        var var50: Bool;
                         if (!var48) {
+                            var var274: LevelMap;
                             if (this._level == null) {
                                 var274 = null;
                             } else {
                                 var274 = this._level.map;
                             }
+                            var var276: Int;
                             var276 = cast(null, Int);
+                            var wid6: Int;
                             wid6 = var274.wid;
+                            var var279: Int;
                             var279 = var150 + var163 * var274.wid;
                             if (var279 >= var274.fastSpots.length) {
                                 var50 = false;
                             } else {
+                                var var51: SpotFlags;
                                 var51 = var274.fastSpots[var279];
                                 if (var51 != null) {
+                                    var var286: Int;
                                     if (var276 > 31) {
                                         var286 = var51.high;
                                     } else {
@@ -11003,20 +10914,27 @@ class Mob extends Entity {
                         } else {
                             var50 = true;
                         }
+                        var var402: Bool;
                         if (var50) {
+                            var var292: LevelMap;
                             if (this._level == null) {
                                 var292 = null;
                             } else {
                                 var292 = this._level.map;
                             }
+                            var var46: LevelMap;
+                            var var52: Bool;
                             if (var172 >= 0 && var172 < var292.wid && var185 >= 0 && var185 < var292.hei) {
+                                var var314: Bool;
                                 if (var172 >= 0 && var172 < var292.wid && var185 >= 0 && var185 < var292.hei) {
+                                    var wid7: Int;
                                     wid7 = var292.wid;
                                     var314 = var292.collisions[var172 + var185 * var292.wid] & 1 != 0;
                                 } else {
                                     var314 = true;
                                 }
                                 if (var314) {
+                                    var wid8: Int;
                                     wid8 = var292.wid;
                                     if (var292.collisions[var172 + var185 * var292.wid] & 4 == 0) {
                                         if (false) {
@@ -11071,20 +10989,27 @@ class Mob extends Entity {
                                     var52 = false;
                                 }
                             }
+                            var var53: Bool;
                             if (!var52) {
+                                var var383: LevelMap;
                                 if (this._level == null) {
                                     var383 = null;
                                 } else {
                                     var383 = this._level.map;
                                 }
+                                var var385: Int;
                                 var385 = cast(null, Int);
+                                var wid9: Int;
                                 wid9 = var383.wid;
+                                var var388: Int;
                                 var388 = var172 + var185 * var383.wid;
                                 if (var388 >= var383.fastSpots.length) {
                                     var53 = false;
                                 } else {
+                                    var var393: SpotFlags;
                                     var393 = var383.fastSpots[var388];
                                     if (var393 != null) {
+                                        var var397: Int;
                                         if (var385 > 31) {
                                             var397 = var393.high;
                                         } else {
@@ -11105,10 +11030,15 @@ class Mob extends Entity {
                         if (var402) {
                             var141 = false;
                         } else {
+                            var var405: Int;
                             var405 = var185 - var163;
+                            var var406: Int;
                             var406 = var172 - var150;
+                            var var408: Int;
                             var408 = (var405 < 0 ? -var405 : var405);
+                            var var410: Int;
                             var410 = (var406 < 0 ? -var406 : var406);
+                            var var411: Bool;
                             var411 = var408 > var410;
                             if (var408 > var410) {
                                 var186 = var163;
@@ -11117,36 +11047,52 @@ class Mob extends Entity {
                                 var42 = var172;
                             }
                             if (var41 < var186) {
+                                var var412: Int;
                                 var412 = var186;
                                 var186 = var41;
                                 var41 = var412;
+                                var var413: Int;
                                 var413 = var40;
                                 var40 = var42;
                                 var42 = var413;
                             }
+                            var var414: Int;
                             var414 = var41 - var186;
+                            var var415: Int;
                             var415 = var42 - var40;
+                            var var417: Int;
                             var417 = Math.floor((var42 - var40 < 0 ? -var415 : var415));
+                            var var421: Int;
                             var421 = Math.floor(var414 / 2.0);
+                            var var57: Int;
                             var57 = var40;
+                            var var58: Int;
                             var58 = (var40 < var42 ? 1 : -1);
+                            var var422: Bool;
                             var422 = true;
                             if (var411) {
+                                var var60: Int;
                                 var60 = var41 + 1;
                                 for (var423 in var186...var60) {
+                                    var var425: LevelMap;
                                     if (this._level == null) {
                                         var425 = null;
                                     } else {
                                         var425 = this._level.map;
                                     }
+                                    var var458: LevelMap;
+                                    var var66: Bool;
                                     if (var57 >= 0 && var57 < var425.wid && var423 >= 0 && var423 < var425.hei) {
+                                        var var444: Bool;
                                         if (var57 >= 0 && var57 < var425.wid && var423 >= 0 && var423 < var425.hei) {
+                                            var wid4: Int;
                                             wid4 = var425.wid;
                                             var444 = var425.collisions[var57 + var423 * var425.wid] & 1 != 0;
                                         } else {
                                             var444 = true;
                                         }
                                         if (var444) {
+                                            var wid10: Int;
                                             wid10 = var425.wid;
                                             if (var425.collisions[var57 + var423 * var425.wid] & 4 == 0) {
                                                 if (false) {
@@ -11201,20 +11147,27 @@ class Mob extends Entity {
                                             var66 = false;
                                         }
                                     }
+                                    var var68: Bool;
                                     if (!var66) {
+                                        var var512: LevelMap;
                                         if (this._level == null) {
                                             var512 = null;
                                         } else {
                                             var512 = this._level.map;
                                         }
+                                        var var514: Int;
                                         var514 = cast(null, Int);
+                                        var wid11: Int;
                                         wid11 = var512.wid;
+                                        var var517: Int;
                                         var517 = var57 + var423 * var512.wid;
                                         if (var517 >= var512.fastSpots.length) {
                                             var68 = false;
                                         } else {
+                                            var var522: SpotFlags;
                                             var522 = var512.fastSpots[var517];
                                             if (var522 != null) {
+                                                var var526: Int;
                                                 if (var514 > 31) {
                                                     var526 = var522.high;
                                                 } else {
@@ -11232,6 +11185,7 @@ class Mob extends Entity {
                                         var422 = false;
                                         break;
                                     }
+                                    var var532: Int;
                                     var532 = var421 - var417;
                                     var421 = var532;
                                     if (var532 < 0) {
@@ -11240,21 +11194,28 @@ class Mob extends Entity {
                                     }
                                 }
                             } else {
+                                var var538: Int;
                                 var538 = var41 + 1;
                                 for (var539 in var186...var538) {
+                                    var var541: LevelMap;
                                     if (this._level == null) {
                                         var541 = null;
                                     } else {
                                         var541 = this._level.map;
                                     }
+                                    var var577: LevelMap;
+                                    var var632: Bool;
                                     if (var539 >= 0 && var539 < var541.wid && var57 >= 0 && var57 < var541.hei) {
+                                        var var563: Bool;
                                         if (var539 >= 0 && var539 < var541.wid && var57 >= 0 && var57 < var541.hei) {
+                                            var wid12: Int;
                                             wid12 = var541.wid;
                                             var563 = var541.collisions[var539 + var57 * var541.wid] & 1 != 0;
                                         } else {
                                             var563 = true;
                                         }
                                         if (var563) {
+                                            var wid13: Int;
                                             wid13 = var541.wid;
                                             if (var541.collisions[var539 + var57 * var541.wid] & 4 == 0) {
                                                 if (false) {
@@ -11309,20 +11270,27 @@ class Mob extends Entity {
                                             var632 = false;
                                         }
                                     }
+                                    var var642: Bool;
                                     if (!var632) {
+                                        var var634: LevelMap;
                                         if (this._level == null) {
                                             var634 = null;
                                         } else {
                                             var634 = this._level.map;
                                         }
+                                        var var636: Int;
                                         var636 = cast(null, Int);
+                                        var wid14: Int;
                                         wid14 = var634.wid;
+                                        var var639: Int;
                                         var639 = var539 + var57 * var634.wid;
                                         if (var639 >= var634.fastSpots.length) {
                                             var642 = false;
                                         } else {
+                                            var var645: SpotFlags;
                                             var645 = var634.fastSpots[var639];
                                             if (var645 != null) {
+                                                var var649: Int;
                                                 if (var636 > 31) {
                                                     var649 = var645.high;
                                                 } else {
@@ -11340,6 +11308,7 @@ class Mob extends Entity {
                                         var422 = false;
                                         break;
                                     }
+                                    var var655: Int;
                                     var655 = var421 - var417;
                                     var421 = var655;
                                     if (var655 < 0) {
@@ -11351,20 +11320,30 @@ class Mob extends Entity {
                             var141 = var422;
                         }
                     } else {
+                        var var659: Int;
                         var659 = var150;
+                        var var660: Int;
                         var660 = var163;
+                        var var661: Int;
                         var661 = var172;
+                        var var662: Int;
                         var662 = var185;
+                        var var69: ((Int, Int) -> Bool);
                         if (false) {
                             var69 = this.isPositionEmptyWithoutOneWay;
                         } else {
                             var69 = this.isPositionEmpty;
                         }
                         if (var69(var150, var163) && var69(var172, var185)) {
+                            var var666: Int;
                             var666 = var185 - var163;
+                            var var667: Int;
                             var667 = var172 - var150;
+                            var var669: Int;
                             var669 = (var666 < 0 ? -var666 : var666);
+                            var var671: Int;
                             var671 = (var667 < 0 ? -var667 : var667);
+                            var var672: Bool;
                             var672 = var669 > var671;
                             if (var669 > var671) {
                                 var659 = var163;
@@ -11373,27 +11352,38 @@ class Mob extends Entity {
                                 var662 = var172;
                             }
                             if (var661 < var659) {
+                                var var673: Int;
                                 var673 = var659;
                                 var659 = var661;
                                 var661 = var673;
+                                var var674: Int;
                                 var674 = var660;
                                 var660 = var662;
                                 var662 = var674;
                             }
+                            var var675: Int;
                             var675 = var661 - var659;
+                            var var676: Int;
                             var676 = var662 - var660;
+                            var var680: Int;
                             var680 = Math.floor((var662 - var660 < 0 ? -var676 : var676));
+                            var var684: Int;
                             var684 = Math.floor(var675 / 2.0);
+                            var var685: Int;
                             var685 = var660;
+                            var var686: Int;
                             var686 = (var660 < var662 ? 1 : -1);
+                            var var687: Bool;
                             var687 = true;
                             if (var672) {
+                                var var690: Int;
                                 var690 = var661 + 1;
                                 for (var691 in var659...var690) {
                                     if (!var69(var685, var691)) {
                                         var687 = false;
                                         break;
                                     }
+                                    var var694: Int;
                                     var694 = var684 - var680;
                                     var684 = var694;
                                     if (var694 < 0) {
@@ -11402,12 +11392,14 @@ class Mob extends Entity {
                                     }
                                 }
                             } else {
+                                var var700: Int;
                                 var700 = var661 + 1;
                                 for (var701 in var659...var700) {
                                     if (!var69(var701, var685)) {
                                         var687 = false;
                                         break;
                                     }
+                                    var var704: Int;
                                     var704 = var684 - var680;
                                     var684 = var704;
                                     if (var704 < 0) {
@@ -11427,16 +11419,22 @@ class Mob extends Entity {
             }
             if (var141) {
                 tool.atk.AttackUtils.createFromHeroAndHit(this, dmg, null, e);
+                var eCd: tool.Cooldown;
                 eCd = e.cd;
+                var eCd2: tool.Cooldown;
                 eCd2 = e.cd;
+                var var718: Float;
                 var718 = Math.ffloor(0.1 * e.cd.baseFps * 1000.0) / 1000.0;
+                var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
                 fastCheck2 = eCd.fastCheck;
+                var get2: tool.Cooldown.CdInst;
                 get2 = eCd.fastCheck.get(65011712);
                 if (get2 != null && var718 < get2.frames && false) {
                     continue;
                 }
                 if (var718 <= 0.0 && get2 != null) {
                     if (get2 != null) {
+                        var cdList2: Array<tool.Cooldown.CdInst>;
                         cdList2 = cast eCd.cdList;
                         eCd.cdList.remove(get2);
                         get2.frames = 0.0;
@@ -11446,7 +11444,9 @@ class Mob extends Entity {
                     if (get2 != null) {
                         get2.frames = var718;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(65011712, var718);
+                        var fastCheck3: haxe.ds.IntMap<tool.Cooldown.CdInst>;
                         fastCheck3 = eCd.fastCheck;
                         eCd.fastCheck.set(65011712, cdInst);
                         eCd.cdList.push(cdInst);
@@ -11477,26 +11477,6 @@ class Mob extends Entity {
     }
 
     public override function onLand(floors: Float): Void {
-        var var110: Float;
-        var stomperDmgMult: Float;
-        var typeof2: Type.ValueType;
-        var var50: String;
-        var var42: Array<Float>;
-        var var160: Float;
-        var var166: Float;
-        var var171: Float;
-        var var183: Float;
-        var var196: Float;
-        var var214: Float;
-        var var230: Float;
-        var var238: Float;
-        var petriDmgMult: Float;
-        var a: tool.atk.AttackData;
-        var var343: Float;
-        var get5: tool.Cooldown.CdInst;
-        var var385: Float;
-        var var462: tool.Cooldown.CdInst;
-        var var463: Float;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
@@ -11519,6 +11499,7 @@ class Mob extends Entity {
         if (this.affects[17].length > 0) {
             super.removeAllAffects(17);
             if (floors >= 0.5) {
+                var var110: Float;
                 var110 = 1.5 + Math.random() * 0.5;
                 this.setAffectS(8, var110);
                 this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null);
@@ -11533,11 +11514,13 @@ class Mob extends Entity {
                 break;
             }
         }
+        var stomperDmgMult: Float;
         if (this._level.game.hero.inventory.hasItem("ASP_Stomper")) {
             var propsPrct: Null<Float> = (cast Data.item.byId.get("ASP_Stomper") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<Dynamic>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<Dynamic>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<Dynamic>; var tags: Array<Dynamic>; var tier1: String; var tier2: String; }).props.prct;
             if (propsPrct == null) {
                 stomperDmgMult = 0.0;
             } else {
+                var typeof2: Type.ValueType;
                 typeof2 = Type.typeof(propsPrct);
                 switch (typeof2) {
                     case TInt, TFloat:
@@ -11549,6 +11532,7 @@ class Mob extends Entity {
                             if (var39 != String) {
                                 stomperDmgMult = 0.0;
                             } else {
+                                var var50: String;
                                 if (propsPrct == null) {
                                     var50 = null;
                                 } else {
@@ -11557,18 +11541,24 @@ class Mob extends Entity {
                                 stomperDmgMult = cast(Std.parseInt("0x" + var50.substr(1, 999)), Int);
                             }
                         } else {
+                            var var42: Array<Float>;
                             var42 = cast cast propsPrct;
                             if (var42.length == 1) {
                                 if (!false && !Cdb.NO_RANDOM) {
+                                    var var160: Float;
                                     var160 = var42[0];
+                                    var var166: Float;
                                     if (null == null) {
                                         var166 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
+                                        var var171: Float;
                                         var171 = (null.seed * 16807.0) % 2147483647.0;
                                         null.seed = var171;
                                         var166 = 0.9 + ((Std.int(var171) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
+                                    var var183: Float;
                                     var183 = var160 * var166;
+                                    var var196: Float;
                                     if (Type.typeof(var42[0]) == Type.ValueType.TInt) {
                                         var196 = Std.int((var183 > 0.0 ? var183 + 0.5 : (var183 < 0.0 ? var183 - 0.5 : 0.0)));
                                     } else {
@@ -11583,10 +11573,13 @@ class Mob extends Entity {
                                     stomperDmgMult = (var42[0] + var42[1]) * 0.5;
                                 } else {
                                     if (null == null) {
+                                        var var214: Float;
                                         var214 = var42[0];
                                         stomperDmgMult = var214 + Math.random() * (var42[1] - var214);
                                     } else {
+                                        var var230: Float;
                                         var230 = var42[0];
+                                        var var238: Float;
                                         var238 = (null.seed * 16807.0) % 2147483647.0;
                                         null.seed = var238;
                                         stomperDmgMult = var230 + ((Std.int(var238) & 1073741823) : Int) % 10007 / 10007.0 * (var42[1] - var230);
@@ -11601,12 +11594,14 @@ class Mob extends Entity {
         } else {
             stomperDmgMult = 1.0;
         }
+        var petriDmgMult: Float;
         if (this.affects[46].length > 0) {
             petriDmgMult = this.petrificationFallDamageFactor;
         } else {
             petriDmgMult = 1.0;
         }
         var totalMult: Float = stomperDmgMult * petriDmgMult;
+        var a: tool.atk.AttackData;
         if (floors >= 2.0) {
             super.removeAllAffects(65);
             this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null);
@@ -11619,6 +11614,7 @@ class Mob extends Entity {
             this.fallSplashDamage(a.finalDmg * this.fallSplashDamageFactor, 24.0 * this.fallSplashDamageRange);
             this.cd._setS(65011712, 1.5, false);
             var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(65011712);
+            var var343: Float;
             if (get3 == null) {
                 var343 = 0.0;
             } else {
@@ -11629,7 +11625,9 @@ class Mob extends Entity {
             if (floors >= 0.75) {
                 super.removeAllAffects(65);
                 this.cd._setS(65011712, 0.3, false);
+                var get5: tool.Cooldown.CdInst;
                 get5 = this.cd.fastCheck.get(65011712);
+                var var385: Float;
                 if (get5 == null) {
                     var385 = 0.0;
                 } else {
@@ -11641,6 +11639,8 @@ class Mob extends Entity {
                 tool.atk.AttackUtils.hit(a, this);
                 this.fallSplashDamage(a.finalDmg * this.fallSplashDamageFactor, 24.0 * this.fallSplashDamageRange);
             } else {
+                var var462: tool.Cooldown.CdInst;
+                var var463: Float;
                 if (this.affects[65].length <= 0) {
                     if (this.affects[46].length > 0) {
                         super.removeAllAffects(65);
@@ -11702,11 +11702,11 @@ class Mob extends Entity {
     }
 
     public function getAiLockS(): Float {
-        var var11: Float;
         if (this.life <= 0 || this.destroyed) {
             return 0.0;
         }
         var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(54525952);
+        var var11: Float;
         if (get2 == null) {
             var11 = 0.0;
         } else {
@@ -11773,27 +11773,27 @@ class Mob extends Entity {
     }
 
     public function getMoveSpeedMul(): Float {
-        var var2: Float;
-        var var8: Float;
-        var var10: Float;
-        var var16: Float;
         var baseMoveSpeedMul2: Float = this.baseMoveSpeedMul;
+        var var2: Float;
         if (this.affects[133].length > 0) {
             var2 = this.get_slowFactor();
         } else {
             var2 = 1.0;
         }
+        var var8: Float;
         if (this.affects[24].length > 0) {
             var8 = this.timeDistorsionFactor;
         } else {
             var8 = 1.0;
         }
         var var41: Bool = this.elite && this.affects[34].length > 0;
+        var var10: Float;
         if (this._level.game.infection.mobsSpeedMultiplier.isActive && !this.elite) {
             var10 = this._level.game.infection.mobsSpeedMultiplier.value;
         } else {
             var10 = 1.0;
         }
+        var var16: Float;
         if (this.cd.fastCheck.exists(58720256)) {
             var16 = pow.Taunt.SPEEDMULTIPLIER;
         } else {
@@ -11807,8 +11807,8 @@ class Mob extends Entity {
     }
 
     public function getMovePauseMul(): Float {
-        var var15: Float;
         var var10: Float = this.baseMovePauseMul * (this.elite ? 0.6 : 1.0);
+        var var15: Float;
         if (this.affects[133].length > 0) {
             var15 = 1.0 / this.get_slowFactor();
         } else {
@@ -11818,29 +11818,29 @@ class Mob extends Entity {
     }
 
     public override function canHaveRepellingWith(e: Entity): Bool {
-        var var9: Float;
-        var var33: Float;
-        var var38: Float;
-        var var42: Float;
-        var pf: Platform;
-        var var50: Float;
-        var var17: Bool;
         if (Std.is(e, en.Hero) && this._team == e._team) {
             return false;
         }
         if (Std.is(e, en.Mob)) {
+            var var9: Float;
             if (super.get_pf() == null) {
                 var9 = 0.0;
             } else {
+                var var33: Float;
                 var33 = this.cx + this.xr - super.get_pf().left;
                 var9 = (var33 < 0.0 ? -var33 : var33);
             }
+            var var17: Bool;
             if (!(1.0 >= var9)) {
+                var var38: Float;
                 if (super.get_pf() == null) {
                     var38 = 0.0;
                 } else {
+                    var var42: Float;
                     var42 = this.cx + this.xr;
+                    var pf: Platform;
                     pf = super.get_pf();
+                    var var50: Float;
                     var50 = var42 - (pf.left + pf.wid - 1 + 1);
                     var38 = (var50 < 0.0 ? -var50 : var50);
                 }
@@ -11908,56 +11908,44 @@ class Mob extends Entity {
     }
 
     public function behaviourAi(): Void {
-        var var8: LevelMap;
-        var var35: LevelMap;
-        var cx2: Int;
-        var var39: Int;
-        var yr2: Float;
-        var var11: LevelMap;
-        var groundYr: Float;
-        var var21: Bool;
-        var var62: LevelMap;
-        var var64: Int;
-        var var65: Int;
-        var aTarget2: Entity;
-        var var83: LevelMap;
-        var var86: LevelMap;
-        var cx3: Int;
-        var var91: Int;
-        var yr3: Float;
-        var var111: LevelMap;
-        var groundYr2: Float;
-        var var26: Bool;
-        var var123: LevelMap;
-        var var125: Int;
-        var var126: Int;
         if (this.nemesisTarget != null) {
             this.setAttackTarget(this.nemesisTarget);
             this.move.goto(this.nemesisTarget.cx, this.cy);
             return;
         }
         if (this.aTarget != null && this.aTarget.canBeDetected()) {
+            var var21: Bool;
             if (this._level != null) {
+                var var8: LevelMap;
                 if (this._level == null) {
                     var8 = null;
                 } else {
                     var8 = this._level.map;
                 }
                 if (var8 != null) {
+                    var var35: LevelMap;
                     if (this._level == null) {
                         var35 = null;
                     } else {
                         var35 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var39: Int;
                     var39 = this.cy + 1;
+                    var var62: LevelMap;
+                    var var64: Int;
+                    var var65: Int;
                     if (cx2 < 0 || cx2 >= var35.wid || var39 < 0 || var39 >= var35.hei || var35.collisions[cx2 + var39 * var35.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var11: LevelMap;
                         if (this._level == null) {
                             var11 = null;
                         } else {
                             var11 = this._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var11.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
                             var21 = true;
@@ -11995,29 +11983,41 @@ class Mob extends Entity {
             } else {
                 var21 = false;
             }
+            var var26: Bool;
             if (var21) {
+                var aTarget2: Entity;
                 aTarget2 = this.aTarget;
                 if (aTarget2._level != null) {
+                    var var83: LevelMap;
                     if (aTarget2._level == null) {
                         var83 = null;
                     } else {
                         var83 = aTarget2._level.map;
                     }
                     if (var83 != null) {
+                        var var86: LevelMap;
                         if (aTarget2._level == null) {
                             var86 = null;
                         } else {
                             var86 = aTarget2._level.map;
                         }
+                        var cx3: Int;
                         cx3 = aTarget2.cx;
+                        var var91: Int;
                         var91 = aTarget2.cy + 1;
+                        var var123: LevelMap;
+                        var var125: Int;
+                        var var126: Int;
                         if (cx3 < 0 || cx3 >= var86.wid || var91 < 0 || var91 >= var86.hei || var86.collisions[cx3 + var91 * var86.wid] & 1 != 0) {
+                            var yr3: Float;
                             yr3 = aTarget2.yr;
+                            var var111: LevelMap;
                             if (aTarget2._level == null) {
                                 var111 = null;
                             } else {
                                 var111 = aTarget2._level.map;
                             }
+                            var groundYr2: Float;
                             groundYr2 = var111.getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr);
                             if (yr3 >= groundYr2 && aTarget2.dy == 0.0) {
                                 var26 = true;
@@ -12081,86 +12081,25 @@ class Mob extends Entity {
     }
 
     public function behaviour_platformPatrol(): Void {
-        var var4: LevelMap;
-        var var59: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var8: Bool;
-        var var73: LevelMap;
-        var var77: Int;
-        var cy3: Int;
-        var var18: Bool;
-        var var151: Bool;
-        var var156: LevelMap;
-        var var160: Int;
-        var cy4: Int;
-        var var178: Bool;
-        var var180: LevelMap;
-        var var198: Bool;
-        var cx3: Int;
-        var left2: Int;
-        var cx4: Int;
-        var pf2: Platform;
-        var var229: Bool;
-        var var239: Int;
-        var pf3: Platform;
-        var pf4: Platform;
-        var lMap3: LevelMap;
-        var var257: Int;
-        var walkY2: Int;
-        var lMap2: LevelMap;
-        var var278: Int;
-        var var281: Int;
-        var var298: Bool;
-        var cx5: Int;
-        var left3: Int;
-        var var305: LevelMap;
-        var var308: LevelMap;
-        var cx6: Int;
-        var var313: Int;
-        var yr2: Float;
-        var var27: LevelMap;
-        var groundYr: Float;
-        var var359: Bool;
-        var var341: LevelMap;
-        var var343: Int;
-        var var344: Int;
-        var pf5: Platform;
-        var lMap4: LevelMap;
-        var var399: Int;
-        var walkY3: Int;
-        var lMap5: LevelMap;
-        var var425: Int;
-        var var428: Int;
-        var var446: Bool;
-        var cx7: Int;
-        var pf: Platform;
-        var var455: Bool;
-        var var458: LevelMap;
-        var var461: LevelMap;
-        var cx8: Int;
-        var var466: Int;
-        var yr3: Float;
-        var var34: LevelMap;
-        var groundYr2: Float;
-        var var50: Bool;
-        var var499: LevelMap;
-        var var501: Int;
-        var var502: Int;
         if (super.get_pf() == null) {
+            var var8: Bool;
             if (this._level != null) {
+                var var4: LevelMap;
                 if (this._level == null) {
                     var4 = null;
                 } else {
                     var4 = this._level.map;
                 }
                 if (var4 != null && !this.ignoreSlopes) {
+                    var var59: LevelMap;
                     if (this._level == null) {
                         var59 = null;
                     } else {
                         var59 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var cy2: Int;
                     cy2 = this.cy;
                     var8 = cx2 >= 0 && cx2 < var59.wid && cy2 >= 0 && cy2 < var59.hei && var59.collisions[cx2 + cy2 * var59.wid] & 512 != 0;
                 } else {
@@ -12169,17 +12108,23 @@ class Mob extends Entity {
             } else {
                 var8 = false;
             }
+            var var198: Bool;
             if (var8) {
+                var var151: Bool;
                 if (this.yr == 1.0) {
+                    var var73: LevelMap;
                     if (this._level == null) {
                         var73 = null;
                     } else {
                         var73 = this._level.map;
                     }
+                    var var77: Int;
                     var77 = this.cx + this.dir;
+                    var cy3: Int;
                     cy3 = this.cy;
                     if (var77 >= 0 && var77 < var73.wid && cy3 >= 0 && cy3 < var73.hei) {
                         if (var77 < 0 || var77 >= var73.wid || cy3 < 0 || cy3 >= var73.hei || var73.collisions[var77 + cy3 * var73.wid] & 225 == 1) {
+                            var var18: Bool;
                             if (var77 >= 0 && var77 < var73.wid && cy3 >= 0 && cy3 < var73.hei) {
                                 if (var73.collisions[var77 + cy3 * var73.wid] & 8 != 0) {
                                     if (var77 < 0 || var77 >= var73.wid || cy3 + 1 < 0 || cy3 + 1 >= var73.hei || var73.collisions[var77 + (cy3 + 1) * var73.wid] & 1 != 0) {
@@ -12203,19 +12148,24 @@ class Mob extends Entity {
                 } else {
                     var151 = true;
                 }
+                var var178: Bool;
                 if (!var151) {
+                    var var156: LevelMap;
                     if (this._level == null) {
                         var156 = null;
                     } else {
                         var156 = this._level.map;
                     }
+                    var var160: Int;
                     var160 = this.cx + this.dir;
+                    var cy4: Int;
                     cy4 = this.cy;
                     var178 = var160 >= 0 && var160 < var156.wid && cy4 >= 0 && cy4 < var156.hei && var156.collisions[var160 + cy4 * var156.wid] & 32 != 0;
                 } else {
                     var178 = true;
                 }
                 if (!var178) {
+                    var var180: LevelMap;
                     if (this._level == null) {
                         var180 = null;
                     } else {
@@ -12236,14 +12186,19 @@ class Mob extends Entity {
         if (this.delayedVolte == null) {
             if (!this.move.hasTarget()) {
                 if (this.dir == -1) {
+                    var cx3: Int;
                     cx3 = this.cx;
+                    var left2: Int;
                     left2 = super.get_pf().left;
                     if (left2 + this.pfEndMinDist >= cx3 || this.isNearSpikes()) {
                         this.setDirDelayed(-this.dir);
                     }
                 }
+                var var229: Bool;
                 if (this.dir == 1) {
+                    var cx4: Int;
                     cx4 = this.cx;
+                    var pf2: Platform;
                     pf2 = super.get_pf();
                     var229 = cx4 >= pf2.left + pf2.wid - 1 - this.pfEndMinDist || this.isNearSpikes();
                 } else {
@@ -12254,52 +12209,75 @@ class Mob extends Entity {
                 }
             }
             var move2: tool.AutoMove = this.move;
+            var var239: Int;
             if (this.dir == -1) {
                 var239 = super.get_pf().left + this.pfEndMinDist;
             } else {
+                var pf3: Platform;
                 pf3 = super.get_pf();
                 var239 = pf3.left + pf3.wid - 1 - this.pfEndMinDist;
             }
             move2.goto(var239, super.get_pf().walkY);
             var wid2: Int = super.get_pf().wid;
             if (this.minPfSize >= wid2) {
+                var pf4: Platform;
                 pf4 = super.get_pf();
+                var lMap3: LevelMap;
                 lMap3 = pf4.lMap;
+                var var257: Int;
                 var257 = pf4.left - 1;
+                var walkY2: Int;
                 walkY2 = pf4.walkY;
+                var var298: Bool;
                 if (!(var257 < 0 || var257 >= lMap3.wid || walkY2 < 0 || walkY2 >= lMap3.hei || lMap3.collisions[var257 + walkY2 * lMap3.wid] & 1 != 0)) {
+                    var lMap2: LevelMap;
                     lMap2 = pf4.lMap;
+                    var var278: Int;
                     var278 = pf4.left - 1;
+                    var var281: Int;
                     var281 = pf4.walkY + 1;
                     var298 = !(var278 < 0 || var278 >= lMap2.wid || var281 < 0 || var281 >= lMap2.hei || lMap2.collisions[var278 + var281 * lMap2.wid] & 1 != 0);
                 } else {
                     var298 = false;
                 }
+                var var359: Bool;
                 if (var298) {
+                    var cx5: Int;
                     cx5 = this.cx;
+                    var left3: Int;
                     left3 = super.get_pf().left;
                     if (left3 + this.pfEndMinDist >= cx5) {
                         if (this._level != null) {
+                            var var305: LevelMap;
                             if (this._level == null) {
                                 var305 = null;
                             } else {
                                 var305 = this._level.map;
                             }
                             if (var305 != null) {
+                                var var308: LevelMap;
                                 if (this._level == null) {
                                     var308 = null;
                                 } else {
                                     var308 = this._level.map;
                                 }
+                                var cx6: Int;
                                 cx6 = this.cx;
+                                var var313: Int;
                                 var313 = this.cy + 1;
+                                var var341: LevelMap;
+                                var var343: Int;
+                                var var344: Int;
                                 if (cx6 < 0 || cx6 >= var308.wid || var313 < 0 || var313 >= var308.hei || var308.collisions[cx6 + var313 * var308.wid] & 1 != 0) {
+                                    var yr2: Float;
                                     yr2 = this.yr;
+                                    var var27: LevelMap;
                                     if (this._level == null) {
                                         var27 = null;
                                     } else {
                                         var27 = this._level.map;
                                     }
+                                    var groundYr: Float;
                                     groundYr = var27.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                                     if (yr2 >= groundYr && this.dy == 0.0) {
                                         var359 = true;
@@ -12351,47 +12329,69 @@ class Mob extends Entity {
                         super.popError(GetText.inlineL113(Lang.t, "Yolo!", null), 11187413);
                     }
                 }
+                var pf5: Platform;
                 pf5 = super.get_pf();
+                var lMap4: LevelMap;
                 lMap4 = pf5.lMap;
+                var var399: Int;
                 var399 = pf5.left + pf5.wid - 1 + 1;
+                var walkY3: Int;
                 walkY3 = pf5.walkY;
+                var var446: Bool;
                 if (!(var399 < 0 || var399 >= lMap4.wid || walkY3 < 0 || walkY3 >= lMap4.hei || lMap4.collisions[var399 + walkY3 * lMap4.wid] & 1 != 0)) {
+                    var lMap5: LevelMap;
                     lMap5 = pf5.lMap;
+                    var var425: Int;
                     var425 = pf5.left + pf5.wid - 1 + 1;
+                    var var428: Int;
                     var428 = pf5.walkY + 1;
                     var446 = !(var425 < 0 || var425 >= lMap5.wid || var428 < 0 || var428 >= lMap5.hei || lMap5.collisions[var425 + var428 * lMap5.wid] & 1 != 0);
                 } else {
                     var446 = false;
                 }
+                var var455: Bool;
                 if (var446) {
+                    var cx7: Int;
                     cx7 = this.cx;
+                    var pf: Platform;
                     pf = super.get_pf();
                     var455 = cx7 >= pf.left + pf.wid - 1 - this.pfEndMinDist;
                 } else {
                     var455 = false;
                 }
+                var var50: Bool;
                 if (var455) {
                     if (this._level != null) {
+                        var var458: LevelMap;
                         if (this._level == null) {
                             var458 = null;
                         } else {
                             var458 = this._level.map;
                         }
                         if (var458 != null) {
+                            var var461: LevelMap;
                             if (this._level == null) {
                                 var461 = null;
                             } else {
                                 var461 = this._level.map;
                             }
+                            var cx8: Int;
                             cx8 = this.cx;
+                            var var466: Int;
                             var466 = this.cy + 1;
+                            var var499: LevelMap;
+                            var var501: Int;
+                            var var502: Int;
                             if (cx8 < 0 || cx8 >= var461.wid || var466 < 0 || var466 >= var461.hei || var461.collisions[cx8 + var466 * var461.wid] & 1 != 0) {
+                                var yr3: Float;
                                 yr3 = this.yr;
+                                var var34: LevelMap;
                                 if (this._level == null) {
                                     var34 = null;
                                 } else {
                                     var34 = this._level.map;
                                 }
+                                var groundYr2: Float;
                                 groundYr2 = var34.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                                 if (yr3 >= groundYr2 && this.dy == 0.0) {
                                     var50 = true;
@@ -12488,103 +12488,42 @@ class Mob extends Entity {
     }
 
     public function aggressiveTeleportAi(): Void {
-        var var8: LevelMap;
-        var var81: LevelMap;
-        var cx2: Int;
-        var var83: Int;
-        var yr2: Float;
-        var var13: LevelMap;
-        var groundYr: Float;
-        var var23: Bool;
-        var var107: LevelMap;
-        var var109: Int;
-        var var110: Int;
-        var var133: Float;
-        var var134: Float;
-        var var141: Float;
-        var var154: Float;
-        var var34: Bool;
-        var var44: Room;
-        var var195: LevelMap;
-        var aTarget2: Entity;
-        var var200: Room;
-        var var202: LevelMap;
-        var var206: Bool;
-        var x2: Int;
-        var var232: tool.DecisionHelper.DecisionElement;
-        var score2: Float;
-        var gameCd: Cooldown;
-        var var238: LevelMap;
-        var var255: Int;
-        var var271: tool.DecisionHelper.DecisionElement;
-        var var304: Int;
-        var var307: tool.DecisionHelper.DecisionElement;
-        var item2: Int;
-        var var334: tool.DecisionHelper.DecisionElement;
-        var var368: Int;
-        var var371: tool.DecisionHelper.DecisionElement;
-        var btTarget2: tool.CPoint;
-        var walkY2: Int;
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var gameCd2: Cooldown;
-        var var397: Int;
-        var btTargetCy: Int;
-        var var401: LevelMap;
-        var var408: Int;
-        var gameCd3: Cooldown;
-        var var457: Int;
-        var btTargetCy2: Int;
-        var var461: LevelMap;
-        var var468: Int;
-        var gameCd4: Cooldown;
-        var btTargetCx: Int;
-        var btTargetCy3: Int;
-        var var527: LevelMap;
-        var var534: Int;
-        var gameCd5: Cooldown;
-        var var591: Int;
-        var btTargetCy4: Int;
-        var var595: LevelMap;
-        var var602: Int;
-        var gameCd6: Cooldown;
-        var var659: Int;
-        var btTargetCy5: Int;
-        var var663: LevelMap;
-        var var670: Int;
-        var var742: Float;
-        var var744: Float;
-        var var754: Float;
-        var var769: Float;
-        var var72: Bool;
-        var eCd: tool.Cooldown;
-        var var802: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (super.get_pf() == null || this.aTarget == null || this.aTarget.get_pf() == null) {
             return;
         }
+        var var23: Bool;
         if (this.canTeleportNow() && !this.get_flying()) {
             if (this._level != null) {
+                var var8: LevelMap;
                 if (this._level == null) {
                     var8 = null;
                 } else {
                     var8 = this._level.map;
                 }
                 if (var8 != null) {
+                    var var81: LevelMap;
                     if (this._level == null) {
                         var81 = null;
                     } else {
                         var81 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var83: Int;
                     var83 = this.cy + 1;
+                    var var107: LevelMap;
+                    var var109: Int;
+                    var var110: Int;
                     if (cx2 < 0 || cx2 >= var81.wid || var83 < 0 || var83 >= var81.hei || var81.collisions[cx2 + var83 * var81.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var13: LevelMap;
                         if (this._level == null) {
                             var13 = null;
                         } else {
                             var13 = this._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var13.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
                             var23 = true;
@@ -12625,15 +12564,20 @@ class Mob extends Entity {
         } else {
             var23 = false;
         }
+        var var34: Bool;
         if (var23 && !this.aiLocked() && !this.moveBlocked() && this.aTarget.canBeDetected() && super.get_pf() != this.aTarget.get_pf()) {
             var aTarget3: Entity = this.aTarget;
+            var var133: Float;
             if (aTarget3 == null) {
                 var133 = 99999.0;
             } else {
+                var var134: Float;
                 if (aTarget3 == null) {
                     var134 = 99999.0;
                 } else {
+                    var var141: Float;
                     var141 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                    var var154: Float;
                     var154 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
                     var134 = var141 * var141 + var154 * var154;
                 }
@@ -12645,9 +12589,11 @@ class Mob extends Entity {
         }
         if (var34 && this.aggrTeleport.isReady() && !this.cd._hasSetS(318767104, 0.45, false) && !this.cd.fastCheck.exists(320864256)) {
             var aTarget4: Entity = this.aTarget;
+            var var44: Room;
             if (aTarget4._level == null) {
                 var44 = null;
             } else {
+                var var195: LevelMap;
                 if (aTarget4._level == null) {
                     var195 = null;
                 } else {
@@ -12655,11 +12601,15 @@ class Mob extends Entity {
                 }
                 var44 = var195.getRoomAt(aTarget4.cx, aTarget4.cy);
             }
+            var var206: Bool;
             if (var44 != null) {
+                var aTarget2: Entity;
                 aTarget2 = this.aTarget;
+                var var200: Room;
                 if (aTarget2._level == null) {
                     var200 = null;
                 } else {
+                    var var202: LevelMap;
                     if (aTarget2._level == null) {
                         var202 = null;
                     } else {
@@ -12678,6 +12628,7 @@ class Mob extends Entity {
             var pf: Platform = this.aTarget.get_pf();
             var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (x.hasNext()) {
+                var x2: Int;
                 x2 = x.next();
                 pfCells.push(x2);
             }
@@ -12685,14 +12636,19 @@ class Mob extends Entity {
             var dhElementsCount: Int = dh.elementsCount;
             for (var225 in 0...dhElementsCount) {
                 if (!dh.all[var225].out) {
+                    var var232: tool.DecisionHelper.DecisionElement;
                     var232 = dh.all[var225];
+                    var score2: Float;
                     score2 = var232.score;
+                    var gameCd: Cooldown;
                     gameCd = this._level.game.cd;
+                    var var238: LevelMap;
                     if (this._level == null) {
                         var238 = null;
                     } else {
                         var238 = this._level.map;
                     }
+                    var var255: Int;
                     var255 = 83886080 | (cast(dh.all[var225].item, Int) + this.aTarget.get_pf().walkY * var238.wid & 4194303);
                     var232.score = score2 + (gameCd.fastCheck.exists(var255) ? -20.0 : 0.0);
                 }
@@ -12700,6 +12656,7 @@ class Mob extends Entity {
             var dhElementsCount2: Int = dh.elementsCount;
             for (var262 in 0...dhElementsCount2) {
                 if (!dh.all[var262].out) {
+                    var var271: tool.DecisionHelper.DecisionElement;
                     var271 = dh.all[var262];
                     var271.score += (cast(dh.all[var262].item, Int) == this.aTarget.cx ? -10.0 : 0.0);
                 }
@@ -12707,7 +12664,9 @@ class Mob extends Entity {
             var dhElementsCount3: Int = dh.elementsCount;
             for (var288 in 0...dhElementsCount3) {
                 if (!dh.all[var288].out) {
+                    var var304: Int;
                     var304 = (cast(dh.all[var288].item, Int) : Int) - this.aTarget.cx;
+                    var var307: tool.DecisionHelper.DecisionElement;
                     var307 = dh.all[var288];
                     var307.score += ((var304 < 0 ? -var304 : var304) < 3 ? -5.0 : 0.0);
                 }
@@ -12715,7 +12674,9 @@ class Mob extends Entity {
             var dhElementsCount4: Int = dh.elementsCount;
             for (var318 in 0...dhElementsCount4) {
                 if (!dh.all[var318].out) {
+                    var item2: Int;
                     item2 = cast(dh.all[var318].item, Int);
+                    var var334: tool.DecisionHelper.DecisionElement;
                     var334 = dh.all[var318];
                     var334.score += (this.aTarget.dir == -1 && this.aTarget.cx < item2 || this.aTarget.dir == 1 && item2 < this.aTarget.cx ? 3.0 : 0.0);
                 }
@@ -12723,7 +12684,9 @@ class Mob extends Entity {
             var dhElementsCount5: Int = dh.elementsCount;
             for (var352 in 0...dhElementsCount5) {
                 if (!dh.all[var352].out) {
+                    var var368: Int;
                     var368 = (cast(dh.all[var352].item, Int) : Int) - this.aTarget.cx;
+                    var var371: tool.DecisionHelper.DecisionElement;
                     var371 = dh.all[var352];
                     var371.score += -(var368 < 0 ? -var368 : var368);
                 }
@@ -12733,70 +12696,103 @@ class Mob extends Entity {
                 if (this.btTarget == null) {
                     this.btTarget = new tool.CPoint(0, 0);
                 }
+                var btTarget2: tool.CPoint;
                 btTarget2 = this.btTarget;
+                var walkY2: Int;
                 walkY2 = this.aTarget.get_pf().walkY;
                 btTarget2.cx = cast(x1, Int);
                 btTarget2.cy = walkY2;
+                var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                 inf = this.getEliteSkillInfos("aggressiveTeleport");
+                var gameCd2: Cooldown;
                 gameCd2 = this._level.game.cd;
+                var var397: Int;
                 var397 = this.btTarget.cx + -2;
+                var btTargetCy: Int;
                 btTargetCy = this.btTarget.cy;
+                var var401: LevelMap;
                 if (this._level == null) {
                     var401 = null;
                 } else {
                     var401 = this._level.map;
                 }
+                var var408: Int;
                 var408 = 83886080 | (var397 + btTargetCy * var401.wid & 4194303);
                 gameCd2._setCd(var408, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                var gameCd3: Cooldown;
                 gameCd3 = this._level.game.cd;
+                var var457: Int;
                 var457 = this.btTarget.cx + -1;
+                var btTargetCy2: Int;
                 btTargetCy2 = this.btTarget.cy;
+                var var461: LevelMap;
                 if (this._level == null) {
                     var461 = null;
                 } else {
                     var461 = this._level.map;
                 }
+                var var468: Int;
                 var468 = 83886080 | (var457 + btTargetCy2 * var461.wid & 4194303);
                 gameCd3._setCd(var468, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                var gameCd4: Cooldown;
                 gameCd4 = this._level.game.cd;
+                var btTargetCx: Int;
                 btTargetCx = this.btTarget.cx;
+                var btTargetCy3: Int;
                 btTargetCy3 = this.btTarget.cy;
+                var var527: LevelMap;
                 if (this._level == null) {
                     var527 = null;
                 } else {
                     var527 = this._level.map;
                 }
+                var var534: Int;
                 var534 = 83886080 | (btTargetCx + btTargetCy3 * var527.wid & 4194303);
                 gameCd4._setCd(var534, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                var gameCd5: Cooldown;
                 gameCd5 = this._level.game.cd;
+                var var591: Int;
                 var591 = this.btTarget.cx + 1;
+                var btTargetCy4: Int;
                 btTargetCy4 = this.btTarget.cy;
+                var var595: LevelMap;
                 if (this._level == null) {
                     var595 = null;
                 } else {
                     var595 = this._level.map;
                 }
+                var var602: Int;
                 var602 = 83886080 | (var591 + btTargetCy4 * var595.wid & 4194303);
                 gameCd5._setCd(var602, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                var gameCd6: Cooldown;
                 gameCd6 = this._level.game.cd;
+                var var659: Int;
                 var659 = this.btTarget.cx + 2;
+                var btTargetCy5: Int;
                 btTargetCy5 = this.btTarget.cy;
+                var var663: LevelMap;
                 if (this._level == null) {
                     var663 = null;
                 } else {
                     var663 = this._level.map;
                 }
+                var var670: Int;
                 var670 = 83886080 | (var659 + btTargetCy5 * var663.wid & 4194303);
                 gameCd6._setCd(var670, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
                 for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+                    var var72: Bool;
                     if (!this.cd.fastCheck.exists(322961408) && e != this && e.life > 0 && !e.destroyed && e.aTarget == null && this._level.game.infection.mobTpWithNeighbourRange.isActive) {
+                        var var742: Float;
                         if (e == null) {
                             var742 = 99999.0;
                         } else {
+                            var var744: Float;
                             if (e == null) {
                                 var744 = 99999.0;
                             } else {
+                                var var754: Float;
                                 var754 = this.cx + this.xr - (e.cx + e.xr);
+                                var var769: Float;
                                 var769 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                                 var744 = var754 * var754 + var769 * var769;
                             }
@@ -12813,8 +12809,11 @@ class Mob extends Entity {
                         }
                     } else {
                         if (e != this && e.life > 0 && !e.destroyed && e._team == this._team && e.canUseAggressiveTeleport()) {
+                            var eCd: tool.Cooldown;
                             eCd = e.cd;
+                            var var802: Float;
                             var802 = Math.ffloor(cast(inf.props.lock, Float) * (0.8 + Math.random() * 0.3999999999999999) * e.cd.baseFps * 1000.0) / 1000.0;
+                            var get3: tool.Cooldown.CdInst;
                             get3 = eCd.fastCheck.get(320864256);
                             if (get3 != null && var802 < get3.frames && false) {
                                 continue;
@@ -12829,6 +12828,7 @@ class Mob extends Entity {
                                 if (get3 != null) {
                                     get3.frames = var802;
                                 } else {
+                                    var cdInst2: tool.Cooldown.CdInst;
                                     cdInst2 = new tool.Cooldown.CdInst(320864256, var802);
                                     eCd.fastCheck.set(320864256, cdInst2);
                                     eCd.cdList.push(cdInst2);
@@ -12843,8 +12843,8 @@ class Mob extends Entity {
     }
 
     public function onEliteTeleport(r: Float): Void {
-        var var52: Int;
         this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.etTarget.cx + 0.5) * 24.0, (this.etTarget.cy + 0.5) * 24.0, 9711313);
+        var var52: Int;
         if (this.etTarget.cx > this.cx) {
             var52 = 1;
         } else {
@@ -12867,33 +12867,23 @@ class Mob extends Entity {
     }
 
     public function eliteTeleportAi(): Void {
-        var var8: Float;
-        var var50: Float;
-        var var56: Float;
-        var var69: Float;
-        var var17: Bool;
-        var x2: Int;
-        var var128: tool.DecisionHelper.DecisionElement;
-        var var159: Int;
-        var var161: tool.DecisionHelper.DecisionElement;
-        var item2: Int;
-        var var188: tool.DecisionHelper.DecisionElement;
-        var var222: Int;
-        var var225: tool.DecisionHelper.DecisionElement;
-        var etTarget2: tool.CPoint;
-        var walkY2: Int;
         if (super.get_pf() == null || this.aTarget == null || this.aTarget.get_pf() == null) {
             return;
         }
+        var var17: Bool;
         if (this.canTeleportNow() && !this.get_flying() && super.get_pf() != this.aTarget.get_pf()) {
             var aTarget2: Entity = this.aTarget;
+            var var8: Float;
             if (aTarget2 == null) {
                 var8 = 99999.0;
             } else {
+                var var50: Float;
                 if (aTarget2 == null) {
                     var50 = 99999.0;
                 } else {
+                    var var56: Float;
                     var56 = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
+                    var var69: Float;
                     var69 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei);
                     var50 = var56 * var56 + var69 * var69;
                 }
@@ -12908,6 +12898,7 @@ class Mob extends Entity {
             var pf: Platform = this.aTarget.get_pf();
             var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (x.hasNext()) {
+                var x2: Int;
                 x2 = x.next();
                 pfCells.push(x2);
             }
@@ -12915,6 +12906,7 @@ class Mob extends Entity {
             var dhElementsCount: Int = dh.elementsCount;
             for (var122 in 0...dhElementsCount) {
                 if (!dh.all[var122].out) {
+                    var var128: tool.DecisionHelper.DecisionElement;
                     var128 = dh.all[var122];
                     var128.score += (cast(dh.all[var122].item, Int) == this.aTarget.cx ? -10.0 : 0.0);
                 }
@@ -12922,7 +12914,9 @@ class Mob extends Entity {
             var dhElementsCount2: Int = dh.elementsCount;
             for (var143 in 0...dhElementsCount2) {
                 if (!dh.all[var143].out) {
+                    var var159: Int;
                     var159 = (cast(dh.all[var143].item, Int) : Int) - this.aTarget.cx;
+                    var var161: tool.DecisionHelper.DecisionElement;
                     var161 = dh.all[var143];
                     var161.score += ((var159 < 0 ? -var159 : var159) < 3 ? -5.0 : 0.0);
                 }
@@ -12930,7 +12924,9 @@ class Mob extends Entity {
             var dhElementsCount3: Int = dh.elementsCount;
             for (var172 in 0...dhElementsCount3) {
                 if (!dh.all[var172].out) {
+                    var item2: Int;
                     item2 = cast(dh.all[var172].item, Int);
+                    var var188: tool.DecisionHelper.DecisionElement;
                     var188 = dh.all[var172];
                     var188.score += (this.aTarget.dir == -1 && this.aTarget.cx < item2 || this.aTarget.dir == 1 && item2 < this.aTarget.cx ? 3.0 : 0.0);
                 }
@@ -12938,7 +12934,9 @@ class Mob extends Entity {
             var dhElementsCount4: Int = dh.elementsCount;
             for (var206 in 0...dhElementsCount4) {
                 if (!dh.all[var206].out) {
+                    var var222: Int;
                     var222 = (cast(dh.all[var206].item, Int) : Int) - this.aTarget.cx;
+                    var var225: tool.DecisionHelper.DecisionElement;
                     var225 = dh.all[var206];
                     var225.score += -(var222 < 0 ? -var222 : var222);
                 }
@@ -12948,7 +12946,9 @@ class Mob extends Entity {
                 if (this.etTarget == null) {
                     this.etTarget = new tool.CPoint(0, 0);
                 }
+                var etTarget2: tool.CPoint;
                 etTarget2 = this.etTarget;
+                var walkY2: Int;
                 walkY2 = this.aTarget.get_pf().walkY;
                 etTarget2.cx = cast(x1, Int);
                 etTarget2.cy = walkY2;
@@ -12958,67 +12958,6 @@ class Mob extends Entity {
     }
 
     public function necromancedTeleportAi(): Void {
-        var var11: LevelMap;
-        var var85: LevelMap;
-        var cx2: Int;
-        var var87: Int;
-        var yr2: Float;
-        var var16: LevelMap;
-        var groundYr: Float;
-        var var26: Bool;
-        var var111: LevelMap;
-        var var113: Int;
-        var var114: Int;
-        var var137: Float;
-        var var138: Float;
-        var var145: Float;
-        var var158: Float;
-        var var36: Bool;
-        var x2: Int;
-        var var221: tool.DecisionHelper.DecisionElement;
-        var score2: Float;
-        var gameCd: Cooldown;
-        var var228: LevelMap;
-        var var245: Int;
-        var var261: tool.DecisionHelper.DecisionElement;
-        var var294: Int;
-        var var297: tool.DecisionHelper.DecisionElement;
-        var item2: Int;
-        var var324: tool.DecisionHelper.DecisionElement;
-        var var358: Int;
-        var var361: tool.DecisionHelper.DecisionElement;
-        var btTarget2: tool.CPoint;
-        var walkY2: Int;
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var gameCd2: Cooldown;
-        var var386: Int;
-        var btTargetCy: Int;
-        var var390: LevelMap;
-        var var397: Int;
-        var gameCd3: Cooldown;
-        var var445: Int;
-        var btTargetCy2: Int;
-        var var449: LevelMap;
-        var var456: Int;
-        var gameCd4: Cooldown;
-        var btTargetCx: Int;
-        var btTargetCy3: Int;
-        var var515: LevelMap;
-        var var522: Int;
-        var gameCd5: Cooldown;
-        var var579: Int;
-        var btTargetCy4: Int;
-        var var583: LevelMap;
-        var var590: Int;
-        var gameCd6: Cooldown;
-        var var647: Int;
-        var btTargetCy5: Int;
-        var var651: LevelMap;
-        var var658: Int;
-        var eCd: tool.Cooldown;
-        var var739: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (this._level.game.hero == null) {
             return;
         }
@@ -13028,28 +12967,39 @@ class Mob extends Entity {
         if (!(super.get_pf() != null && this.aTarget.get_pf() != null) || this._level.game.user.br_hasAggressiveMobs()) {
             return;
         }
+        var var26: Bool;
         if (this.canTeleportNow() && !this.get_flying()) {
             if (this._level != null) {
+                var var11: LevelMap;
                 if (this._level == null) {
                     var11 = null;
                 } else {
                     var11 = this._level.map;
                 }
                 if (var11 != null) {
+                    var var85: LevelMap;
                     if (this._level == null) {
                         var85 = null;
                     } else {
                         var85 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var87: Int;
                     var87 = this.cy + 1;
+                    var var111: LevelMap;
+                    var var113: Int;
+                    var var114: Int;
                     if (cx2 < 0 || cx2 >= var85.wid || var87 < 0 || var87 >= var85.hei || var85.collisions[cx2 + var87 * var85.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var16: LevelMap;
                         if (this._level == null) {
                             var16 = null;
                         } else {
                             var16 = this._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var16.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr2 >= groundYr && this.dy == 0.0) {
                             var26 = true;
@@ -13090,15 +13040,20 @@ class Mob extends Entity {
         } else {
             var26 = false;
         }
+        var var36: Bool;
         if (var26 && !this.aiLocked() && !this.moveBlocked() && this.aTarget.canBeDetected() && super.get_pf() != this.aTarget.get_pf()) {
             var aTarget2: Entity = this.aTarget;
+            var var137: Float;
             if (aTarget2 == null) {
                 var137 = 99999.0;
             } else {
+                var var138: Float;
                 if (aTarget2 == null) {
                     var138 = 99999.0;
                 } else {
+                    var var145: Float;
                     var145 = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
+                    var var158: Float;
                     var158 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei);
                     var138 = var145 * var145 + var158 * var158;
                 }
@@ -13113,6 +13068,7 @@ class Mob extends Entity {
             var pf: Platform = this.aTarget.get_pf();
             var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
             while (x.hasNext()) {
+                var x2: Int;
                 x2 = x.next();
                 pfCells.push(x2);
             }
@@ -13120,14 +13076,19 @@ class Mob extends Entity {
             var dhElementsCount: Int = dh.elementsCount;
             for (var214 in 0...dhElementsCount) {
                 if (!dh.all[var214].out) {
+                    var var221: tool.DecisionHelper.DecisionElement;
                     var221 = dh.all[var214];
+                    var score2: Float;
                     score2 = var221.score;
+                    var gameCd: Cooldown;
                     gameCd = this._level.game.cd;
+                    var var228: LevelMap;
                     if (this._level == null) {
                         var228 = null;
                     } else {
                         var228 = this._level.map;
                     }
+                    var var245: Int;
                     var245 = 83886080 | (cast(dh.all[var214].item, Int) + this.aTarget.get_pf().walkY * var228.wid & 4194303);
                     var221.score = score2 + (gameCd.fastCheck.exists(var245) ? -20.0 : 0.0);
                 }
@@ -13135,6 +13096,7 @@ class Mob extends Entity {
             var dhElementsCount2: Int = dh.elementsCount;
             for (var252 in 0...dhElementsCount2) {
                 if (!dh.all[var252].out) {
+                    var var261: tool.DecisionHelper.DecisionElement;
                     var261 = dh.all[var252];
                     var261.score += (cast(dh.all[var252].item, Int) == this.aTarget.cx ? -10.0 : 0.0);
                 }
@@ -13142,7 +13104,9 @@ class Mob extends Entity {
             var dhElementsCount3: Int = dh.elementsCount;
             for (var278 in 0...dhElementsCount3) {
                 if (!dh.all[var278].out) {
+                    var var294: Int;
                     var294 = (cast(dh.all[var278].item, Int) : Int) - this.aTarget.cx;
+                    var var297: tool.DecisionHelper.DecisionElement;
                     var297 = dh.all[var278];
                     var297.score += ((var294 < 0 ? -var294 : var294) < 3 ? -5.0 : 0.0);
                 }
@@ -13150,7 +13114,9 @@ class Mob extends Entity {
             var dhElementsCount4: Int = dh.elementsCount;
             for (var308 in 0...dhElementsCount4) {
                 if (!dh.all[var308].out) {
+                    var item2: Int;
                     item2 = cast(dh.all[var308].item, Int);
+                    var var324: tool.DecisionHelper.DecisionElement;
                     var324 = dh.all[var308];
                     var324.score += (this.aTarget.dir == -1 && this.aTarget.cx < item2 || this.aTarget.dir == 1 && item2 < this.aTarget.cx ? 3.0 : 0.0);
                 }
@@ -13158,7 +13124,9 @@ class Mob extends Entity {
             var dhElementsCount5: Int = dh.elementsCount;
             for (var342 in 0...dhElementsCount5) {
                 if (!dh.all[var342].out) {
+                    var var358: Int;
                     var358 = (cast(dh.all[var342].item, Int) : Int) - this.aTarget.cx;
+                    var var361: tool.DecisionHelper.DecisionElement;
                     var361 = dh.all[var342];
                     var361.score += -(var358 < 0 ? -var358 : var358);
                 }
@@ -13168,66 +13136,97 @@ class Mob extends Entity {
                 if (this.btTarget == null) {
                     this.btTarget = new tool.CPoint(0, 0);
                 }
+                var btTarget2: tool.CPoint;
                 btTarget2 = this.btTarget;
+                var walkY2: Int;
                 walkY2 = this.aTarget.get_pf().walkY;
                 btTarget2.cx = cast(x1, Int);
                 btTarget2.cy = walkY2;
+                var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                 inf = this.getEliteSkillInfos("necromancedTeleport");
                 if (inf != null) {
+                    var gameCd2: Cooldown;
                     gameCd2 = this._level.game.cd;
+                    var var386: Int;
                     var386 = this.btTarget.cx + -2;
+                    var btTargetCy: Int;
                     btTargetCy = this.btTarget.cy;
+                    var var390: LevelMap;
                     if (this._level == null) {
                         var390 = null;
                     } else {
                         var390 = this._level.map;
                     }
+                    var var397: Int;
                     var397 = 83886080 | (var386 + btTargetCy * var390.wid & 4194303);
                     gameCd2._setCd(var397, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                    var gameCd3: Cooldown;
                     gameCd3 = this._level.game.cd;
+                    var var445: Int;
                     var445 = this.btTarget.cx + -1;
+                    var btTargetCy2: Int;
                     btTargetCy2 = this.btTarget.cy;
+                    var var449: LevelMap;
                     if (this._level == null) {
                         var449 = null;
                     } else {
                         var449 = this._level.map;
                     }
+                    var var456: Int;
                     var456 = 83886080 | (var445 + btTargetCy2 * var449.wid & 4194303);
                     gameCd3._setCd(var456, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                    var gameCd4: Cooldown;
                     gameCd4 = this._level.game.cd;
+                    var btTargetCx: Int;
                     btTargetCx = this.btTarget.cx;
+                    var btTargetCy3: Int;
                     btTargetCy3 = this.btTarget.cy;
+                    var var515: LevelMap;
                     if (this._level == null) {
                         var515 = null;
                     } else {
                         var515 = this._level.map;
                     }
+                    var var522: Int;
                     var522 = 83886080 | (btTargetCx + btTargetCy3 * var515.wid & 4194303);
                     gameCd4._setCd(var522, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                    var gameCd5: Cooldown;
                     gameCd5 = this._level.game.cd;
+                    var var579: Int;
                     var579 = this.btTarget.cx + 1;
+                    var btTargetCy4: Int;
                     btTargetCy4 = this.btTarget.cy;
+                    var var583: LevelMap;
                     if (this._level == null) {
                         var583 = null;
                     } else {
                         var583 = this._level.map;
                     }
+                    var var590: Int;
                     var590 = 83886080 | (var579 + btTargetCy4 * var583.wid & 4194303);
                     gameCd5._setCd(var590, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
+                    var gameCd6: Cooldown;
                     gameCd6 = this._level.game.cd;
+                    var var647: Int;
                     var647 = this.btTarget.cx + 2;
+                    var btTargetCy5: Int;
                     btTargetCy5 = this.btTarget.cy;
+                    var var651: LevelMap;
                     if (this._level == null) {
                         var651 = null;
                     } else {
                         var651 = this._level.map;
                     }
+                    var var658: Int;
                     var658 = 83886080 | (var647 + btTargetCy5 * var651.wid & 4194303);
                     gameCd6._setCd(var658, cast(inf.props.stayDuration, Float) * this._level.game.cd.baseFps, null);
                     for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
                         if (e != this && e.life > 0 && !e.destroyed && e._team == this._team && e.canUseAggressiveTeleport()) {
+                            var eCd: tool.Cooldown;
                             eCd = e.cd;
+                            var var739: Float;
                             var739 = Math.ffloor(cast(inf.props.lock, Float) * (0.8 + Math.random() * 0.3999999999999999) * e.cd.baseFps * 1000.0) / 1000.0;
+                            var get3: tool.Cooldown.CdInst;
                             get3 = eCd.fastCheck.get(320864256);
                             if (get3 != null && var739 < get3.frames && false) {
                                 continue;
@@ -13242,6 +13241,7 @@ class Mob extends Entity {
                                 if (get3 != null) {
                                     get3.frames = var739;
                                 } else {
+                                    var cdInst2: tool.Cooldown.CdInst;
                                     cdInst2 = new tool.Cooldown.CdInst(320864256, var739);
                                     eCd.fastCheck.set(320864256, cdInst2);
                                     eCd.cdList.push(cdInst2);
@@ -13282,9 +13282,6 @@ class Mob extends Entity {
     }
 
     public function eliteAnger(enableBump: Bool = false): Void {
-        var e: tool.Team.TeamIterator;
-        var var67: tool.Team;
-        var e1: Entity;
         if (this.affects[35].length > 0) {
             return;
         }
@@ -13298,13 +13295,16 @@ class Mob extends Entity {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEvent((cast loader.loadCache("sfx/enm/enm_elite_phase.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         if (enableBump) {
+            var e: tool.Team.TeamIterator;
             if (this._team == null) {
                 e = null;
             } else {
+                var var67: tool.Team;
                 var67 = this._team;
                 e = var67.opponentsIterator.reset(var67);
             }
             while (e.hasNext()) {
+                var e1: Entity;
                 e1 = e.next();
                 e1.setAffectS(8, 0.35);
                 e1.bumpAwayFrom(this, 1.6, null);
@@ -13313,35 +13313,35 @@ class Mob extends Entity {
     }
 
     public function getNearestEtheralDoor(): en.active.EtheralDoorSocle {
-        var var11: Float;
-        var var27: Float;
-        var var35: Float;
-        var var41: Float;
-        var var49: Float;
-        var var58: Float;
-        var var64: Float;
-        var var74: Float;
-        var var80: Float;
-        var var90: Float;
-        var var20: Bool;
         var nearestDoor: en.active.EtheralDoorSocle = null;
         for (door in (cast pr.Level.inlineL41(this._level.entitiesByClass, 58953) : Array<en.active.EtheralDoorSocle>)) {
+            var var20: Bool;
             if (nearestDoor != null) {
+                var var11: Float;
                 if (door == null) {
                     var11 = 99999.0;
                 } else {
+                    var var27: Float;
                     var27 = (this.cx + this.xr) * 24.0;
+                    var var35: Float;
                     var35 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var var41: Float;
                     var41 = (door.cx + door.xr) * 24.0;
+                    var var49: Float;
                     var49 = (door.cy + door.yr) * 24.0 - door.hei * 0.5;
                     var11 = Math.sqrt((var27 - var41) * (var27 - var41) + (var35 - var49) * (var35 - var49));
                 }
+                var var58: Float;
                 if (nearestDoor == null) {
                     var58 = 99999.0;
                 } else {
+                    var var64: Float;
                     var64 = (this.cx + this.xr) * 24.0;
+                    var var74: Float;
                     var74 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var var80: Float;
                     var80 = (nearestDoor.cx + nearestDoor.xr) * 24.0;
+                    var var90: Float;
                     var90 = (nearestDoor.cy + nearestDoor.yr) * 24.0 - nearestDoor.hei * 0.5;
                     var58 = Math.sqrt((var64 - var80) * (var64 - var80) + (var74 - var90) * (var74 - var90));
                 }
@@ -13373,111 +13373,6 @@ class Mob extends Entity {
 
     public function inDetectArea(e: Entity): Bool {
         var d: Float;
-        var var78: Float;
-        var var79: Float;
-        var var86: Float;
-        var var99: Float;
-        var var22: Bool;
-        var var28: Bool;
-        var var27: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var var134: Bool;
-        var var143: Int;
-        var var156: Int;
-        var var165: Int;
-        var var178: Int;
-        var var179: Int;
-        var var37: Int;
-        var var38: Int;
-        var var39: Int;
-        var var181: LevelMap;
-        var var30: LevelMap;
-        var var45: Bool;
-        var var267: LevelMap;
-        var var269: Int;
-        var var272: Int;
-        var var47: Bool;
-        var var48: SpotFlags;
-        var var280: Int;
-        var var286: LevelMap;
-        var var43: LevelMap;
-        var var49: Bool;
-        var var377: LevelMap;
-        var var379: Int;
-        var var382: Int;
-        var var50: Bool;
-        var var387: SpotFlags;
-        var var391: Int;
-        var var396: Bool;
-        var var399: Int;
-        var var400: Int;
-        var var402: Int;
-        var var404: Int;
-        var var405: Bool;
-        var var406: Int;
-        var var407: Int;
-        var var408: Int;
-        var var409: Int;
-        var var411: Int;
-        var var415: Int;
-        var var54: Int;
-        var var55: Int;
-        var var416: Bool;
-        var var57: Int;
-        var var419: LevelMap;
-        var wid2: Int;
-        var var438: Bool;
-        var wid3: Int;
-        var var452: LevelMap;
-        var var63: Bool;
-        var var506: LevelMap;
-        var var508: Int;
-        var wid4: Int;
-        var var511: Int;
-        var var65: Bool;
-        var var516: SpotFlags;
-        var var520: Int;
-        var var526: Int;
-        var var532: Int;
-        var var535: LevelMap;
-        var wid5: Int;
-        var var557: Bool;
-        var wid6: Int;
-        var var571: LevelMap;
-        var var626: Bool;
-        var var628: LevelMap;
-        var var630: Int;
-        var wid7: Int;
-        var var633: Int;
-        var var636: Bool;
-        var var639: SpotFlags;
-        var var643: Int;
-        var var649: Int;
-        var var653: Int;
-        var var654: Int;
-        var var655: Int;
-        var var656: Int;
-        var var66: ((Int, Int) -> Bool);
-        var var660: Int;
-        var var661: Int;
-        var var663: Int;
-        var var665: Int;
-        var var666: Bool;
-        var var667: Int;
-        var var668: Int;
-        var var669: Int;
-        var var670: Int;
-        var var674: Int;
-        var var678: Int;
-        var var679: Int;
-        var var680: Int;
-        var var681: Bool;
-        var var684: Int;
-        var var688: Int;
-        var var694: Int;
-        var var698: Int;
-        var var704: LevelMap;
         if (!this._level.game.user.br_hasAggressiveMobs() && !this.isFacing(e)) {
             d = this.detectRangeBehind;
         } else {
@@ -13486,14 +13381,19 @@ class Mob extends Entity {
         if (this.affects[33].length > 0) {
             d = 4.0;
         }
+        var var22: Bool;
         if (e.cy >= this.cy - 2 && this.cy + 1 >= e.cy) {
+            var var78: Float;
             if (e == null) {
                 var78 = 99999.0;
             } else {
+                var var79: Float;
                 if (e == null) {
                     var79 = 99999.0;
                 } else {
+                    var var86: Float;
                     var86 = this.cx + this.xr - (e.cx + e.xr);
+                    var var99: Float;
                     var99 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     var79 = var86 * var86 + var99 * var99;
                 }
@@ -13503,37 +13403,53 @@ class Mob extends Entity {
         } else {
             var22 = false;
         }
+        var var134: Bool;
         if (var22) {
             var seeThroughOneWays2: Bool = this.seeThroughOneWays(e);
+            var var28: Bool;
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var28 = false;
             } else {
+                var var27: LevelMap;
                 if (this._level == null) {
                     var27 = null;
                 } else {
                     var27 = this._level.map;
                 }
+                var eCx: Int;
                 eCx = e.cx;
+                var eCy: Int;
                 eCy = e.cy;
                 var28 = eCx < 0 || eCx >= var27.wid || eCy < 0 || eCy >= var27.hei || var27.collisions[eCx + eCy * var27.wid] & 1 != 0;
             }
             if (var28) {
                 var134 = this.sightCheckCase(e.cx - 1, e.cy, false, null) || this.sightCheckCase(e.cx + 1, e.cy, false, null);
             } else {
+                var var143: Int;
                 var143 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var var156: Int;
                 var156 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var var165: Int;
                 var165 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                var var178: Int;
                 var178 = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                 if (null != null) {
+                    var var179: Int;
                     var179 = var143;
+                    var var37: Int;
                     var37 = var156;
+                    var var38: Int;
                     var38 = var165;
+                    var var39: Int;
                     var39 = var178;
+                    var var181: LevelMap;
                     if (this._level == null) {
                         var181 = null;
                     } else {
                         var181 = this._level.map;
                     }
+                    var var30: LevelMap;
+                    var var45: Bool;
                     if (var143 >= 0 && var143 < var181.wid && var156 >= 0 && var156 < var181.hei) {
                         if (var143 < 0 || var143 >= var181.wid || var156 < 0 || var156 >= var181.hei || var181.collisions[var143 + var156 * var181.wid] & 1 != 0 && var181.collisions[var143 + var156 * var181.wid] & 4 == 0) {
                             if (seeThroughOneWays2) {
@@ -13585,19 +13501,25 @@ class Mob extends Entity {
                             var45 = false;
                         }
                     }
+                    var var47: Bool;
                     if (!var45) {
+                        var var267: LevelMap;
                         if (this._level == null) {
                             var267 = null;
                         } else {
                             var267 = this._level.map;
                         }
+                        var var269: Int;
                         var269 = cast(null, Int);
+                        var var272: Int;
                         var272 = var143 + var156 * var267.wid;
                         if (var272 >= var267.fastSpots.length) {
                             var47 = false;
                         } else {
+                            var var48: SpotFlags;
                             var48 = var267.fastSpots[var272];
                             if (var48 != null) {
+                                var var280: Int;
                                 if (var269 > 31) {
                                     var280 = var48.high;
                                 } else {
@@ -13611,12 +13533,16 @@ class Mob extends Entity {
                     } else {
                         var47 = true;
                     }
+                    var var396: Bool;
                     if (var47) {
+                        var var286: LevelMap;
                         if (this._level == null) {
                             var286 = null;
                         } else {
                             var286 = this._level.map;
                         }
+                        var var43: LevelMap;
+                        var var49: Bool;
                         if (var165 >= 0 && var165 < var286.wid && var178 >= 0 && var178 < var286.hei) {
                             if (var165 < 0 || var165 >= var286.wid || var178 < 0 || var178 >= var286.hei || var286.collisions[var165 + var178 * var286.wid] & 1 != 0 && var286.collisions[var165 + var178 * var286.wid] & 4 == 0) {
                                 if (seeThroughOneWays2) {
@@ -13668,19 +13594,25 @@ class Mob extends Entity {
                                 var49 = false;
                             }
                         }
+                        var var50: Bool;
                         if (!var49) {
+                            var var377: LevelMap;
                             if (this._level == null) {
                                 var377 = null;
                             } else {
                                 var377 = this._level.map;
                             }
+                            var var379: Int;
                             var379 = cast(null, Int);
+                            var var382: Int;
                             var382 = var165 + var178 * var377.wid;
                             if (var382 >= var377.fastSpots.length) {
                                 var50 = false;
                             } else {
+                                var var387: SpotFlags;
                                 var387 = var377.fastSpots[var382];
                                 if (var387 != null) {
+                                    var var391: Int;
                                     if (var379 > 31) {
                                         var391 = var387.high;
                                     } else {
@@ -13701,10 +13633,15 @@ class Mob extends Entity {
                     if (var396) {
                         var134 = false;
                     } else {
+                        var var399: Int;
                         var399 = var178 - var156;
+                        var var400: Int;
                         var400 = var165 - var143;
+                        var var402: Int;
                         var402 = (var399 < 0 ? -var399 : var399);
+                        var var404: Int;
                         var404 = (var400 < 0 ? -var400 : var400);
+                        var var405: Bool;
                         var405 = var402 > var404;
                         if (var402 > var404) {
                             var179 = var156;
@@ -13713,36 +13650,52 @@ class Mob extends Entity {
                             var39 = var165;
                         }
                         if (var38 < var179) {
+                            var var406: Int;
                             var406 = var179;
                             var179 = var38;
                             var38 = var406;
+                            var var407: Int;
                             var407 = var37;
                             var37 = var39;
                             var39 = var407;
                         }
+                        var var408: Int;
                         var408 = var38 - var179;
+                        var var409: Int;
                         var409 = var39 - var37;
+                        var var411: Int;
                         var411 = Math.floor((var39 - var37 < 0 ? -var409 : var409));
+                        var var415: Int;
                         var415 = Math.floor(var408 / 2.0);
+                        var var54: Int;
                         var54 = var37;
+                        var var55: Int;
                         var55 = (var37 < var39 ? 1 : -1);
+                        var var416: Bool;
                         var416 = true;
                         if (var405) {
+                            var var57: Int;
                             var57 = var38 + 1;
                             for (var417 in var179...var57) {
+                                var var419: LevelMap;
                                 if (this._level == null) {
                                     var419 = null;
                                 } else {
                                     var419 = this._level.map;
                                 }
+                                var var452: LevelMap;
+                                var var63: Bool;
                                 if (var54 >= 0 && var54 < var419.wid && var417 >= 0 && var417 < var419.hei) {
+                                    var var438: Bool;
                                     if (var54 >= 0 && var54 < var419.wid && var417 >= 0 && var417 < var419.hei) {
+                                        var wid2: Int;
                                         wid2 = var419.wid;
                                         var438 = var419.collisions[var54 + var417 * var419.wid] & 1 != 0;
                                     } else {
                                         var438 = true;
                                     }
                                     if (var438) {
+                                        var wid3: Int;
                                         wid3 = var419.wid;
                                         if (var419.collisions[var54 + var417 * var419.wid] & 4 == 0) {
                                             if (seeThroughOneWays2) {
@@ -13797,20 +13750,27 @@ class Mob extends Entity {
                                         var63 = false;
                                     }
                                 }
+                                var var65: Bool;
                                 if (!var63) {
+                                    var var506: LevelMap;
                                     if (this._level == null) {
                                         var506 = null;
                                     } else {
                                         var506 = this._level.map;
                                     }
+                                    var var508: Int;
                                     var508 = cast(null, Int);
+                                    var wid4: Int;
                                     wid4 = var506.wid;
+                                    var var511: Int;
                                     var511 = var54 + var417 * var506.wid;
                                     if (var511 >= var506.fastSpots.length) {
                                         var65 = false;
                                     } else {
+                                        var var516: SpotFlags;
                                         var516 = var506.fastSpots[var511];
                                         if (var516 != null) {
+                                            var var520: Int;
                                             if (var508 > 31) {
                                                 var520 = var516.high;
                                             } else {
@@ -13828,6 +13788,7 @@ class Mob extends Entity {
                                     var416 = false;
                                     break;
                                 }
+                                var var526: Int;
                                 var526 = var415 - var411;
                                 var415 = var526;
                                 if (var526 < 0) {
@@ -13836,21 +13797,28 @@ class Mob extends Entity {
                                 }
                             }
                         } else {
+                            var var532: Int;
                             var532 = var38 + 1;
                             for (var533 in var179...var532) {
+                                var var535: LevelMap;
                                 if (this._level == null) {
                                     var535 = null;
                                 } else {
                                     var535 = this._level.map;
                                 }
+                                var var571: LevelMap;
+                                var var626: Bool;
                                 if (var533 >= 0 && var533 < var535.wid && var54 >= 0 && var54 < var535.hei) {
+                                    var var557: Bool;
                                     if (var533 >= 0 && var533 < var535.wid && var54 >= 0 && var54 < var535.hei) {
+                                        var wid5: Int;
                                         wid5 = var535.wid;
                                         var557 = var535.collisions[var533 + var54 * var535.wid] & 1 != 0;
                                     } else {
                                         var557 = true;
                                     }
                                     if (var557) {
+                                        var wid6: Int;
                                         wid6 = var535.wid;
                                         if (var535.collisions[var533 + var54 * var535.wid] & 4 == 0) {
                                             if (seeThroughOneWays2) {
@@ -13905,20 +13873,27 @@ class Mob extends Entity {
                                         var626 = false;
                                     }
                                 }
+                                var var636: Bool;
                                 if (!var626) {
+                                    var var628: LevelMap;
                                     if (this._level == null) {
                                         var628 = null;
                                     } else {
                                         var628 = this._level.map;
                                     }
+                                    var var630: Int;
                                     var630 = cast(null, Int);
+                                    var wid7: Int;
                                     wid7 = var628.wid;
+                                    var var633: Int;
                                     var633 = var533 + var54 * var628.wid;
                                     if (var633 >= var628.fastSpots.length) {
                                         var636 = false;
                                     } else {
+                                        var var639: SpotFlags;
                                         var639 = var628.fastSpots[var633];
                                         if (var639 != null) {
+                                            var var643: Int;
                                             if (var630 > 31) {
                                                 var643 = var639.high;
                                             } else {
@@ -13936,6 +13911,7 @@ class Mob extends Entity {
                                     var416 = false;
                                     break;
                                 }
+                                var var649: Int;
                                 var649 = var415 - var411;
                                 var415 = var649;
                                 if (var649 < 0) {
@@ -13947,20 +13923,30 @@ class Mob extends Entity {
                         var134 = var416;
                     }
                 } else {
+                    var var653: Int;
                     var653 = var143;
+                    var var654: Int;
                     var654 = var156;
+                    var var655: Int;
                     var655 = var165;
+                    var var656: Int;
                     var656 = var178;
+                    var var66: ((Int, Int) -> Bool);
                     if (seeThroughOneWays2) {
                         var66 = this.isPositionEmptyWithoutOneWay;
                     } else {
                         var66 = this.isPositionEmpty;
                     }
                     if (var66(var143, var156) && var66(var165, var178)) {
+                        var var660: Int;
                         var660 = var178 - var156;
+                        var var661: Int;
                         var661 = var165 - var143;
+                        var var663: Int;
                         var663 = (var660 < 0 ? -var660 : var660);
+                        var var665: Int;
                         var665 = (var661 < 0 ? -var661 : var661);
+                        var var666: Bool;
                         var666 = var663 > var665;
                         if (var663 > var665) {
                             var653 = var156;
@@ -13969,27 +13955,38 @@ class Mob extends Entity {
                             var656 = var165;
                         }
                         if (var655 < var653) {
+                            var var667: Int;
                             var667 = var653;
                             var653 = var655;
                             var655 = var667;
+                            var var668: Int;
                             var668 = var654;
                             var654 = var656;
                             var656 = var668;
                         }
+                        var var669: Int;
                         var669 = var655 - var653;
+                        var var670: Int;
                         var670 = var656 - var654;
+                        var var674: Int;
                         var674 = Math.floor((var656 - var654 < 0 ? -var670 : var670));
+                        var var678: Int;
                         var678 = Math.floor(var669 / 2.0);
+                        var var679: Int;
                         var679 = var654;
+                        var var680: Int;
                         var680 = (var654 < var656 ? 1 : -1);
+                        var var681: Bool;
                         var681 = true;
                         if (var666) {
+                            var var684: Int;
                             var684 = var655 + 1;
                             for (var685 in var653...var684) {
                                 if (!var66(var679, var685)) {
                                     var681 = false;
                                     break;
                                 }
+                                var var688: Int;
                                 var688 = var678 - var674;
                                 var678 = var688;
                                 if (var688 < 0) {
@@ -13998,12 +13995,14 @@ class Mob extends Entity {
                                 }
                             }
                         } else {
+                            var var694: Int;
                             var694 = var655 + 1;
                             for (var695 in var653...var694) {
                                 if (!var66(var695, var679)) {
                                     var681 = false;
                                     break;
                                 }
+                                var var698: Int;
                                 var698 = var678 - var674;
                                 var678 = var698;
                                 if (var698 < 0) {
@@ -14021,6 +14020,7 @@ class Mob extends Entity {
         } else {
             var134 = false;
         }
+        var var704: LevelMap;
         if (var134) {
             if (this._level == null) {
                 var704 = null;
@@ -14036,17 +14036,9 @@ class Mob extends Entity {
     }
 
     public function updateThreat(): Void {
-        var t: en.Mob.MobThreat;
-        var o: tool.Team.TeamIterator;
-        var o11: Entity;
-        var var22: ((Dynamic, Dynamic) -> Int);
-        var o1E: Entity;
-        var var118: Float;
-        var var119: Float;
-        var var126: Float;
-        var var139: Float;
         var i: Int = this.threatList.length - 1;
         while (i > -1) {
+            var t: en.Mob.MobThreat;
             t = this.threatList[i];
             if (t.e.life > 0 && t.e._targetable && super.isOpponent(t.e) && t.e.canBeHitBy(this)) {
                 if (t.e.affects[48].length > 0) {
@@ -14061,6 +14053,7 @@ class Mob extends Entity {
             }
             i--;
         }
+        var o: tool.Team.TeamIterator;
         if (this._team == null) {
             o = null;
         } else {
@@ -14068,6 +14061,7 @@ class Mob extends Entity {
             o = var59.opponentsIterator.reset(var59);
         }
         while (o.hasNext()) {
+            var o11: Entity;
             o11 = o.next();
             if (this.isUnconscious()) {
                 if (this.affects[33].length <= 0) {
@@ -14083,6 +14077,7 @@ class Mob extends Entity {
         }
         if (this.threatList.length > 0) {
             var threatList2: Array<en.Mob.MobThreat> = cast this.threatList;
+            var var22: ((Dynamic, Dynamic) -> Int);
             if (((a, b) -> -Reflect.compare(a.score, b.score)) == null) {
                 var22 = null;
             } else {
@@ -14111,14 +14106,19 @@ class Mob extends Entity {
                 if (o1.score < minScore) {
                     break;
                 }
+                var o1E: Entity;
                 o1E = o1.e;
+                var var118: Float;
                 if (o1E == null) {
                     var118 = 99999.0;
                 } else {
+                    var var119: Float;
                     if (o1E == null) {
                         var119 = 99999.0;
                     } else {
+                        var var126: Float;
                         var126 = this.cx + this.xr - (o1E.cx + o1E.xr);
+                        var var139: Float;
                         var139 = this.cy + this.yr - 0.020833333333333332 * this.hei - (o1E.cy + o1E.yr - 0.020833333333333332 * o1E.hei);
                         var119 = var126 * var126 + var139 * var139;
                     }
@@ -14188,50 +14188,8 @@ class Mob extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var gameHero: en.Hero;
-        var var96: Bool;
-        var gameHero2: en.Hero;
-        var var14: Float;
-        var var15: Float;
-        var var110: Float;
-        var var123: Float;
-        var var22: Bool;
-        var nemesisTarget2: Entity;
-        var var138: Bool;
-        var var30: Bool;
-        var delayedVolte2: { var dir: Int; var tf: Int; };
-        var var164: Int;
-        var var186: Bool;
-        var q: { @:optional var a: tool.skill.OldMobSkill; @:optional var data: Null<Int>; var reqTargetInArea: Bool; };
-        var var46: LevelMap;
-        var var250: LevelMap;
-        var cx2: Int;
-        var var255: Int;
-        var yr2: Float;
-        var var48: LevelMap;
-        var var301: Bool;
-        var var283: LevelMap;
-        var var285: Int;
-        var var286: Int;
-        var var359: LevelMap;
-        var var379: Bool;
-        var cd3: tool.Cooldown;
-        var cd4: tool.Cooldown;
-        var var501: LevelMap;
-        var var522: Bool;
-        var var572: LevelMap;
-        var var593: Bool;
-        var var67: tool.LevelAreaAffect;
-        var var66: pr.Level;
-        var cx7: Int;
-        var cy6: Int;
-        var var695: tool.LevelAreaAffect;
-        var var714: tool.LevelAreaAffect;
-        var var68: pr.Level;
-        var cx9: Int;
-        var var720: Int;
-        var var729: tool.LevelAreaAffect;
         super.fixedUpdate();
+        var var15: Float;
         if (this.life > 0 && !this.destroyed) {
             if (this.nemesisTarget != null && this.nemesisTarget.life <= 0) {
                 this.nemesisTarget = null;
@@ -14240,21 +14198,28 @@ class Mob extends Entity {
             if (this.aTarget != null && !this.aTarget.destroyed && !this.aTarget.canBeDetected() && this.aTarget != this.nemesisTarget) {
                 this.setAttackTarget(null);
             }
+            var var96: Bool;
             if (this._level.game.user.br_hasAggressiveMobs() && this.nemesisTarget == null && this.aTarget != null && this._team == this._level.teamMob && this._level.game.hero != null) {
+                var gameHero: en.Hero;
                 gameHero = this._level.game.hero;
                 var96 = gameHero.life > 0 && !gameHero.destroyed;
             } else {
                 var96 = false;
             }
+            var var22: Bool;
             if (var96 && this._level.game.hero.canBeDetected()) {
+                var gameHero2: en.Hero;
                 gameHero2 = this._level.game.hero;
+                var var14: Float;
                 if (gameHero2 == null) {
                     var14 = 99999.0;
                 } else {
                     if (gameHero2 == null) {
                         var15 = 99999.0;
                     } else {
+                        var var110: Float;
                         var110 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                        var var123: Float;
                         var123 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
                         var15 = var110 * var110 + var123 * var123;
                     }
@@ -14267,12 +14232,15 @@ class Mob extends Entity {
             if (var22) {
                 this.setNemesisTarget(this._level.game.hero);
             }
+            var var138: Bool;
             if (this.aTarget != this.nemesisTarget && this.nemesisTarget != null) {
+                var nemesisTarget2: Entity;
                 nemesisTarget2 = this.nemesisTarget;
                 var138 = nemesisTarget2.life > 0 && !nemesisTarget2.destroyed;
             } else {
                 var138 = false;
             }
+            var var30: Bool;
             if (var138) {
                 if (!this.nemesisTarget.canBeDetected()) {
                     if (this._infos == null) {
@@ -14295,9 +14263,11 @@ class Mob extends Entity {
         if (!this.destroyed && !this.isUnconscious()) {
             if (this.delayedVolte != null) {
                 if (!this.aiLocked()) {
+                    var delayedVolte2: { var dir: Int; var tf: Int; };
                     delayedVolte2 = this.delayedVolte;
                     delayedVolte2.tf--;
                     if (this.delayedVolte.tf <= 0) {
+                        var var164: Int;
                         var164 = (this.delayedVolte.dir >= 0 ? 1 : -1);
                         if (this.onDirChange != null && this.dir != var164) {
                             this.onDirChange(var164);
@@ -14316,6 +14286,7 @@ class Mob extends Entity {
                     if (this.canUseAggressiveTeleport()) {
                         this.aggressiveTeleportAi();
                     }
+                    var var186: Bool;
                     if (this.elite) {
                         if (this._infos == null) {
                             this._infos = Data.mob.byId.get(this.type);
@@ -14338,6 +14309,7 @@ class Mob extends Entity {
                 }
                 if (this.queuedOldSkill != null && (this.cd == null || !this.cd.fastCheck.exists(46137344)) && this.life > 0 && !this.destroyed && !this.aiLocked()) {
                     if (this.affects[23].length <= 0 && this.queuedOldSkill.a.canUse() && (!this.queuedOldSkill.reqTargetInArea || this.queuedOldSkill.a.getTouchingAreaFor(this.aTarget) != null)) {
+                        var q: { @:optional var a: tool.skill.OldMobSkill; @:optional var data: Null<Int>; var reqTargetInArea: Bool; };
                         q = this.queuedOldSkill;
                         this.resetQueuedOldSkill();
                         q.a.prepareOnOwnerTarget(true, q.data);
@@ -14348,23 +14320,33 @@ class Mob extends Entity {
                 }
             }
         }
+        var var301: Bool;
         if (this.affects[15].length > 0) {
             if (this._level != null) {
+                var var46: LevelMap;
                 if (this._level == null) {
                     var46 = null;
                 } else {
                     var46 = this._level.map;
                 }
                 if (var46 != null) {
+                    var var250: LevelMap;
                     if (this._level == null) {
                         var250 = null;
                     } else {
                         var250 = this._level.map;
                     }
+                    var cx2: Int;
                     cx2 = this.cx;
+                    var var255: Int;
                     var255 = this.cy + 1;
+                    var var283: LevelMap;
+                    var var285: Int;
+                    var var286: Int;
                     if (cx2 < 0 || cx2 >= var250.wid || var255 < 0 || var255 >= var250.hei || var250.collisions[cx2 + var255 * var250.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = this.yr;
+                        var var48: LevelMap;
                         if (this._level == null) {
                             var48 = null;
                         } else {
@@ -14418,7 +14400,9 @@ class Mob extends Entity {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
+        var var379: Bool;
         if (this._infos.genTags & 1 << 2 == 0 && this.collisionMode != CollisionMode.None && this.collisionMode != CollisionMode.IgnoreWalls) {
+            var var359: LevelMap;
             if (this._level == null) {
                 var359 = null;
             } else {
@@ -14432,8 +14416,10 @@ class Mob extends Entity {
         }
         if (var379 && !this.canCrawlThrought(this.cx, this.cy)) {
             if (!this.cd.fastCheck.exists(333447168)) {
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 cd3._setF(333447168, 99999.0 * this.cd.baseFps, false);
+                var cd4: tool.Cooldown;
                 cd4 = this.cd;
                 cd4._setF(335544320, 2.0 * this.cd.baseFps, false);
             }
@@ -14441,7 +14427,9 @@ class Mob extends Entity {
                 tool.atk.AttackUtils.createFromHeroAndHit(null, 250, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), this);
             }
         }
+        var var522: Bool;
         if (this.cd.fastCheck.exists(333447168)) {
+            var var501: LevelMap;
             if (this._level == null) {
                 var501 = null;
             } else {
@@ -14473,7 +14461,9 @@ class Mob extends Entity {
                 }
             }
         }
+        var var593: Bool;
         if (this.get_flying()) {
+            var var572: LevelMap;
             if (this._level == null) {
                 var572 = null;
             } else {
@@ -14515,15 +14505,20 @@ class Mob extends Entity {
             var var667: pr.Level = this._level;
             var cx6: Int = this.cx;
             var cy5: Int = this.cy;
+            var var67: tool.LevelAreaAffect;
             if (cx6 >= 0 && cx6 < var667.map.wid && cy5 >= 0 && cy5 < var667.map.hei) {
                 var67 = var667.fastAoeAccess[cx6 + cy5 * var667.map.wid];
             } else {
                 var67 = null;
             }
             if (var67 != null) {
+                var var66: pr.Level;
                 var66 = this._level;
+                var cx7: Int;
                 cx7 = this.cx;
+                var cy6: Int;
                 cy6 = this.cy;
+                var var695: tool.LevelAreaAffect;
                 if (cx7 >= 0 && cx7 < var66.map.wid && cy6 >= 0 && cy6 < var66.map.hei) {
                     var695 = var66.fastAoeAccess[cx7 + cy6 * var66.map.wid];
                 } else {
@@ -14534,15 +14529,20 @@ class Mob extends Entity {
             var var698: pr.Level = this._level;
             var cx8: Int = this.cx;
             var var702: Int = this.cy - 1;
+            var var714: tool.LevelAreaAffect;
             if (cx8 >= 0 && cx8 < var698.map.wid && var702 >= 0 && var702 < var698.map.hei) {
                 var714 = var698.fastAoeAccess[cx8 + var702 * var698.map.wid];
             } else {
                 var714 = null;
             }
             if (var714 != null) {
+                var var68: pr.Level;
                 var68 = this._level;
+                var cx9: Int;
                 cx9 = this.cx;
+                var var720: Int;
                 var720 = this.cy - 1;
+                var var729: tool.LevelAreaAffect;
                 if (cx9 >= 0 && cx9 < var68.map.wid && var720 >= 0 && var720 < var68.map.hei) {
                     var729 = var68.fastAoeAccess[cx9 + var720 * var68.map.wid];
                 } else {
@@ -14575,49 +14575,24 @@ class Mob extends Entity {
 
     public function chooseAnchoredPoint(pawRadius: Int, ang: Null<Float>, offset: tool.FPoint): tool.FPoint {
         var cellX: Int;
-        var cellY: Int;
-        var pixelX: Float;
-        var pixelY: Float;
-        var var27: LevelMap;
-        var x2: Int;
-        var y2: Int;
-        var var99: Bool;
-        var var101: LevelMap;
-        var x3: Int;
-        var var106: Int;
-        var var31: LevelMap;
-        var x4: Int;
-        var var129: Int;
-        var var35: Bool;
-        var var145: LevelMap;
-        var var149: Int;
-        var y3: Int;
-        var var38: Bool;
-        var var168: LevelMap;
-        var var172: Int;
-        var y4: Int;
-        var var190: Bool;
-        var item2: h2d.col.IPoint;
-        var var244: Bool;
-        var var262: tool.DecisionHelper.DecisionElement;
-        var score2: Float;
-        var item3: h2d.col.IPoint;
-        var fPoint: tool.FPoint;
         if (offset != null) {
             cellX = Std.int(offset.x / 24.0);
         } else {
             cellX = this.cx;
         }
+        var cellY: Int;
         if (offset != null) {
             cellY = Std.int(offset.y / 24.0);
         } else {
             cellY = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
         }
+        var pixelX: Float;
         if (offset != null) {
             pixelX = offset.x;
         } else {
             pixelX = (this.cx + this.xr) * 24.0;
         }
+        var pixelY: Float;
         if (offset != null) {
             pixelY = offset.y;
         } else {
@@ -14625,57 +14600,76 @@ class Mob extends Entity {
         }
         var pts: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
         for (var22 in Bresenham.getDisc(cellX, cellY, pawRadius)) {
+            var var99: Bool;
             if (this.sightCheckCase(var22.x, var22.y, false, null)) {
+                var var27: LevelMap;
                 if (this._level == null) {
                     var27 = null;
                 } else {
                     var27 = this._level.map;
                 }
+                var x2: Int;
                 x2 = var22.x;
+                var y2: Int;
                 y2 = var22.y;
                 var99 = !(x2 < 0 || x2 >= var27.wid || y2 < 0 || y2 >= var27.hei || var27.collisions[x2 + y2 * var27.wid] & 1 != 0);
             } else {
                 var99 = false;
             }
+            var var190: Bool;
             if (var99) {
+                var var101: LevelMap;
                 if (this._level == null) {
                     var101 = null;
                 } else {
                     var101 = this._level.map;
                 }
+                var x3: Int;
                 x3 = var22.x;
+                var var106: Int;
                 var106 = var22.y - 1;
+                var var35: Bool;
                 if (!(x3 < 0 || x3 >= var101.wid || var106 < 0 || var106 >= var101.hei || var101.collisions[x3 + var106 * var101.wid] & 1 != 0)) {
+                    var var31: LevelMap;
                     if (this._level == null) {
                         var31 = null;
                     } else {
                         var31 = this._level.map;
                     }
+                    var x4: Int;
                     x4 = var22.x;
+                    var var129: Int;
                     var129 = var22.y + 1;
                     var35 = x4 < 0 || x4 >= var31.wid || var129 < 0 || var129 >= var31.hei || var31.collisions[x4 + var129 * var31.wid] & 1 != 0;
                 } else {
                     var35 = true;
                 }
+                var var38: Bool;
                 if (!var35) {
+                    var var145: LevelMap;
                     if (this._level == null) {
                         var145 = null;
                     } else {
                         var145 = this._level.map;
                     }
+                    var var149: Int;
                     var149 = var22.x + 1;
+                    var y3: Int;
                     y3 = var22.y;
                     var38 = var149 < 0 || var149 >= var145.wid || y3 < 0 || y3 >= var145.hei || var145.collisions[var149 + y3 * var145.wid] & 1 != 0;
                 } else {
                     var38 = true;
                 }
                 if (!var38) {
+                    var var168: LevelMap;
                     if (this._level == null) {
                         var168 = null;
                     } else {
                         var168 = this._level.map;
                     }
+                    var var172: Int;
                     var172 = var22.x - 1;
+                    var y4: Int;
                     y4 = var22.y;
                     var190 = var172 < 0 || var172 >= var168.wid || y4 < 0 || y4 >= var168.hei || var168.collisions[var172 + y4 * var168.wid] & 1 != 0;
                 } else {
@@ -14699,7 +14693,9 @@ class Mob extends Entity {
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast pts : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var220 in 0...dhElementsCount) {
+            var var244: Bool;
             if (!dh.all[var220].out) {
+                var item2: h2d.col.IPoint;
                 item2 = dh.all[var220].item;
                 var244 = (item2.x - cellX) * (item2.x - cellX) + (item2.y - cellY) * (item2.y - cellY) > pawRadius * pawRadius;
             } else {
@@ -14712,9 +14708,13 @@ class Mob extends Entity {
         var dhElementsCount2: Int = dh.elementsCount;
         for (var253 in 0...dhElementsCount2) {
             if (!dh.all[var253].out) {
+                var var262: tool.DecisionHelper.DecisionElement;
                 var262 = dh.all[var253];
+                var score2: Float;
                 score2 = var262.score;
+                var item3: h2d.col.IPoint;
                 item3 = dh.all[var253].item;
+                var fPoint: tool.FPoint;
                 fPoint = new tool.FPoint(item3.x * 24 - pixelX, item3.y * 24 - pixelY);
                 fPoint.normalize();
                 var262.score = score2 + fPoint.dot(dirVector) * 10.0;
@@ -14845,9 +14845,6 @@ class Mob extends Entity {
 
     public function snap(pt: { var x: Int; var y: Int; }): tool.FPoint {
         var var2: LevelMap;
-        var var10: LevelMap;
-        var var20: LevelMap;
-        var var23: LevelMap;
         if (this._level == null) {
             var2 = null;
         } else {
@@ -14860,6 +14857,7 @@ class Mob extends Entity {
             var var45: Float = Math.random() * 22.0;
             return new tool.FPoint(var44 + (1.0 + var45), pt.y * 24 - this.pawGroundOffset);
         }
+        var var10: LevelMap;
         if (this._level == null) {
             var10 = null;
         } else {
@@ -14872,6 +14870,7 @@ class Mob extends Entity {
             var var83: Float = Math.random() * 22.0;
             return new tool.FPoint(var78 + (1.0 + var83), (pt.y + 1) * 24 + this.pawGroundOffset);
         }
+        var var20: LevelMap;
         if (this._level == null) {
             var20 = null;
         } else {
@@ -14885,6 +14884,7 @@ class Mob extends Entity {
             var var128: Float = Math.random() * 22.0;
             return new tool.FPoint(var121, var124 + (1.0 + var128));
         }
+        var var23: LevelMap;
         if (this._level == null) {
             var23 = null;
         } else {
@@ -14939,87 +14939,6 @@ class Mob extends Entity {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out3: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var out7: haxe.io.BytesBuffer;
-        var b6: hl.Bytes;
-        var pos6: Int;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
-        var out11: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out12: haxe.io.BytesBuffer;
-        var b10: hl.Bytes;
-        var pos10: Int;
-        var out13: haxe.io.BytesBuffer;
-        var out14: haxe.io.BytesBuffer;
-        var b11: hl.Bytes;
-        var pos11: Int;
-        var out15: haxe.io.BytesBuffer;
-        var b12: hl.Bytes;
-        var pos12: Int;
-        var out16: haxe.io.BytesBuffer;
-        var out17: haxe.io.BytesBuffer;
-        var b13: hl.Bytes;
-        var pos13: Int;
-        var out18: haxe.io.BytesBuffer;
-        var b14: hl.Bytes;
-        var pos14: Int;
-        var out19: haxe.io.BytesBuffer;
-        var out22: haxe.io.BytesBuffer;
-        var b17: hl.Bytes;
-        var pos17: Int;
-        var out23: haxe.io.BytesBuffer;
-        var b18: hl.Bytes;
-        var pos18: Int;
-        var out24: haxe.io.BytesBuffer;
-        var out25: haxe.io.BytesBuffer;
-        var b19: hl.Bytes;
-        var pos19: Int;
-        var out26: haxe.io.BytesBuffer;
-        var b20: hl.Bytes;
-        var pos20: Int;
-        var out27: haxe.io.BytesBuffer;
-        var var319: Int;
-        var out28: haxe.io.BytesBuffer;
-        var b21: hl.Bytes;
-        var pos21: Int;
-        var out33: haxe.io.BytesBuffer;
-        var b25: hl.Bytes;
-        var pos25: Int;
-        var out34: haxe.io.BytesBuffer;
-        var b26: hl.Bytes;
-        var pos26: Int;
-        var out35: haxe.io.BytesBuffer;
-        var out38: haxe.io.BytesBuffer;
-        var b29: hl.Bytes;
-        var pos29: Int;
-        var out39: haxe.io.BytesBuffer;
-        var b30: hl.Bytes;
-        var pos30: Int;
-        var out40: haxe.io.BytesBuffer;
-        var out47: haxe.io.BytesBuffer;
-        var b34: hl.Bytes;
-        var pos34: Int;
-        var out48: haxe.io.BytesBuffer;
-        var b35: hl.Bytes;
-        var pos35: Int;
-        var out49: haxe.io.BytesBuffer;
-        var out56: haxe.io.BytesBuffer;
-        var b40: hl.Bytes;
-        var pos40: Int;
-        var out57: haxe.io.BytesBuffer;
-        var b41: hl.Bytes;
-        var pos41: Int;
-        var out58: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var type2: String = this.type;
         if (type2 == null) {
@@ -15035,23 +14954,30 @@ class Mob extends Entity {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(type2, null);
             var var38: Int = ofString2.length + 1;
             if (var38 >= 0 && var38 < 128) {
+                var out3: haxe.io.BytesBuffer;
                 out3 = __ctx.out;
                 if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
                     (@:privateAccess out3.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out3.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out3.pos);
                 @:privateAccess out3.pos = pos3 + 1;
                 b3[pos3] = var38;
             } else {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
                     (@:privateAccess out5.__expand(0));
@@ -15075,23 +15001,30 @@ class Mob extends Entity {
             var ofString3: haxe.io.Bytes = haxe.io.Bytes.ofString(forcedBlueprint2, null);
             var var86: Int = ofString3.length + 1;
             if (var86 >= 0 && var86 < 128) {
+                var out7: haxe.io.BytesBuffer;
                 out7 = __ctx.out;
                 if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                     (@:privateAccess out7.__expand(0));
                 }
+                var b6: hl.Bytes;
                 b6 = (@:privateAccess out7.b);
+                var pos6: Int;
                 pos6 = (@:privateAccess out7.pos);
                 @:privateAccess out7.pos = pos6 + 1;
                 b6[pos6] = var86;
             } else {
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                     (@:privateAccess out8.__expand(0));
                 }
+                var b7: hl.Bytes;
                 b7 = (@:privateAccess out8.b);
+                var pos7: Int;
                 pos7 = (@:privateAccess out8.pos);
                 @:privateAccess out8.pos = pos7 + 1;
                 b7[pos7] = 128;
+                var out9: haxe.io.BytesBuffer;
                 out9 = __ctx.out;
                 if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
                     (@:privateAccess out9.__expand(0));
@@ -15115,23 +15048,30 @@ class Mob extends Entity {
             var fbits: Int = 0;
             var var131: Int = fbits + 1;
             if (fbits + 1 >= 0 && fbits + 1 < 128) {
+                var out11: haxe.io.BytesBuffer;
                 out11 = __ctx.out;
                 if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
                     (@:privateAccess out11.__expand(0));
                 }
+                var b9: hl.Bytes;
                 b9 = (@:privateAccess out11.b);
+                var pos9: Int;
                 pos9 = (@:privateAccess out11.pos);
                 @:privateAccess out11.pos = pos9 + 1;
                 b9[pos9] = var131;
             } else {
+                var out12: haxe.io.BytesBuffer;
                 out12 = __ctx.out;
                 if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
                     (@:privateAccess out12.__expand(0));
                 }
+                var b10: hl.Bytes;
                 b10 = (@:privateAccess out12.b);
+                var pos10: Int;
                 pos10 = (@:privateAccess out12.pos);
                 @:privateAccess out12.pos = pos10 + 1;
                 b10[pos10] = 128;
+                var out13: haxe.io.BytesBuffer;
                 out13 = __ctx.out;
                 if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
                     (@:privateAccess out13.__expand(0));
@@ -15141,23 +15081,30 @@ class Mob extends Entity {
             }
             var vDir: Int = v.dir;
             if (vDir >= 0 && vDir < 128) {
+                var out14: haxe.io.BytesBuffer;
                 out14 = __ctx.out;
                 if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
                     (@:privateAccess out14.__expand(0));
                 }
+                var b11: hl.Bytes;
                 b11 = (@:privateAccess out14.b);
+                var pos11: Int;
                 pos11 = (@:privateAccess out14.pos);
                 @:privateAccess out14.pos = pos11 + 1;
                 b11[pos11] = vDir;
             } else {
+                var out15: haxe.io.BytesBuffer;
                 out15 = __ctx.out;
                 if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
                     (@:privateAccess out15.__expand(0));
                 }
+                var b12: hl.Bytes;
                 b12 = (@:privateAccess out15.b);
+                var pos12: Int;
                 pos12 = (@:privateAccess out15.pos);
                 @:privateAccess out15.pos = pos12 + 1;
                 b12[pos12] = 128;
+                var out16: haxe.io.BytesBuffer;
                 out16 = __ctx.out;
                 if ((@:privateAccess out16.size) < (@:privateAccess out16.pos) + 4) {
                     (@:privateAccess out16.__expand(0));
@@ -15167,23 +15114,30 @@ class Mob extends Entity {
             }
             var vTf: Int = v.tf;
             if (vTf >= 0 && vTf < 128) {
+                var out17: haxe.io.BytesBuffer;
                 out17 = __ctx.out;
                 if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
                     (@:privateAccess out17.__expand(0));
                 }
+                var b13: hl.Bytes;
                 b13 = (@:privateAccess out17.b);
+                var pos13: Int;
                 pos13 = (@:privateAccess out17.pos);
                 @:privateAccess out17.pos = pos13 + 1;
                 b13[pos13] = vTf;
             } else {
+                var out18: haxe.io.BytesBuffer;
                 out18 = __ctx.out;
                 if ((@:privateAccess out18.pos) == (@:privateAccess out18.size)) {
                     (@:privateAccess out18.__expand(0));
                 }
+                var b14: hl.Bytes;
                 b14 = (@:privateAccess out18.b);
+                var pos14: Int;
                 pos14 = (@:privateAccess out18.pos);
                 @:privateAccess out18.pos = pos14 + 1;
                 b14[pos14] = 128;
+                var out19: haxe.io.BytesBuffer;
                 out19 = __ctx.out;
                 if ((@:privateAccess out19.size) < (@:privateAccess out19.pos) + 4) {
                     (@:privateAccess out19.__expand(0));
@@ -15219,23 +15173,30 @@ class Mob extends Entity {
             }
             var var250: Int = var17.length + 1;
             if (var250 >= 0 && var250 < 128) {
+                var out22: haxe.io.BytesBuffer;
                 out22 = __ctx.out;
                 if ((@:privateAccess out22.pos) == (@:privateAccess out22.size)) {
                     (@:privateAccess out22.__expand(0));
                 }
+                var b17: hl.Bytes;
                 b17 = (@:privateAccess out22.b);
+                var pos17: Int;
                 pos17 = (@:privateAccess out22.pos);
                 @:privateAccess out22.pos = pos17 + 1;
                 b17[pos17] = var250;
             } else {
+                var out23: haxe.io.BytesBuffer;
                 out23 = __ctx.out;
                 if ((@:privateAccess out23.pos) == (@:privateAccess out23.size)) {
                     (@:privateAccess out23.__expand(0));
                 }
+                var b18: hl.Bytes;
                 b18 = (@:privateAccess out23.b);
+                var pos18: Int;
                 pos18 = (@:privateAccess out23.pos);
                 @:privateAccess out23.pos = pos18 + 1;
                 b18[pos18] = 128;
+                var out24: haxe.io.BytesBuffer;
                 out24 = __ctx.out;
                 if ((@:privateAccess out24.size) < (@:privateAccess out24.pos) + 4) {
                     (@:privateAccess out24.__expand(0));
@@ -15245,23 +15206,30 @@ class Mob extends Entity {
             }
             for (var284 in var17) {
                 if (var284 >= 0 && var284 < 128) {
+                    var out25: haxe.io.BytesBuffer;
                     out25 = __ctx.out;
                     if ((@:privateAccess out25.pos) == (@:privateAccess out25.size)) {
                         (@:privateAccess out25.__expand(0));
                     }
+                    var b19: hl.Bytes;
                     b19 = (@:privateAccess out25.b);
+                    var pos19: Int;
                     pos19 = (@:privateAccess out25.pos);
                     @:privateAccess out25.pos = pos19 + 1;
                     b19[pos19] = var284;
                 } else {
+                    var out26: haxe.io.BytesBuffer;
                     out26 = __ctx.out;
                     if ((@:privateAccess out26.pos) == (@:privateAccess out26.size)) {
                         (@:privateAccess out26.__expand(0));
                     }
+                    var b20: hl.Bytes;
                     b20 = (@:privateAccess out26.b);
+                    var pos20: Int;
                     pos20 = (@:privateAccess out26.pos);
                     @:privateAccess out26.pos = pos20 + 1;
                     b20[pos20] = 128;
+                    var out27: haxe.io.BytesBuffer;
                     out27 = __ctx.out;
                     if ((@:privateAccess out27.size) < (@:privateAccess out27.pos) + 4) {
                         (@:privateAccess out27.__expand(0));
@@ -15269,12 +15237,16 @@ class Mob extends Entity {
                     (@:privateAccess out27.b).setI32((@:privateAccess out27.pos), var284);
                     @:privateAccess out27.pos += 4;
                 }
+                var var319: Int;
                 var319 = (cast(attackeds2.get(var284), Bool) ? 1 : 0);
+                var out28: haxe.io.BytesBuffer;
                 out28 = __ctx.out;
                 if ((@:privateAccess out28.pos) == (@:privateAccess out28.size)) {
                     (@:privateAccess out28.__expand(0));
                 }
+                var b21: hl.Bytes;
                 b21 = (@:privateAccess out28.b);
+                var pos21: Int;
                 pos21 = (@:privateAccess out28.pos);
                 @:privateAccess out28.pos = pos21 + 1;
                 b21[pos21] = var319;
@@ -15320,23 +15292,30 @@ class Mob extends Entity {
         } else {
             var var370: Int = threatList2.length + 1;
             if (var370 >= 0 && var370 < 128) {
+                var out33: haxe.io.BytesBuffer;
                 out33 = __ctx.out;
                 if ((@:privateAccess out33.pos) == (@:privateAccess out33.size)) {
                     (@:privateAccess out33.__expand(0));
                 }
+                var b25: hl.Bytes;
                 b25 = (@:privateAccess out33.b);
+                var pos25: Int;
                 pos25 = (@:privateAccess out33.pos);
                 @:privateAccess out33.pos = pos25 + 1;
                 b25[pos25] = var370;
             } else {
+                var out34: haxe.io.BytesBuffer;
                 out34 = __ctx.out;
                 if ((@:privateAccess out34.pos) == (@:privateAccess out34.size)) {
                     (@:privateAccess out34.__expand(0));
                 }
+                var b26: hl.Bytes;
                 b26 = (@:privateAccess out34.b);
+                var pos26: Int;
                 pos26 = (@:privateAccess out34.pos);
                 @:privateAccess out34.pos = pos26 + 1;
                 b26[pos26] = 128;
+                var out35: haxe.io.BytesBuffer;
                 out35 = __ctx.out;
                 if ((@:privateAccess out35.size) < (@:privateAccess out35.pos) + 4) {
                     (@:privateAccess out35.__expand(0));
@@ -15372,23 +15351,30 @@ class Mob extends Entity {
         } else {
             var var431: Int = loots2.length + 1;
             if (var431 >= 0 && var431 < 128) {
+                var out38: haxe.io.BytesBuffer;
                 out38 = __ctx.out;
                 if ((@:privateAccess out38.pos) == (@:privateAccess out38.size)) {
                     (@:privateAccess out38.__expand(0));
                 }
+                var b29: hl.Bytes;
                 b29 = (@:privateAccess out38.b);
+                var pos29: Int;
                 pos29 = (@:privateAccess out38.pos);
                 @:privateAccess out38.pos = pos29 + 1;
                 b29[pos29] = var431;
             } else {
+                var out39: haxe.io.BytesBuffer;
                 out39 = __ctx.out;
                 if ((@:privateAccess out39.pos) == (@:privateAccess out39.size)) {
                     (@:privateAccess out39.__expand(0));
                 }
+                var b30: hl.Bytes;
                 b30 = (@:privateAccess out39.b);
+                var pos30: Int;
                 pos30 = (@:privateAccess out39.pos);
                 @:privateAccess out39.pos = pos30 + 1;
                 b30[pos30] = 128;
+                var out40: haxe.io.BytesBuffer;
                 out40 = __ctx.out;
                 if ((@:privateAccess out40.size) < (@:privateAccess out40.pos) + 4) {
                     (@:privateAccess out40.__expand(0));
@@ -15466,23 +15452,30 @@ class Mob extends Entity {
             var ofString4: haxe.io.Bytes = haxe.io.Bytes.ofString(eliteSkillId2, null);
             var var562: Int = ofString4.length + 1;
             if (var562 >= 0 && var562 < 128) {
+                var out47: haxe.io.BytesBuffer;
                 out47 = __ctx.out;
                 if ((@:privateAccess out47.pos) == (@:privateAccess out47.size)) {
                     (@:privateAccess out47.__expand(0));
                 }
+                var b34: hl.Bytes;
                 b34 = (@:privateAccess out47.b);
+                var pos34: Int;
                 pos34 = (@:privateAccess out47.pos);
                 @:privateAccess out47.pos = pos34 + 1;
                 b34[pos34] = var562;
             } else {
+                var out48: haxe.io.BytesBuffer;
                 out48 = __ctx.out;
                 if ((@:privateAccess out48.pos) == (@:privateAccess out48.size)) {
                     (@:privateAccess out48.__expand(0));
                 }
+                var b35: hl.Bytes;
                 b35 = (@:privateAccess out48.b);
+                var pos35: Int;
                 pos35 = (@:privateAccess out48.pos);
                 @:privateAccess out48.pos = pos35 + 1;
                 b35[pos35] = 128;
+                var out49: haxe.io.BytesBuffer;
                 out49 = __ctx.out;
                 if ((@:privateAccess out49.size) < (@:privateAccess out49.pos) + 4) {
                     (@:privateAccess out49.__expand(0));
@@ -15554,23 +15547,30 @@ class Mob extends Entity {
         } else {
             var var679: Int = flawlessLoots2.length + 1;
             if (var679 >= 0 && var679 < 128) {
+                var out56: haxe.io.BytesBuffer;
                 out56 = __ctx.out;
                 if ((@:privateAccess out56.pos) == (@:privateAccess out56.size)) {
                     (@:privateAccess out56.__expand(0));
                 }
+                var b40: hl.Bytes;
                 b40 = (@:privateAccess out56.b);
+                var pos40: Int;
                 pos40 = (@:privateAccess out56.pos);
                 @:privateAccess out56.pos = pos40 + 1;
                 b40[pos40] = var679;
             } else {
+                var out57: haxe.io.BytesBuffer;
                 out57 = __ctx.out;
                 if ((@:privateAccess out57.pos) == (@:privateAccess out57.size)) {
                     (@:privateAccess out57.__expand(0));
                 }
+                var b41: hl.Bytes;
                 b41 = (@:privateAccess out57.b);
+                var pos41: Int;
                 pos41 = (@:privateAccess out57.pos);
                 @:privateAccess out57.pos = pos41 + 1;
                 b41[pos41] = 128;
+                var out58: haxe.io.BytesBuffer;
                 out58 = __ctx.out;
                 if ((@:privateAccess out58.size) < (@:privateAccess out58.pos) + 4) {
                     (@:privateAccess out58.__expand(0));
@@ -15689,21 +15689,13 @@ class Mob extends Entity {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var v0: String;
-        var var15: haxe.ds.IntMap<Bool>;
-        var k0: Int;
-        var var21: Array<en.Mob.MobThreat>;
-        var e0: en.Mob.MobThreat;
-        var var207: Array<LootType>;
-        var e01: LootType;
-        var var8: String;
-        var var301: Array<LootType>;
         super.unserialize(__ctx);
         var var39: Int = __ctx.input.get(__ctx.inPos++);
         if (var39 == 128) {
             var39 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var v0: String;
         if (var39 == 0) {
             v0 = null;
         } else {
@@ -15752,6 +15744,7 @@ class Mob extends Entity {
             __ctx.inPos += 4;
         }
         var var123: Int = var115;
+        var var15: haxe.ds.IntMap<Bool>;
         if (var115 == 0) {
             var15 = null;
         } else {
@@ -15761,6 +15754,7 @@ class Mob extends Entity {
                 if (var123 <= 0) {
                     break;
                 }
+                var k0: Int;
                 k0 = __ctx.input.get(__ctx.inPos++);
                 if (k0 == 128) {
                     k0 = __ctx.input.getInt32(__ctx.inPos);
@@ -15782,12 +15776,14 @@ class Mob extends Entity {
             var161 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var21: Array<en.Mob.MobThreat>;
         if (var161 == 0) {
             var21 = null;
         } else {
             var21 = ([] : Array<en.Mob.MobThreat>);
             var var174: Int = var161 - 1;
             for (var175 in 0...var174) {
+                var e0: en.Mob.MobThreat;
                 e0 = (cast __ctx.getRef(en.Mob.MobThreat, en.Mob.MobThreat.__clid) : en.Mob.MobThreat);
                 var21[var175] = e0;
             }
@@ -15801,6 +15797,8 @@ class Mob extends Entity {
             var197 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var207: Array<LootType>;
+        var e01: LootType;
         if (var197 == 0) {
             var207 = null;
         } else {
@@ -15829,6 +15827,7 @@ class Mob extends Entity {
             var243 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var8: String;
         if (var243 == 0) {
             var8 = null;
         } else {
@@ -15852,6 +15851,7 @@ class Mob extends Entity {
             var292 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var301: Array<LootType>;
         if (var292 == 0) {
             var301 = null;
         } else {
@@ -15973,26 +15973,26 @@ class Mob extends Entity {
     }
 
     public static function __anon_21224(emitterConf: __ClosureCtx_7971): Void {
-        var tracker: Array<Int>;
+        var trackerName2: String = (switch (emitterConf) { case __ClosureCtx_7971.Ctx(__param, _, _, _): __param; }).trackerName;
         var var10: Float;
         var var11: Float;
-        var posX: Float;
         var var14: Float;
-        var posY: Float;
-        var trackerName2: String = (switch (emitterConf) { case __ClosureCtx_7971.Ctx(__param, _, _, _): __param; }).trackerName;
         if (trackerName2 != "") {
             if ((switch (emitterConf) { case __ClosureCtx_7971.Ctx(_, _, _, __param): __param; }).animationTracks != null) {
+                var tracker: Array<Int>;
                 tracker = ((switch (emitterConf) { case __ClosureCtx_7971.Ctx(_, _, _, __param): __param; }).animationTracks.get((switch (emitterConf) { case __ClosureCtx_7971.Ctx(_, _, _, __param): __param; }).spr.groupName) : haxe.ds.StringMap<Dynamic>).get((switch (emitterConf) { case __ClosureCtx_7971.Ctx(__param, _, _, _): __param; }).trackerName);
                 var10 = (switch (emitterConf) { case __ClosureCtx_7971.Ctx(_, _, _, __param): __param; }).spr.x;
                 var11 = (switch (emitterConf) { case __ClosureCtx_7971.Ctx(_, _, _, __param): __param; }).spr.frameData.realWid;
                 var11 *= (switch (emitterConf) { case __ClosureCtx_7971.Ctx(_, _, _, __param): __param; }).spr.pivot.centerFactorX;
                 var11 *= (switch (emitterConf) { case __ClosureCtx_7971.Ctx(_, _, _, __param): __param; }).dir;
                 var10 -= var11;
+                var posX: Float;
                 posX = var10 + (tracker : tool.AnimationTrack.AnimationTrack).x((switch (emitterConf) { case __ClosureCtx_7971.Ctx(_, _, _, __param): __param; }).spr.frame) * (switch (emitterConf) { case __ClosureCtx_7971.Ctx(_, _, _, __param): __param; }).dir;
                 var11 = (switch (emitterConf) { case __ClosureCtx_7971.Ctx(_, _, _, __param): __param; }).spr.y;
                 var14 = (switch (emitterConf) { case __ClosureCtx_7971.Ctx(_, _, _, __param): __param; }).spr.frameData.realHei;
                 var14 *= (switch (emitterConf) { case __ClosureCtx_7971.Ctx(_, _, _, __param): __param; }).spr.pivot.centerFactorY;
                 var11 -= var14;
+                var posY: Float;
                 posY = var11 + (tracker : tool.AnimationTrack.AnimationTrack).y((switch (emitterConf) { case __ClosureCtx_7971.Ctx(_, _, _, __param): __param; }).spr.frame);
                 (switch (emitterConf) { case __ClosureCtx_7971.Ctx(_, __param, _, _): __param; }).x = posX;
                 (switch (emitterConf) { case __ClosureCtx_7971.Ctx(_, __param, _, _): __param; }).y = posY;
@@ -16057,10 +16057,9 @@ class Mob extends Entity {
     }
 
     public static function __anon_21234(inf: __ClosureCtx_7991, sfxRelease: Float): Void {
-        var var40: Int;
-        var var33: LevelMap;
         ui.Console.ME.flags.exists("aggTel");
         var btTargetCx: Int = (switch (inf) { case __ClosureCtx_7991.Ctx(_, _, __param): __param; }).btTarget.cx;
+        var var40: Int;
         if ((switch (inf) { case __ClosureCtx_7991.Ctx(_, _, __param): __param; }).cx < btTargetCx) {
             var40 = 1;
         } else {
@@ -16081,6 +16080,7 @@ class Mob extends Entity {
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_7991.Ctx(_, _, __param): __param; }).cd;
         var cd3: tool.Cooldown = (switch (inf) { case __ClosureCtx_7991.Ctx(_, _, __param): __param; }).cd;
         cd2._setF(65011712, (switch (inf) { case __ClosureCtx_7991.Ctx(_, _, __param): __param; }).getAiLockS() * 0.8 * cd3.baseFps, false);
+        var var33: LevelMap;
         if ((switch (inf) { case __ClosureCtx_7991.Ctx(_, _, __param): __param; })._level == null) {
             var33 = null;
         } else {
@@ -16122,57 +16122,6 @@ class Mob extends Entity {
 
     public static function __anon_21283(arg0: __ClosureCtx_7993): Void {
         var var55: Bool;
-        var cd4: tool.Cooldown;
-        var var63: Float;
-        var var13: Bool;
-        var var14: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
-        var var20: LevelMap;
-        var var93: LevelMap;
-        var cx2: Int;
-        var var100: Int;
-        var yr2: Float;
-        var var23: LevelMap;
-        var cx3: Int;
-        var cy2: Int;
-        var dy2: Float;
-        var var137: LevelMap;
-        var var141: Int;
-        var var143: Int;
-        var var30: Bool;
-        var count: Int;
-        var var160: Int;
-        var var36: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
-        var pf: Platform;
-        var var168: Array<Int>;
-        var left2: Int;
-        var wid2: Int;
-        var var172: Int;
-        var intIterator: IntIterator;
-        var var38: { function hasNext(): Bool; function next(): Int; };
-        var var40: Array<Int>;
-        var dh: tool.DecisionHelper;
-        var dhElementsCount: Int;
-        var var197: Float;
-        var var202: Bool;
-        var dhElementsCount2: Int;
-        var var228: Float;
-        var var231: tool.DecisionHelper.DecisionElement;
-        var dhElementsCount3: Int;
-        var var259: Float;
-        var var262: tool.DecisionHelper.DecisionElement;
-        var var270: en.Mob;
-        var var271: pr.Level;
-        var entitiesByClass2: haxe.ds.IntMap<Dynamic>;
-        var var274: Dynamic;
-        var e: en.inter.ShieldPylon;
-        var dhElementsCount4: Int;
-        var var299: Float;
-        var var302: tool.DecisionHelper.DecisionElement;
-        var best: Dynamic;
-        var x: Null<Int>;
         if ((switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).aTarget != null) {
             var aTarget2: Entity = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).aTarget;
             var55 = !(aTarget2.life > 0 && !aTarget2.destroyed);
@@ -16182,13 +16131,18 @@ class Mob extends Entity {
         if (!var55) {
             var life3: Int = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).life;
             if (life3 > 0 && !(switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).destroyed) {
+                var cd4: tool.Cooldown;
                 cd4 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cd;
+                var var63: Float;
                 var63 = 0.15 * (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cd.baseFps;
+                var var13: Bool;
+                var var14: Float;
                 if (cd4.fastCheck.exists(113246208)) {
                     var13 = true;
                 } else {
                     var14 = Math.ffloor(var63 * 1000.0);
                     var14 /= 1000.0;
+                    var get4: tool.Cooldown.CdInst;
                     get4 = cd4.fastCheck.get(113246208);
                     if (get4 == null || !(var14 < get4.frames) || !false) {
                         if (var14 <= 0.0 && get4 != null) {
@@ -16201,6 +16155,7 @@ class Mob extends Entity {
                             if (get4 != null) {
                                 get4.frames = var14;
                             } else {
+                                var cdInst3: tool.Cooldown.CdInst;
                                 cdInst3 = new tool.Cooldown.CdInst(113246208, var14);
                                 cd4.fastCheck.set(113246208, cdInst3);
                                 cd4.cdList.push(cdInst3);
@@ -16209,33 +16164,46 @@ class Mob extends Entity {
                     }
                     var13 = false;
                 }
+                var var30: Bool;
                 if (!var13 && !(switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cd.fastCheck.exists(115343360)) {
                     if ((switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; })._level != null) {
+                        var var20: LevelMap;
                         if ((switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; })._level == null) {
                             var20 = null;
                         } else {
                             var20 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; })._level.map;
                         }
                         if (var20 != null) {
+                            var var93: LevelMap;
                             if ((switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; })._level == null) {
                                 var93 = null;
                             } else {
                                 var93 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; })._level.map;
                             }
+                            var cx2: Int;
                             cx2 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cx;
+                            var var100: Int;
                             var100 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cy + 1;
+                            var var137: LevelMap;
+                            var var141: Int;
+                            var var143: Int;
                             if (cx2 < 0 || cx2 >= var93.wid || var100 < 0 || var100 >= var93.hei || var93.collisions[cx2 + var100 * var93.wid] & 1 != 0) {
+                                var yr2: Float;
                                 yr2 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).yr;
+                                var var23: LevelMap;
                                 if ((switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; })._level == null) {
                                     var23 = null;
                                 } else {
                                     var23 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; })._level.map;
                                 }
+                                var cx3: Int;
                                 cx3 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cx;
+                                var cy2: Int;
                                 cy2 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cy;
                                 var14 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).xr;
                                 var14 = var23.getGroundYr(cx3, cy2, var14, (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).yr);
                                 if (yr2 >= var14) {
+                                    var dy2: Float;
                                     dy2 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).dy;
                                     if (dy2 != 0.0) {
                                         if (!(switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).ignoreSlopes && Math.abs((switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).dy) < 0.1) {
@@ -16291,30 +16259,46 @@ class Mob extends Entity {
                     var30 = false;
                 }
                 if (var30 && (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).get_pf() != null) {
+                    var count: Int;
                     count = en.inter.ShieldPylon.countFor((switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }));
                     while (true) {
+                        var var160: Int;
                         var160 = count;
                         count++;
+                        var var36: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                         var36 = (switch (arg0) { case __ClosureCtx_7993.Ctx(_, __param): __param; });
+                        var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
                         props2 = var36.props;
                         if (var160 >= cast(var36.props.count, Int)) {
                             break;
                         }
+                        var pf: Platform;
                         pf = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).get_pf();
+                        var var168: Array<Int>;
                         var168 = ([] : Array<Int>);
+                        var left2: Int;
                         left2 = pf.left;
+                        var wid2: Int;
                         wid2 = pf.wid;
+                        var var172: Int;
                         var172 = pf.left + pf.wid;
+                        var intIterator: IntIterator;
                         intIterator = new IntIterator(left2, var172 - 1 + 1);
+                        var var38: { function hasNext(): Bool; function next(): Int; };
                         var38 = intIterator;
                         while (var38.hasNext()) {
                             var168.push(var38.next());
                         }
+                        var var40: Array<Int>;
                         var40 = cast var168;
+                        var dh: tool.DecisionHelper;
                         dh = new tool.DecisionHelper(var40);
+                        var dhElementsCount: Int;
                         dhElementsCount = dh.elementsCount;
                         for (var182 in 0...dhElementsCount) {
+                            var var202: Bool;
                             if (!dh.all[var182].out) {
+                                var var197: Float;
                                 var197 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cx - (cast(dh.all[var182].item, Int) : Int);
                                 var202 = !((var197 < 0.0 ? -var197 : var197) <= cast((switch (arg0) { case __ClosureCtx_7993.Ctx(_, __param): __param; }).props.distance, Float));
                             } else {
@@ -16324,41 +16308,57 @@ class Mob extends Entity {
                                 dh.all[var182].out = true;
                             }
                         }
+                        var dhElementsCount2: Int;
                         dhElementsCount2 = dh.elementsCount;
                         for (var211 in 0...dhElementsCount2) {
                             if (!dh.all[var211].out) {
+                                var var228: Float;
                                 var228 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cx - (cast(dh.all[var211].item, Int) : Int);
+                                var var231: tool.DecisionHelper.DecisionElement;
                                 var231 = dh.all[var211];
                                 var231.score += (var228 < 0.0 ? -var228 : var228) * 0.5;
                             }
                         }
+                        var dhElementsCount3: Int;
                         dhElementsCount3 = dh.elementsCount;
                         for (var241 in 0...dhElementsCount3) {
                             if (!dh.all[var241].out) {
+                                var var259: Float;
                                 var259 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).aTarget.cx - (cast(dh.all[var241].item, Int) : Int);
+                                var var262: tool.DecisionHelper.DecisionElement;
                                 var262 = dh.all[var241];
                                 var262.score += (var259 < 0.0 ? -var259 : var259);
                             }
                         }
+                        var var270: en.Mob;
                         var270 = (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; });
+                        var var271: pr.Level;
                         var271 = var270._level;
+                        var entitiesByClass2: haxe.ds.IntMap<Dynamic>;
                         entitiesByClass2 = var270._level.entitiesByClass;
+                        var var274: Dynamic;
                         var274 = pr.Level.inlineL41(entitiesByClass2, 55878);
+                        var e: en.inter.ShieldPylon;
                         var e: en.inter.ShieldPylon = null;
                         for (e_it in (cast var274 : Array<en.inter.ShieldPylon>)) {
                             e = e_it;
                             if (e.life > 0 && !e.destroyed) {
+                                var dhElementsCount4: Int;
                                 dhElementsCount4 = dh.elementsCount;
                                 for (var285 in 0...dhElementsCount4) {
                                     if (!dh.all[var285].out) {
+                                        var var299: Float;
                                         var299 = e.cx - (cast(dh.all[var285].item, Int) : Int);
+                                        var var302: tool.DecisionHelper.DecisionElement;
                                         var302 = dh.all[var285];
                                         var302.score += (var299 < 0.0 ? -var299 : var299) * 1.5;
                                     }
                                 }
                             }
                         }
+                        var best: Dynamic;
                         best = dh.getBest();
+                        var x: Null<Int>;
                         x = best;
                         if (x != null) {
                             e = new en.inter.ShieldPylon((switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; })._level, cast(x, Int), (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }).cy, (switch (arg0) { case __ClosureCtx_7993.Ctx(__param, _): __param; }));
@@ -16389,252 +16389,6 @@ class Mob extends Entity {
     }
 
     public static function __anon_21319(inf: __ClosureCtx_8023): Void {
-        var var131: Float;
-        var var133: Float;
-        var var135: en.Grenade;
-        var cx2: Int;
-        var cx3: Float;
-        var var138: en.Grenade;
-        var xr2: Float;
-        var var139: Float;
-        var eCx: Int;
-        var eCx2: Float;
-        var eXr: Float;
-        var var143: Float;
-        var var144: en.Grenade;
-        var cy2: Int;
-        var cy3: Float;
-        var var147: en.Grenade;
-        var yr2: Float;
-        var var149: Float;
-        var var150: en.Grenade;
-        var hei2: Float;
-        var var152: Float;
-        var eCy: Int;
-        var eCy2: Float;
-        var eYr: Float;
-        var var156: Float;
-        var eHei: Float;
-        var var158: Float;
-        var var28: Bool;
-        var var33: Bool;
-        var var172: en.Grenade;
-        var var32: LevelMap;
-        var eCx3: Int;
-        var eCy3: Int;
-        var wid2: Int;
-        var var190: en.Grenade;
-        var eCx4: Int;
-        var var193: Int;
-        var eCy4: Int;
-        var sightCheckCase2: Bool;
-        var var195: en.Grenade;
-        var eCx5: Int;
-        var var198: Int;
-        var eCy5: Int;
-        var var203: Bool;
-        var var204: Bool;
-        var var205: en.Grenade;
-        var cx4: Int;
-        var cx5: Float;
-        var var208: en.Grenade;
-        var xr3: Float;
-        var var215: Int;
-        var var216: en.Grenade;
-        var cy4: Int;
-        var cy5: Float;
-        var var219: en.Grenade;
-        var yr3: Float;
-        var var223: Float;
-        var var224: en.Grenade;
-        var hei5: Float;
-        var var231: Int;
-        var eCx6: Int;
-        var eCx7: Float;
-        var eXr2: Float;
-        var var240: Int;
-        var eCy6: Int;
-        var eCy7: Float;
-        var eYr2: Float;
-        var var246: Float;
-        var eHei2: Float;
-        var var253: Int;
-        var var254: Int;
-        var var42: Int;
-        var var43: Int;
-        var var44: Int;
-        var var256: LevelMap;
-        var wid3: Int;
-        var var275: Bool;
-        var wid5: Int;
-        var var35: LevelMap;
-        var var294: Array<Int>;
-        var var295: Int;
-        var var297: Int;
-        var var299: Int;
-        var var50: Bool;
-        var var342: LevelMap;
-        var var344: Int;
-        var wid6: Int;
-        var var347: Int;
-        var var52: Bool;
-        var fastSpots2: Array<Dynamic>;
-        var var53: SpotFlags;
-        var var355: Int;
-        var var361: LevelMap;
-        var wid7: Int;
-        var var383: Bool;
-        var wid8: Int;
-        var var48: LevelMap;
-        var var402: Array<Int>;
-        var var403: Int;
-        var var405: Int;
-        var var407: Int;
-        var var54: Bool;
-        var var452: LevelMap;
-        var var454: Int;
-        var wid9: Int;
-        var var457: Int;
-        var var55: Bool;
-        var fastSpots3: Array<Dynamic>;
-        var var462: SpotFlags;
-        var var466: Int;
-        var var471: Bool;
-        var var474: Int;
-        var var475: Int;
-        var var477: Int;
-        var var479: Int;
-        var var480: Bool;
-        var var481: Int;
-        var var482: Int;
-        var var483: Int;
-        var var484: Int;
-        var var486: Int;
-        var var490: Int;
-        var var59: Int;
-        var var60: Int;
-        var var491: Bool;
-        var var62: Int;
-        var var494: LevelMap;
-        var wid4: Int;
-        var var513: Bool;
-        var wid10: Int;
-        var var527: LevelMap;
-        var var533: Array<Int>;
-        var var534: Int;
-        var var536: Int;
-        var var538: Int;
-        var var68: Bool;
-        var var581: LevelMap;
-        var var583: Int;
-        var wid11: Int;
-        var var586: Int;
-        var var70: Bool;
-        var fastSpots4: Array<Dynamic>;
-        var var591: SpotFlags;
-        var var595: Int;
-        var var601: Int;
-        var var607: Int;
-        var var610: LevelMap;
-        var wid12: Int;
-        var var632: Bool;
-        var wid13: Int;
-        var var646: LevelMap;
-        var var652: Array<Int>;
-        var var653: Int;
-        var var655: Int;
-        var var657: Int;
-        var var701: Bool;
-        var var703: LevelMap;
-        var var705: Int;
-        var wid14: Int;
-        var var708: Int;
-        var var711: Bool;
-        var fastSpots5: Array<Dynamic>;
-        var var714: SpotFlags;
-        var var718: Int;
-        var var724: Int;
-        var var728: Int;
-        var var729: Int;
-        var var730: Int;
-        var var731: Int;
-        var var71: ((Int, Int) -> Bool);
-        var var737: Int;
-        var var738: Int;
-        var var740: Int;
-        var var742: Int;
-        var var743: Bool;
-        var var744: Int;
-        var var745: Int;
-        var var746: Int;
-        var var747: Int;
-        var var751: Int;
-        var var755: Int;
-        var var756: Int;
-        var var757: Int;
-        var var758: Bool;
-        var var761: Int;
-        var var763: Bool;
-        var var765: Int;
-        var var771: Int;
-        var var773: Bool;
-        var var775: Int;
-        var var781: Int;
-        var var782: en.Grenade;
-        var cx6: Int;
-        var cx7: Float;
-        var var785: en.Grenade;
-        var xr4: Float;
-        var var787: Float;
-        var eCx8: Int;
-        var eCx9: Float;
-        var eXr3: Float;
-        var var815: Float;
-        var var85: String;
-        var var81: Array<Float>;
-        var var834: Float;
-        var var843: Float;
-        var var848: Float;
-        var var861: Float;
-        var var874: Float;
-        var var892: Float;
-        var var908: Float;
-        var var916: Float;
-        var var957: Bool;
-        var var991: Float;
-        var var993: Float;
-        var var995: en.Grenade;
-        var cx8: Int;
-        var cx9: Float;
-        var var998: en.Grenade;
-        var xr5: Float;
-        var var1000: Float;
-        var cx10: Int;
-        var cx11: Float;
-        var xr6: Float;
-        var var1005: Float;
-        var var1006: en.Grenade;
-        var cy6: Int;
-        var cy7: Float;
-        var var1009: en.Grenade;
-        var yr4: Float;
-        var var1011: Float;
-        var var1012: en.Grenade;
-        var hei3: Float;
-        var var1014: Float;
-        var cy8: Int;
-        var cy9: Float;
-        var yr5: Float;
-        var var1018: Float;
-        var hei4: Float;
-        var var1020: Float;
-        var var1026: en.Grenade;
-        var intensityFromDist: Float;
-        var var1028: Float;
-        var var1030: Bool;
-        var var1031: en.Grenade;
-        var var1033: en.Grenade;
-        var parent2: Entity;
         (switch (inf) { case __ClosureCtx_8023.Ctx(_, _, _, _, __param): __param; })._level.fx.minorDeflagration(((switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; }).cx + (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; }).xr) * 24.0, ((switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; }).cy + (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; }).yr) * 24.0 - (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; }).hei * 0.5, cast((switch (inf) { case __ClosureCtx_8023.Ctx(__param, _, _, _, _): __param; }).props.range, Float) * 24.0, cast((switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; }).color, Int), 0.3);
         var var118: Int = 0;
         while (true) {
@@ -16646,37 +16400,65 @@ class Mob extends Entity {
             var118++;
             var var129: en.Grenade = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
             var eCanBeHitBy: Bool = e.canBeHitBy(var129);
+            var var28: Bool;
             if (eCanBeHitBy) {
+                var var131: Float;
                 if (e == null) {
                     var131 = 99999.0;
                 } else {
+                    var var133: Float;
                     if (e == null) {
                         var133 = 99999.0;
                     } else {
+                        var var135: en.Grenade;
                         var135 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                        var cx2: Int;
                         cx2 = var135.cx;
+                        var cx3: Float;
                         cx3 = var135.cx;
+                        var var138: en.Grenade;
                         var138 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                        var xr2: Float;
                         xr2 = var138.xr;
+                        var var139: Float;
                         var139 = cx3 + var138.xr;
+                        var eCx: Int;
                         eCx = e.cx;
+                        var eCx2: Float;
                         eCx2 = e.cx;
+                        var eXr: Float;
                         eXr = e.xr;
+                        var var143: Float;
                         var143 = var139 - (eCx2 + e.xr);
+                        var var144: en.Grenade;
                         var144 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                        var cy2: Int;
                         cy2 = var144.cy;
+                        var cy3: Float;
                         cy3 = var144.cy;
+                        var var147: en.Grenade;
                         var147 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                        var yr2: Float;
                         yr2 = var147.yr;
+                        var var149: Float;
                         var149 = cy3 + var147.yr;
+                        var var150: en.Grenade;
                         var150 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                        var hei2: Float;
                         hei2 = var150.hei;
+                        var var152: Float;
                         var152 = var149 - 0.020833333333333332 * var150.hei;
+                        var eCy: Int;
                         eCy = e.cy;
+                        var eCy2: Float;
                         eCy2 = e.cy;
+                        var eYr: Float;
                         eYr = e.yr;
+                        var var156: Float;
                         var156 = eCy2 + e.yr;
+                        var eHei: Float;
                         eHei = e.hei;
+                        var var158: Float;
                         var158 = var156 - 0.020833333333333332 * e.hei;
                         var133 = var143 * var143 + (var152 - var158) * (var152 - var158);
                     }
@@ -16688,22 +16470,29 @@ class Mob extends Entity {
             } else {
                 var28 = false;
             }
+            var var204: Bool;
             if (var28) {
                 var var170: en.Grenade = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
                 var var23: Entity = var170;
                 var is2: Bool = Std.is(e, en.inter.Door);
+                var var33: Bool;
                 if (!is2 && !Std.is(e, en.active.EtheralDoorSocle)) {
                     var33 = false;
                 } else {
+                    var var172: en.Grenade;
                     var172 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                    var var32: LevelMap;
                     if (var172._level == null) {
                         var32 = null;
                     } else {
                         var32 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; })._level.map;
                     }
+                    var eCx3: Int;
                     eCx3 = e.cx;
+                    var eCy3: Int;
                     eCy3 = e.cy;
                     if (eCx3 >= 0 && eCx3 < var32.wid && eCy3 >= 0 && eCy3 < var32.hei) {
+                        var wid2: Int;
                         wid2 = var32.wid;
                         var33 = var32.collisions[eCx3 + eCy3 * var32.wid] & 1 != 0;
                     } else {
@@ -16711,15 +16500,25 @@ class Mob extends Entity {
                     }
                 }
                 if (var33) {
+                    var var190: en.Grenade;
                     var190 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                    var eCx4: Int;
                     eCx4 = e.cx;
+                    var var193: Int;
                     var193 = e.cx - 1;
+                    var eCy4: Int;
                     eCy4 = e.cy;
+                    var sightCheckCase2: Bool;
                     sightCheckCase2 = var190.sightCheckCase(var193, e.cy, false, null);
+                    var var203: Bool;
                     if (!sightCheckCase2) {
+                        var var195: en.Grenade;
                         var195 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                        var eCx5: Int;
                         eCx5 = e.cx;
+                        var var198: Int;
                         var198 = e.cx + 1;
+                        var eCy5: Int;
                         eCy5 = e.cy;
                         var203 = var195.sightCheckCase(var198, e.cy, false, null);
                     } else {
@@ -16727,49 +16526,88 @@ class Mob extends Entity {
                     }
                     var204 = var203;
                 } else {
+                    var var205: en.Grenade;
                     var205 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                    var cx4: Int;
                     cx4 = var205.cx;
+                    var cx5: Float;
                     cx5 = var205.cx;
+                    var var208: en.Grenade;
                     var208 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                    var xr3: Float;
                     xr3 = var208.xr;
+                    var var215: Int;
                     var215 = Std.int((cx5 + var208.xr) * 24.0 / 24.0);
+                    var var216: en.Grenade;
                     var216 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                    var cy4: Int;
                     cy4 = var216.cy;
+                    var cy5: Float;
                     cy5 = var216.cy;
+                    var var219: en.Grenade;
                     var219 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                    var yr3: Float;
                     yr3 = var219.yr;
+                    var var223: Float;
                     var223 = (cy5 + var219.yr) * 24.0;
+                    var var224: en.Grenade;
                     var224 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                    var hei5: Float;
                     hei5 = var224.hei;
+                    var var231: Int;
                     var231 = Std.int((var223 - var224.hei * 0.5) / 24.0);
+                    var eCx6: Int;
                     eCx6 = e.cx;
+                    var eCx7: Float;
                     eCx7 = e.cx;
+                    var eXr2: Float;
                     eXr2 = e.xr;
+                    var var240: Int;
                     var240 = Std.int((eCx7 + e.xr) * 24.0 / 24.0);
+                    var eCy6: Int;
                     eCy6 = e.cy;
+                    var eCy7: Float;
                     eCy7 = e.cy;
+                    var eYr2: Float;
                     eYr2 = e.yr;
+                    var var246: Float;
                     var246 = (eCy7 + e.yr) * 24.0;
+                    var eHei2: Float;
                     eHei2 = e.hei;
+                    var var253: Int;
                     var253 = Std.int((var246 - e.hei * 0.5) / 24.0);
                     if (null != null) {
+                        var var254: Int;
                         var254 = var215;
+                        var var42: Int;
                         var42 = var231;
+                        var var43: Int;
                         var43 = var240;
+                        var var44: Int;
                         var44 = var253;
+                        var var256: LevelMap;
                         if (var23._level == null) {
                             var256 = null;
                         } else {
                             var256 = var23._level.map;
                         }
+                        var var35: LevelMap;
+                        var var294: Array<Int>;
+                        var var295: Int;
+                        var var297: Int;
+                        var var299: Int;
+                        var var50: Bool;
                         if (var215 >= 0 && var215 < var256.wid && var231 >= 0 && var231 < var256.hei) {
+                            var var275: Bool;
                             if (var215 >= 0 && var215 < var256.wid && var231 >= 0 && var231 < var256.hei) {
+                                var wid3: Int;
                                 wid3 = var256.wid;
                                 var275 = var256.collisions[var215 + var231 * var256.wid] & 1 != 0;
                             } else {
                                 var275 = true;
                             }
                             if (var275) {
+                                var wid5: Int;
                                 wid5 = var256.wid;
                                 if (var256.collisions[var215 + var231 * var256.wid] & 4 == 0) {
                                     if (false) {
@@ -16832,21 +16670,29 @@ class Mob extends Entity {
                                 var50 = false;
                             }
                         }
+                        var var52: Bool;
                         if (!var50) {
+                            var var342: LevelMap;
                             if (var23._level == null) {
                                 var342 = null;
                             } else {
                                 var342 = var23._level.map;
                             }
+                            var var344: Int;
                             var344 = cast(null, Int);
+                            var wid6: Int;
                             wid6 = var342.wid;
+                            var var347: Int;
                             var347 = var215 + var231 * var342.wid;
                             if (var347 >= var342.fastSpots.length) {
                                 var52 = false;
                             } else {
+                                var fastSpots2: Array<Dynamic>;
                                 fastSpots2 = var342.fastSpots;
+                                var var53: SpotFlags;
                                 var53 = var342.fastSpots[var347];
                                 if (var53 != null) {
+                                    var var355: Int;
                                     if (var344 > 31) {
                                         var355 = var53.high;
                                     } else {
@@ -16860,20 +16706,31 @@ class Mob extends Entity {
                         } else {
                             var52 = true;
                         }
+                        var var471: Bool;
                         if (var52) {
+                            var var361: LevelMap;
                             if (var23._level == null) {
                                 var361 = null;
                             } else {
                                 var361 = var23._level.map;
                             }
+                            var var48: LevelMap;
+                            var var402: Array<Int>;
+                            var var403: Int;
+                            var var405: Int;
+                            var var407: Int;
+                            var var54: Bool;
                             if (var240 >= 0 && var240 < var361.wid && var253 >= 0 && var253 < var361.hei) {
+                                var var383: Bool;
                                 if (var240 >= 0 && var240 < var361.wid && var253 >= 0 && var253 < var361.hei) {
+                                    var wid7: Int;
                                     wid7 = var361.wid;
                                     var383 = var361.collisions[var240 + var253 * var361.wid] & 1 != 0;
                                 } else {
                                     var383 = true;
                                 }
                                 if (var383) {
+                                    var wid8: Int;
                                     wid8 = var361.wid;
                                     if (var361.collisions[var240 + var253 * var361.wid] & 4 == 0) {
                                         if (false) {
@@ -16936,21 +16793,29 @@ class Mob extends Entity {
                                     var54 = false;
                                 }
                             }
+                            var var55: Bool;
                             if (!var54) {
+                                var var452: LevelMap;
                                 if (var23._level == null) {
                                     var452 = null;
                                 } else {
                                     var452 = var23._level.map;
                                 }
+                                var var454: Int;
                                 var454 = cast(null, Int);
+                                var wid9: Int;
                                 wid9 = var452.wid;
+                                var var457: Int;
                                 var457 = var240 + var253 * var452.wid;
                                 if (var457 >= var452.fastSpots.length) {
                                     var55 = false;
                                 } else {
+                                    var fastSpots3: Array<Dynamic>;
                                     fastSpots3 = var452.fastSpots;
+                                    var var462: SpotFlags;
                                     var462 = var452.fastSpots[var457];
                                     if (var462 != null) {
+                                        var var466: Int;
                                         if (var454 > 31) {
                                             var466 = var462.high;
                                         } else {
@@ -16971,10 +16836,15 @@ class Mob extends Entity {
                         if (var471) {
                             var204 = false;
                         } else {
+                            var var474: Int;
                             var474 = var253 - var231;
+                            var var475: Int;
                             var475 = var240 - var215;
+                            var var477: Int;
                             var477 = (var474 < 0 ? -var474 : var474);
+                            var var479: Int;
                             var479 = (var475 < 0 ? -var475 : var475);
+                            var var480: Bool;
                             var480 = var477 > var479;
                             if (var477 > var479) {
                                 var254 = var231;
@@ -16983,36 +16853,56 @@ class Mob extends Entity {
                                 var44 = var240;
                             }
                             if (var43 < var254) {
+                                var var481: Int;
                                 var481 = var254;
                                 var254 = var43;
                                 var43 = var481;
+                                var var482: Int;
                                 var482 = var42;
                                 var42 = var44;
                                 var44 = var482;
                             }
+                            var var483: Int;
                             var483 = var43 - var254;
+                            var var484: Int;
                             var484 = var44 - var42;
+                            var var486: Int;
                             var486 = Math.floor((var44 - var42 < 0 ? -var484 : var484));
+                            var var490: Int;
                             var490 = Math.floor(var483 / 2.0);
+                            var var59: Int;
                             var59 = var42;
+                            var var60: Int;
                             var60 = (var42 < var44 ? 1 : -1);
+                            var var491: Bool;
                             var491 = true;
                             if (var480) {
+                                var var62: Int;
                                 var62 = var43 + 1;
                                 for (var492 in var254...var62) {
+                                    var var494: LevelMap;
                                     if (var23._level == null) {
                                         var494 = null;
                                     } else {
                                         var494 = var23._level.map;
                                     }
+                                    var var527: LevelMap;
+                                    var var533: Array<Int>;
+                                    var var534: Int;
+                                    var var536: Int;
+                                    var var538: Int;
+                                    var var68: Bool;
                                     if (var59 >= 0 && var59 < var494.wid && var492 >= 0 && var492 < var494.hei) {
+                                        var var513: Bool;
                                         if (var59 >= 0 && var59 < var494.wid && var492 >= 0 && var492 < var494.hei) {
+                                            var wid4: Int;
                                             wid4 = var494.wid;
                                             var513 = var494.collisions[var59 + var492 * var494.wid] & 1 != 0;
                                         } else {
                                             var513 = true;
                                         }
                                         if (var513) {
+                                            var wid10: Int;
                                             wid10 = var494.wid;
                                             if (var494.collisions[var59 + var492 * var494.wid] & 4 == 0) {
                                                 if (false) {
@@ -17075,21 +16965,29 @@ class Mob extends Entity {
                                             var68 = false;
                                         }
                                     }
+                                    var var70: Bool;
                                     if (!var68) {
+                                        var var581: LevelMap;
                                         if (var23._level == null) {
                                             var581 = null;
                                         } else {
                                             var581 = var23._level.map;
                                         }
+                                        var var583: Int;
                                         var583 = cast(null, Int);
+                                        var wid11: Int;
                                         wid11 = var581.wid;
+                                        var var586: Int;
                                         var586 = var59 + var492 * var581.wid;
                                         if (var586 >= var581.fastSpots.length) {
                                             var70 = false;
                                         } else {
+                                            var fastSpots4: Array<Dynamic>;
                                             fastSpots4 = var581.fastSpots;
+                                            var var591: SpotFlags;
                                             var591 = var581.fastSpots[var586];
                                             if (var591 != null) {
+                                                var var595: Int;
                                                 if (var583 > 31) {
                                                     var595 = var591.high;
                                                 } else {
@@ -17107,6 +17005,7 @@ class Mob extends Entity {
                                         var491 = false;
                                         break;
                                     }
+                                    var var601: Int;
                                     var601 = var490 - var486;
                                     var490 = var601;
                                     if (var601 < 0) {
@@ -17115,21 +17014,32 @@ class Mob extends Entity {
                                     }
                                 }
                             } else {
+                                var var607: Int;
                                 var607 = var43 + 1;
                                 for (var608 in var254...var607) {
+                                    var var610: LevelMap;
                                     if (var23._level == null) {
                                         var610 = null;
                                     } else {
                                         var610 = var23._level.map;
                                     }
+                                    var var646: LevelMap;
+                                    var var652: Array<Int>;
+                                    var var653: Int;
+                                    var var655: Int;
+                                    var var657: Int;
+                                    var var701: Bool;
                                     if (var608 >= 0 && var608 < var610.wid && var59 >= 0 && var59 < var610.hei) {
+                                        var var632: Bool;
                                         if (var608 >= 0 && var608 < var610.wid && var59 >= 0 && var59 < var610.hei) {
+                                            var wid12: Int;
                                             wid12 = var610.wid;
                                             var632 = var610.collisions[var608 + var59 * var610.wid] & 1 != 0;
                                         } else {
                                             var632 = true;
                                         }
                                         if (var632) {
+                                            var wid13: Int;
                                             wid13 = var610.wid;
                                             if (var610.collisions[var608 + var59 * var610.wid] & 4 == 0) {
                                                 if (false) {
@@ -17192,21 +17102,29 @@ class Mob extends Entity {
                                             var701 = false;
                                         }
                                     }
+                                    var var711: Bool;
                                     if (!var701) {
+                                        var var703: LevelMap;
                                         if (var23._level == null) {
                                             var703 = null;
                                         } else {
                                             var703 = var23._level.map;
                                         }
+                                        var var705: Int;
                                         var705 = cast(null, Int);
+                                        var wid14: Int;
                                         wid14 = var703.wid;
+                                        var var708: Int;
                                         var708 = var608 + var59 * var703.wid;
                                         if (var708 >= var703.fastSpots.length) {
                                             var711 = false;
                                         } else {
+                                            var fastSpots5: Array<Dynamic>;
                                             fastSpots5 = var703.fastSpots;
+                                            var var714: SpotFlags;
                                             var714 = var703.fastSpots[var708];
                                             if (var714 != null) {
+                                                var var718: Int;
                                                 if (var705 > 31) {
                                                     var718 = var714.high;
                                                 } else {
@@ -17224,6 +17142,7 @@ class Mob extends Entity {
                                         var491 = false;
                                         break;
                                     }
+                                    var var724: Int;
                                     var724 = var490 - var486;
                                     var490 = var724;
                                     if (var724 < 0) {
@@ -17235,20 +17154,30 @@ class Mob extends Entity {
                             var204 = var491;
                         }
                     } else {
+                        var var728: Int;
                         var728 = var215;
+                        var var729: Int;
                         var729 = var231;
+                        var var730: Int;
                         var730 = var240;
+                        var var731: Int;
                         var731 = var253;
+                        var var71: ((Int, Int) -> Bool);
                         if (false) {
                             var71 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; }).isPositionEmptyWithoutOneWay;
                         } else {
                             var71 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; }).isPositionEmpty;
                         }
                         if (var71(var215, var231) && var71(var240, var253)) {
+                            var var737: Int;
                             var737 = var253 - var231;
+                            var var738: Int;
                             var738 = var240 - var215;
+                            var var740: Int;
                             var740 = (var737 < 0 ? -var737 : var737);
+                            var var742: Int;
                             var742 = (var738 < 0 ? -var738 : var738);
+                            var var743: Bool;
                             var743 = var740 > var742;
                             if (var740 > var742) {
                                 var728 = var231;
@@ -17257,28 +17186,40 @@ class Mob extends Entity {
                                 var731 = var240;
                             }
                             if (var730 < var728) {
+                                var var744: Int;
                                 var744 = var728;
                                 var728 = var730;
                                 var730 = var744;
+                                var var745: Int;
                                 var745 = var729;
                                 var729 = var731;
                                 var731 = var745;
                             }
+                            var var746: Int;
                             var746 = var730 - var728;
+                            var var747: Int;
                             var747 = var731 - var729;
+                            var var751: Int;
                             var751 = Math.floor((var731 - var729 < 0 ? -var747 : var747));
+                            var var755: Int;
                             var755 = Math.floor(var746 / 2.0);
+                            var var756: Int;
                             var756 = var729;
+                            var var757: Int;
                             var757 = (var729 < var731 ? 1 : -1);
+                            var var758: Bool;
                             var758 = true;
                             if (var743) {
+                                var var761: Int;
                                 var761 = var730 + 1;
                                 for (var762 in var728...var761) {
+                                    var var763: Bool;
                                     var763 = var71(var756, var762);
                                     if (!var763) {
                                         var758 = false;
                                         break;
                                     }
+                                    var var765: Int;
                                     var765 = var755 - var751;
                                     var755 = var765;
                                     if (var765 < 0) {
@@ -17287,13 +17228,16 @@ class Mob extends Entity {
                                     }
                                 }
                             } else {
+                                var var771: Int;
                                 var771 = var730 + 1;
                                 for (var772 in var728...var771) {
+                                    var var773: Bool;
                                     var773 = var71(var772, var756);
                                     if (!var773) {
                                         var758 = false;
                                         break;
                                     }
+                                    var var775: Int;
                                     var775 = var755 - var751;
                                     var755 = var775;
                                     if (var775 < 0) {
@@ -17312,17 +17256,27 @@ class Mob extends Entity {
                 var204 = false;
             }
             if (var204) {
+                var var781: Int;
                 if (e == null) {
                     var781 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; }).dir;
                 } else {
+                    var var782: en.Grenade;
                     var782 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                    var cx6: Int;
                     cx6 = var782.cx;
+                    var cx7: Float;
                     cx7 = var782.cx;
+                    var var785: en.Grenade;
                     var785 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                    var xr4: Float;
                     xr4 = var785.xr;
+                    var var787: Float;
                     var787 = cx7 + var785.xr;
+                    var eCx8: Int;
                     eCx8 = e.cx;
+                    var eCx9: Float;
                     eCx9 = e.cx;
+                    var eXr3: Float;
                     eXr3 = e.xr;
                     var781 = ((eCx9 + e.xr) * 24.0 < var787 * 24.0 ? -1 : 1);
                 }
@@ -17336,6 +17290,7 @@ class Mob extends Entity {
         }
         var propsRange: Float = cast((switch (inf) { case __ClosureCtx_8023.Ctx(__param, _, _, _, _): __param; }).props.range, Float);
         var propsPower: Dynamic = (switch (inf) { case __ClosureCtx_8023.Ctx(__param, _, _, _, _): __param; }).props.power;
+        var var815: Float;
         if (propsPower == null) {
             var815 = 0.0;
         } else {
@@ -17350,6 +17305,7 @@ class Mob extends Entity {
                         if (var78 != String) {
                             var815 = 0.0;
                         } else {
+                            var var85: String;
                             if (propsPower == null) {
                                 var85 = null;
                             } else {
@@ -17358,18 +17314,24 @@ class Mob extends Entity {
                             var815 = cast(Std.parseInt("0x" + var85.substr(1, 999)), Int);
                         }
                     } else {
+                        var var81: Array<Float>;
                         var81 = propsPower;
                         if (var81.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var834: Float;
                                 var834 = var81[0];
+                                var var843: Float;
                                 if (null == null) {
                                     var843 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var848: Float;
                                     var848 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var848;
                                     var843 = 0.9 + ((Std.int(var848) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var861: Float;
                                 var861 = var834 * var843;
+                                var var874: Float;
                                 if (Type.typeof(var81[0]) == Type.ValueType.TInt) {
                                     var874 = Std.int((var861 > 0.0 ? var861 + 0.5 : (var861 < 0.0 ? var861 - 0.5 : 0.0)));
                                 } else {
@@ -17384,10 +17346,13 @@ class Mob extends Entity {
                                 var815 = (var81[0] + var81[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var892: Float;
                                     var892 = var81[0];
                                     var815 = var892 + Math.random() * (var81[1] - var892);
                                 } else {
+                                    var var908: Float;
                                     var908 = var81[0];
+                                    var var916: Float;
                                     var916 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var916;
                                     var815 = var908 + ((Std.int(var916) & 1073741823) : Int) % 10007 / 10007.0 * (var81[1] - var908);
@@ -17402,6 +17367,7 @@ class Mob extends Entity {
         if (!(0.0 >= var815) && (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; })._level != null) {
             var var86: Null<Int> = 5;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; })._level.map.infos.flagsProps;
+            var var957: Bool;
             if (null != null) {
                 var957 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
             } else {
@@ -17421,52 +17387,86 @@ class Mob extends Entity {
             }
             if (var957) {
                 for (var21 in (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; })._level.listCurrentQuadElements) {
+                    var var991: Float;
                     if (var21 == null) {
                         var991 = 99999.0;
                     } else {
+                        var var993: Float;
                         if (var21 == null) {
                             var993 = 99999.0;
                         } else {
+                            var var995: en.Grenade;
                             var995 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                            var cx8: Int;
                             cx8 = var995.cx;
+                            var cx9: Float;
                             cx9 = var995.cx;
+                            var var998: en.Grenade;
                             var998 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                            var xr5: Float;
                             xr5 = var998.xr;
+                            var var1000: Float;
                             var1000 = cx9 + var998.xr;
+                            var cx10: Int;
                             cx10 = var21.cx;
+                            var cx11: Float;
                             cx11 = var21.cx;
+                            var xr6: Float;
                             xr6 = var21.xr;
+                            var var1005: Float;
                             var1005 = var1000 - (cx11 + var21.xr);
+                            var var1006: en.Grenade;
                             var1006 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                            var cy6: Int;
                             cy6 = var1006.cy;
+                            var cy7: Float;
                             cy7 = var1006.cy;
+                            var var1009: en.Grenade;
                             var1009 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                            var yr4: Float;
                             yr4 = var1009.yr;
+                            var var1011: Float;
                             var1011 = cy7 + var1009.yr;
+                            var var1012: en.Grenade;
                             var1012 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                            var hei3: Float;
                             hei3 = var1012.hei;
+                            var var1014: Float;
                             var1014 = var1011 - 0.020833333333333332 * var1012.hei;
+                            var cy8: Int;
                             cy8 = var21.cy;
+                            var cy9: Float;
                             cy9 = var21.cy;
+                            var yr5: Float;
                             yr5 = var21.yr;
+                            var var1018: Float;
                             var1018 = cy9 + var21.yr;
+                            var hei4: Float;
                             hei4 = var21.hei;
+                            var var1020: Float;
                             var1020 = var1018 - 0.020833333333333332 * var21.hei;
                             var993 = var1005 * var1005 + (var1014 - var1020) * (var1014 - var1020);
                         }
                         var991 = Math.sqrt(var993);
                     }
                     if (var991 < propsRange) {
+                        var var1026: en.Grenade;
                         var1026 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                        var intensityFromDist: Float;
                         intensityFromDist = var1026.getIntensityFromDist(var21, propsRange);
+                        var var1028: Float;
                         var1028 = var815 * intensityFromDist;
                         if (var815 * intensityFromDist <= 0.0) {
                             continue;
                         }
+                        var var1030: Bool;
                         var1030 = true;
+                        var var1031: en.Grenade;
                         var1031 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
                         if (var1031.parent != null) {
+                            var var1033: en.Grenade;
                             var1033 = (switch (inf) { case __ClosureCtx_8023.Ctx(_, __param, _, _, _): __param; });
+                            var parent2: Entity;
                             parent2 = var1033.parent;
                             var1030 = Std.is(var1033.parent, en.Hero);
                         }
@@ -17484,8 +17484,6 @@ class Mob extends Entity {
     }
 
     public static function __anon_21334(arg0: __ClosureCtx_8025, inf: Int, x: Int): Void {
-        var var18: Int;
-        var var24: Int;
         if ((switch (arg0) { case __ClosureCtx_8025.Ctx(__param, _): __param; }).sightCheckCase(inf, x, false, null)) {
             var var10: pr.Level = (switch (arg0) { case __ClosureCtx_8025.Ctx(__param, _): __param; })._level;
             var var28: Float = 0.7 + Math.random() * 0.5;
@@ -17493,6 +17491,7 @@ class Mob extends Entity {
             var brutalityTier2: Int = gameHero.brutalityTier;
             var survivalTier2: Int = gameHero.survivalTier;
             var tacticTier2: Int = gameHero.tacticTier;
+            var var18: Int;
             if (tacticTier2 < survivalTier2) {
                 var18 = survivalTier2;
             } else {
@@ -17501,6 +17500,7 @@ class Mob extends Entity {
             var var31: Float = var28 * cast((switch (arg0) { case __ClosureCtx_8025.Ctx(_, __param): __param; }).props.aoeDuration, Float);
             var propsDuration: Float = cast((switch (arg0) { case __ClosureCtx_8025.Ctx(_, __param): __param; }).props.duration, Float);
             var propsDps: Null<Int> = (switch (arg0) { case __ClosureCtx_8025.Ctx(_, __param): __param; }).props.dps;
+            var var24: Int;
             if (var18 < brutalityTier2) {
                 var24 = brutalityTier2;
             } else {
@@ -17522,176 +17522,8 @@ class Mob extends Entity {
     }
 
     public static function __anon_21346(arg0: __ClosureCtx_8031): Void {
-        var e: tool.Team.TeamIterator;
-        var var18: Entity;
-        var var25: Bool;
-        var var23: LevelMap;
-        var e1Cx: Int;
-        var e1Cy: Int;
-        var wid2: Int;
-        var var120: en.gr.EnemyGrenade;
-        var e1Cx2: Int;
-        var var123: Int;
-        var e1Cy2: Int;
-        var sightCheckCase2: Bool;
-        var var126: en.gr.EnemyGrenade;
-        var e1Cx3: Int;
-        var var129: Int;
-        var e1Cy3: Int;
-        var var134: Bool;
-        var var135: Bool;
-        var var136: en.gr.EnemyGrenade;
-        var cx2: Int;
-        var cx3: Float;
-        var var139: en.gr.EnemyGrenade;
-        var xr2: Float;
-        var var146: Int;
-        var var147: en.gr.EnemyGrenade;
-        var cy2: Int;
-        var cy3: Float;
-        var var150: en.gr.EnemyGrenade;
-        var yr2: Float;
-        var var154: Float;
-        var var155: en.gr.EnemyGrenade;
-        var hei3: Float;
-        var var162: Int;
-        var e1Cx4: Int;
-        var e1Cx5: Float;
-        var e1Xr: Float;
-        var var171: Int;
-        var e1Cy4: Int;
-        var e1Cy5: Float;
-        var e1Yr: Float;
-        var var176: Float;
-        var e1Hei2: Float;
-        var var182: Int;
-        var var183: Int;
-        var var36: Int;
-        var var37: Int;
-        var var38: Int;
-        var var185: LevelMap;
-        var wid3: Int;
-        var var204: Bool;
-        var wid5: Int;
-        var var28: LevelMap;
-        var var44: Bool;
-        var var271: LevelMap;
-        var var273: Int;
-        var wid6: Int;
-        var var276: Int;
-        var var47: Bool;
-        var var48: SpotFlags;
-        var var281: Int;
-        var var287: LevelMap;
-        var wid7: Int;
-        var var309: Bool;
-        var wid8: Int;
-        var var42: LevelMap;
-        var var51: Bool;
-        var var378: LevelMap;
-        var var380: Int;
-        var wid9: Int;
-        var var383: Int;
-        var var52: Bool;
-        var var388: SpotFlags;
-        var var392: Int;
-        var var397: Bool;
-        var var400: Int;
-        var var401: Int;
-        var var403: Int;
-        var var405: Int;
-        var var406: Bool;
-        var var407: Int;
-        var var408: Int;
-        var var409: Int;
-        var var410: Int;
-        var var412: Int;
-        var var416: Int;
-        var var56: Int;
-        var var57: Int;
-        var var417: Bool;
-        var var59: Int;
-        var var420: LevelMap;
-        var wid4: Int;
-        var var439: Bool;
-        var wid10: Int;
-        var var453: LevelMap;
-        var var65: Bool;
-        var var507: LevelMap;
-        var var509: Int;
-        var wid11: Int;
-        var var512: Int;
-        var var67: Bool;
-        var var517: SpotFlags;
-        var var521: Int;
-        var var527: Int;
-        var var533: Int;
-        var var536: LevelMap;
-        var wid12: Int;
-        var var558: Bool;
-        var wid13: Int;
-        var var572: LevelMap;
-        var var627: Bool;
-        var var629: LevelMap;
-        var var631: Int;
-        var wid14: Int;
-        var var634: Int;
-        var var637: Bool;
-        var var640: SpotFlags;
-        var var644: Int;
-        var var650: Int;
-        var var654: Int;
-        var var655: Int;
-        var var656: Int;
-        var var657: Int;
-        var var68: ((Int, Int) -> Bool);
-        var var663: Int;
-        var var664: Int;
-        var var666: Int;
-        var var668: Int;
-        var var669: Bool;
-        var var670: Int;
-        var var671: Int;
-        var var672: Int;
-        var var673: Int;
-        var var677: Int;
-        var var681: Int;
-        var var682: Int;
-        var var683: Int;
-        var var684: Bool;
-        var var687: Int;
-        var var691: Int;
-        var var697: Int;
-        var var701: Int;
-        var var707: Float;
-        var var709: Float;
-        var var711: en.gr.EnemyGrenade;
-        var cx4: Int;
-        var cx5: Float;
-        var var714: en.gr.EnemyGrenade;
-        var xr3: Float;
-        var var716: Float;
-        var e1Cx6: Int;
-        var e1Cx7: Float;
-        var e1Xr2: Float;
-        var var721: Float;
-        var var722: en.gr.EnemyGrenade;
-        var cy4: Int;
-        var cy5: Float;
-        var var725: en.gr.EnemyGrenade;
-        var yr3: Float;
-        var var727: Float;
-        var var728: en.gr.EnemyGrenade;
-        var hei2: Float;
-        var var730: Float;
-        var e1Cy6: Int;
-        var e1Cy7: Float;
-        var e1Yr2: Float;
-        var var734: Float;
-        var e1Hei: Float;
-        var var737: Float;
-        var var744: Bool;
         (switch (arg0) { case __ClosureCtx_8031.Ctx(_, _, __param): __param; }).deflagration(((switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; }).hei * 0.5, (switch (arg0) { case __ClosureCtx_8031.Ctx(__param, _, _): __param; }).modDeathGrenadeRadius * 24.0, 16711680, 8401798);
+        var e: tool.Team.TeamIterator;
         if ((switch (arg0) { case __ClosureCtx_8031.Ctx(__param, _, _): __param; })._team == null) {
             e = null;
         } else {
@@ -17700,21 +17532,28 @@ class Mob extends Entity {
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
+            var var135: Bool;
             if (e1.life > 0 && !e1.destroyed) {
                 var var99: en.Mob = (switch (arg0) { case __ClosureCtx_8031.Ctx(__param, _, _): __param; });
                 if (e1.canBeHitBy(var99)) {
+                    var var18: Entity;
                     var18 = (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; });
+                    var var25: Bool;
                     if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
                         var25 = false;
                     } else {
+                        var var23: LevelMap;
                         if ((switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; })._level == null) {
                             var23 = null;
                         } else {
                             var23 = (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; })._level.map;
                         }
+                        var e1Cx: Int;
                         e1Cx = e1.cx;
+                        var e1Cy: Int;
                         e1Cy = e1.cy;
                         if (e1Cx >= 0 && e1Cx < var23.wid && e1Cy >= 0 && e1Cy < var23.hei) {
+                            var wid2: Int;
                             wid2 = var23.wid;
                             var25 = var23.collisions[e1Cx + e1Cy * var23.wid] & 1 != 0;
                         } else {
@@ -17722,15 +17561,25 @@ class Mob extends Entity {
                         }
                     }
                     if (var25) {
+                        var var120: en.gr.EnemyGrenade;
                         var120 = (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; });
+                        var e1Cx2: Int;
                         e1Cx2 = e1.cx;
+                        var var123: Int;
                         var123 = e1.cx - 1;
+                        var e1Cy2: Int;
                         e1Cy2 = e1.cy;
+                        var sightCheckCase2: Bool;
                         sightCheckCase2 = var120.sightCheckCase(var123, e1.cy, false, null);
+                        var var134: Bool;
                         if (!sightCheckCase2) {
+                            var var126: en.gr.EnemyGrenade;
                             var126 = (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; });
+                            var e1Cx3: Int;
                             e1Cx3 = e1.cx;
+                            var var129: Int;
                             var129 = e1.cx + 1;
+                            var e1Cy3: Int;
                             e1Cy3 = e1.cy;
                             var134 = var126.sightCheckCase(var129, e1.cy, false, null);
                         } else {
@@ -17738,49 +17587,84 @@ class Mob extends Entity {
                         }
                         var135 = var134;
                     } else {
+                        var var136: en.gr.EnemyGrenade;
                         var136 = (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; });
+                        var cx2: Int;
                         cx2 = var136.cx;
+                        var cx3: Float;
                         cx3 = var136.cx;
+                        var var139: en.gr.EnemyGrenade;
                         var139 = (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; });
+                        var xr2: Float;
                         xr2 = var139.xr;
+                        var var146: Int;
                         var146 = Std.int((cx3 + var139.xr) * 24.0 / 24.0);
+                        var var147: en.gr.EnemyGrenade;
                         var147 = (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; });
+                        var cy2: Int;
                         cy2 = var147.cy;
+                        var cy3: Float;
                         cy3 = var147.cy;
+                        var var150: en.gr.EnemyGrenade;
                         var150 = (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; });
+                        var yr2: Float;
                         yr2 = var150.yr;
+                        var var154: Float;
                         var154 = (cy3 + var150.yr) * 24.0;
+                        var var155: en.gr.EnemyGrenade;
                         var155 = (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; });
+                        var hei3: Float;
                         hei3 = var155.hei;
+                        var var162: Int;
                         var162 = Std.int((var154 - var155.hei * 0.5) / 24.0);
+                        var e1Cx4: Int;
                         e1Cx4 = e1.cx;
+                        var e1Cx5: Float;
                         e1Cx5 = e1.cx;
+                        var e1Xr: Float;
                         e1Xr = e1.xr;
+                        var var171: Int;
                         var171 = Std.int((e1Cx5 + e1.xr) * 24.0 / 24.0);
+                        var e1Cy4: Int;
                         e1Cy4 = e1.cy;
+                        var e1Cy5: Float;
                         e1Cy5 = e1.cy;
+                        var e1Yr: Float;
                         e1Yr = e1.yr;
+                        var var176: Float;
                         var176 = (e1Cy5 + e1.yr) * 24.0;
+                        var e1Hei2: Float;
                         e1Hei2 = e1.hei;
+                        var var182: Int;
                         var182 = Std.int((var176 - e1.hei * 0.5) / 24.0);
                         if (null != null) {
+                            var var183: Int;
                             var183 = var146;
+                            var var36: Int;
                             var36 = var162;
+                            var var37: Int;
                             var37 = var171;
+                            var var38: Int;
                             var38 = var182;
+                            var var185: LevelMap;
                             if (var18._level == null) {
                                 var185 = null;
                             } else {
                                 var185 = var18._level.map;
                             }
+                            var var28: LevelMap;
+                            var var44: Bool;
                             if (var146 >= 0 && var146 < var185.wid && var162 >= 0 && var162 < var185.hei) {
+                                var var204: Bool;
                                 if (var146 >= 0 && var146 < var185.wid && var162 >= 0 && var162 < var185.hei) {
+                                    var wid3: Int;
                                     wid3 = var185.wid;
                                     var204 = var185.collisions[var146 + var162 * var185.wid] & 1 != 0;
                                 } else {
                                     var204 = true;
                                 }
                                 if (var204) {
+                                    var wid5: Int;
                                     wid5 = var185.wid;
                                     if (var185.collisions[var146 + var162 * var185.wid] & 4 == 0) {
                                         if (false) {
@@ -17835,20 +17719,27 @@ class Mob extends Entity {
                                     var44 = false;
                                 }
                             }
+                            var var47: Bool;
                             if (!var44) {
+                                var var271: LevelMap;
                                 if (var18._level == null) {
                                     var271 = null;
                                 } else {
                                     var271 = var18._level.map;
                                 }
+                                var var273: Int;
                                 var273 = cast(null, Int);
+                                var wid6: Int;
                                 wid6 = var271.wid;
+                                var var276: Int;
                                 var276 = var146 + var162 * var271.wid;
                                 if (var276 >= var271.fastSpots.length) {
                                     var47 = false;
                                 } else {
+                                    var var48: SpotFlags;
                                     var48 = var271.fastSpots[var276];
                                     if (var48 != null) {
+                                        var var281: Int;
                                         if (var273 > 31) {
                                             var281 = var48.high;
                                         } else {
@@ -17862,20 +17753,27 @@ class Mob extends Entity {
                             } else {
                                 var47 = true;
                             }
+                            var var397: Bool;
                             if (var47) {
+                                var var287: LevelMap;
                                 if (var18._level == null) {
                                     var287 = null;
                                 } else {
                                     var287 = var18._level.map;
                                 }
+                                var var42: LevelMap;
+                                var var51: Bool;
                                 if (var171 >= 0 && var171 < var287.wid && var182 >= 0 && var182 < var287.hei) {
+                                    var var309: Bool;
                                     if (var171 >= 0 && var171 < var287.wid && var182 >= 0 && var182 < var287.hei) {
+                                        var wid7: Int;
                                         wid7 = var287.wid;
                                         var309 = var287.collisions[var171 + var182 * var287.wid] & 1 != 0;
                                     } else {
                                         var309 = true;
                                     }
                                     if (var309) {
+                                        var wid8: Int;
                                         wid8 = var287.wid;
                                         if (var287.collisions[var171 + var182 * var287.wid] & 4 == 0) {
                                             if (false) {
@@ -17930,20 +17828,27 @@ class Mob extends Entity {
                                         var51 = false;
                                     }
                                 }
+                                var var52: Bool;
                                 if (!var51) {
+                                    var var378: LevelMap;
                                     if (var18._level == null) {
                                         var378 = null;
                                     } else {
                                         var378 = var18._level.map;
                                     }
+                                    var var380: Int;
                                     var380 = cast(null, Int);
+                                    var wid9: Int;
                                     wid9 = var378.wid;
+                                    var var383: Int;
                                     var383 = var171 + var182 * var378.wid;
                                     if (var383 >= var378.fastSpots.length) {
                                         var52 = false;
                                     } else {
+                                        var var388: SpotFlags;
                                         var388 = var378.fastSpots[var383];
                                         if (var388 != null) {
+                                            var var392: Int;
                                             if (var380 > 31) {
                                                 var392 = var388.high;
                                             } else {
@@ -17964,10 +17869,15 @@ class Mob extends Entity {
                             if (var397) {
                                 var135 = false;
                             } else {
+                                var var400: Int;
                                 var400 = var182 - var162;
+                                var var401: Int;
                                 var401 = var171 - var146;
+                                var var403: Int;
                                 var403 = (var400 < 0 ? -var400 : var400);
+                                var var405: Int;
                                 var405 = (var401 < 0 ? -var401 : var401);
+                                var var406: Bool;
                                 var406 = var403 > var405;
                                 if (var403 > var405) {
                                     var183 = var162;
@@ -17976,36 +17886,52 @@ class Mob extends Entity {
                                     var38 = var171;
                                 }
                                 if (var37 < var183) {
+                                    var var407: Int;
                                     var407 = var183;
                                     var183 = var37;
                                     var37 = var407;
+                                    var var408: Int;
                                     var408 = var36;
                                     var36 = var38;
                                     var38 = var408;
                                 }
+                                var var409: Int;
                                 var409 = var37 - var183;
+                                var var410: Int;
                                 var410 = var38 - var36;
+                                var var412: Int;
                                 var412 = Math.floor((var38 - var36 < 0 ? -var410 : var410));
+                                var var416: Int;
                                 var416 = Math.floor(var409 / 2.0);
+                                var var56: Int;
                                 var56 = var36;
+                                var var57: Int;
                                 var57 = (var36 < var38 ? 1 : -1);
+                                var var417: Bool;
                                 var417 = true;
                                 if (var406) {
+                                    var var59: Int;
                                     var59 = var37 + 1;
                                     for (var418 in var183...var59) {
+                                        var var420: LevelMap;
                                         if (var18._level == null) {
                                             var420 = null;
                                         } else {
                                             var420 = var18._level.map;
                                         }
+                                        var var453: LevelMap;
+                                        var var65: Bool;
                                         if (var56 >= 0 && var56 < var420.wid && var418 >= 0 && var418 < var420.hei) {
+                                            var var439: Bool;
                                             if (var56 >= 0 && var56 < var420.wid && var418 >= 0 && var418 < var420.hei) {
+                                                var wid4: Int;
                                                 wid4 = var420.wid;
                                                 var439 = var420.collisions[var56 + var418 * var420.wid] & 1 != 0;
                                             } else {
                                                 var439 = true;
                                             }
                                             if (var439) {
+                                                var wid10: Int;
                                                 wid10 = var420.wid;
                                                 if (var420.collisions[var56 + var418 * var420.wid] & 4 == 0) {
                                                     if (false) {
@@ -18060,20 +17986,27 @@ class Mob extends Entity {
                                                 var65 = false;
                                             }
                                         }
+                                        var var67: Bool;
                                         if (!var65) {
+                                            var var507: LevelMap;
                                             if (var18._level == null) {
                                                 var507 = null;
                                             } else {
                                                 var507 = var18._level.map;
                                             }
+                                            var var509: Int;
                                             var509 = cast(null, Int);
+                                            var wid11: Int;
                                             wid11 = var507.wid;
+                                            var var512: Int;
                                             var512 = var56 + var418 * var507.wid;
                                             if (var512 >= var507.fastSpots.length) {
                                                 var67 = false;
                                             } else {
+                                                var var517: SpotFlags;
                                                 var517 = var507.fastSpots[var512];
                                                 if (var517 != null) {
+                                                    var var521: Int;
                                                     if (var509 > 31) {
                                                         var521 = var517.high;
                                                     } else {
@@ -18091,6 +18024,7 @@ class Mob extends Entity {
                                             var417 = false;
                                             break;
                                         }
+                                        var var527: Int;
                                         var527 = var416 - var412;
                                         var416 = var527;
                                         if (var527 < 0) {
@@ -18099,21 +18033,28 @@ class Mob extends Entity {
                                         }
                                     }
                                 } else {
+                                    var var533: Int;
                                     var533 = var37 + 1;
                                     for (var534 in var183...var533) {
+                                        var var536: LevelMap;
                                         if (var18._level == null) {
                                             var536 = null;
                                         } else {
                                             var536 = var18._level.map;
                                         }
+                                        var var572: LevelMap;
+                                        var var627: Bool;
                                         if (var534 >= 0 && var534 < var536.wid && var56 >= 0 && var56 < var536.hei) {
+                                            var var558: Bool;
                                             if (var534 >= 0 && var534 < var536.wid && var56 >= 0 && var56 < var536.hei) {
+                                                var wid12: Int;
                                                 wid12 = var536.wid;
                                                 var558 = var536.collisions[var534 + var56 * var536.wid] & 1 != 0;
                                             } else {
                                                 var558 = true;
                                             }
                                             if (var558) {
+                                                var wid13: Int;
                                                 wid13 = var536.wid;
                                                 if (var536.collisions[var534 + var56 * var536.wid] & 4 == 0) {
                                                     if (false) {
@@ -18168,20 +18109,27 @@ class Mob extends Entity {
                                                 var627 = false;
                                             }
                                         }
+                                        var var637: Bool;
                                         if (!var627) {
+                                            var var629: LevelMap;
                                             if (var18._level == null) {
                                                 var629 = null;
                                             } else {
                                                 var629 = var18._level.map;
                                             }
+                                            var var631: Int;
                                             var631 = cast(null, Int);
+                                            var wid14: Int;
                                             wid14 = var629.wid;
+                                            var var634: Int;
                                             var634 = var534 + var56 * var629.wid;
                                             if (var634 >= var629.fastSpots.length) {
                                                 var637 = false;
                                             } else {
+                                                var var640: SpotFlags;
                                                 var640 = var629.fastSpots[var634];
                                                 if (var640 != null) {
+                                                    var var644: Int;
                                                     if (var631 > 31) {
                                                         var644 = var640.high;
                                                     } else {
@@ -18199,6 +18147,7 @@ class Mob extends Entity {
                                             var417 = false;
                                             break;
                                         }
+                                        var var650: Int;
                                         var650 = var416 - var412;
                                         var416 = var650;
                                         if (var650 < 0) {
@@ -18210,20 +18159,30 @@ class Mob extends Entity {
                                 var135 = var417;
                             }
                         } else {
+                            var var654: Int;
                             var654 = var146;
+                            var var655: Int;
                             var655 = var162;
+                            var var656: Int;
                             var656 = var171;
+                            var var657: Int;
                             var657 = var182;
+                            var var68: ((Int, Int) -> Bool);
                             if (false) {
                                 var68 = (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; }).isPositionEmptyWithoutOneWay;
                             } else {
                                 var68 = (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; }).isPositionEmpty;
                             }
                             if (var68(var146, var162) && var68(var171, var182)) {
+                                var var663: Int;
                                 var663 = var182 - var162;
+                                var var664: Int;
                                 var664 = var171 - var146;
+                                var var666: Int;
                                 var666 = (var663 < 0 ? -var663 : var663);
+                                var var668: Int;
                                 var668 = (var664 < 0 ? -var664 : var664);
+                                var var669: Bool;
                                 var669 = var666 > var668;
                                 if (var666 > var668) {
                                     var654 = var162;
@@ -18232,27 +18191,38 @@ class Mob extends Entity {
                                     var657 = var171;
                                 }
                                 if (var656 < var654) {
+                                    var var670: Int;
                                     var670 = var654;
                                     var654 = var656;
                                     var656 = var670;
+                                    var var671: Int;
                                     var671 = var655;
                                     var655 = var657;
                                     var657 = var671;
                                 }
+                                var var672: Int;
                                 var672 = var656 - var654;
+                                var var673: Int;
                                 var673 = var657 - var655;
+                                var var677: Int;
                                 var677 = Math.floor((var657 - var655 < 0 ? -var673 : var673));
+                                var var681: Int;
                                 var681 = Math.floor(var672 / 2.0);
+                                var var682: Int;
                                 var682 = var655;
+                                var var683: Int;
                                 var683 = (var655 < var657 ? 1 : -1);
+                                var var684: Bool;
                                 var684 = true;
                                 if (var669) {
+                                    var var687: Int;
                                     var687 = var656 + 1;
                                     for (var688 in var654...var687) {
                                         if (!var68(var682, var688)) {
                                             var684 = false;
                                             break;
                                         }
+                                        var var691: Int;
                                         var691 = var681 - var677;
                                         var681 = var691;
                                         if (var691 < 0) {
@@ -18261,12 +18231,14 @@ class Mob extends Entity {
                                         }
                                     }
                                 } else {
+                                    var var697: Int;
                                     var697 = var656 + 1;
                                     for (var698 in var654...var697) {
                                         if (!var68(var698, var682)) {
                                             var684 = false;
                                             break;
                                         }
+                                        var var701: Int;
                                         var701 = var681 - var677;
                                         var681 = var701;
                                         if (var701 < 0) {
@@ -18287,37 +18259,65 @@ class Mob extends Entity {
             } else {
                 var135 = false;
             }
+            var var744: Bool;
             if (var135) {
+                var var707: Float;
                 if (e1 == null) {
                     var707 = 99999.0;
                 } else {
+                    var var709: Float;
                     if (e1 == null) {
                         var709 = 99999.0;
                     } else {
+                        var var711: en.gr.EnemyGrenade;
                         var711 = (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; });
+                        var cx4: Int;
                         cx4 = var711.cx;
+                        var cx5: Float;
                         cx5 = var711.cx;
+                        var var714: en.gr.EnemyGrenade;
                         var714 = (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; });
+                        var xr3: Float;
                         xr3 = var714.xr;
+                        var var716: Float;
                         var716 = cx5 + var714.xr;
+                        var e1Cx6: Int;
                         e1Cx6 = e1.cx;
+                        var e1Cx7: Float;
                         e1Cx7 = e1.cx;
+                        var e1Xr2: Float;
                         e1Xr2 = e1.xr;
+                        var var721: Float;
                         var721 = var716 - (e1Cx7 + e1.xr);
+                        var var722: en.gr.EnemyGrenade;
                         var722 = (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; });
+                        var cy4: Int;
                         cy4 = var722.cy;
+                        var cy5: Float;
                         cy5 = var722.cy;
+                        var var725: en.gr.EnemyGrenade;
                         var725 = (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; });
+                        var yr3: Float;
                         yr3 = var725.yr;
+                        var var727: Float;
                         var727 = cy5 + var725.yr;
+                        var var728: en.gr.EnemyGrenade;
                         var728 = (switch (arg0) { case __ClosureCtx_8031.Ctx(_, __param, _): __param; });
+                        var hei2: Float;
                         hei2 = var728.hei;
+                        var var730: Float;
                         var730 = var727 - 0.020833333333333332 * var728.hei;
+                        var e1Cy6: Int;
                         e1Cy6 = e1.cy;
+                        var e1Cy7: Float;
                         e1Cy7 = e1.cy;
+                        var e1Yr2: Float;
                         e1Yr2 = e1.yr;
+                        var var734: Float;
                         var734 = e1Cy7 + e1.yr;
+                        var e1Hei: Float;
                         e1Hei = e1.hei;
+                        var var737: Float;
                         var737 = var730 - (var734 - 0.020833333333333332 * e1.hei);
                         var709 = var721 * var721 + var737 * var737;
                     }

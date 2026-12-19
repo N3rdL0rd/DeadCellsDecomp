@@ -40,23 +40,11 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
     }
 
     public override function onGreet(h: en.Hero): Void {
-        var var113: String;
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var25: Float;
-        var var151: String;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
-        var var166: Float;
-        var var207: String;
-        var cd6: tool.Cooldown;
-        var cd7: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
-        var var222: Float;
         this.h = h;
         var progress2: Int = this.progress;
+        var var113: String;
+        var var151: String;
+        var var207: String;
         switch (progress2) {
             case 0:
                 super.setHeadFlip(false);
@@ -91,9 +79,13 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                         if (this.life > 0 && !this.destroyed) {
                             super.say(var113, null, null, null);
                             if (this.lastSay != null) {
+                                var cd2: tool.Cooldown;
                                 cd2 = this.cd;
+                                var cd3: tool.Cooldown;
                                 cd3 = this.cd;
+                                var get2: tool.Cooldown.CdInst;
                                 get2 = this.cd.fastCheck.get(226492416);
+                                var var25: Float;
                                 if (get2 == null) {
                                     var25 = 0.0;
                                 } else {
@@ -109,9 +101,13 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                         if (this.life > 0 && !this.destroyed) {
                             super.say(var151, null, null, null);
                             if (this.lastSay != null) {
+                                var cd4: tool.Cooldown;
                                 cd4 = this.cd;
+                                var cd5: tool.Cooldown;
                                 cd5 = this.cd;
+                                var get4: tool.Cooldown.CdInst;
                                 get4 = this.cd.fastCheck.get(226492416);
+                                var var166: Float;
                                 if (get4 == null) {
                                     var166 = 0.0;
                                 } else {
@@ -127,9 +123,13 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                         if (this.life > 0 && !this.destroyed) {
                             super.say(var207, null, null, null);
                             if (this.lastSay != null) {
+                                var cd6: tool.Cooldown;
                                 cd6 = this.cd;
+                                var cd7: tool.Cooldown;
                                 cd7 = this.cd;
+                                var get6: tool.Cooldown.CdInst;
                                 get6 = this.cd.fastCheck.get(226492416);
+                                var var222: Float;
                                 if (get6 == null) {
                                     var222 = 0.0;
                                 } else {

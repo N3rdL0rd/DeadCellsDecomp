@@ -341,114 +341,64 @@ class Spinner extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var cd2: tool.Cooldown;
-        var dir2: Int;
-        var var87: Float;
-        var var91: Float;
-        var var93: Int;
-        var pf: Platform;
-        var var100: Float;
-        var var107: Int;
-        var var117: Float;
-        var var122: Int;
-        var var131: Float;
-        var var134: Float;
-        var var138: Float;
-        var var141: Int;
-        var pf2: Platform;
-        var var148: Float;
-        var atk: tool.atk.AttackData;
-        var e: tool.Team.TeamIterator;
-        var var156: tool.Team;
-        var e1: Entity;
-        var hitArea2: tool.Area;
-        var var167: Float;
-        var relativeTo2: Entity;
-        var var198: Float;
-        var relativeTo3: Entity;
-        var var46: Bool;
-        var var230: Float;
-        var relativeTo4: Entity;
-        var relativeTo5: Entity;
-        var var47: Bool;
-        var var290: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
-        var var164: Bool;
-        var var352: Float;
-        var relativeTo8: Entity;
-        var var378: Float;
-        var relativeTo9: Entity;
-        var var403: Bool;
-        var var405: Float;
-        var relativeTo10: Entity;
-        var relativeTo11: Entity;
-        var var458: Bool;
-        var var460: Float;
-        var relativeTo12: Entity;
-        var relativeTo13: Entity;
-        var var518: Float;
-        var relativeTo14: Entity;
-        var var534: Float;
-        var relativeTo15: Entity;
-        var relativeTo16: Entity;
-        var var576: Float;
-        var var586: Float;
-        var var615: Float;
-        var relativeTo17: Entity;
-        var var645: Float;
-        var relativeTo18: Entity;
-        var var673: Bool;
-        var var676: Float;
-        var relativeTo19: Entity;
-        var relativeTo20: Entity;
-        var var731: Bool;
-        var var734: Float;
-        var relativeTo21: Entity;
-        var relativeTo22: Entity;
-        var var801: Float;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(-2088763392) && !this.cd.fastCheck.exists(-2086666240) && !super.isUnconscious()) {
             if (this.affects[23].length <= 0) {
+                var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
                 inf = super.getOldSkillInfos("spin");
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._setF(-2086666240, cast(inf.props.tick, Float) * this.cd.baseFps, false);
+                var dir2: Int;
                 dir2 = this.dir;
+                var var87: Float;
                 if (super.get_pf() == null) {
                     var87 = 0.0;
                 } else {
+                    var var91: Float;
                     var91 = this.cx + this.xr;
+                    var var93: Int;
                     if (dir2 == -1) {
                         var93 = super.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = super.get_pf();
                         var93 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var100: Float;
                     var100 = var91 - var93;
                     var87 = (var100 < 0.0 ? -var100 : var100);
                 }
                 if (var87 <= 2.0) {
+                    var var107: Int;
                     var107 = (this.dir * -1 >= 0 ? 1 : -1);
                     if (this.onDirChange != null && this.dir != var107) {
                         this.onDirChange(var107);
                     }
                     this.dir = var107;
                 }
+                var var117: Float;
                 var117 = this.dir * cast(inf.props.bump, Float) * super.getMoveSpeedMul();
                 if (this.life > 0 && !this.destroyed) {
+                    var var122: Int;
                     var122 = (var117 > 0.0 ? 1 : -1);
+                    var var131: Float;
                     var131 = 0.5 + (this.dx + this.bdx + (var117 < 0.0 ? -var117 : var117)) * 5.0;
+                    var var134: Float;
                     if (super.get_pf() == null) {
                         var134 = 0.0;
                     } else {
+                        var var138: Float;
                         var138 = this.cx + this.xr;
+                        var var141: Int;
                         if (var122 == -1) {
                             var141 = super.get_pf().left;
                         } else {
+                            var pf2: Platform;
                             pf2 = super.get_pf();
                             var141 = pf2.left + pf2.wid - 1 + 1;
                         }
+                        var var148: Float;
                         var148 = var138 - var141;
                         var134 = (var148 < 0.0 ? -var148 : var148);
                     }
@@ -459,29 +409,40 @@ class Spinner extends en.Mob {
                 if (ui.Console.ME.flags.exists("area")) {
                     this._level.fx.debugArea(this.hitArea, null);
                 }
+                var atk: tool.atk.AttackData;
                 atk = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
+                var e: tool.Team.TeamIterator;
                 if (this._team == null) {
                     e = null;
                 } else {
+                    var var156: tool.Team;
                     var156 = this._team;
                     e = var156.opponentsIterator.reset(var156);
                 }
                 while (e.hasNext()) {
+                    var e1: Entity;
                     e1 = e.next();
+                    var hitArea2: tool.Area;
                     hitArea2 = this.hitArea;
+                    var var164: Bool;
                     if (e1.life > 0 && !e1.destroyed) {
                         if (e1.useRectHitbox) {
                             if (hitArea2.isCircle) {
+                                var var167: Float;
                                 if (hitArea2.relativeTo == null) {
                                     var167 = hitArea2.x;
                                 } else {
+                                    var relativeTo2: Entity;
                                     relativeTo2 = hitArea2.relativeTo;
                                     var167 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + hitArea2.x * hitArea2.relativeTo.dir;
                                 }
+                                var var46: Bool;
                                 if (var167 >= (e1.cx + e1.xr) * 24.0 - e1.radius - hitArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                    var var198: Float;
                                     if (hitArea2.relativeTo == null) {
                                         var198 = hitArea2.x;
                                     } else {
+                                        var relativeTo3: Entity;
                                         relativeTo3 = hitArea2.relativeTo;
                                         var198 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + hitArea2.x * hitArea2.relativeTo.dir;
                                     }
@@ -489,14 +450,18 @@ class Spinner extends en.Mob {
                                 } else {
                                     var46 = false;
                                 }
+                                var var47: Bool;
                                 if (var46) {
+                                    var var230: Float;
                                     if (hitArea2.relativeTo == null) {
                                         var230 = hitArea2.y;
                                     } else {
                                         if (hitArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo4: Entity;
                                             relativeTo4 = hitArea2.relativeTo;
                                             var230 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - hitArea2.relativeTo.hei * 0.5 + hitArea2.y;
                                         } else {
+                                            var relativeTo5: Entity;
                                             relativeTo5 = hitArea2.relativeTo;
                                             var230 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + hitArea2.y;
                                         }
@@ -506,13 +471,16 @@ class Spinner extends en.Mob {
                                     var47 = false;
                                 }
                                 if (var47) {
+                                    var var290: Float;
                                     if (hitArea2.relativeTo == null) {
                                         var290 = hitArea2.y;
                                     } else {
                                         if (hitArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo6: Entity;
                                             relativeTo6 = hitArea2.relativeTo;
                                             var290 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - hitArea2.relativeTo.hei * 0.5 + hitArea2.y;
                                         } else {
+                                            var relativeTo7: Entity;
                                             relativeTo7 = hitArea2.relativeTo;
                                             var290 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + hitArea2.y;
                                         }
@@ -522,16 +490,21 @@ class Spinner extends en.Mob {
                                     var164 = false;
                                 }
                             } else {
+                                var var352: Float;
                                 if (hitArea2.relativeTo == null) {
                                     var352 = hitArea2.x;
                                 } else {
+                                    var relativeTo8: Entity;
                                     relativeTo8 = hitArea2.relativeTo;
                                     var352 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + hitArea2.x * hitArea2.relativeTo.dir;
                                 }
+                                var var403: Bool;
                                 if (var352 >= (e1.cx + e1.xr) * 24.0 - e1.radius - hitArea2.widPx * 0.5) {
+                                    var var378: Float;
                                     if (hitArea2.relativeTo == null) {
                                         var378 = hitArea2.x;
                                     } else {
+                                        var relativeTo9: Entity;
                                         relativeTo9 = hitArea2.relativeTo;
                                         var378 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + hitArea2.x * hitArea2.relativeTo.dir;
                                     }
@@ -539,14 +512,18 @@ class Spinner extends en.Mob {
                                 } else {
                                     var403 = false;
                                 }
+                                var var458: Bool;
                                 if (var403) {
+                                    var var405: Float;
                                     if (hitArea2.relativeTo == null) {
                                         var405 = hitArea2.y;
                                     } else {
                                         if (hitArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo10: Entity;
                                             relativeTo10 = hitArea2.relativeTo;
                                             var405 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - hitArea2.relativeTo.hei * 0.5 + hitArea2.y;
                                         } else {
+                                            var relativeTo11: Entity;
                                             relativeTo11 = hitArea2.relativeTo;
                                             var405 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + hitArea2.y;
                                         }
@@ -556,13 +533,16 @@ class Spinner extends en.Mob {
                                     var458 = false;
                                 }
                                 if (var458) {
+                                    var var460: Float;
                                     if (hitArea2.relativeTo == null) {
                                         var460 = hitArea2.y;
                                     } else {
                                         if (hitArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo12: Entity;
                                             relativeTo12 = hitArea2.relativeTo;
                                             var460 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - hitArea2.relativeTo.hei * 0.5 + hitArea2.y;
                                         } else {
+                                            var relativeTo13: Entity;
                                             relativeTo13 = hitArea2.relativeTo;
                                             var460 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + hitArea2.y;
                                         }
@@ -574,37 +554,49 @@ class Spinner extends en.Mob {
                             }
                         } else {
                             if (hitArea2.isCircle) {
+                                var var518: Float;
                                 if (hitArea2.relativeTo == null) {
                                     var518 = hitArea2.x;
                                 } else {
+                                    var relativeTo14: Entity;
                                     relativeTo14 = hitArea2.relativeTo;
                                     var518 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + hitArea2.x * hitArea2.relativeTo.dir;
                                 }
+                                var var534: Float;
                                 if (hitArea2.relativeTo == null) {
                                     var534 = hitArea2.y;
                                 } else {
                                     if (hitArea2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo15: Entity;
                                         relativeTo15 = hitArea2.relativeTo;
                                         var534 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - hitArea2.relativeTo.hei * 0.5 + hitArea2.y;
                                     } else {
+                                        var relativeTo16: Entity;
                                         relativeTo16 = hitArea2.relativeTo;
                                         var534 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + hitArea2.y;
                                     }
                                 }
+                                var var576: Float;
                                 var576 = (e1.cx + e1.xr) * 24.0;
+                                var var586: Float;
                                 var586 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
                                 var164 = (var518 - var576) * (var518 - var576) + (var534 - var586) * (var534 - var586) <= (hitArea2.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (hitArea2.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
                             } else {
+                                var var615: Float;
                                 if (hitArea2.relativeTo == null) {
                                     var615 = hitArea2.x;
                                 } else {
+                                    var relativeTo17: Entity;
                                     relativeTo17 = hitArea2.relativeTo;
                                     var615 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + hitArea2.x * hitArea2.relativeTo.dir;
                                 }
+                                var var673: Bool;
                                 if ((e1.cx + e1.xr) * 24.0 >= var615 - hitArea2.widPx * 0.5 - e1.radius * 0.75) {
+                                    var var645: Float;
                                     if (hitArea2.relativeTo == null) {
                                         var645 = hitArea2.x;
                                     } else {
+                                        var relativeTo18: Entity;
                                         relativeTo18 = hitArea2.relativeTo;
                                         var645 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + hitArea2.x * hitArea2.relativeTo.dir;
                                     }
@@ -612,14 +604,18 @@ class Spinner extends en.Mob {
                                 } else {
                                     var673 = false;
                                 }
+                                var var731: Bool;
                                 if (var673) {
+                                    var var676: Float;
                                     if (hitArea2.relativeTo == null) {
                                         var676 = hitArea2.y;
                                     } else {
                                         if (hitArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo19: Entity;
                                             relativeTo19 = hitArea2.relativeTo;
                                             var676 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - hitArea2.relativeTo.hei * 0.5 + hitArea2.y;
                                         } else {
+                                            var relativeTo20: Entity;
                                             relativeTo20 = hitArea2.relativeTo;
                                             var676 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + hitArea2.y;
                                         }
@@ -629,13 +625,16 @@ class Spinner extends en.Mob {
                                     var731 = false;
                                 }
                                 if (var731) {
+                                    var var734: Float;
                                     if (hitArea2.relativeTo == null) {
                                         var734 = hitArea2.y;
                                     } else {
                                         if (hitArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo21: Entity;
                                             relativeTo21 = hitArea2.relativeTo;
                                             var734 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - hitArea2.relativeTo.hei * 0.5 + hitArea2.y;
                                         } else {
+                                            var relativeTo22: Entity;
                                             relativeTo22 = hitArea2.relativeTo;
                                             var734 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + hitArea2.y;
                                         }
@@ -652,6 +651,7 @@ class Spinner extends en.Mob {
                     if (var164) {
                         tool.atk.AttackUtils.hit(atk, e1);
                         if (atk.isSuccess()) {
+                            var var801: Float;
                             var801 = cast(inf.props.stunTime, Float) * e1.getDiminishingFactor(2, 1, 6, null);
                             e1.setAffectS(8, var801);
                             e1.bump(this.dir * 0.03, 0.0, null);

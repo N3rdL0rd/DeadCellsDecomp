@@ -28,12 +28,9 @@ class CliffCraneCage extends en.deco.Pendulum {
     }
 
     public override function initGfx(): Void {
+        this.sbChain = this._level.sbPendulum_ChainBack;
         var var6: String;
         var dcName: String;
-        var var48: LibGroup;
-        var var60: Bool;
-        var get2: LibGroup;
-        this.sbChain = this._level.sbPendulum_ChainBack;
         if (this.cabled) {
             var6 = "chainBotCable";
             dcName = "chainBotCable";
@@ -46,18 +43,21 @@ class CliffCraneCage extends en.deco.Pendulum {
         if (var6 == null || 0 < 0 || !slib2.groups.exists(var6) || (slib2.groups.get(var6) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + dcName;
         }
+        var var48: LibGroup;
         if (var6 == null) {
             var48 = slib2.currentGroup;
         } else {
             var48 = slib2.groups.get(var6);
         }
         var dcFrame: Int = (null == null ? Std.random : null)(var48.frames.length);
+        var var60: Bool;
         if (Main.ME != null && Main.ME.options.noBlood == false) {
             var60 = false;
         } else {
             var slib3: SpriteLib = this._level.slib;
             var var57: String = var6 + "_noblood";
             if (var57 != null && dcFrame >= 0 && slib3.groups.exists(var57)) {
+                var get2: LibGroup;
                 get2 = slib3.groups.get(var57);
                 var60 = dcFrame < get2.frames.length && get2.frames[dcFrame] != null;
             } else {
@@ -115,10 +115,9 @@ class CliffCraneCage extends en.deco.Pendulum {
     }
 
     public override function setPosition(x: Float, y: Float): Void {
-        var var18: h2d.col.IPoint;
-        var var89: h2d.col.IPoint;
         var var3: Float = y + this.heightPixel;
         var dc2: HSprite = this.dc;
+        var var18: h2d.col.IPoint;
         if (!dc2.destroyed && dc2.lib != null && dc2.groupName != null && dc2.frameData != null) {
             var frameData2: FrameData = dc2.frameData;
             dc2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -155,6 +154,7 @@ class CliffCraneCage extends en.deco.Pendulum {
         dc2.rawTile.dy = var18.y;
         super.setPosPixel(x, var3 + Std.int(dc2.rawTile.height / 2.0));
         var dc3: HSprite = this.dc;
+        var var89: h2d.col.IPoint;
         if (!dc3.destroyed && dc3.lib != null && dc3.groupName != null && dc3.frameData != null) {
             var frameData3: FrameData = dc3.frameData;
             dc3.rawTile.setPosition(frameData3.x, frameData3.y);
@@ -193,14 +193,6 @@ class CliffCraneCage extends en.deco.Pendulum {
     }
 
     public override function initChain(offset: Int = 0): Void {
-        var c: HSpriteBE;
-        var slib2: SpriteLib;
-        var sbChain2: HSpriteBatch;
-        var idChain2: String;
-        var var28: Null<Float>;
-        var var29: Null<Float>;
-        var hSpriteBE: HSpriteBE;
-        var pivot2: SpritePivot;
         this.offsetY = offset;
         this.ceilX = (this.cx + this.xr) * 24.0;
         this.ceilY = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.heightPixel;
@@ -217,12 +209,18 @@ class CliffCraneCage extends en.deco.Pendulum {
         if (this.chains != null) {
             var max: Int = Std.int(this.distToCeil / this.heiTileChain);
             for (i in 0...max) {
+                var c: HSpriteBE;
                 c = this.chains[i];
                 if (c == null) {
+                    var slib2: SpriteLib;
                     slib2 = this._level.slib;
+                    var sbChain2: HSpriteBatch;
                     sbChain2 = this.sbChain;
+                    var idChain2: String;
                     idChain2 = this.idChain;
+                    var var28: Null<Float>;
                     var28 = 0.5;
+                    var var29: Null<Float>;
                     var29 = cast 1;
                     if (var29 == null) {
                         var29 = 0.0;
@@ -233,7 +231,9 @@ class CliffCraneCage extends en.deco.Pendulum {
                     if (sbChain2.tile.isDisposed() && slib2.pages.length == 1) {
                         sbChain2.tile.setTexture(slib2.pages[0].innerTex);
                     }
+                    var hSpriteBE: HSpriteBE;
                     hSpriteBE = new HSpriteBE(sbChain2, slib2, idChain2, 0);
+                    var pivot2: SpritePivot;
                     pivot2 = hSpriteBE.pivot;
                     pivot2.centerFactorX = cast(var28, Float);
                     pivot2.centerFactorY = cast(var29, Float);
@@ -257,8 +257,6 @@ class CliffCraneCage extends en.deco.Pendulum {
     }
 
     public override function initTingle(dir: Int, fromHero: Bool): Void {
-        var var29: Float;
-        var var68: Float;
         super.initTingle(dir, fromHero);
         if (en.deco.CliffCraneCage.tingleSounds == null) {
             en.deco.CliffCraneCage.tingleSounds = [(cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage1.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage2.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage3.wav", hxd.res.Sound) : hxd.res.Sound), (cast hxd.Res.get_loader().loadCache("sfx/env/chain_cage4.wav", hxd.res.Sound) : hxd.res.Sound)];
@@ -266,11 +264,13 @@ class CliffCraneCage extends en.deco.Pendulum {
         if (fromHero && !this.cd.fastCheck.exists(832569344)) {
             var lAudio2: LevelAudio = this._level.lAudio;
             var var59: hxd.res.Sound = en.deco.CliffCraneCage.tingleSounds[Std.random(en.deco.CliffCraneCage.tingleSounds.length)];
+            var var29: Float;
             if (this.spr != null) {
                 var29 = this.spr.x;
             } else {
                 var29 = (this.cx + this.xr) * 24.0;
             }
+            var var68: Float;
             if (this.spr != null) {
                 var68 = this.spr.y;
             } else {

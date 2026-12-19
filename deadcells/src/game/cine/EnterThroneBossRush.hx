@@ -18,8 +18,6 @@ class EnterThroneBossRush extends GameCinematic {
     public var throne: en.inter.Throne;
 
     public function new(hero: en.Hero) {
-        var var79: Int;
-        var var93: Int;
         super();
         var game: pr.Game = pr.Game.ME;
         var forceFields: Array<en.inter.ForceField> = pr.Level.inlineL41(hero._level.entitiesByClass, 47407);
@@ -38,6 +36,7 @@ class EnterThroneBossRush extends GameCinematic {
         }
         var nameBossTxt: Text = Assets.makeMedievalText(langT.get(boss4._infos.name, null), true, null, null);
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
+        var var79: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var79 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -46,6 +45,7 @@ class EnterThroneBossRush extends GameCinematic {
         var var87: Int = Std.int(var79 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
         nameBossTxt.posChanged = true;
         nameBossTxt.x = var87;
+        var var93: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var93 = Process.CUSTOM_STAGE_HEIGHT;
         } else {

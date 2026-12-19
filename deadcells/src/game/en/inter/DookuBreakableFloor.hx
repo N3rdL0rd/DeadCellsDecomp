@@ -193,13 +193,6 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out9: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out10: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var out11: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var killRespawnOffset2: Int = this.killRespawnOffset;
         if (killRespawnOffset2 >= 0 && killRespawnOffset2 < 128) {
@@ -266,23 +259,30 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
         } else {
             var var81: Int = savedSnappeds2.length + 1;
             if (var81 >= 0 && var81 < 128) {
+                var out9: haxe.io.BytesBuffer;
                 out9 = __ctx.out;
                 if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
                     (@:privateAccess out9.__expand(0));
                 }
+                var b7: hl.Bytes;
                 b7 = (@:privateAccess out9.b);
+                var pos7: Int;
                 pos7 = (@:privateAccess out9.pos);
                 @:privateAccess out9.pos = pos7 + 1;
                 b7[pos7] = var81;
             } else {
+                var out10: haxe.io.BytesBuffer;
                 out10 = __ctx.out;
                 if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
                     (@:privateAccess out10.__expand(0));
                 }
+                var b8: hl.Bytes;
                 b8 = (@:privateAccess out10.b);
+                var pos8: Int;
                 pos8 = (@:privateAccess out10.pos);
                 @:privateAccess out10.pos = pos8 + 1;
                 b8[pos8] = 128;
+                var out11: haxe.io.BytesBuffer;
                 out11 = __ctx.out;
                 if ((@:privateAccess out11.size) < (@:privateAccess out11.pos) + 4) {
                     (@:privateAccess out11.__expand(0));
@@ -316,8 +316,6 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var10: Array<Entity>;
-        var e0: Entity;
         super.unserialize(__ctx);
         var var21: Int = __ctx.input.get(__ctx.inPos++);
         if (var21 == 128) {
@@ -336,12 +334,14 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
             var43 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var10: Array<Entity>;
         if (var43 == 0) {
             var10 = null;
         } else {
             var10 = ([] : Array<Entity>);
             var var54: Int = var43 - 1;
             for (var13 in 0...var54) {
+                var e0: Entity;
                 e0 = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
                 var10[var13] = e0;
             }

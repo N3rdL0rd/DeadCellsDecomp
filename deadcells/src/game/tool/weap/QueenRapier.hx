@@ -36,8 +36,8 @@ class QueenRapier extends tool.Cooldown.Weapon {
     }
 
     public function get_sliceLength(): Float {
-        var var17: Null<Float>;
         var propsDistance: Float = cast(this.itemInf.props.distance, Float);
+        var var17: Null<Float>;
         if (this.item.hasAffix("SuperSlice")) {
             var17 = (cast Data.affix.byId.get("SuperSlice") : { var allowStacking: Bool; @:optional var bonusItem: Array<Dynamic>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<Dynamic>; @:optional var forbiddenItem: Array<Dynamic>; @:optional var forbiddenTags: Array<Dynamic>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<Dynamic>; var sortPriority: Int; @:optional var synergy: Array<Dynamic>; }).props.multiplier;
         } else {
@@ -67,15 +67,6 @@ class QueenRapier extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var37: Int;
-        var var45: Float;
-        var var47: Float;
-        var var51: Float;
-        var var53: Int;
-        var pf: Platform;
-        var var60: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
         if (super.isLastCycle()) {
@@ -84,18 +75,25 @@ class QueenRapier extends tool.Cooldown.Weapon {
             var owner2: en.Hero = this.owner;
             var var34: Float = 0.1 * this.owner.dir;
             if (owner2.life > 0 && !owner2.destroyed) {
+                var var37: Int;
                 var37 = (var34 > 0.0 ? 1 : -1);
+                var var45: Float;
                 var45 = 0.5 + (owner2.dx + owner2.bdx + (var34 < 0.0 ? -var34 : var34)) * 5.0;
+                var var47: Float;
                 if (owner2.get_pf() == null) {
                     var47 = 0.0;
                 } else {
+                    var var51: Float;
                     var51 = owner2.cx + owner2.xr;
+                    var var53: Int;
                     if (var37 == -1) {
                         var53 = owner2.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = owner2.get_pf();
                         var53 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var60: Float;
                     var60 = var51 - var53;
                     var47 = (var60 < 0.0 ? -var60 : var60);
                 }
@@ -106,6 +104,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner3: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner3._team == null) {
             e = null;
         } else {
@@ -113,6 +112,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
             e = var65.opponentsIterator.reset(var65);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
@@ -133,11 +133,11 @@ class QueenRapier extends tool.Cooldown.Weapon {
     }
 
     public override function onLevelChanged(lvl: pr.Level): Void {
-        var spriteBatch1: HSpriteBatch;
         if (this.currentFxScroller != lvl.scroller) {
             this.currentFxScroller = lvl.scroller;
             var spriteBatch: { function hasNext(): Bool; function next(): HSpriteBatch; } = this.sbGroupQueenRapierFx.getObjects();
             while (spriteBatch.hasNext()) {
+                var spriteBatch1: HSpriteBatch;
                 spriteBatch1 = spriteBatch.next();
                 this.currentFxScroller.addChildAt(spriteBatch1, Const.DP_FOREGROUND_FX);
             }
@@ -263,7 +263,6 @@ class QueenRapier extends tool.Cooldown.Weapon {
     }
 
     public function queenStrikeTrigger(): Void {
-        var var58: String;
         var owner5: en.Hero = this.owner;
         var var113: Float = (owner5.cx + owner5.xr) * 24.0 + cast(super.get_curSkillInf().props.offsetX, Float) * this.owner.dir * 24.0;
         var owner6: en.Hero = this.owner;
@@ -307,6 +306,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
         if (item2._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item2.kind;
+            var var58: String;
             switch (kind2) {
                 case Weapon(enumParam450):
                     var58 = enumParam450;

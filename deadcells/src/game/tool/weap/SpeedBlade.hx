@@ -9,13 +9,6 @@ class SpeedBlade extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var48: Float;
-        var var52: Float;
-        var var54: Int;
-        var pf: Platform;
-        var var61: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
         var owner2: en.Hero = this.owner;
@@ -23,16 +16,21 @@ class SpeedBlade extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var var38: Int = (var35 > 0.0 ? 1 : -1);
             var var46: Float = 0.5 + (owner2.dx + owner2.bdx + (var35 < 0.0 ? -var35 : var35)) * 5.0;
+            var var48: Float;
             if (owner2.get_pf() == null) {
                 var48 = 0.0;
             } else {
+                var var52: Float;
                 var52 = owner2.cx + owner2.xr;
+                var var54: Int;
                 if (var38 == -1) {
                     var54 = owner2.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = owner2.get_pf();
                     var54 = pf.left + pf.wid - 1 + 1;
                 }
+                var var61: Float;
                 var61 = var52 - var54;
                 var48 = (var61 < 0.0 ? -var61 : var61);
             }
@@ -47,6 +45,7 @@ class SpeedBlade extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner5: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner5._team == null) {
             e = null;
         } else {
@@ -54,6 +53,7 @@ class SpeedBlade extends tool.Cooldown.Weapon {
             e = var94.opponentsIterator.reset(var94);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);

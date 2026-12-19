@@ -344,12 +344,6 @@ class Harpy extends en.Mob {
 
     public function decideChargeAng(): Void {
         var var25: Bool;
-        var var27: Int;
-        var var38: Float;
-        var var95: Float;
-        var var97: Float;
-        var var17: Float;
-        var var163: Int;
         if (this.aTarget != null) {
             var aTarget3: Entity = this.aTarget;
             var25 = !(aTarget3.life > 0 && !aTarget3.destroyed);
@@ -362,6 +356,7 @@ class Harpy extends en.Mob {
         }
         var angRange: Float = 1.2;
         var aTarget4: Entity = this.aTarget;
+        var var27: Int;
         if (aTarget4 == null) {
             var27 = this.dir;
         } else {
@@ -369,6 +364,7 @@ class Harpy extends en.Mob {
         }
         if (var27 == 1) {
             var aTarget2: Entity = this.aTarget;
+            var var38: Float;
             if (aTarget2 == null) {
                 var38 = 0.0;
             } else {
@@ -397,6 +393,7 @@ class Harpy extends en.Mob {
             }
             var var93: Float = -angRange * 0.5;
             var var94: Float = angRange * 0.5;
+            var var95: Float;
             if (var86 < var93) {
                 var95 = var93;
             } else {
@@ -409,6 +406,7 @@ class Harpy extends en.Mob {
             this.chargeAng = var95;
         } else {
             var aTarget5: Entity = this.aTarget;
+            var var97: Float;
             if (aTarget5 == null) {
                 var97 = 0.0;
             } else {
@@ -437,6 +435,7 @@ class Harpy extends en.Mob {
             }
             var var157: Float = -angRange * 0.5;
             var var159: Float = angRange * 0.5;
+            var var17: Float;
             if (var148 < var157) {
                 var17 = var157;
             } else {
@@ -449,6 +448,7 @@ class Harpy extends en.Mob {
             this.chargeAng = 3.14 + var17;
         }
         var aTarget6: Entity = this.aTarget;
+        var var163: Int;
         if (aTarget6 == null) {
             var163 = this.dir;
         } else {
@@ -468,11 +468,11 @@ class Harpy extends en.Mob {
     }
 
     public function onFlee(r: Float): Void {
-        var var42: Float;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(559939584, (1.2 + Math.random() * 1.0000000000000002) * this.cd.baseFps, false);
         super.cancelVelocities();
         var aTarget2: Entity = this.aTarget;
+        var var42: Float;
         if (aTarget2 == null) {
             var42 = 0.0;
         } else {
@@ -489,84 +489,25 @@ class Harpy extends en.Mob {
 
     public override function inDetectArea(e: Entity): Bool {
         var var3: Float;
-        var var62: Float;
-        var var68: Float;
-        var var81: Float;
-        var var12: Bool;
-        var var13: Null<Int>;
-        var var2: Entity;
-        var var20: Bool;
-        var var17: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var var163: LevelMap;
-        var var23: LevelMap;
-        var var38: Bool;
-        var var249: LevelMap;
-        var var251: Int;
-        var var254: Int;
-        var var41: Bool;
-        var var42: SpotFlags;
-        var var259: Int;
-        var var265: LevelMap;
-        var var36: LevelMap;
-        var var44: Bool;
-        var var356: LevelMap;
-        var var358: Int;
-        var var361: Int;
-        var var45: Bool;
-        var var366: SpotFlags;
-        var var370: Int;
-        var var375: Bool;
-        var var385: Int;
-        var var386: Int;
-        var var52: Int;
-        var var398: LevelMap;
-        var wid2: Int;
-        var var417: Bool;
-        var wid3: Int;
-        var var431: LevelMap;
-        var var58: Bool;
-        var var485: LevelMap;
-        var var487: Int;
-        var wid4: Int;
-        var var490: Int;
-        var var60: Bool;
-        var var495: SpotFlags;
-        var var499: Int;
-        var var505: Int;
-        var var511: Int;
-        var var514: LevelMap;
-        var wid5: Int;
-        var var536: Bool;
-        var wid6: Int;
-        var var550: LevelMap;
-        var var605: Bool;
-        var var607: LevelMap;
-        var var609: Int;
-        var wid7: Int;
-        var var612: Int;
-        var var615: Bool;
-        var var618: SpotFlags;
-        var var622: Int;
-        var var628: Int;
-        var var61: ((Int, Int) -> Bool);
-        var var640: Int;
-        var var642: Int;
-        var var667: Int;
-        var var677: Int;
         if (e == null) {
             var3 = 99999.0;
         } else {
+            var var62: Float;
             if (e == null) {
                 var62 = 99999.0;
             } else {
+                var var68: Float;
                 var68 = this.cx + this.xr - (e.cx + e.xr);
+                var var81: Float;
                 var81 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                 var62 = var68 * var68 + var81 * var81;
             }
             var3 = Math.sqrt(var62);
         }
+        var var12: Bool;
+        var var13: Null<Int>;
+        var var2: Entity;
+        var var20: Bool;
         if (var3 < (cast 15) * 0.7) {
             var12 = false;
             var13 = null;
@@ -574,12 +515,15 @@ class Harpy extends en.Mob {
             if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                 var20 = false;
             } else {
+                var var17: LevelMap;
                 if (this._level == null) {
                     var17 = null;
                 } else {
                     var17 = this._level.map;
                 }
+                var eCx: Int;
                 eCx = e.cx;
+                var eCy: Int;
                 eCy = e.cy;
                 var20 = eCx < 0 || eCx >= var17.wid || eCy < 0 || eCy >= var17.hei || var17.collisions[eCx + eCy * var17.wid] & 1 != 0;
             }
@@ -601,11 +545,14 @@ class Harpy extends en.Mob {
             var var30: Int = var138;
             var var31: Int = var147;
             var var32: Int = var160;
+            var var163: LevelMap;
             if (this._level == null) {
                 var163 = null;
             } else {
                 var163 = this._level.map;
             }
+            var var23: LevelMap;
+            var var38: Bool;
             if (var125 >= 0 && var125 < var163.wid && var138 >= 0 && var138 < var163.hei) {
                 if (var125 < 0 || var125 >= var163.wid || var138 < 0 || var138 >= var163.hei || var163.collisions[var125 + var138 * var163.wid] & 1 != 0 && var163.collisions[var125 + var138 * var163.wid] & 4 == 0) {
                     if (var12) {
@@ -657,19 +604,25 @@ class Harpy extends en.Mob {
                     var38 = false;
                 }
             }
+            var var41: Bool;
             if (!var38) {
+                var var249: LevelMap;
                 if (this._level == null) {
                     var249 = null;
                 } else {
                     var249 = this._level.map;
                 }
+                var var251: Int;
                 var251 = cast(var13, Int);
+                var var254: Int;
                 var254 = var125 + var138 * var249.wid;
                 if (var254 >= var249.fastSpots.length) {
                     var41 = false;
                 } else {
+                    var var42: SpotFlags;
                     var42 = var249.fastSpots[var254];
                     if (var42 != null) {
+                        var var259: Int;
                         if (var251 > 31) {
                             var259 = var42.high;
                         } else {
@@ -683,12 +636,16 @@ class Harpy extends en.Mob {
             } else {
                 var41 = true;
             }
+            var var375: Bool;
             if (var41) {
+                var var265: LevelMap;
                 if (this._level == null) {
                     var265 = null;
                 } else {
                     var265 = this._level.map;
                 }
+                var var36: LevelMap;
+                var var44: Bool;
                 if (var147 >= 0 && var147 < var265.wid && var160 >= 0 && var160 < var265.hei) {
                     if (var147 < 0 || var147 >= var265.wid || var160 < 0 || var160 >= var265.hei || var265.collisions[var147 + var160 * var265.wid] & 1 != 0 && var265.collisions[var147 + var160 * var265.wid] & 4 == 0) {
                         if (var12) {
@@ -740,19 +697,25 @@ class Harpy extends en.Mob {
                         var44 = false;
                     }
                 }
+                var var45: Bool;
                 if (!var44) {
+                    var var356: LevelMap;
                     if (this._level == null) {
                         var356 = null;
                     } else {
                         var356 = this._level.map;
                     }
+                    var var358: Int;
                     var358 = cast(var13, Int);
+                    var var361: Int;
                     var361 = var147 + var160 * var356.wid;
                     if (var361 >= var356.fastSpots.length) {
                         var45 = false;
                     } else {
+                        var var366: SpotFlags;
                         var366 = var356.fastSpots[var361];
                         if (var366 != null) {
+                            var var370: Int;
                             if (var358 > 31) {
                                 var370 = var366.high;
                             } else {
@@ -785,9 +748,11 @@ class Harpy extends en.Mob {
                 var32 = var147;
             }
             if (var31 < var161) {
+                var var385: Int;
                 var385 = var161;
                 var161 = var31;
                 var31 = var385;
+                var var386: Int;
                 var386 = var30;
                 var30 = var32;
                 var32 = var386;
@@ -800,21 +765,28 @@ class Harpy extends en.Mob {
             var var50: Int = (var30 < var32 ? 1 : -1);
             var var395: Bool = true;
             if (var384) {
+                var var52: Int;
                 var52 = var31 + 1;
                 for (var396 in var161...var52) {
+                    var var398: LevelMap;
                     if (var2._level == null) {
                         var398 = null;
                     } else {
                         var398 = var2._level.map;
                     }
+                    var var431: LevelMap;
+                    var var58: Bool;
                     if (var49 >= 0 && var49 < var398.wid && var396 >= 0 && var396 < var398.hei) {
+                        var var417: Bool;
                         if (var49 >= 0 && var49 < var398.wid && var396 >= 0 && var396 < var398.hei) {
+                            var wid2: Int;
                             wid2 = var398.wid;
                             var417 = var398.collisions[var49 + var396 * var398.wid] & 1 != 0;
                         } else {
                             var417 = true;
                         }
                         if (var417) {
+                            var wid3: Int;
                             wid3 = var398.wid;
                             if (var398.collisions[var49 + var396 * var398.wid] & 4 == 0) {
                                 if (var12) {
@@ -869,20 +841,27 @@ class Harpy extends en.Mob {
                             var58 = false;
                         }
                     }
+                    var var60: Bool;
                     if (!var58) {
+                        var var485: LevelMap;
                         if (var2._level == null) {
                             var485 = null;
                         } else {
                             var485 = var2._level.map;
                         }
+                        var var487: Int;
                         var487 = cast(var13, Int);
+                        var wid4: Int;
                         wid4 = var485.wid;
+                        var var490: Int;
                         var490 = var49 + var396 * var485.wid;
                         if (var490 >= var485.fastSpots.length) {
                             var60 = false;
                         } else {
+                            var var495: SpotFlags;
                             var495 = var485.fastSpots[var490];
                             if (var495 != null) {
+                                var var499: Int;
                                 if (var487 > 31) {
                                     var499 = var495.high;
                                 } else {
@@ -900,6 +879,7 @@ class Harpy extends en.Mob {
                         var395 = false;
                         break;
                     }
+                    var var505: Int;
                     var505 = var394 - var390;
                     var394 = var505;
                     if (var505 < 0) {
@@ -908,21 +888,28 @@ class Harpy extends en.Mob {
                     }
                 }
             } else {
+                var var511: Int;
                 var511 = var31 + 1;
                 for (var512 in var161...var511) {
+                    var var514: LevelMap;
                     if (var2._level == null) {
                         var514 = null;
                     } else {
                         var514 = var2._level.map;
                     }
+                    var var550: LevelMap;
+                    var var605: Bool;
                     if (var512 >= 0 && var512 < var514.wid && var49 >= 0 && var49 < var514.hei) {
+                        var var536: Bool;
                         if (var512 >= 0 && var512 < var514.wid && var49 >= 0 && var49 < var514.hei) {
+                            var wid5: Int;
                             wid5 = var514.wid;
                             var536 = var514.collisions[var512 + var49 * var514.wid] & 1 != 0;
                         } else {
                             var536 = true;
                         }
                         if (var536) {
+                            var wid6: Int;
                             wid6 = var514.wid;
                             if (var514.collisions[var512 + var49 * var514.wid] & 4 == 0) {
                                 if (var12) {
@@ -977,20 +964,27 @@ class Harpy extends en.Mob {
                             var605 = false;
                         }
                     }
+                    var var615: Bool;
                     if (!var605) {
+                        var var607: LevelMap;
                         if (var2._level == null) {
                             var607 = null;
                         } else {
                             var607 = var2._level.map;
                         }
+                        var var609: Int;
                         var609 = cast(var13, Int);
+                        var wid7: Int;
                         wid7 = var607.wid;
+                        var var612: Int;
                         var612 = var512 + var49 * var607.wid;
                         if (var612 >= var607.fastSpots.length) {
                             var615 = false;
                         } else {
+                            var var618: SpotFlags;
                             var618 = var607.fastSpots[var612];
                             if (var618 != null) {
+                                var var622: Int;
                                 if (var609 > 31) {
                                     var622 = var618.high;
                                 } else {
@@ -1008,6 +1002,7 @@ class Harpy extends en.Mob {
                         var395 = false;
                         break;
                     }
+                    var var628: Int;
                     var628 = var394 - var390;
                     var394 = var628;
                     if (var628 < 0) {
@@ -1022,11 +1017,14 @@ class Harpy extends en.Mob {
         var var633: Int = var138;
         var var634: Int = var147;
         var var635: Int = var160;
+        var var61: ((Int, Int) -> Bool);
         if (var12) {
             var61 = this.isPositionEmptyWithoutOneWay;
         } else {
             var61 = this.isPositionEmpty;
         }
+        var var640: Int;
+        var var642: Int;
         if (var61(var125, var138) && var61(var147, var160)) {
             var var639: Int = var160 - var138;
             var640 = var147 - var125;
@@ -1064,6 +1062,7 @@ class Harpy extends en.Mob {
                     var660 = false;
                     break;
                 }
+                var var667: Int;
                 var667 = var657 - var653;
                 var657 = var667;
                 if (var667 < 0) {
@@ -1078,6 +1077,7 @@ class Harpy extends en.Mob {
                     var660 = false;
                     break;
                 }
+                var var677: Int;
                 var677 = var657 - var653;
                 var657 = var677;
                 if (var677 < 0) {
@@ -1159,73 +1159,15 @@ class Harpy extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var aTarget2: en.Hero;
-        var var18: Bool;
-        var cd2: tool.Cooldown;
-        var aTarget5: Entity;
-        var var141: Float;
-        var a: Float;
-        var d: Float;
-        var moveSpeedMul: Float;
-        var move2: tool.AutoMove;
-        var aTarget3: Entity;
-        var var203: Float;
-        var aTarget4: Entity;
-        var cd3: tool.Cooldown;
-        var aTarget6: Entity;
-        var aTarget7: Entity;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var var359: Int;
-        var var363: Float;
-        var cs: Array<h2d.col.IPoint>;
-        var var44: LevelMap;
-        var x2: Int;
-        var y2: Int;
-        var var48: LevelMap;
-        var x3: Int;
-        var var392: Int;
-        var var407: Bool;
-        var var409: LevelMap;
-        var var413: Int;
-        var y3: Int;
-        var var431: Bool;
-        var var433: LevelMap;
-        var var437: Int;
-        var y4: Int;
-        var var455: Bool;
-        var var457: LevelMap;
-        var var464: Int;
-        var var55: Bool;
-        var var56: SpotFlags;
-        var var471: Int;
-        var var476: Bool;
-        var h: tool.DecisionHelper;
-        var hElementsCount: Int;
-        var var496: tool.DecisionHelper.DecisionElement;
-        var hElementsCount2: Int;
-        var var533: tool.DecisionHelper.DecisionElement;
-        var score2: Float;
-        var var544: Float;
-        var var546: Float;
-        var var555: Float;
-        var var568: Float;
-        var best: h2d.col.IPoint;
-        var wander2: tool.FPoint;
-        var attachX: Float;
-        var var582: Int;
-        var attachX2: Float;
-        var attachY: Float;
-        var var592: Int;
-        var attachY2: Float;
-        var moveSpeedMul2: Float;
         if (!super.isUnconscious() && !this.cd.fastCheck.exists(1717567488)) {
             if (super.hasSkillCharging()) {
                 this.dx *= 0.2;
                 this.dy *= 0.2;
                 return;
             }
+            var var18: Bool;
             if (this.aTarget != null && Std.is(this.aTarget, en.Hero)) {
+                var aTarget2: en.Hero;
                 aTarget2 = (cast this.aTarget : en.Hero);
                 if (en.Hero.MAX_NEARBY_DIST < 5) {
                     throw 'Cannot count nearby mobs at dist ${5} (max=${en.Hero.MAX_NEARBY_DIST})';
@@ -1235,6 +1177,7 @@ class Harpy extends en.Mob {
                 var18 = false;
             }
             if (var18 && !this.cd.fastCheck.exists(648019968)) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._setF(648019968, (1.0 + Math.random() * 0.5) * this.cd.baseFps, false);
                 if (Std.random(100) < 40) {
@@ -1244,29 +1187,41 @@ class Harpy extends en.Mob {
             if (this.aTarget != null) {
                 if (super.lookAtDelayed(this.aTarget)) {
                     if (this.cd.fastCheck.exists(559939584)) {
+                        var aTarget5: Entity;
                         aTarget5 = this.aTarget;
+                        var var141: Float;
                         if (aTarget5 == null) {
                             var141 = 0.0;
                         } else {
                             var141 = Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0);
                         }
+                        var a: Float;
                         a = 3.14 + var141 + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+                        var d: Float;
                         d = (4.0 + Math.random() * 2.0) * 24.0;
+                        var moveSpeedMul: Float;
                         moveSpeedMul = super.getMoveSpeedMul();
                         super.get_mvFly().speed = 0.6 * moveSpeedMul;
+                        var move2: tool.AutoMove;
                         move2 = this.move;
+                        var aTarget3: Entity;
                         aTarget3 = this.aTarget;
+                        var var203: Float;
                         var203 = (aTarget3.cx + aTarget3.xr) * 24.0 + Math.cos(a) * d;
+                        var aTarget4: Entity;
                         aTarget4 = this.aTarget;
                         move2.gotoPixel(var203, (aTarget4.cy + aTarget4.yr) * 24.0 - aTarget4.hei * 0.5 + Math.sin(a) * d);
                     } else {
                         if (!this.cd.fastCheck.exists(650117120)) {
+                            var cd3: tool.Cooldown;
                             cd3 = this.cd;
                             cd3._setF(650117120, (2.0 + Math.random()) * this.cd.baseFps, false);
                             this.side = Std.random(2) * 2 - 1;
                         }
                         super.get_mvFly().speed = super.getMoveSpeedMul();
+                        var aTarget6: Entity;
                         aTarget6 = this.aTarget;
+                        var aTarget7: Entity;
                         aTarget7 = this.aTarget;
                         this.move.gotoPixel((aTarget6.cx + aTarget6.xr) * 24.0 + this.side * 25, (aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5 - (20.0 + Math.random() * 10.0));
                     }
@@ -1274,71 +1229,97 @@ class Harpy extends en.Mob {
             } else {
                 if (this.attach == null) {
                     this.attach = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+                    var cd4: tool.Cooldown;
                     cd4 = this.cd;
                     cd4._unsetK(645922816);
                 }
                 if (!this.cd.fastCheck.exists(645922816)) {
+                    var cd5: tool.Cooldown;
                     cd5 = this.cd;
                     cd5._setF(645922816, (1.2 + Math.random() * 1.3) * this.cd.baseFps, false);
+                    var var359: Int;
                     var359 = Std.int(this.attach.x / 24.0);
+                    var var363: Float;
                     var363 = this.attach.y / 24.0;
+                    var cs: Array<h2d.col.IPoint>;
                     cs = ([] : Array<h2d.col.IPoint>);
                     for (var43 in Bresenham.getDisc(var359, Std.int(var363), 4)) {
+                        var var44: LevelMap;
                         if (this._level == null) {
                             var44 = null;
                         } else {
                             var44 = this._level.map;
                         }
+                        var x2: Int;
                         x2 = var43.x;
+                        var y2: Int;
                         y2 = var43.y;
+                        var var407: Bool;
                         if (!(x2 < 0 || x2 >= var44.wid || y2 < 0 || y2 >= var44.hei || var44.collisions[x2 + y2 * var44.wid] & 1 != 0)) {
+                            var var48: LevelMap;
                             if (this._level == null) {
                                 var48 = null;
                             } else {
                                 var48 = this._level.map;
                             }
+                            var x3: Int;
                             x3 = var43.x;
+                            var var392: Int;
                             var392 = var43.y + 1;
                             var407 = !(x3 < 0 || x3 >= var48.wid || var392 < 0 || var392 >= var48.hei || var48.collisions[x3 + var392 * var48.wid] & 1 != 0);
                         } else {
                             var407 = false;
                         }
+                        var var431: Bool;
                         if (var407) {
+                            var var409: LevelMap;
                             if (this._level == null) {
                                 var409 = null;
                             } else {
                                 var409 = this._level.map;
                             }
+                            var var413: Int;
                             var413 = var43.x - 1;
+                            var y3: Int;
                             y3 = var43.y;
                             var431 = !(var413 < 0 || var413 >= var409.wid || y3 < 0 || y3 >= var409.hei || var409.collisions[var413 + y3 * var409.wid] & 1 != 0);
                         } else {
                             var431 = false;
                         }
+                        var var455: Bool;
                         if (var431) {
+                            var var433: LevelMap;
                             if (this._level == null) {
                                 var433 = null;
                             } else {
                                 var433 = this._level.map;
                             }
+                            var var437: Int;
                             var437 = var43.x + 1;
+                            var y4: Int;
                             y4 = var43.y;
                             var455 = !(var437 < 0 || var437 >= var433.wid || y4 < 0 || y4 >= var433.hei || var433.collisions[var437 + y4 * var433.wid] & 1 != 0);
                         } else {
                             var455 = false;
                         }
+                        var var476: Bool;
                         if (var455) {
+                            var var457: LevelMap;
                             if (this._level == null) {
                                 var457 = null;
                             } else {
                                 var457 = this._level.map;
                             }
+                            var var464: Int;
                             var464 = var43.x + var43.y * var457.wid;
+                            var var55: Bool;
                             if (var464 >= var457.fastSpots.length) {
                                 var55 = false;
                             } else {
+                                var var56: SpotFlags;
                                 var56 = var457.fastSpots[var464];
                                 if (var56 != null) {
+                                    var var471: Int;
                                     if (31 < 17) {
                                         var471 = var56.high;
                                     } else {
@@ -1357,30 +1338,40 @@ class Harpy extends en.Mob {
                             cs.push(var43);
                         }
                     }
+                    var h: tool.DecisionHelper;
                     h = new tool.DecisionHelper((cast cs : Array<Dynamic>));
+                    var hElementsCount: Int;
                     hElementsCount = h.elementsCount;
                     for (var481 in 0...hElementsCount) {
                         if (!h.all[var481].out) {
                             h.all[var481].item;
+                            var var496: tool.DecisionHelper.DecisionElement;
                             var496 = h.all[var481];
                             var496.score += Std.random(51) * (Std.random(2) * 2 - 1);
                         }
                     }
                     for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35335) : Array<en.mob.Harpy>)) {
                         if (e != this && !e.destroyed && !e.isOutOfGame) {
+                            var hElementsCount2: Int;
                             hElementsCount2 = h.elementsCount;
                             for (var525 in 0...hElementsCount2) {
                                 if (!h.all[var525].out) {
+                                    var var533: tool.DecisionHelper.DecisionElement;
                                     var533 = h.all[var525];
+                                    var score2: Float;
                                     score2 = var533.score;
                                     h.all[var525].item;
+                                    var var544: Float;
                                     if (e == null) {
                                         var544 = 99999.0;
                                     } else {
+                                        var var546: Float;
                                         if (e == null) {
                                             var546 = 99999.0;
                                         } else {
+                                            var var555: Float;
                                             var555 = this.cx + this.xr - (e.cx + e.xr);
+                                            var var568: Float;
                                             var568 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                                             var546 = var555 * var555 + var568 * var568;
                                         }
@@ -1391,20 +1382,29 @@ class Harpy extends en.Mob {
                             }
                         }
                     }
+                    var best: h2d.col.IPoint;
                     best = h.getBest();
                     if (best != null) {
+                        var wander2: tool.FPoint;
                         wander2 = this.wander;
+                        var attachX: Float;
                         attachX = this.attach.x;
+                        var var582: Int;
                         var582 = best.x * 24;
+                        var attachX2: Float;
                         attachX2 = this.attach.x;
                         wander2.x = attachX + (var582 - attachX2);
+                        var attachY: Float;
                         attachY = this.attach.y;
+                        var var592: Int;
                         var592 = best.y * 24;
+                        var attachY2: Float;
                         attachY2 = this.attach.y;
                         wander2.y = attachY + (var592 - attachY2);
                         super.setDirDelayed(((this.cx + this.xr) * 24.0 < this.wander.x ? 1 : -1));
                     }
                 }
+                var moveSpeedMul2: Float;
                 moveSpeedMul2 = super.getMoveSpeedMul();
                 super.get_mvFly().speed = 0.3 * moveSpeedMul2;
                 this.move.gotoPixel(this.wander.x, this.wander.y);
@@ -1428,19 +1428,11 @@ class Harpy extends en.Mob {
     }
 
     public override function onStep(): Void {
-        var e: tool.Team.TeamIterator;
-        var var8: Bool;
-        var var9: Float;
-        var var49: Float;
-        var var57: Float;
-        var var63: Float;
-        var var71: Float;
-        var var23: Bool;
-        var var109: Bool;
         super.onStep();
         if (!this.charging) {
             return;
         }
+        var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
         } else {
@@ -1449,24 +1441,32 @@ class Harpy extends en.Mob {
         }
         while (e.hasNext()) {
             var e1: Entity = e.next();
+            var var8: Bool;
             if (e1 == null) {
                 var8 = false;
             } else {
+                var var9: Float;
                 if (e1 == null) {
                     var9 = 99999.0;
                 } else {
+                    var var49: Float;
                     var49 = (this.cx + this.xr) * 24.0;
+                    var var57: Float;
                     var57 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var var63: Float;
                     var63 = (e1.cx + e1.xr) * 24.0;
+                    var var71: Float;
                     var71 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
                     var9 = (var49 - var63) * (var49 - var63) + (var57 - var71) * (var57 - var71);
                 }
                 var8 = var9 <= (this.radius + e1.radius) * (this.radius + e1.radius);
             }
+            var var109: Bool;
             if (var8) {
                 var cd2: tool.Cooldown = this.cd;
                 var var87: Int = 1721761792 | (e1.__uid & 2097151);
                 var var90: Float = 0.35 * this.cd.baseFps;
+                var var23: Bool;
                 if (cd2.fastCheck.exists(var87)) {
                     var23 = true;
                 } else {
@@ -1492,73 +1492,38 @@ class Harpy extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var3: LevelMap;
-        var var54: LevelMap;
-        var cx2: Int;
-        var var56: Int;
-        var yr2: Float;
-        var var9: LevelMap;
-        var groundYr: Float;
         var var19: Bool;
-        var var78: LevelMap;
-        var var80: Int;
-        var var81: Int;
-        var var106: LevelMap;
-        var var128: LevelMap;
-        var cx4: Int;
-        var var133: Int;
-        var var150: Bool;
-        var var158: LevelMap;
-        var var161: LevelMap;
-        var cx5: Int;
-        var var166: Int;
-        var yr3: Float;
-        var var186: LevelMap;
-        var groundYr2: Float;
-        var var218: Bool;
-        var var198: LevelMap;
-        var var200: Int;
-        var var201: Int;
-        var var228: LevelMap;
-        var var250: Bool;
-        var var252: LevelMap;
-        var var39: Bool;
-        var var275: LevelMap;
-        var var40: Bool;
-        var var307: Float;
-        var var314: Float;
-        var var327: Float;
-        var var49: Bool;
-        var d: Float;
-        var var338: Float;
-        var var348: Float;
-        var var354: Float;
-        var var364: Float;
-        var r: Int;
-        var a: Float;
-        var base: Float;
-        var s: Float;
         if (this._level != null) {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {
                 var3 = this._level.map;
             }
             if (var3 != null) {
+                var var54: LevelMap;
                 if (this._level == null) {
                     var54 = null;
                 } else {
                     var54 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var56: Int;
                 var56 = this.cy + 1;
+                var var78: LevelMap;
+                var var80: Int;
+                var var81: Int;
                 if (cx2 < 0 || cx2 >= var54.wid || var56 < 0 || var56 >= var54.hei || var54.collisions[cx2 + var56 * var54.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var9: LevelMap;
                     if (this._level == null) {
                         var9 = null;
                     } else {
                         var9 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var19 = true;
@@ -1603,6 +1568,7 @@ class Harpy extends en.Mob {
                 this._infos = Data.mob.byId.get(this.type);
             }
             this.baseWeight = cast(this._infos.weight, Float);
+            var var106: LevelMap;
             if (this._level == null) {
                 var106 = null;
             } else {
@@ -1610,13 +1576,17 @@ class Harpy extends en.Mob {
             }
             var cx3: Int = this.cx;
             var cy2: Int = this.cy;
+            var var150: Bool;
             if (cx3 < 0 || cx3 >= var106.wid || cy2 < 0 || cy2 >= var106.hei || var106.collisions[cx3 + cy2 * var106.wid] & 1 != 0) {
+                var var128: LevelMap;
                 if (this._level == null) {
                     var128 = null;
                 } else {
                     var128 = this._level.map;
                 }
+                var cx4: Int;
                 cx4 = this.cx;
+                var var133: Int;
                 var133 = this.cy - 1;
                 var150 = !(cx4 < 0 || cx4 >= var128.wid || var133 < 0 || var133 >= var128.hei || var128.collisions[cx4 + var133 * var128.wid] & 1 != 0);
             } else {
@@ -1626,27 +1596,38 @@ class Harpy extends en.Mob {
                 super.setPosCase(this.cx, this.cy - 1, null, null);
             }
         } else {
+            var var218: Bool;
             if (this._level != null) {
+                var var158: LevelMap;
                 if (this._level == null) {
                     var158 = null;
                 } else {
                     var158 = this._level.map;
                 }
                 if (var158 != null) {
+                    var var161: LevelMap;
                     if (this._level == null) {
                         var161 = null;
                     } else {
                         var161 = this._level.map;
                     }
+                    var cx5: Int;
                     cx5 = this.cx;
+                    var var166: Int;
                     var166 = this.cy + 1;
+                    var var198: LevelMap;
+                    var var200: Int;
+                    var var201: Int;
                     if (cx5 < 0 || cx5 >= var161.wid || var166 < 0 || var166 >= var161.hei || var161.collisions[cx5 + var166 * var161.wid] & 1 != 0) {
+                        var yr3: Float;
                         yr3 = this.yr;
+                        var var186: LevelMap;
                         if (this._level == null) {
                             var186 = null;
                         } else {
                             var186 = this._level.map;
                         }
+                        var groundYr2: Float;
                         groundYr2 = var186.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                         if (yr3 >= groundYr2 && this.dy == 0.0) {
                             var218 = true;
@@ -1688,7 +1669,9 @@ class Harpy extends en.Mob {
                 this.resetPhysicData();
             }
         }
+        var var250: Bool;
         if (super.isUnconscious() && !this.cd.fastCheck.exists(1717567488)) {
+            var var228: LevelMap;
             if (this._level == null) {
                 var228 = null;
             } else {
@@ -1700,7 +1683,9 @@ class Harpy extends en.Mob {
         } else {
             var250 = false;
         }
+        var var39: Bool;
         if (var250) {
+            var var252: LevelMap;
             if (this._level == null) {
                 var252 = null;
             } else {
@@ -1712,7 +1697,9 @@ class Harpy extends en.Mob {
         } else {
             var39 = false;
         }
+        var var40: Bool;
         if (var39) {
+            var var275: LevelMap;
             if (this._level == null) {
                 var275 = null;
             } else {
@@ -1730,11 +1717,15 @@ class Harpy extends en.Mob {
         }
         var flyRadius: Int = 24;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35335) : Array<en.mob.Harpy>)) {
+            var var49: Bool;
             if (e != this && !e.destroyed) {
+                var var307: Float;
                 if (e == null) {
                     var307 = 99999.0;
                 } else {
+                    var var314: Float;
                     var314 = this.cx + this.xr - (e.cx + e.xr);
+                    var var327: Float;
                     var327 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     var307 = var314 * var314 + var327 * var327;
                 }
@@ -1743,18 +1734,26 @@ class Harpy extends en.Mob {
                 var49 = false;
             }
             if (var49) {
+                var d: Float;
                 if (e == null) {
                     d = 99999.0;
                 } else {
+                    var var338: Float;
                     var338 = (this.cx + this.xr) * 24.0;
+                    var var348: Float;
                     var348 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var var354: Float;
                     var354 = (e.cx + e.xr) * 24.0;
+                    var var364: Float;
                     var364 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     d = (var338 - var354) * (var338 - var354) + (var348 - var364) * (var348 - var364);
                 }
+                var r: Int;
                 r = flyRadius * 2;
                 if (r * r >= d) {
+                    var a: Float;
                     a = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                    var base: Float;
                     base = 0.04 * (r - Math.sqrt(d)) / 24.0;
                     this.dx -= Math.cos(a) * base * 0.5;
                     e.dx += Math.cos(a) * base * 0.5;
@@ -1774,6 +1773,7 @@ class Harpy extends en.Mob {
             if (this.remainingDist <= 0.0) {
                 this.stopCharge();
             } else {
+                var s: Float;
                 s = this.chargeSpeed;
                 if (this.affects[133].length > 0) {
                     s *= super.get_slowFactor();

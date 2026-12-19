@@ -30,14 +30,6 @@ class LightningWall extends en.LevelTrap {
     public var soundEvent: Event;
 
     public function new(lvl: pr.Level, x: Int, y: Int, custId: String) {
-        var var10: Int;
-        var var16: LevelMap;
-        var var19: LevelMap;
-        var cx2: Int;
-        var var92: Int;
-        var var23: LevelMap;
-        var var113: Int;
-        var cy3: Int;
         this.soundEvent = null;
         this.lightningSecColor = 10114219;
         this.lightningMainColor = 54015;
@@ -47,6 +39,7 @@ class LightningWall extends en.LevelTrap {
         super.disableAllPhysics();
         this.rot = -1;
         if (custId != null) {
+            var var10: Int;
             if (custId == null) {
                 var10 = -1;
             } else {
@@ -62,6 +55,7 @@ class LightningWall extends en.LevelTrap {
         }
         if (this.rot < 0) {
             this.rot = 0;
+            var var16: LevelMap;
             if (this._level == null) {
                 var16 = null;
             } else {
@@ -72,22 +66,28 @@ class LightningWall extends en.LevelTrap {
             if (var71 < 0 || var71 >= var16.wid || cy2 < 0 || cy2 >= var16.hei || var16.collisions[var71 + cy2 * var16.wid] & 1 != 0) {
                 this.rot = 1;
             } else {
+                var var19: LevelMap;
                 if (this._level == null) {
                     var19 = null;
                 } else {
                     var19 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var92: Int;
                 var92 = this.cy - 1;
                 if (cx2 < 0 || cx2 >= var19.wid || var92 < 0 || var92 >= var19.hei || var19.collisions[cx2 + var92 * var19.wid] & 1 != 0) {
                     this.rot = 2;
                 } else {
+                    var var23: LevelMap;
                     if (this._level == null) {
                         var23 = null;
                     } else {
                         var23 = this._level.map;
                     }
+                    var var113: Int;
                     var113 = this.cx + 1;
+                    var cy3: Int;
                     cy3 = this.cy;
                     if (var113 < 0 || var113 >= var23.wid || cy3 < 0 || cy3 >= var23.hei || var23.collisions[var113 + cy3 * var23.wid] & 1 != 0) {
                         this.rot = 3;
@@ -119,12 +119,11 @@ class LightningWall extends en.LevelTrap {
     }
 
     public function setLenght(): Void {
-        var var5: LevelMap;
-        var var32: Int;
         this.len = 0;
         var x: Int = this.cx;
         var y: Int = this.cy;
         while (true) {
+            var var5: LevelMap;
             if (this._level == null) {
                 var5 = null;
             } else {
@@ -148,6 +147,7 @@ class LightningWall extends en.LevelTrap {
         }
         var len2: Int = this.len;
         var var31: Int = Std.int(cast 15);
+        var var32: Int;
         if (len2 < var31) {
             var32 = len2;
         } else {
@@ -157,17 +157,15 @@ class LightningWall extends en.LevelTrap {
     }
 
     public function setSpot(x: Int, y: Int, active: Bool): Void {
-        var var5: LevelMap;
-        var var12: LevelMap;
-        var var18: LevelMap;
-        var var22: LevelMap;
         if (active) {
+            var var5: LevelMap;
             if (this._level == null) {
                 var5 = null;
             } else {
                 var5 = this._level.map;
             }
             var5.addSpot(28, x, y);
+            var var12: LevelMap;
             if (this._level == null) {
                 var12 = null;
             } else {
@@ -175,12 +173,14 @@ class LightningWall extends en.LevelTrap {
             }
             var12.addSpot(23, x, y);
         } else {
+            var var18: LevelMap;
             if (this._level == null) {
                 var18 = null;
             } else {
                 var18 = this._level.map;
             }
             var18.removeSpot(28, x, y);
+            var var22: LevelMap;
             if (this._level == null) {
                 var22 = null;
             } else {
@@ -191,8 +191,6 @@ class LightningWall extends en.LevelTrap {
     }
 
     public override function initGfx(): Void {
-        var var13: Null<Float>;
-        var var45: Null<Float>;
         super.initGfx();
         var invert: Bool = this.rot == 0 || this.rot == 3;
         var rot2: Int = this.rot;
@@ -202,6 +200,7 @@ class LightningWall extends en.LevelTrap {
         }
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var var11: String = (invert ? "trapWall_Right" : "trapWall_Left");
+        var var13: Null<Float>;
         if (invert) {
             var13 = cast 0;
         } else {
@@ -212,6 +211,7 @@ class LightningWall extends en.LevelTrap {
         spr2.posChanged = true;
         spr2.rotation = ang;
         var var43: Null<Int> = 0;
+        var var45: Null<Float>;
         if (invert) {
             var45 = 1.0;
         } else {
@@ -254,25 +254,24 @@ class LightningWall extends en.LevelTrap {
 
     public function iterateCells(cb: ((Int, Int) -> Void)): Void {
         var left: Int;
-        var right: Int;
-        var top: Int;
-        var bottom: Int;
-        var var11: Int;
         if (this.rot != 3) {
             left = this.cx;
         } else {
             left = this.cx - this.len + 1;
         }
+        var right: Int;
         if (this.rot != 1) {
             right = this.cx;
         } else {
             right = this.cx + this.len - 1;
         }
+        var top: Int;
         if (this.rot != 0) {
             top = this.cy;
         } else {
             top = this.cy - this.len + 1;
         }
+        var bottom: Int;
         if (this.rot != 2) {
             bottom = this.cy;
         } else {
@@ -280,6 +279,7 @@ class LightningWall extends en.LevelTrap {
         }
         var var8: Int = right + 1;
         for (x in left...var8) {
+            var var11: Int;
             var11 = bottom + 1;
             for (y in top...var11) {
                 cb(x, y);
@@ -361,82 +361,57 @@ class LightningWall extends en.LevelTrap {
     }
 
     public function hitHero(e: en.Hero, from: tool.FPoint): Void {
-        var item2: h2d.col.IPoint;
-        var var19: LevelMap;
-        var x2: Int;
-        var var59: Int;
-        var var23: LevelMap;
-        var x4: Int;
-        var y3: Int;
-        var var91: Bool;
-        var var93: LevelMap;
-        var var100: Int;
-        var var30: Bool;
-        var var31: SpotFlags;
-        var var108: Int;
-        var var113: Bool;
-        var var116: Bool;
-        var var135: tool.DecisionHelper.DecisionElement;
-        var score2: Float;
-        var item3: h2d.col.IPoint;
-        var eLastStablePt: tool.CPoint;
-        var x3: Null<Float>;
-        var y2: Null<Float>;
-        var cx3: Float;
-        var cy2: Float;
-        var cx2: Float;
-        var cy3: Float;
-        var var157: Float;
-        var cx4: Float;
-        var cy4: Float;
-        var var162: Float;
-        var var163: Float;
-        var item4: h2d.col.IPoint;
-        var var192: Float;
-        var var200: Float;
-        var var204: Float;
-        var var208: Float;
-        var var211: tool.DecisionHelper.DecisionElement;
-        var item6: h2d.col.IPoint;
-        var var282: tool.DecisionHelper.DecisionElement;
-        var item5: h2d.col.IPoint;
-        var var248: tool.DecisionHelper.DecisionElement;
         var dh: tool.DecisionHelper = new tool.DecisionHelper((cast Bresenham.getDisc(e.lastStablePt.cx, e.lastStablePt.cy, 10) : Array<Dynamic>));
         var dhElementsCount: Int = dh.elementsCount;
         for (var49 in 0...dhElementsCount) {
+            var var116: Bool;
             if (!dh.all[var49].out) {
+                var item2: h2d.col.IPoint;
                 item2 = dh.all[var49].item;
+                var var19: LevelMap;
                 if (this._level == null) {
                     var19 = null;
                 } else {
                     var19 = this._level.map;
                 }
+                var x2: Int;
                 x2 = item2.x;
+                var var59: Int;
                 var59 = item2.y + 1;
+                var var91: Bool;
                 if (x2 < 0 || x2 >= var19.wid || var59 < 0 || var59 >= var19.hei || var19.collisions[x2 + var59 * var19.wid] & 1 != 0) {
+                    var var23: LevelMap;
                     if (this._level == null) {
                         var23 = null;
                     } else {
                         var23 = this._level.map;
                     }
+                    var x4: Int;
                     x4 = item2.x;
+                    var y3: Int;
                     y3 = item2.y;
                     var91 = !(x4 < 0 || x4 >= var23.wid || y3 < 0 || y3 >= var23.hei || var23.collisions[x4 + y3 * var23.wid] & 1 != 0);
                 } else {
                     var91 = false;
                 }
+                var var113: Bool;
                 if (var91) {
+                    var var93: LevelMap;
                     if (this._level == null) {
                         var93 = null;
                     } else {
                         var93 = this._level.map;
                     }
+                    var var100: Int;
                     var100 = item2.x + item2.y * var93.wid;
+                    var var30: Bool;
                     if (var100 >= var93.fastSpots.length) {
                         var30 = false;
                     } else {
+                        var var31: SpotFlags;
                         var31 = var93.fastSpots[var100];
                         if (var31 != null) {
+                            var var108: Int;
                             if (31 < 28) {
                                 var108 = var31.high;
                             } else {
@@ -462,22 +437,37 @@ class LightningWall extends en.LevelTrap {
         var dhElementsCount2: Int = dh.elementsCount;
         for (var126 in 0...dhElementsCount2) {
             if (!dh.all[var126].out) {
+                var var135: tool.DecisionHelper.DecisionElement;
                 var135 = dh.all[var126];
+                var score2: Float;
                 score2 = var135.score;
+                var item3: h2d.col.IPoint;
                 item3 = dh.all[var126].item;
+                var eLastStablePt: tool.CPoint;
                 eLastStablePt = e.lastStablePt;
+                var x3: Null<Float>;
                 x3 = (item3.x : Float);
+                var y2: Null<Float>;
                 y2 = (item3.y : Float);
+                var var157: Float;
                 if (null != null) {
+                    var cx3: Float;
                     cx3 = eLastStablePt.cx;
+                    var cy2: Float;
                     cy2 = eLastStablePt.cy;
+                    var cx2: Float;
                     cx2 = null.cx;
+                    var cy3: Float;
                     cy3 = null.cy;
                     var157 = Math.sqrt((cx3 - cx2) * (cx3 - cx2) + (cy2 - cy3) * (cy2 - cy3));
                 } else {
+                    var cx4: Float;
                     cx4 = eLastStablePt.cx;
+                    var cy4: Float;
                     cy4 = eLastStablePt.cy;
+                    var var162: Float;
                     var162 = cast(x3, Float);
+                    var var163: Float;
                     var163 = cast(y2, Float);
                     var157 = Math.sqrt((cx4 - var162) * (cx4 - var162) + (cy4 - var163) * (cy4 - var163));
                 }
@@ -487,11 +477,17 @@ class LightningWall extends en.LevelTrap {
         var dhElementsCount3: Int = dh.elementsCount;
         for (var175 in 0...dhElementsCount3) {
             if (!dh.all[var175].out) {
+                var item4: h2d.col.IPoint;
                 item4 = dh.all[var175].item;
+                var var192: Float;
                 var192 = e.cx + e.xr;
+                var var200: Float;
                 var200 = e.cy + e.yr - 0.020833333333333332 * e.hei;
+                var var204: Float;
                 var204 = item4.x + 0.5;
+                var var208: Float;
                 var208 = item4.y + 0.5;
+                var var211: tool.DecisionHelper.DecisionElement;
                 var211 = dh.all[var175];
                 var211.score += -Math.sqrt((var192 - var204) * (var192 - var204) + (var200 - var208) * (var200 - var208)) * 0.2;
             }
@@ -500,7 +496,9 @@ class LightningWall extends en.LevelTrap {
             var dhElementsCount5: Int = dh.elementsCount;
             for (var266 in 0...dhElementsCount5) {
                 if (!dh.all[var266].out) {
+                    var item6: h2d.col.IPoint;
                     item6 = dh.all[var266].item;
+                    var var282: tool.DecisionHelper.DecisionElement;
                     var282 = dh.all[var266];
                     var282.score += (this.lastStablePt.cx < this.cx && item6.x < this.cx || this.cx < this.lastStablePt.cx && this.cx < item6.x ? 50.0 : 0.0);
                 }
@@ -509,7 +507,9 @@ class LightningWall extends en.LevelTrap {
             var dhElementsCount4: Int = dh.elementsCount;
             for (var232 in 0...dhElementsCount4) {
                 if (!dh.all[var232].out) {
+                    var item5: h2d.col.IPoint;
                     item5 = dh.all[var232].item;
+                    var var248: tool.DecisionHelper.DecisionElement;
                     var248 = dh.all[var232];
                     var248.score += (this.cy >= e.lastStablePt.cy && this.cy >= item5.y || this.cy < e.lastStablePt.cy && this.cy < item5.y ? 50.0 : 0.0);
                 }
@@ -600,27 +600,6 @@ class LightningWall extends en.LevelTrap {
     }
 
     public override function fixedUpdate(): Void {
-        var var20: Bool;
-        var var101: Float;
-        var var21: Bool;
-        var var112: Float;
-        var pLen: Int;
-        var rot2: Int;
-        var var139: Float;
-        var var23: Bool;
-        var var180: Float;
-        var var236: Float;
-        var var277: Float;
-        var a: tool.atk.AttackData;
-        var f: Float;
-        var rot3: Int;
-        var var370: tool.Cooldown;
-        var var399: tool.Cooldown;
-        var r: Float;
-        var var431: Int;
-        var hero: en.Hero;
-        var from: tool.FPoint;
-        var from1: tool.FPoint;
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(721420288) && !this.cd.fastCheck.exists(134217728)) {
             var cd2: tool.Cooldown = this.cd;
@@ -632,16 +611,20 @@ class LightningWall extends en.LevelTrap {
                     if (e.affects[73].length > 0) {
                         continue;
                     }
+                    var var20: Bool;
                     if (this.rot != 0 && this.rot != 2) {
                         var20 = false;
                     } else {
+                        var var101: Float;
                         var101 = this.cx - e.cx;
                         var20 = (var101 < 0.0 ? -var101 : var101) > 2.0;
                     }
+                    var var21: Bool;
                     if (!var20) {
                         if (this.rot != 1 && this.rot != 3) {
                             var21 = false;
                         } else {
+                            var var112: Float;
                             var112 = this.cy - e.cy;
                             var21 = (var112 < 0.0 ? -var112 : var112) > 2.0;
                         }
@@ -651,9 +634,16 @@ class LightningWall extends en.LevelTrap {
                     if (var21) {
                         continue;
                     }
+                    var pLen: Int;
                     pLen = this.len * 24;
+                    var var23: Bool;
                     if (this.canBeActive()) {
+                        var rot2: Int;
                         rot2 = this.rot;
+                        var var139: Float;
+                        var var180: Float;
+                        var var236: Float;
+                        var var277: Float;
                         switch (rot2) {
                             case 0:
                                 var180 = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
@@ -672,11 +662,13 @@ class LightningWall extends en.LevelTrap {
                         var23 = false;
                     }
                     if (var23) {
+                        var a: tool.atk.AttackData;
                         a = tool.atk.AttackUtils.createFromMob(this, cast 10, null);
                         a.addTag(7);
                         a.addTag(9);
                         tool.atk.AttackUtils.hit(a, e);
                         if (a.isSuccess()) {
+                            var f: Float;
                             f = e.getDiminishingFactor(64, 1, 5, null);
                             e.setAffectS(8, 0.2 * f);
                             if (Std.is(e, en.Hero)) {
@@ -685,7 +677,15 @@ class LightningWall extends en.LevelTrap {
                             }
                         }
                         e.cancelVelocities();
+                        var rot3: Int;
                         rot3 = this.rot;
+                        var var370: tool.Cooldown;
+                        var var399: tool.Cooldown;
+                        var r: Float;
+                        var var431: Int;
+                        var hero: en.Hero;
+                        var from: tool.FPoint;
+                        var from1: tool.FPoint;
                         switch (rot3) {
                             case 0, 2:
                             default:
@@ -774,40 +774,6 @@ class LightningWall extends en.LevelTrap {
     }
 
     public override function _isOnScreen(): Bool {
-        var frameData2: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var20: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var var123: Float;
-        var frameData3: FrameData;
-        var realX3: Float;
-        var realY3: Float;
-        var realWid3: Float;
-        var realHei3: Float;
-        var var143: h2d.col.IPoint;
-        var rawTileWidth2: Float;
-        var rawTileHeight2: Float;
-        var var231: Float;
-        var frameData4: FrameData;
-        var realX4: Float;
-        var realY4: Float;
-        var realWid4: Float;
-        var realHei4: Float;
-        var var262: h2d.col.IPoint;
-        var rawTileWidth3: Float;
-        var rawTileHeight3: Float;
-        var frameData5: FrameData;
-        var realX5: Float;
-        var realY5: Float;
-        var realWid5: Float;
-        var realHei5: Float;
-        var var365: h2d.col.IPoint;
-        var rawTileWidth4: Float;
-        var rawTileHeight4: Float;
         var x: Float = 0.0;
         var y: Float = 0.0;
         var w: Float = 0.0;
@@ -815,13 +781,19 @@ class LightningWall extends en.LevelTrap {
         if (this.isVertical) {
             var var34: Float = this.cx + this.xr;
             var spr2: HSprite = this.spr;
+            var var20: h2d.col.IPoint;
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
+                var frameData2: FrameData;
                 frameData2 = spr2.frameData;
                 spr2.rawTile.setPosition(frameData2.x, frameData2.y);
                 spr2.rawTile.setSize(frameData2.wid, frameData2.hei);
+                var realX2: Float;
                 realX2 = frameData2.realX;
+                var realY2: Float;
                 realY2 = frameData2.realY;
+                var realWid2: Float;
                 realWid2 = frameData2.realWid;
+                var realHei2: Float;
                 realHei2 = frameData2.realHei;
                 var20 = new h2d.col.IPoint();
                 if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
@@ -834,7 +806,9 @@ class LightningWall extends en.LevelTrap {
                     }
                 }
             } else {
+                var rawTileWidth: Float;
                 rawTileWidth = spr2.rawTile.width;
+                var rawTileHeight: Float;
                 rawTileHeight = spr2.rawTile.height;
                 var20 = new h2d.col.IPoint();
                 if (!spr2.pivot.isUndefined && !spr2.pivot.usingFactor) {
@@ -852,6 +826,7 @@ class LightningWall extends en.LevelTrap {
             x = var34 * 24.0 - spr2.rawTile.width / 2.0;
             var var121: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var endBallY2: Float = this.endBallY;
+            var var123: Float;
             if (var121 < endBallY2) {
                 var123 = var121;
             } else {
@@ -859,13 +834,19 @@ class LightningWall extends en.LevelTrap {
             }
             y = var123;
             var spr3: HSprite = this.spr;
+            var var143: h2d.col.IPoint;
             if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
+                var frameData3: FrameData;
                 frameData3 = spr3.frameData;
                 spr3.rawTile.setPosition(frameData3.x, frameData3.y);
                 spr3.rawTile.setSize(frameData3.wid, frameData3.hei);
+                var realX3: Float;
                 realX3 = frameData3.realX;
+                var realY3: Float;
                 realY3 = frameData3.realY;
+                var realWid3: Float;
                 realWid3 = frameData3.realWid;
+                var realHei3: Float;
                 realHei3 = frameData3.realHei;
                 var143 = new h2d.col.IPoint();
                 if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
@@ -878,7 +859,9 @@ class LightningWall extends en.LevelTrap {
                     }
                 }
             } else {
+                var rawTileWidth2: Float;
                 rawTileWidth2 = spr3.rawTile.width;
+                var rawTileHeight2: Float;
                 rawTileHeight2 = spr3.rawTile.height;
                 var143 = new h2d.col.IPoint();
                 if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
@@ -899,6 +882,7 @@ class LightningWall extends en.LevelTrap {
         } else {
             var var229: Float = (this.cx + this.xr) * 24.0;
             var endBallX2: Float = this.endBallX;
+            var var231: Float;
             if (var229 < endBallX2) {
                 var231 = var229;
             } else {
@@ -907,13 +891,19 @@ class LightningWall extends en.LevelTrap {
             x = var231;
             var var241: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var spr4: HSprite = this.spr;
+            var var262: h2d.col.IPoint;
             if (!spr4.destroyed && spr4.lib != null && spr4.groupName != null && spr4.frameData != null) {
+                var frameData4: FrameData;
                 frameData4 = spr4.frameData;
                 spr4.rawTile.setPosition(frameData4.x, frameData4.y);
                 spr4.rawTile.setSize(frameData4.wid, frameData4.hei);
+                var realX4: Float;
                 realX4 = frameData4.realX;
+                var realY4: Float;
                 realY4 = frameData4.realY;
+                var realWid4: Float;
                 realWid4 = frameData4.realWid;
+                var realHei4: Float;
                 realHei4 = frameData4.realHei;
                 var262 = new h2d.col.IPoint();
                 if (!spr4.pivot.isUndefined && !spr4.pivot.usingFactor) {
@@ -926,7 +916,9 @@ class LightningWall extends en.LevelTrap {
                     }
                 }
             } else {
+                var rawTileWidth3: Float;
                 rawTileWidth3 = spr4.rawTile.width;
+                var rawTileHeight3: Float;
                 rawTileHeight3 = spr4.rawTile.height;
                 var262 = new h2d.col.IPoint();
                 if (!spr4.pivot.isUndefined && !spr4.pivot.usingFactor) {
@@ -945,13 +937,19 @@ class LightningWall extends en.LevelTrap {
             var var342: Float = (this.cx + this.xr) * 24.0 - this.endBallX;
             w = (var342 < 0.0 ? -var342 : var342);
             var spr5: HSprite = this.spr;
+            var var365: h2d.col.IPoint;
             if (!spr5.destroyed && spr5.lib != null && spr5.groupName != null && spr5.frameData != null) {
+                var frameData5: FrameData;
                 frameData5 = spr5.frameData;
                 spr5.rawTile.setPosition(frameData5.x, frameData5.y);
                 spr5.rawTile.setSize(frameData5.wid, frameData5.hei);
+                var realX5: Float;
                 realX5 = frameData5.realX;
+                var realY5: Float;
                 realY5 = frameData5.realY;
+                var realWid5: Float;
                 realWid5 = frameData5.realWid;
+                var realHei5: Float;
                 realHei5 = frameData5.realHei;
                 var365 = new h2d.col.IPoint();
                 if (!spr5.pivot.isUndefined && !spr5.pivot.usingFactor) {
@@ -964,7 +962,9 @@ class LightningWall extends en.LevelTrap {
                     }
                 }
             } else {
+                var rawTileWidth4: Float;
                 rawTileWidth4 = spr5.rawTile.width;
+                var rawTileHeight4: Float;
                 rawTileHeight4 = spr5.rawTile.height;
                 var365 = new h2d.col.IPoint();
                 if (!spr5.pivot.isUndefined && !spr5.pivot.usingFactor) {

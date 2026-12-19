@@ -38,12 +38,12 @@ class AnimManager {
     }
 
     public function getDurationF(): Float {
-        var var13: LibGroup;
         if (this.destroyed || this.stack.length <= 0) {
             return 0.0;
         }
         var sprLib: SpriteLib = this.spr.lib;
         var group2: String = this.stack[0].group;
+        var var13: LibGroup;
         if (group2 == null) {
             var13 = sprLib.currentGroup;
         } else {
@@ -116,10 +116,8 @@ class AnimManager {
     }
 
     public function playCustomSequence(group: String, from: Int, to: Int, queueAnim: Null<Bool> = false): AnimManager {
-        var g: LibGroup;
-        var sprLib2: SpriteLib;
-        var animInstance: AnimInstance;
         var sprLib: SpriteLib = this.spr.lib;
+        var g: LibGroup;
         if (group == null) {
             g = sprLib.currentGroup;
         } else {
@@ -148,9 +146,11 @@ class AnimManager {
         if (!cast(queueAnim, Bool)) {
             var transition: Transition = this.getTransition(this.spr.groupName, this.stack[0].group);
             if (transition != null && transition.anim != this.spr.groupName) {
+                var sprLib2: SpriteLib;
                 sprLib2 = this.spr.lib;
 
                 if (transition.anim != null && 0 >= 0 && sprLib2.groups.exists(transition.anim) && (sprLib2.groups.get(transition.anim) : LibGroup).frames.length > 0) {
+                    var animInstance: AnimInstance;
                     animInstance = new AnimInstance(this.spr, transition.anim);
                     this.stack.insert(0, animInstance);
                     animInstance.speed = transition.spd;
@@ -175,10 +175,8 @@ class AnimManager {
     }
 
     public function play(group: String, plays: Null<Int> = 1, queueAnim: Null<Bool> = false): AnimManager {
-        var g: LibGroup;
-        var sprLib2: SpriteLib;
-        var animInstance: AnimInstance;
         var sprLib: SpriteLib = this.spr.lib;
+        var g: LibGroup;
         if (group == null) {
             g = sprLib.currentGroup;
         } else {
@@ -200,9 +198,11 @@ class AnimManager {
         if (!cast(queueAnim, Bool)) {
             var transition: Transition = this.getTransition(this.spr.groupName, this.stack[0].group);
             if (transition != null && transition.anim != this.spr.groupName) {
+                var sprLib2: SpriteLib;
                 sprLib2 = this.spr.lib;
                 var zero: Int = 0;
                 if (transition.anim != null && zero >= 0 && sprLib2.groups.exists(transition.anim) && (sprLib2.groups.get(transition.anim) : LibGroup).frames.length > zero) {
+                    var animInstance: AnimInstance;
                     animInstance = new AnimInstance(this.spr, transition.anim);
                     this.stack.insert(0, animInstance);
                     animInstance.speed = transition.spd;
@@ -282,15 +282,15 @@ class AnimManager {
     }
 
     public function reverse(): AnimManager {
-        var var40: AnimInstance;
-        var var47: Int;
         if (!this.destroyed && this.stack.length > 0) {
             this.stack[this.stack.length - 1].reverse = true;
             var var31: AnimInstance = this.stack[this.stack.length - 1];
             var stack2: Array<AnimInstance> = cast this.stack;
             var length2: Int = stack2.length;
             if (var31 == stack2[0]) {
+                var var40: AnimInstance;
                 var40 = this.stack[0];
+                var var47: Int;
                 var47 = var40.frames[var40.reverse ? var40.frames.length - 1 - var40.animCursor : var40.animCursor];
                 if (var40.spr.get_anim().onEnterFrame != null && var40.lastFrame != var47) {
                     var40.spr.get_anim().onEnterFrame(var47);
@@ -330,8 +330,6 @@ class AnimManager {
     }
 
     public function unsync(): AnimManager {
-        var offset: Int;
-        var var48: Int;
         if (this.destroyed || this.stack.length <= 0) {
             return this;
         }
@@ -342,6 +340,7 @@ class AnimManager {
             AnimManager.UNSYNC.set(a.group, cast(AnimManager.UNSYNC.get(a.group), Int) + 1);
         }
         var var40: Float = a.frames.length / 3.0;
+        var offset: Int;
         if (var40 > 0.0) {
             var var43: Int = Std.int(var40 + 0.5);
             if (var43 < var40) {
@@ -351,6 +350,7 @@ class AnimManager {
             }
         } else {
             if (var40 < 0.0) {
+                var var48: Int;
                 var48 = Std.int(var40 - 0.5);
                 if (var48 < var40) {
                     offset = var48 + 1;
@@ -451,8 +451,8 @@ class AnimManager {
     }
 
     public function registerStateAnimWithDuration(group: String, priority: Int, d: Float, condition: (Void -> Bool), loop: Bool = true, onEnd: (Void -> Void)): Void {
-        var var13: LibGroup;
         var sprLib: SpriteLib = this.spr.lib;
+        var var13: LibGroup;
         if (group == null) {
             var13 = sprLib.currentGroup;
         } else {
@@ -494,8 +494,6 @@ class AnimManager {
     }
 
     public function applyStateAnims(): Void {
-        var var54: AnimManager;
-        var var70: AnimManager;
         if (!this.destroyed && this.stack.length > 0) {
             if (!this.stack[0].isStateAnim) {
                 return;
@@ -503,6 +501,8 @@ class AnimManager {
         }
         for (sa in this.stateAnims) {
             if (sa.cond()) {
+                var var54: AnimManager;
+                var var70: AnimManager;
                 if (!this.destroyed && this.stack.length > 0) {
                     if (this.stack[0].group != sa.group) {
                         if (!this.destroyed && this.stack.length > 0) {
@@ -560,32 +560,6 @@ class AnimManager {
     }
 
     public function _update(dt: Float): Void {
-        var var67: Int;
-        var stack4: Array<AnimInstance>;
-        var var27: Int;
-        var transition: Transition;
-        var sprLib: SpriteLib;
-        var animInstance: AnimInstance;
-        var stack5: Array<AnimInstance>;
-        var var161: AnimInstance;
-        var var170: Int;
-        var aOnEachLoop: (Void -> Void);
-        var stack3: Array<AnimInstance>;
-        var length2: Int;
-        var var12: AnimInstance;
-        var aFrames2: Array<Int>;
-        var var94: Int;
-        var var95: Int;
-        var overlap3: AnimInstance;
-        var overlap4: AnimInstance;
-        var overlap5: AnimInstance;
-        var var30: Int;
-        var stack6: Array<AnimInstance>;
-        var stack7: Array<AnimInstance>;
-        var var227: AnimInstance;
-        var var236: Int;
-        var overlap6: AnimInstance;
-        var var262: Int;
         if (this.suspended) {
             this.suspendF -= dt;
             if (this.suspendF <= 0.0) {
@@ -612,6 +586,7 @@ class AnimManager {
                 a.animCursor++;
                 var9 = a.frames.length;
                 if (a.animCursor < var9) {
+                    var var67: Int;
                     var67 = a.frames[a.reverse ? a.frames.length - 1 - a.animCursor : a.animCursor];
                     if (a.spr.get_anim().onEnterFrame != null && a.lastFrame != var67) {
                         a.spr.get_anim().onEnterFrame(var67);
@@ -643,27 +618,35 @@ class AnimManager {
                             break;
                         }
                         if (!this.destroyed && this.stack.length > 0) {
+                            var stack4: Array<AnimInstance>;
                             stack4 = cast this.stack;
+                            var var27: Int;
                             var27 = stack4.length;
                             if (!stack4[0].paused) {
                                 this.stack.shift();
                                 if (this.stack.length == 0) {
                                     this.stopWithStateAnims();
                                 } else {
+                                    var transition: Transition;
                                     transition = this.getTransition(this.spr.groupName, this.stack[0].group);
                                     if (transition != null && transition.anim != this.spr.groupName) {
+                                        var sprLib: SpriteLib;
                                         sprLib = this.spr.lib;
 
                                         if (transition.anim != null && 0 >= 0 && sprLib.groups.exists(transition.anim) && (sprLib.groups.get(transition.anim) : LibGroup).frames.length > 0) {
+                                            var animInstance: AnimInstance;
                                             animInstance = new AnimInstance(this.spr, transition.anim);
                                             this.stack.insert(0, animInstance);
                                             animInstance.speed = transition.spd;
                                             animInstance.reverse = transition.reverse;
                                         }
                                     }
+                                    var stack5: Array<AnimInstance>;
                                     stack5 = cast this.stack;
                                     var27 = stack5.length;
+                                    var var161: AnimInstance;
                                     var161 = stack5[0];
+                                    var var170: Int;
                                     var170 = var161.frames[var161.reverse ? var161.frames.length - 1 - var161.animCursor : var161.animCursor];
                                     if (var161.spr.get_anim().onEnterFrame != null && var161.lastFrame != var170) {
                                         var161.spr.get_anim().onEnterFrame(var170);
@@ -685,18 +668,25 @@ class AnimManager {
                         }
                         break;
                     }
+                    var aOnEachLoop: (Void -> Void);
                     aOnEachLoop = a.onEachLoop;
                     a.onEachLoop();
+                    var stack3: Array<AnimInstance>;
                     stack3 = cast this.stack;
+                    var length2: Int;
                     length2 = stack3.length;
+                    var var12: AnimInstance;
                     var12 = stack3[0];
                     a = var12;
+                    var aFrames2: Array<Int>;
                     aFrames2 = a.frames;
+                    var var94: Int;
                     if (a.reverse) {
                         var94 = var12.frames.length - 1 - var12.animCursor;
                     } else {
                         var94 = var12.animCursor;
                     }
+                    var var95: Int;
                     var95 = aFrames2[var94];
                     if (a.spr.get_anim().onEnterFrame != null && a.lastFrame != var95) {
                         var12.spr.get_anim().onEnterFrame(var95);
@@ -716,20 +706,28 @@ class AnimManager {
             var overlap2: AnimInstance = this.overlap;
             overlap2.curFrameCpt += dt * this.genSpeed * this.overlap.speed;
             while (this.overlap.curFrameCpt > 1.0) {
+                var overlap3: AnimInstance;
                 overlap3 = this.overlap;
                 overlap3.curFrameCpt -= 1.0;
+                var overlap4: AnimInstance;
                 overlap4 = this.overlap;
                 overlap4.animCursor++;
+                var overlap5: AnimInstance;
                 overlap5 = this.overlap;
+                var var30: Int;
                 var30 = overlap5.frames.length;
                 if (overlap5.animCursor >= var30) {
                     this.overlap = null;
+                    var stack6: Array<AnimInstance>;
                     stack6 = cast this.stack;
                     var30 = stack6.length;
                     if (stack6[0] != null) {
+                        var stack7: Array<AnimInstance>;
                         stack7 = cast this.stack;
                         var30 = stack7.length;
+                        var var227: AnimInstance;
                         var227 = stack7[0];
+                        var var236: Int;
                         var236 = var227.frames[var227.reverse ? var227.frames.length - 1 - var227.animCursor : var227.animCursor];
                         if (var227.spr.get_anim().onEnterFrame != null && var227.lastFrame != var236) {
                             var227.spr.get_anim().onEnterFrame(var236);
@@ -747,7 +745,9 @@ class AnimManager {
                 }
             }
             if (this.overlap != null) {
+                var overlap6: AnimInstance;
                 overlap6 = this.overlap;
+                var var262: Int;
                 var262 = overlap6.frames[overlap6.reverse ? overlap6.frames.length - 1 - overlap6.animCursor : overlap6.animCursor];
                 if (overlap6.spr.get_anim().onEnterFrame != null && overlap6.lastFrame != var262) {
                     overlap6.spr.get_anim().onEnterFrame(var262);
@@ -788,7 +788,6 @@ class AnimInstance {
     public var lastFrame: Int;
 
     public function new(s: SpriteInterface, g: String) {
-        var var43: LibGroup;
         this.reverse = false;
         this.speed = 1.0;
         this.stopFrame = -1;
@@ -811,6 +810,7 @@ class AnimInstance {
         }
         var sprLib2: SpriteLib = this.spr.lib;
         var group2: String = this.group;
+        var var43: LibGroup;
         if (group2 == null) {
             var43 = sprLib2.currentGroup;
         } else {
@@ -946,10 +946,10 @@ class SpriteLib {
     }
 
     public function destroy(): Void {
-        var p: h2d.Tile;
         while (this.children.length > 0) {
             this.children[0].remove();
         }
+        var p: h2d.Tile;
         while (this.pages.length > 0) {
             p = this.pages.shift();
             p.dispose();
@@ -985,8 +985,8 @@ class SpriteLib {
     }
 
     public function ensureTexturesAllocated(): Void {
-        var t: h3d.mat.Texture;
         var p: h2d.Tile = null;
+        var t: h3d.mat.Texture;
         for (p_it in this.pages) {
             p = p_it;
             t = p.innerTex;
@@ -1008,11 +1008,11 @@ class SpriteLib {
     }
 
     public function createGroup(k: String): LibGroup {
-        var var15: LibGroup;
         if (this.groups.exists(k)) {
             throw SLBError.GroupAlreadyExists(k);
         }
         this.groups.set(k, new LibGroup(k, 0, 0, 0, new Array(), new Array<Int>()));
+        var var15: LibGroup;
         if (k == null) {
             var15 = this.currentGroup;
         } else {
@@ -1026,16 +1026,16 @@ class SpriteLib {
     }
 
     public function getTileSize(k: String, frame: Int = 0): tool.CPoint {
-        var group: LibGroup;
-        var frameData: FrameData;
         var size: tool.CPoint = new tool.CPoint(0, 0);
         if (k != null && frame >= 0 && this.groups.exists(k) && frame < (this.groups.get(k) : LibGroup).frames.length) {
+            var group: LibGroup;
             if (k == null) {
                 group = this.currentGroup;
             } else {
                 group = this.groups.get(k);
             }
             if (group != null) {
+                var frameData: FrameData;
                 frameData = group.frames[frame];
                 size.cx = frameData.realWid;
                 size.cy = frameData.realHei;
@@ -1079,13 +1079,13 @@ class SpriteLib {
     }
 
     public function getNormalMapFromGroup(groupName: String): h3d.mat.Texture {
-        var var18: h2d.Tile;
         if (!this.groups.exists(groupName)) {
             tool.log.LogUtils.logWarning("No group named " + groupName + " found.", cast { fileName: "libs/heaps/slib/SpriteLib.hx", lineNumber: 298, className: "libs.heaps.slib.SpriteLib", methodName: "getNormalMapFromGroup" });
             return null;
         }
         var group: LibGroup = this.groups.get(groupName);
         var normalMapTexture: h3d.mat.Texture = null;
+        var var18: h2d.Tile;
         if (this.normalPages != null && this.normalPages.length >= group.page) {
             var18 = this.normalPages[group.page];
         } else {
@@ -1096,9 +1096,9 @@ class SpriteLib {
     }
 
     public function getNormalMapFromSprite(sprite: HSprite): h3d.mat.Texture {
-        var var17: h2d.Tile;
         var spritePageIndex: Int = sprite.frameData.page;
         var normalMapTexture: h3d.mat.Texture = null;
+        var var17: h2d.Tile;
         if (this.normalPages != null && this.normalPages.length >= spritePageIndex) {
             var17 = this.normalPages[spritePageIndex];
         } else {
@@ -1109,10 +1109,8 @@ class SpriteLib {
     }
 
     public function sliceCustom(groupName: String, page: Int, frame: Int, x: Int, y: Int, wid: Int, hei: Int, realX: Int, realY: Int, realWid: Int, realHei: Int): FrameData {
-        var g: LibGroup;
-        var var30: Int;
-        var var21: Int;
         var zero: Int = 0;
+        var g: LibGroup;
         if (groupName != null && zero >= 0 && this.groups.exists(groupName) && (this.groups.get(groupName) : LibGroup).frames.length > 0) {
             if (groupName == null) {
                 g = this.currentGroup;
@@ -1124,6 +1122,7 @@ class SpriteLib {
         }
         g.page = page;
         var gMaxWid: Int = g.maxWid;
+        var var30: Int;
         if (wid < gMaxWid) {
             var30 = gMaxWid;
         } else {
@@ -1131,6 +1130,7 @@ class SpriteLib {
         }
         g.maxWid = var30;
         var gMaxHei: Int = g.maxHei;
+        var var21: Int;
         if (hei < gMaxHei) {
             var21 = gMaxHei;
         } else {
@@ -1143,10 +1143,8 @@ class SpriteLib {
     }
 
     public function resliceCustom(groupName: String, frame: Int, fd: FrameData): FrameData {
-        var g: LibGroup;
-        var var13: Int;
-        var var15: Int;
         var zero: Int = 0;
+        var g: LibGroup;
         if (groupName != null && zero >= 0 && this.groups.exists(groupName) && (this.groups.get(groupName) : LibGroup).frames.length > 0) {
             if (groupName == null) {
                 g = this.currentGroup;
@@ -1159,6 +1157,7 @@ class SpriteLib {
         g.page = fd.page;
         var gMaxWid: Int = g.maxWid;
         var fdWid: Int = fd.wid;
+        var var13: Int;
         if (fdWid < gMaxWid) {
             var13 = gMaxWid;
         } else {
@@ -1167,6 +1166,7 @@ class SpriteLib {
         g.maxWid = var13;
         var gMaxHei: Int = g.maxHei;
         var fdHei: Int = fd.hei;
+        var var15: Int;
         if (fdHei < gMaxHei) {
             var15 = gMaxHei;
         } else {
@@ -1178,11 +1178,11 @@ class SpriteLib {
     }
 
     public function toString(): String {
-        var g: LibGroup;
         var l: Array<String> = ([] : Array<String>);
         var k: { function hasNext(): Bool; function next(): String; } = this.groups.keys();
         while (k.hasNext()) {
             var k1: String = k.next();
+            var g: LibGroup;
             if (k1 == null) {
                 g = this.currentGroup;
             } else {
@@ -1219,16 +1219,16 @@ class SpriteLib {
     }
 
     public function getTile(g: String, frame: Int = 0, pivotX: Float = 0.0, pivotY: Float = 0.0, flipMode: TileFlipMode): h2d.Tile {
-        var var10: LibGroup;
-        var fd: FrameData;
         if (flipMode == null) {
             flipMode = TileFlipMode.None;
         }
+        var var10: LibGroup;
         if (g == null) {
             var10 = this.currentGroup;
         } else {
             var10 = this.groups.get(g);
         }
+        var fd: FrameData;
         if (var10 == null) {
             fd = null;
         } else {
@@ -1242,17 +1242,16 @@ class SpriteLib {
     }
 
     public function updTile(t: h2d.Tile, g: String, frame: Int = 0, pivotX: Float = 0.0, pivotY: Float = 0.0, flipMode: TileFlipMode): h2d.Tile {
-        var var11: LibGroup;
-        var fd: FrameData;
-        var newRealX: Int;
         if (flipMode == null) {
             flipMode = TileFlipMode.None;
         }
+        var var11: LibGroup;
         if (g == null) {
             var11 = this.currentGroup;
         } else {
             var11 = this.groups.get(g);
         }
+        var fd: FrameData;
         if (var11 == null) {
             fd = null;
         } else {
@@ -1265,6 +1264,7 @@ class SpriteLib {
         t.setSize(fd.wid, fd.hei);
         t.dx = -Std.int(fd.realWid * pivotX + fd.realX);
         t.dy = -Std.int(fd.realHei * pivotY + fd.realY);
+        var newRealX: Int;
         switch (flipMode) {
             case None:
             case FlipX:
@@ -1305,11 +1305,11 @@ class SpriteLib {
     }
 
     public function __defineAnim(group: String, anim: Array<Int>): Void {
-        var var18: LibGroup;
         if (this.currentGroup == null && group == null) {
             throw SLBError.NoCurrentGroup;
         }
         if (group != null) {
+            var var18: LibGroup;
             if (group == null) {
                 var18 = this.currentGroup;
             } else {
@@ -1334,12 +1334,12 @@ class SpriteLib {
 
     public static function __anon_6724(var0: ((String, String) -> Int), var1: Dynamic, var2: Dynamic): Int {
         var var3: String;
-        var var4: String;
         if (var1 == null) {
             var3 = null;
         } else {
             var3 = Std.string(var1);
         }
+        var var4: String;
         if (var2 == null) {
             var4 = null;
         } else {

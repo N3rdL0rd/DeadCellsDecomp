@@ -52,8 +52,6 @@ class HauntedArmor extends en.Mob {
 
     public function shouldRun(): Bool {
         var var12: Bool;
-        var dir2: Int;
-        var var15: Int;
         if (this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
             var var21: Float = aTarget2.cx + aTarget2.xr - (this.cx + this.xr);
@@ -64,6 +62,8 @@ class HauntedArmor extends en.Mob {
         } else {
             var12 = false;
         }
+        var dir2: Int;
+        var var15: Int;
         if (var12) {
             var aTarget3: Entity = this.aTarget;
             dir2 = this.dir;
@@ -79,8 +79,8 @@ class HauntedArmor extends en.Mob {
     }
 
     public override function getMoveSpeedMul(): Float {
-        var var9: Null<Float>;
         var moveSpeedMul: Float = super.getMoveSpeedMul();
+        var var9: Null<Float>;
         if (this.shouldRun()) {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -334,20 +334,20 @@ class HauntedArmor extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var8: Float;
-        var var32: Float;
-        var var38: Float;
-        var var51: Float;
         super.fixedUpdate();
         if (!this.awaken && this._level.game.hero.get_pf() != null && this._level.game.hero.get_pf() == super.get_pf()) {
             var gameHero: en.Hero = this._level.game.hero;
+            var var8: Float;
             if (gameHero == null) {
                 var8 = 99999.0;
             } else {
+                var var32: Float;
                 if (gameHero == null) {
                     var32 = 99999.0;
                 } else {
+                    var var38: Float;
                     var38 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var var51: Float;
                     var51 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
                     var32 = var38 * var38 + var51 * var51;
                 }
@@ -1752,30 +1752,19 @@ class HauntedArmor extends en.Mob {
     }
 
     public function throwAxe(): Void {
-        var var7: Float;
-        var var38: Float;
-        var var44: Float;
-        var var57: Float;
-        var var76: Float;
-        var var36: String;
-        var var27: Array<Float>;
-        var var91: Float;
-        var var99: Float;
-        var var104: Float;
-        var var116: Float;
-        var var129: Float;
-        var var147: Float;
-        var var163: Float;
-        var var171: Float;
         var angle: Float = cast(this.throwInf.props.ang, Float);
         var aTarget2: Entity = this.aTarget;
+        var var7: Float;
         if (aTarget2 == null) {
             var7 = 99999.0;
         } else {
+            var var38: Float;
             if (aTarget2 == null) {
                 var38 = 99999.0;
             } else {
+                var var44: Float;
                 var44 = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
+                var var57: Float;
                 var57 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei);
                 var38 = var44 * var44 + var57 * var57;
             }
@@ -1784,6 +1773,7 @@ class HauntedArmor extends en.Mob {
         var dist: Float = var7 + cast(this.throwInf.props.distance, Float);
         var speed: Float = Math.sqrt(this.gravity * dist / (2.0 * Math.cos(angle) * Math.sin(angle)));
         var throwInfPower: Dynamic = this.throwInf.power;
+        var var76: Float;
         if (throwInfPower == null) {
             var76 = 0.0;
         } else {
@@ -1798,6 +1788,7 @@ class HauntedArmor extends en.Mob {
                         if (var24 != String) {
                             var76 = 0.0;
                         } else {
+                            var var36: String;
                             if (throwInfPower == null) {
                                 var36 = null;
                             } else {
@@ -1806,18 +1797,24 @@ class HauntedArmor extends en.Mob {
                             var76 = cast(Std.parseInt("0x" + var36.substr(1, 999)), Int);
                         }
                     } else {
+                        var var27: Array<Float>;
                         var27 = throwInfPower;
                         if (var27.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var91: Float;
                                 var91 = var27[0];
+                                var var99: Float;
                                 if (null == null) {
                                     var99 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var104: Float;
                                     var104 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var104;
                                     var99 = 0.9 + ((Std.int(var104) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var116: Float;
                                 var116 = var91 * var99;
+                                var var129: Float;
                                 if (Type.typeof(var27[0]) == Type.ValueType.TInt) {
                                     var129 = Std.int((var116 > 0.0 ? var116 + 0.5 : (var116 < 0.0 ? var116 - 0.5 : 0.0)));
                                 } else {
@@ -1832,10 +1829,13 @@ class HauntedArmor extends en.Mob {
                                 var76 = (var27[0] + var27[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var147: Float;
                                     var147 = var27[0];
                                     var76 = var147 + Math.random() * (var27[1] - var147);
                                 } else {
+                                    var var163: Float;
                                     var163 = var27[0];
+                                    var var171: Float;
                                     var171 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var171;
                                     var76 = var163 + ((Std.int(var171) & 1073741823) : Int) % 10007 / 10007.0 * (var27[1] - var163);

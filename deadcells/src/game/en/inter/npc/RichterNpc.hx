@@ -19,12 +19,12 @@ class RichterNpc extends en.inter.Npc {
     public var cage: HSprite;
 
     public function new(lvl: pr.Level, r: Room) {
-        var var12: User;
         this.headFlip = false;
         super(lvl, NpcId.RichterNpc);
         super.autoPlace(r, "richternpc", 1);
         this.radius = 12.0;
         this.hei = 72.0;
+        var var12: User;
         if (this._level == null) {
             var12 = null;
         } else {
@@ -128,22 +128,6 @@ class RichterNpc extends en.inter.Npc {
     }
 
     public function talkAfterEncounterCine(): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var37: Float;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
-        var var87: Float;
-        var cd6: tool.Cooldown;
-        var cd7: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
-        var var143: Float;
-        var cd8: tool.Cooldown;
-        var cd9: tool.Cooldown;
-        var get8: tool.Cooldown.CdInst;
-        var var199: Float;
         var rseed2: Rand = this.rseed;
         var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
         rseed2.seed = var30;
@@ -154,9 +138,13 @@ class RichterNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var72, null, null, null);
                     if (this.lastSay != null) {
+                        var cd4: tool.Cooldown;
                         cd4 = this.cd;
+                        var cd5: tool.Cooldown;
                         cd5 = this.cd;
+                        var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
+                        var var87: Float;
                         if (get4 == null) {
                             var87 = 0.0;
                         } else {
@@ -172,9 +160,13 @@ class RichterNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var128, null, null, null);
                     if (this.lastSay != null) {
+                        var cd6: tool.Cooldown;
                         cd6 = this.cd;
+                        var cd7: tool.Cooldown;
                         cd7 = this.cd;
+                        var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
+                        var var143: Float;
                         if (get6 == null) {
                             var143 = 0.0;
                         } else {
@@ -190,9 +182,13 @@ class RichterNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var184, null, null, null);
                     if (this.lastSay != null) {
+                        var cd8: tool.Cooldown;
                         cd8 = this.cd;
+                        var cd9: tool.Cooldown;
                         cd9 = this.cd;
+                        var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
+                        var var199: Float;
                         if (get8 == null) {
                             var199 = 0.0;
                         } else {
@@ -208,9 +204,13 @@ class RichterNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var33, null, null, null);
                     if (this.lastSay != null) {
+                        var cd2: tool.Cooldown;
                         cd2 = this.cd;
+                        var cd3: tool.Cooldown;
                         cd3 = this.cd;
+                        var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
+                        var var37: Float;
                         if (get2 == null) {
                             var37 = 0.0;
                         } else {
@@ -225,22 +225,6 @@ class RichterNpc extends en.inter.Npc {
     }
 
     public function talkAfterFree(): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var37: Float;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
-        var var87: Float;
-        var cd6: tool.Cooldown;
-        var cd7: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
-        var var143: Float;
-        var cd8: tool.Cooldown;
-        var cd9: tool.Cooldown;
-        var get8: tool.Cooldown.CdInst;
-        var var199: Float;
         var rseed2: Rand = this.rseed;
         var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
         rseed2.seed = var30;
@@ -251,9 +235,13 @@ class RichterNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var72, null, null, null);
                     if (this.lastSay != null) {
+                        var cd4: tool.Cooldown;
                         cd4 = this.cd;
+                        var cd5: tool.Cooldown;
                         cd5 = this.cd;
+                        var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
+                        var var87: Float;
                         if (get4 == null) {
                             var87 = 0.0;
                         } else {
@@ -269,9 +257,13 @@ class RichterNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var128, null, null, null);
                     if (this.lastSay != null) {
+                        var cd6: tool.Cooldown;
                         cd6 = this.cd;
+                        var cd7: tool.Cooldown;
                         cd7 = this.cd;
+                        var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
+                        var var143: Float;
                         if (get6 == null) {
                             var143 = 0.0;
                         } else {
@@ -287,9 +279,13 @@ class RichterNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var184, null, null, null);
                     if (this.lastSay != null) {
+                        var cd8: tool.Cooldown;
                         cd8 = this.cd;
+                        var cd9: tool.Cooldown;
                         cd9 = this.cd;
+                        var get8: tool.Cooldown.CdInst;
                         get8 = this.cd.fastCheck.get(226492416);
+                        var var199: Float;
                         if (get8 == null) {
                             var199 = 0.0;
                         } else {
@@ -305,9 +301,13 @@ class RichterNpc extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var33, null, null, null);
                     if (this.lastSay != null) {
+                        var cd2: tool.Cooldown;
                         cd2 = this.cd;
+                        var cd3: tool.Cooldown;
                         cd3 = this.cd;
+                        var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
+                        var var37: Float;
                         if (get2 == null) {
                             var37 = 0.0;
                         } else {
@@ -322,14 +322,6 @@ class RichterNpc extends en.inter.Npc {
     }
 
     public function talkBeforeDooku(): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var38: Float;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
-        var var88: Float;
         var rseed2: Rand = this.rseed;
         var var30: Float = (rseed2.seed * 16807.0) % 2147483647.0;
         rseed2.seed = var30;
@@ -339,9 +331,13 @@ class RichterNpc extends en.inter.Npc {
             if (this.life > 0 && !this.destroyed) {
                 super.say(var33, null, null, null);
                 if (this.lastSay != null) {
+                    var cd2: tool.Cooldown;
                     cd2 = this.cd;
+                    var cd3: tool.Cooldown;
                     cd3 = this.cd;
+                    var get2: tool.Cooldown.CdInst;
                     get2 = this.cd.fastCheck.get(226492416);
+                    var var38: Float;
                     if (get2 == null) {
                         var38 = 0.0;
                     } else {
@@ -357,9 +353,13 @@ class RichterNpc extends en.inter.Npc {
             if (this.life > 0 && !this.destroyed) {
                 super.say(var73, null, null, null);
                 if (this.lastSay != null) {
+                    var cd4: tool.Cooldown;
                     cd4 = this.cd;
+                    var cd5: tool.Cooldown;
                     cd5 = this.cd;
+                    var get4: tool.Cooldown.CdInst;
                     get4 = this.cd.fastCheck.get(226492416);
+                    var var88: Float;
                     if (get4 == null) {
                         var88 = 0.0;
                     } else {
@@ -374,19 +374,19 @@ class RichterNpc extends en.inter.Npc {
     }
 
     public function onEndCine(): Void {
-        var var16: User;
-        var var42: User;
         var cd2: tool.Cooldown = this.cd;
         var var21: Float = 99999.0 * this.cd.baseFps;
         if (!cd2.fastCheck.exists(520093696)) {
             cd2._setF(520093696, var21, false);
         }
+        var var16: User;
         if (this._level == null) {
             var16 = null;
         } else {
             var16 = this._level.game.user;
         }
         var16.story.incNpcProgress(NpcId.RichterNpc);
+        var var42: User;
         if (this._level == null) {
             var42 = null;
         } else {
@@ -406,9 +406,9 @@ class RichterNpc extends en.inter.Npc {
     }
 
     public override function fixedUpdate(): Void {
-        var var6: Int;
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
+        var var6: Int;
         if (gameHero == null) {
             var6 = this.dir;
         } else {

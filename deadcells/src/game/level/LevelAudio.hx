@@ -81,20 +81,20 @@ class LevelAudio extends Process {
     }
 
     public function addAmbientSegment(snd: hxd.res.Sound, vertical: Bool, ref: Float, volume: Null<Float> = 1.0, from: Null<Float>, to: Null<Float>): hxd.snd.Channel {
-        var var9: Null<Float>;
-        var var25: Null<Float>;
         var c: hxd.snd.Channel = this.addAmbientLoop(snd, volume);
         var space: hxd.snd.effect.Spatialization = this.createAmbientSpace();
         (cast c.addEffect(space) : hxd.snd.effect.Spatialization);
         var s: Segment = new Segment();
         s.space = space;
         s.ref = ref / 24.0;
+        var var9: Null<Float>;
         if (from == null) {
             var9 = null;
         } else {
             var9 = cast(from, Float) / 24.0;
         }
         s.from = var9;
+        var var25: Null<Float>;
         if (to == null) {
             var25 = null;
         } else {
@@ -139,30 +139,6 @@ class LevelAudio extends Process {
     }
 
     public override function postUpdate(): Void {
-        var e: Event;
-        var var113: Int;
-        var var116: Event;
-        var var117: Event;
-        var var37: Int;
-        var var118: Event;
-        var var120: Int;
-        var var121: Int;
-        var next2: Event;
-        var var122: Int;
-        var var126: Event;
-        var next3: Event;
-        var next5: Event;
-        var next4: Event;
-        var ePos: h2d.col.Point;
-        var var211: Float;
-        var var212: Float;
-        var dist: Float;
-        var var234: Float;
-        var e1Target2: Entity;
-        var var277: Bool;
-        var s1: hxd.snd.effect.Spatialization;
-        var e1Target3: Entity;
-        var e1Target: Entity;
         var listenerPos: h3d.Vector = hxd.snd.Manager.get().listener.position;
         for (s in this.ambientSpatializer) {
             s.update(listenerPos);
@@ -179,6 +155,7 @@ class LevelAudio extends Process {
             var25[0] = 0.0;
             var24[0] = 0.0;
             var groupCount: Array<Int> = [0];
+            var next3: Event;
             var playLastGroup: (Void -> Void) = () -> {
         var chanGroup: hxd.snd.ChannelGroup;
         var snd2: hxd.res.Sound;
@@ -246,6 +223,7 @@ class LevelAudio extends Process {
         tool.log.LogUtils.logWarning("Sound null access would have happened for " + lastGroup[0], cast { fileName: "src/level/LevelAudio.hx", lineNumber: 302, className: "level.LevelAudio", methodName: "postUpdate" });
         return;
     };
+            var e: Event;
             var playAndHold: ((Event) -> Void) = function(e: Event) {
         var var13: hxd.snd.SoundGroup;
         var eTarget2: Entity;
@@ -300,28 +278,38 @@ class LevelAudio extends Process {
             if (var112 == null) {
                 e = null;
             } else {
+                var var113: Int;
                 var113 = 1;
                 while (true) {
+                    var var116: Event;
                     var116 = var112;
                     var112 = null;
+                    var var117: Event;
                     var117 = null;
+                    var var37: Int;
                     var37 = 0;
                     while (var116 != null) {
                         var37++;
+                        var var118: Event;
                         var118 = var116;
+                        var var120: Int;
                         var120 = 0;
+                        var var121: Int;
                         var121 = 0;
                         while (var121 < var113) {
                             var121++;
                             var120++;
+                            var next2: Event;
                             next2 = var118.next;
                             var118 = next2;
                             if (next2 == null) {
                                 break;
                             }
                         }
+                        var var122: Int;
                         var122 = var113;
                         while (var120 > 0 || var122 > 0 && var118 != null) {
+                            var var126: Event;
                             if (var120 == 0) {
                                 var126 = var118;
                                 next3 = var118.next;
@@ -330,11 +318,13 @@ class LevelAudio extends Process {
                             } else {
                                 if (var122 != 0 && var118 != null && compareEvent2(var116, var118) > 0) {
                                     var126 = var118;
+                                    var next5: Event;
                                     next5 = var118.next;
                                     var118 = var118.next;
                                     var122--;
                                 } else {
                                     var126 = var116;
+                                    var next4: Event;
                                     next4 = var116.next;
                                     var116 = var116.next;
                                     var120--;
@@ -376,14 +366,19 @@ class LevelAudio extends Process {
                             closestDist[0] = -1.0;
                             closestEvent[0] = e;
                         } else {
+                            var ePos: h2d.col.Point;
                             ePos = e.pos;
+                            var var211: Float;
                             var211 = listenerPosX - ePos.x;
+                            var var212: Float;
                             var212 = listenerPosY - ePos.y;
+                            var dist: Float;
                             dist = var211 * var211 + var212 * var212;
                             if (dist < closestDist[0]) {
                                 closestDist[0] = dist;
                                 closestEvent[0] = e;
                             }
+                            var var234: Float;
                             var234 = var24[0] + e.pos.y;
                             var25[0] = var25[0] + e.pos.x;
                             var24[0] = var234;
@@ -418,7 +413,9 @@ class LevelAudio extends Process {
             if (e1.channel.manager == null) {
                 e1 = next;
             } else {
+                var var277: Bool;
                 if (e1.target != null) {
+                    var e1Target2: Entity;
                     e1Target2 = e1.target;
                     var277 = !(e1Target2.life > 0 && !e1Target2.destroyed);
                 } else {
@@ -429,9 +426,12 @@ class LevelAudio extends Process {
                     e1.nextOnHold = this.onHoldEvents;
                     this.onHoldEvents = e1;
                     if (e1.target != null) {
+                        var s1: hxd.snd.effect.Spatialization;
                         s1 = (cast e1.channel.getEffect(hxd.snd.effect.Spatialization) : hxd.snd.effect.Spatialization);
+                        var e1Target3: Entity;
                         e1Target3 = e1.target;
                         s1.position.x = (e1Target3.cx + e1Target3.xr) * 24.0 / 24.0;
+                        var e1Target: Entity;
                         e1Target = e1.target;
                         s1.position.y = ((e1Target.cy + e1Target.yr) * 24.0 - e1Target.hei * 0.5) / 24.0;
                     }
@@ -571,13 +571,13 @@ class Event {
     public var update: ((hxd.snd.Channel) -> Void);
 
     public function new(snd: hxd.res.Sound, volume: Float, pitch: Null<Float>, group: String, pos: h2d.col.Point, target: Entity) {
-        var var18: Float;
         this.snd = snd;
         this.pos = pos;
         this.volume = volume;
         this.target = target;
         this.fadeOutTime = 0.0;
         this.fadeInTime = 0.0;
+        var var18: Float;
         if (pitch != null) {
             var18 = cast(pitch, Float);
         } else {

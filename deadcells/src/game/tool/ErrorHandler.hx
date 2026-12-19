@@ -36,11 +36,11 @@ class ErrorHandler {
     }
 
     public static function stackItemToObj(s: haxe.CallStack.StackItem): Dynamic {
-        var meth: String;
-        var cname: String;
         if (s == null) {
             return null;
         }
+        var meth: String;
+        var cname: String;
         switch (s) {
             case CFunction:
                 return { type: "CFunction" };
@@ -221,12 +221,11 @@ class ErrorHandler {
     }
 
     public static function prepareStoryObject(story: tool.StoryManager): { var counters: Dynamic; var npcs: Dynamic; } {
-        var k1: String;
-        var k3: NpcId;
         var obj: { var counters: Dynamic; var npcs: Dynamic; } = { counters: {}, npcs: {} };
         if (story.counters != null) {
             var k: { function hasNext(): Bool; function next(): String; } = story.counters.keys();
             while (k.hasNext()) {
+                var k1: String;
                 k1 = k.next();
                 Reflect.setField(obj.counters, k1, story.counters.get(k1));
             }
@@ -234,6 +233,7 @@ class ErrorHandler {
         if (story.npcProgresses != null) {
             var k2: { function hasNext(): Bool; function next(): NpcId; } = story.npcProgresses.keys();
             while (k2.hasNext()) {
+                var k3: NpcId;
                 k3 = k2.next();
                 Reflect.setField(obj.npcs, Std.string(k3), story.npcProgresses.get(k3));
             }

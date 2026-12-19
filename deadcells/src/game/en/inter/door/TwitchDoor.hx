@@ -20,9 +20,9 @@ class TwitchDoor extends en.inter.Door {
     }
 
     public override function minimapTracking(): Void {
-        var var3: LevelMap;
         super.minimapTracking();
         if (this._closed) {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {
@@ -40,18 +40,18 @@ class TwitchDoor extends en.inter.Door {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var byCd: tool.Cooldown;
-        var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var20: Float;
         super.onActivate(by, lp);
         var var27: String = GetText.inlineL113(Lang.t, "Cette porte s'ouvrira à la fin des votes en cours.", null);
         if (by.life > 0 && !by.destroyed) {
             by.say(var27, null, null, null);
             if (by.lastSay != null) {
+                var byCd: tool.Cooldown;
                 byCd = by.cd;
+                var byCd2: tool.Cooldown;
                 byCd2 = by.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = by.cd.fastCheck.get(226492416);
+                var var20: Float;
                 if (get2 == null) {
                     var20 = 0.0;
                 } else {

@@ -180,120 +180,21 @@ class TriggerTorch extends en.Deco {
     }
 
     public override function fixedUpdate(): Void {
-        var var7: Float;
-        var var69: Float;
-        var var75: Float;
-        var var88: Float;
-        var var16: Bool;
-        var var23: Bool;
-        var var21: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var125: Bool;
-        var var134: Int;
-        var var147: Int;
-        var var156: Int;
-        var var169: Int;
-        var var170: Int;
-        var var33: Int;
-        var var34: Int;
-        var var35: Int;
-        var var172: LevelMap;
-        var var26: LevelMap;
-        var var41: Bool;
-        var var258: LevelMap;
-        var var260: Int;
-        var var263: Int;
-        var var44: Bool;
-        var var45: SpotFlags;
-        var var268: Int;
-        var var274: LevelMap;
-        var var39: LevelMap;
-        var var48: Bool;
-        var var365: LevelMap;
-        var var367: Int;
-        var var370: Int;
-        var var49: Bool;
-        var var375: SpotFlags;
-        var var379: Int;
-        var var384: Bool;
-        var var387: Int;
-        var var388: Int;
-        var var390: Int;
-        var var392: Int;
-        var var393: Bool;
-        var var394: Int;
-        var var395: Int;
-        var var396: Int;
-        var var397: Int;
-        var var399: Int;
-        var var403: Int;
-        var var53: Int;
-        var var54: Int;
-        var var404: Bool;
-        var var56: Int;
-        var var407: LevelMap;
-        var wid2: Int;
-        var var426: Bool;
-        var wid3: Int;
-        var var440: LevelMap;
-        var var62: Bool;
-        var var494: LevelMap;
-        var var496: Int;
-        var wid4: Int;
-        var var499: Int;
-        var var64: Bool;
-        var var504: SpotFlags;
-        var var508: Int;
-        var var514: Int;
-        var var520: Int;
-        var var523: LevelMap;
-        var wid5: Int;
-        var var545: Bool;
-        var wid6: Int;
-        var var559: LevelMap;
-        var var614: Bool;
-        var var616: LevelMap;
-        var var618: Int;
-        var wid7: Int;
-        var var621: Int;
-        var var624: Bool;
-        var var627: SpotFlags;
-        var var631: Int;
-        var var637: Int;
-        var var641: Int;
-        var var642: Int;
-        var var643: Int;
-        var var644: Int;
-        var var65: ((Int, Int) -> Bool);
-        var var648: Int;
-        var var649: Int;
-        var var651: Int;
-        var var653: Int;
-        var var654: Bool;
-        var var655: Int;
-        var var656: Int;
-        var var657: Int;
-        var var658: Int;
-        var var662: Int;
-        var var666: Int;
-        var var667: Int;
-        var var668: Int;
-        var var669: Bool;
-        var var672: Int;
-        var var676: Int;
-        var var682: Int;
-        var var686: Int;
         super.fixedUpdate();
+        var var16: Bool;
         if (!this.activated && this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
+            var var7: Float;
             if (gameHero == null) {
                 var7 = 99999.0;
             } else {
+                var var69: Float;
                 if (gameHero == null) {
                     var69 = 99999.0;
                 } else {
+                    var var75: Float;
                     var75 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var var88: Float;
                     var88 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
                     var69 = var75 * var75 + var88 * var88;
                 }
@@ -303,37 +204,53 @@ class TriggerTorch extends en.Deco {
         } else {
             var16 = false;
         }
+        var var125: Bool;
         if (var16) {
             var gameHero2: en.Hero = this._level.game.hero;
+            var var23: Bool;
             if (!Std.is(gameHero2, en.inter.Door) && !Std.is(gameHero2, en.active.EtheralDoorSocle)) {
                 var23 = false;
             } else {
+                var var21: LevelMap;
                 if (this._level == null) {
                     var21 = null;
                 } else {
                     var21 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = gameHero2.cx;
+                var cy2: Int;
                 cy2 = gameHero2.cy;
                 var23 = cx2 < 0 || cx2 >= var21.wid || cy2 < 0 || cy2 >= var21.hei || var21.collisions[cx2 + cy2 * var21.wid] & 1 != 0;
             }
             if (var23) {
                 var125 = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, false, null) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, false, null);
             } else {
+                var var134: Int;
                 var134 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var var147: Int;
                 var147 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var var156: Int;
                 var156 = Std.int((gameHero2.cx + gameHero2.xr) * 24.0 / 24.0);
+                var var169: Int;
                 var169 = Std.int(((gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5) / 24.0);
                 if (null != null) {
+                    var var170: Int;
                     var170 = var134;
+                    var var33: Int;
                     var33 = var147;
+                    var var34: Int;
                     var34 = var156;
+                    var var35: Int;
                     var35 = var169;
+                    var var172: LevelMap;
                     if (this._level == null) {
                         var172 = null;
                     } else {
                         var172 = this._level.map;
                     }
+                    var var26: LevelMap;
+                    var var41: Bool;
                     if (var134 >= 0 && var134 < var172.wid && var147 >= 0 && var147 < var172.hei) {
                         if (var134 < 0 || var134 >= var172.wid || var147 < 0 || var147 >= var172.hei || var172.collisions[var134 + var147 * var172.wid] & 1 != 0 && var172.collisions[var134 + var147 * var172.wid] & 4 == 0) {
                             if (false) {
@@ -385,19 +302,25 @@ class TriggerTorch extends en.Deco {
                             var41 = false;
                         }
                     }
+                    var var44: Bool;
                     if (!var41) {
+                        var var258: LevelMap;
                         if (this._level == null) {
                             var258 = null;
                         } else {
                             var258 = this._level.map;
                         }
+                        var var260: Int;
                         var260 = cast(null, Int);
+                        var var263: Int;
                         var263 = var134 + var147 * var258.wid;
                         if (var263 >= var258.fastSpots.length) {
                             var44 = false;
                         } else {
+                            var var45: SpotFlags;
                             var45 = var258.fastSpots[var263];
                             if (var45 != null) {
+                                var var268: Int;
                                 if (var260 > 31) {
                                     var268 = var45.high;
                                 } else {
@@ -411,12 +334,16 @@ class TriggerTorch extends en.Deco {
                     } else {
                         var44 = true;
                     }
+                    var var384: Bool;
                     if (var44) {
+                        var var274: LevelMap;
                         if (this._level == null) {
                             var274 = null;
                         } else {
                             var274 = this._level.map;
                         }
+                        var var39: LevelMap;
+                        var var48: Bool;
                         if (var156 >= 0 && var156 < var274.wid && var169 >= 0 && var169 < var274.hei) {
                             if (var156 < 0 || var156 >= var274.wid || var169 < 0 || var169 >= var274.hei || var274.collisions[var156 + var169 * var274.wid] & 1 != 0 && var274.collisions[var156 + var169 * var274.wid] & 4 == 0) {
                                 if (false) {
@@ -468,19 +395,25 @@ class TriggerTorch extends en.Deco {
                                 var48 = false;
                             }
                         }
+                        var var49: Bool;
                         if (!var48) {
+                            var var365: LevelMap;
                             if (this._level == null) {
                                 var365 = null;
                             } else {
                                 var365 = this._level.map;
                             }
+                            var var367: Int;
                             var367 = cast(null, Int);
+                            var var370: Int;
                             var370 = var156 + var169 * var365.wid;
                             if (var370 >= var365.fastSpots.length) {
                                 var49 = false;
                             } else {
+                                var var375: SpotFlags;
                                 var375 = var365.fastSpots[var370];
                                 if (var375 != null) {
+                                    var var379: Int;
                                     if (var367 > 31) {
                                         var379 = var375.high;
                                     } else {
@@ -501,10 +434,15 @@ class TriggerTorch extends en.Deco {
                     if (var384) {
                         var125 = false;
                     } else {
+                        var var387: Int;
                         var387 = var169 - var147;
+                        var var388: Int;
                         var388 = var156 - var134;
+                        var var390: Int;
                         var390 = (var387 < 0 ? -var387 : var387);
+                        var var392: Int;
                         var392 = (var388 < 0 ? -var388 : var388);
+                        var var393: Bool;
                         var393 = var390 > var392;
                         if (var390 > var392) {
                             var170 = var147;
@@ -513,36 +451,52 @@ class TriggerTorch extends en.Deco {
                             var35 = var156;
                         }
                         if (var34 < var170) {
+                            var var394: Int;
                             var394 = var170;
                             var170 = var34;
                             var34 = var394;
+                            var var395: Int;
                             var395 = var33;
                             var33 = var35;
                             var35 = var395;
                         }
+                        var var396: Int;
                         var396 = var34 - var170;
+                        var var397: Int;
                         var397 = var35 - var33;
+                        var var399: Int;
                         var399 = Math.floor((var35 - var33 < 0 ? -var397 : var397));
+                        var var403: Int;
                         var403 = Math.floor(var396 / 2.0);
+                        var var53: Int;
                         var53 = var33;
+                        var var54: Int;
                         var54 = (var33 < var35 ? 1 : -1);
+                        var var404: Bool;
                         var404 = true;
                         if (var393) {
+                            var var56: Int;
                             var56 = var34 + 1;
                             for (var405 in var170...var56) {
+                                var var407: LevelMap;
                                 if (this._level == null) {
                                     var407 = null;
                                 } else {
                                     var407 = this._level.map;
                                 }
+                                var var440: LevelMap;
+                                var var62: Bool;
                                 if (var53 >= 0 && var53 < var407.wid && var405 >= 0 && var405 < var407.hei) {
+                                    var var426: Bool;
                                     if (var53 >= 0 && var53 < var407.wid && var405 >= 0 && var405 < var407.hei) {
+                                        var wid2: Int;
                                         wid2 = var407.wid;
                                         var426 = var407.collisions[var53 + var405 * var407.wid] & 1 != 0;
                                     } else {
                                         var426 = true;
                                     }
                                     if (var426) {
+                                        var wid3: Int;
                                         wid3 = var407.wid;
                                         if (var407.collisions[var53 + var405 * var407.wid] & 4 == 0) {
                                             if (false) {
@@ -597,20 +551,27 @@ class TriggerTorch extends en.Deco {
                                         var62 = false;
                                     }
                                 }
+                                var var64: Bool;
                                 if (!var62) {
+                                    var var494: LevelMap;
                                     if (this._level == null) {
                                         var494 = null;
                                     } else {
                                         var494 = this._level.map;
                                     }
+                                    var var496: Int;
                                     var496 = cast(null, Int);
+                                    var wid4: Int;
                                     wid4 = var494.wid;
+                                    var var499: Int;
                                     var499 = var53 + var405 * var494.wid;
                                     if (var499 >= var494.fastSpots.length) {
                                         var64 = false;
                                     } else {
+                                        var var504: SpotFlags;
                                         var504 = var494.fastSpots[var499];
                                         if (var504 != null) {
+                                            var var508: Int;
                                             if (var496 > 31) {
                                                 var508 = var504.high;
                                             } else {
@@ -628,6 +589,7 @@ class TriggerTorch extends en.Deco {
                                     var404 = false;
                                     break;
                                 }
+                                var var514: Int;
                                 var514 = var403 - var399;
                                 var403 = var514;
                                 if (var514 < 0) {
@@ -636,21 +598,28 @@ class TriggerTorch extends en.Deco {
                                 }
                             }
                         } else {
+                            var var520: Int;
                             var520 = var34 + 1;
                             for (var521 in var170...var520) {
+                                var var523: LevelMap;
                                 if (this._level == null) {
                                     var523 = null;
                                 } else {
                                     var523 = this._level.map;
                                 }
+                                var var559: LevelMap;
+                                var var614: Bool;
                                 if (var521 >= 0 && var521 < var523.wid && var53 >= 0 && var53 < var523.hei) {
+                                    var var545: Bool;
                                     if (var521 >= 0 && var521 < var523.wid && var53 >= 0 && var53 < var523.hei) {
+                                        var wid5: Int;
                                         wid5 = var523.wid;
                                         var545 = var523.collisions[var521 + var53 * var523.wid] & 1 != 0;
                                     } else {
                                         var545 = true;
                                     }
                                     if (var545) {
+                                        var wid6: Int;
                                         wid6 = var523.wid;
                                         if (var523.collisions[var521 + var53 * var523.wid] & 4 == 0) {
                                             if (false) {
@@ -705,20 +674,27 @@ class TriggerTorch extends en.Deco {
                                         var614 = false;
                                     }
                                 }
+                                var var624: Bool;
                                 if (!var614) {
+                                    var var616: LevelMap;
                                     if (this._level == null) {
                                         var616 = null;
                                     } else {
                                         var616 = this._level.map;
                                     }
+                                    var var618: Int;
                                     var618 = cast(null, Int);
+                                    var wid7: Int;
                                     wid7 = var616.wid;
+                                    var var621: Int;
                                     var621 = var521 + var53 * var616.wid;
                                     if (var621 >= var616.fastSpots.length) {
                                         var624 = false;
                                     } else {
+                                        var var627: SpotFlags;
                                         var627 = var616.fastSpots[var621];
                                         if (var627 != null) {
+                                            var var631: Int;
                                             if (var618 > 31) {
                                                 var631 = var627.high;
                                             } else {
@@ -736,6 +712,7 @@ class TriggerTorch extends en.Deco {
                                     var404 = false;
                                     break;
                                 }
+                                var var637: Int;
                                 var637 = var403 - var399;
                                 var403 = var637;
                                 if (var637 < 0) {
@@ -747,20 +724,30 @@ class TriggerTorch extends en.Deco {
                         var125 = var404;
                     }
                 } else {
+                    var var641: Int;
                     var641 = var134;
+                    var var642: Int;
                     var642 = var147;
+                    var var643: Int;
                     var643 = var156;
+                    var var644: Int;
                     var644 = var169;
+                    var var65: ((Int, Int) -> Bool);
                     if (false) {
                         var65 = this.isPositionEmptyWithoutOneWay;
                     } else {
                         var65 = this.isPositionEmpty;
                     }
                     if (var65(var134, var147) && var65(var156, var169)) {
+                        var var648: Int;
                         var648 = var169 - var147;
+                        var var649: Int;
                         var649 = var156 - var134;
+                        var var651: Int;
                         var651 = (var648 < 0 ? -var648 : var648);
+                        var var653: Int;
                         var653 = (var649 < 0 ? -var649 : var649);
+                        var var654: Bool;
                         var654 = var651 > var653;
                         if (var651 > var653) {
                             var641 = var147;
@@ -769,27 +756,38 @@ class TriggerTorch extends en.Deco {
                             var644 = var156;
                         }
                         if (var643 < var641) {
+                            var var655: Int;
                             var655 = var641;
                             var641 = var643;
                             var643 = var655;
+                            var var656: Int;
                             var656 = var642;
                             var642 = var644;
                             var644 = var656;
                         }
+                        var var657: Int;
                         var657 = var643 - var641;
+                        var var658: Int;
                         var658 = var644 - var642;
+                        var var662: Int;
                         var662 = Math.floor((var644 - var642 < 0 ? -var658 : var658));
+                        var var666: Int;
                         var666 = Math.floor(var657 / 2.0);
+                        var var667: Int;
                         var667 = var642;
+                        var var668: Int;
                         var668 = (var642 < var644 ? 1 : -1);
+                        var var669: Bool;
                         var669 = true;
                         if (var654) {
+                            var var672: Int;
                             var672 = var643 + 1;
                             for (var673 in var641...var672) {
                                 if (!var65(var667, var673)) {
                                     var669 = false;
                                     break;
                                 }
+                                var var676: Int;
                                 var676 = var666 - var662;
                                 var666 = var676;
                                 if (var676 < 0) {
@@ -798,12 +796,14 @@ class TriggerTorch extends en.Deco {
                                 }
                             }
                         } else {
+                            var var682: Int;
                             var682 = var643 + 1;
                             for (var683 in var641...var682) {
                                 if (!var65(var683, var667)) {
                                     var669 = false;
                                     break;
                                 }
+                                var var686: Int;
                                 var686 = var666 - var662;
                                 var666 = var686;
                                 if (var686 < 0) {

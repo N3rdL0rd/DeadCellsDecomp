@@ -4,7 +4,6 @@ package cine;
 import tool.Cooldown.__ClosureCtx_6839;
 class RedTeleportation extends GameCinematic {
     public function new(hero: en.Hero, teleport: en.inter.RedTeleporter, t: tool.CPoint) {
-        var var47: Int;
         super();
         var var6: Array<en.inter.RedTeleporter> = ([] : Array<en.inter.RedTeleporter>);
         for (var18 in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 23651) : Array<en.inter.RedTeleporter>)) {
@@ -16,6 +15,7 @@ class RedTeleportation extends GameCinematic {
         if (arrival == null) {
             throw "Target teleporter not found";
         }
+        var var47: Int;
         if (hero.cy != teleport.cy) {
             var teleportCx: Int = teleport.cx;
             if (hero == null) {

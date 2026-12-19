@@ -12,10 +12,10 @@ class HSpriteBatch extends h2d.SpriteBatch {
     }
 
     public override function onAdd(): Void {
-        var is2: Bool;
         super.onAdd();
         var c: h2d.SpriteBatch.BatchElement = this.first;
         while (c != null) {
+            var is2: Bool;
             is2 = Std.is(c, HSpriteBE);
             if (is2) {
                 (cast c : HSpriteBE).onAdd();
@@ -25,10 +25,10 @@ class HSpriteBatch extends h2d.SpriteBatch {
     }
 
     public override function onRemove(): Void {
-        var is2: Bool;
         super.onRemove();
         var c: h2d.SpriteBatch.BatchElement = this.first;
         while (c != null) {
+            var is2: Bool;
             is2 = Std.is(c, HSpriteBE);
             if (is2) {
                 (cast c : HSpriteBE).onRemove();

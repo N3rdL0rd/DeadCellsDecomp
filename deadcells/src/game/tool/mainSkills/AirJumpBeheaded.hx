@@ -13,8 +13,6 @@ class AirJumpBeheaded extends tool.mainSkills.AirJump {
     }
 
     public override function onStart(): Void {
-        var hero5: en.Hero;
-        var var51: Bool;
         var pow_: Float = (super.get_airJumps() == 0 ? 1.0 : 0.6);
         this.holdDoubleJumpLock = 0.2 * pow_;
         super.onStart();
@@ -65,7 +63,9 @@ class AirJumpBeheaded extends tool.mainSkills.AirJump {
         }
         var plants: Array<en.ltrap.CarnivorousPlant> = pr.Level.inlineL41(this.hero._level.entitiesByClass, 4550);
         for (plant in plants) {
+            var var51: Bool;
             if (plant.cd.fastCheck.exists(201326592) && Math.abs(plant.cx - this.hero.cx) <= 2.0 && plant.cy >= this.hero.cy) {
+                var hero5: en.Hero;
                 hero5 = this.hero;
                 var51 = (plant.cy + plant.yr) * 24.0 <= (hero5.cy + hero5.yr) * 24.0 + 48.0;
             } else {

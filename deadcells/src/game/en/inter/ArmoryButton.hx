@@ -48,10 +48,6 @@ class ArmoryButton extends en.Interactive {
     }
 
     public function deactivate(): Void {
-        var pivot2: SpritePivot;
-        var var16: LibGroup;
-        var var51: LibGroup;
-        var var21: FrameData;
         this.isActivated = true;
         var spr2: HSprite = this.spr;
         if (null != null) {
@@ -66,6 +62,7 @@ class ArmoryButton extends en.Interactive {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -79,6 +76,7 @@ class ArmoryButton extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var16: LibGroup;
             if (groupName2 == null) {
                 var16 = lib3.currentGroup;
             } else {
@@ -87,11 +85,13 @@ class ArmoryButton extends en.Interactive {
             spr2.group = var16;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var51: LibGroup;
             if (groupName3 == null) {
                 var51 = lib2.currentGroup;
             } else {
                 var51 = lib2.groups.get(groupName3);
             }
+            var var21: FrameData;
             if (var51 == null) {
                 var21 = null;
             } else {
@@ -117,26 +117,6 @@ class ArmoryButton extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var pivot2: SpritePivot;
-        var var30: LibGroup;
-        var var93: LibGroup;
-        var var35: FrameData;
-        var var44: Room;
-        var var45: LevelMap;
-        var var145: Room;
-        var var147: LevelMap;
-        var var48: Room;
-        var var153: LevelMap;
-        var var165: Float;
-        var itemDelayer: Delayer;
-        var var173: (Void -> Void);
-        var itemCy: Int;
-        var var178: Room;
-        var var180: LevelMap;
-        var var198: Room;
-        var var200: LevelMap;
-        var var205: Room;
-        var var207: LevelMap;
         super.onActivate(by, lp);
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -157,6 +137,7 @@ class ArmoryButton extends en.Interactive {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -170,6 +151,7 @@ class ArmoryButton extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var30: LibGroup;
             if (groupName2 == null) {
                 var30 = lib3.currentGroup;
             } else {
@@ -178,11 +160,13 @@ class ArmoryButton extends en.Interactive {
             spr2.group = var30;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var93: LibGroup;
             if (groupName3 == null) {
                 var93 = lib2.currentGroup;
             } else {
                 var93 = lib2.groups.get(groupName3);
             }
+            var var35: FrameData;
             if (var93 == null) {
                 var35 = null;
             } else {
@@ -205,9 +189,11 @@ class ArmoryButton extends en.Interactive {
         } else {
             spr2.setEmptyTexture();
         }
+        var var44: Room;
         if (this._level == null) {
             var44 = null;
         } else {
+            var var45: LevelMap;
             if (this._level == null) {
                 var45 = null;
             } else {
@@ -219,9 +205,11 @@ class ArmoryButton extends en.Interactive {
             return;
         }
         for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 21201) : Array<en.inter.ItemDrop>)) {
+            var var145: Room;
             if (item._level == null) {
                 var145 = null;
             } else {
+                var var147: LevelMap;
                 if (item._level == null) {
                     var147 = null;
                 } else {
@@ -229,9 +217,11 @@ class ArmoryButton extends en.Interactive {
                 }
                 var145 = var147.getRoomAt(item.cx, item.cy);
             }
+            var var48: Room;
             if (this._level == null) {
                 var48 = null;
             } else {
+                var var153: LevelMap;
                 if (this._level == null) {
                     var153 = null;
                 } else {
@@ -240,13 +230,16 @@ class ArmoryButton extends en.Interactive {
                 var48 = var153.getRoomAt(this.cx, this.cy);
             }
             if (var145 == var48) {
+                var var165: Float;
                 var165 = item.cx + item.xr - (this.cx + this.xr);
                 if ((var165 < 0.0 ? -var165 : var165) < 3.0) {
                     item.inArmory = false;
                     item.hasGravity = true;
                     item.deinterlaceBumpStrength = 0.5;
                 } else {
+                    var itemDelayer: Delayer;
                     itemDelayer = item.delayer;
+                    var var173: (Void -> Void);
                     var173 = function() {
         var var12: (Void -> Float);
         var var14: ((Float) -> Void);
@@ -267,10 +260,13 @@ class ArmoryButton extends en.Interactive {
         _tween.onUpdate = () -> item.setPosPixel((item.cx + item.xr) * 24.0, from + (to - from) * t[0]);
         _tween.onEnd = () -> item.destroy();
     };
+                    var itemCy: Int;
                     itemCy = item.cy;
+                    var var178: Room;
                     if (item._level == null) {
                         var178 = null;
                     } else {
+                        var var180: LevelMap;
                         if (item._level == null) {
                             var180 = null;
                         } else {
@@ -283,9 +279,11 @@ class ArmoryButton extends en.Interactive {
             }
         }
         for (btn in (cast pr.Level.inlineL41(this._level.entitiesByClass, 10295) : Array<en.inter.ArmoryButton>)) {
+            var var198: Room;
             if (btn._level == null) {
                 var198 = null;
             } else {
+                var var200: LevelMap;
                 if (btn._level == null) {
                     var200 = null;
                 } else {
@@ -293,9 +291,11 @@ class ArmoryButton extends en.Interactive {
                 }
                 var198 = var200.getRoomAt(btn.cx, btn.cy);
             }
+            var var205: Room;
             if (this._level == null) {
                 var205 = null;
             } else {
+                var var207: LevelMap;
                 if (this._level == null) {
                     var207 = null;
                 } else {

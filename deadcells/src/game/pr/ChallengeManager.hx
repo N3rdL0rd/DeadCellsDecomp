@@ -36,19 +36,19 @@ class ChallengeManager extends Process implements hxbit.Serializable {
     }
 
     public function success(): Void {
-        var lvlFrom: pr.Level;
-        var fromLastHeroCX: Int;
-        var lvlFrom2: pr.Level;
-        var lastHeroCY2: Int;
-        var nid: en.inter.ItemDrop;
         var userUserStats: UserStats = this.lvl.game.user.userStats;
         userUserStats.challengeSucceded++;
         Achievements.setAchievement(EAchievement.EXPLO_FIRST_RIFTCHALLENGE);
         for (id in (cast pr.Level.inlineL41(this.lvl.entitiesByClass, 21201) : Array<en.inter.ItemDrop>)) {
+            var lvlFrom: pr.Level;
             lvlFrom = this.lvl.from;
+            var fromLastHeroCX: Int;
             fromLastHeroCX = this.lvl.from.lastHeroCX;
+            var lvlFrom2: pr.Level;
             lvlFrom2 = this.lvl.from;
+            var lastHeroCY2: Int;
             lastHeroCY2 = lvlFrom2.lastHeroCY;
+            var nid: en.inter.ItemDrop;
             nid = new en.inter.ItemDrop(lvlFrom, fromLastHeroCX, lvlFrom2.lastHeroCY, id.item, false, false);
             nid.init();
             nid.bump((Std.random(2) * 2 - 1) * 0.4, -0.25, true);

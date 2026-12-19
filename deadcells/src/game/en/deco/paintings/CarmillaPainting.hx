@@ -122,9 +122,9 @@ class CarmillaEye {
     }
 
     public function track(h: en.Hero, r: Float): Void {
-        var var12: Bool;
         this.targetSprPosX = this.posX;
         this.targetSprPosY = this.posY;
+        var var12: Bool;
         if (h.canBeDetected()) {
             var refX2: Float = this.refX;
             var posY2: Float = this.posY;

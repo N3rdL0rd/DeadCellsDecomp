@@ -19,7 +19,6 @@ class BarrelLauncher extends tool.weap.BaseBow {
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
-        var curDelay: Float;
         var n: Int = 1;
         var delay: Float = 0.1;
         var lessBright: Bool = false;
@@ -28,6 +27,7 @@ class BarrelLauncher extends tool.weap.BaseBow {
             lessBright = true;
         }
         for (i in 0...n) {
+            var curDelay: Float;
             curDelay = delay * i;
             if (curDelay == 0.0) {
                 this.spawnBarrel(lessBright);
@@ -60,10 +60,10 @@ class BarrelLauncher extends tool.weap.BaseBow {
     }
 
     public override function get_shootX(): Float {
-        var var7: LevelMap;
         var px: Float = super.get_shootX() + this.owner.dir * 12;
         var cx: Int = Std.int(px / 24.0);
         var owner2: en.Hero = this.owner;
+        var var7: LevelMap;
         if (owner2._level == null) {
             var7 = null;
         } else {

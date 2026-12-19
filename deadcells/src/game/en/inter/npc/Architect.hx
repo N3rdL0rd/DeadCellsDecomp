@@ -58,135 +58,22 @@ class Architect extends en.inter.Npc {
     }
 
     public override function fixedUpdate(): Void {
-        var var76: Int;
-        var var78: Float;
-        var var11: Float;
-        var var88: Float;
-        var var14: Bool;
-        var var95: Float;
-        var var103: Float;
-        var var116: Float;
-        var var122: Bool;
-        var var25: Bool;
-        var var24: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var155: Bool;
-        var var161: Int;
-        var var169: Int;
-        var var178: Int;
-        var var191: Int;
-        var var192: Int;
-        var var35: Int;
-        var var36: Int;
-        var var37: Int;
-        var var194: LevelMap;
-        var var28: LevelMap;
-        var var43: Bool;
-        var var280: LevelMap;
-        var var282: Int;
-        var var285: Int;
-        var var46: Bool;
-        var var47: SpotFlags;
-        var var290: Int;
-        var var296: LevelMap;
-        var var41: LevelMap;
-        var var50: Bool;
-        var var387: LevelMap;
-        var var389: Int;
-        var var392: Int;
-        var var51: Bool;
-        var var397: SpotFlags;
-        var var401: Int;
-        var var406: Bool;
-        var var409: Int;
-        var var410: Int;
-        var var412: Int;
-        var var414: Int;
-        var var415: Bool;
-        var var416: Int;
-        var var417: Int;
-        var var418: Int;
-        var var419: Int;
-        var var421: Int;
-        var var425: Int;
-        var var55: Int;
-        var var56: Int;
-        var var426: Bool;
-        var var58: Int;
-        var var429: LevelMap;
-        var wid2: Int;
-        var var448: Bool;
-        var wid3: Int;
-        var var462: LevelMap;
-        var var64: Bool;
-        var var516: LevelMap;
-        var var518: Int;
-        var wid4: Int;
-        var var521: Int;
-        var var66: Bool;
-        var var526: SpotFlags;
-        var var530: Int;
-        var var536: Int;
-        var var542: Int;
-        var var545: LevelMap;
-        var wid5: Int;
-        var var567: Bool;
-        var wid6: Int;
-        var var581: LevelMap;
-        var var636: Bool;
-        var var638: LevelMap;
-        var var640: Int;
-        var wid7: Int;
-        var var643: Int;
-        var var646: Bool;
-        var var649: SpotFlags;
-        var var653: Int;
-        var var659: Int;
-        var var663: Int;
-        var var664: Int;
-        var var665: Int;
-        var var666: Int;
-        var var67: ((Int, Int) -> Bool);
-        var var670: Int;
-        var var671: Int;
-        var var673: Int;
-        var var675: Int;
-        var var676: Bool;
-        var var677: Int;
-        var var678: Int;
-        var var679: Int;
-        var var680: Int;
-        var var684: Int;
-        var var688: Int;
-        var var689: Int;
-        var var690: Int;
-        var var691: Bool;
-        var var694: Int;
-        var var698: Int;
-        var var704: Int;
-        var var708: Int;
-        var var718: LevelMap;
-        var var721: LevelMap;
-        var cx3: Int;
-        var var726: Int;
-        var yr2: Float;
-        var var746: LevelMap;
-        var var778: Bool;
-        var var758: LevelMap;
-        var var760: Int;
-        var var761: Int;
         super.fixedUpdate();
+        var var11: Float;
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
+            var var76: Int;
             if (gameHero == null) {
                 var76 = this.dir;
             } else {
+                var var78: Float;
                 var78 = this.cx + this.xr;
                 var11 = (gameHero.cx + gameHero.xr) * 24.0;
                 var76 = (var11 < var78 * 24.0 ? -1 : 1);
             }
+            var var14: Bool;
             if (var76 != this.dir) {
+                var var88: Float;
                 var88 = this._level.game.hero.cx - this.cx;
                 var11 = (var88 < 0.0 ? -var88 : var88);
                 var14 = var11 >= 2.0;
@@ -195,15 +82,19 @@ class Architect extends en.inter.Npc {
             }
             this.setHeadFlip(var14);
         }
+        var var122: Bool;
         if (this.visible) {
             var gameHero2: en.Hero = this._level.game.hero;
+            var var95: Float;
             if (gameHero2 == null) {
                 var95 = 99999.0;
             } else {
                 if (gameHero2 == null) {
                     var11 = 99999.0;
                 } else {
+                    var var103: Float;
                     var103 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                    var var116: Float;
                     var116 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
                     var11 = var103 * var103 + var116 * var116;
                 }
@@ -213,37 +104,53 @@ class Architect extends en.inter.Npc {
         } else {
             var122 = false;
         }
+        var var155: Bool;
         if (var122) {
             var gameHero3: en.Hero = this._level.game.hero;
+            var var25: Bool;
             if (!Std.is(gameHero3, en.inter.Door) && !Std.is(gameHero3, en.active.EtheralDoorSocle)) {
                 var25 = false;
             } else {
+                var var24: LevelMap;
                 if (this._level == null) {
                     var24 = null;
                 } else {
                     var24 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = gameHero3.cx;
+                var cy2: Int;
                 cy2 = gameHero3.cy;
                 var25 = cx2 < 0 || cx2 >= var24.wid || cy2 < 0 || cy2 >= var24.hei || var24.collisions[cx2 + cy2 * var24.wid] & 1 != 0;
             }
             if (var25) {
                 var155 = super.sightCheckCase(gameHero3.cx - 1, gameHero3.cy, false, null) || super.sightCheckCase(gameHero3.cx + 1, gameHero3.cy, false, null);
             } else {
+                var var161: Int;
                 var161 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var var169: Int;
                 var169 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var var178: Int;
                 var178 = Std.int((gameHero3.cx + gameHero3.xr) * 24.0 / 24.0);
+                var var191: Int;
                 var191 = Std.int(((gameHero3.cy + gameHero3.yr) * 24.0 - gameHero3.hei * 0.5) / 24.0);
                 if (null != null) {
+                    var var192: Int;
                     var192 = var161;
+                    var var35: Int;
                     var35 = var169;
+                    var var36: Int;
                     var36 = var178;
+                    var var37: Int;
                     var37 = var191;
+                    var var194: LevelMap;
                     if (this._level == null) {
                         var194 = null;
                     } else {
                         var194 = this._level.map;
                     }
+                    var var28: LevelMap;
+                    var var43: Bool;
                     if (var161 >= 0 && var161 < var194.wid && var169 >= 0 && var169 < var194.hei) {
                         if (var161 < 0 || var161 >= var194.wid || var169 < 0 || var169 >= var194.hei || var194.collisions[var161 + var169 * var194.wid] & 1 != 0 && var194.collisions[var161 + var169 * var194.wid] & 4 == 0) {
                             if (false) {
@@ -295,19 +202,25 @@ class Architect extends en.inter.Npc {
                             var43 = false;
                         }
                     }
+                    var var46: Bool;
                     if (!var43) {
+                        var var280: LevelMap;
                         if (this._level == null) {
                             var280 = null;
                         } else {
                             var280 = this._level.map;
                         }
+                        var var282: Int;
                         var282 = cast(null, Int);
+                        var var285: Int;
                         var285 = var161 + var169 * var280.wid;
                         if (var285 >= var280.fastSpots.length) {
                             var46 = false;
                         } else {
+                            var var47: SpotFlags;
                             var47 = var280.fastSpots[var285];
                             if (var47 != null) {
+                                var var290: Int;
                                 if (var282 > 31) {
                                     var290 = var47.high;
                                 } else {
@@ -321,12 +234,16 @@ class Architect extends en.inter.Npc {
                     } else {
                         var46 = true;
                     }
+                    var var406: Bool;
                     if (var46) {
+                        var var296: LevelMap;
                         if (this._level == null) {
                             var296 = null;
                         } else {
                             var296 = this._level.map;
                         }
+                        var var41: LevelMap;
+                        var var50: Bool;
                         if (var178 >= 0 && var178 < var296.wid && var191 >= 0 && var191 < var296.hei) {
                             if (var178 < 0 || var178 >= var296.wid || var191 < 0 || var191 >= var296.hei || var296.collisions[var178 + var191 * var296.wid] & 1 != 0 && var296.collisions[var178 + var191 * var296.wid] & 4 == 0) {
                                 if (false) {
@@ -378,19 +295,25 @@ class Architect extends en.inter.Npc {
                                 var50 = false;
                             }
                         }
+                        var var51: Bool;
                         if (!var50) {
+                            var var387: LevelMap;
                             if (this._level == null) {
                                 var387 = null;
                             } else {
                                 var387 = this._level.map;
                             }
+                            var var389: Int;
                             var389 = cast(null, Int);
+                            var var392: Int;
                             var392 = var178 + var191 * var387.wid;
                             if (var392 >= var387.fastSpots.length) {
                                 var51 = false;
                             } else {
+                                var var397: SpotFlags;
                                 var397 = var387.fastSpots[var392];
                                 if (var397 != null) {
+                                    var var401: Int;
                                     if (var389 > 31) {
                                         var401 = var397.high;
                                     } else {
@@ -411,10 +334,15 @@ class Architect extends en.inter.Npc {
                     if (var406) {
                         var155 = false;
                     } else {
+                        var var409: Int;
                         var409 = var191 - var169;
+                        var var410: Int;
                         var410 = var178 - var161;
+                        var var412: Int;
                         var412 = (var409 < 0 ? -var409 : var409);
+                        var var414: Int;
                         var414 = (var410 < 0 ? -var410 : var410);
+                        var var415: Bool;
                         var415 = var412 > var414;
                         if (var412 > var414) {
                             var192 = var169;
@@ -423,36 +351,52 @@ class Architect extends en.inter.Npc {
                             var37 = var178;
                         }
                         if (var36 < var192) {
+                            var var416: Int;
                             var416 = var192;
                             var192 = var36;
                             var36 = var416;
+                            var var417: Int;
                             var417 = var35;
                             var35 = var37;
                             var37 = var417;
                         }
+                        var var418: Int;
                         var418 = var36 - var192;
+                        var var419: Int;
                         var419 = var37 - var35;
+                        var var421: Int;
                         var421 = Math.floor((var37 - var35 < 0 ? -var419 : var419));
+                        var var425: Int;
                         var425 = Math.floor(var418 / 2.0);
+                        var var55: Int;
                         var55 = var35;
+                        var var56: Int;
                         var56 = (var35 < var37 ? 1 : -1);
+                        var var426: Bool;
                         var426 = true;
                         if (var415) {
+                            var var58: Int;
                             var58 = var36 + 1;
                             for (var427 in var192...var58) {
+                                var var429: LevelMap;
                                 if (this._level == null) {
                                     var429 = null;
                                 } else {
                                     var429 = this._level.map;
                                 }
+                                var var462: LevelMap;
+                                var var64: Bool;
                                 if (var55 >= 0 && var55 < var429.wid && var427 >= 0 && var427 < var429.hei) {
+                                    var var448: Bool;
                                     if (var55 >= 0 && var55 < var429.wid && var427 >= 0 && var427 < var429.hei) {
+                                        var wid2: Int;
                                         wid2 = var429.wid;
                                         var448 = var429.collisions[var55 + var427 * var429.wid] & 1 != 0;
                                     } else {
                                         var448 = true;
                                     }
                                     if (var448) {
+                                        var wid3: Int;
                                         wid3 = var429.wid;
                                         if (var429.collisions[var55 + var427 * var429.wid] & 4 == 0) {
                                             if (false) {
@@ -507,20 +451,27 @@ class Architect extends en.inter.Npc {
                                         var64 = false;
                                     }
                                 }
+                                var var66: Bool;
                                 if (!var64) {
+                                    var var516: LevelMap;
                                     if (this._level == null) {
                                         var516 = null;
                                     } else {
                                         var516 = this._level.map;
                                     }
+                                    var var518: Int;
                                     var518 = cast(null, Int);
+                                    var wid4: Int;
                                     wid4 = var516.wid;
+                                    var var521: Int;
                                     var521 = var55 + var427 * var516.wid;
                                     if (var521 >= var516.fastSpots.length) {
                                         var66 = false;
                                     } else {
+                                        var var526: SpotFlags;
                                         var526 = var516.fastSpots[var521];
                                         if (var526 != null) {
+                                            var var530: Int;
                                             if (var518 > 31) {
                                                 var530 = var526.high;
                                             } else {
@@ -538,6 +489,7 @@ class Architect extends en.inter.Npc {
                                     var426 = false;
                                     break;
                                 }
+                                var var536: Int;
                                 var536 = var425 - var421;
                                 var425 = var536;
                                 if (var536 < 0) {
@@ -546,21 +498,28 @@ class Architect extends en.inter.Npc {
                                 }
                             }
                         } else {
+                            var var542: Int;
                             var542 = var36 + 1;
                             for (var543 in var192...var542) {
+                                var var545: LevelMap;
                                 if (this._level == null) {
                                     var545 = null;
                                 } else {
                                     var545 = this._level.map;
                                 }
+                                var var581: LevelMap;
+                                var var636: Bool;
                                 if (var543 >= 0 && var543 < var545.wid && var55 >= 0 && var55 < var545.hei) {
+                                    var var567: Bool;
                                     if (var543 >= 0 && var543 < var545.wid && var55 >= 0 && var55 < var545.hei) {
+                                        var wid5: Int;
                                         wid5 = var545.wid;
                                         var567 = var545.collisions[var543 + var55 * var545.wid] & 1 != 0;
                                     } else {
                                         var567 = true;
                                     }
                                     if (var567) {
+                                        var wid6: Int;
                                         wid6 = var545.wid;
                                         if (var545.collisions[var543 + var55 * var545.wid] & 4 == 0) {
                                             if (false) {
@@ -615,20 +574,27 @@ class Architect extends en.inter.Npc {
                                         var636 = false;
                                     }
                                 }
+                                var var646: Bool;
                                 if (!var636) {
+                                    var var638: LevelMap;
                                     if (this._level == null) {
                                         var638 = null;
                                     } else {
                                         var638 = this._level.map;
                                     }
+                                    var var640: Int;
                                     var640 = cast(null, Int);
+                                    var wid7: Int;
                                     wid7 = var638.wid;
+                                    var var643: Int;
                                     var643 = var543 + var55 * var638.wid;
                                     if (var643 >= var638.fastSpots.length) {
                                         var646 = false;
                                     } else {
+                                        var var649: SpotFlags;
                                         var649 = var638.fastSpots[var643];
                                         if (var649 != null) {
+                                            var var653: Int;
                                             if (var640 > 31) {
                                                 var653 = var649.high;
                                             } else {
@@ -646,6 +612,7 @@ class Architect extends en.inter.Npc {
                                     var426 = false;
                                     break;
                                 }
+                                var var659: Int;
                                 var659 = var425 - var421;
                                 var425 = var659;
                                 if (var659 < 0) {
@@ -657,20 +624,30 @@ class Architect extends en.inter.Npc {
                         var155 = var426;
                     }
                 } else {
+                    var var663: Int;
                     var663 = var161;
+                    var var664: Int;
                     var664 = var169;
+                    var var665: Int;
                     var665 = var178;
+                    var var666: Int;
                     var666 = var191;
+                    var var67: ((Int, Int) -> Bool);
                     if (false) {
                         var67 = this.isPositionEmptyWithoutOneWay;
                     } else {
                         var67 = this.isPositionEmpty;
                     }
                     if (var67(var161, var169) && var67(var178, var191)) {
+                        var var670: Int;
                         var670 = var191 - var169;
+                        var var671: Int;
                         var671 = var178 - var161;
+                        var var673: Int;
                         var673 = (var670 < 0 ? -var670 : var670);
+                        var var675: Int;
                         var675 = (var671 < 0 ? -var671 : var671);
+                        var var676: Bool;
                         var676 = var673 > var675;
                         if (var673 > var675) {
                             var663 = var169;
@@ -679,27 +656,38 @@ class Architect extends en.inter.Npc {
                             var666 = var178;
                         }
                         if (var665 < var663) {
+                            var var677: Int;
                             var677 = var663;
                             var663 = var665;
                             var665 = var677;
+                            var var678: Int;
                             var678 = var664;
                             var664 = var666;
                             var666 = var678;
                         }
+                        var var679: Int;
                         var679 = var665 - var663;
+                        var var680: Int;
                         var680 = var666 - var664;
+                        var var684: Int;
                         var684 = Math.floor((var666 - var664 < 0 ? -var680 : var680));
+                        var var688: Int;
                         var688 = Math.floor(var679 / 2.0);
+                        var var689: Int;
                         var689 = var664;
+                        var var690: Int;
                         var690 = (var664 < var666 ? 1 : -1);
+                        var var691: Bool;
                         var691 = true;
                         if (var676) {
+                            var var694: Int;
                             var694 = var665 + 1;
                             for (var695 in var663...var694) {
                                 if (!var67(var689, var695)) {
                                     var691 = false;
                                     break;
                                 }
+                                var var698: Int;
                                 var698 = var688 - var684;
                                 var688 = var698;
                                 if (var698 < 0) {
@@ -708,12 +696,14 @@ class Architect extends en.inter.Npc {
                                 }
                             }
                         } else {
+                            var var704: Int;
                             var704 = var665 + 1;
                             for (var705 in var663...var704) {
                                 if (!var67(var705, var689)) {
                                     var691 = false;
                                     break;
                                 }
+                                var var708: Int;
                                 var708 = var688 - var684;
                                 var688 = var708;
                                 if (var708 < 0) {
@@ -731,24 +721,34 @@ class Architect extends en.inter.Npc {
         } else {
             var155 = false;
         }
+        var var778: Bool;
         if (var155) {
             var gameHero4: en.Hero = this._level.game.hero;
             if (gameHero4._level != null) {
+                var var718: LevelMap;
                 if (gameHero4._level == null) {
                     var718 = null;
                 } else {
                     var718 = gameHero4._level.map;
                 }
                 if (var718 != null) {
+                    var var721: LevelMap;
                     if (gameHero4._level == null) {
                         var721 = null;
                     } else {
                         var721 = gameHero4._level.map;
                     }
+                    var cx3: Int;
                     cx3 = gameHero4.cx;
+                    var var726: Int;
                     var726 = gameHero4.cy + 1;
+                    var var758: LevelMap;
+                    var var760: Int;
+                    var var761: Int;
                     if (cx3 < 0 || cx3 >= var721.wid || var726 < 0 || var726 >= var721.hei || var721.collisions[cx3 + var726 * var721.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = gameHero4.yr;
+                        var var746: LevelMap;
                         if (gameHero4._level == null) {
                             var746 = null;
                         } else {
@@ -814,13 +814,13 @@ class Architect extends en.inter.Npc {
 
     public function onEndCine(): Void {
         var var3: User;
-        var var11: User;
         if (this._level == null) {
             var3 = null;
         } else {
             var3 = this._level.game.user;
         }
         var3.story.incNpcProgress(NpcId.Architect);
+        var var11: User;
         if (this._level == null) {
             var11 = null;
         } else {

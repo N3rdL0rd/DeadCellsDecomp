@@ -21,21 +21,6 @@ class ColorSwapping extends hxsl.Shader {
     }
 
     public function setColorsData(colorsData: Array<{ var source: Int; var target: Int; @:optional var tolerance: Null<Float>; }>): Void {
-        var colorData: { var source: Int; var target: Int; @:optional var tolerance: Null<Float>; };
-        var colorDataSource: Int;
-        var colorDataTarget: Int;
-        var colorDataSource2: Int;
-        var sources__2: Array<h3d.Vector>;
-        var var22: Float;
-        var var25: Float;
-        var var27: Float;
-        var vector: h3d.Vector;
-        var colorDataTarget2: Int;
-        var targets__2: Array<h3d.Vector>;
-        var var33: Float;
-        var var35: Float;
-        var var36: Float;
-        var vector2: h3d.Vector;
         if (colorsData == null) {
             this.colorsCount__ = 0;
             return;
@@ -48,29 +33,44 @@ class ColorSwapping extends hxsl.Shader {
         this.colorsCount__ = colorsData.length;
         var colorsCount__2: Int = this.colorsCount__;
         for (i in 0...colorsCount__2) {
+            var colorData: { var source: Int; var target: Int; @:optional var tolerance: Null<Float>; };
             colorData = colorsData[i];
+            var colorDataSource: Int;
             colorDataSource = colorData.source;
             colorData.source = -16777216 | colorDataSource;
+            var colorDataTarget: Int;
             colorDataTarget = colorData.target;
             colorData.target = -16777216 | colorDataTarget;
+            var colorDataSource2: Int;
             colorDataSource2 = colorData.source;
+            var sources__2: Array<h3d.Vector>;
             sources__2 = this.sources__;
+            var var22: Float;
             var22 = colorDataSource2 >> 16 & 255;
             var22 *= 0.00392156862745098;
+            var var25: Float;
             var25 = colorDataSource2 >> 8 & 255;
             var25 *= 0.00392156862745098;
+            var var27: Float;
             var27 = colorDataSource2 & 255;
             var27 *= 0.00392156862745098;
+            var vector: h3d.Vector;
             vector = new h3d.Vector(var22, var25, var27, (colorDataSource2 >>> 24) * 0.00392156862745098);
             sources__2[i] = vector;
+            var colorDataTarget2: Int;
             colorDataTarget2 = colorData.target;
+            var targets__2: Array<h3d.Vector>;
             targets__2 = cast this.targets__;
+            var var33: Float;
             var33 = colorDataTarget2 >> 16 & 255;
             var33 *= 0.00392156862745098;
+            var var35: Float;
             var35 = colorDataTarget2 >> 8 & 255;
             var35 *= 0.00392156862745098;
+            var var36: Float;
             var36 = colorDataTarget2 & 255;
             var36 *= 0.00392156862745098;
+            var vector2: h3d.Vector;
             vector2 = new h3d.Vector(var33, var35, var36, (colorDataTarget2 >>> 24) * 0.00392156862745098);
             targets__2[i] = vector2;
             this.targets__[i].w = cast(colorData.tolerance, Float);

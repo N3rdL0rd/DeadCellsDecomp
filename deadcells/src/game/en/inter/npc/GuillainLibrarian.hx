@@ -42,18 +42,18 @@ class GuillainLibrarian extends en.inter.Npc {
     }
 
     public override function onGreet(h: en.Hero): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var19: Float;
         super.onGreet(h);
         var var26: String = GetText.inlineL113(Lang.t, "U28_LIBRARIAN_GREET_1", null);
         if (this.life > 0 && !this.destroyed) {
             super.say(var26, null, null, null);
             if (this.lastSay != null) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
+                var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(226492416);
+                var var19: Float;
                 if (get2 == null) {
                     var19 = 0.0;
                 } else {

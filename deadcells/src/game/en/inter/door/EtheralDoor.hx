@@ -107,14 +107,6 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public override function init(): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var var48: Float;
-        var baseFps2: Float;
-        var var55: Float;
-        var fastCheck2: haxe.ds.IntMap<Dynamic>;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         super.init();
         this.openSfx = (cast hxd.Res.get_loader().loadCache("sfx/active/active_etheral_door_open.wav", hxd.res.Sound) : hxd.res.Sound);
         var mobs: Array<en.Mob> = pr.Level.inlineL41(this._level.entitiesByClass, 32068);
@@ -124,12 +116,19 @@ class EtheralDoor extends en.inter.Door {
         this.bumpOutOfTheDoor(pr.Level.inlineL41(this._level.entitiesByClass, 60929));
         this.bumpOutOfTheDoor(pr.Level.inlineL41(this._level.entitiesByClass, 27931));
         for (queen in (cast pr.Level.inlineL41(this._level.entitiesByClass, 53828) : Array<en.mob.boss.Queen>)) {
+            var cd2: tool.Cooldown;
             cd2 = this.cd;
+            var cd3: tool.Cooldown;
             cd3 = this.cd;
+            var var48: Float;
             var48 = 1.0 + Math.random() * 2.0;
+            var baseFps2: Float;
             baseFps2 = cd3.baseFps;
+            var var55: Float;
             var55 = Math.ffloor(var48 * cd3.baseFps * 1000.0) / 1000.0;
+            var fastCheck2: haxe.ds.IntMap<Dynamic>;
             fastCheck2 = cd2.fastCheck;
+            var get2: tool.Cooldown.CdInst;
             get2 = cd2.fastCheck.get(-1983905792);
             if (get2 != null && var55 < get2.frames && false) {
                 continue;
@@ -144,6 +143,7 @@ class EtheralDoor extends en.inter.Door {
                 if (get2 != null) {
                     get2.frames = var55;
                 } else {
+                    var cdInst: tool.Cooldown.CdInst;
                     cdInst = new tool.Cooldown.CdInst(-1983905792, var55);
                     cd2.fastCheck.set(-1983905792, cdInst);
                     cd2.cdList.push(cdInst);
@@ -153,7 +153,6 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
-        var random2: Int;
         super.onCooldownEnd(k, idx);
         if (k == "destructionByQueen") {
             for (queen in (cast pr.Level.inlineL41(this._level.entitiesByClass, 53828) : Array<en.mob.boss.Queen>)) {
@@ -162,6 +161,7 @@ class EtheralDoor extends en.inter.Door {
                     if (queen.get_isInTutorialPhase()) {
                         queen.chainComboAttack(true);
                     } else {
+                        var random2: Int;
                         random2 = Std.random(4);
                         switch (random2) {
                             case 0:
@@ -182,12 +182,12 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public function cancelMobsPlannedMove(mobs: Array<en.Mob>): Void {
-        var mpf: Platform;
         var map2: LevelMap = this._level.map;
         var pfRight: Platform = map2.platformGrid[this.cx + 1 + this.cy * map2.wid];
         var map3: LevelMap = this._level.map;
         var pfLeft: Platform = map3.platformGrid[this.cx - 1 + this.cy * map3.wid];
         for (e in mobs) {
+            var mpf: Platform;
             mpf = e.get_pf();
             if (e.life > 0 && !e.destroyed && e.move != null && e.move.hasTarget() && e.get_pf() != null && (e.get_pf() == pfRight || e.get_pf() == pfLeft) && !Std.is(e, en.mob.boss.Queen)) {
                 if (e.dir == ((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1)) {
@@ -204,19 +204,11 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public override function bumpOutOfTheDoor(all: Array<Dynamic>): Void {
-        var var34: Int;
-        var var17: LevelMap;
-        var var49: Int;
-        var eCy: Int;
-        var var20: LevelMap;
-        var var73: Int;
-        var eCy2: Int;
-        var var95: Float;
-        var var96: Int;
         var chei: Int = Std.int(this.hei / 24.0);
         for (e in (cast all : Array<Entity>)) {
             if (e.cx == this.cx && e.cy >= this.cy - chei && this.cy >= e.cy) {
                 if (Std.is(e, en.mob.Boss)) {
+                    var var34: Int;
                     if (e == null) {
                         var34 = this.dir;
                     } else {
@@ -226,28 +218,36 @@ class EtheralDoor extends en.inter.Door {
                     this.onDie();
                     return;
                 }
+                var var17: LevelMap;
                 if (this._level == null) {
                     var17 = null;
                 } else {
                     var17 = this._level.map;
                 }
+                var var49: Int;
                 var49 = e.cx + e.dir;
+                var eCy: Int;
                 eCy = e.cy;
                 if (!(var49 < 0 || var49 >= var17.wid || eCy < 0 || eCy >= var17.hei || var17.collisions[var49 + eCy * var17.wid] & 1 != 0)) {
                     e.cx += e.dir;
                     e.xr = (e.dir == 1 ? 0.1 : 0.9);
                 } else {
+                    var var20: LevelMap;
                     if (this._level == null) {
                         var20 = null;
                     } else {
                         var20 = this._level.map;
                     }
+                    var var73: Int;
                     var73 = (e.cx : Int) - (e.dir : Int);
+                    var eCy2: Int;
                     eCy2 = e.cy;
+                    var var95: Float;
                     if (!(var73 < 0 || var73 >= var20.wid || eCy2 < 0 || eCy2 >= var20.hei || var20.collisions[var73 + eCy2 * var20.wid] & 1 != 0)) {
                         e.cx -= e.dir;
                         var95 = (e.dir == 1 ? 0.9 : 0.1);
                     } else {
+                        var var96: Int;
                         if (e == null) {
                             var96 = this.dir;
                         } else {
@@ -264,10 +264,6 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public override function updateDoorSkin(): Void {
-        var pivot2: SpritePivot;
-        var var58: LibGroup;
-        var var60: LibGroup;
-        var var63: FrameData;
         super.updateDoorSkin();
         this.side.set_visible(this.spr.visible && this.life > 0);
         var face2: HSprite = this.face;
@@ -289,6 +285,7 @@ class EtheralDoor extends en.inter.Door {
                 face2.lib.addChild(face2);
             }
             if (face2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = face2.pivot;
                 pivot2.centerFactorX = face2.lib.defaultCenterX;
                 pivot2.centerFactorY = face2.lib.defaultCenterY;
@@ -302,6 +299,7 @@ class EtheralDoor extends en.inter.Door {
         if (!face2.destroyed && face2.lib != null && face2.groupName != null) {
             var lib3: SpriteLib = face2.lib;
             var groupName2: String = face2.groupName;
+            var var58: LibGroup;
             if (groupName2 == null) {
                 var58 = lib3.currentGroup;
             } else {
@@ -310,11 +308,13 @@ class EtheralDoor extends en.inter.Door {
             face2.group = var58;
             var lib2: SpriteLib = face2.lib;
             var groupName3: String = face2.groupName;
+            var var60: LibGroup;
             if (groupName3 == null) {
                 var60 = lib2.currentGroup;
             } else {
                 var60 = lib2.groups.get(groupName3);
             }
+            var var63: FrameData;
             if (var60 == null) {
                 var63 = null;
             } else {
@@ -448,17 +448,6 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public override function onDie(): Void {
-        var etheralDoorSocle: en.active.EtheralDoorSocle;
-        var var89: Int;
-        var var102: Float;
-        var var110: Float;
-        var var123: Float;
-        var var29: Bool;
-        var var131: Float;
-        var var30: Bool;
-        var item3: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
         var var41: String = "";
         var a: tool.atk.AttackData;
         var hero2: en.Hero;
@@ -490,6 +479,7 @@ class EtheralDoor extends en.inter.Door {
                 if (this.socleLeft != null) {
                     active = this.socleLeft;
                 } else {
+                    var etheralDoorSocle: en.active.EtheralDoorSocle;
                     etheralDoorSocle = new en.active.EtheralDoorSocle(pr.Game.ME.hero, this.cx, this.cy, this.item, this);
                     etheralDoorSocle.init();
                     active = etheralDoorSocle;
@@ -498,16 +488,21 @@ class EtheralDoor extends en.inter.Door {
         }
         active.setPosCase(this.cx, this.cy, null, null);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+            var var89: Int;
             if (e == null) {
                 var89 = this.dir;
             } else {
                 var89 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
             }
+            var var29: Bool;
             if (var89 == this.lastHitDir) {
+                var var102: Float;
                 if (e == null) {
                     var102 = 99999.0;
                 } else {
+                    var var110: Float;
                     var110 = this.cx + this.xr - (e.cx + e.xr);
+                    var var123: Float;
                     var123 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     var102 = var110 * var110 + var123 * var123;
                 }
@@ -515,7 +510,9 @@ class EtheralDoor extends en.inter.Door {
             } else {
                 var29 = false;
             }
+            var var30: Bool;
             if (var29) {
+                var var131: Float;
                 var131 = this.cy - e.cy;
                 var30 = (var131 < 0.0 ? -var131 : var131) <= 2.0;
             } else {
@@ -525,9 +522,12 @@ class EtheralDoor extends en.inter.Door {
                 e.bump(this.lastHitDir * 0.4, 0.0, null);
                 e.setAffectS(8, 3.0);
                 if (active != null && this.item != null && active.item != null) {
+                    var item3: tool.InventItem;
                     item3 = this.item;
                     if (item3._itemData == null) {
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                         dataItem = Data.item;
+                        var kind2: tool.InventItemKind;
                         kind2 = item3.kind;
                         switch (kind2) {
                             case Weapon(enumParam267):
@@ -870,16 +870,6 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public override function fixedUpdate(): Void {
-        var var47: Int;
-        var tDir: Int;
-        var var22: LevelMap;
-        var var68: Int;
-        var eCy: Int;
-        var var25: LevelMap;
-        var var88: Int;
-        var eCy2: Int;
-        var var108: Float;
-        var var109: Int;
         super.fixedUpdate();
         if (!this._closed || this.broken) {
             return;
@@ -889,6 +879,7 @@ class EtheralDoor extends en.inter.Door {
         for (e in entities2) {
             if (e != this && !e.destroyed && e.hasEntityTouchChecks && e.cx == this.cx && (Std.is(e, en.Hero) || Std.is(e, en.Mob) || Std.is(e, en.Grenade) || Std.is(e, en.Active)) && this.cy - chei < e.cy && this.cy >= e.cy) {
                 if (Std.is(e, en.mob.Boss)) {
+                    var var47: Int;
                     if (e == null) {
                         var47 = this.dir;
                     } else {
@@ -898,29 +889,38 @@ class EtheralDoor extends en.inter.Door {
                     this.onDie();
                     return;
                 }
+                var tDir: Int;
                 tDir = (e.dx == 0.0 ? (e.xr >= 0.5 ? 1 : -1) : (e.dx > 0.0 ? 1 : -1));
+                var var22: LevelMap;
                 if (this._level == null) {
                     var22 = null;
                 } else {
                     var22 = this._level.map;
                 }
+                var var68: Int;
                 var68 = e.cx + tDir;
+                var eCy: Int;
                 eCy = e.cy;
                 if (!(var68 < 0 || var68 >= var22.wid || eCy < 0 || eCy >= var22.hei || var22.collisions[var68 + eCy * var22.wid] & 1 != 0)) {
                     e.cx += tDir;
                     e.xr = (tDir == 1 ? 0.1 : 0.9);
                 } else {
+                    var var25: LevelMap;
                     if (this._level == null) {
                         var25 = null;
                     } else {
                         var25 = this._level.map;
                     }
+                    var var88: Int;
                     var88 = e.cx - tDir;
+                    var eCy2: Int;
                     eCy2 = e.cy;
+                    var var108: Float;
                     if (!(var88 < 0 || var88 >= var25.wid || eCy2 < 0 || eCy2 >= var25.hei || var25.collisions[var88 + eCy2 * var25.wid] & 1 != 0)) {
                         e.cx -= tDir;
                         var108 = (tDir == 1 ? 0.9 : 0.1);
                     } else {
+                        var var109: Int;
                         if (e == null) {
                             var109 = this.dir;
                         } else {

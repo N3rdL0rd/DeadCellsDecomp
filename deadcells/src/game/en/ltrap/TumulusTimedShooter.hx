@@ -17,7 +17,6 @@ class TumulusTimedShooter extends en.LevelTrap {
     public var shoot: OldSkill;
 
     public function new(lvl: pr.Level, x: Int, y: Int, a: Float, tick: Float, offsetS: Null<Float> = 0.0) {
-        var var17: LevelMap;
         super(lvl, x, y);
         this.xr = 0.5;
         this.oldTime = this._level.game.ftime;
@@ -30,6 +29,7 @@ class TumulusTimedShooter extends en.LevelTrap {
         this.end = new tool.CPoint(this.cx, this.cy);
         var limit: Int = 10;
         while (true) {
+            var var17: LevelMap;
             if (this._level == null) {
                 var17 = null;
             } else {
@@ -136,11 +136,6 @@ class TumulusTimedShooter extends en.LevelTrap {
         var viewport3: Viewport;
         var var6: Int;
         var var27: Float;
-        var var15: Bool;
-        var viewport2: Viewport;
-        var var51: Int;
-        var var61: Float;
-        var var75: Float;
         if (pr.Game.ME.curLevel == this._level && this._level.viewport != null) {
             viewport3 = this._level.viewport;
             var6 = 100;
@@ -149,12 +144,16 @@ class TumulusTimedShooter extends en.LevelTrap {
         } else {
             return false;
         }
+        var var15: Bool;
         if ((viewport3.wid >> 1) + var6 >= var27) {
             var var42: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport3.y;
             var15 = (var42 < 0.0 ? -var42 : var42) <= ((viewport3.hei >> 1) + var6 : Float);
         } else {
             var15 = false;
         }
+        var viewport2: Viewport;
+        var var51: Int;
+        var var61: Float;
         if (!var15) {
             viewport2 = this._level.viewport;
             var51 = 100;
@@ -163,6 +162,7 @@ class TumulusTimedShooter extends en.LevelTrap {
         } else {
             return true;
         }
+        var var75: Float;
         if ((viewport2.wid >> 1) + var51 >= var61) {
             var var74: Float = (this.end.cy + 0.5) * 24.0 - viewport2.y;
             var75 = (var74 < 0.0 ? -var74 : var74);

@@ -32,10 +32,10 @@ class WreckingBallHero extends en.Bullet {
     }
 
     public function setGoingBackToHero(_isGoingBackToHero: Bool): Void {
-        var var2: Float;
         this.isGoingBackToHero = _isGoingBackToHero;
         this.ignoreWalls = _isGoingBackToHero;
         this.ignoreOneWays = _isGoingBackToHero;
+        var var2: Float;
         if (_isGoingBackToHero) {
             var2 = 99999.0;
         } else {
@@ -62,10 +62,6 @@ class WreckingBallHero extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var var17: LibGroup;
-        var var60: LibGroup;
-        var var22: FrameData;
         super.initGfx();
         var spr2: HSprite = this.spr;
         var assetsGameElements: SpriteLib = Assets.gameElements;
@@ -81,6 +77,7 @@ class WreckingBallHero extends en.Bullet {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -94,6 +91,7 @@ class WreckingBallHero extends en.Bullet {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var17: LibGroup;
             if (groupName2 == null) {
                 var17 = lib3.currentGroup;
             } else {
@@ -102,11 +100,13 @@ class WreckingBallHero extends en.Bullet {
             spr2.group = var17;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var60: LibGroup;
             if (groupName3 == null) {
                 var60 = lib2.currentGroup;
             } else {
                 var60 = lib2.groups.get(groupName3);
             }
+            var var22: FrameData;
             if (var60 == null) {
                 var22 = null;
             } else {
@@ -179,10 +179,6 @@ class WreckingBallHero extends en.Bullet {
     }
 
     public override function createFakeBulletSprite(): HSprite {
-        var sPivot: SpritePivot;
-        var var17: LibGroup;
-        var var51: LibGroup;
-        var var22: FrameData;
         var s: HSprite = super.createFakeBulletSprite();
         var assetsGameElements: SpriteLib = Assets.gameElements;
         if (assetsGameElements != null) {
@@ -197,6 +193,7 @@ class WreckingBallHero extends en.Bullet {
                 s.lib.addChild(s);
             }
             if (s.pivot.isUndefined) {
+                var sPivot: SpritePivot;
                 sPivot = s.pivot;
                 sPivot.centerFactorX = s.lib.defaultCenterX;
                 sPivot.centerFactorY = s.lib.defaultCenterY;
@@ -210,6 +207,7 @@ class WreckingBallHero extends en.Bullet {
         if (!s.destroyed && s.lib != null && s.groupName != null) {
             var sLib2: SpriteLib = s.lib;
             var sGroupName: String = s.groupName;
+            var var17: LibGroup;
             if (sGroupName == null) {
                 var17 = sLib2.currentGroup;
             } else {
@@ -218,11 +216,13 @@ class WreckingBallHero extends en.Bullet {
             s.group = var17;
             var sLib: SpriteLib = s.lib;
             var sGroupName2: String = s.groupName;
+            var var51: LibGroup;
             if (sGroupName2 == null) {
                 var51 = sLib.currentGroup;
             } else {
                 var51 = sLib.groups.get(sGroupName2);
             }
+            var var22: FrameData;
             if (var51 == null) {
                 var22 = null;
             } else {

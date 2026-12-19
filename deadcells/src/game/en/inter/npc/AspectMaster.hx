@@ -155,18 +155,6 @@ class AspectMaster extends en.inter.Npc {
     }
 
     public override function onGreet(h: en.Hero): Void {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var19: Float;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var get4: tool.Cooldown.CdInst;
-        var var82: Float;
-        var cd6: tool.Cooldown;
-        var cd7: tool.Cooldown;
-        var get6: tool.Cooldown.CdInst;
-        var var138: Float;
         super.onGreet(h);
         super.lookAt(h);
         if (this.progress == 0) {
@@ -179,9 +167,13 @@ class AspectMaster extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var28, null, null, null);
                     if (this.lastSay != null) {
+                        var cd2: tool.Cooldown;
                         cd2 = this.cd;
+                        var cd3: tool.Cooldown;
                         cd3 = this.cd;
+                        var get2: tool.Cooldown.CdInst;
                         get2 = this.cd.fastCheck.get(226492416);
+                        var var19: Float;
                         if (get2 == null) {
                             var19 = 0.0;
                         } else {
@@ -197,9 +189,13 @@ class AspectMaster extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var67, null, null, null);
                     if (this.lastSay != null) {
+                        var cd4: tool.Cooldown;
                         cd4 = this.cd;
+                        var cd5: tool.Cooldown;
                         cd5 = this.cd;
+                        var get4: tool.Cooldown.CdInst;
                         get4 = this.cd.fastCheck.get(226492416);
+                        var var82: Float;
                         if (get4 == null) {
                             var82 = 0.0;
                         } else {
@@ -215,9 +211,13 @@ class AspectMaster extends en.inter.Npc {
                 if (this.life > 0 && !this.destroyed) {
                     super.say(var123, null, null, null);
                     if (this.lastSay != null) {
+                        var cd6: tool.Cooldown;
                         cd6 = this.cd;
+                        var cd7: tool.Cooldown;
                         cd7 = this.cd;
+                        var get6: tool.Cooldown.CdInst;
                         get6 = this.cd.fastCheck.get(226492416);
+                        var var138: Float;
                         if (get6 == null) {
                             var138 = 0.0;
                         } else {
@@ -232,10 +232,10 @@ class AspectMaster extends en.inter.Npc {
     }
 
     public override function fixedUpdate(): Void {
-        var var16: Int;
         super.fixedUpdate();
         if (!this._level.game.hasCinematic() && !this.cd.fastCheck.exists(228589568)) {
             var gameHero: en.Hero = this._level.game.hero;
+            var var16: Int;
             if (gameHero == null) {
                 var16 = this.dir;
             } else {

@@ -37,16 +37,6 @@ class AttackUtils {
 
     public static function createFromCollector(source: en.mob.boss.Collector, baseDmg: Dynamic, tier: Null<Int>): tool.atk.AttackData {
         var var6: Float;
-        var var28: String;
-        var var16: Array<Float>;
-        var var45: Float;
-        var var20: Float;
-        var var55: Float;
-        var var67: Float;
-        var var80: Float;
-        var var98: Float;
-        var var114: Float;
-        var var122: Float;
         if (baseDmg == null) {
             var6 = 0.0;
         } else {
@@ -61,6 +51,7 @@ class AttackUtils {
                         if (var13 != String) {
                             var6 = 0.0;
                         } else {
+                            var var28: String;
                             if (baseDmg == null) {
                                 var28 = null;
                             } else {
@@ -69,18 +60,24 @@ class AttackUtils {
                             var6 = cast(Std.parseInt("0x" + var28.substr(1, 999)), Int);
                         }
                     } else {
+                        var var16: Array<Float>;
                         var16 = baseDmg;
                         if (var16.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var45: Float;
                                 var45 = var16[0];
+                                var var20: Float;
                                 if (null == null) {
                                     var20 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var55: Float;
                                     var55 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var55;
                                     var20 = 0.9 + ((Std.int(var55) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var67: Float;
                                 var67 = var45 * var20;
+                                var var80: Float;
                                 if (Type.typeof(var16[0]) == Type.ValueType.TInt) {
                                     var80 = Std.int((var67 > 0.0 ? var67 + 0.5 : (var67 < 0.0 ? var67 - 0.5 : 0.0)));
                                 } else {
@@ -95,10 +92,13 @@ class AttackUtils {
                                 var6 = (var16[0] + var16[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var98: Float;
                                     var98 = var16[0];
                                     var6 = var98 + Math.random() * (var16[1] - var98);
                                 } else {
+                                    var var114: Float;
                                     var114 = var16[0];
+                                    var var122: Float;
                                     var122 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var122;
                                     var6 = var114 + ((Std.int(var122) & 1073741823) : Int) % 10007 / 10007.0 * (var16[1] - var114);
@@ -140,7 +140,6 @@ class AttackUtils {
 
     public static function createFromHeroWeapon(w: tool.Cooldown.Weapon, forcedSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): tool.atk.AttackData {
         var skillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
-        var var21: Float;
         if (forcedSkillInf == null) {
             skillInf = w.get_curSkillInf();
         } else {
@@ -148,6 +147,7 @@ class AttackUtils {
         }
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(w.owner, skillInf.power, w.owner.getRelevantTierFor(w.item));
         a.breachBonus = skillInf.breachBonus;
+        var var21: Float;
         if (skillInf.dynamicCharge == 0) {
             var21 = skillInf.lockCtrlAfter;
         } else {
@@ -229,8 +229,8 @@ class AttackUtils {
     }
 
     public static function hitInit(atk: tool.atk.AttackData, target: Entity): Void {
-        var atkSource: tool.atk.AttackSource;
         var atkTarget: tool.atk.AttackTarget = target.attackTarget;
+        var atkSource: tool.atk.AttackSource;
         if (atk.source != null) {
             atkSource = atk.source.attackSource;
         } else {
@@ -248,8 +248,8 @@ class AttackUtils {
     }
 
     public static function preAttack(atk: tool.atk.AttackData, target: Entity): Void {
-        var atkSource: tool.atk.AttackSource;
         var atkTarget: tool.atk.AttackTarget = target.attackTarget;
+        var atkSource: tool.atk.AttackSource;
         if (atk.source != null) {
             atkSource = atk.source.attackSource;
         } else {
@@ -262,8 +262,8 @@ class AttackUtils {
     }
 
     public static function updateAffixes(atk: tool.atk.AttackData, target: Entity): Void {
-        var atkSource: tool.atk.AttackSource;
         var atkTarget: tool.atk.AttackTarget = target.attackTarget;
+        var atkSource: tool.atk.AttackSource;
         if (atk.source != null) {
             atkSource = atk.source.attackSource;
         } else {
@@ -281,26 +281,15 @@ class AttackUtils {
     }
 
     public static function updateDamages(atk: tool.atk.AttackData, target: Entity): Void {
-        var atkSource: tool.atk.AttackSource;
-        var dmg: Float;
-        var var32: String;
-        var var20: Array<Float>;
-        var var50: Float;
-        var var24: Float;
-        var var60: Float;
-        var var72: Float;
-        var var85: Float;
-        var var103: Float;
-        var var119: Float;
-        var var127: Float;
-        var var168: Float;
         var atkTarget: tool.atk.AttackTarget = target.attackTarget;
+        var atkSource: tool.atk.AttackSource;
         if (atk.source != null) {
             atkSource = atk.source.attackSource;
         } else {
             atkSource = null;
         }
         var atkBaseDmg: Dynamic = atk.baseDmg;
+        var dmg: Float;
         if (atkBaseDmg == null) {
             dmg = 0.0;
         } else {
@@ -315,6 +304,7 @@ class AttackUtils {
                         if (var17 != String) {
                             dmg = 0.0;
                         } else {
+                            var var32: String;
                             if (atkBaseDmg == null) {
                                 var32 = null;
                             } else {
@@ -323,18 +313,24 @@ class AttackUtils {
                             dmg = cast(Std.parseInt("0x" + var32.substr(1, 999)), Int);
                         }
                     } else {
+                        var var20: Array<Float>;
                         var20 = atkBaseDmg;
                         if (var20.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var50: Float;
                                 var50 = var20[0];
+                                var var24: Float;
                                 if (null == null) {
                                     var24 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var60: Float;
                                     var60 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var60;
                                     var24 = 0.9 + ((Std.int(var60) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var72: Float;
                                 var72 = var50 * var24;
+                                var var85: Float;
                                 if (Type.typeof(var20[0]) == Type.ValueType.TInt) {
                                     var85 = Std.int((var72 > 0.0 ? var72 + 0.5 : (var72 < 0.0 ? var72 - 0.5 : 0.0)));
                                 } else {
@@ -349,10 +345,13 @@ class AttackUtils {
                                 dmg = (var20[0] + var20[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var103: Float;
                                     var103 = var20[0];
                                     dmg = var103 + Math.random() * (var20[1] - var103);
                                 } else {
+                                    var var119: Float;
                                     var119 = var20[0];
+                                    var var127: Float;
                                     var127 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var127;
                                     dmg = var119 + ((Std.int(var127) & 1073741823) : Int) % 10007 / 10007.0 * (var20[1] - var119);
@@ -381,6 +380,7 @@ class AttackUtils {
         var finalDmgCap: Float = atkTarget.computeDamageCap(atk);
         dmg *= dmgReduceMul * dmgBonusMul;
         dmgScaledAdd *= dmgBonusMul;
+        var var168: Float;
         if (atk.hitResult == HitResult.Critical) {
             var168 = atk.critMul;
         } else {
@@ -410,13 +410,12 @@ class AttackUtils {
 
     public static function computeFinalDmg(atk: tool.atk.AttackData, dmg: Float, dmgCap: Float): Int {
         var atkSource: tool.atk.AttackSource;
-        var damage: Float;
-        var var15: Float;
         if (atk.source != null) {
             atkSource = atk.source.attackSource;
         } else {
             atkSource = null;
         }
+        var damage: Float;
         if (atk.useHeroScaling) {
             damage = Const.scaleHeroValueToTier(dmg, atk.sourceTier);
         } else {
@@ -424,6 +423,7 @@ class AttackUtils {
         }
         damage += atk.dmgScaledAdd;
         if (dmgCap > -1.0) {
+            var var15: Float;
             if (dmgCap < damage) {
                 var15 = dmgCap;
             } else {
@@ -440,10 +440,8 @@ class AttackUtils {
     }
 
     public static function applyHitResult(atk: tool.atk.AttackData, target: Entity): Void {
-        var atkSource: tool.atk.AttackSource;
-        var atkOnHit: ((Entity, Entity) -> Void);
-        var var12: Entity;
         var atkTarget: tool.atk.AttackTarget = target.attackTarget;
+        var atkSource: tool.atk.AttackSource;
         if (atk.source != null) {
             atkSource = atk.source.attackSource;
         } else {
@@ -455,7 +453,9 @@ class AttackUtils {
                 atkSource.onHit(atk, target);
             }
             if (atk.onHit != null) {
+                var atkOnHit: ((Entity, Entity) -> Void);
                 atkOnHit = atk.onHit;
+                var var12: Entity;
                 if (atk.carrier != null) {
                     var12 = atk.carrier;
                 } else {
@@ -469,8 +469,8 @@ class AttackUtils {
     }
 
     public static function postHitResultUpdate(atk: tool.atk.AttackData, target: Entity): Void {
-        var atkSource: tool.atk.AttackSource;
         var atkTarget: tool.atk.AttackTarget = target.attackTarget;
+        var atkSource: tool.atk.AttackSource;
         if (atk.source != null) {
             atkSource = atk.source.attackSource;
         } else {

@@ -59,16 +59,16 @@ class BreakableTile extends en.Interactive {
     }
 
     public override function setPosCase(x: Int, y: Int, xr: Null<Float>, yr: Null<Float>): Void {
-        var var10: Float;
-        var var11: Float;
         this.cx = x;
         this.cy = y;
+        var var10: Float;
         if (xr == null) {
             var10 = 0.3 + Math.random() * 0.39999999999999997;
         } else {
             var10 = cast(xr, Float);
         }
         this.xr = var10;
+        var var11: Float;
         if (yr == null) {
             var11 = 1.0;
         } else {
@@ -95,7 +95,6 @@ class BreakableTile extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var var93: LibGroup;
         super.initGfx();
         this.root = new h2d.Object<Dynamic>(null);
         this._level.scroller.addChildAt(this.root, Const.DP_FOREGROUND_BG);
@@ -116,6 +115,7 @@ class BreakableTile extends en.Interactive {
         if (name == null || 0 < 0 || !slib2.groups.exists(name) || (slib2.groups.get(name) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + name;
         }
+        var var93: LibGroup;
         if (name == null) {
             var93 = slib2.currentGroup;
         } else {
@@ -337,10 +337,10 @@ class BreakableTile extends en.Interactive {
     }
 
     public override function onDamage(a: tool.atk.AttackData): Void {
-        var var6: Entity;
-        var var3: Int;
         super.onDamage(a);
+        var var3: Int;
         if (a.carrier != null) {
+            var var6: Entity;
             if (a.carrier != null) {
                 var6 = a.carrier;
             } else {
@@ -355,9 +355,9 @@ class BreakableTile extends en.Interactive {
     }
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
-        var dirTo: Int;
         super.applyAttackResult(a);
         var aSource: Entity = a.source;
+        var dirTo: Int;
         if (aSource == null) {
             dirTo = this.dir;
         } else {
@@ -412,11 +412,6 @@ class BreakableTile extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        var deco: en.LoreDeco;
-        var var197: Bool;
-        var var207: Bool;
-        var var216: Bool;
-        var var227: Bool;
         super.onDie();
         this.visible = false;
         this.removeSpotLogic(this.cx, this.cy);
@@ -467,6 +462,7 @@ class BreakableTile extends en.Interactive {
         }
         var decoCounter: Int = 0;
         while (decoCounter < this._level.lDisp.customDecos.length) {
+            var deco: en.LoreDeco;
             deco = this._level.lDisp.customDecos[decoCounter];
             if (deco.cx == this.cx && deco.cy == this.cy) {
                 this._level.lDisp.customDecos.remove(deco);
@@ -478,6 +474,7 @@ class BreakableTile extends en.Interactive {
         var map7: LevelMap = this._level.map;
         var var193: Int = this.cx - 1;
         var cy2: Int = this.cy;
+        var var197: Bool;
         if (var193 >= 0 && var193 < map7.wid && cy2 >= 0 && cy2 < map7.hei) {
             var197 = map7.collisions[var193 + cy2 * map7.wid] & 1 != 0;
         } else {
@@ -490,6 +487,7 @@ class BreakableTile extends en.Interactive {
         var map4: LevelMap = this._level.map;
         var var203: Int = this.cx + 1;
         var cy3: Int = this.cy;
+        var var207: Bool;
         if (var203 >= 0 && var203 < map4.wid && cy3 >= 0 && cy3 < map4.hei) {
             var207 = map4.collisions[var203 + cy3 * map4.wid] & 1 != 0;
         } else {
@@ -502,6 +500,7 @@ class BreakableTile extends en.Interactive {
         var map5: LevelMap = this._level.map;
         var cx2: Int = this.cx;
         var var213: Int = this.cy - 1;
+        var var216: Bool;
         if (cx2 >= 0 && cx2 < map5.wid && var213 >= 0 && var213 < map5.hei) {
             var216 = map5.collisions[cx2 + var213 * map5.wid] & 1 != 0;
         } else {
@@ -514,6 +513,7 @@ class BreakableTile extends en.Interactive {
         var map6: LevelMap = this._level.map;
         var cx3: Int = this.cx;
         var var224: Int = this.cy + 1;
+        var var227: Bool;
         if (cx3 >= 0 && cx3 < map6.wid && var224 >= 0 && var224 < map6.hei) {
             var227 = map6.collisions[cx3 + var224 * map6.wid] & 1 != 0;
         } else {
@@ -538,14 +538,6 @@ class BreakableTile extends en.Interactive {
     }
 
     public function spotLogic(lvl: pr.Level, cx: Int, cy: Int): Void {
-        var var111: Bool;
-        var var129: Bool;
-        var var175: Bool;
-        var var193: Bool;
-        var var238: Bool;
-        var var258: Bool;
-        var var318: Bool;
-        var var338: Bool;
         var lvlMap: LevelMap = lvl.map;
         if (!(cx + 1 < 0 || cx + 1 >= lvlMap.wid || cy < 0 || cy >= lvlMap.hei || lvlMap.collisions[cx + 1 + cy * lvlMap.wid] & 1 != 0)) {
             lvl.map.addSpot(19, cx + 1, cy);
@@ -555,6 +547,7 @@ class BreakableTile extends en.Interactive {
             lvl.map.addSpot(20, cx - 1, cy);
         }
         var lvlMap7: LevelMap = lvl.map;
+        var var111: Bool;
         if (!(cx - 1 < 0 || cx - 1 >= lvlMap7.wid || cy < 0 || cy >= lvlMap7.hei || lvlMap7.collisions[cx - 1 + cy * lvlMap7.wid] & 1 != 0)) {
             var lvlMap2: LevelMap = lvl.map;
             var var94: Int = cx - 1;
@@ -562,6 +555,7 @@ class BreakableTile extends en.Interactive {
         } else {
             var111 = false;
         }
+        var var129: Bool;
         if (var111) {
             var lvlMap8: LevelMap = lvl.map;
             var129 = !(cx >= 0 && cx < lvlMap8.wid && cy >= 0 && cy < lvlMap8.hei && lvlMap8.collisions[cx + cy * lvlMap8.wid] & 512 != 0);
@@ -572,6 +566,7 @@ class BreakableTile extends en.Interactive {
             lvl.map.addSpot(10, cx - 1, cy);
         }
         var lvlMap9: LevelMap = lvl.map;
+        var var175: Bool;
         if (!(cx + 1 < 0 || cx + 1 >= lvlMap9.wid || cy < 0 || cy >= lvlMap9.hei || lvlMap9.collisions[cx + 1 + cy * lvlMap9.wid] & 1 != 0)) {
             var lvlMap3: LevelMap = lvl.map;
             var var157: Int = cx + 1;
@@ -579,6 +574,7 @@ class BreakableTile extends en.Interactive {
         } else {
             var175 = false;
         }
+        var var193: Bool;
         if (var175) {
             var lvlMap10: LevelMap = lvl.map;
             var193 = !(cx >= 0 && cx < lvlMap10.wid && cy >= 0 && cy < lvlMap10.hei && lvlMap10.collisions[cx + cy * lvlMap10.wid] & 512 != 0);
@@ -589,12 +585,14 @@ class BreakableTile extends en.Interactive {
             lvl.map.addSpot(9, cx + 1, cy);
         }
         var lvlMap11: LevelMap = lvl.map;
+        var var238: Bool;
         if (!(cx - 1 < 0 || cx - 1 >= lvlMap11.wid || cy < 0 || cy >= lvlMap11.hei || lvlMap11.collisions[cx - 1 + cy * lvlMap11.wid] & 1 != 0)) {
             var lvlMap4: LevelMap = lvl.map;
             var238 = !(cx < 0 || cx >= lvlMap4.wid || cy - 1 < 0 || cy - 1 >= lvlMap4.hei || lvlMap4.collisions[cx + (cy - 1) * lvlMap4.wid] & 1 != 0);
         } else {
             var238 = false;
         }
+        var var258: Bool;
         if (var238) {
             var lvlMap12: LevelMap = lvl.map;
             var258 = !(cx < 0 || cx >= lvlMap12.wid || cy - 2 < 0 || cy - 2 >= lvlMap12.hei || lvlMap12.collisions[cx + (cy - 2) * lvlMap12.wid] & 1 != 0);
@@ -607,12 +605,14 @@ class BreakableTile extends en.Interactive {
             lvl.map.addSpot(15, cx - 1, cy + 2);
         }
         var lvlMap13: LevelMap = lvl.map;
+        var var318: Bool;
         if (!(cx + 1 < 0 || cx + 1 >= lvlMap13.wid || cy < 0 || cy >= lvlMap13.hei || lvlMap13.collisions[cx + 1 + cy * lvlMap13.wid] & 1 != 0)) {
             var lvlMap5: LevelMap = lvl.map;
             var318 = !(cx < 0 || cx >= lvlMap5.wid || cy - 1 < 0 || cy - 1 >= lvlMap5.hei || lvlMap5.collisions[cx + (cy - 1) * lvlMap5.wid] & 1 != 0);
         } else {
             var318 = false;
         }
+        var var338: Bool;
         if (var318) {
             var lvlMap14: LevelMap = lvl.map;
             var338 = !(cx < 0 || cx >= lvlMap14.wid || cy - 2 < 0 || cy - 2 >= lvlMap14.hei || lvlMap14.collisions[cx + (cy - 2) * lvlMap14.wid] & 1 != 0);
@@ -648,12 +648,12 @@ class BreakableTile extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var43: Float;
         super.fixedUpdate();
         if (this.visible) {
             var h: en.Hero = this._level.game.hero;
             if (h.life > 0 && !h.destroyed && h.canBreakTiles()) {
                 if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1) && h.cy == this.cy) {
+                    var var43: Float;
                     var43 = h.cx - this.cx;
                     if ((var43 < 0.0 ? -var43 : var43) <= 2.0 && !this.cd._hasSetF(421527552, this.cd.baseFps, false)) {
                         tool.atk.AttackUtils.createFromHeroAndHit(h, 1, Std.int((h.brutalityTier + h.survivalTier + h.tacticTier) / 3.0), this);

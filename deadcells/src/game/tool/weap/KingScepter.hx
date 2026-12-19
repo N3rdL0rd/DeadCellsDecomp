@@ -105,12 +105,12 @@ class KingScepter extends tool.Cooldown.Weapon {
     }
 
     public function onOwnerTouch(e: Entity): Void {
-        var var14: Bool;
         var var62: Bool;
         if (Std.is(e, en.Mob) && this.owner.isOpponent(e) && e._targetable && e.canBeHitBy(this.owner) && this.spinning && this.spinCount > 0) {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var var45: Int = 1308622848 | (e.__uid & 2097151);
             var var10: Float = 0.2 * this.owner.cd.baseFps;
+            var var14: Bool;
             if (ownerCd.fastCheck.exists(var45)) {
                 var14 = true;
             } else {
@@ -814,9 +814,6 @@ class KingScepter extends tool.Cooldown.Weapon {
     }
 
     public override function fixedUpdate(): Void {
-        var e: tool.Team.TeamIterator;
-        var var93: tool.Team;
-        var e1: Entity;
         super.fixedUpdate();
         if (pr.Game.ME != null && pr.Game.ME.hasCinematic()) {
             this.cancelAll();
@@ -837,13 +834,16 @@ class KingScepter extends tool.Cooldown.Weapon {
         }
         if (this.dashingF > 0.0) {
             var owner3: en.Hero = this.owner;
+            var e: tool.Team.TeamIterator;
             if (owner3._team == null) {
                 e = null;
             } else {
+                var var93: tool.Team;
                 var93 = owner3._team;
                 e = var93.opponentsIterator.reset(var93);
             }
             while (e.hasNext()) {
+                var e1: Entity;
                 e1 = e.next();
                 this.checkHit(e1);
             }

@@ -22,26 +22,6 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
     public var tpSpellSound: hxd.res.Sound;
 
     public function new(hero: en.Hero) {
-        var var117: Bool;
-        var var28: Room;
-        var var29: LevelMap;
-        var var126: Room;
-        var var128: LevelMap;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var162: Room;
-        var var164: LevelMap;
-        var var172: Room;
-        var var174: LevelMap;
-        var var239: Int;
-        var var284: Bool;
-        var var309: Int;
-        var var326: Int;
-        var var366: Bool;
-        var var373: Room;
-        var var375: LevelMap;
-        var servante14: en.mob.AmazonSurvival;
-        var var77: Room;
-        var var382: LevelMap;
         this.tpSpellSound = (cast hxd.Res.get_loader().loadCache("sfx/weapon/weapon_throwingspear_tp.wav", hxd.res.Sound) : hxd.res.Sound);
         this.spellSound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_amazon_s_release1.wav", hxd.res.Sound) : hxd.res.Sound);
         super();
@@ -52,6 +32,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.servante = (pr.Level.inlineL41(hero._level.entitiesByClass, 17814) : Array<en.mob.AmazonSurvival>)[0];
         this.manager.onBossFightCinematicStarted();
         this.manager.initCurrentFireStopDuringnBossSpot();
+        var var117: Bool;
         if (this.servante != null) {
             var servante7: en.mob.AmazonSurvival = this.servante;
             var117 = !(servante7.life > 0 && !servante7.destroyed);
@@ -61,9 +42,11 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         if (var117) {
             return;
         }
+        var var28: Room;
         if (hero._level == null) {
             var28 = null;
         } else {
+            var var29: LevelMap;
             if (hero._level == null) {
                 var29 = null;
             } else {
@@ -72,9 +55,11 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
             var28 = var29.getRoomAt(hero.cx, hero.cy);
         }
         var spot: Marker = var28.getMarker("CustomSpot", "bossSpot");
+        var var126: Room;
         if (hero._level == null) {
             var126 = null;
         } else {
+            var var128: LevelMap;
             if (hero._level == null) {
                 var128 = null;
             } else {
@@ -86,6 +71,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         var servanteCd2: tool.Cooldown = this.servante.cd;
         var var141: Float = Math.ffloor(99999.0 * this.servante.cd.baseFps * 1000.0) / 1000.0;
         var get3: tool.Cooldown.CdInst = servanteCd2.fastCheck.get(1042284544);
+        var cdInst2: tool.Cooldown.CdInst;
         if (get3 != null && var141 < get3.frames && false) {
         } else {
             if (var141 <= 0.0 && get3 != null) {
@@ -106,9 +92,11 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         }
         this.servante.interruptSkills();
         var servante8: en.mob.AmazonSurvival = this.servante;
+        var var162: Room;
         if (hero._level == null) {
             var162 = null;
         } else {
+            var var164: LevelMap;
             if (hero._level == null) {
                 var164 = null;
             } else {
@@ -117,9 +105,11 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
             var162 = var164.getRoomAt(hero.cx, hero.cy);
         }
         var var170: Int = var162.x + spot.cx;
+        var var172: Room;
         if (hero._level == null) {
             var172 = null;
         } else {
+            var var174: LevelMap;
             if (hero._level == null) {
                 var174 = null;
             } else {
@@ -140,6 +130,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.servante.didIntroduce = true;
         var servante10: en.mob.AmazonSurvival = this.servante;
         var servante5: en.mob.AmazonSurvival = this.servante;
+        var var239: Int;
         if (hero == null) {
             var239 = servante5.dir;
         } else {
@@ -156,6 +147,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.servante.setAffectS(5, 99999.0);
         this.servante.spr.get_anim().play("idle", null, null).loop(null);
         this.servante.spr.get_anim().stopWithStateAnims();
+        var var284: Bool;
         if (this.servante != null) {
             var servante11: en.mob.AmazonSurvival = this.servante;
             var284 = servante11.life > 0 && !servante11.destroyed;
@@ -177,6 +169,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         var name: String = langT.get(servante12._infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
+        var var309: Int;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var309 = Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -185,6 +178,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         var var319: Int = Std.int(var309 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
         nameBossTxt.posChanged = true;
         nameBossTxt.x = var319;
+        var var326: Int;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var326 = Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -243,6 +237,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
     
         }, 0, null);
+        var var366: Bool;
         if (bossDoors.length > 0) {
             var servante6: en.mob.AmazonSurvival = this.servante;
             var366 = servante6.life > 0 && !servante6.destroyed;
@@ -251,9 +246,11 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         }
         if (var366) {
             for (e1 in bossDoors) {
+                var var373: Room;
                 if (e1._level == null) {
                     var373 = null;
                 } else {
+                    var var375: LevelMap;
                     if (e1._level == null) {
                         var375 = null;
                     } else {
@@ -261,10 +258,13 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
                     }
                     var373 = var375.getRoomAt(e1.cx, e1.cy);
                 }
+                var servante14: en.mob.AmazonSurvival;
                 servante14 = this.servante;
+                var var77: Room;
                 if (servante14._level == null) {
                     var77 = null;
                 } else {
+                    var var382: LevelMap;
                     if (servante14._level == null) {
                         var382 = null;
                     } else {

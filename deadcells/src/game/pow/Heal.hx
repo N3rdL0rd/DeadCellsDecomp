@@ -37,15 +37,10 @@ class Heal extends Power {
     }
 
     public override function fixedUpdate(): Void {
-        var var9: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var var47: Int;
-        var var16: Int;
-        var var52: Int;
-        var v: Int;
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
         var var22: Float = this.tick * this.cd.baseFps;
+        var var9: Bool;
         if (cd2.fastCheck.exists(1463812096)) {
             var9 = true;
         } else {
@@ -63,6 +58,7 @@ class Heal extends Power {
                     if (get2 != null) {
                         get2.frames = var25;
                     } else {
+                        var cdInst: tool.Cooldown.CdInst;
                         cdInst = new tool.Cooldown.CdInst(1463812096, var25);
                         cd2.fastCheck.set(1463812096, cdInst);
                         cd2.cdList.push(cdInst);
@@ -73,11 +69,14 @@ class Heal extends Power {
         }
         if (!var9) {
             var var43: Float = this.hps * this.tick;
+            var var16: Int;
             if (var43 > 0.0) {
+                var var47: Int;
                 var47 = Std.int(var43 + 0.5);
                 var16 = (var47 < var43 ? var47 + 1 : var47);
             } else {
                 if (var43 < 0.0) {
+                    var var52: Int;
                     var52 = Std.int(var43 - 0.5);
                     var16 = (var52 < var43 ? var52 + 1 : var52);
                 } else {
@@ -85,6 +84,7 @@ class Heal extends Power {
                 }
             }
             var remain2: Int = this.remain;
+            var v: Int;
             if (var16 < remain2) {
                 v = var16;
             } else {

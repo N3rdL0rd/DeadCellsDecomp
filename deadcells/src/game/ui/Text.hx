@@ -242,14 +242,6 @@ class Text extends h2d.HtmlText {
     }
 
     public override function set_text(t: String): String {
-        var isImg: Bool;
-        var var29: String;
-        var matched2: String;
-        var var46: String;
-        var var60: String;
-        var var71: String;
-        var html: String;
-        var var83: String;
         this.rawText = t;
         if (t == null) {
             return super.set_text("");
@@ -263,8 +255,10 @@ class Text extends h2d.HtmlText {
             if (sb == null) {
                 sb = new StringBuf();
             }
+            var isImg: Bool;
             isImg = Text.REG_TAG.matched(2) == "img";
             var matchedLeft2: String = Text.REG_TAG.matchedLeft();
+            var var29: String;
             if (Text.HTML.match(matchedLeft2)) {
                 var29 = StringTools.htmlEscape(matchedLeft2, null);
             } else {
@@ -276,7 +270,9 @@ class Text extends h2d.HtmlText {
                 if (Text.REG_IMG.match(img)) {
                     sb.add("<img src=\"" + img + "\"/>");
                 } else {
+                    var matched2: String;
                     matched2 = Text.REG_TAG.matched(0);
+                    var var46: String;
                     if (Text.HTML.match(matched2)) {
                         var46 = StringTools.htmlEscape(matched2, null);
                     } else {
@@ -287,6 +283,7 @@ class Text extends h2d.HtmlText {
             } else {
                 sb.add(this.getColorFrom(Text.REG_TAG.matched(2)));
                 var matched3: String = Text.REG_TAG.matched(1);
+                var var60: String;
                 if (Text.HTML.match(matched3)) {
                     var60 = StringTools.htmlEscape(matched3, null);
                 } else {
@@ -298,6 +295,7 @@ class Text extends h2d.HtmlText {
             t = Text.REG_TAG.matchedRight();
         }
         if (t.length > 0 && sb != null) {
+            var var71: String;
             if (Text.HTML.match(t)) {
                 var71 = StringTools.htmlEscape(t, null);
             } else {
@@ -305,6 +303,7 @@ class Text extends h2d.HtmlText {
             }
             sb.add(var71);
         }
+        var html: String;
         if (sb == null) {
             if (Text.HTML.match(t)) {
                 html = StringTools.htmlEscape(t, null);
@@ -317,6 +316,7 @@ class Text extends h2d.HtmlText {
         if (this.customFont != null && this.charset == null && t != "") {
             this.charset = Lang.detectStringCharset(t);
         }
+        var var83: String;
         if (html != null && html.indexOf(Text.LF, null) >= 0) {
             var83 = html.split(Text.LF).join("<br/>");
         } else {
@@ -326,12 +326,12 @@ class Text extends h2d.HtmlText {
     }
 
     public override function initGlyphs(text: String, rebuild: Bool = true, handleAlign: Bool = true, lines: Array<Int>): Void {
-        var b: h2d.Bitmap;
-        var var12: Int;
         super.initGlyphs(text, rebuild, handleAlign, lines);
         for (e in this.elements) {
+            var b: h2d.Bitmap;
             b = Std.downcast(e, h2d.Bitmap);
             if (b != null) {
+                var var12: Int;
                 var12 = Type.enumIndex(this.imageVerticalAlign);
                 switch (var12) {
                     case 0:
@@ -350,8 +350,6 @@ class Text extends h2d.HtmlText {
 
     public function onResize(): Void {
         var conf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; };
-        var var23: String;
-        var realPixelScale: Float;
         if (this.customFont == null) {
             if (this.charset == null) {
                 conf = Assets.fontConf;
@@ -359,6 +357,7 @@ class Text extends h2d.HtmlText {
                 conf = Assets.getFont(this.charset, Main.ME.options.font);
             }
         } else {
+            var var23: String;
             if (this.charset == null) {
                 var23 = this.customFont.chars;
             } else {
@@ -368,6 +367,7 @@ class Text extends h2d.HtmlText {
         }
         var f: hxd.res.BitmapFont = conf.font12;
         var s: Float = 2.0;
+        var realPixelScale: Float;
         if (Main.ME != null) {
             realPixelScale = this.get_pixelScale();
         } else {

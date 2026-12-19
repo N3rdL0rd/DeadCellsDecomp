@@ -14,9 +14,8 @@ class Shooter extends en.LevelTrap {
     public var cPointCheck: tool.CPoint;
 
     public function new(lvl: pr.Level, x: Int, y: Int, shootAng: Float, coolDown: Null<Float>) {
-        var var10: Float;
-        var var14: LevelMap;
         super(lvl, x, y);
+        var var10: Float;
         if (coolDown == null) {
             var10 = cast 1;
         } else {
@@ -30,6 +29,7 @@ class Shooter extends en.LevelTrap {
         var sx: Float = this.cx;
         var sy: Float = this.cy;
         while (true) {
+            var var14: LevelMap;
             if (this._level == null) {
                 var14 = null;
             } else {
@@ -62,33 +62,30 @@ class Shooter extends en.LevelTrap {
     }
 
     public function trigger(): Void {
-        var var76: Float;
-        var var79: Float;
-        var var85: Float;
-        var var90: Float;
-        var var102: Float;
-        var var116: Float;
-        var var119: Float;
-        var var135: Float;
-        var var143: Float;
         if (this.cd._hasSetF(662700032, 1.0, false)) {
             return;
         }
         this.sk.startCooldown(null);
         var var16: Array<Float> = [15.0];
+        var var76: Float;
         if (var16.length == 1) {
             if (Cdb.NO_RANDOM) {
                 var76 = var16[0];
             } else {
+                var var79: Float;
                 var79 = var16[0];
+                var var85: Float;
                 if (null == null) {
                     var85 = 0.9 + Math.random() * 0.20000000000000007;
                 } else {
+                    var var90: Float;
                     var90 = (null.seed * 16807.0) % 2147483647.0;
                     null.seed = var90;
                     var85 = 0.9 + ((Std.int(var90) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                 }
+                var var102: Float;
                 var102 = var79 * var85;
+                var var116: Float;
                 if (Type.typeof(var16[0]) == Type.ValueType.TInt) {
                     var116 = Std.int((var102 > 0.0 ? var102 + 0.5 : (var102 < 0.0 ? var102 - 0.5 : 0.0)));
                 } else {
@@ -98,10 +95,13 @@ class Shooter extends en.LevelTrap {
             }
         } else {
             if (null == null) {
+                var var119: Float;
                 var119 = var16[0];
                 var76 = var119 + Math.random() * (var16[1] - var119);
             } else {
+                var var135: Float;
                 var135 = var16[0];
+                var var143: Float;
                 var143 = (null.seed * 16807.0) % 2147483647.0;
                 null.seed = var143;
                 var76 = var135 + ((Std.int(var143) & 1073741823) : Int) % 10007 / 10007.0 * (var16[1] - var135);
@@ -121,16 +121,13 @@ class Shooter extends en.LevelTrap {
     }
 
     public override function _isOnScreen(): Bool {
-        var viewport2: Viewport;
-        var var24: Float;
-        var var34: Float;
-        var viewport3: Viewport;
-        var var91: Float;
-        var var103: Float;
         if (pr.Game.ME.curLevel == this._level && this._level.viewport != null) {
             if (this.cx < this.cPointCheck.cx) {
+                var viewport2: Viewport;
                 viewport2 = this._level.viewport;
+                var var24: Float;
                 var24 = (this.cx + this.xr) * 24.0;
+                var var34: Float;
                 var34 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 12.0;
                 if (!(viewport2.x + (viewport2.wid >> 1) + (cast 100) < var24) && !(var24 + ((this.cPointCheck.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0) < viewport2.x - (viewport2.wid >> 1) - (cast 100))) {
                     if (!(viewport2.y + (viewport2.hei >> 1) + (cast 100) < var34) && !(var34 + 24.0 < viewport2.y - (viewport2.hei >> 1) - (cast 100))) {
@@ -140,8 +137,11 @@ class Shooter extends en.LevelTrap {
                 }
                 return false;
             }
+            var viewport3: Viewport;
             viewport3 = this._level.viewport;
+            var var91: Float;
             var91 = (this.cPointCheck.cx + 0.5) * 24.0;
+            var var103: Float;
             var103 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 12.0;
             if (!(viewport3.x + (viewport3.wid >> 1) + (cast 100) < var91) && !(var91 + ((this.cx + this.xr) * 24.0 - (this.cPointCheck.cx + 0.5) * 24.0) < viewport3.x - (viewport3.wid >> 1) - (cast 100))) {
                 if (!(viewport3.y + (viewport3.hei >> 1) + (cast 100) < var103) && !(var103 + 24.0 < viewport3.y - (viewport3.hei >> 1) - (cast 100))) {

@@ -101,7 +101,6 @@ class ScoringMode {
     }
 
     public function update(): Void {
-        var var11: Bool;
         if (!this.isSuccess) {
             if (this.getTimeLeftS() < 1.0) {
                 this.isFail = true;
@@ -110,6 +109,7 @@ class ScoringMode {
         } else {
             var gameCd: Cooldown = this.game.cd;
             var var30: Float = 3.0 * this.game.cd.baseFps;
+            var var11: Bool;
             if (gameCd.fastCheck.exists(125829120)) {
                 var11 = true;
             } else {

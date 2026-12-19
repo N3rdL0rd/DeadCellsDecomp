@@ -19,60 +19,41 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
     }
 
     public override function passiveFixedUpdate(): Void {
-        var var9: LevelMap;
-        var var36: LevelMap;
-        var cx2: Int;
-        var var39: Int;
-        var yr2: Float;
-        var var13: LevelMap;
-        var groundYr: Float;
-        var var23: Bool;
-        var var63: LevelMap;
-        var var65: Int;
-        var var66: Int;
-        var hero3: en.Hero;
-        var var26: Bool;
-        var hero4: en.Hero;
-        var var89: LevelMap;
-        var var93: LevelMap;
-        var cx3: Int;
-        var cy2: Int;
-        var var29: Bool;
-        var var116: LevelMap;
-        var var120: Int;
-        var cy3: Int;
-        var var30: Bool;
-        var var196: Bool;
-        var var201: LevelMap;
-        var var205: Int;
-        var cy4: Int;
-        var var223: Bool;
-        var var225: LevelMap;
-        var var243: Bool;
         super.passiveFixedUpdate();
         if (this.cd.fastCheck.exists(1226833920)) {
             var hero2: en.Hero = this.hero;
+            var var23: Bool;
             if (hero2._level != null) {
+                var var9: LevelMap;
                 if (hero2._level == null) {
                     var9 = null;
                 } else {
                     var9 = hero2._level.map;
                 }
                 if (var9 != null) {
+                    var var36: LevelMap;
                     if (hero2._level == null) {
                         var36 = null;
                     } else {
                         var36 = hero2._level.map;
                     }
+                    var cx2: Int;
                     cx2 = hero2.cx;
+                    var var39: Int;
                     var39 = hero2.cy + 1;
+                    var var63: LevelMap;
+                    var var65: Int;
+                    var var66: Int;
                     if (cx2 < 0 || cx2 >= var36.wid || var39 < 0 || var39 >= var36.hei || var36.collisions[cx2 + var39 * var36.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = hero2.yr;
+                        var var13: LevelMap;
                         if (hero2._level == null) {
                             var13 = null;
                         } else {
                             var13 = hero2._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var13.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                         if (yr2 >= groundYr && hero2.dy == 0.0) {
                             var23 = true;
@@ -110,27 +91,36 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
             } else {
                 var23 = false;
             }
+            var var26: Bool;
             if (!var23) {
+                var hero3: en.Hero;
                 hero3 = this.hero;
                 var26 = hero3.collisionMode == CollisionMode.Ladder || hero3.collisionMode == CollisionMode.WallGrab;
             } else {
                 var26 = true;
             }
+            var var243: Bool;
             if (!var26 && this.hero.collisionMode != CollisionMode.Pully) {
+                var hero4: en.Hero;
                 hero4 = this.hero;
+                var var29: Bool;
                 if (hero4._level != null) {
+                    var var89: LevelMap;
                     if (hero4._level == null) {
                         var89 = null;
                     } else {
                         var89 = hero4._level.map;
                     }
                     if (var89 != null && !hero4.ignoreSlopes) {
+                        var var93: LevelMap;
                         if (hero4._level == null) {
                             var93 = null;
                         } else {
                             var93 = hero4._level.map;
                         }
+                        var cx3: Int;
                         cx3 = hero4.cx;
+                        var cy2: Int;
                         cy2 = hero4.cy;
                         var29 = cx3 >= 0 && cx3 < var93.wid && cy2 >= 0 && cy2 < var93.hei && var93.collisions[cx3 + cy2 * var93.wid] & 512 != 0;
                     } else {
@@ -140,16 +130,21 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
                     var29 = false;
                 }
                 if (var29) {
+                    var var196: Bool;
                     if (hero4.yr == 1.0) {
+                        var var116: LevelMap;
                         if (hero4._level == null) {
                             var116 = null;
                         } else {
                             var116 = hero4._level.map;
                         }
+                        var var120: Int;
                         var120 = hero4.cx + hero4.dir;
+                        var cy3: Int;
                         cy3 = hero4.cy;
                         if (var120 >= 0 && var120 < var116.wid && cy3 >= 0 && cy3 < var116.hei) {
                             if (var120 < 0 || var120 >= var116.wid || cy3 < 0 || cy3 >= var116.hei || var116.collisions[var120 + cy3 * var116.wid] & 225 == 1) {
+                                var var30: Bool;
                                 if (var120 >= 0 && var120 < var116.wid && cy3 >= 0 && cy3 < var116.hei) {
                                     if (var116.collisions[var120 + cy3 * var116.wid] & 8 != 0) {
                                         if (var120 < 0 || var120 >= var116.wid || cy3 + 1 < 0 || cy3 + 1 >= var116.hei || var116.collisions[var120 + (cy3 + 1) * var116.wid] & 1 != 0) {
@@ -173,19 +168,24 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
                     } else {
                         var196 = true;
                     }
+                    var var223: Bool;
                     if (!var196) {
+                        var var201: LevelMap;
                         if (hero4._level == null) {
                             var201 = null;
                         } else {
                             var201 = hero4._level.map;
                         }
+                        var var205: Int;
                         var205 = hero4.cx + hero4.dir;
+                        var cy4: Int;
                         cy4 = hero4.cy;
                         var223 = var205 >= 0 && var205 < var201.wid && cy4 >= 0 && cy4 < var201.hei && var201.collisions[var205 + cy4 * var201.wid] & 32 != 0;
                     } else {
                         var223 = true;
                     }
                     if (!var223) {
+                        var var225: LevelMap;
                         if (hero4._level == null) {
                             var225 = null;
                         } else {
@@ -219,8 +219,6 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
     }
 
     public override function onStart(): Void {
-        var hero5: en.Hero;
-        var var49: Bool;
         super.onStart();
         this.hero.dy = -cast(this.skillInfos.props.power, Float);
         this.hero.dx = -this.hero.dir * cast(this.skillInfos.props.power, Float) * cast(this.skillInfos.props.pct, Float);
@@ -265,7 +263,9 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
         this.hero._level.lAudio.playEvent((cast hxd.Res.get_loader().loadCache("sfx/hero/jump.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
         var plants: Array<en.ltrap.CarnivorousPlant> = pr.Level.inlineL41(this.hero._level.entitiesByClass, 4550);
         for (plant in plants) {
+            var var49: Bool;
             if (plant.cd.fastCheck.exists(201326592) && Math.abs(plant.cx - this.hero.cx) <= 2.0 && plant.cy >= this.hero.cy) {
+                var hero5: en.Hero;
                 hero5 = this.hero;
                 var49 = (plant.cy + plant.yr) * 24.0 <= (hero5.cy + hero5.yr) * 24.0 + 48.0;
             } else {
@@ -289,20 +289,6 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
     }
 
     public function onEndJump(): Void {
-        var var16: LevelMap;
-        var var74: LevelMap;
-        var cx2: Int;
-        var var77: Int;
-        var yr2: Float;
-        var var20: LevelMap;
-        var groundYr: Float;
-        var var29: Bool;
-        var var102: LevelMap;
-        var var104: Int;
-        var var105: Int;
-        var anim: AnimManager;
-        var var128: Bool;
-        var heroCd3: tool.Cooldown;
         var cd2: tool.Cooldown = this.cd;
         cd2._unsetK(1226833920);
         this.hero.tempFrict = -1.0;
@@ -312,27 +298,38 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
         heroCd2._unsetK(1233125376);
         if (this.hero.spr != null) {
             var hero2: en.Hero = this.hero;
+            var var29: Bool;
             if (hero2._level != null) {
+                var var16: LevelMap;
                 if (hero2._level == null) {
                     var16 = null;
                 } else {
                     var16 = hero2._level.map;
                 }
                 if (var16 != null) {
+                    var var74: LevelMap;
                     if (hero2._level == null) {
                         var74 = null;
                     } else {
                         var74 = hero2._level.map;
                     }
+                    var cx2: Int;
                     cx2 = hero2.cx;
+                    var var77: Int;
                     var77 = hero2.cy + 1;
+                    var var102: LevelMap;
+                    var var104: Int;
+                    var var105: Int;
                     if (cx2 < 0 || cx2 >= var74.wid || var77 < 0 || var77 >= var74.hei || var74.collisions[cx2 + var77 * var74.wid] & 1 != 0) {
+                        var yr2: Float;
                         yr2 = hero2.yr;
+                        var var20: LevelMap;
                         if (hero2._level == null) {
                             var20 = null;
                         } else {
                             var20 = hero2._level.map;
                         }
+                        var groundYr: Float;
                         groundYr = var20.getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr);
                         if (yr2 >= groundYr && hero2.dy == 0.0) {
                             var29 = true;
@@ -370,7 +367,9 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
             } else {
                 var29 = false;
             }
+            var var128: Bool;
             if (var29) {
+                var anim: AnimManager;
                 anim = this.hero.spr.get_anim();
                 var128 = !anim.destroyed && anim.stack.length > 0 && anim.stack[0].group == "richterMode_backflip";
             } else {
@@ -378,6 +377,7 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
             }
             if (var128) {
                 this.hero.spr.get_anim().play("richterMode_backflip_end", null, null);
+                var heroCd3: tool.Cooldown;
                 heroCd3 = this.hero.cd;
                 heroCd3._setF(1233125376, 0.2 * this.hero.cd.baseFps, false);
             }

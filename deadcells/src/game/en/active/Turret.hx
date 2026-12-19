@@ -105,16 +105,16 @@ class Turret extends en.Active {
     }
 
     public override function fixedUpdate(): Void {
-        var cd3: tool.Cooldown;
-        var cd2: tool.Cooldown;
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(966787072)) {
             var e: Entity = this.getAttackTarget();
             if (e != null && !this.cd.fastCheck.exists(1872756736)) {
+                var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 cd3._setF(966787072, this.shootCdS * this.cd.baseFps, false);
                 this.shoot(e);
             } else {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._setF(966787072, 0.15 * this.cd.baseFps, false);
             }

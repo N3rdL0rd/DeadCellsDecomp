@@ -32,10 +32,6 @@ class UIDlc extends Process {
     public var sliderScroller: HSprite;
 
     public function new(ts: TitleScreen) {
-        var var153: Int;
-        var var159: (Void -> Float);
-        var var71: ((Float) -> Void);
-        var var167: Int;
         super(Main.ME);
         this.ts = ts;
         tool.DLC.installMaskCacheDirty = true;
@@ -206,6 +202,7 @@ class UIDlc extends Process {
         this.onResize();
         var fb2: FlowBox = this.fb;
         var y2: Float = fb2.y;
+        var var153: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var153 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -216,6 +213,7 @@ class UIDlc extends Process {
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
         var var69: (Void -> Dynamic) = () -> this.fb.y;
+        var var159: (Void -> Float);
         if (var69 == null) {
             var159 = null;
         } else {
@@ -226,8 +224,10 @@ class UIDlc extends Process {
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
     };
+        var var71: ((Float) -> Void);
         var71 = var70;
         var fbY: Float = this.fb.y;
+        var var167: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var167 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -251,29 +251,6 @@ class UIDlc extends Process {
     }
 
     public function select(id: Int, instant: Bool = false): Void {
-        var fMenu2: h2d.Flow;
-        var sliderScroller2: HSprite;
-        var boxScrollerX: Float;
-        var boxScroller2: UIBox;
-        var var180: Int;
-        var var187: Float;
-        var tw2: Tweenie;
-        var boxScrollerX2: Float;
-        var boxScroller3: UIBox;
-        var var205: Int;
-        var var213: Float;
-        var v02: Null<Float>;
-        var var53: (Void -> Dynamic);
-        var var218: (Void -> Float);
-        var var54: ((Dynamic) -> Void);
-        var var55: ((Float) -> Void);
-        var _tween: Tween;
-        var tw3: Tweenie;
-        var v03: Null<Float>;
-        var var238: (Void -> Dynamic);
-        var var239: (Void -> Float);
-        var var240: ((Dynamic) -> Void);
-        var var241: ((Float) -> Void);
         if (id == this.dlcs.length) {
             id = 0;
         }
@@ -302,55 +279,78 @@ class UIDlc extends Process {
                 newX = -this.fMenu.get_outerWidth() + this.mask.width - Std.int(this.get_pixelScale() * 10.0);
             }
             if (instant) {
+                var fMenu2: h2d.Flow;
                 fMenu2 = this.fMenu;
                 fMenu2.posChanged = true;
                 fMenu2.x = newX;
+                var sliderScroller2: HSprite;
                 sliderScroller2 = this.sliderScroller;
+                var boxScrollerX: Float;
                 boxScrollerX = this.boxScroller.x;
+                var boxScroller2: UIBox;
                 boxScroller2 = this.boxScroller;
+                var var180: Int;
                 var180 = boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2;
+                var var187: Float;
                 var187 = -(newX / (this.fMenu.get_outerWidth() - this.mask.width));
                 sliderScroller2.posChanged = true;
                 sliderScroller2.x = boxScrollerX + var180 * (var187 < 0.0 ? 0.0 : (var187 > 1.0 ? 1.0 : var187));
             } else {
+                var tw2: Tweenie;
                 tw2 = this.tw;
+                var boxScrollerX2: Float;
                 boxScrollerX2 = this.boxScroller.x;
+                var boxScroller3: UIBox;
                 boxScroller3 = this.boxScroller;
+                var var205: Int;
                 var205 = boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2;
+                var var213: Float;
                 var213 = -(newX / (this.fMenu.get_outerWidth() - this.mask.width));
+                var v02: Null<Float>;
                 v02 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
                 }
+                var var53: (Void -> Dynamic);
                 var53 = () -> this.sliderScroller.x;
+                var var218: (Void -> Float);
                 if (var53 == null) {
                     var218 = null;
                 } else {
                     var218 = () -> cast(var53(), Float);
                 }
+                var var54: ((Dynamic) -> Void);
                 var54 = function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
         arg0SliderScroller.posChanged = true;
         arg0SliderScroller.x = cast(_setV, Float);
     };
+                var var55: ((Float) -> Void);
                 var55 = var54;
+                var _tween: Tween;
                 _tween = tw2.create_(var218, var55, null, boxScrollerX2 + var205 * (var213 < 0.0 ? 0.0 : (var213 > 1.0 ? 1.0 : var213)), TType.TEaseOut, cast(v02, Float) * 1000.0);
+                var tw3: Tweenie;
                 tw3 = this.tw;
+                var v03: Null<Float>;
                 v03 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v03 == null) {
                     throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
                 }
+                var var238: (Void -> Dynamic);
                 var238 = () -> this.fMenu.x;
+                var var239: (Void -> Float);
                 if (var238 == null) {
                     var239 = null;
                 } else {
                     var239 = () -> cast(var238(), Float);
                 }
+                var var240: ((Dynamic) -> Void);
                 var240 = function(_setV: Dynamic) {
         var arg0FMenu: h2d.Flow = this.fMenu;
         arg0FMenu.posChanged = true;
         arg0FMenu.x = cast(_setV, Float);
     };
+                var var241: ((Float) -> Void);
                 var241 = var240;
                 _tween = tw3.create_(var239, var241, null, newX, TType.TEaseOut, cast(v03, Float) * 1000.0);
             }
@@ -408,7 +408,6 @@ class UIDlc extends Process {
     }
 
     public override function onResize(): Void {
-        var var125: Int;
         super.onResize();
         this.fMenu.reflow();
         var fMenu2: h2d.Flow = this.fMenu;
@@ -452,6 +451,7 @@ class UIDlc extends Process {
         this.title.onResize();
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
+        var var125: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var125 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
         } else {
@@ -476,96 +476,30 @@ class UIDlc extends Process {
     }
 
     public override function update(): Void {
-        var parent2: tool.Controller;
-        var var84: Int;
-        var var92: Bool;
-        var var96: Int;
-        var var20: Bool;
-        var var108: Int;
-        var var22: Bool;
-        var var118: Bool;
-        var var138: Bool;
-        var var143: Bool;
-        var parent3: tool.Controller;
-        var var185: Int;
-        var var195: Bool;
-        var var199: Int;
-        var var209: Bool;
-        var var213: Int;
-        var var25: Bool;
-        var var223: Bool;
-        var parent4: tool.Controller;
-        var var385: Int;
-        var var395: Bool;
-        var var399: Int;
-        var var409: Bool;
-        var var413: Int;
-        var var423: Bool;
-        var var424: Bool;
-        var var444: Bool;
-        var var451: Bool;
-        var parent5: tool.Controller;
-        var var493: Int;
-        var var503: Bool;
-        var var507: Int;
-        var var517: Bool;
-        var var521: Int;
-        var var35: Bool;
-        var var531: Bool;
-        var var701: Int;
-        var var711: Bool;
-        var var715: Int;
-        var var725: Bool;
-        var var729: Int;
-        var var739: Bool;
-        var var740: Bool;
-        var var760: Bool;
-        var parent7: tool.Controller;
-        var var802: Int;
-        var var812: Bool;
-        var var816: Int;
-        var var825: Bool;
-        var var829: Int;
-        var var38: Bool;
-        var var839: Bool;
-        var var859: Bool;
-        var var862: Bool;
-        var cdList2: Array<CdInst>;
-        var k2: Int;
-        var var920: Int;
-        var var930: Bool;
-        var var934: Int;
-        var var944: Bool;
-        var var948: Int;
-        var var41: Bool;
-        var var958: Bool;
-        var var968: Int;
-        var var969: Int;
-        var var1013: Bool;
-        var parent9: tool.Controller;
-        var var1062: Int;
-        var var1072: Bool;
-        var var1076: Int;
-        var var1086: Bool;
-        var var1090: Int;
-        var var50: Bool;
-        var var1100: Bool;
         super.update();
         if (this.controller == null) {
             return;
         }
+        var var143: Bool;
         if (this.curDLCId < this.dlcs.length - 1) {
             var controller4: tool.Controller.ControllerAccess = this.controller;
+            var var138: Bool;
             if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
+                var parent2: tool.Controller;
                 parent2 = controller4.parent;
+                var var118: Bool;
                 if (!parent2.padIsDown(parent2.get_bindings().padA[13]) && !parent2.padIsDown(parent2.get_bindings().padB[13]) && !parent2.padIsDown(parent2.get_bindings().padC[13])) {
+                    var var84: Int;
                     var84 = parent2.get_bindings().primary[13];
+                    var var92: Bool;
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var84 >= 0) {
                         var92 = hxd.Key.isDown(var84);
                     } else {
                         var92 = false;
                     }
+                    var var20: Bool;
                     if (!var92) {
+                        var var96: Int;
                         var96 = parent2.get_bindings().secondary[13];
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var96 >= 0) {
                             var20 = hxd.Key.isDown(var96);
@@ -576,7 +510,9 @@ class UIDlc extends Process {
                         var20 = true;
                     }
                     if (!var20) {
+                        var var108: Int;
                         var108 = parent2.get_bindings().third[13];
+                        var var22: Bool;
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var108 >= 0) {
                             var22 = hxd.Key.isDown(var108);
                         } else {
@@ -597,15 +533,21 @@ class UIDlc extends Process {
         } else {
             var controller5: tool.Controller.ControllerAccess = this.controller;
             if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
+                var parent3: tool.Controller;
                 parent3 = controller5.parent;
+                var var223: Bool;
                 if (!parent3.padIsPressed(parent3.get_bindings().padA[13]) && !parent3.padIsPressed(parent3.get_bindings().padB[13]) && !parent3.padIsPressed(parent3.get_bindings().padC[13])) {
+                    var var185: Int;
                     var185 = parent3.get_bindings().primary[13];
+                    var var195: Bool;
                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var185 >= 0) {
                         var195 = hxd.Key.isPressed(var185);
                     } else {
                         var195 = false;
                     }
+                    var var209: Bool;
                     if (!var195) {
+                        var var199: Int;
                         var199 = parent3.get_bindings().secondary[13];
                         if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var199 >= 0) {
                             var209 = hxd.Key.isPressed(var199);
@@ -616,7 +558,9 @@ class UIDlc extends Process {
                         var209 = true;
                     }
                     if (!var209) {
+                        var var213: Int;
                         var213 = parent3.get_bindings().third[13];
+                        var var25: Bool;
                         if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var213 >= 0) {
                             var25 = hxd.Key.isPressed(var213);
                         } else {
@@ -641,18 +585,26 @@ class UIDlc extends Process {
             var cd3: Cooldown = this.cd;
             cd3._setCd(218103808, 0.3 * this.cd.baseFps, null);
         }
+        var var451: Bool;
         if (this.curDLCId > 0) {
             var controller6: tool.Controller.ControllerAccess = this.controller;
+            var var444: Bool;
             if (!controller6.manualLock && !controller6.parent.isLocked && (controller6.parent.exclusiveId == null || controller6.parent.exclusiveId == controller6.id) && !(Sys.time() < controller6.parent.suspendTimer)) {
+                var parent4: tool.Controller;
                 parent4 = controller6.parent;
+                var var424: Bool;
                 if (!parent4.padIsDown(parent4.get_bindings().padA[11]) && !parent4.padIsDown(parent4.get_bindings().padB[11]) && !parent4.padIsDown(parent4.get_bindings().padC[11])) {
+                    var var385: Int;
                     var385 = parent4.get_bindings().primary[11];
+                    var var395: Bool;
                     if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var385 >= 0) {
                         var395 = hxd.Key.isDown(var385);
                     } else {
                         var395 = false;
                     }
+                    var var409: Bool;
                     if (!var395) {
+                        var var399: Int;
                         var399 = parent4.get_bindings().secondary[11];
                         if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var399 >= 0) {
                             var409 = hxd.Key.isDown(var399);
@@ -663,7 +615,9 @@ class UIDlc extends Process {
                         var409 = true;
                     }
                     if (!var409) {
+                        var var413: Int;
                         var413 = parent4.get_bindings().third[11];
+                        var var423: Bool;
                         if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var413 >= 0) {
                             var423 = hxd.Key.isDown(var413);
                         } else {
@@ -684,15 +638,21 @@ class UIDlc extends Process {
         } else {
             var controller7: tool.Controller.ControllerAccess = this.controller;
             if (!controller7.manualLock && !controller7.parent.isLocked && (controller7.parent.exclusiveId == null || controller7.parent.exclusiveId == controller7.id) && !(Sys.time() < controller7.parent.suspendTimer)) {
+                var parent5: tool.Controller;
                 parent5 = controller7.parent;
+                var var531: Bool;
                 if (!parent5.padIsPressed(parent5.get_bindings().padA[11]) && !parent5.padIsPressed(parent5.get_bindings().padB[11]) && !parent5.padIsPressed(parent5.get_bindings().padC[11])) {
+                    var var493: Int;
                     var493 = parent5.get_bindings().primary[11];
+                    var var503: Bool;
                     if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var493 >= 0) {
                         var503 = hxd.Key.isPressed(var493);
                     } else {
                         var503 = false;
                     }
+                    var var517: Bool;
                     if (!var503) {
+                        var var507: Int;
                         var507 = parent5.get_bindings().secondary[11];
                         if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var507 >= 0) {
                             var517 = hxd.Key.isPressed(var507);
@@ -703,7 +663,9 @@ class UIDlc extends Process {
                         var517 = true;
                     }
                     if (!var517) {
+                        var var521: Int;
                         var521 = parent5.get_bindings().third[11];
+                        var var35: Bool;
                         if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var521 >= 0) {
                             var35 = hxd.Key.isPressed(var521);
                         } else {
@@ -729,16 +691,22 @@ class UIDlc extends Process {
             cd5._setCd(218103808, 0.3 * this.cd.baseFps, null);
         }
         var controller8: tool.Controller.ControllerAccess = this.controller;
+        var var760: Bool;
         if (!controller8.manualLock && !controller8.parent.isLocked && (controller8.parent.exclusiveId == null || controller8.parent.exclusiveId == controller8.id) && !(Sys.time() < controller8.parent.suspendTimer)) {
             var parent6: tool.Controller = controller8.parent;
+            var var740: Bool;
             if (!parent6.padIsDown(parent6.get_bindings().padA[13]) && !parent6.padIsDown(parent6.get_bindings().padB[13]) && !parent6.padIsDown(parent6.get_bindings().padC[13])) {
+                var var701: Int;
                 var701 = parent6.get_bindings().primary[13];
+                var var711: Bool;
                 if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var701 >= 0) {
                     var711 = hxd.Key.isDown(var701);
                 } else {
                     var711 = false;
                 }
+                var var725: Bool;
                 if (!var711) {
+                    var var715: Int;
                     var715 = parent6.get_bindings().secondary[13];
                     if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var715 >= 0) {
                         var725 = hxd.Key.isDown(var715);
@@ -749,7 +717,9 @@ class UIDlc extends Process {
                     var725 = true;
                 }
                 if (!var725) {
+                    var var729: Int;
                     var729 = parent6.get_bindings().third[13];
+                    var var739: Bool;
                     if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var729 >= 0) {
                         var739 = hxd.Key.isDown(var729);
                     } else {
@@ -766,18 +736,26 @@ class UIDlc extends Process {
         } else {
             var760 = false;
         }
+        var var862: Bool;
         if (!var760) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
+            var var859: Bool;
             if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
+                var parent7: tool.Controller;
                 parent7 = controller2.parent;
+                var var839: Bool;
                 if (!parent7.padIsDown(parent7.get_bindings().padA[11]) && !parent7.padIsDown(parent7.get_bindings().padB[11]) && !parent7.padIsDown(parent7.get_bindings().padC[11])) {
+                    var var802: Int;
                     var802 = parent7.get_bindings().primary[11];
+                    var var812: Bool;
                     if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var802 >= 0) {
                         var812 = hxd.Key.isDown(var802);
                     } else {
                         var812 = false;
                     }
+                    var var825: Bool;
                     if (!var812) {
+                        var var816: Int;
                         var816 = parent7.get_bindings().secondary[11];
                         if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var816 >= 0) {
                             var825 = hxd.Key.isDown(var816);
@@ -788,7 +766,9 @@ class UIDlc extends Process {
                         var825 = true;
                     }
                     if (!var825) {
+                        var var829: Int;
                         var829 = parent7.get_bindings().third[11];
+                        var var38: Bool;
                         if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var829 >= 0) {
                             var38 = hxd.Key.isDown(var829);
                         } else {
@@ -813,10 +793,12 @@ class UIDlc extends Process {
             var cd6: Cooldown = this.cd;
             for (var869 in cd6.cdList) {
                 if (var869.k == 218103808) {
+                    var cdList2: Array<CdInst>;
                     cdList2 = cast cd6.cdList;
                     cd6.cdList.remove(var869);
                     var869.frames = 0.0;
                     var869.cb = null;
+                    var k2: Int;
                     k2 = var869.k;
                     cd6.fastCheck.remove(var869.k);
                     break;
@@ -824,16 +806,21 @@ class UIDlc extends Process {
             }
         }
         var controller9: tool.Controller.ControllerAccess = this.controller;
+        var var958: Bool;
         if (!controller9.manualLock && !controller9.parent.isLocked && (controller9.parent.exclusiveId == null || controller9.parent.exclusiveId == controller9.id) && !(Sys.time() < controller9.parent.suspendTimer)) {
             var parent8: tool.Controller = controller9.parent;
             if (!parent8.padIsPressed(parent8.get_bindings().padA[14]) && !parent8.padIsPressed(parent8.get_bindings().padB[14]) && !parent8.padIsPressed(parent8.get_bindings().padC[14])) {
+                var var920: Int;
                 var920 = parent8.get_bindings().primary[14];
+                var var930: Bool;
                 if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var920 >= 0) {
                     var930 = hxd.Key.isPressed(var920);
                 } else {
                     var930 = false;
                 }
+                var var944: Bool;
                 if (!var930) {
+                    var var934: Int;
                     var934 = parent8.get_bindings().secondary[14];
                     if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var934 >= 0) {
                         var944 = hxd.Key.isPressed(var934);
@@ -844,7 +831,9 @@ class UIDlc extends Process {
                     var944 = true;
                 }
                 if (!var944) {
+                    var var948: Int;
                     var948 = parent8.get_bindings().third[14];
+                    var var41: Bool;
                     if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var948 >= 0) {
                         var41 = hxd.Key.isPressed(var948);
                     } else {
@@ -860,11 +849,14 @@ class UIDlc extends Process {
         } else {
             var958 = false;
         }
+        var var1013: Bool;
         if (var958) {
             var dlcId2: tool.DLCId = this.dlcs[this.curDLCId].dlcId;
             var var967: Bool = tool.DLC.installMaskCacheDirty;
             if (var967) {
+                var var968: Int;
                 var968 = 0;
+                var var969: Int;
                 var969 = 1;
                 for (var48 in Type.allEnums(tool.DLCId)) {
                     if (Api.isDlcInstalled(tool.DLC.getSteamId(var48))) {
@@ -896,16 +888,22 @@ class UIDlc extends Process {
             tool.DLC.showStore(this.dlcs[this.curDLCId].dlcId);
         } else {
             var controller3: tool.Controller.ControllerAccess = this.controller;
+            var var1100: Bool;
             if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
+                var parent9: tool.Controller;
                 parent9 = controller3.parent;
                 if (!parent9.padIsPressed(parent9.get_bindings().padA[16]) && !parent9.padIsPressed(parent9.get_bindings().padB[16]) && !parent9.padIsPressed(parent9.get_bindings().padC[16])) {
+                    var var1062: Int;
                     var1062 = parent9.get_bindings().primary[16];
+                    var var1072: Bool;
                     if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1062 >= 0) {
                         var1072 = hxd.Key.isPressed(var1062);
                     } else {
                         var1072 = false;
                     }
+                    var var1086: Bool;
                     if (!var1072) {
+                        var var1076: Int;
                         var1076 = parent9.get_bindings().secondary[16];
                         if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1076 >= 0) {
                             var1086 = hxd.Key.isPressed(var1076);
@@ -916,7 +914,9 @@ class UIDlc extends Process {
                         var1086 = true;
                     }
                     if (!var1086) {
+                        var var1090: Int;
                         var1090 = parent9.get_bindings().third[16];
+                        var var50: Bool;
                         if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1090 >= 0) {
                             var50 = hxd.Key.isPressed(var1090);
                         } else {
@@ -939,24 +939,22 @@ class UIDlc extends Process {
     }
 
     public function onCancel(): Void {
-        var var14: (Void -> Float);
-        var var16: ((Float) -> Void);
-        var var34: (Void -> Float);
-        var var36: ((Float) -> Void);
-        var var40: Int;
         Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/ui/menu_back.wav", hxd.res.Sound) : hxd.res.Sound), null);
         var tw2: Tweenie = this.tw;
         var var13: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
+        var var14: (Void -> Float);
         if (var13 == null) {
             var14 = null;
         } else {
             var14 = () -> cast(var13(), Float);
         }
         var var15: ((Dynamic) -> Void) = (var1) -> this.fControlLabel.alpha = cast(var1, Float);
+        var var16: ((Float) -> Void);
         var16 = var15;
         tw2.create_(var14, var16, null, 0.0, null, 100.0);
         var tw3: Tweenie = this.tw;
         var var33: (Void -> Dynamic) = () -> this.fb.y;
+        var var34: (Void -> Float);
         if (var33 == null) {
             var34 = null;
         } else {
@@ -967,8 +965,10 @@ class UIDlc extends Process {
         arg0Fb.posChanged = true;
         arg0Fb.y = cast(var1, Float);
     };
+        var var36: ((Float) -> Void);
         var36 = var35;
         var fbY: Float = this.fb.y;
+        var var40: Int;
         if (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0) {
             var40 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         } else {

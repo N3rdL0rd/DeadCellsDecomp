@@ -555,10 +555,6 @@ class RoomTemplate {
     }
 
     public static function parseAll(ltick: (Void -> Void)): Array<RoomTemplate> {
-        var template: RoomTemplate;
-        var template2: RoomTemplate;
-        var template3: RoomTemplate;
-        var template4: RoomTemplate;
         if (RoomTemplate.ALL != null) {
             return RoomTemplate.ALL;
         }
@@ -569,16 +565,20 @@ class RoomTemplate {
         var ri = 0;
         while (ri < allRooms.length) {
             var rdat = allRooms[ri++];
+            var template: RoomTemplate;
             template = RoomTemplate.getTemplate(rdat, false, null);
             RoomTemplate.ALL.push(template);
             if (rdat.flags & (cast 1 : Int) << 2 == 0) {
+                var template2: RoomTemplate;
                 template2 = RoomTemplate.getTemplate(rdat, true, null);
                 RoomTemplate.ALL.push(template2);
             }
             if (rdat.flags & (cast 1 : Int) << 0 != 0) {
+                var template3: RoomTemplate;
                 template3 = RoomTemplate.getTemplate(rdat, false, true);
                 RoomTemplate.ALL.push(template3);
                 if (rdat.flags & (cast 1 : Int) << 2 == 0) {
+                    var template4: RoomTemplate;
                     template4 = RoomTemplate.getTemplate(rdat, true, true);
                     RoomTemplate.ALL.push(template4);
                 }
@@ -590,20 +590,20 @@ class RoomTemplate {
     }
 
     public static function getMap(all: Array<RoomTemplate>): haxe.Constraints.IMap<Dynamic, Dynamic> {
-        var grp: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; };
-        var datGroup: Int;
-        var tpls: Array<RoomTemplate>;
         var m: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.IntMap<Dynamic>();
         for (tpl in all) {
             if (!tpl.dat.active) {
                 continue;
             }
+            var grp: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; };
             grp = m.get(tpl.dat.group);
             if (grp == null) {
+                var datGroup: Int;
                 datGroup = tpl.dat.group;
                 grp = new haxe.ds.StringMap<Dynamic>();
                 m.set(datGroup, grp);
             }
+            var tpls: Array<RoomTemplate>;
             tpls = grp.get(tpl.dat.type);
             if (tpls == null) {
                 if (tpl.dat.type == null) {
@@ -780,42 +780,39 @@ class RoomTemplate {
     }
 
     public function getGroups(ti: Int, grid: Array<Int>, tmpGrid: Array<Dynamic>): Array<Array<tool.CPoint>> {
-        var wid2: Int;
-        var i: Int;
-        var group: Array<tool.CPoint>;
-        var gp: Int;
-        var var43: Int;
-        var p: tool.CPoint;
-        var pCx: Int;
-        var pCy: Int;
-        var var73: Int;
-        var var108: Int;
-        var var141: Int;
-        var var176: Int;
         var groups: Array<Array<tool.CPoint>> = [];
         var hei2: Int = this.hei;
         for (y in 0...hei2) {
+            var wid2: Int;
             wid2 = this.wid;
             for (x in 0...wid2) {
+                var i: Int;
                 i = x + y * this.wid;
                 if (!tmpGrid[i]) {
                     if (grid[i] != ti) {
                         continue;
                     }
                     tmpGrid[i] = true;
+                    var group: Array<tool.CPoint>;
                     group = ([] : Array<tool.CPoint>);
+                    var gp: Int;
                     gp = 0;
                     group.push(new tool.CPoint(x, y));
                     while (gp < group.length) {
+                        var var43: Int;
                         var43 = gp;
                         gp++;
+                        var p: tool.CPoint;
                         p = group[var43];
+                        var pCx: Int;
                         pCx = p.cx;
+                        var pCy: Int;
                         pCy = p.cy;
                         if (pCx > 0) {
                             if (!tmpGrid[pCx - 1 + pCy * this.wid]) {
                                 if (grid[pCx - 1 + pCy * this.wid] == ti) {
                                     group.push(new tool.CPoint(pCx - 1, pCy));
+                                    var var73: Int;
                                     var73 = pCx - 1 + pCy * this.wid;
                                     tmpGrid[var73] = true;
                                 }
@@ -825,6 +822,7 @@ class RoomTemplate {
                             if (!tmpGrid[pCx + 1 + pCy * this.wid]) {
                                 if (grid[pCx + 1 + pCy * this.wid] == ti) {
                                     group.push(new tool.CPoint(pCx + 1, pCy));
+                                    var var108: Int;
                                     var108 = pCx + 1 + pCy * this.wid;
                                     tmpGrid[var108] = true;
                                 }
@@ -834,6 +832,7 @@ class RoomTemplate {
                             if (!tmpGrid[pCx + (pCy - 1) * this.wid]) {
                                 if (grid[pCx + (pCy - 1) * this.wid] == ti) {
                                     group.push(new tool.CPoint(pCx, pCy - 1));
+                                    var var141: Int;
                                     var141 = pCx + (pCy - 1) * this.wid;
                                     tmpGrid[var141] = true;
                                 }
@@ -843,6 +842,7 @@ class RoomTemplate {
                             if (!tmpGrid[pCx + (pCy + 1) * this.wid]) {
                                 if (grid[pCx + (pCy + 1) * this.wid] == ti) {
                                     group.push(new tool.CPoint(pCx, pCy + 1));
+                                    var var176: Int;
                                     var176 = pCx + (pCy + 1) * this.wid;
                                     tmpGrid[var176] = true;
                                 }
@@ -857,11 +857,11 @@ class RoomTemplate {
     }
 
     public function hasLinks(nentries: Int, nexits: Int): Bool {
-        var var8: Int;
         var enters: Int = 0;
         var exits: Int = 0;
         var both: Int = 0;
         for (l in this.links) {
+            var var8: Int;
             var8 = Type.enumIndex(l.type);
             switch (var8) {
                 case 0:
@@ -928,7 +928,6 @@ class RoomTemplate {
     }
 
     public function getVariant(rnd: Rand): Array<RndBlock> {
-        var v: Int;
         var ncombos: Int = 1 << this.rndBlocks.length;
         var var21: Float = (rnd.seed * 16807.0) % 2147483647.0;
         rnd.seed = var21;
@@ -936,6 +935,7 @@ class RoomTemplate {
         var blocks: Array<RndBlock> = ([] : Array<RndBlock>);
         var rndBlocksLength: Int = this.rndBlocks.length;
         for (i in 0...rndBlocksLength) {
+            var v: Int;
             v = 1 << i;
             if (v & mask == 0) {
                 continue;
@@ -957,7 +957,6 @@ class RoomTemplate {
     }
 
     public function hasZDoors(links: Array<{ var dest: RoomNode; var doorId: String; var id: Int; }>): Bool {
-        var found: Bool;
         if (links.length == 0) {
             return true;
         }
@@ -976,6 +975,7 @@ class RoomTemplate {
             if (link.doorId == null) {
                 continue;
             }
+            var found: Bool;
             found = false;
             for (m in this.markers) {
                 if (m.kind == "ZDoor" && m.customId == link.doorId) {

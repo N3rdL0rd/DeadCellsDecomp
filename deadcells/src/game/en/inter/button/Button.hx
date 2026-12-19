@@ -35,14 +35,6 @@ class Button extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var57: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var59: LibGroup;
-        var var62: FrameData;
         super.initGfx();
         super.initSprite(this.getSpriteLib(), this.spriteReady, null, null, null, null, null, null);
         if (this.activated) {
@@ -65,6 +57,7 @@ class Button extends en.Interactive {
                     spr2.lib.addChild(spr2);
                 }
                 if (spr2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = spr2.pivot;
                     pivot2.centerFactorX = spr2.lib.defaultCenterX;
                     pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -76,21 +69,28 @@ class Button extends en.Interactive {
                 spr2.groupName = spriteActivated2;
             }
             if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
+                var lib3: SpriteLib;
                 lib3 = spr2.lib;
+                var groupName2: String;
                 groupName2 = spr2.groupName;
+                var var57: LibGroup;
                 if (groupName2 == null) {
                     var57 = lib3.currentGroup;
                 } else {
                     var57 = lib3.groups.get(groupName2);
                 }
                 spr2.group = var57;
+                var lib2: SpriteLib;
                 lib2 = spr2.lib;
+                var groupName3: String;
                 groupName3 = spr2.groupName;
+                var var59: LibGroup;
                 if (groupName3 == null) {
                     var59 = lib2.currentGroup;
                 } else {
                     var59 = lib2.groups.get(groupName3);
                 }
+                var var62: FrameData;
                 if (var59 == null) {
                     var62 = null;
                 } else {
@@ -141,10 +141,6 @@ class Button extends en.Interactive {
     }
 
     public function setActivated(): Void {
-        var pivot2: SpritePivot;
-        var var50: LibGroup;
-        var var52: LibGroup;
-        var var55: FrameData;
         this.activated = true;
         var spr2: HSprite = this.spr;
         var spriteActivated2: String = this.spriteActivated;
@@ -165,6 +161,7 @@ class Button extends en.Interactive {
                 spr2.lib.addChild(spr2);
             }
             if (spr2.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = spr2.pivot;
                 pivot2.centerFactorX = spr2.lib.defaultCenterX;
                 pivot2.centerFactorY = spr2.lib.defaultCenterY;
@@ -178,6 +175,7 @@ class Button extends en.Interactive {
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
             var lib3: SpriteLib = spr2.lib;
             var groupName2: String = spr2.groupName;
+            var var50: LibGroup;
             if (groupName2 == null) {
                 var50 = lib3.currentGroup;
             } else {
@@ -186,11 +184,13 @@ class Button extends en.Interactive {
             spr2.group = var50;
             var lib2: SpriteLib = spr2.lib;
             var groupName3: String = spr2.groupName;
+            var var52: LibGroup;
             if (groupName3 == null) {
                 var52 = lib2.currentGroup;
             } else {
                 var52 = lib2.groups.get(groupName3);
             }
+            var var55: FrameData;
             if (var52 == null) {
                 var55 = null;
             } else {
@@ -243,20 +243,6 @@ class Button extends en.Interactive {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out4: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out5: haxe.io.BytesBuffer;
-        var b5: hl.Bytes;
-        var pos5: Int;
-        var out6: haxe.io.BytesBuffer;
-        var out8: haxe.io.BytesBuffer;
-        var b7: hl.Bytes;
-        var pos7: Int;
-        var out9: haxe.io.BytesBuffer;
-        var b8: hl.Bytes;
-        var pos8: Int;
-        var out10: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var var3: Int = (this.activated ? 1 : 0);
         var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -281,23 +267,30 @@ class Button extends en.Interactive {
             var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(spriteReady2, null);
             var var28: Int = ofString2.length + 1;
             if (var28 >= 0 && var28 < 128) {
+                var out4: haxe.io.BytesBuffer;
                 out4 = __ctx.out;
                 if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
                     (@:privateAccess out4.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out4.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out4.pos);
                 @:privateAccess out4.pos = pos4 + 1;
                 b4[pos4] = var28;
             } else {
+                var out5: haxe.io.BytesBuffer;
                 out5 = __ctx.out;
                 if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
                     (@:privateAccess out5.__expand(0));
                 }
+                var b5: hl.Bytes;
                 b5 = (@:privateAccess out5.b);
+                var pos5: Int;
                 pos5 = (@:privateAccess out5.pos);
                 @:privateAccess out5.pos = pos5 + 1;
                 b5[pos5] = 128;
+                var out6: haxe.io.BytesBuffer;
                 out6 = __ctx.out;
                 if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
                     (@:privateAccess out6.__expand(0));
@@ -321,23 +314,30 @@ class Button extends en.Interactive {
             var ofString3: haxe.io.Bytes = haxe.io.Bytes.ofString(spriteActivated2, null);
             var var76: Int = ofString3.length + 1;
             if (var76 >= 0 && var76 < 128) {
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
                     (@:privateAccess out8.__expand(0));
                 }
+                var b7: hl.Bytes;
                 b7 = (@:privateAccess out8.b);
+                var pos7: Int;
                 pos7 = (@:privateAccess out8.pos);
                 @:privateAccess out8.pos = pos7 + 1;
                 b7[pos7] = var76;
             } else {
+                var out9: haxe.io.BytesBuffer;
                 out9 = __ctx.out;
                 if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
                     (@:privateAccess out9.__expand(0));
                 }
+                var b8: hl.Bytes;
                 b8 = (@:privateAccess out9.b);
+                var pos8: Int;
                 pos8 = (@:privateAccess out9.pos);
                 @:privateAccess out9.pos = pos8 + 1;
                 b8[pos8] = 128;
+                var out10: haxe.io.BytesBuffer;
                 out10 = __ctx.out;
                 if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
                     (@:privateAccess out10.__expand(0));
@@ -390,8 +390,6 @@ class Button extends en.Interactive {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var9: String;
-        var var11: String;
         super.unserialize(__ctx);
         this.activated = __ctx.input.get(__ctx.inPos++) != 0;
         var var22: Int = __ctx.input.get(__ctx.inPos++);
@@ -399,6 +397,7 @@ class Button extends en.Interactive {
             var22 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var9: String;
         if (var22 == 0) {
             var9 = null;
         } else {
@@ -411,6 +410,7 @@ class Button extends en.Interactive {
             var39 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var11: String;
         if (var39 == 0) {
             var11 = null;
         } else {

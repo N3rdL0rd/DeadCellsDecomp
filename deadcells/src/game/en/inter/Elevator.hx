@@ -51,8 +51,6 @@ class Elevator extends en.Interactive {
     public var chainsCullingBound: h2d.col.Bounds;
 
     public function new(lvl: pr.Level, x: Int, y: Int, w: Int, h: Int, initAtTop: Bool) {
-        var var89: Int;
-        var var109: Float;
         this.sideChainLayer = Const.DP_FOREGROUND;
         this.middleChainLayer = Const.DP_ROOM_BACK;
         this.sprLayer = Const.DP_FOREGROUND;
@@ -83,6 +81,7 @@ class Elevator extends en.Interactive {
         this.isAlwaysUpdated = true;
         this.radius = this.cWid * 0.35 * 24.0;
         this.hei = this.radius * 2.0;
+        var var89: Int;
         if (initAtTop) {
             var89 = this.yTop;
         } else {
@@ -95,6 +94,7 @@ class Elevator extends en.Interactive {
         super.setAffectS(22, 99999.0);
         var var107: Float = (this.yBottom - this.yTop + 1) / 15.0;
         var maxSpeed2: Float = this.maxSpeed;
+        var var109: Float;
         if (var107 < 2.0) {
             var109 = 2.0;
         } else {
@@ -132,47 +132,6 @@ class Elevator extends en.Interactive {
 
     public function initChains(): Void {
         var var2: LevelMap;
-        var var73: LevelMap;
-        var ceilY2: Int;
-        var var78: LevelMap;
-        var var106: LevelMap;
-        var var121: LevelMap;
-        var var135: LevelMap;
-        var assetsGameElements2: SpriteLib;
-        var bgChains2: HSpriteBatch;
-        var var52: ((Int) -> Int);
-        var groups2: haxe.ds.StringMap<LibGroup>;
-        var get2: LibGroup;
-        var frames2: Array<Dynamic>;
-        var var53: Null<Int>;
-        var tile2: h2d.Tile;
-        var e: HSpriteBE;
-        var ePivot: SpritePivot;
-        var ePivot2: SpritePivot;
-        var var351: LevelMap;
-        var assetsGameElements3: SpriteLib;
-        var mainChainsLeft2: HSpriteBatch;
-        var var377: ((Int) -> Int);
-        var groups3: haxe.ds.StringMap<LibGroup>;
-        var get3: LibGroup;
-        var frames3: Array<Dynamic>;
-        var var385: Null<Int>;
-        var tile3: h2d.Tile;
-        var e1: HSpriteBE;
-        var e1Pivot: SpritePivot;
-        var e1Pivot2: SpritePivot;
-        var var442: LevelMap;
-        var assetsGameElements4: SpriteLib;
-        var mainChainsRight2: HSpriteBatch;
-        var var469: ((Int) -> Int);
-        var groups4: haxe.ds.StringMap<LibGroup>;
-        var get4: LibGroup;
-        var frames4: Array<Dynamic>;
-        var var477: Null<Int>;
-        var tile4: h2d.Tile;
-        var hSpriteBE: HSpriteBE;
-        var pivot2: SpritePivot;
-        var pivot3: SpritePivot;
         if (this._level == null) {
             var2 = null;
         } else {
@@ -181,13 +140,16 @@ class Elevator extends en.Interactive {
         var ceilY: Int = var2.getCeilY(this.xLeft, this.yTop, null, null);
         var var71: Int = this.xRight + 1;
         for (xs in this.xLeft...var71) {
+            var var73: LevelMap;
             if (this._level == null) {
                 var73 = null;
             } else {
                 var73 = this._level.map;
             }
+            var ceilY2: Int;
             ceilY2 = var73.getCeilY(xs, this.yTop, null, null);
             if (ceilY2 < ceilY) {
+                var var78: LevelMap;
                 if (this._level == null) {
                     var78 = null;
                 } else {
@@ -204,6 +166,7 @@ class Elevator extends en.Interactive {
         cbmpFront2.posChanged = true;
         cbmpFront2.y = ceilY * 24;
         this._level.scroller.addChildAt(this.cbmpFront, this.middleChainLayer);
+        var var106: LevelMap;
         if (this._level == null) {
             var106 = null;
         } else {
@@ -211,6 +174,7 @@ class Elevator extends en.Interactive {
         }
         var ceilMid: Int = var106.getCeilY(this.xLeft + (this.cWid >> 1), this.yTop, null, null);
         if ((this.cWid : Int) % 2 == 0) {
+            var var121: LevelMap;
             if (this._level == null) {
                 var121 = null;
             } else {
@@ -218,6 +182,7 @@ class Elevator extends en.Interactive {
             }
             var ceilY3: Int = var121.getCeilY(this.xLeft + (this.cWid >> 1) - 1, this.yTop, null, null);
             if (ceilY3 < ceilMid) {
+                var var135: LevelMap;
                 if (this._level == null) {
                     var135 = null;
                 } else {
@@ -256,30 +221,41 @@ class Elevator extends en.Interactive {
         var var38: Array<Float> = [cast(var32, Float) + var198, var202, var206, 0.0, var198, cast(var32, Float) + var202, var206, 0.0, var198, var202, cast(var32, Float) + var206, 0.0, 0.0, 0.0, 0.0, 1.0];
         this.bgChains.set_colorMatrix(h3d.Matrix.L(var38));
         for (y in 0...var151) {
+            var assetsGameElements2: SpriteLib;
             assetsGameElements2 = Assets.gameElements;
+            var bgChains2: HSpriteBatch;
             bgChains2 = this.bgChains;
             if (0 < 0 || !assetsGameElements2.groups.exists("largeChain") || (assetsGameElements2.groups.get("largeChain") : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + "largeChain";
             }
+            var var52: ((Int) -> Int);
             var52 = (null == null ? Std.random : null);
+            var groups2: haxe.ds.StringMap<LibGroup>;
             groups2 = assetsGameElements2.groups;
+            var get2: LibGroup;
             get2 = assetsGameElements2.groups.get("largeChain");
+            var frames2: Array<Dynamic>;
             frames2 = get2.frames;
+            var var53: Null<Int>;
             var53 = var52(get2.frames.length);
             if (var53 == null) {
                 var53 = 0;
             }
+            var tile2: h2d.Tile;
             tile2 = bgChains2.tile;
             if (bgChains2.tile.isDisposed() && assetsGameElements2.pages.length == 1) {
                 bgChains2.tile.setTexture(assetsGameElements2.pages[0].innerTex);
             }
+            var e: HSpriteBE;
             e = new HSpriteBE(bgChains2, assetsGameElements2, "largeChain", var53);
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = 0.0;
             ePivot.centerFactorY = 0.0;
             ePivot.usingFactor = true;
             ePivot.isUndefined = false;
             e.updateTile();
+            var ePivot2: SpritePivot;
             ePivot2 = e.pivot;
             ePivot2.centerFactorX = 0.5;
             ePivot2.centerFactorY = 0.0;
@@ -302,6 +278,7 @@ class Elevator extends en.Interactive {
         this.mainChainsLeft.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.mainChainsLeft, "MainProps");
         var yBottom2: Int = this.yBottom;
+        var var351: LevelMap;
         if (this._level == null) {
             var351 = null;
         } else {
@@ -310,30 +287,41 @@ class Elevator extends en.Interactive {
         var var357: Int = yBottom2 - var351.getCeilY(this.xLeft, this.yTop, null, null);
         var hChainLeft: Int = var357 + 2;
         for (y in 0...hChainLeft) {
+            var assetsGameElements3: SpriteLib;
             assetsGameElements3 = Assets.gameElements;
+            var mainChainsLeft2: HSpriteBatch;
             mainChainsLeft2 = this.mainChainsLeft;
             if (0 < 0 || !assetsGameElements3.groups.exists("largeChain") || (assetsGameElements3.groups.get("largeChain") : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + "largeChain";
             }
+            var var377: ((Int) -> Int);
             var377 = (null == null ? Std.random : null);
+            var groups3: haxe.ds.StringMap<LibGroup>;
             groups3 = assetsGameElements3.groups;
+            var get3: LibGroup;
             get3 = assetsGameElements3.groups.get("largeChain");
+            var frames3: Array<Dynamic>;
             frames3 = get3.frames;
+            var var385: Null<Int>;
             var385 = var377(get3.frames.length);
             if (var385 == null) {
                 var385 = 0;
             }
+            var tile3: h2d.Tile;
             tile3 = mainChainsLeft2.tile;
             if (mainChainsLeft2.tile.isDisposed() && assetsGameElements3.pages.length == 1) {
                 mainChainsLeft2.tile.setTexture(assetsGameElements3.pages[0].innerTex);
             }
+            var e1: HSpriteBE;
             e1 = new HSpriteBE(mainChainsLeft2, assetsGameElements3, "largeChain", var385);
+            var e1Pivot: SpritePivot;
             e1Pivot = e1.pivot;
             e1Pivot.centerFactorX = 0.0;
             e1Pivot.centerFactorY = 0.0;
             e1Pivot.usingFactor = true;
             e1Pivot.isUndefined = false;
             e1.updateTile();
+            var e1Pivot2: SpritePivot;
             e1Pivot2 = e1.pivot;
             e1Pivot2.centerFactorX = 0.5;
             e1Pivot2.centerFactorY = 0.0;
@@ -351,6 +339,7 @@ class Elevator extends en.Interactive {
         this.mainChainsRight.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.mainChainsRight, "MainProps");
         var yBottom3: Int = this.yBottom;
+        var var442: LevelMap;
         if (this._level == null) {
             var442 = null;
         } else {
@@ -359,30 +348,41 @@ class Elevator extends en.Interactive {
         var var449: Int = yBottom3 - var442.getCeilY(this.xRight, this.yTop, null, null);
         var hChainRight: Int = var449 + 2;
         for (y in 0...hChainRight) {
+            var assetsGameElements4: SpriteLib;
             assetsGameElements4 = Assets.gameElements;
+            var mainChainsRight2: HSpriteBatch;
             mainChainsRight2 = this.mainChainsRight;
             if (0 < 0 || !assetsGameElements4.groups.exists("largeChain") || (assetsGameElements4.groups.get("largeChain") : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + "largeChain";
             }
+            var var469: ((Int) -> Int);
             var469 = (null == null ? Std.random : null);
+            var groups4: haxe.ds.StringMap<LibGroup>;
             groups4 = assetsGameElements4.groups;
+            var get4: LibGroup;
             get4 = assetsGameElements4.groups.get("largeChain");
+            var frames4: Array<Dynamic>;
             frames4 = get4.frames;
+            var var477: Null<Int>;
             var477 = var469(get4.frames.length);
             if (var477 == null) {
                 var477 = 0;
             }
+            var tile4: h2d.Tile;
             tile4 = mainChainsRight2.tile;
             if (mainChainsRight2.tile.isDisposed() && assetsGameElements4.pages.length == 1) {
                 mainChainsRight2.tile.setTexture(assetsGameElements4.pages[0].innerTex);
             }
+            var hSpriteBE: HSpriteBE;
             hSpriteBE = new HSpriteBE(mainChainsRight2, assetsGameElements4, "largeChain", var477);
+            var pivot2: SpritePivot;
             pivot2 = hSpriteBE.pivot;
             pivot2.centerFactorX = 0.0;
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
             hSpriteBE.updateTile();
+            var pivot3: SpritePivot;
             pivot3 = hSpriteBE.pivot;
             pivot3.centerFactorX = 0.5;
             pivot3.centerFactorY = 0.0;
@@ -412,12 +412,6 @@ class Elevator extends en.Interactive {
     }
 
     public function renderPlatform(): Void {
-        var var45: Null<Int>;
-        var var47: Null<Float>;
-        var var26: Null<Float>;
-        var spr3: h2d.Object<Dynamic>;
-        var e: HSprite;
-        var ePivot: SpritePivot;
         var off: Float = this.cWid * 0.5 * 24.0;
         var var5: Null<Int> = 0;
         var var6: Null<Float> = cast 0;
@@ -448,9 +442,13 @@ class Elevator extends en.Interactive {
         left.x = -off;
         var var44: Int = this.cWid - 2;
         for (i in 0...var44) {
+            var var45: Null<Int>;
             var45 = 0;
+            var var47: Null<Float>;
             var47 = cast 0;
+            var var26: Null<Float>;
             var26 = 0.5;
+            var spr3: h2d.Object<Dynamic>;
             spr3 = this.spr;
             if (var26 == null) {
                 var26 = 0.0;
@@ -461,10 +459,12 @@ class Elevator extends en.Interactive {
             if (var45 == null) {
                 var45 = 0;
             }
+            var e: HSprite;
             e = new HSprite(Assets.common, "elevatorMid", var45, null);
             if (spr3 != null) {
                 spr3.addChild(e);
             }
+            var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = cast(var47, Float);
             ePivot.centerFactorY = cast(var26, Float);
@@ -546,7 +546,6 @@ class Elevator extends en.Interactive {
     }
 
     public function onArrival(aDir: Int): Void {
-        var var19: Bool;
         super.setPosPixel((this.cx + this.xr) * 24.0, this.ty);
         this.cy--;
         this.yr = 1.0;
@@ -557,6 +556,7 @@ class Elevator extends en.Interactive {
         var viewport2: Viewport = this._level.viewport;
         var var54: Float = (this.cx + this.xr) * 24.0 - viewport2.x;
         var _abs54: Float = var54 < 0.0 ? -var54 : var54;
+        var var19: Bool;
         if (((viewport2.wid >> 1) + 100 : Float) >= _abs54) {
             var var72: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport2.y;
             var19 = (var72 < 0.0 ? -var72 : var72) <= ((viewport2.hei >> 1) + 100 : Float);
@@ -579,19 +579,8 @@ class Elevator extends en.Interactive {
     }
 
     public override function onStep(): Void {
-        var var5: Bool;
-        var var92: Float;
-        var var21: Bool;
-        var isSnapped: Bool;
-        var eCd: tool.Cooldown;
-        var var135: Dynamic;
-        var var29: LevelMap;
-        var a: tool.atk.AttackData;
-        var var140: Dynamic;
-        var var142: LevelMap;
-        var var148: Int;
-        var var167: Float;
         super.onStep();
+        var var5: Bool;
         if ((this.cy + this.yr) * 24.0 != this.ty) {
             var var40: Float = this.dy + this.bdy;
             var5 = (var40 < 0.0 ? -var40 : var40) >= 0.3;
@@ -604,7 +593,9 @@ class Elevator extends en.Interactive {
         var entities2: Array<Entity> = cast this._level.entities;
         for (e in entities2) {
             if (e != this && !e.destroyed && (Std.is(e, en.Mob) || Std.is(e, en.Hero) || Std.is(e, en.Active)) && !e.cd.fastCheck.exists(-1593835520)) {
+                var var21: Bool;
                 if (!((e.cy + e.yr) * 24.0 < (this.cy + this.yr) * 24.0 + 10.0) && !((this.cy + this.yr) * 24.0 + 48.0 < (e.cy + e.yr) * 24.0)) {
+                    var var92: Float;
                     var92 = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
                     var21 = (var92 < 0.0 ? -var92 : var92) >= (this.cWid * 0.5 + 0.35) * 24.0;
                 } else {
@@ -613,6 +604,7 @@ class Elevator extends en.Interactive {
                 if (var21) {
                     continue;
                 }
+                var isSnapped: Bool;
                 isSnapped = false;
                 for (se in this.snappeds) {
                     if (se == e) {
@@ -622,10 +614,14 @@ class Elevator extends en.Interactive {
                 if (isSnapped) {
                     continue;
                 }
+                var eCd: tool.Cooldown;
                 eCd = e.cd;
                 eCd._setF(-1593835520, 2.0 * e.cd.baseFps, false);
+                var a: tool.atk.AttackData;
                 if (Std.is(e, en.Hero)) {
+                    var var135: Dynamic;
                     var135 = 25;
+                    var var29: LevelMap;
                     if (this._level == null) {
                         var29 = null;
                     } else {
@@ -633,7 +629,9 @@ class Elevator extends en.Interactive {
                     }
                     a = tool.atk.AttackUtils.createFromMob(this, var135, var29.mobDmgTier);
                 } else {
+                    var var140: Dynamic;
                     var140 = 500;
+                    var var142: LevelMap;
                     if (this._level == null) {
                         var142 = null;
                     } else {
@@ -644,11 +642,13 @@ class Elevator extends en.Interactive {
                 a.addTag(7);
                 tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
+                    var var148: Int;
                     if (e == null) {
                         var148 = this.dir;
                     } else {
                         var148 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                     }
+                    var var167: Float;
                     var167 = var148 * (0.4 + Math.random() * 0.09999999999999998);
                     e.bump(var167, 0.0, null);
                     if (e.life <= 0) {
@@ -818,45 +818,17 @@ class Elevator extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var var96: Float;
-        var var23: Bool;
-        var viewport2: Viewport;
-        var cd2: Cooldown;
-        var d: Int;
-        var cx: Int;
-        var var38: LevelMap;
-        var c: Int;
-        var c1: Int;
-        var var40: LevelMap;
-        var var278: LevelMap;
-        var groundYr2: Array<Float>;
-        var lastCy2: Int;
-        var var282: LevelMap;
-        var var286: Int;
-        var e2Cd: tool.Cooldown;
-        var var373: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var401: LevelMap;
-        var var432: LevelMap;
-        var var446: LevelMap;
-        var groundYr3: Array<Float>;
-        var cy2: Int;
-        var var451: LevelMap;
-        var var455: Int;
-        var eCd: tool.Cooldown;
-        var var478: Float;
-        var fastCheck2: haxe.ds.IntMap<Dynamic>;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         this.oldFootY = (this.cy + this.yr) * 24.0;
         var i: Int = 0;
+        var cx: Int;
         if ((this.cy + this.yr) * 24.0 != this.ty) {
             for (e in this._level.entities) {
                 if (!Std.is(e, en.Hero) && !Std.is(e, en.Active) && !Std.is(e, en.Mob) && !Std.is(e, en.inter.ItemDrop) && !Std.is(e, en.Loot) || Std.is(e, en.mob.S_LilStaphy)) {
                     continue;
                 }
+                var var23: Bool;
                 if (e.cx >= this.cx - this.cWid * 0.5 && e.cx < this.cx + this.cWid * 0.5) {
+                    var var96: Float;
                     var96 = (e.cy + e.yr) * 24.0 - (this.cy + this.yr) * 24.0;
                     var23 = (var96 < 0.0 ? -var96 : var96) <= 2.0;
                 } else {
@@ -864,7 +836,9 @@ class Elevator extends en.Interactive {
                 }
                 if (var23) {
                     if (Std.is(e, en.Hero)) {
+                        var viewport2: Viewport;
                         viewport2 = this._level.viewport;
+                        var cd2: Cooldown;
                         cd2 = viewport2.cd;
                         cd2._setCd(226492416, 0.06 * viewport2.cd.baseFps, null);
                     }
@@ -877,6 +851,7 @@ class Elevator extends en.Interactive {
         for (j in i...snappedsLength) {
             this.snappeds[j] = null;
         }
+        var d: Int;
         if ((this.cy + this.yr) * 24.0 != this.ty) {
             var s: Float = this.acceleration * this.speed;
             d = ((this.cy + this.yr) * 24.0 < this.ty ? 1 : -1);
@@ -898,10 +873,13 @@ class Elevator extends en.Interactive {
             }
         }
         super.fixedUpdate();
+        var c: Int;
+        var c1: Int;
         if (this.lastCy != this.cy) {
             var cWid2: Int = this.cWid;
             for (d in 0...cWid2) {
                 cx = this.cx - Std.int(this.cWid * 0.5) + d;
+                var var38: LevelMap;
                 if (this._level == null) {
                     var38 = null;
                 } else {
@@ -921,24 +899,30 @@ class Elevator extends en.Interactive {
                         c = c1;
                     }
                 }
+                var var40: LevelMap;
                 if (this._level == null) {
                     var40 = null;
                 } else {
                     var40 = this._level.map;
                 }
                 var40.collisions[cx + (this.lastCy + 1) * var40.wid] = c;
+                var var278: LevelMap;
                 if (this._level == null) {
                     var278 = null;
                 } else {
                     var278 = this._level.map;
                 }
+                var groundYr2: Array<Float>;
                 groundYr2 = var278.groundYr;
+                var lastCy2: Int;
                 lastCy2 = this.lastCy;
+                var var282: LevelMap;
                 if (this._level == null) {
                     var282 = null;
                 } else {
                     var282 = this._level.map;
                 }
+                var var286: Int;
                 var286 = cx + lastCy2 * var282.wid;
                 groundYr2[var286] = 1.0;
             }
@@ -958,8 +942,11 @@ class Elevator extends en.Interactive {
             }
             for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35936) : Array<en.pet.PetMob>)) {
                 if (Std.is(e2, en.mob.S_LilStaphy) && e2.cx >= this.xLeft && this.xRight >= e2.cx && e2.cy == this.lastCy + 1) {
+                    var e2Cd: tool.Cooldown;
                     e2Cd = e2.cd;
+                    var var373: Float;
                     var373 = Math.ffloor(0.4 * e2.cd.baseFps * 1000.0) / 1000.0;
+                    var get2: tool.Cooldown.CdInst;
                     get2 = e2Cd.fastCheck.get(939524096);
                     if (get2 != null && var373 < get2.frames && false) {
                         continue;
@@ -974,6 +961,7 @@ class Elevator extends en.Interactive {
                         if (get2 != null) {
                             get2.frames = var373;
                         } else {
+                            var cdInst: tool.Cooldown.CdInst;
                             cdInst = new tool.Cooldown.CdInst(939524096, var373);
                             e2Cd.fastCheck.set(939524096, cdInst);
                             e2Cd.cdList.push(cdInst);
@@ -985,6 +973,7 @@ class Elevator extends en.Interactive {
         var cWid3: Int = this.cWid;
         for (d in 0...cWid3) {
             cx = this.cx - Std.int(this.cWid * 0.5) + d;
+            var var401: LevelMap;
             if (this._level == null) {
                 var401 = null;
             } else {
@@ -1004,24 +993,30 @@ class Elevator extends en.Interactive {
                     c = c1;
                 }
             }
+            var var432: LevelMap;
             if (this._level == null) {
                 var432 = null;
             } else {
                 var432 = this._level.map;
             }
             var432.collisions[cx + (this.cy + 1) * var432.wid] = c;
+            var var446: LevelMap;
             if (this._level == null) {
                 var446 = null;
             } else {
                 var446 = this._level.map;
             }
+            var groundYr3: Array<Float>;
             groundYr3 = var446.groundYr;
+            var cy2: Int;
             cy2 = this.cy;
+            var var451: LevelMap;
             if (this._level == null) {
                 var451 = null;
             } else {
                 var451 = this._level.map;
             }
+            var var455: Int;
             var455 = cx + cy2 * var451.wid;
             groundYr3[var455] = this.yr;
         }
@@ -1031,9 +1026,13 @@ class Elevator extends en.Interactive {
             }
             e.cy = this.cy;
             e.yr = this.yr;
+            var eCd: tool.Cooldown;
             eCd = e.cd;
+            var var478: Float;
             var478 = Math.ffloor(0.06 * e.cd.baseFps * 1000.0) / 1000.0;
+            var fastCheck2: haxe.ds.IntMap<Dynamic>;
             fastCheck2 = eCd.fastCheck;
+            var get3: tool.Cooldown.CdInst;
             get3 = eCd.fastCheck.get(941621248);
             if (get3 != null && var478 < get3.frames && false) {
                 continue;
@@ -1048,6 +1047,7 @@ class Elevator extends en.Interactive {
                 if (get3 != null) {
                     get3.frames = var478;
                 } else {
+                    var cdInst2: tool.Cooldown.CdInst;
                     cdInst2 = new tool.Cooldown.CdInst(941621248, var478);
                     eCd.fastCheck.set(941621248, cdInst2);
                     eCd.cdList.push(cdInst2);
@@ -1088,13 +1088,6 @@ class Elevator extends en.Interactive {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out17: haxe.io.BytesBuffer;
-        var b9: hl.Bytes;
-        var pos9: Int;
-        var out18: haxe.io.BytesBuffer;
-        var b10: hl.Bytes;
-        var pos10: Int;
-        var out19: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var mainShakeAmp2: Float = this.mainShakeAmp;
         var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -1252,23 +1245,30 @@ class Elevator extends en.Interactive {
         } else {
             var var247: Int = snappeds2.length + 1;
             if (var247 >= 0 && var247 < 128) {
+                var out17: haxe.io.BytesBuffer;
                 out17 = __ctx.out;
                 if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
                     (@:privateAccess out17.__expand(0));
                 }
+                var b9: hl.Bytes;
                 b9 = (@:privateAccess out17.b);
+                var pos9: Int;
                 pos9 = (@:privateAccess out17.pos);
                 @:privateAccess out17.pos = pos9 + 1;
                 b9[pos9] = var247;
             } else {
+                var out18: haxe.io.BytesBuffer;
                 out18 = __ctx.out;
                 if ((@:privateAccess out18.pos) == (@:privateAccess out18.size)) {
                     (@:privateAccess out18.__expand(0));
                 }
+                var b10: hl.Bytes;
                 b10 = (@:privateAccess out18.b);
+                var pos10: Int;
                 pos10 = (@:privateAccess out18.pos);
                 @:privateAccess out18.pos = pos10 + 1;
                 b10[pos10] = 128;
+                var out19: haxe.io.BytesBuffer;
                 out19 = __ctx.out;
                 if ((@:privateAccess out19.size) < (@:privateAccess out19.pos) + 4) {
                     (@:privateAccess out19.__expand(0));

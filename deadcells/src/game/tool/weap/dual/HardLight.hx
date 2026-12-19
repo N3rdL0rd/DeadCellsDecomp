@@ -34,10 +34,6 @@ class HardLightSword extends tool.Cooldown.Weapon {
     }
 
     public function tryAddMark(e: Entity): Void {
-        var itemInfProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
-        var duration5: Null<Float>;
-        var duration4: Float;
-        var var33: Float;
         if (e.countAffect(128) < cast(this.itemInf.props.maxNumberOfMarks, Int)) {
             e.setAffectS(128, cast(this.itemInf.props.duration, Float));
         }
@@ -46,22 +42,19 @@ class HardLightSword extends tool.Cooldown.Weapon {
             return;
         }
         for (paramA in affectsInfoToRemove) {
+            var itemInfProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
             itemInfProps = this.itemInf.props;
+            var duration5: Null<Float>;
             duration5 = itemInfProps.duration;
+            var duration4: Float;
             duration4 = cast(itemInfProps.duration, Float);
+            var var33: Float;
             var33 = 60.0 * duration4;
             paramA.t = (60.0 * duration4 < 0.0 ? 0.0 : var33);
         }
     }
 
     public override function onExecute(): Bool {
-        var var59: Float;
-        var var63: Float;
-        var var65: Int;
-        var pf: Platform;
-        var var72: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         if (super.get_cycle() == 2) {
             this.owner._level.viewport.bumpDir(-this.owner.dir, 0.8);
@@ -73,16 +66,21 @@ class HardLightSword extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var var49: Int = (var45 > 0.0 ? 1 : -1);
             var var57: Float = 0.5 + (owner2.dx + owner2.bdx + (var45 < 0.0 ? -var45 : var45)) * 5.0;
+            var var59: Float;
             if (owner2.get_pf() == null) {
                 var59 = 0.0;
             } else {
+                var var63: Float;
                 var63 = owner2.cx + owner2.xr;
+                var var65: Int;
                 if (var49 == -1) {
                     var65 = owner2.get_pf().left;
                 } else {
+                    var pf: Platform;
                     pf = owner2.get_pf();
                     var65 = pf.left + pf.wid - 1 + 1;
                 }
+                var var72: Float;
                 var72 = var63 - var65;
                 var59 = (var72 < 0.0 ? -var72 : var72);
             }
@@ -92,6 +90,7 @@ class HardLightSword extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner3: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner3._team == null) {
             e = null;
         } else {
@@ -99,6 +98,7 @@ class HardLightSword extends tool.Cooldown.Weapon {
             e = var77.opponentsIterator.reset(var77);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
@@ -128,16 +128,11 @@ class HardLightSword extends tool.Cooldown.Weapon {
 
 class HardLightGun extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
-        var var17: Bool;
-        var var15: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
-        var var23: Bool;
-        var var28: Int;
-        var var27: Int;
         super(o, i);
         var item2: tool.InventItem = this.item;
         var maxAmmo: Int = this.item.getMaxAmmo();
+        var var17: Bool;
+        var var15: String;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             var17 = false;
         } else {
@@ -172,9 +167,12 @@ class HardLightGun extends tool.Cooldown.Weapon {
             }
             var17 = var15 != null;
         }
+        var var23: Bool;
         if (var17) {
             if (item2._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var kind3: tool.InventItemKind;
                 kind3 = item2.kind;
                 switch (kind3) {
                     case Weapon(enumParam79):
@@ -210,8 +208,10 @@ class HardLightGun extends tool.Cooldown.Weapon {
         } else {
             var23 = false;
         }
+        var var27: Int;
         if (var23) {
             var maxAmmo2: Int = item2.getMaxAmmo();
+            var var28: Int;
             if (maxAmmo < 0) {
                 var28 = 0;
             } else {
@@ -229,18 +229,13 @@ class HardLightGun extends tool.Cooldown.Weapon {
     }
 
     public function gainAmmo(): Void {
-        var var15: Bool;
-        var var13: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
-        var var20: Bool;
-        var var25: Int;
-        var var24: Int;
         if ((pr.Game.ME == null || pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.unlimitedAmmo) && this.item.ammo >= this.item.getMaxAmmo()) {
             return;
         }
         var item2: tool.InventItem = this.item;
         var var37: Int = item2.ammo + 1;
+        var var15: Bool;
+        var var13: String;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             var15 = false;
         } else {
@@ -275,9 +270,12 @@ class HardLightGun extends tool.Cooldown.Weapon {
             }
             var15 = var13 != null;
         }
+        var var20: Bool;
         if (var15) {
             if (item2._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataItem = Data.item;
+                var kind3: tool.InventItemKind;
                 kind3 = item2.kind;
                 switch (kind3) {
                     case Weapon(enumParam93):
@@ -313,8 +311,10 @@ class HardLightGun extends tool.Cooldown.Weapon {
         } else {
             var20 = false;
         }
+        var var24: Int;
         if (var20) {
             var maxAmmo: Int = item2.getMaxAmmo();
+            var var25: Int;
             if (var37 < 0) {
                 var25 = 0;
             } else {

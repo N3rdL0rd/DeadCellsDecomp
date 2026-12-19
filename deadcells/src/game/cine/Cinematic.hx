@@ -21,16 +21,6 @@ class EnterGiantRoom extends GameCinematic {
     public var nameBossTxt: Text;
 
     public function new(hero: en.Hero) {
-        var var83: Int;
-        var var98: Int;
-        var var710: Int;
-        var var50: en.inter.door.BossDoor;
-        var bossDoorsArray: hl.NativeArray<Dynamic>;
-        var e4: en.inter.door.BossDoor;
-        var var861: Int;
-        var var51: en.inter.ForceField;
-        var forceFieldsArray: hl.NativeArray<Dynamic>;
-        var e12: en.inter.ForceField;
         super();
         var game: pr.Game = pr.Game.ME;
         var boss3: en.mob.Boss = hero._level.boss;
@@ -55,6 +45,7 @@ class EnterGiantRoom extends GameCinematic {
             this.nameBossTxt = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(this.nameBossTxt, Const.ROOT_DP_CTX_UI);
             var nameBossTxt4: Text = this.nameBossTxt;
+            var var83: Int;
             if (Process.CUSTOM_STAGE_WIDTH > 0) {
                 var83 = Process.CUSTOM_STAGE_WIDTH;
             } else {
@@ -65,6 +56,7 @@ class EnterGiantRoom extends GameCinematic {
             nameBossTxt4.posChanged = true;
             nameBossTxt4.x = var91;
             var nameBossTxt5: Text = this.nameBossTxt;
+            var var98: Int;
             if (Process.CUSTOM_STAGE_HEIGHT > 0) {
                 var98 = Process.CUSTOM_STAGE_HEIGHT;
             } else {
@@ -74,6 +66,7 @@ class EnterGiantRoom extends GameCinematic {
             nameBossTxt5.y = var98 * 0.18;
             this.nameBossTxt.alpha = 0.0;
             this.nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
+            var var50: en.inter.door.BossDoor;
             if (!game.isTraining() && !game.isBossRush()) {
                 this.cm.__beginNewQueue();
                 this.cm.__add(function(): Void {
@@ -1385,12 +1378,15 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.leftHand.cineStomp();
     }, 0, null);
                 if (bossDoors.length > 0) {
+                    var var710: Int;
                     var710 = 0;
                     while (var710 < bossDoors.length) {
                         if ((var710 : UInt) >= (bossDoors.length : UInt)) {
                             var50 = null;
                         } else {
+                            var bossDoorsArray: hl.NativeArray<Dynamic>;
                             bossDoorsArray = (@:privateAccess (cast bossDoors : hl.types.ArrayObj<Dynamic>).array);
+                            var e4: en.inter.door.BossDoor;
                             e4 = bossDoors[var710];
                             var50 = e4;
                         }
@@ -1559,12 +1555,16 @@ class EnterGiantRoom extends GameCinematic {
 
     
         }, 2000, null);
+                var var861: Int;
                 var861 = 0;
                 while (var861 < forceFields.length) {
+                    var var51: en.inter.ForceField;
                     if ((var861 : UInt) >= (forceFields.length : UInt)) {
                         var51 = null;
                     } else {
+                        var forceFieldsArray: hl.NativeArray<Dynamic>;
                         forceFieldsArray = (@:privateAccess (cast forceFields : hl.types.ArrayObj<Dynamic>).array);
+                        var e12: en.inter.ForceField;
                         e12 = forceFields[var861];
                         var51 = e12;
                     }

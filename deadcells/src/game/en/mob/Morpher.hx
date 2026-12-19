@@ -373,34 +373,34 @@ class Morpher extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var8: Float;
-        var var20: Float;
-        var var27: Float;
-        var var40: Float;
-        var pf: Platform;
-        var var47: Int;
-        var tx: Int;
         var h: en.Hero = this._level.game.hero;
         if (h != null && h.life > 0 && !h.destroyed && this.willMorph()) {
+            var var8: Float;
             if (h == null) {
                 var8 = 99999.0;
             } else {
+                var var20: Float;
                 if (h == null) {
                     var20 = 99999.0;
                 } else {
+                    var var27: Float;
                     var27 = this.cx + this.xr - (h.cx + h.xr);
+                    var var40: Float;
                     var40 = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
                     var20 = var27 * var27 + var40 * var40;
                 }
                 var8 = Math.sqrt(var20);
             }
             if (var8 <= 10.0 && super.get_pf() != null) {
+                var pf: Platform;
                 pf = super.get_pf();
+                var var47: Int;
                 if (h == null) {
                     var47 = this.dir;
                 } else {
                     var47 = ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 }
+                var tx: Int;
                 if (-var47 == -1) {
                     tx = pf.left;
                 } else {
@@ -418,20 +418,19 @@ class Morpher extends en.Mob {
     }
 
     public function setLocksAround(sec: Float = 0.0): Void {
-        var eCd: tool.Cooldown;
-        var eCd2: tool.Cooldown;
-        var var38: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
         if (this.willMorph()) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35982) : Array<en.mob.Morpher>)) {
                 if (!e.willMorph()) {
                     if (sec <= 0.0) {
+                        var eCd: tool.Cooldown;
                         eCd = e.cd;
                         eCd._unsetK(662700032);
                     } else {
+                        var eCd2: tool.Cooldown;
                         eCd2 = e.cd;
+                        var var38: Float;
                         var38 = Math.ffloor(sec * e.cd.baseFps * 1000.0) / 1000.0;
+                        var get3: tool.Cooldown.CdInst;
                         get3 = eCd2.fastCheck.get(662700032);
                         if (get3 != null && var38 < get3.frames && false) {
                             continue;
@@ -446,6 +445,7 @@ class Morpher extends en.Mob {
                             if (get3 != null) {
                                 get3.frames = var38;
                             } else {
+                                var cdInst: tool.Cooldown.CdInst;
                                 cdInst = new tool.Cooldown.CdInst(662700032, var38);
                                 eCd2.fastCheck.set(662700032, cdInst);
                                 eCd2.cdList.push(cdInst);

@@ -246,9 +246,6 @@ class Tick extends en.Mob {
     }
 
     public override function eliteAnger(enableBump: Bool = false): Void {
-        var e: tool.Team.TeamIterator;
-        var var67: tool.Team;
-        var e1: Entity;
         if (this.affects[35].length > 0) {
             return;
         }
@@ -262,13 +259,16 @@ class Tick extends en.Mob {
         var loaderTmp1 = hxd.Res.get_loader();
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_elite_phase.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
         if (enableBump) {
+            var e: tool.Team.TeamIterator;
             if (this._team == null) {
                 e = null;
             } else {
+                var var67: tool.Team;
                 var67 = this._team;
                 e = var67.opponentsIterator.reset(var67);
             }
             while (e.hasNext()) {
+                var e1: Entity;
                 e1 = e.next();
                 e1.setAffectS(8, 0.35);
                 e1.bumpAwayFrom(this, 1.6, null);
@@ -453,13 +453,11 @@ class Tick extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var8: Float;
-        var var7: Bool;
-        var var23: Float;
-        var var11: Bool;
         super.fixedUpdate();
+        var var7: Bool;
         if (this.cd.fastCheck.exists(1956642816)) {
             var mvWalk: tool.mv.MobWalk = super.get_mvWalk();
+            var var8: Float;
             if (mvWalk.curJump != null) {
                 var8 = mvWalk.curJump.ratio;
             } else {
@@ -469,8 +467,10 @@ class Tick extends en.Mob {
         } else {
             var7 = false;
         }
+        var var11: Bool;
         if (var7) {
             var mvWalk2: tool.mv.MobWalk = super.get_mvWalk();
+            var var23: Float;
             if (mvWalk2.curJump != null) {
                 var23 = mvWalk2.curJump.ratio;
             } else {
@@ -532,22 +532,13 @@ class Tick extends en.Mob {
     }
 
     public override function onDetectRevealer(h: en.Hero): Void {
-        var var13: Room;
-        var var14: LevelMap;
-        var children2: Array<Dynamic>;
-        var var26: Room;
-        var var28: LevelMap;
-        var indexOf2: Int;
-        var var35: Room;
-        var var37: LevelMap;
-        var parent2: Room;
-        var var16: Room;
-        var var44: LevelMap;
         super.onDetectRevealer(h);
         for (d in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+            var var13: Room;
             if (this._level == null) {
                 var13 = null;
             } else {
+                var var14: LevelMap;
                 if (this._level == null) {
                     var14 = null;
                 } else {
@@ -555,10 +546,13 @@ class Tick extends en.Mob {
                 }
                 var13 = var14.getRoomAt(this.cx, this.cy);
             }
+            var children2: Array<Dynamic>;
             children2 = var13.children;
+            var var26: Room;
             if (d._level == null) {
                 var26 = null;
             } else {
+                var var28: LevelMap;
                 if (d._level == null) {
                     var28 = null;
                 } else {
@@ -566,11 +560,14 @@ class Tick extends en.Mob {
                 }
                 var26 = var28.getRoomAt(d.cx, d.cy);
             }
+            var indexOf2: Int;
             indexOf2 = children2.indexOf(var26, null);
             if (indexOf2 == -1) {
+                var var35: Room;
                 if (this._level == null) {
                     var35 = null;
                 } else {
+                    var var37: LevelMap;
                     if (this._level == null) {
                         var37 = null;
                     } else {
@@ -578,10 +575,13 @@ class Tick extends en.Mob {
                     }
                     var35 = var37.getRoomAt(this.cx, this.cy);
                 }
+                var parent2: Room;
                 parent2 = var35.parent;
+                var var16: Room;
                 if (d._level == null) {
                     var16 = null;
                 } else {
+                    var var44: LevelMap;
                     if (d._level == null) {
                         var44 = null;
                     } else {
@@ -599,13 +599,13 @@ class Tick extends en.Mob {
 
     public override function canBeRevealedBy(h: en.Hero): Bool {
         var var3: Float;
-        var var16: Float;
-        var var29: Float;
         if (!h.destroyed) {
             if (h == null) {
                 var3 = 99999.0;
             } else {
+                var var16: Float;
                 var16 = this.cx + this.xr - (h.cx + h.xr);
+                var var29: Float;
                 var29 = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
                 var3 = var16 * var16 + var29 * var29;
             }
@@ -616,20 +616,17 @@ class Tick extends en.Mob {
     }
 
     public override function onDie(): Void {
-        var var15: Room;
-        var var17: LevelMap;
-        var var33: Room;
-        var var35: LevelMap;
-        var var40: Int;
         super.onDie();
         Boot.ME.slowMo(0.5, 0.5, null, null);
         if (this.bossDoors == null || this.bossDoors.length == 0) {
             this.fillBossDoor();
         }
         for (d in this.bossDoors) {
+            var var15: Room;
             if (d._level == null) {
                 var15 = null;
             } else {
+                var var17: LevelMap;
                 if (d._level == null) {
                     var17 = null;
                 } else {
@@ -637,10 +634,13 @@ class Tick extends en.Mob {
                 }
                 var15 = var17.getRoomAt(d.cx, d.cy);
             }
+            var var40: Int;
             if (var15.parent.rGroup == 71) {
+                var var33: Room;
                 if (d._level == null) {
                     var33 = null;
                 } else {
+                    var var35: LevelMap;
                     if (d._level == null) {
                         var35 = null;
                     } else {
@@ -676,13 +676,6 @@ class Tick extends en.Mob {
     }
 
     public override function serialize(__ctx: hxbit.Serializer): Void {
-        var out6: haxe.io.BytesBuffer;
-        var b3: hl.Bytes;
-        var pos3: Int;
-        var out7: haxe.io.BytesBuffer;
-        var b4: hl.Bytes;
-        var pos4: Int;
-        var out8: haxe.io.BytesBuffer;
         super.serialize(__ctx);
         var nextShot2: Float = this.nextShot;
         var out2: haxe.io.BytesBuffer = __ctx.out;
@@ -736,23 +729,30 @@ class Tick extends en.Mob {
         } else {
             var var101: Int = bossDoors2.length + 1;
             if (var101 >= 0 && var101 < 128) {
+                var out6: haxe.io.BytesBuffer;
                 out6 = __ctx.out;
                 if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
                     (@:privateAccess out6.__expand(0));
                 }
+                var b3: hl.Bytes;
                 b3 = (@:privateAccess out6.b);
+                var pos3: Int;
                 pos3 = (@:privateAccess out6.pos);
                 @:privateAccess out6.pos = pos3 + 1;
                 b3[pos3] = var101;
             } else {
+                var out7: haxe.io.BytesBuffer;
                 out7 = __ctx.out;
                 if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
                     (@:privateAccess out7.__expand(0));
                 }
+                var b4: hl.Bytes;
                 b4 = (@:privateAccess out7.b);
+                var pos4: Int;
                 pos4 = (@:privateAccess out7.pos);
                 @:privateAccess out7.pos = pos4 + 1;
                 b4[pos4] = 128;
+                var out8: haxe.io.BytesBuffer;
                 out8 = __ctx.out;
                 if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
                     (@:privateAccess out8.__expand(0));
@@ -781,8 +781,6 @@ class Tick extends en.Mob {
     }
 
     public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var11: Array<en.inter.door.BossDoor>;
-        var e0: en.inter.door.BossDoor;
         super.unserialize(__ctx);
         var float: Float = __ctx.input.getFloat(__ctx.inPos);
         __ctx.inPos += 4;
@@ -798,12 +796,14 @@ class Tick extends en.Mob {
             var37 = __ctx.input.getInt32(__ctx.inPos);
             __ctx.inPos += 4;
         }
+        var var11: Array<en.inter.door.BossDoor>;
         if (var37 == 0) {
             var11 = null;
         } else {
             var11 = ([] : Array<en.inter.door.BossDoor>);
             var var48: Int = var37 - 1;
             for (var14 in 0...var48) {
+                var e0: en.inter.door.BossDoor;
                 e0 = (cast __ctx.getRef(en.inter.door.BossDoor, en.inter.door.BossDoor.__clid) : en.inter.door.BossDoor);
                 var11[var14] = e0;
             }

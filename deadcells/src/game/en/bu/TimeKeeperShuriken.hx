@@ -74,21 +74,6 @@ class TimeKeeperShuriken extends en.Bullet {
     }
 
     public override function postUpdate(): Void {
-        var var64: Float;
-        var var72: Float;
-        var var13: Bool;
-        var spPivot: SpritePivot;
-        var be3: en.mob.boss.TimeKeeper;
-        var glowInnerColor2: Null<Int>;
-        var be2: en.mob.boss.TimeKeeper;
-        var spPivot2: SpritePivot;
-        var spLib2: SpriteLib;
-        var spGroupName: String;
-        var var154: LibGroup;
-        var spLib: SpriteLib;
-        var spGroupName2: String;
-        var var158: LibGroup;
-        var var161: FrameData;
         super.postUpdate();
         this.angRotation += 0.3 * super.get_tmod() * this.dir;
         var spr2: HSprite = this.spr;
@@ -96,6 +81,7 @@ class TimeKeeperShuriken extends en.Bullet {
         spr2.rotation = this.angRotation;
         var glow2: HSprite = this.glow;
         glow2.posChanged = true;
+        var var64: Float;
         if (this.spr != null) {
             var64 = this.spr.x;
         } else {
@@ -103,6 +89,7 @@ class TimeKeeperShuriken extends en.Bullet {
         }
         glow2.x = var64;
         glow2.posChanged = true;
+        var var72: Float;
         if (this.spr != null) {
             var72 = this.spr.y;
         } else {
@@ -111,6 +98,7 @@ class TimeKeeperShuriken extends en.Bullet {
         glow2.y = var72;
         var cd2: tool.Cooldown = this.cd;
         var var79: Float = 0.03 * this.cd.baseFps;
+        var var13: Bool;
         if (cd2.fastCheck.exists(1769996288)) {
             var13 = true;
         } else {
@@ -127,16 +115,20 @@ class TimeKeeperShuriken extends en.Bullet {
             }
             if (sp == null) {
                 sp = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame, null);
+                var spPivot: SpritePivot;
                 spPivot = sp.pivot;
                 spPivot.centerFactorX = 0.5;
                 spPivot.centerFactorY = 0.5;
                 spPivot.usingFactor = true;
                 spPivot.isUndefined = false;
+                var be3: en.mob.boss.TimeKeeper;
                 be3 = this.be;
                 if (be3._infos == null) {
                     be3._infos = Data.mob.byId.get(be3.type);
                 }
+                var glowInnerColor2: Null<Int>;
                 glowInnerColor2 = be3._infos.glowInnerColor;
+                var be2: en.mob.boss.TimeKeeper;
                 be2 = this.be;
                 if (be2._infos == null) {
                     be2._infos = Data.mob.byId.get(be2.type);
@@ -165,6 +157,7 @@ class TimeKeeperShuriken extends en.Bullet {
                     sp.lib.addChild(sp);
                 }
                 if (sp.pivot.isUndefined) {
+                    var spPivot2: SpritePivot;
                     spPivot2 = sp.pivot;
                     spPivot2.centerFactorX = sp.lib.defaultCenterX;
                     spPivot2.centerFactorY = sp.lib.defaultCenterY;
@@ -176,21 +169,28 @@ class TimeKeeperShuriken extends en.Bullet {
                 sp.groupName = sprGroupName;
             }
             if (!sp.destroyed && sp.lib != null && sp.groupName != null) {
+                var spLib2: SpriteLib;
                 spLib2 = sp.lib;
+                var spGroupName: String;
                 spGroupName = sp.groupName;
+                var var154: LibGroup;
                 if (spGroupName == null) {
                     var154 = spLib2.currentGroup;
                 } else {
                     var154 = spLib2.groups.get(spGroupName);
                 }
                 sp.group = var154;
+                var spLib: SpriteLib;
                 spLib = sp.lib;
+                var spGroupName2: String;
                 spGroupName2 = sp.groupName;
+                var var158: LibGroup;
                 if (spGroupName2 == null) {
                     var158 = spLib.currentGroup;
                 } else {
                     var158 = spLib.groups.get(spGroupName2);
                 }
+                var var161: FrameData;
                 if (var158 == null) {
                     var161 = null;
                 } else {

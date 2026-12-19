@@ -24,8 +24,6 @@ class LogUtils {
     }
 
     public static function initOutputs(data: { var minSeverity: String; var outputsData: Array<{ var configData: Dynamic; var kind: String; }>; }): Void {
-        var type: Class<Dynamic>;
-        var output: { function receiveLog(a0: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; }): Void; };
         tool.log.LogUtils.outputs = new haxe.ds.StringMap<Dynamic>();
         if (data == null || data.outputsData == null) {
             return;
@@ -35,7 +33,9 @@ class LogUtils {
             if (outputData == null || !tool.log.LogUtils.registeredOutputs.exists(outputData.kind)) {
                 continue;
             }
+            var type: Class<Dynamic>;
             type = tool.log.LogUtils.registeredOutputs.get(outputData.kind);
+            var output: { function receiveLog(a0: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; }): Void; };
             output = Type.createInstance(type, [outputData.configData]);
             tool.log.LogUtils.outputs.set(tool.log.LogUtils.getShortClassName(Type.getClassName(type)), output);
         }

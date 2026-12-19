@@ -12,7 +12,6 @@ class PrisonBatCine extends Entity {
     public var big: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dir: Int, big: Bool = true) {
-        var var26: Float;
         super(lvl, x, y);
         this.baseWeight = 0.0;
         super.disableAllPhysics(true);
@@ -23,6 +22,7 @@ class PrisonBatCine extends Entity {
         }
         this.dir = var8;
         this.big = big;
+        var var26: Float;
         if (big) {
             var26 = 9.0;
         } else {
@@ -36,11 +36,11 @@ class PrisonBatCine extends Entity {
     }
 
     public override function initGfx(): Void {
-        var var9: Null<Int>;
         super.initGfx();
         var assetsFx: SpriteLib = Assets.fx;
         var var6: Null<Float> = 0.5;
         var var8: Null<Float> = cast 1;
+        var var9: Null<Int>;
         if (this.big) {
             var9 = Const.DP_FOREGROUND_FX;
         } else {
@@ -66,8 +66,8 @@ class PrisonBatCine extends Entity {
     }
 
     public override function postUpdate(): Void {
-        var var2: Float;
         super.postUpdate();
+        var var2: Float;
         if (this.big) {
             var2 = 2.3;
         } else {
@@ -77,14 +77,13 @@ class PrisonBatCine extends Entity {
     }
 
     public override function onTouch(e: Entity): Void {
-        var var16: Bool;
-        var var48: Bool;
-        var var53: Int;
         super.onTouch(e);
+        var var48: Bool;
         if (Std.is(e, en.Mob) && e.canBeHitBy(this) && e.isOpponent(this._level.game.hero) && e._targetable) {
             var cd2: tool.Cooldown = this.cd;
             var var30: Int = 1113587712 | (e.__uid & 2097151);
             var var31: Float = 0.2 * this.cd.baseFps;
+            var var16: Bool;
             if (cd2.fastCheck.exists(var30)) {
                 var16 = true;
             } else {
@@ -97,6 +96,7 @@ class PrisonBatCine extends Entity {
         }
         if (var48) {
             var gameHero: en.Hero = this._level.game.hero;
+            var var53: Int;
             if (e == null) {
                 var53 = gameHero.dir;
             } else {

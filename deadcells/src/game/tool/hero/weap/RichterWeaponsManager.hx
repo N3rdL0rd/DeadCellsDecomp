@@ -30,62 +30,10 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
     }
 
     public override function onWeaponUse(w: tool.Cooldown.Weapon, slot: Int): Void {
-        var var9: User;
-        var parent3: tool.Controller;
-        var var31: Int;
-        var var85: Bool;
-        var var89: Int;
-        var var36: Bool;
-        var var101: Int;
-        var var38: Bool;
-        var var77: Float;
-        var parent2: tool.Controller;
-        var var140: Int;
-        var var150: Bool;
-        var var154: Int;
-        var var41: Bool;
-        var var166: Int;
-        var var43: Bool;
-        var var204: Float;
-        var parentGc: GamePad;
-        var var214: Float;
-        var var215: Float;
-        var var218: Int;
-        var var227: Float;
-        var var232: Float;
-        var var233: Float;
-        var hero3: en.Hero;
-        var heroController2: tool.Controller.ControllerAccess;
-        var var248: Int;
-        var movementSticks2: Array<Int>;
-        var leftDeadZone3: Null<Float>;
-        var parent4: tool.Controller;
-        var var269: Int;
-        var var279: Bool;
-        var var283: Int;
-        var var293: Bool;
-        var var297: Int;
-        var var307: Bool;
-        var var265: Float;
-        var parent5: tool.Controller;
-        var var339: Int;
-        var var349: Bool;
-        var var353: Int;
-        var var362: Bool;
-        var var366: Int;
-        var var376: Bool;
-        var var407: Float;
-        var parentGc2: GamePad;
-        var var418: Float;
-        var var419: Float;
-        var var426: Int;
-        var var436: Float;
-        var var441: Float;
-        var var443: Float;
-        var hero4: en.Hero;
         super.onWeaponUse(w, slot);
         if (slot == 0) {
             var hero2: en.Hero = this.hero;
+            var var9: User;
             if (hero2._level == null) {
                 var9 = null;
             } else {
@@ -100,15 +48,21 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
             var var4: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = heroController.getMovementSticks(null);
             var leftDeadZone2: Null<Float> = heroController.leftDeadZone;
+            var var77: Float;
             if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
+                var parent3: tool.Controller;
                 parent3 = heroController.parent;
+                var var31: Int;
                 var31 = parent3.get_bindings().primary[11];
+                var var85: Bool;
                 if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var31 >= 0) {
                     var85 = hxd.Key.isDown(var31);
                 } else {
                     var85 = false;
                 }
+                var var36: Bool;
                 if (!var85) {
+                    var var89: Int;
                     var89 = parent3.get_bindings().secondary[11];
                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var89 >= 0) {
                         var36 = hxd.Key.isDown(var89);
@@ -118,7 +72,9 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                 } else {
                     var36 = true;
                 }
+                var var38: Bool;
                 if (!var36) {
+                    var var101: Int;
                     var101 = parent3.get_bindings().third[11];
                     if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var101 >= 0) {
                         var38 = hxd.Key.isDown(var101);
@@ -131,14 +87,19 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                 if (!(!var38 && !parent3.padIsDown(parent3.get_bindings().padA[11]) && !parent3.padIsDown(parent3.get_bindings().padB[11])) || parent3.padIsDown(parent3.get_bindings().padC[11])) {
                     var77 = -1.0 * var4;
                 } else {
+                    var parent2: tool.Controller;
                     parent2 = heroController.parent;
+                    var var140: Int;
                     var140 = parent2.get_bindings().primary[13];
+                    var var150: Bool;
                     if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var140 >= 0) {
                         var150 = hxd.Key.isDown(var140);
                     } else {
                         var150 = false;
                     }
+                    var var41: Bool;
                     if (!var150) {
+                        var var154: Int;
                         var154 = parent2.get_bindings().secondary[13];
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var154 >= 0) {
                             var41 = hxd.Key.isDown(var154);
@@ -148,7 +109,9 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                     } else {
                         var41 = true;
                     }
+                    var var43: Bool;
                     if (!var41) {
+                        var var166: Int;
                         var166 = parent2.get_bindings().third[13];
                         if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var166 >= 0) {
                             var43 = hxd.Key.isDown(var166);
@@ -164,22 +127,30 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                         if (heroController.parent.gc == null) {
                             var77 = 0.0;
                         } else {
+                            var var204: Float;
                             var204 = 0.0;
                             for (var208 in movementSticks) {
+                                var parentGc: GamePad;
                                 parentGc = heroController.parent.gc;
+                                var var214: Float;
                                 if (leftDeadZone2 == null) {
                                     var214 = -1.0;
                                 } else {
+                                    var var215: Float;
                                     var215 = cast(leftDeadZone2, Float);
                                     var214 = (var215 < 0.0 ? 0.0 : (var215 > 1.0 ? 1.0 : var215));
                                 }
+                                var var233: Float;
                                 if (parentGc.device != null) {
+                                    var var218: Int;
                                     var218 = GamePad.MAPPING[var208];
+                                    var var227: Float;
                                     if (var218 > -1 && var218 < parentGc.device.values.length) {
                                         var227 = parentGc.device.values[var218];
                                     } else {
                                         var227 = 0.0;
                                     }
+                                    var var232: Float;
                                     if (var214 < 0.0) {
                                         var232 = parentGc.deadZone;
                                     } else {
@@ -199,25 +170,36 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                 var77 = 0.0;
             }
             if (var77 < 0.0) {
+                var hero3: en.Hero;
                 hero3 = this.hero;
                 if (hero3.onDirChange != null && hero3.dir != -1) {
                     hero3.onDirChange(-1);
                 }
                 hero3.dir = -1;
             } else {
+                var heroController2: tool.Controller.ControllerAccess;
                 heroController2 = this.hero.controller;
+                var var248: Int;
                 var248 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks2: Array<Int>;
                 movementSticks2 = heroController2.getMovementSticks(null);
+                var leftDeadZone3: Null<Float>;
                 leftDeadZone3 = heroController2.leftDeadZone;
+                var var265: Float;
                 if (!heroController2.manualLock && !heroController2.parent.isLocked && (heroController2.parent.exclusiveId == null || heroController2.parent.exclusiveId == heroController2.id) && !(Sys.time() < heroController2.parent.suspendTimer)) {
+                    var parent4: tool.Controller;
                     parent4 = heroController2.parent;
+                    var var269: Int;
                     var269 = parent4.get_bindings().primary[11];
+                    var var279: Bool;
                     if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var269 >= 0) {
                         var279 = hxd.Key.isDown(var269);
                     } else {
                         var279 = false;
                     }
+                    var var293: Bool;
                     if (!var279) {
+                        var var283: Int;
                         var283 = parent4.get_bindings().secondary[11];
                         if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var283 >= 0) {
                             var293 = hxd.Key.isDown(var283);
@@ -227,7 +209,9 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                     } else {
                         var293 = true;
                     }
+                    var var307: Bool;
                     if (!var293) {
+                        var var297: Int;
                         var297 = parent4.get_bindings().third[11];
                         if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var297 >= 0) {
                             var307 = hxd.Key.isDown(var297);
@@ -240,14 +224,19 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                     if (!(!var307 && !parent4.padIsDown(parent4.get_bindings().padA[11]) && !parent4.padIsDown(parent4.get_bindings().padB[11])) || parent4.padIsDown(parent4.get_bindings().padC[11])) {
                         var265 = -1.0 * var248;
                     } else {
+                        var parent5: tool.Controller;
                         parent5 = heroController2.parent;
+                        var var339: Int;
                         var339 = parent5.get_bindings().primary[13];
+                        var var349: Bool;
                         if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var339 >= 0) {
                             var349 = hxd.Key.isDown(var339);
                         } else {
                             var349 = false;
                         }
+                        var var362: Bool;
                         if (!var349) {
+                            var var353: Int;
                             var353 = parent5.get_bindings().secondary[13];
                             if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var353 >= 0) {
                                 var362 = hxd.Key.isDown(var353);
@@ -257,7 +246,9 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                         } else {
                             var362 = true;
                         }
+                        var var376: Bool;
                         if (!var362) {
+                            var var366: Int;
                             var366 = parent5.get_bindings().third[13];
                             if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var366 >= 0) {
                                 var376 = hxd.Key.isDown(var366);
@@ -273,22 +264,30 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                             if (heroController2.parent.gc == null) {
                                 var265 = 0.0;
                             } else {
+                                var var407: Float;
                                 var407 = 0.0;
                                 for (var411 in movementSticks2) {
+                                    var parentGc2: GamePad;
                                     parentGc2 = heroController2.parent.gc;
+                                    var var418: Float;
                                     if (leftDeadZone3 == null) {
                                         var418 = -1.0;
                                     } else {
+                                        var var419: Float;
                                         var419 = cast(leftDeadZone3, Float);
                                         var418 = (var419 < 0.0 ? 0.0 : (var419 > 1.0 ? 1.0 : var419));
                                     }
+                                    var var443: Float;
                                     if (parentGc2.device != null) {
+                                        var var426: Int;
                                         var426 = GamePad.MAPPING[var411];
+                                        var var436: Float;
                                         if (var426 > -1 && var426 < parentGc2.device.values.length) {
                                             var436 = parentGc2.device.values[var426];
                                         } else {
                                             var436 = 0.0;
                                         }
+                                        var var441: Float;
                                         if (var418 < 0.0) {
                                             var441 = parentGc2.deadZone;
                                         } else {
@@ -308,6 +307,7 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                     var265 = 0.0;
                 }
                 if (var265 > 0.0) {
+                    var hero4: en.Hero;
                     hero4 = this.hero;
                     if (hero4.onDirChange != null && hero4.dir != 1) {
                         hero4.onDirChange(1);

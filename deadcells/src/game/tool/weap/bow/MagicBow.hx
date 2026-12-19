@@ -16,11 +16,6 @@ class MagicBow extends tool.weap.BaseBow {
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
-        var arrowsToShoot: Float;
-        var pivot2: SpritePivot;
-        var var58: LibGroup;
-        var var169: LibGroup;
-        var var63: FrameData;
         this.owner._level.viewport.bumpDir(-this.owner.dir, cast 1);
         var arrowCount: Int = (cast(this.itemInf.props.count, Int) : Int) * (this.item.hasAffix("DoubleBullets") ? 2 : 1);
         var range: Null<Float> = this.itemInf.props.range;
@@ -34,6 +29,7 @@ class MagicBow extends tool.weap.BaseBow {
         var i: Int = 0;
         var hitEntityIds2: Array<Int> = this.hitEntityIds;
         (cast hitEntityIds2.splice(0, hitEntityIds2.length) : Array<Int>);
+        var arrowsToShoot: Float;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             arrowsToShoot = arrowCount;
         } else {
@@ -77,6 +73,7 @@ class MagicBow extends tool.weap.BaseBow {
                     bulletSpr.lib.addChild(bulletSpr);
                 }
                 if (bulletSpr.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = bulletSpr.pivot;
                     pivot2.centerFactorX = bulletSpr.lib.defaultCenterX;
                     pivot2.centerFactorY = bulletSpr.lib.defaultCenterY;
@@ -90,6 +87,7 @@ class MagicBow extends tool.weap.BaseBow {
             if (!bulletSpr.destroyed && bulletSpr.lib != null && bulletSpr.groupName != null) {
                 var lib3: SpriteLib = bulletSpr.lib;
                 var groupName2: String = bulletSpr.groupName;
+                var var58: LibGroup;
                 if (groupName2 == null) {
                     var58 = lib3.currentGroup;
                 } else {
@@ -98,11 +96,13 @@ class MagicBow extends tool.weap.BaseBow {
                 bulletSpr.group = var58;
                 var lib2: SpriteLib = bulletSpr.lib;
                 var groupName3: String = bulletSpr.groupName;
+                var var169: LibGroup;
                 if (groupName3 == null) {
                     var169 = lib2.currentGroup;
                 } else {
                     var169 = lib2.groups.get(groupName3);
                 }
+                var var63: FrameData;
                 if (var169 == null) {
                     var63 = null;
                 } else {

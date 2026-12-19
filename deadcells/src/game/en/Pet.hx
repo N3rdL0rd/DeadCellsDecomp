@@ -40,7 +40,6 @@ class Pet extends Entity {
     public var canBePet: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, p: Entity, i: tool.InventItem) {
-        var var35: Int;
         super(lvl, x, y);
         this.parent = p;
         this.item = i;
@@ -55,6 +54,7 @@ class Pet extends Entity {
         for (e_it in (cast pr.Level.inlineL41(this._level.entitiesByClass, 48197) : Array<en.Pet>)) {
             e = e_it;
             if (e.life > 0 && !e.destroyed) {
+                var var35: Int;
                 var35 = i1;
                 i1++;
                 e.petIdx = var35;
@@ -112,23 +112,23 @@ class Pet extends Entity {
     }
 
     public function depop(): Void {
-        var oldSkill: OldSkill;
-        var oldCD: Float;
-        var rep: tool.InventItem;
-        var s: OldSkill;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(236978176, 1.0, false);
         this.destroy();
         for (i in (cast (cast this.parent : en.Hero).inventory.items : Array<tool.InventItem>)) {
             if (i.hasTag("PetBuff") && i.permanentId == this.item.permanentId) {
+                var oldCD: Float;
                 if ((cast this.parent : en.Hero).activeSkillsManager.getOldSkill(i) != null) {
+                    var oldSkill: OldSkill;
                     oldSkill = (cast this.parent : en.Hero).activeSkillsManager.getOldSkill(i);
                     oldCD = oldSkill.framesToSec(oldSkill.coolDownF);
                 } else {
                     oldCD = 0.0;
                 }
+                var rep: tool.InventItem;
                 rep = (cast this.parent : en.Hero).transformInventoryItem(i, null);
                 if (rep != null) {
+                    var s: OldSkill;
                     s = (cast this.parent : en.Hero).activeSkillsManager.getOldSkill(rep);
                     if (s != null && oldCD < s.framesToSec(s.coolDownMaxF)) {
                         (cast this.parent : en.Hero).startCooldownForItem(rep, null);

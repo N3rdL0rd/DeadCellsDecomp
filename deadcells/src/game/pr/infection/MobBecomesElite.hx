@@ -181,11 +181,6 @@ class MobBecomesElite extends pr.InfectionRule {
 
     public function onCompleteSpawnElite(): Void {
         var var52: Bool;
-        var eliteCd: tool.Cooldown;
-        var var75: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var120: CdInst;
         if (this.currentMobTransformed != null) {
             var currentMobTransformed3: en.Mob = this.currentMobTransformed;
             var52 = currentMobTransformed3.life > 0 && !currentMobTransformed3.destroyed;
@@ -207,8 +202,11 @@ class MobBecomesElite extends pr.InfectionRule {
             }
             elite.lockAiS(2.0);
             if (this.currentMobTransformed.cd.fastCheck.exists(190840832)) {
+                var eliteCd: tool.Cooldown;
                 eliteCd = elite.cd;
+                var var75: Float;
                 var75 = Math.ffloor(99999.0 * elite.cd.baseFps * 1000.0) / 1000.0;
+                var get2: tool.Cooldown.CdInst;
                 get2 = eliteCd.fastCheck.get(190840832);
                 if (get2 != null && var75 < get2.frames && false) {
                 } else {
@@ -222,6 +220,7 @@ class MobBecomesElite extends pr.InfectionRule {
                         if (get2 != null) {
                             get2.frames = var75;
                         } else {
+                            var cdInst: tool.Cooldown.CdInst;
                             cdInst = new tool.Cooldown.CdInst(190840832, var75);
                             eliteCd.fastCheck.set(190840832, cdInst);
                             eliteCd.cdList.push(cdInst);
@@ -262,6 +261,7 @@ class MobBecomesElite extends pr.InfectionRule {
                 if (var105 <= 0.0) {
                     (null : () -> Dynamic)();
                 } else {
+                    var var120: CdInst;
                     var120 = cd2._getCdObject(738197504);
                     if (var120 == null) {
                         throw 'cannot bind onComplete(${738197504}): cooldown ${738197504} isn\'t running';

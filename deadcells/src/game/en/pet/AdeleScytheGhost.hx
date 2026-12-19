@@ -48,18 +48,6 @@ class AdeleScytheGhost extends en.Mob {
     public var walkAnimSpd: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem, sprData: SprData) {
-        var var91: Float;
-        var var45: String;
-        var var35: Array<Float>;
-        var var107: Float;
-        var var38: Float;
-        var var117: Float;
-        var var129: Float;
-        var var142: Float;
-        var var160: Float;
-        var var176: Float;
-        var var184: Float;
-        var hpMul: Float;
         this.walkAnim = null;
         this.chargeAnim = null;
         this.flyingOffsetCy = -2;
@@ -93,6 +81,7 @@ class AdeleScytheGhost extends en.Mob {
             sprDataMob2._infos = Data.mob.byId.get(sprDataMob2.type);
         }
         var life2: Dynamic = sprDataMob2._infos.life;
+        var var91: Float;
         if (life2 == null) {
             var91 = 0.0;
         } else {
@@ -107,6 +96,7 @@ class AdeleScytheGhost extends en.Mob {
                         if (var32 != String) {
                             var91 = 0.0;
                         } else {
+                            var var45: String;
                             if (life2 == null) {
                                 var45 = null;
                             } else {
@@ -115,18 +105,24 @@ class AdeleScytheGhost extends en.Mob {
                             var91 = cast(Std.parseInt("0x" + var45.substr(1, 999)), Int);
                         }
                     } else {
+                        var var35: Array<Float>;
                         var35 = life2;
                         if (var35.length == 1) {
                             if (!false && !Cdb.NO_RANDOM) {
+                                var var107: Float;
                                 var107 = var35[0];
+                                var var38: Float;
                                 if (null == null) {
                                     var38 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
+                                    var var117: Float;
                                     var117 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var117;
                                     var38 = 0.9 + ((Std.int(var117) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
+                                var var129: Float;
                                 var129 = var107 * var38;
+                                var var142: Float;
                                 if (Type.typeof(var35[0]) == Type.ValueType.TInt) {
                                     var142 = Std.int((var129 > 0.0 ? var129 + 0.5 : (var129 < 0.0 ? var129 - 0.5 : 0.0)));
                                 } else {
@@ -141,10 +137,13 @@ class AdeleScytheGhost extends en.Mob {
                                 var91 = (var35[0] + var35[1]) * 0.5;
                             } else {
                                 if (null == null) {
+                                    var var160: Float;
                                     var160 = var35[0];
                                     var91 = var160 + Math.random() * (var35[1] - var160);
                                 } else {
+                                    var var176: Float;
                                     var176 = var35[0];
+                                    var var184: Float;
                                     var184 = (null.seed * 16807.0) % 2147483647.0;
                                     null.seed = var184;
                                     var91 = var176 + ((Std.int(var184) & 1073741823) : Int) % 10007 / 10007.0 * (var35[1] - var176);
@@ -158,6 +157,7 @@ class AdeleScytheGhost extends en.Mob {
         }
         var minHpMul2: Float = this.minHpMul;
         var maxHpMul2: Float = this.maxHpMul;
+        var hpMul: Float;
         if (var91 < minHpMul2) {
             hpMul = minHpMul2;
         } else {
@@ -253,17 +253,6 @@ class AdeleScytheGhost extends en.Mob {
     }
 
     public override function initGfx(): Void {
-        var var65: (Void -> Void);
-        var var29: h2d.col.IPoint;
-        var frameData3: FrameData;
-        var realX3: Float;
-        var realY3: Float;
-        var realWid3: Float;
-        var realHei3: Float;
-        var var169: h2d.col.IPoint;
-        var rawTileWidth2: Float;
-        var rawTileHeight2: Float;
-        var var39: h3d.mat.Texture;
         super.initGfx();
         if (this.sprData != null && this.sprData.lib != null) {
             super.initSprite(this.sprData.lib, null, 0.5, this.sprData.pivotY, Const.DP_ROOM_MAIN, true, null, null);
@@ -279,6 +268,7 @@ class AdeleScytheGhost extends en.Mob {
             var walkAnim2: String = this.walkAnim;
             var walkAnimSpd2: Null<Float> = this.walkAnimSpd;
             var var20: (Void -> (Void -> Bool)) = () -> this.isWalking;
+            var var65: (Void -> Void);
             var65 = var20;
             anim.registerStateAnim(walkAnim2, 1, walkAnimSpd2, null, var65);
         }
@@ -287,6 +277,7 @@ class AdeleScytheGhost extends en.Mob {
         }
         var spr4: HSprite = this.spr;
         var spr2: HSprite = this.spr;
+        var var29: h2d.col.IPoint;
         if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null && spr2.frameData != null) {
             var frameData2: FrameData = spr2.frameData;
             spr2.rawTile.setPosition(frameData2.x, frameData2.y);
@@ -322,15 +313,22 @@ class AdeleScytheGhost extends en.Mob {
         spr2.rawTile.dx = var29.x;
         spr2.rawTile.dy = var29.y;
         var rawTileInnerTex: h3d.mat.Texture = spr2.rawTile.innerTex;
+        var var39: h3d.mat.Texture;
         if (this.copiedNrmShader == null) {
             var spr3: HSprite = this.spr;
+            var var169: h2d.col.IPoint;
             if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
+                var frameData3: FrameData;
                 frameData3 = spr3.frameData;
                 spr3.rawTile.setPosition(frameData3.x, frameData3.y);
                 spr3.rawTile.setSize(frameData3.wid, frameData3.hei);
+                var realX3: Float;
                 realX3 = frameData3.realX;
+                var realY3: Float;
                 realY3 = frameData3.realY;
+                var realWid3: Float;
                 realWid3 = frameData3.realWid;
+                var realHei3: Float;
                 realHei3 = frameData3.realHei;
                 var169 = new h2d.col.IPoint();
                 if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
@@ -343,7 +341,9 @@ class AdeleScytheGhost extends en.Mob {
                     }
                 }
             } else {
+                var rawTileWidth2: Float;
                 rawTileWidth2 = spr3.rawTile.width;
+                var rawTileHeight2: Float;
                 rawTileHeight2 = spr3.rawTile.height;
                 var169 = new h2d.col.IPoint();
                 if (!spr3.pivot.isUndefined && !spr3.pivot.usingFactor) {
@@ -370,7 +370,6 @@ class AdeleScytheGhost extends en.Mob {
     }
 
     public override function initSkills(): Void {
-        var cdInst4: tool.Cooldown.CdInst;
         super.initSkills();
         this.chargeInf = super.getOldSkillInfos("charge");
         this.charge = super.createOldMobSkill(this.chargeInf);
@@ -551,6 +550,7 @@ class AdeleScytheGhost extends en.Mob {
         this.teleportInf = super.getOldSkillInfos("teleport");
         this.teleport = super.createOldMobSkill(this.teleportInf);
         this.teleport.interruptOnNoTarget = false;
+        var cdInst4: tool.Cooldown.CdInst;
         this.teleport.dynOnChargeStart = function() {
         var var14: (Void -> Float);
         var cdInst4: ((Float) -> Void);
@@ -2090,308 +2090,9 @@ class AdeleScytheGhost extends en.Mob {
     }
 
     public function getDangerousMobs(): Array<en.Mob> {
-        var var8: tool.Team.TeamMobIterator;
-        var teamOpposingTeams: Array<tool.Team>;
-        var var17: pr.Level;
-        var viewport2: Viewport;
-        var eCx2: Int;
-        var eCx: Float;
-        var eXr: Float;
-        var var99: Float;
-        var x2: Float;
-        var var101: Float;
-        var var102: Float;
-        var wid5: Int;
-        var eCy: Int;
-        var eCy2: Float;
-        var eYr2: Float;
-        var var112: Float;
-        var eHei: Float;
-        var var115: Float;
-        var y2: Float;
-        var var117: Float;
-        var var119: Float;
-        var hei2: Int;
-        var var22: Bool;
-        var parent3: Entity;
-        var is2: Bool;
-        var var28: Bool;
-        var var27: LevelMap;
-        var eCx3: Int;
-        var eCy3: Int;
-        var wid2: Int;
-        var eCx4: Int;
-        var var149: Int;
-        var eCy4: Int;
-        var var159: Bool;
-        var cx2: Int;
-        var cx3: Float;
-        var xr2: Float;
-        var var168: Int;
-        var cy2: Int;
-        var cy3: Float;
-        var yr2: Float;
-        var var174: Float;
-        var hei3: Float;
-        var var181: Int;
-        var eCx5: Int;
-        var eCx6: Float;
-        var eXr2: Float;
-        var var190: Int;
-        var eCy5: Int;
-        var eCy6: Float;
-        var eYr: Float;
-        var var195: Float;
-        var eHei2: Float;
-        var var201: Int;
-        var var202: Int;
-        var var39: Int;
-        var var40: Int;
-        var var41: Int;
-        var var204: LevelMap;
-        var wid3: Int;
-        var var223: Bool;
-        var wid6: Int;
-        var var30: LevelMap;
-        var var238: Int;
-        var var45: Int;
-        var var240: Int;
-        var var47: Bool;
-        var var243: Array<SpotFlags>;
-        var var48: SpotFlags;
-        var var248: Int;
-        var var254: LevelMap;
-        var wid7: Int;
-        var var276: Bool;
-        var wid8: Int;
-        var var46: LevelMap;
-        var var291: Int;
-        var var292: Int;
-        var var294: Int;
-        var var50: Bool;
-        var var297: Array<SpotFlags>;
-        var var299: SpotFlags;
-        var var303: Int;
-        var var308: Bool;
-        var var311: Int;
-        var var312: Int;
-        var var314: Int;
-        var var315: Int;
-        var var316: Bool;
-        var var317: Int;
-        var var318: Int;
-        var var319: Int;
-        var var320: Int;
-        var var322: Int;
-        var var326: Int;
-        var var54: Int;
-        var var55: Int;
-        var var327: Bool;
-        var var58: Int;
-        var var330: LevelMap;
-        var wid4: Int;
-        var var57: Bool;
-        var wid9: Int;
-        var var362: LevelMap;
-        var var364: Int;
-        var var63: Int;
-        var var366: Int;
-        var var64: Bool;
-        var var369: Array<SpotFlags>;
-        var var371: SpotFlags;
-        var var375: Int;
-        var var381: Int;
-        var var387: Int;
-        var var390: LevelMap;
-        var wid10: Int;
-        var var412: Bool;
-        var wid11: Int;
-        var var426: LevelMap;
-        var var428: Int;
-        var var429: Int;
-        var var431: Int;
-        var var434: Bool;
-        var var435: Array<SpotFlags>;
-        var var437: SpotFlags;
-        var var441: Int;
-        var var447: Int;
-        var var451: Int;
-        var var452: Int;
-        var var453: Int;
-        var var454: Int;
-        var isPositionEmpty2: ((Int, Int) -> Bool);
-        var var458: Int;
-        var var459: Int;
-        var var461: Int;
-        var var463: Int;
-        var var464: Bool;
-        var var465: Int;
-        var var466: Int;
-        var var467: Int;
-        var var468: Int;
-        var var472: Int;
-        var var476: Int;
-        var var477: Int;
-        var var478: Int;
-        var var479: Bool;
-        var var482: Int;
-        var var484: Bool;
-        var var486: Int;
-        var var492: Int;
-        var var494: Bool;
-        var var496: Int;
-        var is3: Bool;
-        var var528: Bool;
-        var var508: LevelMap;
-        var eCx7: Int;
-        var eCy7: Int;
-        var wid12: Int;
-        var eCx8: Int;
-        var var531: Int;
-        var eCy8: Int;
-        var var544: Bool;
-        var cx4: Int;
-        var cx5: Float;
-        var xr3: Float;
-        var var553: Int;
-        var cy4: Int;
-        var cy5: Float;
-        var yr3: Float;
-        var var559: Float;
-        var hei4: Float;
-        var var566: Int;
-        var eCx9: Int;
-        var eCx10: Float;
-        var eXr3: Float;
-        var var575: Int;
-        var eCy9: Int;
-        var eCy10: Float;
-        var eYr3: Float;
-        var var581: Float;
-        var eHei3: Float;
-        var var588: Int;
-        var var589: Int;
-        var var590: Int;
-        var var591: Int;
-        var var592: Int;
-        var var594: LevelMap;
-        var wid13: Int;
-        var var616: Bool;
-        var wid14: Int;
-        var var630: LevelMap;
-        var var636: Array<Int>;
-        var var637: Int;
-        var var639: Int;
-        var var641: Int;
-        var var685: Bool;
-        var var687: LevelMap;
-        var var689: Int;
-        var wid15: Int;
-        var var692: Int;
-        var var695: Bool;
-        var fastSpots2: Array<SpotFlags>;
-        var var698: SpotFlags;
-        var var702: Int;
-        var var708: LevelMap;
-        var wid16: Int;
-        var var730: Bool;
-        var wid17: Int;
-        var var744: LevelMap;
-        var var750: Array<Int>;
-        var var751: Int;
-        var var753: Int;
-        var var755: Int;
-        var var799: Bool;
-        var var801: LevelMap;
-        var var803: Int;
-        var wid18: Int;
-        var var806: Int;
-        var var809: Bool;
-        var fastSpots3: Array<SpotFlags>;
-        var var812: SpotFlags;
-        var var816: Int;
-        var var821: Bool;
-        var var824: Int;
-        var var825: Int;
-        var var827: Int;
-        var var829: Int;
-        var var830: Bool;
-        var var831: Int;
-        var var832: Int;
-        var var833: Int;
-        var var834: Int;
-        var var838: Int;
-        var var842: Int;
-        var var843: Int;
-        var var844: Int;
-        var var845: Bool;
-        var var848: Int;
-        var var851: LevelMap;
-        var wid19: Int;
-        var var873: Bool;
-        var wid20: Int;
-        var var887: LevelMap;
-        var var893: Array<Int>;
-        var var894: Int;
-        var var896: Int;
-        var var898: Int;
-        var var68: Bool;
-        var var942: LevelMap;
-        var var944: Int;
-        var wid21: Int;
-        var var947: Int;
-        var var69: Bool;
-        var fastSpots4: Array<SpotFlags>;
-        var var952: SpotFlags;
-        var var956: Int;
-        var var962: Int;
-        var var968: Int;
-        var var971: LevelMap;
-        var wid22: Int;
-        var var993: Bool;
-        var wid23: Int;
-        var var1007: LevelMap;
-        var var1013: Array<Int>;
-        var var1014: Int;
-        var var1016: Int;
-        var var1018: Int;
-        var var1062: Bool;
-        var var1064: LevelMap;
-        var var1066: Int;
-        var wid24: Int;
-        var var1069: Int;
-        var var1072: Bool;
-        var fastSpots5: Array<SpotFlags>;
-        var var1075: SpotFlags;
-        var var1079: Int;
-        var var1085: Int;
-        var var1089: Int;
-        var var1090: Int;
-        var var1091: Int;
-        var var1092: Int;
-        var isPositionEmptyWithoutOneWay2: ((Int, Int) -> Bool);
-        var var1097: Int;
-        var var1098: Int;
-        var var1100: Int;
-        var var1102: Int;
-        var var1103: Bool;
-        var var1104: Int;
-        var var1105: Int;
-        var var1106: Int;
-        var var1107: Int;
-        var var1111: Int;
-        var var1115: Int;
-        var var1116: Int;
-        var var1117: Int;
-        var var1118: Bool;
-        var var1121: Int;
-        var var1123: Bool;
-        var var1125: Int;
-        var var1131: Int;
-        var var1133: Bool;
-        var var1135: Int;
         var mobs: Array<en.Mob> = ([] : Array<en.Mob>);
         var parent2: Entity = this.parent;
+        var var8: tool.Team.TeamMobIterator;
         if (parent2._team == null) {
             var8 = null;
         } else {
@@ -2408,6 +2109,7 @@ class AdeleScytheGhost extends en.Mob {
                 break;
             }
             var team4: tool.Team = var8.team;
+            var teamOpposingTeams: Array<tool.Team>;
             teamOpposingTeams = cast var8.team.opposingTeams;
             var teamIdx2: Int = var8.teamIdx;
             if (teamOpposingTeams[var8.teamIdx] != null) {
@@ -2418,27 +2120,48 @@ class AdeleScytheGhost extends en.Mob {
                     break;
                 }
                 var e: en.Mob = var8.next();
+                var var22: Bool;
                 if (e.life > 0 && !e.destroyed) {
+                    var var17: pr.Level;
                     var17 = this._level;
+                    var viewport2: Viewport;
                     viewport2 = this._level.viewport;
+                    var eCx2: Int;
                     eCx2 = e.cx;
+                    var eCx: Float;
                     eCx = e.cx;
+                    var eXr: Float;
                     eXr = e.xr;
+                    var var99: Float;
                     var99 = (eCx + e.xr) * 24.0;
+                    var x2: Float;
                     x2 = viewport2.x;
+                    var var101: Float;
                     var101 = var99 - viewport2.x;
+                    var var102: Float;
                     var102 = (var101 < 0.0 ? -var101 : var101);
+                    var wid5: Int;
                     wid5 = viewport2.wid;
                     if (viewport2.wid >> 1 >= var102) {
+                        var eCy: Int;
                         eCy = e.cy;
+                        var eCy2: Float;
                         eCy2 = e.cy;
+                        var eYr2: Float;
                         eYr2 = e.yr;
+                        var var112: Float;
                         var112 = (eCy2 + e.yr) * 24.0;
+                        var eHei: Float;
                         eHei = e.hei;
+                        var var115: Float;
                         var115 = var112 - e.hei * 0.5;
+                        var y2: Float;
                         y2 = viewport2.y;
+                        var var117: Float;
                         var117 = var115 - viewport2.y;
+                        var var119: Float;
                         var119 = (var117 < 0.0 ? -var117 : var117);
+                        var hei2: Int;
                         hei2 = viewport2.hei;
                         var22 = var119 <= viewport2.hei >> 1;
                     } else {
@@ -2447,20 +2170,28 @@ class AdeleScytheGhost extends en.Mob {
                 } else {
                     var22 = false;
                 }
+                var var159: Bool;
                 if (var22 && e.canBeHitBy(this.parent) && this.parent.isOpponent(e) && e.canBeDetected()) {
+                    var parent3: Entity;
                     parent3 = this.parent;
+                    var is2: Bool;
                     is2 = Std.is(e, en.inter.Door);
+                    var var28: Bool;
                     if (!is2 && !Std.is(e, en.active.EtheralDoorSocle)) {
                         var28 = false;
                     } else {
+                        var var27: LevelMap;
                         if (parent3._level == null) {
                             var27 = null;
                         } else {
                             var27 = parent3._level.map;
                         }
+                        var eCx3: Int;
                         eCx3 = e.cx;
+                        var eCy3: Int;
                         eCy3 = e.cy;
                         if (eCx3 >= 0 && eCx3 < var27.wid && eCy3 >= 0 && eCy3 < var27.hei) {
+                            var wid2: Int;
                             wid2 = var27.wid;
                             var28 = var27.collisions[eCx3 + eCy3 * var27.wid] & 1 != 0;
                         } else {
@@ -2468,49 +2199,88 @@ class AdeleScytheGhost extends en.Mob {
                         }
                     }
                     if (var28) {
+                        var eCx4: Int;
                         eCx4 = e.cx;
+                        var var149: Int;
                         var149 = e.cx - 1;
+                        var eCy4: Int;
                         eCy4 = e.cy;
                         var159 = parent3.sightCheckCase(var149, e.cy, false, null) || parent3.sightCheckCase(e.cx + 1, e.cy, false, null);
                     } else {
+                        var cx2: Int;
                         cx2 = parent3.cx;
+                        var cx3: Float;
                         cx3 = parent3.cx;
+                        var xr2: Float;
                         xr2 = parent3.xr;
+                        var var168: Int;
                         var168 = Std.int((cx3 + parent3.xr) * 24.0 / 24.0);
+                        var cy2: Int;
                         cy2 = parent3.cy;
+                        var cy3: Float;
                         cy3 = parent3.cy;
+                        var yr2: Float;
                         yr2 = parent3.yr;
+                        var var174: Float;
                         var174 = (cy3 + parent3.yr) * 24.0;
+                        var hei3: Float;
                         hei3 = parent3.hei;
+                        var var181: Int;
                         var181 = Std.int((var174 - parent3.hei * 0.5) / 24.0);
+                        var eCx5: Int;
                         eCx5 = e.cx;
+                        var eCx6: Float;
                         eCx6 = e.cx;
+                        var eXr2: Float;
                         eXr2 = e.xr;
+                        var var190: Int;
                         var190 = Std.int((eCx6 + e.xr) * 24.0 / 24.0);
+                        var eCy5: Int;
                         eCy5 = e.cy;
+                        var eCy6: Float;
                         eCy6 = e.cy;
+                        var eYr: Float;
                         eYr = e.yr;
+                        var var195: Float;
                         var195 = (eCy6 + e.yr) * 24.0;
+                        var eHei2: Float;
                         eHei2 = e.hei;
+                        var var201: Int;
                         var201 = Std.int((var195 - e.hei * 0.5) / 24.0);
                         if (null != null) {
+                            var var202: Int;
                             var202 = var168;
+                            var var39: Int;
                             var39 = var181;
+                            var var40: Int;
                             var40 = var190;
+                            var var41: Int;
                             var41 = var201;
+                            var var204: LevelMap;
                             if (parent3._level == null) {
                                 var204 = null;
                             } else {
                                 var204 = parent3._level.map;
                             }
+                            var var30: LevelMap;
+                            var var238: Int;
+                            var var45: Int;
+                            var var240: Int;
+                            var var47: Bool;
+                            var var243: Array<SpotFlags>;
+                            var var48: SpotFlags;
+                            var var248: Int;
                             if (var168 >= 0 && var168 < var204.wid && var181 >= 0 && var181 < var204.hei) {
+                                var var223: Bool;
                                 if (var168 >= 0 && var168 < var204.wid && var181 >= 0 && var181 < var204.hei) {
+                                    var wid3: Int;
                                     wid3 = var204.wid;
                                     var223 = var204.collisions[var168 + var181 * var204.wid] & 1 != 0;
                                 } else {
                                     var223 = true;
                                 }
                                 if (var223) {
+                                    var wid6: Int;
                                     wid6 = var204.wid;
                                     if (var204.collisions[var168 + var181 * var204.wid] & 4 == 0) {
                                         if (parent3._level == null) {
@@ -2569,20 +2339,33 @@ class AdeleScytheGhost extends en.Mob {
                                     }
                                 }
                             }
+                            var var308: Bool;
                             if (var47) {
+                                var var254: LevelMap;
                                 if (parent3._level == null) {
                                     var254 = null;
                                 } else {
                                     var254 = parent3._level.map;
                                 }
+                                var var46: LevelMap;
+                                var var291: Int;
+                                var var292: Int;
+                                var var294: Int;
+                                var var50: Bool;
+                                var var297: Array<SpotFlags>;
+                                var var299: SpotFlags;
+                                var var303: Int;
                                 if (var190 >= 0 && var190 < var254.wid && var201 >= 0 && var201 < var254.hei) {
+                                    var var276: Bool;
                                     if (var190 >= 0 && var190 < var254.wid && var201 >= 0 && var201 < var254.hei) {
+                                        var wid7: Int;
                                         wid7 = var254.wid;
                                         var276 = var254.collisions[var190 + var201 * var254.wid] & 1 != 0;
                                     } else {
                                         var276 = true;
                                     }
                                     if (var276) {
+                                        var wid8: Int;
                                         wid8 = var254.wid;
                                         if (var254.collisions[var190 + var201 * var254.wid] & 4 == 0) {
                                             if (parent3._level == null) {
@@ -2648,10 +2431,15 @@ class AdeleScytheGhost extends en.Mob {
                             if (var308) {
                                 var159 = false;
                             } else {
+                                var var311: Int;
                                 var311 = var201 - var181;
+                                var var312: Int;
                                 var312 = var190 - var168;
+                                var var314: Int;
                                 var314 = (var311 < 0 ? -var311 : var311);
+                                var var315: Int;
                                 var315 = (var312 < 0 ? -var312 : var312);
+                                var var316: Bool;
                                 var316 = var314 > var315;
                                 if (var314 > var315) {
                                     var202 = var181;
@@ -2660,36 +2448,58 @@ class AdeleScytheGhost extends en.Mob {
                                     var41 = var190;
                                 }
                                 if (var40 < var202) {
+                                    var var317: Int;
                                     var317 = var202;
                                     var202 = var40;
                                     var40 = var317;
+                                    var var318: Int;
                                     var318 = var39;
                                     var39 = var41;
                                     var41 = var318;
                                 }
+                                var var319: Int;
                                 var319 = var40 - var202;
+                                var var320: Int;
                                 var320 = var41 - var39;
+                                var var322: Int;
                                 var322 = Math.floor((var41 - var39 < 0 ? -var320 : var320));
+                                var var326: Int;
                                 var326 = Math.floor(var319 / 2.0);
+                                var var54: Int;
                                 var54 = var39;
+                                var var55: Int;
                                 var55 = (var39 < var41 ? 1 : -1);
+                                var var327: Bool;
                                 var327 = true;
                                 if (var316) {
+                                    var var58: Int;
                                     var58 = var40 + 1;
                                     for (var328 in var202...var58) {
+                                        var var330: LevelMap;
                                         if (parent3._level == null) {
                                             var330 = null;
                                         } else {
                                             var330 = parent3._level.map;
                                         }
+                                        var var362: LevelMap;
+                                        var var364: Int;
+                                        var var63: Int;
+                                        var var366: Int;
+                                        var var64: Bool;
+                                        var var369: Array<SpotFlags>;
+                                        var var371: SpotFlags;
+                                        var var375: Int;
                                         if (var54 >= 0 && var54 < var330.wid && var328 >= 0 && var328 < var330.hei) {
+                                            var var57: Bool;
                                             if (var54 >= 0 && var54 < var330.wid && var328 >= 0 && var328 < var330.hei) {
+                                                var wid4: Int;
                                                 wid4 = var330.wid;
                                                 var57 = var330.collisions[var54 + var328 * var330.wid] & 1 != 0;
                                             } else {
                                                 var57 = true;
                                             }
                                             if (var57) {
+                                                var wid9: Int;
                                                 wid9 = var330.wid;
                                                 if (var330.collisions[var54 + var328 * var330.wid] & 4 == 0) {
                                                     if (parent3._level == null) {
@@ -2752,6 +2562,7 @@ class AdeleScytheGhost extends en.Mob {
                                             var327 = false;
                                             break;
                                         }
+                                        var var381: Int;
                                         var381 = var326 - var322;
                                         var326 = var381;
                                         if (var381 < 0) {
@@ -2760,21 +2571,34 @@ class AdeleScytheGhost extends en.Mob {
                                         }
                                     }
                                 } else {
+                                    var var387: Int;
                                     var387 = var40 + 1;
                                     for (var388 in var202...var387) {
+                                        var var390: LevelMap;
                                         if (parent3._level == null) {
                                             var390 = null;
                                         } else {
                                             var390 = parent3._level.map;
                                         }
+                                        var var426: LevelMap;
+                                        var var428: Int;
+                                        var var429: Int;
+                                        var var431: Int;
+                                        var var434: Bool;
+                                        var var435: Array<SpotFlags>;
+                                        var var437: SpotFlags;
+                                        var var441: Int;
                                         if (var388 >= 0 && var388 < var390.wid && var54 >= 0 && var54 < var390.hei) {
+                                            var var412: Bool;
                                             if (var388 >= 0 && var388 < var390.wid && var54 >= 0 && var54 < var390.hei) {
+                                                var wid10: Int;
                                                 wid10 = var390.wid;
                                                 var412 = var390.collisions[var388 + var54 * var390.wid] & 1 != 0;
                                             } else {
                                                 var412 = true;
                                             }
                                             if (var412) {
+                                                var wid11: Int;
                                                 wid11 = var390.wid;
                                                 if (var390.collisions[var388 + var54 * var390.wid] & 4 == 0) {
                                                     if (parent3._level == null) {
@@ -2837,6 +2661,7 @@ class AdeleScytheGhost extends en.Mob {
                                             var327 = false;
                                             break;
                                         }
+                                        var var447: Int;
                                         var447 = var326 - var322;
                                         var326 = var447;
                                         if (var447 < 0) {
@@ -2848,16 +2673,26 @@ class AdeleScytheGhost extends en.Mob {
                                 var159 = var327;
                             }
                         } else {
+                            var var451: Int;
                             var451 = var168;
+                            var var452: Int;
                             var452 = var181;
+                            var var453: Int;
                             var453 = var190;
+                            var var454: Int;
                             var454 = var201;
+                            var isPositionEmpty2: ((Int, Int) -> Bool);
                             isPositionEmpty2 = parent3.isPositionEmpty;
                             if (isPositionEmpty2(var168, var181) && isPositionEmpty2(var190, var201)) {
+                                var var458: Int;
                                 var458 = var201 - var181;
+                                var var459: Int;
                                 var459 = var190 - var168;
+                                var var461: Int;
                                 var461 = (var458 < 0 ? -var458 : var458);
+                                var var463: Int;
                                 var463 = (var459 < 0 ? -var459 : var459);
+                                var var464: Bool;
                                 var464 = var461 > var463;
                                 if (var461 > var463) {
                                     var451 = var181;
@@ -2866,28 +2701,40 @@ class AdeleScytheGhost extends en.Mob {
                                     var454 = var190;
                                 }
                                 if (var453 < var451) {
+                                    var var465: Int;
                                     var465 = var451;
                                     var451 = var453;
                                     var453 = var465;
+                                    var var466: Int;
                                     var466 = var452;
                                     var452 = var454;
                                     var454 = var466;
                                 }
+                                var var467: Int;
                                 var467 = var453 - var451;
+                                var var468: Int;
                                 var468 = var454 - var452;
+                                var var472: Int;
                                 var472 = Math.floor((var454 - var452 < 0 ? -var468 : var468));
+                                var var476: Int;
                                 var476 = Math.floor(var467 / 2.0);
+                                var var477: Int;
                                 var477 = var452;
+                                var var478: Int;
                                 var478 = (var452 < var454 ? 1 : -1);
+                                var var479: Bool;
                                 var479 = true;
                                 if (var464) {
+                                    var var482: Int;
                                     var482 = var453 + 1;
                                     for (var483 in var451...var482) {
+                                        var var484: Bool;
                                         var484 = isPositionEmpty2(var477, var483);
                                         if (!var484) {
                                             var479 = false;
                                             break;
                                         }
+                                        var var486: Int;
                                         var486 = var476 - var472;
                                         var476 = var486;
                                         if (var486 < 0) {
@@ -2896,13 +2743,16 @@ class AdeleScytheGhost extends en.Mob {
                                         }
                                     }
                                 } else {
+                                    var var492: Int;
                                     var492 = var453 + 1;
                                     for (var493 in var451...var492) {
+                                        var var494: Bool;
                                         var494 = isPositionEmpty2(var493, var477);
                                         if (!var494) {
                                             var479 = false;
                                             break;
                                         }
+                                        var var496: Int;
                                         var496 = var476 - var472;
                                         var476 = var496;
                                         if (var496 < 0) {
@@ -2920,19 +2770,26 @@ class AdeleScytheGhost extends en.Mob {
                 } else {
                     var159 = false;
                 }
+                var var544: Bool;
                 if (var159) {
+                    var is3: Bool;
                     is3 = Std.is(e, en.inter.Door);
+                    var var528: Bool;
                     if (!is3 && !Std.is(e, en.active.EtheralDoorSocle)) {
                         var528 = false;
                     } else {
+                        var var508: LevelMap;
                         if (this._level == null) {
                             var508 = null;
                         } else {
                             var508 = this._level.map;
                         }
+                        var eCx7: Int;
                         eCx7 = e.cx;
+                        var eCy7: Int;
                         eCy7 = e.cy;
                         if (eCx7 >= 0 && eCx7 < var508.wid && eCy7 >= 0 && eCy7 < var508.hei) {
+                            var wid12: Int;
                             wid12 = var508.wid;
                             var528 = var508.collisions[eCx7 + eCy7 * var508.wid] & 1 != 0;
                         } else {
@@ -2940,49 +2797,86 @@ class AdeleScytheGhost extends en.Mob {
                         }
                     }
                     if (var528) {
+                        var eCx8: Int;
                         eCx8 = e.cx;
+                        var var531: Int;
                         var531 = e.cx - 1;
+                        var eCy8: Int;
                         eCy8 = e.cy;
                         var544 = super.sightCheckCase(var531, e.cy, false, null) || super.sightCheckCase(e.cx + 1, e.cy, false, null);
                     } else {
+                        var cx4: Int;
                         cx4 = this.cx;
+                        var cx5: Float;
                         cx5 = this.cx;
+                        var xr3: Float;
                         xr3 = this.xr;
+                        var var553: Int;
                         var553 = Std.int((cx5 + this.xr) * 24.0 / 24.0);
+                        var cy4: Int;
                         cy4 = this.cy;
+                        var cy5: Float;
                         cy5 = this.cy;
+                        var yr3: Float;
                         yr3 = this.yr;
+                        var var559: Float;
                         var559 = (cy5 + this.yr) * 24.0;
+                        var hei4: Float;
                         hei4 = this.hei;
+                        var var566: Int;
                         var566 = Std.int((var559 - this.hei * 0.5) / 24.0);
+                        var eCx9: Int;
                         eCx9 = e.cx;
+                        var eCx10: Float;
                         eCx10 = e.cx;
+                        var eXr3: Float;
                         eXr3 = e.xr;
+                        var var575: Int;
                         var575 = Std.int((eCx10 + e.xr) * 24.0 / 24.0);
+                        var eCy9: Int;
                         eCy9 = e.cy;
+                        var eCy10: Float;
                         eCy10 = e.cy;
+                        var eYr3: Float;
                         eYr3 = e.yr;
+                        var var581: Float;
                         var581 = (eCy10 + e.yr) * 24.0;
+                        var eHei3: Float;
                         eHei3 = e.hei;
+                        var var588: Int;
                         var588 = Std.int((var581 - e.hei * 0.5) / 24.0);
                         if (null != null) {
+                            var var589: Int;
                             var589 = var553;
+                            var var590: Int;
                             var590 = var566;
+                            var var591: Int;
                             var591 = var575;
+                            var var592: Int;
                             var592 = var588;
+                            var var594: LevelMap;
                             if (this._level == null) {
                                 var594 = null;
                             } else {
                                 var594 = this._level.map;
                             }
+                            var var630: LevelMap;
+                            var var636: Array<Int>;
+                            var var637: Int;
+                            var var639: Int;
+                            var var641: Int;
+                            var var685: Bool;
                             if (var553 >= 0 && var553 < var594.wid && var566 >= 0 && var566 < var594.hei) {
+                                var var616: Bool;
                                 if (var553 >= 0 && var553 < var594.wid && var566 >= 0 && var566 < var594.hei) {
+                                    var wid13: Int;
                                     wid13 = var594.wid;
                                     var616 = var594.collisions[var553 + var566 * var594.wid] & 1 != 0;
                                 } else {
                                     var616 = true;
                                 }
                                 if (var616) {
+                                    var wid14: Int;
                                     wid14 = var594.wid;
                                     if (var594.collisions[var553 + var566 * var594.wid] & 4 == 0) {
                                         if (this._level == null) {
@@ -3037,21 +2931,29 @@ class AdeleScytheGhost extends en.Mob {
                                     var685 = false;
                                 }
                             }
+                            var var695: Bool;
                             if (!var685) {
+                                var var687: LevelMap;
                                 if (this._level == null) {
                                     var687 = null;
                                 } else {
                                     var687 = this._level.map;
                                 }
+                                var var689: Int;
                                 var689 = cast(null, Int);
+                                var wid15: Int;
                                 wid15 = var687.wid;
+                                var var692: Int;
                                 var692 = var553 + var566 * var687.wid;
                                 if (var692 >= var687.fastSpots.length) {
                                     var695 = false;
                                 } else {
+                                    var fastSpots2: Array<SpotFlags>;
                                     fastSpots2 = cast var687.fastSpots;
+                                    var var698: SpotFlags;
                                     var698 = var687.fastSpots[var692];
                                     if (var698 != null) {
+                                        var var702: Int;
                                         if (var689 > 31) {
                                             var702 = var698.high;
                                         } else {
@@ -3065,20 +2967,31 @@ class AdeleScytheGhost extends en.Mob {
                             } else {
                                 var695 = true;
                             }
+                            var var821: Bool;
                             if (var695) {
+                                var var708: LevelMap;
                                 if (this._level == null) {
                                     var708 = null;
                                 } else {
                                     var708 = this._level.map;
                                 }
+                                var var744: LevelMap;
+                                var var750: Array<Int>;
+                                var var751: Int;
+                                var var753: Int;
+                                var var755: Int;
+                                var var799: Bool;
                                 if (var575 >= 0 && var575 < var708.wid && var588 >= 0 && var588 < var708.hei) {
+                                    var var730: Bool;
                                     if (var575 >= 0 && var575 < var708.wid && var588 >= 0 && var588 < var708.hei) {
+                                        var wid16: Int;
                                         wid16 = var708.wid;
                                         var730 = var708.collisions[var575 + var588 * var708.wid] & 1 != 0;
                                     } else {
                                         var730 = true;
                                     }
                                     if (var730) {
+                                        var wid17: Int;
                                         wid17 = var708.wid;
                                         if (var708.collisions[var575 + var588 * var708.wid] & 4 == 0) {
                                             if (this._level == null) {
@@ -3133,21 +3046,29 @@ class AdeleScytheGhost extends en.Mob {
                                         var799 = false;
                                     }
                                 }
+                                var var809: Bool;
                                 if (!var799) {
+                                    var var801: LevelMap;
                                     if (this._level == null) {
                                         var801 = null;
                                     } else {
                                         var801 = this._level.map;
                                     }
+                                    var var803: Int;
                                     var803 = cast(null, Int);
+                                    var wid18: Int;
                                     wid18 = var801.wid;
+                                    var var806: Int;
                                     var806 = var575 + var588 * var801.wid;
                                     if (var806 >= var801.fastSpots.length) {
                                         var809 = false;
                                     } else {
+                                        var fastSpots3: Array<SpotFlags>;
                                         fastSpots3 = cast var801.fastSpots;
+                                        var var812: SpotFlags;
                                         var812 = var801.fastSpots[var806];
                                         if (var812 != null) {
+                                            var var816: Int;
                                             if (var803 > 31) {
                                                 var816 = var812.high;
                                             } else {
@@ -3168,10 +3089,15 @@ class AdeleScytheGhost extends en.Mob {
                             if (var821) {
                                 var544 = false;
                             } else {
+                                var var824: Int;
                                 var824 = var588 - var566;
+                                var var825: Int;
                                 var825 = var575 - var553;
+                                var var827: Int;
                                 var827 = (var824 < 0 ? -var824 : var824);
+                                var var829: Int;
                                 var829 = (var825 < 0 ? -var825 : var825);
+                                var var830: Bool;
                                 var830 = var827 > var829;
                                 if (var827 > var829) {
                                     var589 = var566;
@@ -3180,36 +3106,56 @@ class AdeleScytheGhost extends en.Mob {
                                     var592 = var575;
                                 }
                                 if (var591 < var589) {
+                                    var var831: Int;
                                     var831 = var589;
                                     var589 = var591;
                                     var591 = var831;
+                                    var var832: Int;
                                     var832 = var590;
                                     var590 = var592;
                                     var592 = var832;
                                 }
+                                var var833: Int;
                                 var833 = var591 - var589;
+                                var var834: Int;
                                 var834 = var592 - var590;
+                                var var838: Int;
                                 var838 = Math.floor((var592 - var590 < 0 ? -var834 : var834));
+                                var var842: Int;
                                 var842 = Math.floor(var833 / 2.0);
+                                var var843: Int;
                                 var843 = var590;
+                                var var844: Int;
                                 var844 = (var590 < var592 ? 1 : -1);
+                                var var845: Bool;
                                 var845 = true;
                                 if (var830) {
+                                    var var848: Int;
                                     var848 = var591 + 1;
                                     for (var849 in var589...var848) {
+                                        var var851: LevelMap;
                                         if (this._level == null) {
                                             var851 = null;
                                         } else {
                                             var851 = this._level.map;
                                         }
+                                        var var887: LevelMap;
+                                        var var893: Array<Int>;
+                                        var var894: Int;
+                                        var var896: Int;
+                                        var var898: Int;
+                                        var var68: Bool;
                                         if (var843 >= 0 && var843 < var851.wid && var849 >= 0 && var849 < var851.hei) {
+                                            var var873: Bool;
                                             if (var843 >= 0 && var843 < var851.wid && var849 >= 0 && var849 < var851.hei) {
+                                                var wid19: Int;
                                                 wid19 = var851.wid;
                                                 var873 = var851.collisions[var843 + var849 * var851.wid] & 1 != 0;
                                             } else {
                                                 var873 = true;
                                             }
                                             if (var873) {
+                                                var wid20: Int;
                                                 wid20 = var851.wid;
                                                 if (var851.collisions[var843 + var849 * var851.wid] & 4 == 0) {
                                                     if (this._level == null) {
@@ -3264,21 +3210,29 @@ class AdeleScytheGhost extends en.Mob {
                                                 var68 = false;
                                             }
                                         }
+                                        var var69: Bool;
                                         if (!var68) {
+                                            var var942: LevelMap;
                                             if (this._level == null) {
                                                 var942 = null;
                                             } else {
                                                 var942 = this._level.map;
                                             }
+                                            var var944: Int;
                                             var944 = cast(null, Int);
+                                            var wid21: Int;
                                             wid21 = var942.wid;
+                                            var var947: Int;
                                             var947 = var843 + var849 * var942.wid;
                                             if (var947 >= var942.fastSpots.length) {
                                                 var69 = false;
                                             } else {
+                                                var fastSpots4: Array<SpotFlags>;
                                                 fastSpots4 = cast var942.fastSpots;
+                                                var var952: SpotFlags;
                                                 var952 = var942.fastSpots[var947];
                                                 if (var952 != null) {
+                                                    var var956: Int;
                                                     if (var944 > 31) {
                                                         var956 = var952.high;
                                                     } else {
@@ -3296,6 +3250,7 @@ class AdeleScytheGhost extends en.Mob {
                                             var845 = false;
                                             break;
                                         }
+                                        var var962: Int;
                                         var962 = var842 - var838;
                                         var842 = var962;
                                         if (var962 < 0) {
@@ -3304,21 +3259,32 @@ class AdeleScytheGhost extends en.Mob {
                                         }
                                     }
                                 } else {
+                                    var var968: Int;
                                     var968 = var591 + 1;
                                     for (var969 in var589...var968) {
+                                        var var971: LevelMap;
                                         if (this._level == null) {
                                             var971 = null;
                                         } else {
                                             var971 = this._level.map;
                                         }
+                                        var var1007: LevelMap;
+                                        var var1013: Array<Int>;
+                                        var var1014: Int;
+                                        var var1016: Int;
+                                        var var1018: Int;
+                                        var var1062: Bool;
                                         if (var969 >= 0 && var969 < var971.wid && var843 >= 0 && var843 < var971.hei) {
+                                            var var993: Bool;
                                             if (var969 >= 0 && var969 < var971.wid && var843 >= 0 && var843 < var971.hei) {
+                                                var wid22: Int;
                                                 wid22 = var971.wid;
                                                 var993 = var971.collisions[var969 + var843 * var971.wid] & 1 != 0;
                                             } else {
                                                 var993 = true;
                                             }
                                             if (var993) {
+                                                var wid23: Int;
                                                 wid23 = var971.wid;
                                                 if (var971.collisions[var969 + var843 * var971.wid] & 4 == 0) {
                                                     if (this._level == null) {
@@ -3373,21 +3339,29 @@ class AdeleScytheGhost extends en.Mob {
                                                 var1062 = false;
                                             }
                                         }
+                                        var var1072: Bool;
                                         if (!var1062) {
+                                            var var1064: LevelMap;
                                             if (this._level == null) {
                                                 var1064 = null;
                                             } else {
                                                 var1064 = this._level.map;
                                             }
+                                            var var1066: Int;
                                             var1066 = cast(null, Int);
+                                            var wid24: Int;
                                             wid24 = var1064.wid;
+                                            var var1069: Int;
                                             var1069 = var969 + var843 * var1064.wid;
                                             if (var1069 >= var1064.fastSpots.length) {
                                                 var1072 = false;
                                             } else {
+                                                var fastSpots5: Array<SpotFlags>;
                                                 fastSpots5 = cast var1064.fastSpots;
+                                                var var1075: SpotFlags;
                                                 var1075 = var1064.fastSpots[var1069];
                                                 if (var1075 != null) {
+                                                    var var1079: Int;
                                                     if (var1066 > 31) {
                                                         var1079 = var1075.high;
                                                     } else {
@@ -3405,6 +3379,7 @@ class AdeleScytheGhost extends en.Mob {
                                             var845 = false;
                                             break;
                                         }
+                                        var var1085: Int;
                                         var1085 = var842 - var838;
                                         var842 = var1085;
                                         if (var1085 < 0) {
@@ -3416,16 +3391,26 @@ class AdeleScytheGhost extends en.Mob {
                                 var544 = var845;
                             }
                         } else {
+                            var var1089: Int;
                             var1089 = var553;
+                            var var1090: Int;
                             var1090 = var566;
+                            var var1091: Int;
                             var1091 = var575;
+                            var var1092: Int;
                             var1092 = var588;
+                            var isPositionEmptyWithoutOneWay2: ((Int, Int) -> Bool);
                             isPositionEmptyWithoutOneWay2 = this.isPositionEmptyWithoutOneWay;
                             if (isPositionEmptyWithoutOneWay2(var553, var566) && isPositionEmptyWithoutOneWay2(var575, var588)) {
+                                var var1097: Int;
                                 var1097 = var588 - var566;
+                                var var1098: Int;
                                 var1098 = var575 - var553;
+                                var var1100: Int;
                                 var1100 = (var1097 < 0 ? -var1097 : var1097);
+                                var var1102: Int;
                                 var1102 = (var1098 < 0 ? -var1098 : var1098);
+                                var var1103: Bool;
                                 var1103 = var1100 > var1102;
                                 if (var1100 > var1102) {
                                     var1089 = var566;
@@ -3434,28 +3419,40 @@ class AdeleScytheGhost extends en.Mob {
                                     var1092 = var575;
                                 }
                                 if (var1091 < var1089) {
+                                    var var1104: Int;
                                     var1104 = var1089;
                                     var1089 = var1091;
                                     var1091 = var1104;
+                                    var var1105: Int;
                                     var1105 = var1090;
                                     var1090 = var1092;
                                     var1092 = var1105;
                                 }
+                                var var1106: Int;
                                 var1106 = var1091 - var1089;
+                                var var1107: Int;
                                 var1107 = var1092 - var1090;
+                                var var1111: Int;
                                 var1111 = Math.floor((var1092 - var1090 < 0 ? -var1107 : var1107));
+                                var var1115: Int;
                                 var1115 = Math.floor(var1106 / 2.0);
+                                var var1116: Int;
                                 var1116 = var1090;
+                                var var1117: Int;
                                 var1117 = (var1090 < var1092 ? 1 : -1);
+                                var var1118: Bool;
                                 var1118 = true;
                                 if (var1103) {
+                                    var var1121: Int;
                                     var1121 = var1091 + 1;
                                     for (var1122 in var1089...var1121) {
+                                        var var1123: Bool;
                                         var1123 = isPositionEmptyWithoutOneWay2(var1116, var1122);
                                         if (!var1123) {
                                             var1118 = false;
                                             break;
                                         }
+                                        var var1125: Int;
                                         var1125 = var1115 - var1111;
                                         var1115 = var1125;
                                         if (var1125 < 0) {
@@ -3464,13 +3461,16 @@ class AdeleScytheGhost extends en.Mob {
                                         }
                                     }
                                 } else {
+                                    var var1131: Int;
                                     var1131 = var1091 + 1;
                                     for (var1132 in var1089...var1131) {
+                                        var var1133: Bool;
                                         var1133 = isPositionEmptyWithoutOneWay2(var1132, var1116);
                                         if (!var1133) {
                                             var1118 = false;
                                             break;
                                         }
+                                        var var1135: Int;
                                         var1135 = var1115 - var1111;
                                         var1115 = var1135;
                                         if (var1135 < 0) {
@@ -3499,14 +3499,6 @@ class AdeleScytheGhost extends en.Mob {
     }
 
     public function getTeleportSpot(): { var x: Int; var y: Int; } {
-        var item2: { var x: Int; var y: Int; };
-        var viewport2: Viewport;
-        var var54: Float;
-        var var66: Float;
-        var var28: Bool;
-        var var75: tool.DecisionHelper.DecisionElement;
-        var var92: tool.DecisionHelper.DecisionElement;
-        var var132: tool.DecisionHelper.DecisionElement;
         if (this.parent.get_pf() == null) {
             return null;
         }
@@ -3518,15 +3510,21 @@ class AdeleScytheGhost extends en.Mob {
         var dhElementsCount: Int = dh.elementsCount;
         for (var41 in 0...dhElementsCount) {
             if (!dh.all[var41].out) {
+                var item2: { var x: Int; var y: Int; };
                 item2 = dh.all[var41].item;
+                var viewport2: Viewport;
                 viewport2 = this._level.viewport;
+                var var54: Float;
                 var54 = item2.x * 24 - viewport2.x;
+                var var28: Bool;
                 if (((viewport2.wid >> 1) + 100 : Float) >= (var54 < 0.0 ? -var54 : var54)) {
+                    var var66: Float;
                     var66 = item2.y * 24 - viewport2.y;
                     var28 = (var66 < 0.0 ? -var66 : var66) <= ((viewport2.hei >> 1) + 100 : Float);
                 } else {
                     var28 = false;
                 }
+                var var75: tool.DecisionHelper.DecisionElement;
                 var75 = dh.all[var41];
                 var75.score += (var28 ? 500.0 : 0.0);
             }
@@ -3534,6 +3532,7 @@ class AdeleScytheGhost extends en.Mob {
         var dhElementsCount2: Int = dh.elementsCount;
         for (var83 in 0...dhElementsCount2) {
             if (!dh.all[var83].out) {
+                var var92: tool.DecisionHelper.DecisionElement;
                 var92 = dh.all[var83];
                 var92.score += -Math.floor(Math.abs((cast dh.all[var83].item : { var x: Int; var y: Int; }).x - this.parent.cx) / 3.6);
             }
@@ -3542,6 +3541,7 @@ class AdeleScytheGhost extends en.Mob {
         for (var116 in 0...dhElementsCount3) {
             if (!dh.all[var116].out) {
                 dh.all[var116].item;
+                var var132: tool.DecisionHelper.DecisionElement;
                 var132 = dh.all[var116];
                 var132.score += Math.random() * 9.0;
             }

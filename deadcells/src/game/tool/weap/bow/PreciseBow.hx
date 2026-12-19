@@ -13,16 +13,6 @@ class PreciseBow extends tool.weap.BaseBow {
     }
 
     public override function onBowCharging(r: Float): Void {
-        var fullChargeRatio2: Float;
-        var var97: Bool;
-        var fullChargeRatio4: Float;
-        var propsScale3: Float;
-        var propsRange3: Float;
-        var var119: Int;
-        var ownerCd2: tool.Cooldown;
-        var var149: Float;
-        var var153: Bool;
-        var var178: Bool;
         super.onBowCharging(r);
         if (r >= 0.1 && !this.owner.cd._hasSetF(1533018112, 0.03 * this.owner.cd.baseFps, false)) {
             var fx2: Fx = this.owner._level.fx;
@@ -32,7 +22,9 @@ class PreciseBow extends tool.weap.BaseBow {
             var fullChargeRatio: Float = super.getFullChargeRatio();
             var propsScale: Float = cast(super.get_curSkillInf().props.scale, Float);
             var propsRange: Float = cast(super.get_curSkillInf().props.range, Float);
+            var var97: Bool;
             if (fullChargeRatio >= propsScale - propsRange) {
+                var fullChargeRatio2: Float;
                 fullChargeRatio2 = super.getFullChargeRatio();
                 var97 = cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) >= fullChargeRatio2;
             } else {
@@ -41,9 +33,13 @@ class PreciseBow extends tool.weap.BaseBow {
             var fullChargeRatio3: Float = super.getFullChargeRatio();
             var propsScale2: Float = cast(super.get_curSkillInf().props.scale, Float);
             var propsRange2: Float = cast(super.get_curSkillInf().props.range, Float);
+            var var119: Int;
             if (fullChargeRatio3 >= propsScale2 - propsRange2) {
+                var fullChargeRatio4: Float;
                 fullChargeRatio4 = super.getFullChargeRatio();
+                var propsScale3: Float;
                 propsScale3 = cast(super.get_curSkillInf().props.scale, Float);
+                var propsRange3: Float;
                 propsRange3 = cast(super.get_curSkillInf().props.range, Float);
                 if (propsScale3 + propsRange3 >= fullChargeRatio4) {
                     var119 = cast(super.get_curSkillInf().fxProps.fxOuterColor, Int);
@@ -58,13 +54,17 @@ class PreciseBow extends tool.weap.BaseBow {
         var fullChargeRatio5: Float = super.getFullChargeRatio();
         var propsScale4: Float = cast(super.get_curSkillInf().props.scale, Float);
         var propsRange4: Float = cast(super.get_curSkillInf().props.range, Float);
+        var var178: Bool;
         if (fullChargeRatio5 >= propsScale4 - propsRange4) {
             var fullChargeRatio6: Float = super.getFullChargeRatio();
             var propsScale5: Float = cast(super.get_curSkillInf().props.scale, Float);
             var propsRange5: Float = cast(super.get_curSkillInf().props.range, Float);
             if (propsScale5 + propsRange5 >= fullChargeRatio6) {
+                var ownerCd2: tool.Cooldown;
                 ownerCd2 = this.owner.cd;
+                var var149: Float;
                 var149 = 0.3 * this.owner.cd.baseFps;
+                var var153: Bool;
                 if (ownerCd2.fastCheck.exists(1535115264)) {
                     var153 = true;
                 } else {
@@ -89,23 +89,11 @@ class PreciseBow extends tool.weap.BaseBow {
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
-        var c: Null<Int>;
-        var var101: Bool;
-        var var23: en.BulletTail;
-        var var162: String;
-        var var168: LibGroup;
-        var pivot2: SpritePivot;
-        var var197: LibGroup;
-        var var201: LibGroup;
-        var var204: FrameData;
-        var var261: Null<Float>;
-        var fullChargeRatio14: Float;
-        var propsScale12: Float;
-        var propsRange12: Float;
         super.consumeAmmo();
         var fullChargeRatio: Float = super.getFullChargeRatio();
         var propsScale: Float = cast(super.get_curSkillInf().props.scale, Float);
         var propsRange: Float = cast(super.get_curSkillInf().props.range, Float);
+        var c: Null<Int>;
         if (fullChargeRatio >= propsScale - propsRange) {
             var fullChargeRatio2: Float = super.getFullChargeRatio();
             var propsScale2: Float = cast(super.get_curSkillInf().props.scale, Float);
@@ -122,6 +110,7 @@ class PreciseBow extends tool.weap.BaseBow {
         var fullChargeRatio3: Float = super.getFullChargeRatio();
         var propsScale3: Float = cast(super.get_curSkillInf().props.scale, Float);
         var propsRange3: Float = cast(super.get_curSkillInf().props.range, Float);
+        var var101: Bool;
         if (fullChargeRatio3 >= propsScale3 - propsRange3) {
             var fullChargeRatio4: Float = super.getFullChargeRatio();
             var101 = cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) >= fullChargeRatio4;
@@ -141,6 +130,7 @@ class PreciseBow extends tool.weap.BaseBow {
         var fullChargeRatio5: Float = super.getFullChargeRatio();
         var propsScale4: Float = cast(super.get_curSkillInf().props.scale, Float);
         var propsRange4: Float = cast(super.get_curSkillInf().props.range, Float);
+        var var23: en.BulletTail;
         if (fullChargeRatio5 >= propsScale4 - propsRange4) {
             var fullChargeRatio6: Float = super.getFullChargeRatio();
             var propsScale5: Float = cast(super.get_curSkillInf().props.scale, Float);
@@ -158,6 +148,7 @@ class PreciseBow extends tool.weap.BaseBow {
         var fullChargeRatio7: Float = super.getFullChargeRatio();
         var propsScale6: Float = cast(super.get_curSkillInf().props.scale, Float);
         var propsRange6: Float = cast(super.get_curSkillInf().props.range, Float);
+        var var162: String;
         if (fullChargeRatio7 >= propsScale6 - propsRange6) {
             var fullChargeRatio8: Float = super.getFullChargeRatio();
             var162 = (cast(super.get_curSkillInf().props.scale, Float) + cast(super.get_curSkillInf().props.range, Float) >= fullChargeRatio8 ? "markArrow" : "smallBolt");
@@ -168,6 +159,7 @@ class PreciseBow extends tool.weap.BaseBow {
         if (var162 == null || 0 < 0 || !lib2.groups.exists(var162) || (lib2.groups.get(var162) : LibGroup).frames.length <= 0) {
             throw "Unknown group " + var162;
         }
+        var var168: LibGroup;
         if (var162 == null) {
             var168 = lib2.currentGroup;
         } else {
@@ -191,6 +183,7 @@ class PreciseBow extends tool.weap.BaseBow {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = bSpr.pivot;
                 pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                 pivot2.centerFactorY = bSpr.lib.defaultCenterY;
@@ -204,6 +197,7 @@ class PreciseBow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib4: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
+            var var197: LibGroup;
             if (groupName2 == null) {
                 var197 = lib4.currentGroup;
             } else {
@@ -212,11 +206,13 @@ class PreciseBow extends tool.weap.BaseBow {
             bSpr.group = var197;
             var lib3: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
+            var var201: LibGroup;
             if (groupName3 == null) {
                 var201 = lib3.currentGroup;
             } else {
                 var201 = lib3.groups.get(groupName3);
             }
+            var var204: FrameData;
             if (var201 == null) {
                 var204 = null;
             } else {
@@ -242,6 +238,7 @@ class PreciseBow extends tool.weap.BaseBow {
         var fullChargeRatio9: Float = super.getFullChargeRatio();
         var propsScale7: Float = cast(super.get_curSkillInf().props.scale, Float);
         var propsRange7: Float = cast(super.get_curSkillInf().props.range, Float);
+        var var261: Null<Float>;
         if (fullChargeRatio9 >= propsScale7 - propsRange7) {
             var fullChargeRatio10: Float = super.getFullChargeRatio();
             var propsScale8: Float = cast(super.get_curSkillInf().props.scale, Float);
@@ -281,8 +278,11 @@ class PreciseBow extends tool.weap.BaseBow {
             var propsScale11: Float = cast(super.get_curSkillInf().props.scale, Float);
             var propsRange11: Float = cast(super.get_curSkillInf().props.range, Float);
             if (fullChargeRatio13 >= propsScale11 - propsRange11) {
+                var fullChargeRatio14: Float;
                 fullChargeRatio14 = super.getFullChargeRatio();
+                var propsScale12: Float;
                 propsScale12 = cast(super.get_curSkillInf().props.scale, Float);
+                var propsRange12: Float;
                 propsRange12 = cast(super.get_curSkillInf().props.range, Float);
                 if (propsScale12 + propsRange12 >= fullChargeRatio14) {
                     super.playHitSfx(null, null, false, null, null);

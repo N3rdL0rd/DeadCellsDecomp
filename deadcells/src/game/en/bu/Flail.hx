@@ -113,49 +113,20 @@ class Flail extends Entity {
     }
 
     public override function onTouch(e: Entity): Void {
-        var cd2: tool.Cooldown;
-        var var47: Int;
-        var var48: Float;
-        var var19: Bool;
-        var owner3: en.mob.OrbLauncher;
-        var var25: Array<Float>;
-        var var82: Float;
-        var var85: Float;
-        var var91: Float;
-        var var96: Float;
-        var var108: Float;
-        var var122: Float;
-        var var125: Float;
-        var var141: Float;
-        var var149: Float;
-        var owner2: en.mob.OrbLauncher;
-        var ad: tool.atk.AttackData;
-        var var181: Float;
-        var var187: Float;
-        var var197: Float;
-        var var203: Float;
-        var var213: Float;
-        var var226: Bool;
-        var owner4: en.mob.OrbLauncher;
-        var power2: Dynamic;
-        var owner5: en.mob.OrbLauncher;
-        var cd3: tool.Cooldown;
-        var var253: Int;
-        var var262: Float;
-        var var41: Bool;
-        var var286: Bool;
-        var owner6: en.mob.OrbLauncher;
-        var power3: Dynamic;
-        var owner7: en.mob.OrbLauncher;
         super.onTouch(e);
         if (!this.isLaunched) {
             return;
         }
         if (e._targetable && super.isOpponent(e)) {
+            var ad: tool.atk.AttackData;
             if (Std.is(e, en.Mob)) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var var47: Int;
                 var47 = -1600126976 | (e.__uid & 2097151);
+                var var48: Float;
                 var48 = cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * this.cd.baseFps;
+                var var19: Bool;
                 if (cd2.fastCheck.exists(var47)) {
                     var19 = true;
                 } else {
@@ -163,21 +134,29 @@ class Flail extends Entity {
                     var19 = false;
                 }
                 if (!var19) {
+                    var owner3: en.mob.OrbLauncher;
                     owner3 = this.owner;
+                    var var25: Array<Float>;
                     var25 = [80.0];
+                    var var82: Float;
                     if (var25.length == 1) {
                         if (Cdb.NO_RANDOM) {
                             var82 = var25[0];
                         } else {
+                            var var85: Float;
                             var85 = var25[0];
+                            var var91: Float;
                             if (null == null) {
                                 var91 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
+                                var var96: Float;
                                 var96 = (null.seed * 16807.0) % 2147483647.0;
                                 null.seed = var96;
                                 var91 = 0.9 + ((Std.int(var96) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
+                            var var108: Float;
                             var108 = var85 * var91;
+                            var var122: Float;
                             if (Type.typeof(var25[0]) == Type.ValueType.TInt) {
                                 var122 = Std.int((var108 > 0.0 ? var108 + 0.5 : (var108 < 0.0 ? var108 - 0.5 : 0.0)));
                             } else {
@@ -187,28 +166,38 @@ class Flail extends Entity {
                         }
                     } else {
                         if (null == null) {
+                            var var125: Float;
                             var125 = var25[0];
                             var82 = var125 + Math.random() * (var25[1] - var125);
                         } else {
+                            var var141: Float;
                             var141 = var25[0];
+                            var var149: Float;
                             var149 = (null.seed * 16807.0) % 2147483647.0;
                             null.seed = var149;
                             var82 = var141 + ((Std.int(var149) & 1073741823) : Int) % 10007 / 10007.0 * (var25[1] - var141);
                         }
                     }
+                    var owner2: en.mob.OrbLauncher;
                     owner2 = this.owner;
                     ad = tool.atk.AttackUtils.createFromHero(owner3, var82 / 2.0, Std.int((owner2.brutalityTier + owner2.survivalTier + owner2.tacticTier) / 3.0));
                     ad.carrier = this;
                     tool.atk.AttackUtils.hit(ad, e);
                 }
             } else {
+                var var226: Bool;
                 if (Std.is(e, en.Hero)) {
+                    var var181: Float;
                     if (e == null) {
                         var181 = 99999.0;
                     } else {
+                        var var187: Float;
                         var187 = (this.cx + this.xr) * 24.0;
+                        var var197: Float;
                         var197 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                        var var203: Float;
                         var203 = (e.cx + e.xr) * 24.0;
+                        var var213: Float;
                         var213 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                         var181 = Math.sqrt((var187 - var203) * (var187 - var203) + (var197 - var213) * (var197 - var213));
                     }
@@ -217,8 +206,11 @@ class Flail extends Entity {
                     var226 = false;
                 }
                 if (var226) {
+                    var owner4: en.mob.OrbLauncher;
                     owner4 = this.owner;
+                    var power2: Dynamic;
                     power2 = this.owner.getOldSkillInfos("launch").power;
+                    var owner5: en.mob.OrbLauncher;
                     owner5 = this.owner;
                     ad = tool.atk.AttackUtils.createFromMob(owner4, power2, Std.int((owner5.brutalityTier + owner5.survivalTier + owner5.tacticTier) / 3.0));
                     ad.carrier = this;
@@ -231,10 +223,15 @@ class Flail extends Entity {
                         this.hitByHero(e);
                     }
                 } else {
+                    var var286: Bool;
                     if (!Std.is(e, en.Hero)) {
+                        var cd3: tool.Cooldown;
                         cd3 = this.cd;
+                        var var253: Int;
                         var253 = -1600126976 | (e.__uid & 2097151);
+                        var var262: Float;
                         var262 = cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * this.cd.baseFps;
+                        var var41: Bool;
                         if (cd3.fastCheck.exists(var253)) {
                             var41 = true;
                         } else {
@@ -246,8 +243,11 @@ class Flail extends Entity {
                         var286 = false;
                     }
                     if (var286) {
+                        var owner6: en.mob.OrbLauncher;
                         owner6 = this.owner;
+                        var power3: Dynamic;
                         power3 = this.owner.getOldSkillInfos("launch").power;
+                        var owner7: en.mob.OrbLauncher;
                         owner7 = this.owner;
                         ad = tool.atk.AttackUtils.createFromMob(owner6, power3, Std.int((owner7.brutalityTier + owner7.survivalTier + owner7.tacticTier) / 3.0));
                         ad.carrier = this;
@@ -281,12 +281,12 @@ class Flail extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var var13: LevelMap;
         if (this.owner.launchAtk.chargeF > 0.0 && !this.isLaunched) {
             var owner3: en.mob.OrbLauncher = this.owner;
             var owner2: en.mob.OrbLauncher = this.owner;
             super.setPosPixel((owner3.cx + owner3.xr) * 24.0 + this.owner.dir * 24, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5 + 5.0);
         } else {
+            var var13: LevelMap;
             if (this._level == null) {
                 var13 = null;
             } else {
@@ -306,14 +306,10 @@ class Flail extends Entity {
     }
 
     public override function postUpdate(): Void {
-        var var5: Float;
-        var var81: Float;
-        var var85: Float;
-        var var139: Float;
-        var var152: Float;
         super.postUpdate();
         var glow2: HSprite = this.glow;
         glow2.posChanged = true;
+        var var5: Float;
         if (this.spr != null) {
             var5 = this.spr.x;
         } else {
@@ -333,9 +329,11 @@ class Flail extends Entity {
         if (!this.owner.destroyed && !this.isLaunched && this.owner.flail == this) {
             var spr2: HSprite = this.spr;
             var ownerLaunchAtk: tool.skill.OldMobSkill = this.owner.launchAtk;
+            var var81: Float;
             if (ownerLaunchAtk.chargeF <= 0.01) {
                 var81 = 1.0;
             } else {
+                var var85: Float;
                 var85 = 1.0 - ownerLaunchAtk.chargeF / (ownerLaunchAtk.chargeMaxF * ownerLaunchAtk.chargeMul);
                 var81 = (var85 < 0.0 ? 0.0 : (var85 > 1.0 ? 1.0 : var85));
             }
@@ -347,12 +345,14 @@ class Flail extends Entity {
         if (this.isLaunched && !this.cd._hasSetF(-1598029824, 0.01 * this.cd.baseFps, false)) {
             var ang: Float = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
             var fx2: Fx = this._level.fx;
+            var var139: Float;
             if (this.spr != null) {
                 var139 = this.spr.x;
             } else {
                 var139 = (this.cx + this.xr) * 24.0;
             }
             var var149: Float = var139 + Math.cos(ang) * this.radiusForHero;
+            var var152: Float;
             if (this.spr != null) {
                 var152 = this.spr.y;
             } else {

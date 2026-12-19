@@ -8,12 +8,12 @@ class ShootingStar extends en.bu.Homing {
     public var maxY: Float;
 
     public function new(from: Entity, atk: tool.atk.AttackData, t: Entity, speed: Null<Float>, maxDist: Null<Float>) {
-        var var12: Float;
         super(from, atk, t);
         if (speed != null) {
             this.speed = cast(speed, Float);
         }
         this.radius = 12.0;
+        var var12: Float;
         if (maxDist == null) {
             var12 = 99999.0;
         } else {

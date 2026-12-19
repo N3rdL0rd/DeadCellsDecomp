@@ -26,14 +26,7 @@ class Scissor extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var e: tool.Team.TeamIterator;
         var e1: Entity;
-        var var76: tool.Team;
-        var eMob: en.Mob;
-        var delayer2: Delayer;
-        var var30: (Void -> Void);
-        var itemInfProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
-        var duration5: Float;
         super.onExecute();
         var anyHit: Bool = false;
         this.owner._level.viewport.bumpDir(this.owner.dir, 1.5);
@@ -44,6 +37,7 @@ class Scissor extends tool.Cooldown.Weapon {
             this.owner._level.fx.stoneExplosion((owner3.cx + owner3.xr) * 24.0 + this.owner.dir * 4 * 24, (owner2.cy + owner2.yr) * 24.0, 7.199999999999999, 4940167, false, 15);
         }
         var owner4: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner4._team == null) {
             e = null;
         } else {
@@ -63,6 +57,7 @@ class Scissor extends tool.Cooldown.Weapon {
             if (owner5._team == null) {
                 e = null;
             } else {
+                var var76: tool.Team;
                 var76 = owner5._team;
                 e = var76.opponentsIterator.reset(var76);
             }
@@ -71,11 +66,16 @@ class Scissor extends tool.Cooldown.Weapon {
                 if (!Std.is(e1, en.Mob)) {
                     continue;
                 }
+                var eMob: en.Mob;
                 eMob = (cast e1 : en.Mob);
                 if (super.canHit(e1, null) && e1.life > 0) {
+                    var delayer2: Delayer;
                     delayer2 = this.delayer;
+                    var var30: (Void -> Void);
                     var30 = () -> __anon_36253(__ClosureCtx_23091.Ctx(e1, eMob, this));
+                    var itemInfProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
                     itemInfProps = this.itemInf.props;
+                    var duration5: Float;
                     duration5 = cast(itemInfProps.duration, Float);
                     delayer2.addS(null, var30, duration5 * hitEnm);
                     hitEnm++;
@@ -87,29 +87,6 @@ class Scissor extends tool.Cooldown.Weapon {
     }
 
     public function setRandomFrame(): Void {
-        var var75: LibGroup;
-        var pivot2: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName3: String;
-        var var104: LibGroup;
-        var lib3: SpriteLib;
-        var groupName4: String;
-        var var108: LibGroup;
-        var var111: FrameData;
-        var ownerSpr2: HSprite;
-        var groupName5: String;
-        var var164: ((Int) -> Int);
-        var lib5: SpriteLib;
-        var var177: LibGroup;
-        var var183: Int;
-        var pivot3: SpritePivot;
-        var lib6: SpriteLib;
-        var groupName6: String;
-        var var214: LibGroup;
-        var lib7: SpriteLib;
-        var groupName7: String;
-        var var219: LibGroup;
-        var var222: FrameData;
         var anim: AnimManager = this.owner.spr.get_anim();
         anim.play("scissorsAtkC", null, null).loop(null);
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -124,6 +101,7 @@ class Scissor extends tool.Cooldown.Weapon {
             if (groupName2 == null || 0 < 0 || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + groupName2;
             }
+            var var75: LibGroup;
             if (groupName2 == null) {
                 var75 = lib2.currentGroup;
             } else {
@@ -147,6 +125,7 @@ class Scissor extends tool.Cooldown.Weapon {
                     ownerSpr.lib.addChild(ownerSpr);
                 }
                 if (ownerSpr.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = ownerSpr.pivot;
                     pivot2.centerFactorX = ownerSpr.lib.defaultCenterX;
                     pivot2.centerFactorY = ownerSpr.lib.defaultCenterY;
@@ -158,21 +137,28 @@ class Scissor extends tool.Cooldown.Weapon {
                 ownerSpr.groupName = groupName2;
             }
             if (!ownerSpr.destroyed && ownerSpr.lib != null && ownerSpr.groupName != null) {
+                var lib4: SpriteLib;
                 lib4 = ownerSpr.lib;
+                var groupName3: String;
                 groupName3 = ownerSpr.groupName;
+                var var104: LibGroup;
                 if (groupName3 == null) {
                     var104 = lib4.currentGroup;
                 } else {
                     var104 = lib4.groups.get(groupName3);
                 }
                 ownerSpr.group = var104;
+                var lib3: SpriteLib;
                 lib3 = ownerSpr.lib;
+                var groupName4: String;
                 groupName4 = ownerSpr.groupName;
+                var var108: LibGroup;
                 if (groupName4 == null) {
                     var108 = lib3.currentGroup;
                 } else {
                     var108 = lib3.groups.get(groupName4);
                 }
+                var var111: FrameData;
                 if (var108 == null) {
                     var111 = null;
                 } else {
@@ -200,19 +186,25 @@ class Scissor extends tool.Cooldown.Weapon {
             this.lastRndFrame = this.owner.spr.frame;
         } else {
             while (this.lastRndFrame == this.owner.spr.frame) {
+                var ownerSpr2: HSprite;
                 ownerSpr2 = this.owner.spr;
                 if (!ownerSpr2.destroyed && ownerSpr2.lib != null && ownerSpr2.groupName != null) {
+                    var groupName5: String;
                     groupName5 = ownerSpr2.groupName;
+                    var var164: ((Int) -> Int);
                     var164 = (null == null ? Std.random : null);
+                    var lib5: SpriteLib;
                     lib5 = ownerSpr2.lib;
                     if (groupName5 == null || 0 < 0 || !lib5.groups.exists(groupName5) || (lib5.groups.get(groupName5) : LibGroup).frames.length <= 0) {
                         throw "Unknown group " + groupName5;
                     }
+                    var var177: LibGroup;
                     if (groupName5 == null) {
                         var177 = lib5.currentGroup;
                     } else {
                         var177 = lib5.groups.get(groupName5);
                     }
+                    var var183: Int;
                     var183 = (var164 == null ? Std.random : var164)(var177.frames.length);
                     if (null != null) {
                         if (null.pages == null || null.pages.length == 0) {
@@ -231,6 +223,7 @@ class Scissor extends tool.Cooldown.Weapon {
                             ownerSpr2.lib.addChild(ownerSpr2);
                         }
                         if (ownerSpr2.pivot.isUndefined) {
+                            var pivot3: SpritePivot;
                             pivot3 = ownerSpr2.pivot;
                             pivot3.centerFactorX = ownerSpr2.lib.defaultCenterX;
                             pivot3.centerFactorY = ownerSpr2.lib.defaultCenterY;
@@ -242,21 +235,28 @@ class Scissor extends tool.Cooldown.Weapon {
                         ownerSpr2.groupName = groupName5;
                     }
                     if (!ownerSpr2.destroyed && ownerSpr2.lib != null && ownerSpr2.groupName != null) {
+                        var lib6: SpriteLib;
                         lib6 = ownerSpr2.lib;
+                        var groupName6: String;
                         groupName6 = ownerSpr2.groupName;
+                        var var214: LibGroup;
                         if (groupName6 == null) {
                             var214 = lib6.currentGroup;
                         } else {
                             var214 = lib6.groups.get(groupName6);
                         }
                         ownerSpr2.group = var214;
+                        var lib7: SpriteLib;
                         lib7 = ownerSpr2.lib;
+                        var groupName7: String;
                         groupName7 = ownerSpr2.groupName;
+                        var var219: LibGroup;
                         if (groupName7 == null) {
                             var219 = lib7.currentGroup;
                         } else {
                             var219 = lib7.groups.get(groupName7);
                         }
+                        var var222: FrameData;
                         if (var219 == null) {
                             var222 = null;
                         } else {
@@ -293,13 +293,13 @@ class Scissor extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var var19: Bool;
         super.hitFromWeapon(e, _cycle);
         if (Std.is(e, en.Mob)) {
             (cast e : en.Mob).useBodyParts = false;
         }
         var atk: tool.atk.AttackData = this.createAttack();
         tool.atk.AttackUtils.hit(atk, e);
+        var var19: Bool;
         if (Std.is(e, en.Mob) && atk.isSuccess() && e.life <= 0 && !(cast e : en.Mob).isTrashMob()) {
             var var27: en.Mob = (cast e : en.Mob);
             if (var27._infos == null) {
@@ -319,15 +319,15 @@ class Scissor extends tool.Cooldown.Weapon {
     }
 
     public function createSlice(e: Entity): Void {
-        var owner2: en.Hero;
-        var var34: Int;
         var slicedPart: Array<en.SlicePart> = tool.SliceSprite.slice(e, 1, null);
         var var22: Float = Math.PI * 2.0;
         this.owner._level.viewport.bumpAng(Math.random() * var22, 0.3);
         this.owner._level.viewport.shakeS(0.5, 0.5, 0.2);
         if (slicedPart.length > 0) {
             for (sp in slicedPart) {
+                var owner2: en.Hero;
                 owner2 = this.owner;
+                var var34: Int;
                 if (e == null) {
                     var34 = owner2.dir;
                 } else {
@@ -356,9 +356,6 @@ class Scissor extends tool.Cooldown.Weapon {
     }
 
     public static function __anon_36253(e: __ClosureCtx_23091): Void {
-        var var25: Float;
-        var var27: Float;
-        var var38: h2d.col.IPoint;
         if ((switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).item.hasAffix("Cutcutcut")) {
             (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner.addKillCount(null);
             (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner.addKillCount(null);
@@ -369,6 +366,9 @@ class Scissor extends tool.Cooldown.Weapon {
         (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).setRandomFrame();
         var owner2: en.Hero = (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner;
         var ownerSpr: HSprite = (switch (e) { case __ClosureCtx_23091.Ctx(_, _, __param): __param; }).owner.spr;
+        var var25: Float;
+        var var27: Float;
+        var var38: h2d.col.IPoint;
         if (!ownerSpr.destroyed && ownerSpr.lib != null && ownerSpr.groupName != null && ownerSpr.frameData != null) {
             var frameData2: FrameData = ownerSpr.frameData;
             ownerSpr.rawTile.setPosition(frameData2.x, frameData2.y);

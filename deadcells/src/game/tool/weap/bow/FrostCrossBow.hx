@@ -25,10 +25,6 @@ class FrostCrossBow extends tool.weap.BaseBow {
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
-        var pivot2: SpritePivot;
-        var var114: LibGroup;
-        var var118: LibGroup;
-        var var42: FrameData;
         if (!super.consumeAmmo()) {
             return;
         }
@@ -62,6 +58,7 @@ class FrostCrossBow extends tool.weap.BaseBow {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = bSpr.pivot;
                 pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                 pivot2.centerFactorY = bSpr.lib.defaultCenterY;
@@ -75,6 +72,7 @@ class FrostCrossBow extends tool.weap.BaseBow {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib4: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
+            var var114: LibGroup;
             if (groupName2 == null) {
                 var114 = lib4.currentGroup;
             } else {
@@ -83,11 +81,13 @@ class FrostCrossBow extends tool.weap.BaseBow {
             bSpr.group = var114;
             var lib3: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
+            var var118: LibGroup;
             if (groupName3 == null) {
                 var118 = lib3.currentGroup;
             } else {
                 var118 = lib3.groups.get(groupName3);
             }
+            var var42: FrameData;
             if (var118 == null) {
                 var42 = null;
             } else {
@@ -161,18 +161,11 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
     }
 
     public override function shoot(bulletsOut: Array<en.Bullet>): Void {
-        var e: tool.Team.TeamIterator;
-        var var23: LevelMap;
-        var var128: tool.Area;
-        var var29: Bool;
-        var pivot2: SpritePivot;
-        var var206: LibGroup;
-        var var210: LibGroup;
-        var var59: FrameData;
         if (!super.consumeAmmo()) {
             return;
         }
         var owner2: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner2._team == null) {
             e = null;
         } else {
@@ -291,14 +284,17 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         var curCx: Int = this.owner.cx;
         while (true) {
             var owner3: en.Hero = this.owner;
+            var var23: LevelMap;
             if (owner3._level == null) {
                 var23 = null;
             } else {
                 var23 = owner3._level.map;
             }
             var var107: Int = this.owner.cy - 1;
+            var var29: Bool;
             if (!(curCx < 0 || curCx >= var23.wid || var107 < 0 || var107 >= var23.hei || var23.collisions[curCx + var107 * var23.wid] & 1 != 0)) {
                 var var123: Int = curCx - this.owner.cx;
+                var var128: tool.Area;
                 if (this.areas != null) {
                     var128 = this.areas[super.get_cycle()];
                 } else {
@@ -351,6 +347,7 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
                 bSpr.lib.addChild(bSpr);
             }
             if (bSpr.pivot.isUndefined) {
+                var pivot2: SpritePivot;
                 pivot2 = bSpr.pivot;
                 pivot2.centerFactorX = bSpr.lib.defaultCenterX;
                 pivot2.centerFactorY = bSpr.lib.defaultCenterY;
@@ -364,6 +361,7 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
             var lib4: SpriteLib = bSpr.lib;
             var groupName2: String = bSpr.groupName;
+            var var206: LibGroup;
             if (groupName2 == null) {
                 var206 = lib4.currentGroup;
             } else {
@@ -372,11 +370,13 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             bSpr.group = var206;
             var lib3: SpriteLib = bSpr.lib;
             var groupName3: String = bSpr.groupName;
+            var var210: LibGroup;
             if (groupName3 == null) {
                 var210 = lib3.currentGroup;
             } else {
                 var210 = lib3.groups.get(groupName3);
             }
+            var var59: FrameData;
             if (var210 == null) {
                 var59 = null;
             } else {

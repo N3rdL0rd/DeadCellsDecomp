@@ -362,13 +362,13 @@ class Assets {
     }
 
     public static function update(): Void {
-        var loadedAtlas1: SpriteLib;
         if (Assets.lib == null) {
             return;
         }
         if ((hxd.Timer.frameCount : Int) % 3000 == 0) {
             var loadedAtlas: { function hasNext(): Bool; function next(): SpriteLib; } = Assets.dynamicAtlasByAtlasId.iterator();
             while (loadedAtlas.hasNext()) {
+                var loadedAtlas1: SpriteLib;
                 loadedAtlas1 = loadedAtlas.next();
                 if (loadedAtlas1 != null) {
                     loadedAtlas1.preventAutoDispose();
@@ -689,18 +689,18 @@ class Assets {
     }
 
     public static function getAnimationTracks(res: hxd.res.Resource): haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>> {
-        var adat: Dynamic;
-        var tmap: haxe.ds.StringMap<Array<Int>>;
-        var pdat: Array<Int>;
         if (Assets.animationTracks.exists(res.entry.get_path())) {
             return Assets.animationTracks.get(res.entry.get_path());
         }
         var animTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>> = new haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>();
         var dat: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(res.entry.getBytes().toString())).doParse());
         for (anim in Reflect.fields(dat)) {
+            var adat: Dynamic;
             adat = Reflect.field(dat, anim);
+            var tmap: haxe.ds.StringMap<Array<Int>>;
             tmap = new haxe.ds.StringMap<Array<Int>>();
             for (track in Reflect.fields(adat)) {
+                var pdat: Array<Int>;
                 pdat = Reflect.field(adat, track);
                 tmap.set(track, new tool.AnimationTrack.AnimationTrack(pdat));
             }
@@ -770,9 +770,9 @@ class Assets {
     }
 
     public static function getLevelBanner(level_: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<Dynamic>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Dynamic>; var name: String; var nextLevels: Array<Dynamic>; var parallax: Array<Dynamic>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<Dynamic>; var specificSubBiome: Array<Dynamic>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }): h2d.Tile {
-        var res: h2d.Tile;
         var k: String = "textures/loadingScreens/" + level_.id + ".png";
         var kNoBlood: String = "textures/loadingScreens/" + level_.id + "_noblood.png";
+        var res: h2d.Tile;
         if ((Main.ME == null || Main.ME.options.noBlood != false) && hxd.Res.get_loader().exists(kNoBlood)) {
             res = hxd.Res.load(kNoBlood).toTile();
             return res.sub(0, 0, 640, 180);
@@ -785,7 +785,6 @@ class Assets {
     }
 
     public static function getControlId(id: tool.MainKey): String {
-        var gc2: GamePad;
         var var18: String = "";
         var gc3: GamePad;
         var gc4: GamePad;
@@ -810,6 +809,7 @@ class Assets {
         if (autoDetect) {
             var controller2: tool.Controller = Boot.ME.controller;
             if (controller2.gc != null && controller2.gc.device != null) {
+                var gc2: GamePad;
                 gc2 = controller2.gc;
                 if (gc2.device == null) {
                     var18 = null;
@@ -1049,9 +1049,6 @@ class Assets {
     }
 
     public static function getSprMob(id: String, glow: Bool = true): HSprite {
-        var var170: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-        var glowShader: GlowKey;
         var spr: HSprite = null;
         var nrmTex: h3d.mat.Texture = null;
         var infos: { var active: Bool; @:optional var blueprints: Array<Dynamic>; var canBeElite: Bool; @:optional var colorSwaps: Array<Dynamic>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<Dynamic>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<Dynamic>; @:optional var name: String; @:optional var newSkill: Array<Dynamic>; @:optional var particles: Array<Dynamic>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Dynamic>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(id);
@@ -3641,9 +3638,12 @@ class Assets {
                 (cast spr.addShader(new NormalMap(nrmTex)) : NormalMap);
             }
             if (glow && infos.glowInnerColor != null) {
+                var var170: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
                 var170 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
                 var170[0] = cast { inner: cast(infos.glowInnerColor, Int), outer: infos.glowOuterColor };
+                var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
                 colorsData = cast hl.types.ArrayObj.alloc(var170);
+                var glowShader: GlowKey;
                 glowShader = (cast spr.getShader(GlowKey) : GlowKey);
                 if (glowShader == null) {
                     glowShader = new GlowKey(null);
@@ -3658,28 +3658,24 @@ class Assets {
     public static var backFramesCache: haxe.ds.StringMap<Dynamic>;
 
     public static function initBackFramesCache(): Void {
-        var modesList: haxe.Constraints.IMap<Dynamic, Dynamic>;
-        var modeMode: Null<Int>;
-        var var34: hl.NativeArray<{ var end: Int; var start: Int; }>;
-        var var21: { var end: Int; var start: Int; };
-        var var38: Int;
-        var var40: Array<Dynamic>;
-        var windows: Array<{ var end: Int; var start: Int; }>;
-        var var44: { var end: Int; var start: Int; };
-        var var48: Int;
         Assets.backFramesCache = new haxe.ds.StringMap<Dynamic>();
         var varArr1_117 = (cast (cast (Data.backFrames.all)) : Array<{ var animId: String; var modes: Array<Dynamic>; }>);
         var varI1_117: Int = 0;
         while (true) {
             if (varI1_117 >= varArr1_117.length) break;
             var e = varArr1_117[varI1_117++];
+            var modesList: haxe.Constraints.IMap<Dynamic, Dynamic>;
             modesList = new haxe.ds.IntMap<Dynamic>();
             for (mode in (cast e.modes : Array<{ var endFrame: Int; var mode: Int; var startFrame: Int; }>)) {
                 if (modesList.get(mode.mode) == null) {
+                    var modeMode: Null<Int>;
                     modeMode = mode.mode;
+                    var var34: hl.NativeArray<{ var end: Int; var start: Int; }>;
                     var34 = new hl.NativeArray<{ var end: Int; var start: Int; }>(1);
+                    var var21: { var end: Int; var start: Int; };
                     var21 = cast {};
                     var21.start = mode.startFrame;
+                    var var38: Int;
                     if (mode.endFrame == 0) {
                         var38 = 999;
                     } else {
@@ -3687,12 +3683,16 @@ class Assets {
                     }
                     var21.end = var38;
                     var34[0] = var21;
+                    var var40: Array<Dynamic>;
                     var40 = cast hl.types.ArrayObj.alloc(var34);
                     modesList.set(modeMode, var40);
                 } else {
+                    var windows: Array<{ var end: Int; var start: Int; }>;
                     windows = modesList.get(mode.mode);
+                    var var44: { var end: Int; var start: Int; };
                     var44 = cast {};
                     var44.start = mode.startFrame;
+                    var var48: Int;
                     if (mode.endFrame == 0) {
                         var48 = 999;
                     } else {
@@ -3708,11 +3708,6 @@ class Assets {
     }
 
     public static function checkBackFrames(spr: HSprite, mode: Int): Bool {
-        var anim: AnimManager;
-        var var38: Int;
-        var anim2: AnimManager;
-        var var61: Int;
-        var var73: Bool;
         if (Assets.backFramesCache == null) {
             Assets.initBackFramesCache();
         }
@@ -3729,7 +3724,9 @@ class Assets {
         while (true) {
             if (varI0_73 >= varArr0_73.length) break;
             var window = varArr0_73[varI0_73++];
+            var anim: AnimManager;
             anim = spr.get_anim();
+            var var38: Int;
             if (!anim.destroyed && anim.stack.length > 0 || anim.spr.frame != anim.spr.totalFrames() - 1) {
                 if (!anim.destroyed && anim.stack.length > 0) {
                     var38 = anim.stack[0].animCursor;
@@ -3739,8 +3736,11 @@ class Assets {
             } else {
                 var38 = anim.spr.totalFrames() - 1;
             }
+            var var73: Bool;
             if (var38 >= window.start) {
+                var anim2: AnimManager;
                 anim2 = spr.get_anim();
+                var var61: Int;
                 if (!anim2.destroyed && anim2.stack.length > 0 || anim2.spr.frame != anim2.spr.totalFrames() - 1) {
                     if (!anim2.destroyed && anim2.stack.length > 0) {
                         var61 = anim2.stack[0].animCursor;
@@ -3797,9 +3797,9 @@ class AssetsLibManager {
     }
 
     public function reloadCache(exceptions: Array<String>): Void {
-        var key1: String;
         var usedGnlAssets: Array<Dynamic> = new Array();
         var key: { function hasNext(): Bool; function next(): String; } = this.cache.keys();
+        var key1: String;
         while (key.hasNext()) {
             key1 = key.next();
             if (exceptions != null && exceptions.indexOf(key1, null) != -1) {
@@ -3820,12 +3820,11 @@ class AssetsLibManager {
     }
 
     public function flushCache(): Void {
-        var k1: String;
-        var o: { var lib: SpriteLib; var used: Bool; };
-        var o1: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; };
         var k: { function hasNext(): Bool; function next(): String; } = this.cache.keys();
+        var k1: String;
         while (k.hasNext()) {
             k1 = k.next();
+            var o: { var lib: SpriteLib; var used: Bool; };
             o = this.cache.get(k1);
             if (!o.used) {
                 o.lib.destroy();
@@ -3838,6 +3837,7 @@ class AssetsLibManager {
         k = this.levelCache.keys();
         while (k.hasNext()) {
             k1 = k.next();
+            var o1: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; };
             o1 = this.levelCache.get(k1);
             if (!o1.used) {
                 o1.slib.destroy();

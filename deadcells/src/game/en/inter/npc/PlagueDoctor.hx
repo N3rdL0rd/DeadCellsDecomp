@@ -25,10 +25,6 @@ class PlagueDoctor extends en.inter.Npc {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var cd3: tool.Cooldown;
-        var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var20: Float;
         super.onActivate(by, lp);
         if (this.cd.fastCheck.exists(878706688)) {
             this.playCuring();
@@ -39,9 +35,13 @@ class PlagueDoctor extends en.inter.Npc {
             if (this.life > 0 && !this.destroyed) {
                 super.say(var31, null, null, null);
                 if (this.lastSay != null) {
+                    var cd3: tool.Cooldown;
                     cd3 = this.cd;
+                    var cd2: tool.Cooldown;
                     cd2 = this.cd;
+                    var get2: tool.Cooldown.CdInst;
                     get2 = this.cd.fastCheck.get(226492416);
+                    var var20: Float;
                     if (get2 == null) {
                         var20 = 0.0;
                     } else {

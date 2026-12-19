@@ -8,12 +8,11 @@ import libs.misc.Tweenie.Tween;
 
 class AfterZDoor extends GameCinematic {
     public function new(hero: en.Hero) {
-        var var16: Bool;
-        var var19: Bool;
         super();
         var curLevelMap: LevelMap = pr.Game.ME.curLevel.map;
         var var25: Int = hero.cx + hero.dir;
         var heroCy: Int = hero.cy;
+        var var16: Bool;
         if (!(var25 < 0 || var25 >= curLevelMap.wid || heroCy < 0 || heroCy >= curLevelMap.hei || curLevelMap.collisions[var25 + heroCy * curLevelMap.wid] & 1 != 0)) {
             var curLevelMap2: LevelMap = pr.Game.ME.curLevel.map;
             var var45: Int = hero.cx + hero.dir * 2;
@@ -22,6 +21,7 @@ class AfterZDoor extends GameCinematic {
         } else {
             var16 = true;
         }
+        var var19: Bool;
         if (!var16) {
             var curLevelMap3: LevelMap = pr.Game.ME.curLevel.map;
             var var69: Int = hero.cx + hero.dir * 3;

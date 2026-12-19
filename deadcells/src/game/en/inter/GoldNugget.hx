@@ -46,16 +46,6 @@ class GoldNugget extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var assetsCommon: SpriteLib;
-        var var31: ((Int) -> Int);
-        var groups2: haxe.ds.StringMap<LibGroup>;
-        var get2: LibGroup;
-        var frames2: Array<Dynamic>;
-        var var25: Int;
-        var var61: Null<Int>;
-        var s: HSprite;
-        var sPivot: SpritePivot;
-        var sPivot2: SpritePivot;
         super.initGfx();
         super.initSprite(Assets.common, "goldOre", 0.5, 0.5, null, null, null, null);
         super.setDepth(Const.DP_ROOM_BACK);
@@ -64,24 +54,33 @@ class GoldNugget extends en.Interactive {
         this.shards = var14;
         var shardsLength: Int = this.shards.length;
         for (i in 0...shardsLength) {
+            var assetsCommon: SpriteLib;
             assetsCommon = Assets.common;
             if (0 < 0 || !assetsCommon.groups.exists("goldNugget") || (assetsCommon.groups.get("goldNugget") : LibGroup).frames.length <= 0) {
                 throw "Unknown group " + "goldNugget";
             }
+            var var31: ((Int) -> Int);
             var31 = (null == null ? Std.random : null);
+            var groups2: haxe.ds.StringMap<LibGroup>;
             groups2 = assetsCommon.groups;
+            var get2: LibGroup;
             get2 = assetsCommon.groups.get("goldNugget");
+            var frames2: Array<Dynamic>;
             frames2 = get2.frames;
+            var var25: Int;
             var25 = get2.frames.length;
             var25 = var31(get2.frames.length);
+            var var61: Null<Int>;
             var61 = var25;
             if (var61 == null) {
                 var61 = 0;
             }
+            var s: HSprite;
             s = new HSprite(assetsCommon, "goldNugget", var61, null);
             if (null != null) {
                 null.addChild(s);
             }
+            var sPivot: SpritePivot;
             sPivot = s.pivot;
             sPivot.centerFactorX = 0.0;
             sPivot.centerFactorY = 0.0;
@@ -90,6 +89,7 @@ class GoldNugget extends en.Interactive {
             if (null != null) {
                 s.smooth = null;
             }
+            var sPivot2: SpritePivot;
             sPivot2 = s.pivot;
             sPivot2.centerFactorX = 0.5;
             sPivot2.centerFactorY = 0.5;
@@ -133,17 +133,16 @@ class GoldNugget extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        var stackVal: Int;
-        var var51: Int;
-        var cval: Int;
         this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 19.200000000000003, 4940167, null, null);
         var n: Int = 18 + Std.random(8);
         var var42: Float = this.value / n;
+        var stackVal: Int;
         if (var42 > 0.0) {
             var var46: Int = Std.int(var42 + 0.5);
             stackVal = (var46 < var42 ? var46 + 1 : var46);
         } else {
             if (var42 < 0.0) {
+                var var51: Int;
                 var51 = Std.int(var42 - 0.5);
                 stackVal = (var51 < var42 ? var51 + 1 : var51);
             } else {
@@ -153,6 +152,7 @@ class GoldNugget extends en.Interactive {
         var remain: Int = this.value;
         var i: Int = 0;
         while (remain > 0) {
+            var cval: Int;
             if (remain >= stackVal) {
                 cval = stackVal;
             } else {
@@ -172,16 +172,16 @@ class GoldNugget extends en.Interactive {
     }
 
     public override function onFocus(): Void {
-        var weapon: tool.Cooldown.Weapon;
-        var var22: hl.Bytes;
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         var h: en.Hero = this._level.game.hero;
         var validWeaponFound: Bool = false;
         var mainWeaponsLength: Int = h.weaponsManager.mainWeapons.length;
         for (i in 0...mainWeaponsLength) {
+            var weapon: tool.Cooldown.Weapon;
             weapon = h.weaponsManager.mainWeapons[i];
             if (weapon != null && !weapon.item.hasTag("NoDamage")) {
+                var var22: hl.Bytes;
                 var22 = new hl.Bytes(4);
                 var22.setI32(0 << 2, h.weaponsManager.weaponInputs[i]);
                 e.addControlLabel(cast hl.types.ArrayBase.allocI32(var22, 1), GetText.inlineL113(Lang.t, "Briser", null), null);
@@ -211,41 +211,6 @@ class GoldNugget extends en.Interactive {
     }
 
     public override function postUpdate(): Void {
-        var var58: Float;
-        var off: Float;
-        var var19: Null<Bool>;
-        var var74: Float;
-        var var80: Int;
-        var var85: Float;
-        var var93: Int;
-        var ox: Int;
-        var var96: Null<Bool>;
-        var var103: Float;
-        var var110: Int;
-        var var116: Float;
-        var var125: Int;
-        var var130: Null<Bool>;
-        var var137: Float;
-        var var144: Int;
-        var var150: Float;
-        var var159: Int;
-        var oy: Int;
-        var var161: Null<Bool>;
-        var var168: Float;
-        var var175: Int;
-        var var181: Float;
-        var var190: Int;
-        var var199: Float;
-        var var201: pr.Game;
-        var ftime2: Float;
-        var var205: Float;
-        var var219: Float;
-        var var221: pr.Game;
-        var ftime3: Float;
-        var var226: Float;
-        var exists2: Bool;
-        var cd2: tool.Cooldown;
-        var var240: Int;
         super.postUpdate();
         var spr2: HSprite = this.spr;
         var var36: Float = spr2.x + Math.cos(pr.Game.ME.ftime * 0.023);
@@ -258,18 +223,26 @@ class GoldNugget extends en.Interactive {
         var rseed: Rand = new Rand(this.__uid);
         var i: Int = 0;
         for (s in this.shards) {
+            var var58: Float;
             var58 = (rseed.seed * 16807.0) % 2147483647.0;
             rseed.seed = var58;
+            var off: Float;
             off = ((Std.int(var58) & 1073741823) : Int) % 10007 / 10007.0 * 6.28;
+            var ox: Int;
             if (i <= 3) {
+                var var19: Null<Bool>;
                 var19 = true;
                 if (var19 == null) {
                     var19 = false;
                 }
+                var var74: Float;
                 var74 = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = var74;
+                var var80: Int;
                 var80 = 2 + ((Std.int(var74) & 1073741823) : Int) % 9;
+                var var93: Int;
                 if (cast(var19, Bool)) {
+                    var var85: Float;
                     var85 = (rseed.seed * 16807.0) % 2147483647.0;
                     rseed.seed = var85;
                     var93 = ((Std.int(var85) & 1073741823) : Int) % 2 * 2 - 1;
@@ -278,14 +251,19 @@ class GoldNugget extends en.Interactive {
                 }
                 ox = var80 * var93;
             } else {
+                var var96: Null<Bool>;
                 var96 = true;
                 if (var96 == null) {
                     var96 = false;
                 }
+                var var103: Float;
                 var103 = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = var103;
+                var var110: Int;
                 var110 = 8 + ((Std.int(var103) & 1073741823) : Int) % 13;
+                var var125: Int;
                 if (cast(var96, Bool)) {
+                    var var116: Float;
                     var116 = (rseed.seed * 16807.0) % 2147483647.0;
                     rseed.seed = var116;
                     var125 = ((Std.int(var116) & 1073741823) : Int) % 2 * 2 - 1;
@@ -294,15 +272,21 @@ class GoldNugget extends en.Interactive {
                 }
                 ox = var110 * var125;
             }
+            var oy: Int;
             if (i <= 3) {
+                var var130: Null<Bool>;
                 var130 = true;
                 if (var130 == null) {
                     var130 = false;
                 }
+                var var137: Float;
                 var137 = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = var137;
+                var var144: Int;
                 var144 = 2 + ((Std.int(var137) & 1073741823) : Int) % 5;
+                var var159: Int;
                 if (cast(var130, Bool)) {
+                    var var150: Float;
                     var150 = (rseed.seed * 16807.0) % 2147483647.0;
                     rseed.seed = var150;
                     var159 = ((Std.int(var150) & 1073741823) : Int) % 2 * 2 - 1;
@@ -311,14 +295,19 @@ class GoldNugget extends en.Interactive {
                 }
                 oy = var144 * var159;
             } else {
+                var var161: Null<Bool>;
                 var161 = true;
                 if (var161 == null) {
                     var161 = false;
                 }
+                var var168: Float;
                 var168 = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = var168;
+                var var175: Int;
                 var175 = -20 + ((Std.int(var168) & 1073741823) : Int) % 27;
+                var var190: Int;
                 if (cast(var161, Bool)) {
+                    var var181: Float;
                     var181 = (rseed.seed * 16807.0) % 2147483647.0;
                     rseed.seed = var181;
                     var190 = ((Std.int(var181) & 1073741823) : Int) % 2 * 2 - 1;
@@ -327,21 +316,32 @@ class GoldNugget extends en.Interactive {
                 }
                 oy = var175 * var190;
             }
+            var var199: Float;
             var199 = (this.cx + this.xr) * 24.0 + ox;
+            var var201: pr.Game;
             var201 = pr.Game.ME;
+            var ftime2: Float;
             ftime2 = var201.ftime;
+            var var205: Float;
             var205 = Math.sin(off + var201.ftime * 0.032);
             s.posChanged = true;
             s.x = var199 + var205;
+            var var219: Float;
             var219 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + oy;
+            var var221: pr.Game;
             var221 = pr.Game.ME;
+            var ftime3: Float;
             ftime3 = var221.ftime;
+            var var226: Float;
             var226 = Math.cos(off + var221.ftime * 0.061);
             s.posChanged = true;
             s.y = var219 + var226 * 3.0;
+            var exists2: Bool;
             exists2 = this.cd.fastCheck.exists(868220928 | (i & 2097151));
             if (!exists2) {
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
+                var var240: Int;
                 var240 = 868220928 | (i & 2097151);
                 cd2._setF(var240, (0.3 + Math.random() * 0.3) * this.cd.baseFps, false);
                 this._level.fx.oreShine(s.x, s.y);

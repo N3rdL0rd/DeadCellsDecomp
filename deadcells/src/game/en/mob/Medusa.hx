@@ -161,28 +161,17 @@ class Medusa extends en.mob.Boss {
     }
 
     public function changeDirAnim(): Void {
-        var var14: AnimInstance;
-        var var56: AnimInstance;
-        var var64: AnimInstance;
-        var var18: LevelMap;
-        var var71: LevelMap;
-        var cx2: Int;
-        var var76: Int;
-        var yr2: Float;
-        var var20: LevelMap;
-        var groundYr: Float;
-        var var30: Bool;
-        var var100: LevelMap;
-        var var102: Int;
-        var var103: Int;
         var leftToRightPossibleAnims: Array<String> = ["Idle", "Walk", "WalkToIdle", "IdleToWalk"];
         var canPlayLeftToRight: Bool = false;
         for (anim in leftToRightPossibleAnims) {
             if (this.spr != null && this.spr.get_anim() != null) {
+                var var14: AnimInstance;
                 var14 = this.spr.get_anim().stack[0];
                 if (var14 != null) {
+                    var var56: AnimInstance;
                     var56 = this.spr.get_anim().stack[0];
                     if (var56.group != null) {
+                        var var64: AnimInstance;
                         var64 = this.spr.get_anim().stack[0];
                         if (var64.group == anim) {
                             canPlayLeftToRight = true;
@@ -192,27 +181,38 @@ class Medusa extends en.mob.Boss {
                 }
             }
         }
+        var var30: Bool;
         if (this._level != null) {
+            var var18: LevelMap;
             if (this._level == null) {
                 var18 = null;
             } else {
                 var18 = this._level.map;
             }
             if (var18 != null) {
+                var var71: LevelMap;
                 if (this._level == null) {
                     var71 = null;
                 } else {
                     var71 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var76: Int;
                 var76 = this.cy + 1;
+                var var100: LevelMap;
+                var var102: Int;
+                var var103: Int;
                 if (cx2 < 0 || cx2 >= var71.wid || var76 < 0 || var76 >= var71.hei || var71.collisions[cx2 + var76 * var71.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var20: LevelMap;
                     if (this._level == null) {
                         var20 = null;
                     } else {
                         var20 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var20.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var30 = true;
@@ -790,8 +790,8 @@ class Medusa extends en.mob.Boss {
     }
 
     public override function postUpdate(): Void {
-        var var9: Bool;
         super.postUpdate();
+        var var9: Bool;
         if (this.cd.fastCheck.exists(1694498816)) {
             var cd2: tool.Cooldown = this.cd;
             var var22: Float = 0.5 * this.cd.baseFps;
@@ -848,29 +848,19 @@ class Medusa extends en.mob.Boss {
     }
 
     public function medusaLookUpdate(): Void {
-        var var6: Int;
-        var get2: tool.Cooldown.CdInst;
-        var var44: Float;
         var var15: Bool;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
-        var var90: Int;
-        var get5: tool.Cooldown.CdInst;
-        var var130: Float;
-        var cd4: tool.Cooldown;
-        var cd5: tool.Cooldown;
-        var var155: Float;
-        var get7: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
         if (this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
+            var var6: Int;
             if (gameHero == null) {
                 var6 = this.dir;
             } else {
                 var6 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
             }
             if (var6 != this.dir) {
+                var get2: tool.Cooldown.CdInst;
                 get2 = this.cd.fastCheck.get(1694498816);
+                var var44: Float;
                 if (get2 == null) {
                     var44 = 0.0;
                 } else {
@@ -891,6 +881,7 @@ class Medusa extends en.mob.Boss {
         }
         this.updateSightCone();
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("gorgonLook");
+        var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
         } else {
@@ -898,7 +889,9 @@ class Medusa extends en.mob.Boss {
             e = var86.opponentsIterator.reset(var86);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
+            var var90: Int;
             if (e1 == null) {
                 var90 = this.dir;
             } else {
@@ -909,17 +902,23 @@ class Medusa extends en.mob.Boss {
                     e1.setAffectS(46, cast(inf.props.duration, Float));
                     if (Std.is(e1, en.Hero)) {
                         this._level.viewport.shakeS(0.0, 0.3, 0.2);
+                        var get5: tool.Cooldown.CdInst;
                         get5 = this.cd.fastCheck.get(1694498816);
+                        var var130: Float;
                         if (get5 == null) {
                             var130 = 0.0;
                         } else {
                             var130 = get5.frames;
                         }
                         if (var130 / this.cd.baseFps > 0.3) {
+                            var cd4: tool.Cooldown;
                             cd4 = this.cd;
                             cd4._unsetK(1694498816);
+                            var cd5: tool.Cooldown;
                             cd5 = this.cd;
+                            var var155: Float;
                             var155 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
+                            var get7: tool.Cooldown.CdInst;
                             get7 = cd5.fastCheck.get(1694498816);
                             if (get7 != null && var155 < get7.frames && false) {
                                 continue;
@@ -934,6 +933,7 @@ class Medusa extends en.mob.Boss {
                                 if (get7 != null) {
                                     get7.frames = var155;
                                 } else {
+                                    var cdInst2: tool.Cooldown.CdInst;
                                     cdInst2 = new tool.Cooldown.CdInst(1694498816, var155);
                                     cd5.fastCheck.set(1694498816, cdInst2);
                                     cd5.cdList.push(cdInst2);
@@ -947,9 +947,9 @@ class Medusa extends en.mob.Boss {
     }
 
     public function medusaLookEnd(): Void {
-        var _tween: Tween;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("gorgonLook");
         this.spr.get_anim().play("PetrificationToIdle", null, null);
+        var _tween: Tween;
         if (this.lookDarkness != null) {
             _tween = this.tw.create_(function(): Dynamic {
                 return this.lookDarkness.alpha;
@@ -1061,12 +1061,12 @@ class Medusa extends en.mob.Boss {
     }
 
     public function executeheadSnakes(): Void {
-        var var18: (Void -> Void);
         var play2: AnimManager = this.headSnakes.get_anim().play("MultiSnakeAtk", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 1.0;
         }
         var var17: (Void -> Bool) = () -> this.headSnakes.set_visible(false);
+        var var18: (Void -> Void);
         var18 = var17;
         play2.onEnd(var18);
     }
@@ -1142,11 +1142,6 @@ class Medusa extends en.mob.Boss {
     }
 
     public override function onDie(): Void {
-        var var26: Room;
-        var var27: LevelMap;
-        var var28: Room;
-        var var47: LevelMap;
-        var var51: Int;
         super.onDie();
         Audio.ME.playUIEvent((cast hxd.Res.get_loader().loadCache("sfx/gpfeedback/jingle_boss_win.wav", hxd.res.Sound) : hxd.res.Sound), null);
         this._level.fx.heavyMobDeath(this, 6785688);
@@ -1157,9 +1152,11 @@ class Medusa extends en.mob.Boss {
     }, 1.0);
         if (!this._level.game.isTraining()) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30847) : Array<en.inter.door.BossDoor>)) {
+                var var26: Room;
                 if (e._level == null) {
                     var26 = null;
                 } else {
+                    var var27: LevelMap;
                     if (e._level == null) {
                         var27 = null;
                     } else {
@@ -1167,9 +1164,11 @@ class Medusa extends en.mob.Boss {
                     }
                     var26 = var27.getRoomAt(e.cx, e.cy);
                 }
+                var var28: Room;
                 if (this._level == null) {
                     var28 = null;
                 } else {
+                    var var47: LevelMap;
                     if (this._level == null) {
                         var47 = null;
                     } else {
@@ -1178,6 +1177,7 @@ class Medusa extends en.mob.Boss {
                     var28 = var47.getRoomAt(this.cx, this.cy);
                 }
                 if (var26 == var28) {
+                    var var51: Int;
                     if (e == null) {
                         var51 = this.dir;
                     } else {

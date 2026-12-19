@@ -404,34 +404,34 @@ class LighthousePipeExit extends GameCinematic {
     }
 
     public function startSfxLoop(fadeOutS: Float): Void {
-        var var25: (Void -> Float);
-        var var27: ((Float) -> Void);
         var audioTmp10 = pr.Game.ME.curLevel.lAudio;
         var loaderTmp10 = hxd.Res.get_loader();
         var e: Event = audioTmp10.playEvent((cast loaderTmp10.loadCache("sfx/cine/intro_slime_move_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.06, null, null);
         e.holdWhile(() -> !this.destroyed && e.volume > 0.0, true, 0.0, null);
         var tw2: Tweenie = this.tw;
+        var var25: (Void -> Float);
         var25 = () -> e.volume;
         var var26: ((Dynamic) -> Void) = (_setV) -> e.volume = cast(_setV, Float);
+        var var27: ((Float) -> Void);
         var27 = var26;
         var _tween: Tween = Tweenie.inlineL357(tw2, var25, var27, null, 0.0, fadeOutS * 1000.0);
     }
 
     public function homMoveY(y: Float, ms: Float): Void {
-        var var14: (Void -> Float);
-        var var16: ((Float) -> Void);
         var hom3: en.Homunculus = this.hom;
         var var6: hl.Bytes = new hl.Bytes(8);
         var6.setF64(0 << 3, (hom3.cy + hom3.yr) * 24.0);
         var hy: Array<Float> = cast hl.types.ArrayBase.allocF64(var6, 1);
         var tw2: Tweenie = this.tw;
         var var13: (Void -> Dynamic) = () -> hy[0];
+        var var14: (Void -> Float);
         if (var13 == null) {
             var14 = null;
         } else {
             var14 = () -> cast(var13(), Float);
         }
         var var15: ((Dynamic) -> Void) = (_setV) -> hy[0] = cast(_setV, Float);
+        var var16: ((Float) -> Void);
         var16 = var15;
         var _tween: Tween = Tweenie.inlineL357(tw2, var14, var16, null, y, ms);
         var t: Tween = _tween;

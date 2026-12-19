@@ -42,8 +42,6 @@ class DeathMage extends en.Mob {
     }
 
     public override function initGfx(): Void {
-        var var176: Float;
-        var var184: Float;
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/deathMage.atlas");
         var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -325,6 +323,7 @@ class DeathMage extends en.Mob {
         this._level.scroller.addChildAt(this.book, Const.DP_ROOM_MAIN);
         var book2: HSprite = this.book;
         book2.posChanged = true;
+        var var176: Float;
         if (this.spr != null) {
             var176 = this.spr.x;
         } else {
@@ -332,6 +331,7 @@ class DeathMage extends en.Mob {
         }
         book2.x = var176;
         book2.posChanged = true;
+        var var184: Float;
         if (this.spr != null) {
             var184 = this.spr.y;
         } else {
@@ -687,16 +687,16 @@ class DeathMage extends en.Mob {
 
     public override function inDetectArea(e: Entity): Bool {
         var var2: Float;
-        var var16: Float;
-        var var22: Float;
-        var var35: Float;
         if (e == null) {
             var2 = 99999.0;
         } else {
+            var var16: Float;
             if (e == null) {
                 var16 = 99999.0;
             } else {
+                var var22: Float;
                 var22 = this.cx + this.xr - (e.cx + e.xr);
+                var var35: Float;
                 var35 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                 var16 = var22 * var22 + var35 * var35;
             }
@@ -706,18 +706,6 @@ class DeathMage extends en.Mob {
     }
 
     public override function postUpdate(): Void {
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var216: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var220: LibGroup;
-        var var223: FrameData;
-        var var279: Float;
-        var var282: Float;
-        var var311: Float;
-        var var314: Float;
         super.postUpdate();
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -761,6 +749,7 @@ class DeathMage extends en.Mob {
                     book2.lib.addChild(book2);
                 }
                 if (book2.pivot.isUndefined) {
+                    var pivot2: SpritePivot;
                     pivot2 = book2.pivot;
                     pivot2.centerFactorX = book2.lib.defaultCenterX;
                     pivot2.centerFactorY = book2.lib.defaultCenterY;
@@ -772,21 +761,28 @@ class DeathMage extends en.Mob {
                 book2.groupName = sprGroupName2;
             }
             if (!book2.destroyed && book2.lib != null && book2.groupName != null) {
+                var lib3: SpriteLib;
                 lib3 = book2.lib;
+                var groupName2: String;
                 groupName2 = book2.groupName;
+                var var216: LibGroup;
                 if (groupName2 == null) {
                     var216 = lib3.currentGroup;
                 } else {
                     var216 = lib3.groups.get(groupName2);
                 }
                 book2.group = var216;
+                var lib2: SpriteLib;
                 lib2 = book2.lib;
+                var groupName3: String;
                 groupName3 = book2.groupName;
+                var var220: LibGroup;
                 if (groupName3 == null) {
                     var220 = lib2.currentGroup;
                 } else {
                     var220 = lib2.groups.get(groupName3);
                 }
+                var var223: FrameData;
                 if (var220 == null) {
                     var223 = null;
                 } else {
@@ -814,9 +810,11 @@ class DeathMage extends en.Mob {
         }
         var book3: HSprite = this.book;
         var x2: Float = book3.x;
+        var var279: Float;
         if (this.cd.fastCheck.exists(-2136997888)) {
             var279 = this.book.x;
         } else {
+            var var282: Float;
             if (this.spr != null) {
                 var282 = this.spr.x;
             } else {
@@ -829,9 +827,11 @@ class DeathMage extends en.Mob {
         book3.x = x2 + var302;
         var book4: HSprite = this.book;
         var y2: Float = book4.y;
+        var var311: Float;
         if (this.cd.fastCheck.exists(-2136997888)) {
             var311 = this.book.y;
         } else {
+            var var314: Float;
             if (this.spr != null) {
                 var314 = this.spr.y;
             } else {
@@ -864,172 +864,38 @@ class DeathMage extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var var3: LevelMap;
-        var var81: LevelMap;
-        var cx2: Int;
-        var var83: Int;
-        var yr2: Float;
-        var var9: LevelMap;
-        var groundYr: Float;
         var var19: Bool;
-        var var106: LevelMap;
-        var var108: Int;
-        var var109: Int;
-        var aTarget2: Entity;
-        var var32: Bool;
-        var var129: LevelMap;
-        var cx3: Int;
-        var cy2: Int;
-        var var161: Bool;
-        var var170: Int;
-        var var181: Int;
-        var var190: Int;
-        var var201: Int;
-        var var202: Int;
-        var var203: Int;
-        var var204: Int;
-        var var40: Int;
-        var var206: LevelMap;
-        var var239: LevelMap;
-        var var45: Bool;
-        var var293: LevelMap;
-        var var295: Int;
-        var var298: Int;
-        var var48: Bool;
-        var var49: SpotFlags;
-        var var303: Int;
-        var var309: LevelMap;
-        var var21: LevelMap;
-        var var51: Bool;
-        var var400: LevelMap;
-        var var402: Int;
-        var var405: Int;
-        var var52: Bool;
-        var var410: SpotFlags;
-        var var414: Int;
-        var var419: Bool;
-        var var422: Int;
-        var var423: Int;
-        var var425: Int;
-        var var427: Int;
-        var var428: Bool;
-        var var429: Int;
-        var var430: Int;
-        var var431: Int;
-        var var432: Int;
-        var var434: Int;
-        var var438: Int;
-        var var56: Int;
-        var var57: Int;
-        var var439: Bool;
-        var var59: Int;
-        var var442: LevelMap;
-        var wid2: Int;
-        var var461: Bool;
-        var wid3: Int;
-        var var475: LevelMap;
-        var var65: Bool;
-        var var529: LevelMap;
-        var var531: Int;
-        var wid4: Int;
-        var var534: Int;
-        var var67: Bool;
-        var fastSpots2: Array<SpotFlags>;
-        var var539: SpotFlags;
-        var var543: Int;
-        var var549: Int;
-        var var555: Int;
-        var var558: LevelMap;
-        var wid5: Int;
-        var var580: Bool;
-        var wid6: Int;
-        var var594: LevelMap;
-        var var649: Bool;
-        var var651: LevelMap;
-        var var653: Int;
-        var wid7: Int;
-        var var656: Int;
-        var var659: Bool;
-        var fastSpots3: Array<SpotFlags>;
-        var var662: SpotFlags;
-        var var666: Int;
-        var var672: Int;
-        var var676: Int;
-        var var677: Int;
-        var var678: Int;
-        var var679: Int;
-        var var68: ((Int, Int) -> Bool);
-        var var683: Int;
-        var var684: Int;
-        var var686: Int;
-        var var688: Int;
-        var var689: Bool;
-        var var690: Int;
-        var var691: Int;
-        var var692: Int;
-        var var693: Int;
-        var var697: Int;
-        var var701: Int;
-        var var702: Int;
-        var var703: Int;
-        var var704: Bool;
-        var var707: Int;
-        var var711: Int;
-        var var717: Int;
-        var var721: Int;
-        var aTarget3: Entity;
-        var var728: Float;
-        var var730: Float;
-        var var740: Float;
-        var var753: Float;
-        var var777: Entity;
-        var var779: Float;
-        var var781: Float;
-        var var791: Float;
-        var var805: Float;
-        var var813: Bool;
-        var var814: Entity;
-        var var815: Int;
-        var var829: Float;
-        var var833: Float;
-        var var837: Int;
-        var var838: Platform;
-        var var846: Float;
-        var var855: Bool;
-        var var868: Float;
-        var aTarget4: Entity;
-        var var873: Int;
-        var var888: Float;
-        var var892: Float;
-        var var895: Int;
-        var pf: Platform;
-        var var904: Float;
-        var var908: Bool;
-        var aTarget5: Entity;
-        var move2: tool.AutoMove;
-        var cx4: Int;
-        var var912: Int;
         if (this._level != null) {
+            var var3: LevelMap;
             if (this._level == null) {
                 var3 = null;
             } else {
                 var3 = this._level.map;
             }
             if (var3 != null) {
+                var var81: LevelMap;
                 if (this._level == null) {
                     var81 = null;
                 } else {
                     var81 = this._level.map;
                 }
+                var cx2: Int;
                 cx2 = this.cx;
+                var var83: Int;
                 var83 = this.cy + 1;
+                var var106: LevelMap;
+                var var108: Int;
+                var var109: Int;
                 if (cx2 < 0 || cx2 >= var81.wid || var83 < 0 || var83 >= var81.hei || var81.collisions[cx2 + var83 * var81.wid] & 1 != 0) {
+                    var yr2: Float;
                     yr2 = this.yr;
+                    var var9: LevelMap;
                     if (this._level == null) {
                         var9 = null;
                     } else {
                         var9 = this._level.map;
                     }
+                    var groundYr: Float;
                     groundYr = var9.getGroundYr(this.cx, this.cy, this.xr, this.yr);
                     if (yr2 >= groundYr && this.dy == 0.0) {
                         var19 = true;
@@ -1073,37 +939,54 @@ class DeathMage extends en.Mob {
         if (this.aTarget == null) {
             super.behaviour_platformPatrol();
         } else {
+            var var161: Bool;
             if (this.atk.getTouchingAreaFor(this.aTarget) != null) {
+                var aTarget2: Entity;
                 aTarget2 = this.aTarget;
+                var var32: Bool;
                 if (!Std.is(aTarget2, en.inter.Door) && !Std.is(aTarget2, en.active.EtheralDoorSocle)) {
                     var32 = false;
                 } else {
+                    var var129: LevelMap;
                     if (this._level == null) {
                         var129 = null;
                     } else {
                         var129 = this._level.map;
                     }
+                    var cx3: Int;
                     cx3 = aTarget2.cx;
+                    var cy2: Int;
                     cy2 = aTarget2.cy;
                     var32 = cx3 < 0 || cx3 >= var129.wid || cy2 < 0 || cy2 >= var129.hei || var129.collisions[cx3 + cy2 * var129.wid] & 1 != 0;
                 }
                 if (var32) {
                     var161 = super.sightCheckCase(aTarget2.cx - 1, aTarget2.cy, false, null) || super.sightCheckCase(aTarget2.cx + 1, aTarget2.cy, false, null);
                 } else {
+                    var var170: Int;
                     var170 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                    var var181: Int;
                     var181 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                    var var190: Int;
                     var190 = Std.int((aTarget2.cx + aTarget2.xr) * 24.0 / 24.0);
+                    var var201: Int;
                     var201 = Std.int(((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5) / 24.0);
                     if (null != null) {
+                        var var202: Int;
                         var202 = var170;
+                        var var203: Int;
                         var203 = var181;
+                        var var204: Int;
                         var204 = var190;
+                        var var40: Int;
                         var40 = var201;
+                        var var206: LevelMap;
                         if (this._level == null) {
                             var206 = null;
                         } else {
                             var206 = this._level.map;
                         }
+                        var var239: LevelMap;
+                        var var45: Bool;
                         if (var170 >= 0 && var170 < var206.wid && var181 >= 0 && var181 < var206.hei) {
                             if (var170 < 0 || var170 >= var206.wid || var181 < 0 || var181 >= var206.hei || var206.collisions[var170 + var181 * var206.wid] & 1 != 0 && var206.collisions[var170 + var181 * var206.wid] & 4 == 0) {
                                 if (false) {
@@ -1155,19 +1038,25 @@ class DeathMage extends en.Mob {
                                 var45 = false;
                             }
                         }
+                        var var48: Bool;
                         if (!var45) {
+                            var var293: LevelMap;
                             if (this._level == null) {
                                 var293 = null;
                             } else {
                                 var293 = this._level.map;
                             }
+                            var var295: Int;
                             var295 = cast(null, Int);
+                            var var298: Int;
                             var298 = var170 + var181 * var293.wid;
                             if (var298 >= var293.fastSpots.length) {
                                 var48 = false;
                             } else {
+                                var var49: SpotFlags;
                                 var49 = var293.fastSpots[var298];
                                 if (var49 != null) {
+                                    var var303: Int;
                                     if (var295 > 31) {
                                         var303 = var49.high;
                                     } else {
@@ -1181,12 +1070,16 @@ class DeathMage extends en.Mob {
                         } else {
                             var48 = true;
                         }
+                        var var419: Bool;
                         if (var48) {
+                            var var309: LevelMap;
                             if (this._level == null) {
                                 var309 = null;
                             } else {
                                 var309 = this._level.map;
                             }
+                            var var21: LevelMap;
+                            var var51: Bool;
                             if (var190 >= 0 && var190 < var309.wid && var201 >= 0 && var201 < var309.hei) {
                                 if (var190 < 0 || var190 >= var309.wid || var201 < 0 || var201 >= var309.hei || var309.collisions[var190 + var201 * var309.wid] & 1 != 0 && var309.collisions[var190 + var201 * var309.wid] & 4 == 0) {
                                     if (false) {
@@ -1238,19 +1131,25 @@ class DeathMage extends en.Mob {
                                     var51 = false;
                                 }
                             }
+                            var var52: Bool;
                             if (!var51) {
+                                var var400: LevelMap;
                                 if (this._level == null) {
                                     var400 = null;
                                 } else {
                                     var400 = this._level.map;
                                 }
+                                var var402: Int;
                                 var402 = cast(null, Int);
+                                var var405: Int;
                                 var405 = var190 + var201 * var400.wid;
                                 if (var405 >= var400.fastSpots.length) {
                                     var52 = false;
                                 } else {
+                                    var var410: SpotFlags;
                                     var410 = var400.fastSpots[var405];
                                     if (var410 != null) {
+                                        var var414: Int;
                                         if (var402 > 31) {
                                             var414 = var410.high;
                                         } else {
@@ -1271,10 +1170,15 @@ class DeathMage extends en.Mob {
                         if (var419) {
                             var161 = false;
                         } else {
+                            var var422: Int;
                             var422 = var201 - var181;
+                            var var423: Int;
                             var423 = var190 - var170;
+                            var var425: Int;
                             var425 = (var422 < 0 ? -var422 : var422);
+                            var var427: Int;
                             var427 = (var423 < 0 ? -var423 : var423);
+                            var var428: Bool;
                             var428 = var425 > var427;
                             if (var425 > var427) {
                                 var202 = var181;
@@ -1283,36 +1187,52 @@ class DeathMage extends en.Mob {
                                 var40 = var190;
                             }
                             if (var204 < var202) {
+                                var var429: Int;
                                 var429 = var202;
                                 var202 = var204;
                                 var204 = var429;
+                                var var430: Int;
                                 var430 = var203;
                                 var203 = var40;
                                 var40 = var430;
                             }
+                            var var431: Int;
                             var431 = var204 - var202;
+                            var var432: Int;
                             var432 = var40 - var203;
+                            var var434: Int;
                             var434 = Math.floor((var40 - var203 < 0 ? -var432 : var432));
+                            var var438: Int;
                             var438 = Math.floor(var431 / 2.0);
+                            var var56: Int;
                             var56 = var203;
+                            var var57: Int;
                             var57 = (var203 < var40 ? 1 : -1);
+                            var var439: Bool;
                             var439 = true;
                             if (var428) {
+                                var var59: Int;
                                 var59 = var204 + 1;
                                 for (var440 in var202...var59) {
+                                    var var442: LevelMap;
                                     if (this._level == null) {
                                         var442 = null;
                                     } else {
                                         var442 = this._level.map;
                                     }
+                                    var var475: LevelMap;
+                                    var var65: Bool;
                                     if (var56 >= 0 && var56 < var442.wid && var440 >= 0 && var440 < var442.hei) {
+                                        var var461: Bool;
                                         if (var56 >= 0 && var56 < var442.wid && var440 >= 0 && var440 < var442.hei) {
+                                            var wid2: Int;
                                             wid2 = var442.wid;
                                             var461 = var442.collisions[var56 + var440 * var442.wid] & 1 != 0;
                                         } else {
                                             var461 = true;
                                         }
                                         if (var461) {
+                                            var wid3: Int;
                                             wid3 = var442.wid;
                                             if (var442.collisions[var56 + var440 * var442.wid] & 4 == 0) {
                                                 if (false) {
@@ -1367,21 +1287,29 @@ class DeathMage extends en.Mob {
                                             var65 = false;
                                         }
                                     }
+                                    var var67: Bool;
                                     if (!var65) {
+                                        var var529: LevelMap;
                                         if (this._level == null) {
                                             var529 = null;
                                         } else {
                                             var529 = this._level.map;
                                         }
+                                        var var531: Int;
                                         var531 = cast(null, Int);
+                                        var wid4: Int;
                                         wid4 = var529.wid;
+                                        var var534: Int;
                                         var534 = var56 + var440 * var529.wid;
                                         if (var534 >= var529.fastSpots.length) {
                                             var67 = false;
                                         } else {
+                                            var fastSpots2: Array<SpotFlags>;
                                             fastSpots2 = cast var529.fastSpots;
+                                            var var539: SpotFlags;
                                             var539 = var529.fastSpots[var534];
                                             if (var539 != null) {
+                                                var var543: Int;
                                                 if (var531 > 31) {
                                                     var543 = var539.high;
                                                 } else {
@@ -1399,6 +1327,7 @@ class DeathMage extends en.Mob {
                                         var439 = false;
                                         break;
                                     }
+                                    var var549: Int;
                                     var549 = var438 - var434;
                                     var438 = var549;
                                     if (var549 < 0) {
@@ -1407,21 +1336,28 @@ class DeathMage extends en.Mob {
                                     }
                                 }
                             } else {
+                                var var555: Int;
                                 var555 = var204 + 1;
                                 for (var556 in var202...var555) {
+                                    var var558: LevelMap;
                                     if (this._level == null) {
                                         var558 = null;
                                     } else {
                                         var558 = this._level.map;
                                     }
+                                    var var594: LevelMap;
+                                    var var649: Bool;
                                     if (var556 >= 0 && var556 < var558.wid && var56 >= 0 && var56 < var558.hei) {
+                                        var var580: Bool;
                                         if (var556 >= 0 && var556 < var558.wid && var56 >= 0 && var56 < var558.hei) {
+                                            var wid5: Int;
                                             wid5 = var558.wid;
                                             var580 = var558.collisions[var556 + var56 * var558.wid] & 1 != 0;
                                         } else {
                                             var580 = true;
                                         }
                                         if (var580) {
+                                            var wid6: Int;
                                             wid6 = var558.wid;
                                             if (var558.collisions[var556 + var56 * var558.wid] & 4 == 0) {
                                                 if (false) {
@@ -1476,21 +1412,29 @@ class DeathMage extends en.Mob {
                                             var649 = false;
                                         }
                                     }
+                                    var var659: Bool;
                                     if (!var649) {
+                                        var var651: LevelMap;
                                         if (this._level == null) {
                                             var651 = null;
                                         } else {
                                             var651 = this._level.map;
                                         }
+                                        var var653: Int;
                                         var653 = cast(null, Int);
+                                        var wid7: Int;
                                         wid7 = var651.wid;
+                                        var var656: Int;
                                         var656 = var556 + var56 * var651.wid;
                                         if (var656 >= var651.fastSpots.length) {
                                             var659 = false;
                                         } else {
+                                            var fastSpots3: Array<SpotFlags>;
                                             fastSpots3 = cast var651.fastSpots;
+                                            var var662: SpotFlags;
                                             var662 = var651.fastSpots[var656];
                                             if (var662 != null) {
+                                                var var666: Int;
                                                 if (var653 > 31) {
                                                     var666 = var662.high;
                                                 } else {
@@ -1508,6 +1452,7 @@ class DeathMage extends en.Mob {
                                         var439 = false;
                                         break;
                                     }
+                                    var var672: Int;
                                     var672 = var438 - var434;
                                     var438 = var672;
                                     if (var672 < 0) {
@@ -1519,20 +1464,30 @@ class DeathMage extends en.Mob {
                             var161 = var439;
                         }
                     } else {
+                        var var676: Int;
                         var676 = var170;
+                        var var677: Int;
                         var677 = var181;
+                        var var678: Int;
                         var678 = var190;
+                        var var679: Int;
                         var679 = var201;
+                        var var68: ((Int, Int) -> Bool);
                         if (false) {
                             var68 = this.isPositionEmptyWithoutOneWay;
                         } else {
                             var68 = this.isPositionEmpty;
                         }
                         if (var68(var170, var181) && var68(var190, var201)) {
+                            var var683: Int;
                             var683 = var201 - var181;
+                            var var684: Int;
                             var684 = var190 - var170;
+                            var var686: Int;
                             var686 = (var683 < 0 ? -var683 : var683);
+                            var var688: Int;
                             var688 = (var684 < 0 ? -var684 : var684);
+                            var var689: Bool;
                             var689 = var686 > var688;
                             if (var686 > var688) {
                                 var676 = var181;
@@ -1541,27 +1496,38 @@ class DeathMage extends en.Mob {
                                 var679 = var190;
                             }
                             if (var678 < var676) {
+                                var var690: Int;
                                 var690 = var676;
                                 var676 = var678;
                                 var678 = var690;
+                                var var691: Int;
                                 var691 = var677;
                                 var677 = var679;
                                 var679 = var691;
                             }
+                            var var692: Int;
                             var692 = var678 - var676;
+                            var var693: Int;
                             var693 = var679 - var677;
+                            var var697: Int;
                             var697 = Math.floor((var679 - var677 < 0 ? -var693 : var693));
+                            var var701: Int;
                             var701 = Math.floor(var692 / 2.0);
+                            var var702: Int;
                             var702 = var677;
+                            var var703: Int;
                             var703 = (var677 < var679 ? 1 : -1);
+                            var var704: Bool;
                             var704 = true;
                             if (var689) {
+                                var var707: Int;
                                 var707 = var678 + 1;
                                 for (var708 in var676...var707) {
                                     if (!var68(var702, var708)) {
                                         var704 = false;
                                         break;
                                     }
+                                    var var711: Int;
                                     var711 = var701 - var697;
                                     var701 = var711;
                                     if (var711 < 0) {
@@ -1570,12 +1536,14 @@ class DeathMage extends en.Mob {
                                     }
                                 }
                             } else {
+                                var var717: Int;
                                 var717 = var678 + 1;
                                 for (var718 in var676...var717) {
                                     if (!var68(var718, var702)) {
                                         var704 = false;
                                         break;
                                     }
+                                    var var721: Int;
                                     var721 = var701 - var697;
                                     var701 = var721;
                                     if (var721 < 0) {
@@ -1594,14 +1562,19 @@ class DeathMage extends en.Mob {
                 var161 = false;
             }
             if (var161) {
+                var aTarget3: Entity;
                 aTarget3 = this.aTarget;
+                var var728: Float;
                 if (aTarget3 == null) {
                     var728 = 99999.0;
                 } else {
+                    var var730: Float;
                     if (aTarget3 == null) {
                         var730 = 99999.0;
                     } else {
+                        var var740: Float;
                         var740 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                        var var753: Float;
                         var753 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
                         var730 = var740 * var740 + var753 * var753;
                     }
@@ -1611,6 +1584,20 @@ class DeathMage extends en.Mob {
                     if (this.move.hasTarget()) {
                         this.move.stop();
                     }
+                    var var777: Entity;
+                    var var779: Float;
+                    var var781: Float;
+                    var var791: Float;
+                    var var805: Float;
+                    var var813: Bool;
+                    var var814: Entity;
+                    var var815: Int;
+                    var var829: Float;
+                    var var833: Float;
+                    var var837: Int;
+                    var var838: Platform;
+                    var var846: Float;
+                    var var855: Bool;
                     if (this.blink.isReady()) {
                         if (this.affects[9].length <= 0) {
                             this.blink.prepare(null);
@@ -1713,24 +1700,33 @@ class DeathMage extends en.Mob {
                 }
             } else {
                 if (super.lookAtDelayed(this.aTarget)) {
+                    var var868: Float;
                     var868 = this.cx - this.aTarget.cx;
+                    var var908: Bool;
                     if ((var868 < 0.0 ? -var868 : var868) >= 6.0) {
+                        var aTarget4: Entity;
                         aTarget4 = this.aTarget;
+                        var var873: Int;
                         if (aTarget4 == null) {
                             var873 = this.dir;
                         } else {
                             var873 = ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                         }
+                        var var888: Float;
                         if (super.get_pf() == null) {
                             var888 = 0.0;
                         } else {
+                            var var892: Float;
                             var892 = this.cx + this.xr;
+                            var var895: Int;
                             if (var873 == -1) {
                                 var895 = super.get_pf().left;
                             } else {
+                                var pf: Platform;
                                 pf = super.get_pf();
                                 var895 = pf.left + pf.wid - 1 + 1;
                             }
+                            var var904: Float;
                             var904 = var892 - var895;
                             var888 = (var904 < 0.0 ? -var904 : var904);
                         }
@@ -1739,9 +1735,13 @@ class DeathMage extends en.Mob {
                         var908 = false;
                     }
                     if (var908) {
+                        var aTarget5: Entity;
                         aTarget5 = this.aTarget;
+                        var move2: tool.AutoMove;
                         move2 = this.move;
+                        var cx4: Int;
                         cx4 = this.cx;
+                        var var912: Int;
                         if (aTarget5 == null) {
                             var912 = this.dir;
                         } else {
@@ -1757,7 +1757,6 @@ class DeathMage extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var cd2: tool.Cooldown;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(-2143289344)) {
             super.disableRepellingForS(0.1, true);
@@ -1770,6 +1769,7 @@ class DeathMage extends en.Mob {
                 this.xr = 0.5;
                 super.cancelVelocities();
                 super.lockAiS(this.blinkInfos.lockAiAfter);
+                var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2._unsetK(-2143289344);
                 this.spr.get_anim().stopWithStateAnims();

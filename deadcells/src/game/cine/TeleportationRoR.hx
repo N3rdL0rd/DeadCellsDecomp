@@ -9,15 +9,6 @@ class TeleportationRoR extends GameCinematic {
     public var to: Entity;
 
     public function new(hero: en.Hero, from: en.inter.Teleport, to: Entity) {
-        var var109: CdInst;
-        var cd5: Cooldown;
-        var var158: Float;
-        var move3: (Void -> Void);
-        var var164: Float;
-        var var167: CdInst;
-        var var186: CdInst;
-        var var203: CdInst;
-        var var265: CdInst;
         super();
         this.hero = hero;
         this.to = to;
@@ -58,6 +49,7 @@ class TeleportationRoR extends GameCinematic {
                 if (var66 <= 0.0) {
                     pr.Game.ME.curLevel.fx.playAnimOld("fxTeleportRoR", (hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 - 96.0, 1, 1.5, null, null);
                 } else {
+                    var var109: CdInst;
                     var109 = cd3._getCdObject(788529152);
                     if (var109 == null) {
                         throw 'cannot bind onComplete(${788529152}): cooldown ${788529152} isn\'t running';
@@ -130,10 +122,15 @@ class TeleportationRoR extends GameCinematic {
             if (var126 != null) {
                 if (var132 <= 0.0) {
                     hero.visible = false;
+                    var cd5: Cooldown;
                     cd5 = this.cd;
+                    var var158: Float;
                     var158 = 0.6 * this.cd.baseFps;
+                    var move3: (Void -> Void);
                     move3 = this.move;
+                    var var164: Float;
                     var164 = Math.ffloor(var158 * 1000.0) / 1000.0;
+                    var var167: CdInst;
                     var167 = cd5._getCdObject(796917760);
                     if (var167 != null && var164 < var167.frames && false) {
                     } else {
@@ -156,6 +153,7 @@ class TeleportationRoR extends GameCinematic {
                             if (var164 <= 0.0) {
                                 move3();
                             } else {
+                                var var186: CdInst;
                                 var186 = cd5._getCdObject(796917760);
                                 if (var186 == null) {
                                     throw 'cannot bind onComplete(${796917760}): cooldown ${796917760} isn\'t running';
@@ -165,6 +163,7 @@ class TeleportationRoR extends GameCinematic {
                         }
                     }
                 } else {
+                    var var203: CdInst;
                     var203 = cd4._getCdObject(792723456);
                     if (var203 == null) {
                         throw 'cannot bind onComplete(${792723456}): cooldown ${792723456} isn\'t running';
@@ -197,6 +196,7 @@ class TeleportationRoR extends GameCinematic {
                 if (var230 <= 0.0) {
                     pr.Game.ME.curLevel.fx.customMask(0, 1.0, 0.3, 0.4, 0.3, false);
                 } else {
+                    var var265: CdInst;
                     var265 = cd6._getCdObject(809500672);
                     if (var265 == null) {
                         throw 'cannot bind onComplete(${809500672}): cooldown ${809500672} isn\'t running';
@@ -208,11 +208,6 @@ class TeleportationRoR extends GameCinematic {
     }
 
     public function move(): Void {
-        var var75: CdInst;
-        var hero3: en.Hero;
-        var hero2: en.Hero;
-        var var148: CdInst;
-        var var198: CdInst;
         this.hero.setPosCase(this.to.cx, this.to.cy, null, null);
         this.hero.onTeleportation();
         pr.Game.ME.curLevel.viewport.track(this.hero, true);
@@ -248,6 +243,7 @@ class TeleportationRoR extends GameCinematic {
                         pr.Game.ME.curLevel.fx.teleporterEnd((cast this.to : en.inter.Teleport), 53492);
                     }
                 } else {
+                    var var75: CdInst;
                     var75 = cd2._getCdObject(801112064);
                     if (var75 == null) {
                         throw 'cannot bind onComplete(${801112064}): cooldown ${801112064} isn\'t running';
@@ -285,10 +281,13 @@ class TeleportationRoR extends GameCinematic {
             }
             if (var92 != null) {
                 if (var98 <= 0.0) {
+                    var hero3: en.Hero;
                     hero3 = this.hero;
+                    var hero2: en.Hero;
                     hero2 = this.hero;
                     pr.Game.ME.curLevel.fx.playAnimOld("fxTeleportRoR", (hero3.cx + hero3.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5 - 96.0, 1, 1.5, null, null);
                 } else {
+                    var var148: CdInst;
                     var148 = cd3._getCdObject(788529152);
                     if (var148 == null) {
                         throw 'cannot bind onComplete(${788529152}): cooldown ${788529152} isn\'t running';
@@ -323,6 +322,7 @@ class TeleportationRoR extends GameCinematic {
                 if (var174 <= 0.0) {
                     end2();
                 } else {
+                    var var198: CdInst;
                     var198 = cd4._getCdObject(805306368);
                     if (var198 == null) {
                         throw 'cannot bind onComplete(${805306368}): cooldown ${805306368} isn\'t running';
@@ -339,7 +339,6 @@ class TeleportationRoR extends GameCinematic {
     }
 
     public function end(): Void {
-        var var53: CdInst;
         var audioTmp2 = Audio.ME;
         var loaderTmp2 = hxd.Res.get_loader();
         audioTmp2.playUIEvent((cast loaderTmp2.loadCache("sfx/inter/portal_use2.wav", hxd.res.Sound) : hxd.res.Sound), null);
@@ -370,6 +369,7 @@ class TeleportationRoR extends GameCinematic {
                 if (var36 <= 0.0) {
                     destroy2();
                 } else {
+                    var var53: CdInst;
                     var53 = cd2._getCdObject(268435456);
                     if (var53 == null) {
                         throw 'cannot bind onComplete(${268435456}): cooldown ${268435456} isn\'t running';

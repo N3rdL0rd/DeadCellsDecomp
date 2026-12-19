@@ -206,64 +206,64 @@ class HeroDeath extends HeroDeathBase {
     }
 
     public function homunculusExit(): Void {
-        var cy: Int;
-        var var64: Int;
-        var map2: LevelMap;
-        var homCy: Int;
-        var wid2: Int;
-        var c: Int;
-        var map3: LevelMap;
-        var collisions2: Array<Int>;
-        var homCy2: Int;
-        var wid3: Int;
-        var var34: (Void -> Float);
-        var var36: ((Float) -> Void);
-        var var94: (Void -> Float);
-        var var96: ((Float) -> Void);
         if (this.corpse.destroyed || this.corpse.cd.fastCheck.exists(264241152) || pr.Game.ME.curLevel.viewport.tracked != this.corpse) {
             return;
         }
         this.hom.setPosPixel(this.corpse.spr.x - this.corpse.dir * 22, this.corpse.spr.y - 8.0);
         var var57: Int = this.hom.cx - 2;
         var var60: Int = this.hom.cx + 3;
+        var cy: Int;
         for (cx in var57...var60) {
             cy = this.hom.cy - 1;
+            var var64: Int;
             var64 = this.hom.cy + 1;
             while (cy < var64) {
                 cy++;
+                var map2: LevelMap;
                 map2 = this.hom._level.map;
+                var homCy: Int;
                 homCy = this.hom.cy;
+                var wid2: Int;
                 wid2 = map2.wid;
+                var c: Int;
                 c = map2.collisions[cx + homCy * map2.wid];
                 c = c & -3;
                 c = c & -2;
                 c = c | 4;
+                var map3: LevelMap;
                 map3 = this.hom._level.map;
+                var collisions2: Array<Int>;
                 collisions2 = map3.collisions;
+                var homCy2: Int;
                 homCy2 = this.hom.cy;
+                var wid3: Int;
                 wid3 = map3.wid;
                 collisions2[cx + homCy2 * map3.wid] = c;
             }
         }
         var tw2: Tweenie = this.tw;
         var var33: (Void -> Dynamic) = () -> this.hom.yr;
+        var var34: (Void -> Float);
         if (var33 == null) {
             var34 = null;
         } else {
             var34 = () -> cast(var33(), Float);
         }
         var var35: ((Dynamic) -> Void) = (_setV) -> this.hom.yr = cast(_setV, Float);
+        var var36: ((Float) -> Void);
         var36 = var35;
         var _tween: Tween = Tweenie.inlineL357(tw2, var34, var36, null, 1.0, cast 2000);
         super.repeat((r) -> this.hom.dx = this.hom.dir * 0.02, 1.5, 0.1);
         var tw3: Tweenie = this.tw;
         var var93: (Void -> Dynamic) = () -> this.hom.bodyScale;
+        var var94: (Void -> Float);
         if (var93 == null) {
             var94 = null;
         } else {
             var94 = () -> cast(var93(), Float);
         }
         var var95: ((Dynamic) -> Void) = (_setV) -> this.hom.bodyScale = cast(_setV, Float);
+        var var96: ((Float) -> Void);
         var96 = var95;
         _tween = tw3.create_(var94, var96, 0.1, 0.8, TType.TEaseIn, 1100.0);
         super.repeat(function(_arg: Float) {

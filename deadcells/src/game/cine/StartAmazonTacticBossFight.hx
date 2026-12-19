@@ -17,140 +17,6 @@ class StartAmazonTacticBossFight extends GameCinematic {
     public var spellSound: hxd.res.Sound;
 
     public function new(hero: en.Hero) {
-        var var121: Bool;
-        var var31: Room;
-        var var32: LevelMap;
-        var var131: Room;
-        var var133: LevelMap;
-        var var141: Room;
-        var var143: LevelMap;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var192: Room;
-        var var194: LevelMap;
-        var var202: Room;
-        var var204: LevelMap;
-        var var284: Room;
-        var var286: LevelMap;
-        var var294: Room;
-        var var296: LevelMap;
-        var var362: Int;
-        var var55: Room;
-        var var409: LevelMap;
-        var var421: Room;
-        var var62: LevelMap;
-        var var430: Room;
-        var var432: LevelMap;
-        var var452: pr.Game;
-        var curLevel2: pr.Level;
-        var curLevelMap2: LevelMap;
-        var var64: Room;
-        var var69: LevelMap;
-        var mCx: Int;
-        var var461: Int;
-        var var463: Room;
-        var var465: LevelMap;
-        var collisions2: Array<Int>;
-        var mCy: Int;
-        var var470: Int;
-        var wid2: Int;
-        var var479: pr.Game;
-        var curLevel3: pr.Level;
-        var curLevelMap3: LevelMap;
-        var var484: Room;
-        var var486: LevelMap;
-        var mCx2: Int;
-        var var493: Int;
-        var var495: Room;
-        var var497: LevelMap;
-        var mCy2: Int;
-        var var505: pr.Game;
-        var curLevel4: pr.Level;
-        var curLevelMap4: LevelMap;
-        var var510: Room;
-        var var512: LevelMap;
-        var mCx3: Int;
-        var var519: Int;
-        var var521: Room;
-        var var523: LevelMap;
-        var mCy3: Int;
-        var var531: pr.Game;
-        var curLevel5: pr.Level;
-        var curLevelMap5: LevelMap;
-        var var536: Room;
-        var var538: LevelMap;
-        var mCx4: Int;
-        var var545: Int;
-        var var547: Room;
-        var var549: LevelMap;
-        var mCy4: Int;
-        var var557: pr.Game;
-        var curLevel6: pr.Level;
-        var curLevelMap6: LevelMap;
-        var var562: Room;
-        var var564: LevelMap;
-        var mCx5: Int;
-        var var571: Int;
-        var var573: Room;
-        var var575: LevelMap;
-        var mCy5: Int;
-        var var585: pr.Game;
-        var curLevel7: pr.Level;
-        var curLevelMap7: LevelMap;
-        var var590: Room;
-        var var592: LevelMap;
-        var mCx6: Int;
-        var var599: Int;
-        var var601: Room;
-        var var603: LevelMap;
-        var mCy6: Int;
-        var var613: pr.Game;
-        var curLevel8: pr.Level;
-        var curLevelMap8: LevelMap;
-        var var618: Room;
-        var var620: LevelMap;
-        var mCx7: Int;
-        var var627: Int;
-        var var629: Room;
-        var var631: LevelMap;
-        var mCy7: Int;
-        var var641: pr.Game;
-        var curLevel9: pr.Level;
-        var curLevelMap9: LevelMap;
-        var var646: Room;
-        var var648: LevelMap;
-        var mCx8: Int;
-        var var655: Int;
-        var var657: Room;
-        var var659: LevelMap;
-        var mCy8: Int;
-        var var669: pr.Game;
-        var curLevel10: pr.Level;
-        var curLevelMap10: LevelMap;
-        var var674: Room;
-        var var676: LevelMap;
-        var mCx9: Int;
-        var var683: Int;
-        var var685: Room;
-        var var687: LevelMap;
-        var mCy9: Int;
-        var var697: pr.Game;
-        var curLevel11: pr.Level;
-        var curLevelMap11: LevelMap;
-        var var702: Room;
-        var var704: LevelMap;
-        var mCx10: Int;
-        var var711: Int;
-        var var713: Room;
-        var var715: LevelMap;
-        var mCy10: Int;
-        var var725: Room;
-        var var727: LevelMap;
-        var var737: Room;
-        var var739: LevelMap;
-        var var72: Room;
-        var var773: LevelMap;
-        var var77: Room;
-        var var779: LevelMap;
         this.spellSound = (cast hxd.Res.get_loader().loadCache("sfx/enm/enm_amazon_s_release1.wav", hxd.res.Sound) : hxd.res.Sound);
         super();
         tool.log.LogUtils.logInformation("Begin Lighthouse Tactic Boss Fight", cast { fileName: "src/cine/StartAmazonTacticBossFight.hx", lineNumber: 13, className: "cine.StartAmazonTacticBossFight", methodName: "new" });
@@ -161,6 +27,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
         this.servanteSurvival = (pr.Level.inlineL41(hero._level.entitiesByClass, 17814) : Array<en.mob.AmazonSurvival>)[0];
         this.manager.onBossFightCinematicStarted();
         this.manager.initCurrentFireStopDuringnBossSpot();
+        var var121: Bool;
         if (servante != null && servante.life > 0 && !servante.destroyed) {
             var121 = false;
         } else {
@@ -170,9 +37,11 @@ class StartAmazonTacticBossFight extends GameCinematic {
         if (var121) {
             servante = this.servanteSurvival;
         }
+        var var31: Room;
         if (hero._level == null) {
             var31 = null;
         } else {
+            var var32: LevelMap;
             if (hero._level == null) {
                 var32 = null;
             } else {
@@ -181,9 +50,11 @@ class StartAmazonTacticBossFight extends GameCinematic {
             var31 = var32.getRoomAt(hero.cx, hero.cy);
         }
         var spot: Marker = var31.getMarker("CustomSpot", "bossSpot");
+        var var131: Room;
         if (hero._level == null) {
             var131 = null;
         } else {
+            var var133: LevelMap;
             if (hero._level == null) {
                 var133 = null;
             } else {
@@ -192,9 +63,11 @@ class StartAmazonTacticBossFight extends GameCinematic {
             var131 = var133.getRoomAt(hero.cx, hero.cy);
         }
         var spotTac: Marker = var131.getMarker("CustomSpot", "airShootRight");
+        var var141: Room;
         if (hero._level == null) {
             var141 = null;
         } else {
+            var var143: LevelMap;
             if (hero._level == null) {
                 var143 = null;
             } else {
@@ -223,6 +96,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
                     if (get3 != null) {
                         get3.frames = var172;
                     } else {
+                        var cdInst2: tool.Cooldown.CdInst;
                         cdInst2 = new tool.Cooldown.CdInst(1042284544, var172);
                         servanteSurvivalCd2.fastCheck.set(1042284544, cdInst2);
                         servanteSurvivalCd2.cdList.push(cdInst2);
@@ -230,9 +104,11 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
             }
             var servanteSurvival4: en.mob.AmazonSurvival = this.servanteSurvival;
+            var var192: Room;
             if (hero._level == null) {
                 var192 = null;
             } else {
+                var var194: LevelMap;
                 if (hero._level == null) {
                     var194 = null;
                 } else {
@@ -241,9 +117,11 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 var192 = var194.getRoomAt(hero.cx, hero.cy);
             }
             var var200: Int = var192.x + spot.cx;
+            var var202: Room;
             if (hero._level == null) {
                 var202 = null;
             } else {
+                var var204: LevelMap;
                 if (hero._level == null) {
                     var204 = null;
                 } else {
@@ -270,9 +148,11 @@ class StartAmazonTacticBossFight extends GameCinematic {
         servante.setAffectS(25, 99999.0);
         servante.setAffectS(5, 99999.0);
         servante.teleJump.interrupt();
+        var var284: Room;
         if (hero._level == null) {
             var284 = null;
         } else {
+            var var286: LevelMap;
             if (hero._level == null) {
                 var286 = null;
             } else {
@@ -281,9 +161,11 @@ class StartAmazonTacticBossFight extends GameCinematic {
             var284 = var286.getRoomAt(hero.cx, hero.cy);
         }
         var var292: Int = var284.x + spotTac.cx;
+        var var294: Room;
         if (hero._level == null) {
             var294 = null;
         } else {
+            var var296: LevelMap;
             if (hero._level == null) {
                 var296 = null;
             } else {
@@ -302,6 +184,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
         var servanteCd4: tool.Cooldown = servante.cd;
         servanteCd4._unsetK(1046478848);
         servante.didIntroduce = true;
+        var var362: Int;
         if (hero == null) {
             var362 = servante.dir;
         } else {
@@ -327,9 +210,11 @@ class StartAmazonTacticBossFight extends GameCinematic {
         }
         hero.cancelMainSkills(null);
         hero.cancelVelocities();
+        var var55: Room;
         if (hero._level == null) {
             var55 = null;
         } else {
+            var var409: LevelMap;
             if (hero._level == null) {
                 var409 = null;
             } else {
@@ -339,9 +224,11 @@ class StartAmazonTacticBossFight extends GameCinematic {
         }
         var m: Marker = var55.getMarker("CustomEntity", "verticalGate");
         var curLevelMap: LevelMap = pr.Game.ME.curLevel.map;
+        var var421: Room;
         if (hero._level == null) {
             var421 = null;
         } else {
+            var var62: LevelMap;
             if (hero._level == null) {
                 var62 = null;
             } else {
@@ -350,9 +237,11 @@ class StartAmazonTacticBossFight extends GameCinematic {
             var421 = var62.getRoomAt(hero.cx, hero.cy);
         }
         var var428: Int = var421.x + m.cx;
+        var var430: Room;
         if (hero._level == null) {
             var430 = null;
         } else {
+            var var432: LevelMap;
             if (hero._level == null) {
                 var432 = null;
             } else {
@@ -368,12 +257,17 @@ class StartAmazonTacticBossFight extends GameCinematic {
         cdat = cdat | 2;
         var mWidth: Int = m.width;
         for (x in 0...mWidth) {
+            var var452: pr.Game;
             var452 = pr.Game.ME;
+            var curLevel2: pr.Level;
             curLevel2 = var452.curLevel;
+            var curLevelMap2: LevelMap;
             curLevelMap2 = var452.curLevel.map;
+            var var64: Room;
             if (hero._level == null) {
                 var64 = null;
             } else {
+                var var69: LevelMap;
                 if (hero._level == null) {
                     var69 = null;
                 } else {
@@ -381,11 +275,15 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var64 = var69.getRoomAt(hero.cx, hero.cy);
             }
+            var mCx: Int;
             mCx = m.cx;
+            var var461: Int;
             var461 = var64.x + m.cx + x;
+            var var463: Room;
             if (hero._level == null) {
                 var463 = null;
             } else {
+                var var465: LevelMap;
                 if (hero._level == null) {
                     var465 = null;
                 } else {
@@ -393,17 +291,26 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var463 = var465.getRoomAt(hero.cx, hero.cy);
             }
+            var collisions2: Array<Int>;
             collisions2 = curLevelMap2.collisions;
+            var mCy: Int;
             mCy = m.cy;
+            var var470: Int;
             var470 = var463.y + m.cy;
+            var wid2: Int;
             wid2 = curLevelMap2.wid;
             collisions2[var461 + var470 * curLevelMap2.wid] = cdat;
+            var var479: pr.Game;
             var479 = pr.Game.ME;
+            var curLevel3: pr.Level;
             curLevel3 = var479.curLevel;
+            var curLevelMap3: LevelMap;
             curLevelMap3 = var479.curLevel.map;
+            var var484: Room;
             if (hero._level == null) {
                 var484 = null;
             } else {
+                var var486: LevelMap;
                 if (hero._level == null) {
                     var486 = null;
                 } else {
@@ -411,11 +318,15 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var484 = var486.getRoomAt(hero.cx, hero.cy);
             }
+            var mCx2: Int;
             mCx2 = m.cx;
+            var var493: Int;
             var493 = var484.x + m.cx + x;
+            var var495: Room;
             if (hero._level == null) {
                 var495 = null;
             } else {
+                var var497: LevelMap;
                 if (hero._level == null) {
                     var497 = null;
                 } else {
@@ -423,14 +334,20 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var495 = var497.getRoomAt(hero.cx, hero.cy);
             }
+            var mCy2: Int;
             mCy2 = m.cy;
             curLevelMap3.removeSpot(0, var493, var495.y + m.cy);
+            var var505: pr.Game;
             var505 = pr.Game.ME;
+            var curLevel4: pr.Level;
             curLevel4 = var505.curLevel;
+            var curLevelMap4: LevelMap;
             curLevelMap4 = var505.curLevel.map;
+            var var510: Room;
             if (hero._level == null) {
                 var510 = null;
             } else {
+                var var512: LevelMap;
                 if (hero._level == null) {
                     var512 = null;
                 } else {
@@ -438,11 +355,15 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var510 = var512.getRoomAt(hero.cx, hero.cy);
             }
+            var mCx3: Int;
             mCx3 = m.cx;
+            var var519: Int;
             var519 = var510.x + m.cx + x;
+            var var521: Room;
             if (hero._level == null) {
                 var521 = null;
             } else {
+                var var523: LevelMap;
                 if (hero._level == null) {
                     var523 = null;
                 } else {
@@ -450,14 +371,20 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var521 = var523.getRoomAt(hero.cx, hero.cy);
             }
+            var mCy3: Int;
             mCy3 = m.cy;
             curLevelMap4.removeSpot(1, var519, var521.y + m.cy);
+            var var531: pr.Game;
             var531 = pr.Game.ME;
+            var curLevel5: pr.Level;
             curLevel5 = var531.curLevel;
+            var curLevelMap5: LevelMap;
             curLevelMap5 = var531.curLevel.map;
+            var var536: Room;
             if (hero._level == null) {
                 var536 = null;
             } else {
+                var var538: LevelMap;
                 if (hero._level == null) {
                     var538 = null;
                 } else {
@@ -465,11 +392,15 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var536 = var538.getRoomAt(hero.cx, hero.cy);
             }
+            var mCx4: Int;
             mCx4 = m.cx;
+            var var545: Int;
             var545 = var536.x + m.cx + x;
+            var var547: Room;
             if (hero._level == null) {
                 var547 = null;
             } else {
+                var var549: LevelMap;
                 if (hero._level == null) {
                     var549 = null;
                 } else {
@@ -477,14 +408,20 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var547 = var549.getRoomAt(hero.cx, hero.cy);
             }
+            var mCy4: Int;
             mCy4 = m.cy;
             curLevelMap5.removeSpot(2, var545, var547.y + m.cy);
+            var var557: pr.Game;
             var557 = pr.Game.ME;
+            var curLevel6: pr.Level;
             curLevel6 = var557.curLevel;
+            var curLevelMap6: LevelMap;
             curLevelMap6 = var557.curLevel.map;
+            var var562: Room;
             if (hero._level == null) {
                 var562 = null;
             } else {
+                var var564: LevelMap;
                 if (hero._level == null) {
                     var564 = null;
                 } else {
@@ -492,11 +429,15 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var562 = var564.getRoomAt(hero.cx, hero.cy);
             }
+            var mCx5: Int;
             mCx5 = m.cx;
+            var var571: Int;
             var571 = var562.x + m.cx + x;
+            var var573: Room;
             if (hero._level == null) {
                 var573 = null;
             } else {
+                var var575: LevelMap;
                 if (hero._level == null) {
                     var575 = null;
                 } else {
@@ -504,14 +445,20 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var573 = var575.getRoomAt(hero.cx, hero.cy);
             }
+            var mCy5: Int;
             mCy5 = m.cy;
             curLevelMap6.removeSpot(0, var571, var573.y + m.cy - 1);
+            var var585: pr.Game;
             var585 = pr.Game.ME;
+            var curLevel7: pr.Level;
             curLevel7 = var585.curLevel;
+            var curLevelMap7: LevelMap;
             curLevelMap7 = var585.curLevel.map;
+            var var590: Room;
             if (hero._level == null) {
                 var590 = null;
             } else {
+                var var592: LevelMap;
                 if (hero._level == null) {
                     var592 = null;
                 } else {
@@ -519,11 +466,15 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var590 = var592.getRoomAt(hero.cx, hero.cy);
             }
+            var mCx6: Int;
             mCx6 = m.cx;
+            var var599: Int;
             var599 = var590.x + m.cx + x;
+            var var601: Room;
             if (hero._level == null) {
                 var601 = null;
             } else {
+                var var603: LevelMap;
                 if (hero._level == null) {
                     var603 = null;
                 } else {
@@ -531,14 +482,20 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var601 = var603.getRoomAt(hero.cx, hero.cy);
             }
+            var mCy6: Int;
             mCy6 = m.cy;
             curLevelMap7.removeSpot(1, var599, var601.y + m.cy - 1);
+            var var613: pr.Game;
             var613 = pr.Game.ME;
+            var curLevel8: pr.Level;
             curLevel8 = var613.curLevel;
+            var curLevelMap8: LevelMap;
             curLevelMap8 = var613.curLevel.map;
+            var var618: Room;
             if (hero._level == null) {
                 var618 = null;
             } else {
+                var var620: LevelMap;
                 if (hero._level == null) {
                     var620 = null;
                 } else {
@@ -546,11 +503,15 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var618 = var620.getRoomAt(hero.cx, hero.cy);
             }
+            var mCx7: Int;
             mCx7 = m.cx;
+            var var627: Int;
             var627 = var618.x + m.cx + x;
+            var var629: Room;
             if (hero._level == null) {
                 var629 = null;
             } else {
+                var var631: LevelMap;
                 if (hero._level == null) {
                     var631 = null;
                 } else {
@@ -558,14 +519,20 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var629 = var631.getRoomAt(hero.cx, hero.cy);
             }
+            var mCy7: Int;
             mCy7 = m.cy;
             curLevelMap8.removeSpot(2, var627, var629.y + m.cy - 1);
+            var var641: pr.Game;
             var641 = pr.Game.ME;
+            var curLevel9: pr.Level;
             curLevel9 = var641.curLevel;
+            var curLevelMap9: LevelMap;
             curLevelMap9 = var641.curLevel.map;
+            var var646: Room;
             if (hero._level == null) {
                 var646 = null;
             } else {
+                var var648: LevelMap;
                 if (hero._level == null) {
                     var648 = null;
                 } else {
@@ -573,11 +540,15 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var646 = var648.getRoomAt(hero.cx, hero.cy);
             }
+            var mCx8: Int;
             mCx8 = m.cx;
+            var var655: Int;
             var655 = var646.x + m.cx + x;
+            var var657: Room;
             if (hero._level == null) {
                 var657 = null;
             } else {
+                var var659: LevelMap;
                 if (hero._level == null) {
                     var659 = null;
                 } else {
@@ -585,14 +556,20 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var657 = var659.getRoomAt(hero.cx, hero.cy);
             }
+            var mCy8: Int;
             mCy8 = m.cy;
             curLevelMap9.removeSpot(0, var655, var657.y + m.cy - 2);
+            var var669: pr.Game;
             var669 = pr.Game.ME;
+            var curLevel10: pr.Level;
             curLevel10 = var669.curLevel;
+            var curLevelMap10: LevelMap;
             curLevelMap10 = var669.curLevel.map;
+            var var674: Room;
             if (hero._level == null) {
                 var674 = null;
             } else {
+                var var676: LevelMap;
                 if (hero._level == null) {
                     var676 = null;
                 } else {
@@ -600,11 +577,15 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var674 = var676.getRoomAt(hero.cx, hero.cy);
             }
+            var mCx9: Int;
             mCx9 = m.cx;
+            var var683: Int;
             var683 = var674.x + m.cx + x;
+            var var685: Room;
             if (hero._level == null) {
                 var685 = null;
             } else {
+                var var687: LevelMap;
                 if (hero._level == null) {
                     var687 = null;
                 } else {
@@ -612,14 +593,20 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var685 = var687.getRoomAt(hero.cx, hero.cy);
             }
+            var mCy9: Int;
             mCy9 = m.cy;
             curLevelMap10.removeSpot(1, var683, var685.y + m.cy - 2);
+            var var697: pr.Game;
             var697 = pr.Game.ME;
+            var curLevel11: pr.Level;
             curLevel11 = var697.curLevel;
+            var curLevelMap11: LevelMap;
             curLevelMap11 = var697.curLevel.map;
+            var var702: Room;
             if (hero._level == null) {
                 var702 = null;
             } else {
+                var var704: LevelMap;
                 if (hero._level == null) {
                     var704 = null;
                 } else {
@@ -627,11 +614,15 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var702 = var704.getRoomAt(hero.cx, hero.cy);
             }
+            var mCx10: Int;
             mCx10 = m.cx;
+            var var711: Int;
             var711 = var702.x + m.cx + x;
+            var var713: Room;
             if (hero._level == null) {
                 var713 = null;
             } else {
+                var var715: LevelMap;
                 if (hero._level == null) {
                     var715 = null;
                 } else {
@@ -639,12 +630,15 @@ class StartAmazonTacticBossFight extends GameCinematic {
                 }
                 var713 = var715.getRoomAt(hero.cx, hero.cy);
             }
+            var mCy10: Int;
             mCy10 = m.cy;
             curLevelMap11.removeSpot(2, var711, var713.y + m.cy - 2);
         }
+        var var725: Room;
         if (hero._level == null) {
             var725 = null;
         } else {
+            var var727: LevelMap;
             if (hero._level == null) {
                 var727 = null;
             } else {
@@ -653,9 +647,11 @@ class StartAmazonTacticBossFight extends GameCinematic {
             var725 = var727.getRoomAt(hero.cx, hero.cy);
         }
         var var735: Int = var725.x + m.cx + 1;
+        var var737: Room;
         if (hero._level == null) {
             var737 = null;
         } else {
+            var var739: LevelMap;
             if (hero._level == null) {
                 var739 = null;
             } else {
@@ -694,9 +690,11 @@ class StartAmazonTacticBossFight extends GameCinematic {
     }, 0, null);
         if (bossDoors.length > 0 && servante.life > 0 && !servante.destroyed) {
             for (e1 in bossDoors) {
+                var var72: Room;
                 if (e1._level == null) {
                     var72 = null;
                 } else {
+                    var var773: LevelMap;
                     if (e1._level == null) {
                         var773 = null;
                     } else {
@@ -704,9 +702,11 @@ class StartAmazonTacticBossFight extends GameCinematic {
                     }
                     var72 = var773.getRoomAt(e1.cx, e1.cy);
                 }
+                var var77: Room;
                 if (servante._level == null) {
                     var77 = null;
                 } else {
+                    var var779: LevelMap;
                     if (servante._level == null) {
                         var779 = null;
                     } else {

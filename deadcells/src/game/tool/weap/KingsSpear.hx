@@ -13,15 +13,6 @@ class KingsSpear extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var var41: Int;
-        var var49: Float;
-        var var51: Float;
-        var var55: Float;
-        var var57: Int;
-        var pf: Platform;
-        var var64: Float;
-        var e: tool.Team.TeamIterator;
-        var e1: Entity;
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
         var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = super.get_curSkillInf().props;
@@ -31,18 +22,25 @@ class KingsSpear extends tool.Cooldown.Weapon {
             var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
             var var38: Float = ownerDir * propsBump;
             if (owner2.life > 0 && !owner2.destroyed) {
+                var var41: Int;
                 var41 = (var38 > 0.0 ? 1 : -1);
+                var var49: Float;
                 var49 = 0.5 + (owner2.dx + owner2.bdx + (var38 < 0.0 ? -var38 : var38)) * 5.0;
+                var var51: Float;
                 if (owner2.get_pf() == null) {
                     var51 = 0.0;
                 } else {
+                    var var55: Float;
                     var55 = owner2.cx + owner2.xr;
+                    var var57: Int;
                     if (var41 == -1) {
                         var57 = owner2.get_pf().left;
                     } else {
+                        var pf: Platform;
                         pf = owner2.get_pf();
                         var57 = pf.left + pf.wid - 1 + 1;
                     }
+                    var var64: Float;
                     var64 = var55 - var57;
                     var51 = (var64 < 0.0 ? -var64 : var64);
                 }
@@ -53,6 +51,7 @@ class KingsSpear extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var owner3: en.Hero = this.owner;
+        var e: tool.Team.TeamIterator;
         if (owner3._team == null) {
             e = null;
         } else {
@@ -60,6 +59,7 @@ class KingsSpear extends tool.Cooldown.Weapon {
             e = var69.opponentsIterator.reset(var69);
         }
         while (e.hasNext()) {
+            var e1: Entity;
             e1 = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
@@ -70,13 +70,12 @@ class KingsSpear extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var var13: String;
-        var ownerCd2: tool.Cooldown;
         super.hitFromWeapon(e, _cycle);
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item3.kind;
+            var var13: String;
             switch (kind2) {
                 case Weapon(enumParam122):
                     var13 = enumParam122;
@@ -120,6 +119,7 @@ class KingsSpear extends tool.Cooldown.Weapon {
             var recentDeaths2: Null<Int> = this.recentDeaths;
             if (recentDeaths2 == inf.props.count) {
                 this.owner._level.fx.kingsSpearPowerUp(this.owner);
+                var ownerCd2: tool.Cooldown;
                 ownerCd2 = this.owner.cd;
                 ownerCd2._setF(1543503872, cast(inf.props.duration, Float) * this.owner.cd.baseFps, false);
                 this.setWeaponGlow();

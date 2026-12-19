@@ -14,8 +14,8 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
     public var tOut: Float;
 
     public function new(l: pr.Level, x: Int, y: Int, ang: Float, spikeDirection: Int, natural: Null<Bool> = false, variant: String, tIn: Float = -1.0, tOut: Float = -1.0) {
-        var var15: Float;
         super(l, x, y, ang, spikeDirection, natural, true, variant);
+        var var15: Float;
         if (tIn != -1.0) {
             var15 = tIn;
         } else {
@@ -26,10 +26,10 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
     }
 
     public override function goIn(instant: Bool): Void {
-        var var19: Float;
         super.goIn(instant);
         var cd2: tool.Cooldown = this.cd;
         var tIn2: Float = this.tIn;
+        var var19: Float;
         if (Main.ME.options.assistMode.easyTrap) {
             var19 = this.tIn / 2.0;
         } else {
@@ -40,26 +40,26 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
     }
 
     public override function goOut(instant: Bool, ignoreOnOut: Bool = false): Void {
-        var var10: (Void -> Float);
-        var var12: ((Float) -> Void);
-        var var44: Float;
         if (instant) {
             this.sprScaleY = 1.0;
         } else {
             var tw2: Tweenie = this.tw;
             var var9: (Void -> Dynamic) = () -> this.sprScaleY;
+            var var10: (Void -> Float);
             if (var9 == null) {
                 var10 = null;
             } else {
                 var10 = () -> cast(var9(), Float);
             }
             var var11: ((Dynamic) -> Void) = (_setV) -> this.sprScaleY = cast(_setV, Float);
+            var var12: ((Float) -> Void);
             var12 = var11;
             var _tween: Tween = tw2.create_(var10, var12, null, 1.0, TType.TElasticEnd, 50.0);
         }
         this.inGround = false;
         var cd2: tool.Cooldown = this.cd;
         var var6: Float = this.tOut;
+        var var44: Float;
         if (Main.ME.options.assistMode.easyTrap) {
             var44 = this.tOut / 2.0;
         } else {

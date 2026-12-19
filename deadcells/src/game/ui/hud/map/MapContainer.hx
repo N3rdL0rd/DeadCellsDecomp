@@ -56,11 +56,8 @@ class CachedBitmap extends h2d.Drawable {
     }
 
     public function getTile(ctx: h2d.RenderContext): h2d.Tile {
-        var scene: h2d.Scene;
-        var tw: Int;
-        var th: Int;
-        var tex: h3d.mat.Texture;
         if (this.tile == null) {
+            var scene: h2d.Scene;
             if (ctx == null) {
                 scene = super.getScene();
             } else {
@@ -69,17 +66,20 @@ class CachedBitmap extends h2d.Drawable {
             if (scene == null) {
                 return null;
             }
+            var tw: Int;
             if (this.width < 0) {
                 tw = scene.width;
             } else {
                 tw = this.width;
             }
+            var th: Int;
             if (this.height < 0) {
                 th = scene.height;
             } else {
                 th = this.height;
             }
             if (tw != 0 && th != 0) {
+                var tex: h3d.mat.Texture;
                 tex = new h3d.mat.Texture(tw, th, [h3d.mat.TextureFlags.Target], null, null);
                 this.renderDone = false;
                 this.tile = h2d.Tile.fromTexture(tex);
