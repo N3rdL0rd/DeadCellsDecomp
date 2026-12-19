@@ -5,7 +5,7 @@ class SkinBase extends hxsl.Shader {
     public static var _SHADER: hxsl.SharedShader;
 
     public var MaxBones__: Int;
-    public var bonesMatrixes__: Array<Dynamic>;
+    public var bonesMatrixes__: Array<h3d.Matrix>;
 
     public function new() {
         this.bonesMatrixes__ = new Array();

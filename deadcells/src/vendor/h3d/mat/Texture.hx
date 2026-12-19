@@ -18,7 +18,7 @@ class Texture {
     public var format: hxd.PixelFormat;
     public var lastFrame: Int;
     public var bits: Int;
-    public var waitLoads: Array<Dynamic>;
+    public var waitLoads: Array<() -> Void>;
     public var mipMap: h3d.mat.MipMap;
     public var filter: h3d.mat.Filter;
     public var wrap: h3d.mat.Wrap;

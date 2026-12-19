@@ -42,14 +42,14 @@ class Controller {
     }
     public var pressTimers: Array<Float>;
     public var framePresses: Array<Int>;
-    public var needRelease: Array<Dynamic>;
+    public var needRelease: Array<Bool>;
     public var longPressLock: haxe.ds.IntMap<Dynamic>;
     public var hasAnyPress: Bool;
 
     public function new(s2d: h2d.Scene) {
         this.hasAnyPress = false;
         this.longPressLock = new haxe.ds.IntMap<Dynamic>();
-        var var7: Array<Dynamic> = [];
+        var var7: Array<Bool> = [];
         var7[37] = cast(null, Bool);
         this.needRelease = var7;
         var var14: Array<Int> = ([] : Array<Int>);

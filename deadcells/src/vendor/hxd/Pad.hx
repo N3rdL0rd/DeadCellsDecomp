@@ -13,9 +13,9 @@ class Pad {
     public var index: Int;
     public var xAxis: Float;
     public var yAxis: Float;
-    public var buttons: Array<Dynamic>;
+    public var buttons: Array<Bool>;
     public var values: Array<Float>;
-    public var prevButtons: Array<Dynamic>;
+    public var prevButtons: Array<Bool>;
     public dynamic function onDisconnect(): Void {
     }
     public var d: sdl.GameController;

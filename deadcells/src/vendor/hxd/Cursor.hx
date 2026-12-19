@@ -10,16 +10,16 @@ enum Cursor {
 }
 
 class CustomCursor {
-    public var frames: Array<Dynamic>;
+    public var frames: Array<hxd.BitmapData>;
     public var speed: Float;
     public var offsetX: Int;
     public var offsetY: Int;
-    public var alloc: Array<Dynamic>;
+    public var alloc: Array<sdl.Cursor.Cursor>;
     public var frameDelay: Float;
     public var frameTime: Float;
     public var frameIndex: Int;
 
-    public function new(frames: Array<Dynamic>, speed: Float, offsetX: Int, offsetY: Int) {
+    public function new(frames: Array<hxd.BitmapData>, speed: Float, offsetX: Int, offsetY: Int) {
         this.frames = frames;
         this.speed = speed;
         this.offsetX = offsetX;

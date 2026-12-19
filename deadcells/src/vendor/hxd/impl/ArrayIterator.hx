@@ -23,9 +23,9 @@ class ArrayIterator_h2d_Object {
 class ArrayIterator_hxd_fs_FileEntry {
     public var i: Int;
     public var l: Int;
-    public var a: Array<Dynamic>;
+    public var a: Array<hxd.fs.FileEntry>;
 
-    public function new(a: Array<Dynamic>) {
+    public function new(a: Array<hxd.fs.FileEntry>) {
         this.i = 0;
         this.a = a;
         this.l = this.a.length;

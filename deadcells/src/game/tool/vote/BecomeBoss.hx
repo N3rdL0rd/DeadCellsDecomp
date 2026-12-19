@@ -4,7 +4,7 @@ package tool.vote;
 import libs.data.GetText;
 
 class BecomeBoss extends tool.Cooldown.TwitchVote {
-    public static var ALL_COMMANDS: Array<Dynamic> = ["zombies", "flies", "bombs", "rain"];
+    public static var ALL_COMMANDS: Array<String> = ["zombies", "flies", "bombs", "rain"];
     public static var __clid: Int = hxbit.Serializer.registerClass(tool.vote.BecomeBoss);
 
     public var prevNumVoter: Int;

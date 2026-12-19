@@ -24,7 +24,7 @@ class Error {
 
 class Tools {
     public static var UID: Int = 0;
-    public static var SWIZ: Array<Dynamic> = std.Type.allEnums(hxsl.Component);
+    public static var SWIZ: Array<hxsl.Component> = std.Type.allEnums(hxsl.Component);
     public static var MAX_CHANNELS_BITS: Int = 3;
 
     public static function size(t: hxsl.Type): Int {

@@ -1,7 +1,7 @@
 package h3d.impl;
 
 class GlDriver extends h3d.impl.Driver {
-    public static var TFILTERS: Array<Dynamic> = [[[9728, 9728], [9729, 9729]], [[9728, 9984], [9729, 9985]], [[9728, 9986], [9729, 9987]]];
+    public static var TFILTERS: Array<Array<Array<Int>>> = [[[9728, 9728], [9729, 9729]], [[9728, 9984], [9729, 9985]], [[9728, 9986], [9729, 9987]]];
     public static var TWRAP: Array<Int> = [33071, 10497];
     public static var FACES: Array<Int> = [0, 1028, 1029, 1032];
     public static var BLEND: Array<Int> = [1, 0, 770, 768, 772, 774, 771, 769, 773, 775, 32769, 32771, 32770, 32772, 776];

@@ -13,7 +13,7 @@ class MapPainter {
     public var waterMarkers: Array<{ var cy: Int; var left: Int; var right: Int; }>;
     public var horizonY: Int;
     public var currentColorGrid: Array<Array<Int>>;
-    public var currentAltColorGrid: Array<Dynamic>;
+    public var currentAltColorGrid: Array<Array<{ var alpha: Float; var color: Int; }>>;
 
     public function new(level_: pr.Level) {
         this.hasHorizonFlag = false;
@@ -204,7 +204,7 @@ class MapPainter {
             this.currentColorGrid[x] = var34;
         }
         var mapWid3: Int = this.level.map.wid;
-        var var50: Array<Array<Dynamic>> = [];
+        var var50: Array<Array<{ var alpha: Float; var color: Int; }>> = [];
         if (mapWid3 > 0) {
             var50[mapWid3 - 1] = cast null;
         }

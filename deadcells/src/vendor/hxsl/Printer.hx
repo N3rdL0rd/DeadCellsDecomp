@@ -1,7 +1,7 @@
 package hxsl;
 
 class Printer {
-    public static var SWIZ: Array<Dynamic> = ["x", "y", "z", "w"];
+    public static var SWIZ: Array<String> = ["x", "y", "z", "w"];
 
     public var buffer: StringBuf;
     public var varId: Bool;

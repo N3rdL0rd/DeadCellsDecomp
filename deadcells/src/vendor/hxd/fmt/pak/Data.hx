@@ -14,7 +14,7 @@ class Data {
 class File {
     public var name: String;
     public var isDirectory: Bool;
-    public var content: Array<Dynamic>;
+    public var content: Array<hxd.fmt.pak.Data.File>;
     public var dataPosition: Int;
     public var dataSize: Int;
     public var checksum: Int;

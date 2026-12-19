@@ -1,7 +1,7 @@
 package hxsl;
 
 class GlslOut {
-    public static var KWD_LIST: Array<Dynamic> = ["input", "output", "discard", "dvec2", "dvec3", "dvec4", "hvec2", "hvec3", "hvec4", "fvec2", "fvec3", "fvec4", "int", "float", "bool", "long", "short", "double", "half", "fixed", "unsigned", "superp", "lowp", "mediump", "highp", "precision", "invariant", "discard", "struct", "asm", "union", "template", "this", "packed", "goto", "sizeof", "namespace", "noline", "volatile", "external", "flat", "input", "output", "out", "attribute", "const", "uniform", "varying", "inout", "void"];
+    public static var KWD_LIST: Array<String> = ["input", "output", "discard", "dvec2", "dvec3", "dvec4", "hvec2", "hvec3", "hvec4", "fvec2", "fvec3", "fvec4", "int", "float", "bool", "long", "short", "double", "half", "fixed", "unsigned", "superp", "lowp", "mediump", "highp", "precision", "invariant", "discard", "struct", "asm", "union", "template", "this", "packed", "goto", "sizeof", "namespace", "noline", "volatile", "external", "flat", "input", "output", "out", "attribute", "const", "uniform", "varying", "inout", "void"];
     public static var KWDS: haxe.ds.StringMap<Dynamic> = (__anon_37948)();
     public static var GLOBALS: haxe.ds.EnumValueMap<Dynamic,String> = cast (__anon_37949)();
     public static var MAT34: String = "struct _mat3x4 { vec4 a; vec4 b; vec4 c; };";
